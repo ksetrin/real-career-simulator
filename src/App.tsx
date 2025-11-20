@@ -382,18 +382,20 @@ export default function App() {
 
       <main className="w-full max-w-xl flex-1 flex flex-col">
         {currentView === 'arena' ? (
-          energy > 0 ? (
-            <div className="relative animate-in fade-in slide-in-from-bottom-4 duration-500">
-              {raidTickets > 0 && (
-                <button 
-                  onClick={startRaid}
-                  className="w-full mb-6 py-4 bg-gradient-to-r from-red-900 to-red-600 text-white font-black rounded-2xl shadow-lg shadow-red-900/20 hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 border border-red-500/30"
-                >
-                  ☠️ Start Boss Raid (Consumes 1 Ticket)
-                </button>
-              )}
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-25"></div>
-              <div className="relative bg-[#111] border border-gray-800 rounded-2xl p-8 shadow-2xl">
+          <div className="flex flex-col gap-6">
+            {raidTickets > 0 && (
+              <button 
+                onClick={startRaid}
+                className="w-full py-4 bg-gradient-to-r from-red-900 to-red-600 text-white font-black rounded-2xl shadow-lg shadow-red-900/20 hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 border border-red-500/30"
+              >
+                ☠️ Start Boss Raid (Consumes 1 Ticket)
+              </button>
+            )}
+
+            {energy > 0 ? (
+              <div className="relative animate-in fade-in slide-in-from-bottom-4 duration-500">
+                <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-25"></div>
+                <div className="relative bg-[#111] border border-gray-800 rounded-2xl p-8 shadow-2xl">
                 <div className="mb-4 flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">
                   <span className="bg-blue-500/10 text-blue-400 px-2 py-1 border border-blue-500/20 rounded">{currentQuestion?.topic}</span>
                   <span className="text-gray-600">Tier {currentQuestion?.minLevel}</span>
@@ -457,7 +459,8 @@ export default function App() {
                 <button onClick={() => setCrystals(prev => prev + 20)} className="px-4 py-2 bg-gray-900/50 text-gray-600 text-[8px] font-bold rounded-lg uppercase tracking-widest border border-gray-800">Crystals (Debug)</button>
               </div>
             </div>
-          )
+            )}
+          </div>
         ) : (
           /* Talents View */
           <div className="grid gap-4 animate-in fade-in slide-in-from-right-4 duration-500">

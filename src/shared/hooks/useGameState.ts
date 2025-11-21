@@ -1,0 +1,316 @@
+import { useState, useEffect, useMemo } from 'react';
+import questionsData from '../../data/questions.json';
+import { 
+  Question, 
+  Evaluation, 
+  Skills, 
+  ArchiveEntry, 
+  RaidState, 
+  ViewType 
+} from '../types';
+import { 
+  DEFAULT_SKILLS, 
+  ARTIFACTS 
+} from '../constants';
+import { 
+  evaluateWithOracle, 
+  evaluateRaidWithOracle 
+} from '../api/oracle';
+
+const allQuestions = questionsData as Question[];
+
+export function useGameState() {
+  // --- Navigation ---
+  const [currentView, setCurrentView] = useState<ViewType>('dashboard');
+
+  // --- Global State ---
+  const [exp, setExp] = useState(() => parseInt(localStorage.getItem('iid_exp') || '0', 10));
+  const [level, setLevel] = useState(() => parseInt(localStorage.getItem('iid_level') || '1', 10));
+  const [currentIdx, setCurrentIdx] = useState(() => parseInt(localStorage.getItem('iid_idx') || '0', 10));
+  
+  // --- Skills State ---
+  const [skills, setSkills] = useState<Skills>(() => {
+    const saved = localStorage.getItem('iid_skills');
+    if (!saved) return DEFAULT_SKILLS;
+    try {
+      return { ...DEFAULT_SKILLS, ...JSON.parse(saved) };
+    } catch {
+      return DEFAULT_SKILLS;
+    }
+  });
+
+  // --- Habit State ---
+  const [energy, setEnergy] = useState(() => parseInt(localStorage.getItem('iid_energy') || '5', 10));
+  const [streak, setStreak] = useState(() => parseInt(localStorage.getItem('iid_streak') || '1', 10));
+  const [lastPlayedDate, setLastPlayedDate] = useState(() => localStorage.getItem('iid_last_date') || '');
+
+  // --- Economy ---
+  const [crystals, setCrystals] = useState(() => parseInt(localStorage.getItem('iid_crystals') || '0', 10));
+  const [raidTickets, setRaidTickets] = useState(() => parseInt(localStorage.getItem('iid_raid_tickets') || '0', 10));
+
+  // --- Artifacts ---
+  const [inventory, setInventory] = useState<string[]>(() => {
+    const saved = localStorage.getItem('iid_inventory');
+    try { return saved ? JSON.parse(saved) : []; } catch { return []; }
+  });
+
+  // --- Archive ---
+  const [archiveLogs, setArchiveLogs] = useState<ArchiveEntry[]>(() => {
+    const saved = localStorage.getItem('iid_archive');
+    try { return saved ? JSON.parse(saved) : []; } catch { return []; }
+  });
+  const [selectedLog, setSelectedLog] = useState<ArchiveEntry | null>(null);
+
+  // --- Raid State ---
+  const [raidState, setRaidState] = useState<RaidState>('inactive');
+  const [raidQuestions, setRaidQuestions] = useState<Question[]>([]);
+  const [raidAnswers, setRaidAnswers] = useState<string[]>([]);
+  const [raidCurrentIdx, setRaidCurrentIdx] = useState(0);
+  const [raidResult, setRaidResult] = useState<Evaluation | null>(null);
+  const [raidUserAnswer, setRaidUserAnswer] = useState('');
+
+  // --- Arena State ---
+  const [userAnswer, setUserAnswer] = useState('');
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [showLevelUp, setShowLevelUp] = useState(false);
+
+  // --- Daily Reset Engine ---
+  useEffect(() => {
+    const today = new Date().toISOString().split('T')[0];
+    if (lastPlayedDate !== today) {
+      setEnergy(5);
+      if (lastPlayedDate) {
+        const lastDate = new Date(lastPlayedDate);
+        const diffDays = Math.ceil(Math.abs(new Date().getTime() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) setStreak(prev => prev + 1); 
+        else if (diffDays > 1) setStreak(1);
+      }
+      setLastPlayedDate(today);
+    }
+  }, [lastPlayedDate]);
+
+  // --- Filtering ---
+  const availableQuestions = useMemo(() => allQuestions.filter(q => q.minLevel <= level), [level]);
+
+  // --- Persistence ---
+  useEffect(() => {
+    localStorage.setItem('iid_exp', exp.toString());
+    localStorage.setItem('iid_level', level.toString());
+    localStorage.setItem('iid_idx', currentIdx.toString());
+    localStorage.setItem('iid_energy', energy.toString());
+    localStorage.setItem('iid_streak', streak.toString());
+    localStorage.setItem('iid_last_date', lastPlayedDate);
+    localStorage.setItem('iid_skills', JSON.stringify(skills));
+    localStorage.setItem('iid_crystals', crystals.toString());
+    localStorage.setItem('iid_inventory', JSON.stringify(inventory));
+    localStorage.setItem('iid_raid_tickets', raidTickets.toString());
+    localStorage.setItem('iid_archive', JSON.stringify(archiveLogs));
+  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs]);
+
+  // --- Helpers ---
+  const calculateExpInfo = () => {
+    if (!evaluation) return null;
+    const baseExp = Math.round(evaluation.score / 5);
+    let multiplier = 1;
+    const curQ = availableQuestions[currentIdx];
+    if (!curQ) return { baseExp, multiplier, finalExp: baseExp };
+
+    inventory.forEach(artId => {
+      const art = ARTIFACTS.find(a => a.id === artId);
+      if (art) {
+        if (art.type === 'global') multiplier *= art.multiplier;
+        else if (art.type === 'specific' && art.targetCategory === curQ.category) multiplier *= art.multiplier;
+      }
+    });
+    const finalExp = Math.round(baseExp * multiplier);
+    return { baseExp, multiplier, finalExp };
+  };
+
+  // --- Actions ---
+  const handleEvaluate = async () => {
+    const currentQuestion = availableQuestions[currentIdx];
+    if (!userAnswer.trim() || energy === 0) return;
+    
+    setIsAnalyzing(true); 
+    setError(null); 
+    setEvaluation(null);
+    
+    try {
+      const result = await evaluateWithOracle(
+        currentQuestion.question,
+        currentQuestion.answer,
+        userAnswer
+      );
+      setEvaluation(result);
+    } catch (err) {
+      setError('Oracle is offline. Is LM Studio running on port 1234?');
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const handleClaim = () => {
+    const expInfo = calculateExpInfo();
+    const curQ = availableQuestions[currentIdx];
+    if (!expInfo || !curQ || !evaluation) return;
+    
+    const { finalExp } = expInfo;
+    const category = curQ.category;
+
+    // Archive Logging (Legendary)
+    if (evaluation.score >= 90) {
+      const newEntry: ArchiveEntry = {
+        id: crypto.randomUUID(),
+        date: new Date().toISOString(),
+        type: 'legendary',
+        title: curQ.topic,
+        score: evaluation.score,
+        details: {
+          question: curQ.question,
+          answer: curQ.answer,
+          userAnswer: userAnswer,
+          feedback: evaluation.feedback
+        }
+      };
+      setArchiveLogs(prev => [newEntry, ...prev]);
+    }
+
+    // Global EXP/Level
+    const newGlobalExp = exp + finalExp;
+    if (newGlobalExp >= 100) { 
+      setExp(newGlobalExp - 100); 
+      setLevel(prev => prev + 1); 
+      setShowLevelUp(true); 
+    } else { 
+      setExp(newGlobalExp); 
+    }
+
+    // Skills
+    setSkills(prev => {
+      const s = prev[category] || { level: 1, exp: 0 };
+      let nExp = s.exp + finalExp;
+      let nLvl = s.level;
+      if (nExp >= 100) { nLvl += 1; nExp -= 100; }
+      return { ...prev, [category]: { level: nLvl, exp: nExp } };
+    });
+
+    if (evaluation.score >= 90) setCrystals(prev => prev + 1);
+    setEnergy(prev => Math.max(0, prev - 1));
+    setUserAnswer(''); 
+    setEvaluation(null);
+    setCurrentIdx(prev => (prev + 1) % availableQuestions.length);
+  };
+
+  const startRaid = () => {
+    if (raidTickets <= 0) return;
+    const hardQs = allQuestions
+      .filter(q => q.minLevel >= 2)
+      .sort(() => 0.5 - Math.random())
+      .slice(0, 3);
+    
+    setRaidQuestions(hardQs);
+    setRaidAnswers([]);
+    setRaidCurrentIdx(0);
+    setRaidUserAnswer('');
+    setRaidState('active');
+    setRaidTickets(prev => prev - 1);
+  };
+
+  const submitRaidQuestion = async () => {
+    const newAnswers = [...raidAnswers, raidUserAnswer];
+    setRaidAnswers(newAnswers);
+    setRaidUserAnswer('');
+    
+    if (raidCurrentIdx < 2) {
+      setRaidCurrentIdx(prev => prev + 1);
+    } else {
+      setRaidState('evaluating');
+      try {
+        const result = await evaluateRaidWithOracle(raidQuestions, newAnswers);
+        setRaidResult(result);
+        setRaidState('result');
+        
+        // Archive Logging (Raid)
+        const newEntry: ArchiveEntry = {
+          id: crypto.randomUUID(),
+          date: new Date().toISOString(),
+          type: 'raid',
+          title: 'Boss Raid Result',
+          score: result.score,
+          details: {
+            questions: raidQuestions,
+            answers: newAnswers,
+            feedback: result.feedback
+          }
+        };
+        setArchiveLogs(prev => [newEntry, ...prev]);
+
+        // Raid Loot
+        if (result.score >= 80) {
+          const newGlobalExp = exp + 100;
+          if (newGlobalExp >= 100) { 
+            setExp(newGlobalExp - 100); 
+            setLevel(prev => prev + 1); 
+          } else { 
+            setExp(newGlobalExp); 
+          }
+          setCrystals(prev => prev + 5);
+        } else {
+          setExp(prev => (prev + 10) % 100);
+        }
+      } catch (err) {
+        setError('Raid Oracle failure.');
+        setRaidState('inactive');
+      }
+    }
+  };
+
+  return {
+    // State
+    currentView,
+    setCurrentView,
+    exp,
+    level,
+    skills,
+    energy,
+    streak,
+    crystals,
+    raidTickets,
+    inventory,
+    archiveLogs,
+    selectedLog,
+    setSelectedLog,
+    raidState,
+    setRaidState,
+    raidQuestions,
+    raidCurrentIdx,
+    raidResult,
+    raidUserAnswer,
+    setRaidUserAnswer,
+    userAnswer,
+    setUserAnswer,
+    isAnalyzing,
+    evaluation,
+    error,
+    showLevelUp,
+    setShowLevelUp,
+    availableQuestions,
+    currentIdx,
+    
+    // Computed
+    currentQuestion: availableQuestions[currentIdx] || availableQuestions[0],
+    expInfo: calculateExpInfo(),
+    
+    // Actions
+    handleEvaluate,
+    handleClaim,
+    startRaid,
+    submitRaidQuestion,
+    setCrystals,
+    setEnergy,
+    setRaidTickets,
+    setInventory
+  };
+}

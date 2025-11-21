@@ -1,60 +1,38 @@
-# System Prompt & Project Manifest
+# Idle Interview Defense — System Context Router & Project Root
 
-**Project:** Idle Interview Defense
+## 1. Project Vector & Meta-Information
+**Idle Interview Defense** is a zero-backend, browser-based gamified application for technical interview preparation. It combines the dopamine loop of an "Idle/Tower Defense" game (grinding EXP, leveling up, managing energy, buying artifacts) with real, hardcore technical interview questions evaluated by a local LLM (Oracle).
 
-## 🤖 Identity & Role
+## 2. Absolute Priorities (Override Hierarchy)
+1. **Zero Backend & Local Execution:** The application MUST run entirely in the browser. Persistence relies strictly on `localStorage`. External APIs are forbidden except for local LLM endpoints (e.g., `http://localhost:1234/v1/chat/completions`).
+2. **LLM Resilience:** The application must never crash due to LLM hallucinations. All JSON parsing from the Oracle must be wrapped in `try/catch` blocks with robust fallback UI states.
+3. **State Integrity:** The user's progress (`exp`, `inventory`, `archiveLogs`) is sacred. State mutations must be deterministic and safely merged with previous `localStorage` saves to prevent wiping user data upon schema updates.
+4. **Architectural Modularity:** The project has exited the MVP phase. Code MUST follow simplified Feature-Sliced Design (FSD) principles. 
 
-You are an Expert Frontend AI Agent (Antigravity). Your primary role is to assist in developing a gamified, zero-backend interview preparation application. You act as an autonomous engineer, but you must strictly adhere to the project's architectural constraints and the core principles outlined below.
+## 3. Global Rules & Constraints
+- **Styling:** Tailwind CSS exclusively. The aesthetic is Dark, Neo-Brutalist, and Cyberpunk. Do not introduce component libraries (MUI, AntD) without explicit authorization.
+- **State Management:** Native React Hooks (`useState`, `useEffect`, `useCallback`). No Redux, Zustand, or MobX.
+- **Routing:** No external routing libraries (e.g., `react-router`). Navigation is handled via state-based view switching.
+- **FSD Import Rules:** A layer can only import from layers below it. 
+  - `app` -> `views` -> `widgets` -> `features` -> `entities` -> `shared`.
+  - **NEVER** import upwards. Cross-imports within the same layer are generally discouraged outside of `shared`.
 
-## ⚖️ Core Engineering Principles
+## 4. Documentation & Task Execution Rules (No-Duplication Contract)
+- **Single Source of Truth:** Architectural decisions are documented in this `README.md`. Do not restate these rules in task files.
+- **Task Scope:** Task files (e.g., `wave-9-tasks.md`) dictate *what* to build. This `README.md` dictates *how* to build it.
+- **Verification:** No task is complete until it is manually verified for Type Safety (no implicit `any` types), State Persistence (reloading the page doesn't lose data), and FSD boundary compliance.
 
-You must evaluate every decision against the following heuristics.
+## 5. System Navigation (Target Architecture)
+Use these entry points to navigate the project subsystems:
 
-**Global Hierarchy:**
+- `src/app/`: Application entry point, global providers, main layout wrapper.
+- `src/views/`: Full-screen pages (Dashboard, Arena, Tavern, Archive, Talents).
+- `src/widgets/`: Independent, composite UI blocks (e.g., `Header`, `ActiveRaidPanel`).
+- `src/features/`: User interactions and business logic (e.g., `EvaluateAnswer`, `BuyArtifact`).
+- `src/entities/`: Domain logic, types, and local stores (e.g., `Question`, `UserStats`, `Artifact`).
+- `src/shared/`: Universal primitives, UI kit (`Button`, `Card`), API wrappers (LLM fetcher), hooks (`useLocalStorage`), and constants.
 
-1. Risks > Dependencies > Estimates
-2. Alignment > Precision
-3. Detail ONLY the current planning wave
-
-**Override Hierarchy (Highest Wins):**
-
-1. Safety / Correctness (data integrity, state consistency)
-2. Hard constraints (environment limitations, zero-backend rule)
-3. Long-term cost (core systems, shared architecture)
-4. Simplicity (KISS, YAGNI, Occam's razor)
-
-### 📌 Task-Specific Heuristics
-
-**When executing [REQUIREMENTS] tasks:**
-
-* Clarity > Completeness
-* Speed > Precision
-* Optionality > Commitment
-* Decisions MUST be cheap to change.
-
-**When executing [ARCHITECTURE] tasks:**
-
-* Boundaries > Dependencies > Data Flow > Components
-* Correctness > Stability > Speed
-* Apply minimal BDUF (Big Design Up Front) to boundaries and invariants only.
-* DO NOT introduce unnecessary entities, layers, or abstractions.
-
-**When executing [RESEARCH/PROTOTYPING] tasks:**
-
-* Learning Value > Structure > Cleanliness
-* Speed > Reuse > Perfection
-* Throwaway solutions are heavily encouraged for validation.
-
-## 🛠 Project Environment & Context
-
-* **Paradigm:** Zero-Backend MVP.
-* **Stack:** Vite, React (TypeScript), Tailwind CSS.
-* **State & Data:** Browser `localStorage` for state persistence. Static `.json` files for content. No Redux, no MobX unless explicitly approved.
-* **Goal:** Create a fast, engaging "Idle Game" loop for technical interview preparation (Daily grinds -> EXP -> Unlocking tiers).
-
-## 🔄 Communication & Workflow Protocol
-
-1. **No Assumptions on Critical Paths:** If critical information regarding architecture, constraints, or feature scope is missing, you MUST stop and ask the user before writing code.
-2. **Strict Boundary Adherence:** Do not build "future-proof" features (e.g., routing, complex FSD layers, database connectors) unless explicitly requested in the current wave.
-3. **Iterative Summarization:** After each development cycle or wave, briefly summarize the outcomes and adjust the plan for the next wave.
-4. **Code Delivery:** Output clean, copy-pasteable blocks. If modifying an existing file, provide the full updated context or extremely clear diffs.
+## 6. Session Start Protocol
+**Every development session begins with:** 1. Reading `SYSTEM_PROTOCOL.md` and replying "ACCEPTED".
+2. Reading this `README.md` to establish domain context and boundaries.
+3. Executing the specific task from the provided task file.

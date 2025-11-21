@@ -1,0 +1,50 @@
+export interface Question {
+  id: number | string;
+  topic: string;
+  category: string;
+  minLevel: number;
+  question: string;
+  answer: string;
+}
+
+export interface Evaluation {
+  score: number;
+  feedback: string;
+}
+
+export interface SkillData {
+  level: number;
+  exp: number;
+}
+
+export type Skills = Record<string, SkillData>;
+
+export interface Artifact {
+  id: string;
+  name: string;
+  description: string;
+  cost: number;
+  multiplier: number;
+  type: 'global' | 'specific';
+  targetCategory?: string;
+  icon: string;
+}
+
+export interface ArchiveEntry {
+  id: string;
+  date: string;
+  type: 'legendary' | 'raid';
+  title: string;
+  score: number;
+  details: {
+    question?: string;
+    answer?: string;
+    userAnswer?: string;
+    feedback?: string;
+    questions?: Question[];
+    answers?: string[];
+  };
+}
+
+export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
+export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern';

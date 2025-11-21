@@ -33,6 +33,22 @@ interface Artifact {
   icon: string;
 }
 
+interface ArchiveEntry {
+  id: string;
+  date: string;
+  type: 'legendary' | 'raid';
+  title: string;
+  score: number;
+  details: {
+    question?: string;
+    answer?: string;
+    userAnswer?: string;
+    feedback?: string;
+    questions?: Question[];
+    answers?: string[];
+  };
+}
+
 const ARTIFACTS: Artifact[] = [
   { id: 'ring_of_wisdom', name: 'Ring of Wisdom', description: '+10% Global EXP', cost: 10, multiplier: 1.1, type: 'global', icon: '💍' },
   { id: 'js_scroll', name: 'Scroll of JS', description: '+20% JS EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'javascript', icon: '📜' },
@@ -65,16 +81,28 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
   web_basics: 'from-emerald-400 to-emerald-600'
 };
 
+const ViewHeader = ({ title, onBack }: { title: string, onBack: () => void }) => (
+  <div className="w-full max-w-xl flex justify-between items-center mb-8 px-1">
+    <button 
+      onClick={onBack}
+      className="px-4 py-2 bg-gray-900/50 border border-gray-800 rounded-lg text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-white transition-all flex items-center gap-2"
+    >
+      ← Dashboard
+    </button>
+    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">{title}</span>
+  </div>
+);
+
 export default function App() {
   // --- Navigation ---
-  const [currentView, setCurrentView] = useState<'arena' | 'talents'>('arena');
+  const [currentView, setCurrentView] = useState<'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern'>('dashboard');
 
   // --- Global State ---
   const [exp, setExp] = useState(() => parseInt(localStorage.getItem('iid_exp') || '0', 10));
   const [level, setLevel] = useState(() => parseInt(localStorage.getItem('iid_level') || '1', 10));
   const [currentIdx, setCurrentIdx] = useState(() => parseInt(localStorage.getItem('iid_idx') || '0', 10));
   
-  // --- Wave 4: Skills State ---
+  // --- Skills State ---
   const [skills, setSkills] = useState<Skills>(() => {
     const saved = localStorage.getItem('iid_skills');
     if (!saved) return DEFAULT_SKILLS;
@@ -85,22 +113,29 @@ export default function App() {
     }
   });
 
-  // --- Wave 3: Habit State ---
+  // --- Habit State ---
   const [energy, setEnergy] = useState(() => parseInt(localStorage.getItem('iid_energy') || '5', 10));
   const [streak, setStreak] = useState(() => parseInt(localStorage.getItem('iid_streak') || '1', 10));
   const [lastPlayedDate, setLastPlayedDate] = useState(() => localStorage.getItem('iid_last_date') || '');
 
-  // --- Wave 5 & 7: Economy ---
+  // --- Economy ---
   const [crystals, setCrystals] = useState(() => parseInt(localStorage.getItem('iid_crystals') || '0', 10));
   const [raidTickets, setRaidTickets] = useState(() => parseInt(localStorage.getItem('iid_raid_tickets') || '0', 10));
 
-  // --- Wave 6: Artifacts ---
+  // --- Artifacts ---
   const [inventory, setInventory] = useState<string[]>(() => {
     const saved = localStorage.getItem('iid_inventory');
     try { return saved ? JSON.parse(saved) : []; } catch { return []; }
   });
 
-  // --- Wave 7: Raid State ---
+  // --- Wave 8: Archive ---
+  const [archiveLogs, setArchiveLogs] = useState<ArchiveEntry[]>(() => {
+    const saved = localStorage.getItem('iid_archive');
+    try { return saved ? JSON.parse(saved) : []; } catch { return []; }
+  });
+  const [selectedLog, setSelectedLog] = useState<ArchiveEntry | null>(null);
+
+  // --- Raid State ---
   const [raidState, setRaidState] = useState<'inactive' | 'active' | 'evaluating' | 'result'>('inactive');
   const [raidQuestions, setRaidQuestions] = useState<Question[]>([]);
   const [raidAnswers, setRaidAnswers] = useState<string[]>([]);
@@ -144,7 +179,8 @@ export default function App() {
     localStorage.setItem('iid_crystals', crystals.toString());
     localStorage.setItem('iid_inventory', JSON.stringify(inventory));
     localStorage.setItem('iid_raid_tickets', raidTickets.toString());
-  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets]);
+    localStorage.setItem('iid_archive', JSON.stringify(archiveLogs));
+  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs]);
 
   // --- Oracle ---
   const evaluateWithOracle = async () => {
@@ -177,11 +213,14 @@ export default function App() {
     if (!evaluation) return null;
     const baseExp = Math.round(evaluation.score / 5);
     let multiplier = 1;
+    const curQ = availableQuestions[currentIdx];
+    if (!curQ) return { baseExp, multiplier, finalExp: baseExp };
+
     inventory.forEach(artId => {
       const art = ARTIFACTS.find(a => a.id === artId);
       if (art) {
         if (art.type === 'global') multiplier *= art.multiplier;
-        else if (art.type === 'specific' && art.targetCategory === availableQuestions[currentIdx].category) multiplier *= art.multiplier;
+        else if (art.type === 'specific' && art.targetCategory === curQ.category) multiplier *= art.multiplier;
       }
     });
     const finalExp = Math.round(baseExp * multiplier);
@@ -190,9 +229,28 @@ export default function App() {
 
   const handleClaim = () => {
     const expInfo = calculateExpInfo();
-    if (!expInfo) return;
+    const curQ = availableQuestions[currentIdx];
+    if (!expInfo || !curQ) return;
     const { finalExp } = expInfo;
-    const category = availableQuestions[currentIdx].category;
+    const category = curQ.category;
+
+    // Archive Logging (Legendary)
+    if (evaluation!.score >= 90) {
+      const newEntry: ArchiveEntry = {
+        id: crypto.randomUUID(),
+        date: new Date().toISOString(),
+        type: 'legendary',
+        title: curQ.topic,
+        score: evaluation!.score,
+        details: {
+          question: curQ.question,
+          answer: curQ.answer,
+          userAnswer: userAnswer,
+          feedback: evaluation!.feedback
+        }
+      };
+      setArchiveLogs(prev => [newEntry, ...prev]);
+    }
 
     // Global
     const newGlobalExp = exp + finalExp;
@@ -214,7 +272,7 @@ export default function App() {
     setCurrentIdx(prev => (prev + 1) % availableQuestions.length);
   };
 
-  // --- Wave 7: Raid Actions ---
+  // --- Raid Actions ---
   const startRaid = () => {
     if (raidTickets <= 0) return;
     const hardQs = allQuestions.filter(q => q.minLevel >= 2).sort(() => 0.5 - Math.random()).slice(0, 3);
@@ -260,6 +318,21 @@ export default function App() {
       setRaidResult(result);
       setRaidState('result');
       
+      // Archive Logging (Raid)
+      const newEntry: ArchiveEntry = {
+        id: crypto.randomUUID(),
+        date: new Date().toISOString(),
+        type: 'raid',
+        title: 'Boss Raid Result',
+        score: result.score,
+        details: {
+          questions: raidQuestions,
+          answers: answers,
+          feedback: result.feedback
+        }
+      };
+      setArchiveLogs(prev => [newEntry, ...prev]);
+
       // Raid Loot
       if (result.score >= 80) {
         const newGlobalExp = exp + 100;
@@ -275,9 +348,10 @@ export default function App() {
   };
 
   const currentQuestion = availableQuestions[currentIdx] || availableQuestions[0];
-  const eInfo = calculateExpInfo();
 
+  // --- Main Render Logic ---
   if (raidState !== 'inactive') {
+    // Raid View (Keep as is, maybe minor tweaks)
     return (
       <div className="min-h-screen w-full flex flex-col items-center bg-[#0d0000] text-gray-200 font-sans p-6">
         <div className="w-full max-w-xl">
@@ -326,24 +400,11 @@ export default function App() {
                 </h2>
                 <div className="text-3xl font-mono mb-8 opacity-60 italic">{raidResult.score}/100</div>
                 <p className="text-gray-400 mb-12 text-lg italic leading-relaxed">"{raidResult.feedback}"</p>
-                
                 <div className="grid grid-cols-2 gap-4 mb-8">
-                  <div className="p-4 bg-black/40 rounded-xl border border-white/5">
-                    <span className="text-[10px] text-gray-500 uppercase block mb-1">Experience</span>
-                    <span className="text-xl font-bold text-white">+{raidResult.score >= 80 ? 100 : 10}</span>
-                  </div>
-                  <div className="p-4 bg-black/40 rounded-xl border border-white/5">
-                    <span className="text-[10px] text-gray-500 uppercase block mb-1">Crystals</span>
-                    <span className="text-xl font-bold text-blue-400">+{raidResult.score >= 80 ? 5 : 0}</span>
-                  </div>
+                   <div className="p-4 bg-black/40 rounded-xl border border-white/5"><span className="text-[10px] text-gray-500 uppercase block mb-1">Experience</span><span className="text-xl font-bold text-white">+{raidResult.score >= 80 ? 100 : 10}</span></div>
+                   <div className="p-4 bg-black/40 rounded-xl border border-white/5"><span className="text-[10px] text-gray-500 uppercase block mb-1">Crystals</span><span className="text-xl font-bold text-blue-400">+{raidResult.score >= 80 ? 5 : 0}</span></div>
                 </div>
-
-                <button
-                  onClick={() => setRaidState('inactive')}
-                  className="w-full py-4 bg-white text-black font-black rounded-xl hover:bg-gray-200 transition-all uppercase tracking-widest"
-                >
-                  Return to Base
-                </button>
+                <button onClick={() => setRaidState('inactive')} className="w-full py-4 bg-white text-black font-black rounded-xl hover:bg-gray-200 transition-all uppercase tracking-widest">Return to Base</button>
               </div>
             </div>
           )}
@@ -354,48 +415,101 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center bg-[#0a0a0a] text-gray-200 font-sans p-4">
-      {/* Header */}
-      <header className="w-full max-w-xl mt-4 mb-8">
-        <div className="flex justify-between items-start mb-6 px-1">
-          <div className="flex flex-col">
-            <span className="text-3xl font-black text-white tracking-tighter uppercase leading-none">
-              LVL <span className="text-yellow-500">{level}</span>
-            </span>
-            <div className="flex items-center gap-3 mt-2">
-              <span className="text-[10px] font-bold text-cyan-400 bg-cyan-400/10 px-2 py-0.5 rounded border border-cyan-400/20">⚡️ {energy}/5</span>
-              <span className="text-[10px] font-bold text-orange-500 bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/20">🔥 {streak}D</span>
-              <span className="text-[10px] font-bold text-blue-400 bg-blue-400/10 px-2 py-0.5 rounded border border-blue-400/20">💎 {crystals}</span>
-              {raidTickets > 0 && <span className="text-[10px] font-bold text-red-500 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/20 animate-pulse">🎟️ {raidTickets}</span>}
+      {currentView === 'dashboard' ? (
+        <div className="w-full max-w-2xl mt-12 animate-in fade-in duration-700">
+          {/* Dashboard Header */}
+          <div className="flex justify-between items-end mb-12 px-2">
+            <div>
+              <span className="text-[10px] font-black text-gray-500 uppercase tracking-[0.4em] block mb-2">Central Command</span>
+              <h1 className="text-4xl font-black text-white tracking-tighter uppercase leading-none">
+                LVL <span className="text-yellow-500">{level}</span>
+              </h1>
+            </div>
+            <div className="flex gap-4">
+              <div className="text-right">
+                <span className="text-[8px] font-bold text-gray-600 uppercase tracking-widest block">Experience</span>
+                <span className="text-sm font-mono text-white">{exp}/100</span>
+              </div>
+              <div className="text-right">
+                <span className="text-[8px] font-bold text-gray-600 uppercase tracking-widest block">Crystals</span>
+                <span className="text-sm font-mono text-blue-400">💎 {crystals}</span>
+              </div>
             </div>
           </div>
-          <div className="flex flex-col items-end gap-2">
-            <button onClick={() => setCurrentView(currentView === 'arena' ? 'talents' : 'arena')} className="px-4 py-2 bg-gray-900 border border-gray-800 rounded-lg text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-all">
-              {currentView === 'arena' ? 'View Talents' : 'Back to Arena'}
+
+          {/* Stats Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            {[
+              { label: 'Energy', value: `${energy}/5`, icon: '⚡️', color: 'text-cyan-400' },
+              { label: 'Streak', value: `${streak} Days`, icon: '🔥', color: 'text-orange-500' },
+              { label: 'Tickets', value: raidTickets, icon: '🎟️', color: 'text-red-500' },
+              { label: 'Artifacts', value: inventory.length, icon: '💍', color: 'text-yellow-500' }
+            ].map(stat => (
+              <div key={stat.label} className="bg-gray-900/30 border border-gray-800 p-4 rounded-2xl">
+                <span className="text-[8px] font-bold text-gray-600 uppercase tracking-widest block mb-1">{stat.label}</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-lg">{stat.icon}</span>
+                  <span className={`text-sm font-black ${stat.color}`}>{stat.value}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Navigation Grid (Workdesk) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <button 
+              onClick={() => setCurrentView('arena')}
+              className="group relative bg-[#111] border border-gray-800 p-8 rounded-3xl text-left hover:border-blue-500/50 transition-all overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all">⚔️</div>
+              <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest block mb-2">Training</span>
+              <h3 className="text-xl font-bold text-white mb-2">Enter Arena</h3>
+              <p className="text-xs text-gray-500 leading-relaxed">Practise single questions and earn EXP.</p>
             </button>
-            <span className="text-[10px] font-mono text-gray-600 uppercase tracking-widest">{exp}/100 EXP</span>
+
+            <button 
+              onClick={() => setCurrentView('archive')}
+              className="group relative bg-[#111] border border-gray-800 p-8 rounded-3xl text-left hover:border-emerald-500/50 transition-all overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all">📜</div>
+              <span className="text-[10px] font-black text-emerald-400 uppercase tracking-widest block mb-2">Knowledge</span>
+              <h3 className="text-xl font-bold text-white mb-2">Archive</h3>
+              <p className="text-xs text-gray-500 leading-relaxed">Review your legendary answers and raids.</p>
+            </button>
+
+            <button 
+              onClick={() => setCurrentView('talents')}
+              className="group relative bg-[#111] border border-gray-800 p-8 rounded-3xl text-left hover:border-purple-500/50 transition-all overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all">🔮</div>
+              <span className="text-[10px] font-black text-purple-400 uppercase tracking-widest block mb-2">Mastery</span>
+              <h3 className="text-xl font-bold text-white mb-2">Talent Tree</h3>
+              <p className="text-xs text-gray-500 leading-relaxed">Check your skills progression.</p>
+            </button>
+
+            <button 
+              onClick={() => setCurrentView('tavern')}
+              className="group relative bg-[#111] border border-gray-800 p-8 rounded-3xl text-left hover:border-yellow-500/50 transition-all overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all">🍺</div>
+              <span className="text-[10px] font-black text-yellow-500 uppercase tracking-widest block mb-2">Rest</span>
+              <h3 className="text-xl font-bold text-white mb-2">The Tavern</h3>
+              <p className="text-xs text-gray-500 leading-relaxed">Buy energy, artifacts and raid tickets.</p>
+            </button>
           </div>
         </div>
-        <div className="h-1.5 w-full bg-gray-900 rounded-full overflow-hidden border border-gray-800/50">
-          <div className="h-full bg-gradient-to-r from-yellow-500 to-orange-500 transition-all duration-700" style={{ width: `${exp}%` }} />
-        </div>
-      </header>
-
-      <main className="w-full max-w-xl flex-1 flex flex-col">
-        {currentView === 'arena' ? (
-          <div className="flex flex-col gap-6">
-            {raidTickets > 0 && (
-              <button 
-                onClick={startRaid}
-                className="w-full py-4 bg-gradient-to-r from-red-900 to-red-600 text-white font-black rounded-2xl shadow-lg shadow-red-900/20 hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 border border-red-500/30"
-              >
-                ☠️ Start Boss Raid (Consumes 1 Ticket)
-              </button>
-            )}
-
-            {energy > 0 ? (
-              <div className="relative animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-25"></div>
-                <div className="relative bg-[#111] border border-gray-800 rounded-2xl p-8 shadow-2xl">
+      ) : currentView === 'arena' ? (
+        <div className="w-full max-w-xl flex flex-col items-center">
+          <ViewHeader title="The Arena" onBack={() => setCurrentView('dashboard')} />
+          {raidTickets > 0 && (
+            <button onClick={startRaid} className="w-full mb-8 py-4 bg-gradient-to-r from-red-900 to-red-600 text-white font-black rounded-2xl shadow-lg hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 border border-red-500/30">
+              ☠️ Start Boss Raid (Consumes 🎟️)
+            </button>
+          )}
+          {energy > 0 ? (
+            <div className="w-full relative animate-in slide-in-from-bottom-4 duration-500">
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-25"></div>
+              <div className="relative bg-[#111] border border-gray-800 rounded-2xl p-8 shadow-2xl">
                 <div className="mb-4 flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">
                   <span className="bg-blue-500/10 text-blue-400 px-2 py-1 border border-blue-500/20 rounded">{currentQuestion?.topic}</span>
                   <span className="text-gray-600">Tier {currentQuestion?.minLevel}</span>
@@ -409,65 +523,27 @@ export default function App() {
                 ) : (
                   <div className="mt-4 p-6 bg-blue-500/5 border border-blue-500/20 rounded-xl">
                     <div className="flex items-center gap-4 mb-4"><div className="text-3xl font-black text-blue-400">{evaluation.score}%</div><div className="text-gray-400 text-sm italic leading-snug">{evaluation.feedback}</div></div>
-                    {evaluation.score >= 90 && <div className="mb-4 p-2 bg-blue-400/10 border border-blue-400/30 rounded-lg text-[10px] font-bold text-blue-300 uppercase tracking-widest text-center animate-pulse">💎 Legendary Answer! +1 Crystal will be awarded.</div>}
-                    {eInfo && eInfo.multiplier > 1 && <div className="mb-4 text-[10px] text-gray-500 uppercase tracking-widest flex justify-between px-1"><span>Base: {eInfo.baseExp}</span><span>Buffs: x{eInfo.multiplier.toFixed(1)}</span><span className="text-blue-400 font-bold">Total: +{eInfo.finalExp}</span></div>}
-                    <button onClick={handleClaim} className="w-full py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-500 transition-all uppercase tracking-widest text-sm">Claim +{eInfo?.finalExp} EXP & Next</button>
+                    {evaluation.score >= 90 && <div className="mb-4 p-2 bg-blue-400/10 border border-blue-400/30 rounded-lg text-[10px] font-bold text-blue-300 uppercase tracking-widest text-center animate-pulse">💎 Legendary Answer! Logged to Archive.</div>}
+                    {calculateExpInfo() && calculateExpInfo()!.multiplier > 1 && <div className="mb-4 text-[10px] text-gray-500 uppercase tracking-widest flex justify-between px-1"><span>Base: {calculateExpInfo()!.baseExp}</span><span>Buffs: x{calculateExpInfo()!.multiplier.toFixed(1)}</span><span className="text-blue-400 font-bold">Total: +{calculateExpInfo()!.finalExp}</span></div>}
+                    <button onClick={handleClaim} className="w-full py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-500 transition-all uppercase tracking-widest text-sm">Claim EXP & Next</button>
                   </div>
                 )}
                 {error && <div className="mt-4 p-4 bg-rose-500/10 border border-rose-500/30 text-rose-400 text-sm font-bold rounded-xl">{error}</div>}
               </div>
             </div>
           ) : (
-            /* Tavern Shop */
-            <div className="relative animate-in fade-in zoom-in-95 duration-500 flex flex-col items-center py-12 px-8 bg-[#111] border border-gray-800 rounded-[2rem] overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent pointer-events-none"></div>
-              <div className="text-7xl mb-6">🍺</div>
-              <h2 className="text-2xl font-black text-white mb-2 uppercase tracking-tighter">Таверна "У Оракула"</h2>
-              <p className="text-gray-500 text-center text-sm max-w-xs mb-8">Вы истощены. Подкрепитесь или посетите Оружейную.</p>
-              <div className="w-full space-y-6">
-                <div>
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-4 px-1">Consumables</h3>
-                  <div className="grid gap-3">
-                    <div className="p-4 bg-gray-900/50 border border-gray-800 rounded-2xl flex items-center justify-between group hover:border-blue-500/30 transition-all">
-                      <div className="flex items-center gap-4"><div className="text-3xl">🧪</div><div className="flex flex-col"><span className="text-xs font-bold text-white uppercase tracking-wider">Зелье Энергии</span><span className="text-[10px] text-gray-500 uppercase">Full Energy</span></div></div>
-                      <button onClick={() => crystals >= 3 && (setCrystals(c => c - 3), setEnergy(5))} disabled={crystals < 3} className="px-4 py-2 bg-blue-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[10px] rounded-lg uppercase transition-all">Buy (3 💎)</button>
-                    </div>
-                    <div className="p-4 bg-gray-900/50 border border-gray-800 rounded-2xl flex items-center justify-between group hover:border-red-500/30 transition-all">
-                      <div className="flex items-center gap-4"><div className="text-3xl">🎟️</div><div className="flex flex-col"><span className="text-xs font-bold text-white uppercase tracking-wider">Билет в Рейд</span><span className="text-[10px] text-gray-500 uppercase">Start Boss Raid</span></div></div>
-                      <button onClick={() => crystals >= 5 && (setCrystals(c => c - 5), setRaidTickets(t => t + 1))} disabled={crystals < 5} className="px-4 py-2 bg-red-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[10px] rounded-lg uppercase transition-all">Buy (5 💎)</button>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-4 px-1">Armory</h3>
-                  <div className="grid gap-3">
-                    {ARTIFACTS.map(art => {
-                      const isOwned = inventory.includes(art.id);
-                      return (
-                        <div key={art.id} className="p-4 bg-gray-900/50 border border-gray-800 rounded-2xl flex items-center justify-between hover:border-yellow-500/30 transition-all">
-                          <div className="flex items-center gap-4"><div className="text-2xl">{art.icon}</div><div className="flex flex-col"><span className="text-xs font-bold text-white uppercase tracking-wider">{art.name}</span><span className="text-[10px] text-gray-500 uppercase">{art.description}</span></div></div>
-                          <button onClick={() => !isOwned && crystals >= art.cost && (setCrystals(c => c - art.cost), setInventory(i => [...i, art.id]))} disabled={isOwned || crystals < art.cost} className={`px-4 py-2 font-bold text-[10px] rounded-lg uppercase ${isOwned ? "bg-emerald-500/10 text-emerald-500" : "bg-yellow-600 text-white disabled:bg-gray-800"}`}>{isOwned ? "Owned" : `Buy (${art.cost} 💎)`}</button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-                <div className="p-4 bg-black/40 border border-dashed border-gray-800 rounded-2xl text-center text-[10px] text-gray-600 font-bold">REFILL IN {Math.max(0, 23 - new Date().getHours())}H {60 - new Date().getMinutes()}M</div>
-              </div>
-              <div className="mt-8 flex gap-2">
-                <button onClick={() => setEnergy(5)} className="px-4 py-2 bg-gray-900/50 text-gray-600 text-[8px] font-bold rounded-lg uppercase tracking-widest border border-gray-800">Energy (Debug)</button>
-                <button onClick={() => setCrystals(prev => prev + 20)} className="px-4 py-2 bg-gray-900/50 text-gray-600 text-[8px] font-bold rounded-lg uppercase tracking-widest border border-gray-800">Crystals (Debug)</button>
-              </div>
-            </div>
-            )}
-          </div>
-        ) : (
-          /* Talents View */
-          <div className="grid gap-4 animate-in fade-in slide-in-from-right-4 duration-500">
-            <div className="flex justify-between items-center mb-2 px-1">
-              <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Skill Mastery</h3>
-              <div className="flex gap-2">{inventory.map(id => <span key={id} className="text-sm opacity-60">{ARTIFACTS.find(a => a.id === id)?.icon}</span>)}</div>
-            </div>
+             <div className="text-center py-12 px-8 bg-gray-900/20 border border-dashed border-gray-800 rounded-3xl">
+                <div className="text-4xl mb-4">🪫</div>
+                <h3 className="text-lg font-bold text-white mb-2">Out of Energy</h3>
+                <p className="text-sm text-gray-500 mb-6">You need to rest or visit the tavern to continue training.</p>
+                <button onClick={() => setCurrentView('tavern')} className="px-6 py-3 bg-yellow-600 text-white font-bold rounded-xl uppercase text-xs tracking-widest">Visit Tavern</button>
+             </div>
+          )}
+        </div>
+      ) : currentView === 'talents' ? (
+        <div className="w-full max-w-xl">
+          <ViewHeader title="Skill Mastery" onBack={() => setCurrentView('dashboard')} />
+          <div className="grid gap-4 animate-in slide-in-from-right-4 duration-500">
             {Object.entries(skills).map(([id, data]) => (
               <div key={id} className="bg-[#111] border border-gray-800 rounded-2xl p-6 relative overflow-hidden">
                 <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${CATEGORY_GRADIENTS[id]}`}></div>
@@ -477,9 +553,125 @@ export default function App() {
               </div>
             ))}
           </div>
-        )}
-      </main>
-      <footer className="mt-12 mb-4 text-[10px] text-gray-600 uppercase tracking-[0.2em]">Wave 7: Boss Raids • Build 0.7.0</footer>
+        </div>
+      ) : currentView === 'tavern' ? (
+        <div className="w-full max-w-xl">
+          <ViewHeader title="Oracle's Tavern" onBack={() => setCurrentView('dashboard')} />
+          <div className="relative animate-in zoom-in-95 duration-500 flex flex-col items-center py-12 px-8 bg-[#111] border border-gray-800 rounded-[2rem] overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent pointer-events-none"></div>
+            <div className="text-7xl mb-6">🍺</div>
+            <h2 className="text-2xl font-black text-white mb-2 uppercase tracking-tighter">Таверна "У Оракула"</h2>
+            <div className="w-full space-y-6 mt-8">
+              <div>
+                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-4 px-1">Consumables</h3>
+                <div className="grid gap-3">
+                  <div className="p-4 bg-gray-900/50 border border-gray-800 rounded-2xl flex items-center justify-between group hover:border-blue-500/30 transition-all">
+                    <div className="flex items-center gap-4"><div className="text-3xl">🧪</div><div className="flex flex-col"><span className="text-xs font-bold text-white uppercase tracking-wider">Зелье Энергии</span><span className="text-[10px] text-gray-500 uppercase">Full Energy</span></div></div>
+                    <button onClick={() => crystals >= 3 && (setCrystals(c => c - 3), setEnergy(5))} disabled={crystals < 3} className="px-4 py-2 bg-blue-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[10px] rounded-lg uppercase">Buy (3 💎)</button>
+                  </div>
+                  <div className="p-4 bg-gray-900/50 border border-gray-800 rounded-2xl flex items-center justify-between group hover:border-red-500/30 transition-all">
+                    <div className="flex items-center gap-4"><div className="text-3xl">🎟️</div><div className="flex flex-col"><span className="text-xs font-bold text-white uppercase tracking-wider">Билет в Рейд</span><span className="text-[10px] text-gray-500 uppercase">Start Boss Raid</span></div></div>
+                    <button onClick={() => crystals >= 5 && (setCrystals(c => c - 5), setRaidTickets(t => t + 1))} disabled={crystals < 5} className="px-4 py-2 bg-red-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[10px] rounded-lg uppercase">Buy (5 💎)</button>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-4 px-1">Armory</h3>
+                <div className="grid gap-3">
+                  {ARTIFACTS.map(art => {
+                    const isOwned = inventory.includes(art.id);
+                    return (
+                      <div key={art.id} className="p-4 bg-gray-900/50 border border-gray-800 rounded-2xl flex items-center justify-between hover:border-yellow-500/30 transition-all">
+                        <div className="flex items-center gap-4"><div className="text-2xl">{art.icon}</div><div className="flex flex-col"><span className="text-xs font-bold text-white uppercase tracking-wider">{art.name}</span><span className="text-[10px] text-gray-500 uppercase">{art.description}</span></div></div>
+                        <button onClick={() => !isOwned && crystals >= art.cost && (setCrystals(c => c - art.cost), setInventory(i => [...i, art.id]))} disabled={isOwned || crystals < art.cost} className={`px-4 py-2 font-bold text-[10px] rounded-lg uppercase ${isOwned ? "bg-emerald-500/10 text-emerald-500" : "bg-yellow-600 text-white disabled:bg-gray-800"}`}>{isOwned ? "Owned" : `Buy (${art.cost} 💎)`}</button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Archive View */
+        <div className="w-full max-w-xl">
+          <ViewHeader title="Knowledge Archive" onBack={() => setCurrentView('dashboard')} />
+          {selectedLog ? (
+            <div className="animate-in fade-in zoom-in-95 duration-500 bg-[#111] border border-gray-800 rounded-[2rem] p-8">
+              <button onClick={() => setSelectedLog(null)} className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-6">← Back to List</button>
+              <div className="flex items-center gap-4 mb-8">
+                <span className="text-4xl">{selectedLog.type === 'legendary' ? '💎' : '☠️'}</span>
+                <div>
+                  <h3 className="text-2xl font-black text-white uppercase tracking-tighter">{selectedLog.title}</h3>
+                  <span className="text-[10px] text-gray-500 uppercase font-mono">{new Date(selectedLog.date).toLocaleString()}</span>
+                </div>
+              </div>
+              
+              <div className="space-y-8">
+                {selectedLog.type === 'legendary' ? (
+                  <>
+                    <div>
+                      <span className="text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-2">The Question</span>
+                      <p className="text-white leading-relaxed">{selectedLog.details.question}</p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest block mb-2">Your Answer</span>
+                      <p className="text-gray-400 italic bg-black/40 p-4 rounded-xl border border-white/5">{selectedLog.details.userAnswer}</p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold text-yellow-500 uppercase tracking-widest block mb-2">Oracle Feedback</span>
+                      <p className="text-gray-400">{selectedLog.details.feedback}</p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {selectedLog.details.questions?.map((q, i) => (
+                      <div key={i} className="border-l-2 border-red-900/30 pl-6 mb-6">
+                        <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest block mb-1">Raid Q{i+1}</span>
+                        <p className="text-white text-sm mb-2">{q.question}</p>
+                        <p className="text-gray-500 text-xs italic">{selectedLog.details.answers?.[i]}</p>
+                      </div>
+                    ))}
+                    <div className="mt-8 p-6 bg-red-900/10 border border-red-900/30 rounded-2xl">
+                      <span className="text-[10px] font-bold text-red-400 uppercase tracking-widest block mb-2">Final Verdict ({selectedLog.score}%)</span>
+                      <p className="text-gray-300 italic">{selectedLog.details.feedback}</p>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="grid gap-3 animate-in slide-in-from-left-4 duration-500">
+              {archiveLogs.length === 0 ? (
+                <div className="text-center py-24 text-gray-600 font-black uppercase tracking-[0.3em] opacity-20">The Archive is Empty</div>
+              ) : (
+                archiveLogs.map(log => (
+                  <button 
+                    key={log.id} 
+                    onClick={() => setSelectedLog(log)}
+                    className="w-full p-6 bg-[#111] border border-gray-800 rounded-2xl flex items-center justify-between hover:border-gray-600 transition-all text-left"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="text-2xl">{log.type === 'legendary' ? '💎' : '☠️'}</span>
+                      <div>
+                        <span className="text-sm font-bold text-white block truncate max-w-[180px] md:max-w-xs">{log.title}</span>
+                        <span className="text-[8px] text-gray-500 uppercase font-mono">{new Date(log.date).toLocaleDateString()}</span>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-xs font-black text-gray-400">{log.score}%</span>
+                    </div>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Footer Meta */}
+      <footer className="mt-12 mb-4 text-[10px] text-gray-600 uppercase tracking-[0.2em]">Wave 8: Grand Hub • Build 0.8.0</footer>
+
       {showLevelUp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm animate-in fade-in">
           <div className="bg-[#111] border border-yellow-500/50 p-12 rounded-3xl text-center max-w-sm mx-4 animate-in zoom-in-95">
@@ -488,15 +680,6 @@ export default function App() {
           </div>
         </div>
       )}
-
-      {/* 
-        TESTING CHECKLIST (Wave 7):
-        1. Raid Ticket Purchase: Costs 5 crystals, increments raidTickets state.
-        2. Boss Raid Start: Deducts 1 ticket, selects 3 hard questions, switches to red theme.
-        3. Sequential Flow: Next Question button works, progress tracked (X of 3).
-        4. Final Judgement: All 3 QA pairs sent to Oracle for batch evaluation.
-        5. Rewards: Victory (80+) gives 100 EXP + 5 Crystals. Defeat gives 10 EXP.
-      */}
     </div>
   );
 }

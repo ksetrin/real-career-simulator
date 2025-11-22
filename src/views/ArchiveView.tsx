@@ -1,13 +1,13 @@
-import { useGameState } from '../shared/hooks/useGameState';
+import { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 
-export const ArchiveView = () => {
+export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
   const { 
     archiveLogs, 
     selectedLog, 
     setSelectedLog, 
     setCurrentView 
-  } = useGameState();
+  } = gameState;
 
   return (
     <div className="w-full max-w-xl">

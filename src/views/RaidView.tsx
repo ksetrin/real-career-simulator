@@ -1,6 +1,6 @@
-import { useGameState } from '../shared/hooks/useGameState';
+import { GameState } from '../shared/hooks/useGameState';
 
-export const RaidView = () => {
+export const RaidView = ({ gameState }: { gameState: GameState }) => {
   const { 
     raidState, 
     raidQuestions, 
@@ -10,7 +10,7 @@ export const RaidView = () => {
     submitRaidQuestion, 
     raidResult, 
     setRaidState 
-  } = useGameState();
+  } = gameState;
 
   if (raidState === 'inactive') return null;
 

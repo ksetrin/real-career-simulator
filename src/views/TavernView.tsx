@@ -1,8 +1,8 @@
-import { useGameState } from '../shared/hooks/useGameState';
+import { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { ARTIFACTS } from '../shared/constants';
 
-export const TavernView = () => {
+export const TavernView = ({ gameState }: { gameState: GameState }) => {
   const { 
     crystals, 
     inventory, 
@@ -11,7 +11,7 @@ export const TavernView = () => {
     setRaidTickets, 
     setInventory, 
     setCurrentView 
-  } = useGameState();
+  } = gameState;
 
   return (
     <div className="w-full max-w-xl">

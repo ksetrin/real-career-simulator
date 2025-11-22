@@ -1,7 +1,7 @@
-import { useGameState } from '../shared/hooks/useGameState';
+import { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 
-export const ArenaView = () => {
+export const ArenaView = ({ gameState }: { gameState: GameState }) => {
   const { 
     raidTickets, 
     energy, 
@@ -16,7 +16,7 @@ export const ArenaView = () => {
     startRaid, 
     setCurrentView,
     expInfo
-  } = useGameState();
+  } = gameState;
 
   return (
     <div className="w-full max-w-xl flex flex-col items-center">

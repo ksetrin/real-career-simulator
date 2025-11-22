@@ -1,9 +1,9 @@
-import { useGameState } from '../shared/hooks/useGameState';
+import { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { CATEGORY_LABELS, CATEGORY_GRADIENTS } from '../shared/constants';
 
-export const TalentsView = () => {
-  const { skills, setCurrentView } = useGameState();
+export const TalentsView = ({ gameState }: { gameState: GameState }) => {
+  const { skills, setCurrentView } = gameState;
 
   return (
     <div className="w-full max-w-xl">

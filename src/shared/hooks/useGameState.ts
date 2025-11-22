@@ -19,6 +19,8 @@ import {
 
 const allQuestions = questionsData as Question[];
 
+export type GameState = ReturnType<typeof useGameState>;
+
 export function useGameState() {
   // --- Navigation ---
   const [currentView, setCurrentView] = useState<ViewType>('dashboard');

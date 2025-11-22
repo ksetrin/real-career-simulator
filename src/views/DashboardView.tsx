@@ -1,13 +1,13 @@
-import { useGameState } from '../shared/hooks/useGameState';
+import { GameState } from '../shared/hooks/useGameState';
 
-export const DashboardView = () => {
+export const DashboardView = ({ gameState }: { gameState: GameState }) => {
   const { 
     energy, 
     streak, 
     raidTickets, 
     inventory, 
     setCurrentView 
-  } = useGameState();
+  } = gameState;
 
   const stats = [
     { label: 'Energy', value: `${energy}/5`, icon: '⚡️', color: 'text-cyan-400' },

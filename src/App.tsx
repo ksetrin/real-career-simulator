@@ -31,16 +31,18 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center bg-[#0a0a0a] text-gray-200 font-sans p-4">
+    <div className="min-h-screen w-full flex flex-col items-center bg-[#0a0a0a] text-gray-200 font-sans p-4 overflow-x-hidden">
       {/* Global Header */}
       <Header />
 
       {/* Main Content */}
-      {renderView()}
+      <main className="w-full flex flex-col items-center flex-1">
+        {renderView()}
+      </main>
 
       {/* Footer Meta */}
-      <footer className="mt-12 mb-4 text-[10px] text-gray-600 uppercase tracking-[0.2em]">
-        Wave 10: Modular Refactor (Phase 2) • Build 0.10.0
+      <footer className="mt-12 mb-4 text-[10px] text-gray-600 uppercase tracking-[0.2em] text-center">
+        Wave 11: Nomad Protocol • Build 0.11.0
       </footer>
 
       {/* Global Level Up Modal */}

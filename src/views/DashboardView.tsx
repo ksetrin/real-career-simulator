@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { GameState } from '../shared/hooks/useGameState';
+import { SettingsModal } from '../widgets/SettingsModal';
 
 export const DashboardView = ({ gameState }: { gameState: GameState }) => {
   const { 
@@ -6,8 +8,13 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
     streak, 
     raidTickets, 
     inventory, 
-    setCurrentView 
+    setCurrentView,
+    level,
+    exp,
+    crystals
   } = gameState;
+
+  const [showSettings, setShowSettings] = useState(false);
 
   const stats = [
     { label: 'Energy', value: `${energy}/5`, icon: '⚡️', color: 'text-cyan-400' },
@@ -56,11 +63,25 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
   ];
 
   return (
-    <div className="w-full max-w-2xl mt-12 animate-in fade-in duration-700">
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+    <div className="w-full max-w-2xl mt-4 md:mt-12 animate-in fade-in duration-700 px-2 md:px-0">
+      {/* Mobile-Friendly Header with Settings */}
+      <div className="flex justify-between items-center mb-8">
+         <div className="flex flex-col">
+            <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">Active Node</span>
+            <span className="text-xs font-mono text-cyan-400">IDD_USER_01</span>
+         </div>
+         <button 
+           onClick={() => setShowSettings(true)}
+           className="p-2 bg-gray-900/50 border border-gray-800 rounded-xl hover:bg-gray-800 transition-all text-lg"
+         >
+           ⚙️
+         </button>
+      </div>
+
+      {/* Stats Grid - Responsive: 2 cols on mobile, 4 on desktop */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-12">
         {stats.map(stat => (
-          <div key={stat.label} className="bg-gray-900/30 border border-gray-800 p-4 rounded-2xl">
+          <div key={stat.label} className="bg-gray-900/30 border border-gray-800 p-4 rounded-2xl flex flex-col justify-center">
             <span className="text-[8px] font-bold text-gray-600 uppercase tracking-widest block mb-1">{stat.label}</span>
             <div className="flex items-center gap-2">
               <span className="text-lg">{stat.icon}</span>
@@ -70,21 +91,23 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
         ))}
       </div>
 
-      {/* Navigation Grid (Workdesk) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Navigation Grid - Responsive: 1 col on mobile, 2 on desktop */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         {navItems.map(item => (
           <button 
             key={item.view}
             onClick={() => setCurrentView(item.view as any)}
-            className={`group relative bg-[#111] border border-gray-800 p-8 rounded-3xl text-left ${item.color} transition-all overflow-hidden`}
+            className={`group relative bg-[#111] border border-gray-800 p-6 md:p-8 rounded-3xl text-left ${item.color} transition-all overflow-hidden`}
           >
             <div className="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all">{item.icon}</div>
             <span className={`text-[10px] font-black ${item.textColor} uppercase tracking-widest block mb-2`}>{item.label}</span>
-            <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+            <h3 className="text-lg md:text-xl font-bold text-white mb-2">{item.title}</h3>
             <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
           </button>
         ))}
       </div>
+
+      <SettingsModal show={showSettings} onClose={() => setShowSettings(false)} />
     </div>
   );
 };

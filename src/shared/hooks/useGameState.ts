@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import questionsData from '../../data/questions.json';
-import { 
+import type { 
   Question, 
   Evaluation, 
   Skills, 

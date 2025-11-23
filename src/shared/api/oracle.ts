@@ -1,4 +1,4 @@
-import { Evaluation, Question } from '../types';
+import type { Evaluation, Question } from '../types';
 
 const ORACLE_URL = 'http://localhost:1234/v1/chat/completions';
 

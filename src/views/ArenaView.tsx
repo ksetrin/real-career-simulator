@@ -1,4 +1,5 @@
-import { GameState } from '../shared/hooks/useGameState';
+import { useRef, useEffect } from 'react';
+import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 
@@ -26,6 +27,14 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
       return prev + (needsSpace ? ' ' : '') + transcript;
     });
   });
+
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.scrollTop = textareaRef.current.scrollHeight;
+    }
+  }, [userAnswer]);
 
   return (
     <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
@@ -56,6 +65,7 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
               <div className="space-y-4 relative">
                 <div className="relative">
                   <textarea 
+                    ref={textareaRef}
                     value={userAnswer} 
                     onChange={(e) => setUserAnswer(e.target.value)} 
                     placeholder="Ваш ответ..." 

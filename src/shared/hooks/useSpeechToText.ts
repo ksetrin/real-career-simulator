@@ -2,9 +2,10 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 
 /**
  * Voice of the Oracle: Web Speech API Integration
- * 1. API Fallback: Checks for window.SpeechRecognition or window.webkitSpeechRecognition.
- * 2. Permissions: Handles mic permission denials and errors gracefully.
- * 3. Configuration: Defaults to 'ru-RU' as requested.
+ * 1. API Fallback: Checks for SpeechRecognition or webkitSpeechRecognition.
+ * 2. Chrome Fix: Flushes interim results on stop to prevent text loss.
+ * 3. Diagnostics: Detects silent microphones (wrong input device / OS block).
+ * 4. Infinite Listen: Auto-restarts on natural pauses until manually stopped.
  */
 
 export const useSpeechToText = (onTranscript: (text: string) => void) => {
@@ -12,57 +13,149 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
   const [error, setError] = useState<string | null>(null);
   
   const recognitionRef = useRef<any>(null);
-  const isSupported = !!(window.SpeechRecognition || (window as any).webkitSpeechRecognition);
-
+  const isSupported = typeof window !== 'undefined' && !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
+  
+  const onTranscriptRef = useRef(onTranscript);
   useEffect(() => {
-    if (!isSupported) return;
+    onTranscriptRef.current = onTranscript;
+  }, [onTranscript]);
 
-    const SpeechRecognition = window.SpeechRecognition || (window as any).webkitSpeechRecognition;
-    recognitionRef.current = new SpeechRecognition();
+  const interimTranscriptRef = useRef<string>('');
+  const soundDetectedRef = useRef<boolean>(false);
+  const isManuallyStoppedRef = useRef<boolean>(false);
+  const stopTimeoutRef = useRef<any>(null);
+
+  const flushInterim = useCallback(() => {
+    const text = interimTranscriptRef.current.trim();
+    if (text) {
+      onTranscriptRef.current(text);
+      interimTranscriptRef.current = '';
+    }
+  }, []);
+
+  const startListening = useCallback(() => {
+    if (!isSupported) {
+      setError('Голосовой ввод не поддерживается в этом браузере.');
+      return;
+    }
     
-    const recognition = recognitionRef.current;
-    recognition.continuous = false; // Stop after silence
+    if (stopTimeoutRef.current) {
+      clearTimeout(stopTimeoutRef.current);
+    }
+    
+    // Clean up previous instance
+    if (recognitionRef.current) {
+      try { recognitionRef.current.stop(); } catch(e) {}
+    }
+    
+    interimTranscriptRef.current = '';
+    soundDetectedRef.current = false;
+    isManuallyStoppedRef.current = false;
+    setError(null);
+    
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognitionRef.current = recognition;
+    
+    recognition.continuous = true;
     recognition.interimResults = true;
     recognition.lang = 'ru-RU';
 
+    recognition.onstart = () => {
+      setIsListening(true);
+      setError(null);
+    };
+
+    recognition.onsoundstart = () => {
+      soundDetectedRef.current = true;
+    };
+
     recognition.onresult = (event: any) => {
-      const currentTranscript = Array.from(event.results)
-        .map((result: any) => result[0])
-        .map((result: any) => result.transcript)
-        .join('');
+      let finalTranscript = '';
+      let interimTranscript = '';
       
-      // If it's the final result, we pass it to the callback
-      if (event.results[0].isFinal) {
-        onTranscript(currentTranscript);
+      for (let i = event.resultIndex; i < event.results.length; ++i) {
+        if (event.results[i].isFinal) {
+          finalTranscript += event.results[i][0].transcript;
+        } else {
+          interimTranscript += event.results[i][0].transcript;
+        }
+      }
+      
+      if (finalTranscript) {
+        onTranscriptRef.current(finalTranscript);
+        interimTranscriptRef.current = ''; 
+      } else if (interimTranscript) {
+        interimTranscriptRef.current = interimTranscript;
       }
     };
 
     recognition.onerror = (event: any) => {
-      console.error('Speech recognition error:', event.error);
-      setError(event.error);
-      setIsListening(false);
+      if (event.error === 'not-allowed') {
+        isManuallyStoppedRef.current = true;
+        setError('Доступ к микрофону запрещен. Проверьте разрешения в браузере и настройках macOS.');
+        setIsListening(false);
+      } else if (event.error === 'no-speech') {
+        // Это просто длинная пауза в речи. Игнорируем ошибку, onend сам перезапустит запись.
+      } else {
+        isManuallyStoppedRef.current = true;
+        setError(`Ошибка распознавания: ${event.error}`);
+        setIsListening(false);
+      }
     };
 
     recognition.onend = () => {
-      setIsListening(false);
+      flushInterim();
+      
+      if (!isManuallyStoppedRef.current) {
+        // Браузер отключил микрофон сам (из-за паузы). Мы принудительно запускаем его снова!
+        try {
+          recognition.start();
+        } catch (e) {
+          setIsListening(false);
+        }
+      } else {
+        // Пользователь нажал Стоп или произошла критическая ошибка
+        setIsListening(false);
+        if (!soundDetectedRef.current) {
+          // prev => prev || ... позволяет не перезаписывать уже существующую ошибку (например, not-allowed)
+          setError(prev => prev || 'Браузер не услышал звук. Проверьте, что выбран правильный микрофон (не виртуальный), и что macOS не блокирует звук.');
+        }
+      }
     };
-  }, [isSupported, onTranscript]);
 
-  const startListening = useCallback(() => {
-    if (!recognitionRef.current) return;
-    setError(null);
     try {
-      recognitionRef.current.start();
-      setIsListening(true);
+      recognition.start();
     } catch (err) {
-      console.error('Failed to start listening:', err);
+      setError('Не удалось запустить распознавание речи.');
+      setIsListening(false);
     }
-  }, []);
+  }, [isSupported, flushInterim]);
 
   const stopListening = useCallback(() => {
-    if (!recognitionRef.current) return;
-    recognitionRef.current.stop();
+    isManuallyStoppedRef.current = true;
     setIsListening(false);
+    
+    if (stopTimeoutRef.current) {
+      clearTimeout(stopTimeoutRef.current);
+    }
+    
+    // Даем микрофону 1 секунду доработать в фоновом режиме, чтобы успел
+    // прийти ответ от сервера Google с последними сказанными словами.
+    stopTimeoutRef.current = setTimeout(() => {
+      if (recognitionRef.current) {
+        try { recognitionRef.current.stop(); } catch (e) {}
+      }
+    }, 1000);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (recognitionRef.current) {
+        isManuallyStoppedRef.current = true;
+        try { recognitionRef.current.stop(); } catch (e) {}
+      }
+    };
   }, []);
 
   return {

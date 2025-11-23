@@ -1,4 +1,4 @@
-import { Artifact, Skills } from '../types';
+import type { Artifact, Skills } from '../types';
 
 export const ARTIFACTS: Artifact[] = [
   { id: 'ring_of_wisdom', name: 'Ring of Wisdom', description: '+10% Global EXP', cost: 10, multiplier: 1.1, type: 'global', icon: '💍' },

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GameState } from '../shared/hooks/useGameState';
+import type { GameState } from '../shared/hooks/useGameState';
 import { SettingsModal } from '../widgets/SettingsModal';
 
 export const DashboardView = ({ gameState }: { gameState: GameState }) => {
@@ -8,10 +8,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
     streak, 
     raidTickets, 
     inventory, 
-    setCurrentView,
-    level,
-    exp,
-    crystals
+    setCurrentView
   } = gameState;
 
   const [showSettings, setShowSettings] = useState(false);

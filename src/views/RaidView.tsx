@@ -1,4 +1,5 @@
-import { GameState } from '../shared/hooks/useGameState';
+import { useRef, useEffect } from 'react';
+import type { GameState } from '../shared/hooks/useGameState';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 
 export const RaidView = ({ gameState }: { gameState: GameState }) => {
@@ -20,6 +21,14 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
       return prev + (needsSpace ? ' ' : '') + transcript;
     });
   });
+
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.scrollTop = textareaRef.current.scrollHeight;
+    }
+  }, [raidUserAnswer]);
 
   if (raidState === 'inactive') return null;
 
@@ -45,6 +54,7 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
               
               <div className="relative mb-6">
                 <textarea
+                  ref={textareaRef}
                   value={raidUserAnswer}
                   onChange={(e) => setRaidUserAnswer(e.target.value)}
                   placeholder="Ваш ответ техлиду..."

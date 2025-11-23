@@ -1,4 +1,4 @@
-import { GameState } from '../shared/hooks/useGameState';
+import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { CATEGORY_LABELS, CATEGORY_GRADIENTS } from '../shared/constants';
 

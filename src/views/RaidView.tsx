@@ -1,4 +1,5 @@
 import { GameState } from '../shared/hooks/useGameState';
+import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 
 export const RaidView = ({ gameState }: { gameState: GameState }) => {
   const { 
@@ -11,6 +12,14 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
     raidResult, 
     setRaidState 
   } = gameState;
+
+  const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
+    // State Appending: Preserves typed part and adds verbal part with a leading space if needed
+    setRaidUserAnswer(prev => {
+      const needsSpace = prev.length > 0 && !prev.endsWith(' ');
+      return prev + (needsSpace ? ' ' : '') + transcript;
+    });
+  });
 
   if (raidState === 'inactive') return null;
 
@@ -26,19 +35,36 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
 
         {raidState === 'active' && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="bg-[#1a0505] border border-red-900/50 rounded-2xl p-6 md:p-8 shadow-[0_0_50px_rgba(220,38,38,0.1)]">
+            <div className="bg-[#1a0505] border border-red-900/50 rounded-2xl p-6 md:p-8 shadow-[0_0_50px_rgba(220,38,38,0.1)] relative">
               <span className="text-[10px] font-bold text-red-400 uppercase tracking-widest block mb-2">
                 {raidQuestions[raidCurrentIdx]?.topic}
               </span>
               <h2 className="text-lg md:text-xl font-medium leading-relaxed mb-6 text-white">
                 {raidQuestions[raidCurrentIdx]?.question}
               </h2>
-              <textarea
-                value={raidUserAnswer}
-                onChange={(e) => setRaidUserAnswer(e.target.value)}
-                placeholder="Ваш ответ техлиду..."
-                className="w-full h-40 md:h-48 bg-[#0a0000] border border-red-900/30 rounded-xl p-4 text-sm text-gray-300 focus:outline-none focus:border-red-600/50 transition-colors resize-none mb-6"
-              />
+              
+              <div className="relative mb-6">
+                <textarea
+                  value={raidUserAnswer}
+                  onChange={(e) => setRaidUserAnswer(e.target.value)}
+                  placeholder="Ваш ответ техлиду..."
+                  className="w-full h-40 md:h-48 bg-[#0a0000] border border-red-900/30 rounded-xl p-4 text-sm text-gray-300 focus:outline-none focus:border-red-600/50 transition-colors resize-none"
+                />
+                {isSupported && (
+                  <button
+                    onClick={isListening ? stopListening : startListening}
+                    className={`absolute bottom-4 right-4 p-3 rounded-full transition-all duration-300 ${
+                      isListening 
+                        ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.6)] animate-pulse' 
+                        : 'bg-gray-900 border border-red-900/20 text-red-900/50 hover:bg-red-900/10 hover:text-red-500'
+                    }`}
+                    title={isListening ? 'Stop Listening' : 'Voice Input'}
+                  >
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                  </button>
+                )}
+              </div>
+
               <button
                 onClick={submitRaidQuestion}
                 disabled={!raidUserAnswer.trim()}
@@ -46,6 +72,12 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
               >
                 {raidCurrentIdx < 2 ? 'Next Question' : 'Submit Raid'}
               </button>
+              
+              {sttError && (
+                <div className="mt-4 p-4 bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold rounded-xl">
+                  Voice Error: {sttError}
+                </div>
+              )}
             </div>
           </div>
         )}

@@ -1,5 +1,6 @@
 import { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 
 export const ArenaView = ({ gameState }: { gameState: GameState }) => {
   const { 
@@ -10,13 +11,21 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
     setUserAnswer, 
     isAnalyzing, 
     evaluation, 
-    error, 
+    error: oracleError, 
     handleEvaluate, 
     handleClaim, 
     startRaid, 
     setCurrentView,
     expInfo
   } = gameState;
+
+  const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
+    // State Appending: Preserves typed part and adds verbal part with a leading space if needed
+    setUserAnswer(prev => {
+      const needsSpace = prev.length > 0 && !prev.endsWith(' ');
+      return prev + (needsSpace ? ' ' : '') + transcript;
+    });
+  });
 
   return (
     <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
@@ -44,14 +53,36 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
             <h2 className="text-lg md:text-xl font-medium leading-relaxed mb-6 text-white">{currentQuestion?.question}</h2>
             
             {!evaluation ? (
-              <div className="space-y-4">
-                <textarea 
-                  value={userAnswer} 
-                  onChange={(e) => setUserAnswer(e.target.value)} 
-                  placeholder="Ваш ответ..." 
-                  disabled={isAnalyzing} 
-                  className="w-full h-32 md:h-40 bg-[#050505] border border-gray-800 rounded-xl p-4 text-sm text-gray-300 focus:outline-none focus:border-blue-500/50 transition-colors resize-none" 
-                />
+              <div className="space-y-4 relative">
+                <div className="relative">
+                  <textarea 
+                    value={userAnswer} 
+                    onChange={(e) => setUserAnswer(e.target.value)} 
+                    placeholder="Ваш ответ..." 
+                    disabled={isAnalyzing} 
+                    className="w-full h-32 md:h-40 bg-[#050505] border border-gray-800 rounded-xl p-4 text-sm text-gray-300 focus:outline-none focus:border-blue-500/50 transition-colors resize-none" 
+                  />
+                  {isSupported && (
+                    <button
+                      onClick={isListening ? stopListening : startListening}
+                      className={`absolute bottom-4 right-4 p-3 rounded-full transition-all duration-300 ${
+                        isListening 
+                          ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.6)] animate-pulse' 
+                          : 'bg-gray-800 text-gray-500 hover:bg-gray-700 hover:text-gray-300'
+                      }`}
+                      title={isListening ? 'Stop Listening' : 'Voice Input'}
+                    >
+                      {isListening ? (
+                        <span className="flex items-center justify-center">
+                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                        </span>
+                      ) : (
+                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                      )}
+                    </button>
+                  )}
+                </div>
+                
                 <button 
                   onClick={handleEvaluate} 
                   disabled={isAnalyzing || !userAnswer.trim()} 
@@ -59,6 +90,12 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
                 >
                   {isAnalyzing ? "Oracle is analyzing..." : "Submit to Oracle"}
                 </button>
+                
+                {(sttError || oracleError) && (
+                  <div className="mt-4 p-4 bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold rounded-xl animate-in fade-in">
+                    {sttError ? `STT Error: ${sttError}` : oracleError}
+                  </div>
+                )}
               </div>
             ) : (
               <div className="mt-4 p-4 md:p-6 bg-blue-500/5 border border-blue-500/20 rounded-xl">
@@ -87,12 +124,6 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
                 >
                   Claim EXP & Next
                 </button>
-              </div>
-            )}
-            
-            {error && (
-              <div className="mt-4 p-4 bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold rounded-xl">
-                {error}
               </div>
             )}
           </div>

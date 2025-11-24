@@ -56,6 +56,15 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
       icon: '🍺', 
       color: 'hover:border-yellow-500/50', 
       textColor: 'text-yellow-500' 
+    },
+    { 
+      view: 'career', 
+      label: 'Corporate', 
+      title: 'Career Map', 
+      desc: 'Interview at companies for permanent multipliers.', 
+      icon: '💼', 
+      color: 'hover:border-amber-500/50', 
+      textColor: 'text-amber-500' 
     }
   ];
 

@@ -1,6 +1,7 @@
 import { useRef, useEffect } from 'react';
 import type { GameState } from '../shared/hooks/useGameState';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
+import { COMPANIES } from '../shared/constants';
 
 export const RaidView = ({ gameState }: { gameState: GameState }) => {
   const { 
@@ -11,8 +12,11 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
     setRaidUserAnswer, 
     submitRaidQuestion, 
     raidResult, 
-    setRaidState 
+    setRaidState,
+    targetCompanyId
   } = gameState;
+
+  const targetCompany = targetCompanyId ? COMPANIES.find(c => c.id === targetCompanyId) : null;
 
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
     // State Appending: Preserves typed part and adds verbal part with a leading space if needed
@@ -101,10 +105,10 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
 
         {raidState === 'result' && raidResult && (
           <div className="animate-in zoom-in-95 duration-500">
-            <div className={`p-8 md:p-12 rounded-[2rem] border-2 text-center ${raidResult.score >= 80 ? 'bg-emerald-950/20 border-emerald-500/50 shadow-[0_0_60px_rgba(16,185,129,0.1)]' : 'bg-red-950/20 border-red-500/50 shadow-[0_0_60px_rgba(239,68,68,0.1)]'}`}>
-              <div className="text-6xl md:text-7xl mb-6">{raidResult.score >= 80 ? '👑' : '💀'}</div>
-              <h2 className={`text-3xl md:text-5xl font-black mb-2 uppercase tracking-tighter ${raidResult.score >= 80 ? 'text-emerald-400' : 'text-red-500'}`}>
-                {raidResult.score >= 80 ? 'VICTORY' : 'DEFEAT'}
+            <div className={`p-8 md:p-12 rounded-[2rem] border-2 text-center ${raidResult.score >= 80 ? (targetCompany ? 'bg-amber-950/20 border-amber-500/50 shadow-[0_0_60px_rgba(245,158,11,0.1)]' : 'bg-emerald-950/20 border-emerald-500/50 shadow-[0_0_60px_rgba(16,185,129,0.1)]') : 'bg-red-950/20 border-red-500/50 shadow-[0_0_60px_rgba(239,68,68,0.1)]'}`}>
+              <div className="text-6xl md:text-7xl mb-6">{raidResult.score >= 80 ? (targetCompany ? targetCompany.icon : '👑') : '💀'}</div>
+              <h2 className={`text-3xl md:text-5xl font-black mb-2 uppercase tracking-tighter ${raidResult.score >= 80 ? (targetCompany ? 'text-amber-400' : 'text-emerald-400') : 'text-red-500'}`}>
+                {raidResult.score >= 80 ? (targetCompany ? 'OFFER RECEIVED' : 'VICTORY') : 'DEFEAT'}
               </h2>
               <div className="text-2xl md:text-3xl font-mono mb-6 md:mb-8 opacity-60 italic">{raidResult.score}/100</div>
               <p className="text-gray-400 mb-8 md:mb-12 text-sm md:text-lg italic leading-relaxed">"{raidResult.feedback}"</p>

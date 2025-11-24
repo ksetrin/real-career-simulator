@@ -10,7 +10,8 @@ import type {
 } from '../types';
 import { 
   DEFAULT_SKILLS, 
-  ARTIFACTS 
+  ARTIFACTS,
+  COMPANIES
 } from '../constants';
 import { 
   evaluateWithOracle, 
@@ -63,6 +64,13 @@ export function useGameState() {
   });
   const [selectedLog, setSelectedLog] = useState<ArchiveEntry | null>(null);
 
+  // --- Career Mode (Offers) ---
+  const [offers, setOffers] = useState<string[]>(() => {
+    const saved = localStorage.getItem('iid_offers');
+    try { return saved ? JSON.parse(saved) : []; } catch { return []; }
+  });
+
+
   // --- Raid State ---
   const [raidState, setRaidState] = useState<RaidState>('inactive');
   const [raidQuestions, setRaidQuestions] = useState<Question[]>([]);
@@ -70,6 +78,7 @@ export function useGameState() {
   const [raidCurrentIdx, setRaidCurrentIdx] = useState(0);
   const [raidResult, setRaidResult] = useState<Evaluation | null>(null);
   const [raidUserAnswer, setRaidUserAnswer] = useState('');
+  const [targetCompanyId, setTargetCompanyId] = useState<string | null>(null);
 
   // --- Arena State ---
   const [userAnswer, setUserAnswer] = useState('');
@@ -109,7 +118,8 @@ export function useGameState() {
     localStorage.setItem('iid_inventory', JSON.stringify(inventory));
     localStorage.setItem('iid_raid_tickets', raidTickets.toString());
     localStorage.setItem('iid_archive', JSON.stringify(archiveLogs));
-  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs]);
+    localStorage.setItem('iid_offers', JSON.stringify(offers));
+  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers]);
 
   // --- Helpers ---
   const calculateExpInfo = () => {
@@ -126,6 +136,14 @@ export function useGameState() {
         else if (art.type === 'specific' && art.targetCategory === curQ.category) multiplier *= art.multiplier;
       }
     });
+
+    offers.forEach(offerId => {
+      const company = COMPANIES.find(c => c.id === offerId);
+      if (company) {
+        multiplier *= company.offerMultiplier;
+      }
+    });
+
     const finalExp = Math.round(baseExp * multiplier);
     return { baseExp, multiplier, finalExp };
   };
@@ -216,8 +234,27 @@ export function useGameState() {
     setRaidAnswers([]);
     setRaidCurrentIdx(0);
     setRaidUserAnswer('');
+    setTargetCompanyId(null);
     setRaidState('active');
     setRaidTickets(prev => prev - 1);
+  };
+
+  const startCompanyRaid = (companyId: string) => {
+    const company = COMPANIES.find(c => c.id === companyId);
+    if (!company || crystals < company.cost) return;
+
+    const companyQs = allQuestions
+      .filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1)
+      .sort(() => 0.5 - Math.random())
+      .slice(0, company.questionsCount);
+
+    setRaidQuestions(companyQs.length > 0 ? companyQs : allQuestions.slice(0, company.questionsCount));
+    setRaidAnswers([]);
+    setRaidCurrentIdx(0);
+    setRaidUserAnswer('');
+    setTargetCompanyId(companyId);
+    setRaidState('active');
+    setCrystals(prev => prev - company.cost);
   };
 
   const submitRaidQuestion = async () => {
@@ -239,7 +276,7 @@ export function useGameState() {
           id: crypto.randomUUID(),
           date: new Date().toISOString(),
           type: 'raid',
-          title: 'Boss Raid Result',
+          title: targetCompanyId ? `Company Interview Result` : 'Boss Raid Result',
           score: result.score,
           details: {
             questions: raidQuestions,
@@ -251,6 +288,10 @@ export function useGameState() {
 
         // Raid Loot
         if (result.score >= 80) {
+          if (targetCompanyId && !offers.includes(targetCompanyId)) {
+            setOffers(prev => [...prev, targetCompanyId]);
+          }
+
           const newGlobalExp = exp + 100;
           if (newGlobalExp >= 100) { 
             setExp(newGlobalExp - 100); 
@@ -304,11 +345,14 @@ export function useGameState() {
     // Computed
     currentQuestion: availableQuestions[currentIdx] || availableQuestions[0],
     expInfo: calculateExpInfo(),
+    offers,
+    targetCompanyId,
     
     // Actions
     handleEvaluate,
     handleClaim,
     startRaid,
+    startCompanyRaid,
     submitRaidQuestion,
     setCrystals,
     setEnergy,

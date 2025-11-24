@@ -46,5 +46,16 @@ export interface ArchiveEntry {
   };
 }
 
+export interface Company {
+  id: string;
+  name: string;
+  cost: number;
+  difficulty: number;
+  questionsCount: number;
+  offerMultiplier: number;
+  icon: string;
+  description: string;
+}
+
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
-export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern';
+export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career';

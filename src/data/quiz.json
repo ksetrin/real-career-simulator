@@ -1,0 +1,50 @@
+[
+  {
+    "id": "q1",
+    "category": "react",
+    "question": "Какие из этих хуков встроены в React? (выберите все подходящие)",
+    "options": [
+      { "id": "o1", "text": "useState", "isCorrect": true },
+      { "id": "o2", "text": "useFetch", "isCorrect": false },
+      { "id": "o3", "text": "useContext", "isCorrect": true },
+      { "id": "o4", "text": "useRouter", "isCorrect": false }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "q2",
+    "category": "javascript",
+    "question": "Какой метод массива мутирует исходный массив?",
+    "options": [
+      { "id": "o1", "text": "map", "isCorrect": false },
+      { "id": "o2", "text": "filter", "isCorrect": false },
+      { "id": "o3", "text": "sort", "isCorrect": true },
+      { "id": "o4", "text": "reduce", "isCorrect": false }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "q3",
+    "category": "javascript",
+    "question": "Как проверить, является ли переменная массивом в JavaScript?",
+    "options": [
+      { "id": "o1", "text": "typeof arr === 'array'", "isCorrect": false },
+      { "id": "o2", "text": "Array.isArray(arr)", "isCorrect": true },
+      { "id": "o3", "text": "arr instanceof Array", "isCorrect": true },
+      { "id": "o4", "text": "arr.isArray()", "isCorrect": false }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "q4",
+    "category": "web_basics",
+    "question": "Какой HTTP метод используется для создания новой сущности по стандарту REST?",
+    "options": [
+      { "id": "o1", "text": "GET", "isCorrect": false },
+      { "id": "o2", "text": "PUT", "isCorrect": false },
+      { "id": "o3", "text": "POST", "isCorrect": true },
+      { "id": "o4", "text": "DELETE", "isCorrect": false }
+    ],
+    "multiSelect": false
+  }
+]

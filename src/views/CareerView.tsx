@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { COMPANIES } from '../shared/constants';
@@ -14,7 +13,6 @@ export const CareerView = ({ gameState }: { gameState: GameState }) => {
     <div className="w-full max-w-4xl mt-4 md:mt-8 animate-in fade-in duration-700 px-2 md:px-0">
       <ViewHeader 
         title="Career Map" 
-        subtitle="Apply to companies for permanent multipliers" 
         onBack={() => gameState.setCurrentView('dashboard')} 
       />
 

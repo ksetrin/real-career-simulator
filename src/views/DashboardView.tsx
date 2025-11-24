@@ -65,6 +65,15 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
       icon: '💼', 
       color: 'hover:border-amber-500/50', 
       textColor: 'text-amber-500' 
+    },
+    { 
+      view: 'training', 
+      label: 'Grind', 
+      title: 'Training Grounds', 
+      desc: 'Fast-paced multiple choice tests without the Oracle.', 
+      icon: '📚', 
+      color: 'hover:border-rose-500/50', 
+      textColor: 'text-rose-500' 
     }
   ];
 

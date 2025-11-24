@@ -8,6 +8,7 @@ import { TavernView } from './views/TavernView';
 import { ArchiveView } from './views/ArchiveView';
 import { RaidView } from './views/RaidView';
 import { CareerView } from './views/CareerView';
+import { TrainingView } from './views/TrainingView';
 
 export default function App() {
   const gameState = useGameState();
@@ -27,6 +28,7 @@ export default function App() {
       case 'talents':   return <TalentsView gameState={gameState} />;
       case 'tavern':    return <TavernView gameState={gameState} />;
       case 'career':    return <CareerView gameState={gameState} />;
+      case 'training':  return <TrainingView gameState={gameState} />;
       case 'archive':   return <ArchiveView gameState={gameState} />;
       default:          return <DashboardView gameState={gameState} />;
     }

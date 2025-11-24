@@ -223,6 +223,33 @@ export function useGameState() {
     setCurrentIdx(prev => (prev + 1) % availableQuestions.length);
   };
 
+  const handleTrainingClaim = (isCorrect: boolean, category: string) => {
+    if (energy === 0) return;
+
+    if (isCorrect) {
+      // Global EXP/Level
+      const newGlobalExp = exp + 5;
+      if (newGlobalExp >= 100) { 
+        setExp(newGlobalExp - 100); 
+        setLevel(prev => prev + 1); 
+        setShowLevelUp(true); 
+      } else { 
+        setExp(newGlobalExp); 
+      }
+
+      // Skills
+      setSkills(prev => {
+        const s = prev[category] || { level: 1, exp: 0 };
+        let nExp = s.exp + 5;
+        let nLvl = s.level;
+        if (nExp >= 100) { nLvl += 1; nExp -= 100; }
+        return { ...prev, [category]: { level: nLvl, exp: nExp } };
+      });
+    }
+
+    setEnergy(prev => Math.max(0, prev - 1));
+  };
+
   const startRaid = () => {
     if (raidTickets <= 0) return;
     const hardQs = allQuestions
@@ -351,6 +378,7 @@ export function useGameState() {
     // Actions
     handleEvaluate,
     handleClaim,
+    handleTrainingClaim,
     startRaid,
     startCompanyRaid,
     submitRaidQuestion,

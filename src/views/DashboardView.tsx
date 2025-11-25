@@ -122,7 +122,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
         ))}
       </div>
 
-      <SettingsModal show={showSettings} onClose={() => setShowSettings(false)} />
+      <SettingsModal show={showSettings} onClose={() => setShowSettings(false)} gameState={gameState} />
     </div>
   );
 };

@@ -26,6 +26,9 @@ export function useGameState() {
   // --- Navigation ---
   const [currentView, setCurrentView] = useState<ViewType>('dashboard');
 
+  // --- Oracle Settings ---
+  const [oracleUrl, setOracleUrl] = useState(() => localStorage.getItem('iid_oracle_url') || 'http://localhost:1234/v1/chat/completions');
+
   // --- Global State ---
   const [exp, setExp] = useState(() => parseInt(localStorage.getItem('iid_exp') || '0', 10));
   const [level, setLevel] = useState(() => parseInt(localStorage.getItem('iid_level') || '1', 10));
@@ -119,7 +122,8 @@ export function useGameState() {
     localStorage.setItem('iid_raid_tickets', raidTickets.toString());
     localStorage.setItem('iid_archive', JSON.stringify(archiveLogs));
     localStorage.setItem('iid_offers', JSON.stringify(offers));
-  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers]);
+    localStorage.setItem('iid_oracle_url', oracleUrl);
+  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, oracleUrl]);
 
   // --- Helpers ---
   const calculateExpInfo = () => {
@@ -161,7 +165,8 @@ export function useGameState() {
       const result = await evaluateWithOracle(
         currentQuestion.question,
         currentQuestion.answer,
-        userAnswer
+        userAnswer,
+        oracleUrl
       );
       setEvaluation(result);
     } catch (err) {
@@ -294,7 +299,7 @@ export function useGameState() {
     } else {
       setRaidState('evaluating');
       try {
-        const result = await evaluateRaidWithOracle(raidQuestions, newAnswers);
+        const result = await evaluateRaidWithOracle(raidQuestions, newAnswers, oracleUrl);
         setRaidResult(result);
         setRaidState('result');
         
@@ -368,6 +373,8 @@ export function useGameState() {
     setShowLevelUp,
     availableQuestions,
     currentIdx,
+    oracleUrl,
+    setOracleUrl,
     
     // Computed
     currentQuestion: availableQuestions[currentIdx] || availableQuestions[0],

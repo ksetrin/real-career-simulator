@@ -5,9 +5,10 @@ const ORACLE_URL = 'http://localhost:1234/v1/chat/completions';
 export const evaluateWithOracle = async (
   question: string,
   correctAnswer: string,
-  userAnswer: string
+  userAnswer: string,
+  oracleUrl: string = ORACLE_URL
 ): Promise<Evaluation> => {
-  const response = await fetch(ORACLE_URL, {
+  const response = await fetch(oracleUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -35,11 +36,12 @@ export const evaluateWithOracle = async (
 
 export const evaluateRaidWithOracle = async (
   questions: Question[],
-  answers: string[]
+  answers: string[],
+  oracleUrl: string = ORACLE_URL
 ): Promise<Evaluation> => {
   const batchPrompt = questions.map((q, i) => `Q${i+1}: ${q.question}\nAns${i+1}: ${answers[i]}`).join('\n\n');
   
-  const response = await fetch(ORACLE_URL, {
+  const response = await fetch(oracleUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

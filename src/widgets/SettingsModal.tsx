@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { exportSave, importSave } from '../shared/utils/saveManager';
+import type { GameState } from '../shared/hooks/useGameState';
 
 interface SettingsModalProps {
   show: boolean;
   onClose: () => void;
+  gameState: GameState;
 }
 
-export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
+export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) => {
   const [importString, setImportString] = useState('');
   const [copyStatus, setCopyStatus] = useState('Copy to Clipboard');
   
@@ -70,6 +72,21 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
             >
               🚀 Import & Overwrite Save
             </button>
+          </div>
+
+          {/* Oracle Section */}
+          <div className="pt-4 border-t border-gray-800">
+            <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest block mb-3 px-1">📡 Oracle Connection</label>
+            <input 
+              type="text"
+              value={gameState.oracleUrl}
+              onChange={(e) => gameState.setOracleUrl(e.target.value)}
+              placeholder="http://localhost:1234/v1/chat/completions"
+              className="w-full bg-black border border-gray-800 rounded-2xl p-4 text-sm font-mono text-white focus:outline-none focus:border-blue-500/50 transition-all"
+            />
+            <p className="mt-2 text-[10px] text-gray-500 px-1">
+              Enter your Ngrok or local LM Studio endpoint URL.
+            </p>
           </div>
         </div>
 

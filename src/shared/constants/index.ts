@@ -1,4 +1,13 @@
-import type { Artifact, Skills, Company } from '../types';export const ARTIFACTS: Artifact[] = [
+import type { Artifact, Skills, Company, LLMProvider } from '../types';
+
+export const PROVIDERS: LLMProvider[] = [
+  { id: 'groq', name: 'Groq', baseUrl: 'https://api.groq.com/openai/v1/chat/completions', defaultModel: 'llama3-8b-8192', requiresKey: true },
+  { id: 'deepseek', name: 'DeepSeek', baseUrl: 'https://api.deepseek.com/v1/chat/completions', defaultModel: 'deepseek-chat', requiresKey: true },
+  { id: 'openai', name: 'OpenAI', baseUrl: 'https://api.openai.com/v1/chat/completions', defaultModel: 'gpt-4o-mini', requiresKey: true },
+  { id: 'local', name: 'Local (LM Studio)', baseUrl: 'http://localhost:1234/v1/chat/completions', defaultModel: 'local-model', requiresKey: false },
+];
+
+export const ARTIFACTS: Artifact[] = [
   { id: 'ring_of_wisdom', name: 'Ring of Wisdom', description: '+10% Global EXP', cost: 10, multiplier: 1.1, type: 'global', icon: '💍' },
   { id: 'js_scroll', name: 'Scroll of JS', description: '+20% JS EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'javascript', icon: '📜' },
   { id: 'react_crown', name: 'Crown of React', description: '+20% React EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'react', icon: '👑' }

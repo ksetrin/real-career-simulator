@@ -73,3 +73,11 @@ export interface QuizQuestion {
 
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
 export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training';
+
+export interface LLMProvider {
+  id: string;
+  name: string;
+  baseUrl: string;
+  defaultModel: string;
+  requiresKey: boolean;
+}

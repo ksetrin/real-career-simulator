@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import questionsData from '../../data/questions.json';
 import type { 
   Question, 
@@ -11,7 +11,8 @@ import type {
 import { 
   DEFAULT_SKILLS, 
   ARTIFACTS,
-  COMPANIES
+  COMPANIES,
+  PROVIDERS
 } from '../constants';
 import { 
   evaluateWithOracle, 
@@ -26,8 +27,16 @@ export function useGameState() {
   // --- Navigation ---
   const [currentView, setCurrentView] = useState<ViewType>('dashboard');
 
-  // --- Oracle Settings ---
-  const [oracleUrl, setOracleUrl] = useState(() => localStorage.getItem('iid_oracle_url') || 'http://localhost:1234/v1/chat/completions');
+  // --- Provider State ---
+  const [providerKeys, setProviderKeysState] = useState<Record<string, string>>(() => {
+    const saved = localStorage.getItem('iid_provider_keys');
+    try { return saved ? JSON.parse(saved) : {}; } catch { return {}; }
+  });
+
+  const [activeProviders, setActiveProviders] = useState<string[]>(() => {
+    const saved = localStorage.getItem('iid_active_providers');
+    try { return saved ? JSON.parse(saved) : ['local']; } catch { return ['local']; }
+  });
 
   // --- Global State ---
   const [exp, setExp] = useState(() => parseInt(localStorage.getItem('iid_exp') || '0', 10));
@@ -72,7 +81,6 @@ export function useGameState() {
     const saved = localStorage.getItem('iid_offers');
     try { return saved ? JSON.parse(saved) : []; } catch { return []; }
   });
-
 
   // --- Raid State ---
   const [raidState, setRaidState] = useState<RaidState>('inactive');
@@ -122,8 +130,14 @@ export function useGameState() {
     localStorage.setItem('iid_raid_tickets', raidTickets.toString());
     localStorage.setItem('iid_archive', JSON.stringify(archiveLogs));
     localStorage.setItem('iid_offers', JSON.stringify(offers));
-    localStorage.setItem('iid_oracle_url', oracleUrl);
-  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, oracleUrl]);
+    localStorage.setItem('iid_provider_keys', JSON.stringify(providerKeys));
+    localStorage.setItem('iid_active_providers', JSON.stringify(activeProviders));
+  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders]);
+
+  // --- Provider Mutators ---
+  const setProviderKey = useCallback((providerId: string, key: string) => {
+    setProviderKeysState(prev => ({ ...prev, [providerId]: key }));
+  }, []);
 
   // --- Helpers ---
   const calculateExpInfo = () => {
@@ -166,11 +180,13 @@ export function useGameState() {
         currentQuestion.question,
         currentQuestion.answer,
         userAnswer,
-        oracleUrl
+        activeProviders,
+        providerKeys,
+        PROVIDERS
       );
       setEvaluation(result);
     } catch (err) {
-      setError('Oracle is offline. Is LM Studio running on port 1234?');
+      setError('All Oracle connections failed. Configure a provider in Settings.');
     } finally {
       setIsAnalyzing(false);
     }
@@ -294,12 +310,18 @@ export function useGameState() {
     setRaidAnswers(newAnswers);
     setRaidUserAnswer('');
     
-    if (raidCurrentIdx < 2) {
+    if (raidCurrentIdx < raidQuestions.length - 1) {
       setRaidCurrentIdx(prev => prev + 1);
     } else {
       setRaidState('evaluating');
       try {
-        const result = await evaluateRaidWithOracle(raidQuestions, newAnswers, oracleUrl);
+        const result = await evaluateRaidWithOracle(
+          raidQuestions,
+          newAnswers,
+          activeProviders,
+          providerKeys,
+          PROVIDERS
+        );
         setRaidResult(result);
         setRaidState('result');
         
@@ -321,7 +343,7 @@ export function useGameState() {
         // Raid Loot
         if (result.score >= 80) {
           if (targetCompanyId && !offers.includes(targetCompanyId)) {
-            setOffers(prev => [...prev, targetCompanyId]);
+            setOffers(prev => [...prev, targetCompanyId!]);
           }
 
           const newGlobalExp = exp + 100;
@@ -336,7 +358,7 @@ export function useGameState() {
           setExp(prev => (prev + 10) % 100);
         }
       } catch (err) {
-        setError('Raid Oracle failure.');
+        setError('All Oracle connections failed.');
         setRaidState('inactive');
       }
     }
@@ -373,8 +395,12 @@ export function useGameState() {
     setShowLevelUp,
     availableQuestions,
     currentIdx,
-    oracleUrl,
-    setOracleUrl,
+
+    // Provider State & Mutators
+    providerKeys,
+    activeProviders,
+    setActiveProviders,
+    setProviderKey,
     
     // Computed
     currentQuestion: availableQuestions[currentIdx] || availableQuestions[0],

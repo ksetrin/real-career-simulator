@@ -6,13 +6,13 @@ import type {
   Skills, 
   ArchiveEntry, 
   RaidState, 
-  ViewType 
+  ViewType,
+  LLMProvider
 } from '../types';
 import { 
   DEFAULT_SKILLS, 
   ARTIFACTS,
-  COMPANIES,
-  PROVIDERS
+  COMPANIES
 } from '../constants';
 import { 
   evaluateWithOracle, 
@@ -28,6 +28,21 @@ export function useGameState() {
   const [currentView, setCurrentView] = useState<ViewType>('dashboard');
 
   // --- Provider State ---
+  const [providers, setProviders] = useState<LLMProvider[]>(() => {
+    const saved = localStorage.getItem('iid_dynamic_providers');
+    try {
+      const parsed = saved ? JSON.parse(saved) : null;
+      if (parsed && Array.isArray(parsed) && parsed.length > 0) return parsed;
+    } catch {}
+    return [{ 
+      id: 'groq', 
+      name: 'Groq', 
+      baseUrl: 'https://api.groq.com/openai/v1/chat/completions', 
+      defaultModel: 'qwen/qwen3-32b', 
+      requiresKey: true 
+    }];
+  });
+
   const [providerKeys, setProviderKeysState] = useState<Record<string, string>>(() => {
     const saved = localStorage.getItem('iid_provider_keys');
     try { return saved ? JSON.parse(saved) : {}; } catch { return {}; }
@@ -35,7 +50,7 @@ export function useGameState() {
 
   const [activeProviders, setActiveProviders] = useState<string[]>(() => {
     const saved = localStorage.getItem('iid_active_providers');
-    try { return saved ? JSON.parse(saved) : ['local']; } catch { return ['local']; }
+    try { return saved ? JSON.parse(saved) : ['groq']; } catch { return ['groq']; }
   });
 
   // --- Global State ---
@@ -132,11 +147,26 @@ export function useGameState() {
     localStorage.setItem('iid_offers', JSON.stringify(offers));
     localStorage.setItem('iid_provider_keys', JSON.stringify(providerKeys));
     localStorage.setItem('iid_active_providers', JSON.stringify(activeProviders));
-  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders]);
+    localStorage.setItem('iid_dynamic_providers', JSON.stringify(providers));
+  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders, providers]);
 
   // --- Provider Mutators ---
   const setProviderKey = useCallback((providerId: string, key: string) => {
     setProviderKeysState(prev => ({ ...prev, [providerId]: key }));
+  }, []);
+
+  const addProvider = useCallback((provider: LLMProvider) => {
+    const id = crypto.randomUUID();
+    setProviders(prev => [...prev, { ...provider, id }]);
+  }, []);
+
+  const updateProvider = useCallback((id: string, updatedFields: Partial<LLMProvider>) => {
+    setProviders(prev => prev.map(p => p.id === id ? { ...p, ...updatedFields } : p));
+  }, []);
+
+  const deleteProvider = useCallback((id: string) => {
+    setProviders(prev => prev.filter(p => p.id !== id));
+    setActiveProviders(prev => prev.filter(pId => pId !== id));
   }, []);
 
   // --- Helpers ---
@@ -182,7 +212,7 @@ export function useGameState() {
         userAnswer,
         activeProviders,
         providerKeys,
-        PROVIDERS
+        providers
       );
       setEvaluation(result);
     } catch (err) {
@@ -320,7 +350,7 @@ export function useGameState() {
           newAnswers,
           activeProviders,
           providerKeys,
-          PROVIDERS
+          providers
         );
         setRaidResult(result);
         setRaidState('result');
@@ -397,10 +427,14 @@ export function useGameState() {
     currentIdx,
 
     // Provider State & Mutators
+    providers,
     providerKeys,
     activeProviders,
     setActiveProviders,
     setProviderKey,
+    addProvider,
+    updateProvider,
+    deleteProvider,
     
     // Computed
     currentQuestion: availableQuestions[currentIdx] || availableQuestions[0],

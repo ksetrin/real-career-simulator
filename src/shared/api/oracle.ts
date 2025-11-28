@@ -1,4 +1,5 @@
 import type { Evaluation, Question, LLMProvider } from '../types';
+import { extractJSONFromLLMResponse } from './parser';
 
 const SYSTEM_PROMPT_ARENA =
   'Ты — строгий технический интервьюер. Кандидат отвечает голосом через Speech-to-Text. ' +
@@ -23,8 +24,7 @@ function buildHeaders(provider: LLMProvider, providerKeys: Record<string, string
 }
 
 function parseOracleResponse(content: string): Evaluation {
-  const cleanJson = content.replace(/```json|```/g, '').trim();
-  return JSON.parse(cleanJson);
+  return extractJSONFromLLMResponse(content);
 }
 
 export const evaluateWithOracle = async (

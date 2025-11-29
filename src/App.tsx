@@ -9,7 +9,8 @@ import { ArchiveView } from './views/ArchiveView';
 import { RaidView } from './views/RaidView';
 import { CareerView } from './views/CareerView';
 import { TrainingView } from './views/TrainingView';
-
+import { MainframeView } from './views/MainframeView';
+import { NetworkMonitor } from './widgets/NetworkMonitor';
 export default function App() {
   const gameState = useGameState();
 
@@ -29,6 +30,7 @@ export default function App() {
       case 'tavern':    return <TavernView gameState={gameState} />;
       case 'career':    return <CareerView gameState={gameState} />;
       case 'training':  return <TrainingView gameState={gameState} />;
+      case 'mainframe': return <MainframeView state={gameState} />;
       case 'archive':   return <ArchiveView gameState={gameState} />;
       default:          return <DashboardView gameState={gameState} />;
     }
@@ -38,7 +40,9 @@ export default function App() {
     <div className="min-h-screen w-full flex flex-col items-center bg-[#0a0a0a] text-gray-200 font-sans p-4 overflow-x-hidden">
       {/* Global Header */}
       <Header />
-
+      <div style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 50 }}>
+        <NetworkMonitor />
+      </div>
       {/* Main Content */}
       <main className="w-full flex flex-col items-center flex-1">
         {renderView()}

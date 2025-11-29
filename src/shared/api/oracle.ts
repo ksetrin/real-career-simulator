@@ -35,11 +35,13 @@ export const evaluateWithOracle = async (
   providerKeys: Record<string, string>,
   providers: LLMProvider[]
 ): Promise<Evaluation> => {
-  for (const providerId of activeProviders) {
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
     const provider = providers.find(p => p.id === providerId);
     if (!provider) continue;
 
     try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
       const response = await fetch(provider.baseUrl, {
         method: 'POST',
         headers: buildHeaders(provider, providerKeys),
@@ -55,13 +57,24 @@ export const evaluateWithOracle = async (
 
       if (!response.ok) {
         console.warn(`[Oracle] Provider "${provider.name}" failed — HTTP ${response.status}. Trying next...`);
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
         continue;
       }
 
       const data = await response.json();
-      return parseOracleResponse(data.choices[0].message.content);
+      const content = data.choices[0].message.content;
+      const rawTokens = data.usage?.total_tokens || Math.floor(content.length / 4);
+      const evaluation = parseOracleResponse(content);
+      
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return { ...evaluation, providerId: provider.id, tokens: rawTokens };
     } catch (err) {
       console.warn(`[Oracle] Provider "${provider.name}" threw an error:`, err, '— Trying next...');
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
     }
   }
 
@@ -79,11 +92,13 @@ export const evaluateRaidWithOracle = async (
     .map((q, i) => `Q${i + 1}: ${q.question}\nAns${i + 1}: ${answers[i]}`)
     .join('\n\n');
 
-  for (const providerId of activeProviders) {
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
     const provider = providers.find(p => p.id === providerId);
     if (!provider) continue;
 
     try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
       const response = await fetch(provider.baseUrl, {
         method: 'POST',
         headers: buildHeaders(provider, providerKeys),
@@ -99,13 +114,24 @@ export const evaluateRaidWithOracle = async (
 
       if (!response.ok) {
         console.warn(`[Oracle] Provider "${provider.name}" failed — HTTP ${response.status}. Trying next...`);
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
         continue;
       }
 
       const data = await response.json();
-      return parseOracleResponse(data.choices[0].message.content);
+      const content = data.choices[0].message.content;
+      const rawTokens = data.usage?.total_tokens || Math.floor(content.length / 4);
+      const evaluation = parseOracleResponse(content);
+      
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return { ...evaluation, providerId: provider.id, tokens: rawTokens };
     } catch (err) {
       console.warn(`[Oracle] Provider "${provider.name}" threw an error:`, err, '— Trying next...');
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
     }
   }
 

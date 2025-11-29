@@ -10,6 +10,8 @@ export interface Question {
 export interface Evaluation {
   score: number;
   feedback: string;
+  providerId?: string;
+  tokens?: number;
 }
 
 export interface SkillData {
@@ -72,7 +74,14 @@ export interface QuizQuestion {
 }
 
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
-export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training';
+export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe';
+
+export interface TelemetryState {
+  totalEffectiveTokens: number;
+  providerTokens: Record<string, number>;
+  milestones: string[];
+  affinities: string[];
+}
 
 export interface LLMProvider {
   id: string;

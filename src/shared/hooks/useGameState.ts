@@ -7,7 +7,8 @@ import type {
   ArchiveEntry, 
   RaidState, 
   ViewType,
-  LLMProvider
+  LLMProvider,
+  TelemetryState
 } from '../types';
 import { 
   DEFAULT_SKILLS, 
@@ -106,6 +107,21 @@ export function useGameState() {
   const [raidUserAnswer, setRaidUserAnswer] = useState('');
   const [targetCompanyId, setTargetCompanyId] = useState<string | null>(null);
 
+  // --- Telemetry ---
+  const [telemetry, setTelemetry] = useState<TelemetryState>(() => {
+    const saved = localStorage.getItem('iid_telemetry');
+    try {
+      const parsed = saved ? JSON.parse(saved) : null;
+      if (parsed) return parsed;
+    } catch {}
+    return {
+      totalEffectiveTokens: 0,
+      providerTokens: {},
+      milestones: [],
+      affinities: []
+    };
+  });
+
   // --- Arena State ---
   const [userAnswer, setUserAnswer] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -148,7 +164,8 @@ export function useGameState() {
     localStorage.setItem('iid_provider_keys', JSON.stringify(providerKeys));
     localStorage.setItem('iid_active_providers', JSON.stringify(activeProviders));
     localStorage.setItem('iid_dynamic_providers', JSON.stringify(providers));
-  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders, providers]);
+    localStorage.setItem('iid_telemetry', JSON.stringify(telemetry));
+  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders, providers, telemetry]);
 
   // --- Provider Mutators ---
   const setProviderKey = useCallback((providerId: string, key: string) => {
@@ -168,6 +185,40 @@ export function useGameState() {
     setProviders(prev => prev.filter(p => p.id !== id));
     setActiveProviders(prev => prev.filter(pId => pId !== id));
   }, []);
+
+  const recordTelemetry = useCallback((providerId: string | undefined, rawTokens: number | undefined, score: number) => {
+    if (!providerId || rawTokens === undefined) return;
+    const providerName = providers.find(p => p.id === providerId)?.name || providerId;
+    const effectiveTokens = Math.floor(rawTokens * (score / 100));
+    
+    if (effectiveTokens === 0 && rawTokens > 0 && score === 0) {
+      // 0-score answers yield 0 effective tokens
+    }
+
+    setTelemetry(prev => {
+      const newTotal = prev.totalEffectiveTokens + effectiveTokens;
+      const newProviderTokens = { ...prev.providerTokens };
+      newProviderTokens[providerId] = (newProviderTokens[providerId] || 0) + effectiveTokens;
+      
+      const newMilestones = [...prev.milestones];
+      if (newTotal >= 10000 && !newMilestones.includes('Neophyte Node')) newMilestones.push('Neophyte Node');
+      if (newTotal >= 50000 && !newMilestones.includes('Data Weaver')) newMilestones.push('Data Weaver');
+      if (newTotal >= 250000 && !newMilestones.includes('Oracle Incarnate')) newMilestones.push('Oracle Incarnate');
+      
+      const newAffinities = [...prev.affinities];
+      const affinityStr = `${providerName} Whisperer`;
+      if (newProviderTokens[providerId] >= 20000 && !newAffinities.includes(affinityStr)) {
+        newAffinities.push(affinityStr);
+      }
+      
+      return {
+        totalEffectiveTokens: newTotal,
+        providerTokens: newProviderTokens,
+        milestones: newMilestones,
+        affinities: newAffinities
+      };
+    });
+  }, [providers]);
 
   // --- Helpers ---
   const calculateExpInfo = () => {
@@ -215,6 +266,7 @@ export function useGameState() {
         providers
       );
       setEvaluation(result);
+      recordTelemetry(result.providerId, result.tokens, result.score);
     } catch (err) {
       setError('All Oracle connections failed. Configure a provider in Settings.');
     } finally {
@@ -354,6 +406,7 @@ export function useGameState() {
         );
         setRaidResult(result);
         setRaidState('result');
+        recordTelemetry(result.providerId, result.tokens, result.score);
         
         // Archive Logging (Raid)
         const newEntry: ArchiveEntry = {
@@ -435,6 +488,8 @@ export function useGameState() {
     addProvider,
     updateProvider,
     deleteProvider,
+    telemetry,
+    recordTelemetry,
     
     // Computed
     currentQuestion: availableQuestions[currentIdx] || availableQuestions[0],

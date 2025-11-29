@@ -74,6 +74,15 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
       icon: '📚', 
       color: 'hover:border-rose-500/50', 
       textColor: 'text-rose-500' 
+    },
+    { 
+      view: 'mainframe', 
+      label: 'Analytics', 
+      title: 'The Mainframe', 
+      desc: 'View your Neural Heat and corporate affinities.', 
+      icon: '📊', 
+      color: 'hover:border-cyan-500/50', 
+      textColor: 'text-cyan-400' 
     }
   ];
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 

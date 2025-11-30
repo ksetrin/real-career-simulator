@@ -8,7 +8,7 @@ const allQuizzes = quizData as QuizQuestion[];
 
 export const TrainingView = ({ gameState }: { gameState: GameState }) => {
   const { 
-    energy, 
+    currentFocus, 
     handleTrainingClaim,
     setCurrentView
   } = gameState;
@@ -68,12 +68,12 @@ export const TrainingView = ({ gameState }: { gameState: GameState }) => {
     loadRandomQuiz();
   };
 
-  if (energy === 0) {
+  if (currentFocus === 0) {
     return (
       <div className="w-full max-w-2xl mt-4 md:mt-12 flex flex-col items-center animate-in fade-in duration-700">
         <div className="text-6xl mb-6">🍺</div>
-        <h2 className="text-2xl font-black text-red-500 uppercase tracking-widest mb-4">Out of Energy</h2>
-        <p className="text-gray-400 text-center mb-8">You are too exhausted to train. Rest at the Tavern to restore your energy.</p>
+        <h2 className="text-2xl font-black text-red-500 uppercase tracking-widest mb-4">Out of Focus Capacity</h2>
+        <p className="text-gray-400 text-center mb-8">You are too exhausted to train. Rest at the Tavern to restore your focus.</p>
         <div className="flex gap-4">
           <button onClick={() => setCurrentView('dashboard')} className="px-6 py-3 bg-gray-900 border border-gray-700 text-white font-bold rounded-xl hover:bg-gray-800 transition-all uppercase text-sm tracking-wider">
             Back
@@ -151,7 +151,7 @@ export const TrainingView = ({ gameState }: { gameState: GameState }) => {
           ) : (
             <div className="w-full flex flex-col items-center animate-in slide-in-from-bottom-2">
               <span className={`text-xl font-black uppercase tracking-widest mb-4 ${isCorrect ? 'text-emerald-400' : 'text-red-500'}`}>
-                {isCorrect ? 'SUCCESS! +5 EXP' : 'FAILED! -1 Energy'}
+                {isCorrect ? 'SUCCESS! +5 EXP' : 'FAILED! -1 Focus'}
               </span>
               <button
                 onClick={handleNext}

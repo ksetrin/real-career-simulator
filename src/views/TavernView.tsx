@@ -7,7 +7,7 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
     crystals, 
     inventory, 
     setCrystals, 
-    setEnergy, 
+    resetFocus, 
     setRaidTickets, 
     setInventory, 
     setCurrentView 
@@ -29,16 +29,16 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
                 <div className="flex items-center gap-4">
                   <div className="text-2xl md:text-3xl">🧪</div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] md:text-xs font-bold text-white uppercase tracking-wider">Зелье Энергии</span>
-                    <span className="text-[8px] md:text-[10px] text-gray-500 uppercase">Full Energy</span>
+                    <span className="text-[10px] md:text-xs font-bold text-white uppercase tracking-wider">Сброс Фокуса</span>
+                    <span className="text-[8px] md:text-[10px] text-gray-500 uppercase">Clear oldest 10 focus history</span>
                   </div>
                 </div>
                 <button 
-                  onClick={() => crystals >= 3 && (setCrystals(c => c - 3), setEnergy(5))} 
-                  disabled={crystals < 3} 
+                  onClick={() => crystals >= 5 && (setCrystals(c => c - 5), resetFocus(10))} 
+                  disabled={crystals < 5} 
                   className="px-3 md:px-4 py-2 bg-blue-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[9px] md:text-[10px] rounded-lg uppercase"
                 >
-                  Buy (3 💎)
+                  Buy (5 💎)
                 </button>
               </div>
               

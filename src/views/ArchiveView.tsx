@@ -6,8 +6,18 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
     archiveLogs, 
     selectedLog, 
     setSelectedLog, 
-    setCurrentView 
+    setCurrentView,
+    burnArchiveEntry,
+    refactorArchiveEntry
   } = gameState;
+
+  const isRotting = (log: typeof archiveLogs[0]) => {
+    if (log.type === 'raid') return false;
+    const now = Date.now();
+    const ageMs = now - new Date(log.date).getTime();
+    const isOld = ageMs > 24 * 60 * 60 * 1000;
+    return isOld && log.score < 90 && !log.refactored;
+  };
 
   return (
     <div className="w-full max-w-xl px-1 md:px-0">
@@ -15,20 +25,55 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
       
       {selectedLog ? (
         <div className="animate-in fade-in zoom-in-95 duration-500 bg-[#111] border border-gray-800 rounded-[2rem] p-6 md:p-8">
-          <button 
-            onClick={() => setSelectedLog(null)} 
-            className="text-[8px] md:text-[10px] font-black text-gray-500 uppercase tracking-widest mb-6"
-          >
-            ← Back to List
-          </button>
+          <div className="flex justify-between items-center mb-6">
+            <button 
+              onClick={() => setSelectedLog(null)} 
+              className="text-[8px] md:text-[10px] font-black text-gray-500 uppercase tracking-widest"
+            >
+              ← Back to List
+            </button>
+            <div className="flex gap-2">
+              {!selectedLog.refactored && selectedLog.score < 90 && selectedLog.type !== 'raid' && (
+                <button
+                  onClick={() => {
+                    refactorArchiveEntry(selectedLog.id);
+                    setSelectedLog(prev => prev ? { ...prev, refactored: true } : null);
+                  }}
+                  className="px-3 py-1 bg-purple-900/30 hover:bg-purple-900/60 border border-purple-500/40 text-purple-300 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors"
+                >
+                  🛠️ Refactor Answer
+                </button>
+              )}
+              <button
+                onClick={() => {
+                  burnArchiveEntry(selectedLog.id);
+                  setSelectedLog(null);
+                }}
+                className="px-3 py-1 bg-red-950/40 hover:bg-red-900/50 border border-red-500/40 text-red-400 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors"
+              >
+                🔥 Burn Data
+              </button>
+            </div>
+          </div>
           
           <div className="flex items-center gap-4 mb-8">
-            <span className="text-3xl md:text-4xl">{selectedLog.type === 'legendary' ? '💎' : '☠️'}</span>
+            <span className="text-3xl md:text-4xl">
+              {selectedLog.refactored ? '⚙️' : selectedLog.type === 'legendary' ? '💎' : '☠️'}
+            </span>
             <div className="min-w-0">
-              <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-tighter truncate">{selectedLog.title}</h3>
-              <span className="text-[8px] md:text-[10px] text-gray-500 uppercase font-mono">
-                {new Date(selectedLog.date).toLocaleString()}
-              </span>
+              <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-tighter truncate">
+                {selectedLog.title}
+              </h3>
+              <div className="flex gap-2 items-center mt-1">
+                <span className="text-[8px] md:text-[10px] text-gray-500 uppercase font-mono">
+                  {new Date(selectedLog.date).toLocaleString()}
+                </span>
+                {selectedLog.refactored && (
+                  <span className="text-[7px] md:text-[8px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-1 rounded uppercase font-black">
+                    Refactored
+                  </span>
+                )}
+              </div>
             </div>
           </div>
           
@@ -76,26 +121,55 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
               The Archive is Empty
             </div>
           ) : (
-            archiveLogs.map(log => (
-              <button 
-                key={log.id} 
-                onClick={() => setSelectedLog(log)}
-                className="w-full p-5 md:p-6 bg-[#111] border border-gray-800 rounded-2xl flex items-center justify-between hover:border-gray-600 transition-all text-left"
-              >
-                <div className="flex items-center gap-4 min-w-0">
-                  <span className="text-xl md:text-2xl shrink-0">{log.type === 'legendary' ? '💎' : '☠️'}</span>
-                  <div className="min-w-0">
-                    <span className="text-xs md:text-sm font-bold text-white block truncate">{log.title}</span>
-                    <span className="text-[7px] md:text-[8px] text-gray-500 uppercase font-mono">
-                      {new Date(log.date).toLocaleDateString()}
+            archiveLogs.map(log => {
+              const rotting = isRotting(log);
+              return (
+                <div 
+                  key={log.id} 
+                  className={`w-full p-5 md:p-6 bg-[#111] border rounded-2xl flex items-center justify-between hover:border-gray-600 transition-all ${rotting ? 'border-red-900/60 bg-red-950/5' : 'border-gray-800'}`}
+                >
+                  <div 
+                    onClick={() => setSelectedLog(log)}
+                    className="flex items-center gap-4 min-w-0 cursor-pointer flex-1 mr-4"
+                  >
+                    <span className="text-xl md:text-2xl shrink-0">
+                      {log.refactored ? '⚙️' : log.type === 'legendary' ? '💎' : '☠️'}
                     </span>
+                    <div className="min-w-0">
+                      <div className="flex gap-2 items-center">
+                        <span className="text-xs md:text-sm font-bold text-white block truncate">{log.title}</span>
+                        {log.refactored && (
+                          <span className="text-[6px] md:text-[8px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-1 rounded uppercase font-black shrink-0">
+                            Refactored
+                          </span>
+                        )}
+                        {rotting && (
+                          <span className="text-[6px] md:text-[8px] bg-red-500/10 text-red-400 border border-red-500/20 px-1 rounded uppercase font-black shrink-0 animate-pulse">
+                            ⚠️ Tech Debt
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[7px] md:text-[8px] text-gray-500 uppercase font-mono">
+                        {new Date(log.date).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 shrink-0">
+                    <span className="text-[10px] md:text-xs font-black text-gray-400">{log.score}%</span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        burnArchiveEntry(log.id);
+                      }}
+                      className="px-2 py-1 bg-red-950/20 border border-red-950/60 hover:border-red-600 text-red-500 text-[8px] font-bold rounded uppercase transition-all"
+                      title="Burn permanently"
+                    >
+                      Burn
+                    </button>
                   </div>
                 </div>
-                <div className="text-right shrink-0 ml-2">
-                  <span className="text-[10px] md:text-xs font-black text-gray-400">{log.score}%</span>
-                </div>
-              </button>
-            ))
+              );
+            })
           )}
         </div>
       )}

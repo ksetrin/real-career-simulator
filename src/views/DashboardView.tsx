@@ -4,7 +4,7 @@ import { SettingsModal } from '../widgets/SettingsModal';
 
 export const DashboardView = ({ gameState }: { gameState: GameState }) => {
   const { 
-    energy, 
+    currentFocus, 
     streak, 
     raidTickets, 
     inventory, 
@@ -14,7 +14,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
   const [showSettings, setShowSettings] = useState(false);
 
   const stats = [
-    { label: 'Energy', value: `${energy}/5`, icon: '⚡️', color: 'text-cyan-400' },
+    { label: 'Focus', value: `${currentFocus}/30`, icon: '🧠', color: 'text-cyan-400' },
     { label: 'Streak', value: `${streak} Days`, icon: '🔥', color: 'text-orange-500' },
     { label: 'Tickets', value: raidTickets, icon: '🎟️', color: 'text-red-500' },
     { label: 'Artifacts', value: inventory.length, icon: '💍', color: 'text-yellow-500' }

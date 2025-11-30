@@ -71,7 +71,14 @@ export function useGameState() {
   });
 
   // --- Habit State ---
-  const [energy, setEnergy] = useState(() => parseInt(localStorage.getItem('iid_energy') || '5', 10));
+  const [focusHistory, setFocusHistory] = useState<number[]>(() => {
+    const saved = localStorage.getItem('iid_focus_history');
+    try {
+      const parsed = saved ? JSON.parse(saved) : null;
+      if (Array.isArray(parsed)) return parsed;
+    } catch {}
+    return [];
+  });
   const [streak, setStreak] = useState(() => parseInt(localStorage.getItem('iid_streak') || '1', 10));
   const [lastPlayedDate, setLastPlayedDate] = useState(() => localStorage.getItem('iid_last_date') || '');
 
@@ -133,7 +140,6 @@ export function useGameState() {
   useEffect(() => {
     const today = new Date().toISOString().split('T')[0];
     if (lastPlayedDate !== today) {
-      setEnergy(5);
       if (lastPlayedDate) {
         const lastDate = new Date(lastPlayedDate);
         const diffDays = Math.ceil(Math.abs(new Date().getTime() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
@@ -152,7 +158,7 @@ export function useGameState() {
     localStorage.setItem('iid_exp', exp.toString());
     localStorage.setItem('iid_level', level.toString());
     localStorage.setItem('iid_idx', currentIdx.toString());
-    localStorage.setItem('iid_energy', energy.toString());
+    localStorage.setItem('iid_focus_history', JSON.stringify(focusHistory));
     localStorage.setItem('iid_streak', streak.toString());
     localStorage.setItem('iid_last_date', lastPlayedDate);
     localStorage.setItem('iid_skills', JSON.stringify(skills));
@@ -165,7 +171,7 @@ export function useGameState() {
     localStorage.setItem('iid_active_providers', JSON.stringify(activeProviders));
     localStorage.setItem('iid_dynamic_providers', JSON.stringify(providers));
     localStorage.setItem('iid_telemetry', JSON.stringify(telemetry));
-  }, [exp, level, currentIdx, energy, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders, providers, telemetry]);
+  }, [exp, level, currentIdx, focusHistory, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders, providers, telemetry]);
 
   // --- Provider Mutators ---
   const setProviderKey = useCallback((providerId: string, key: string) => {
@@ -185,6 +191,49 @@ export function useGameState() {
     setProviders(prev => prev.filter(p => p.id !== id));
     setActiveProviders(prev => prev.filter(pId => pId !== id));
   }, []);
+
+  // --- Focus Capacity & Tech Debt Configurations ---
+  const MAX_FOCUS_CAPACITY = 30;
+  const FOCUS_WINDOW_MS = 4 * 60 * 60 * 1000; // 4 hours
+
+  const currentFocus = useMemo(() => {
+    const now = Date.now();
+    const recent = focusHistory.filter(t => now - t < FOCUS_WINDOW_MS);
+    return Math.max(0, MAX_FOCUS_CAPACITY - recent.length);
+  }, [focusHistory]);
+
+  const consumeFocus = useCallback(() => {
+    const now = Date.now();
+    setFocusHistory(prev => {
+      const recent = prev.filter(t => now - t < FOCUS_WINDOW_MS);
+      return [...recent, now].slice(-MAX_FOCUS_CAPACITY);
+    });
+  }, []);
+
+  const resetFocus = useCallback((count: number) => {
+    setFocusHistory(prev => {
+      const sorted = [...prev].sort((a, b) => a - b);
+      return sorted.slice(count);
+    });
+  }, []);
+
+  const burnArchiveEntry = useCallback((id: string) => {
+    setArchiveLogs(prev => prev.filter(log => log.id !== id));
+  }, []);
+
+  const refactorArchiveEntry = useCallback((id: string) => {
+    setArchiveLogs(prev => prev.map(log => log.id === id ? { ...log, refactored: true } : log));
+  }, []);
+
+  const techDebt = useMemo(() => {
+    const now = Date.now();
+    return archiveLogs.filter(log => {
+      if (log.type === 'raid') return false;
+      const ageMs = now - new Date(log.date).getTime();
+      const isOld = ageMs > 24 * 60 * 60 * 1000; // 24 hours
+      return isOld && log.score < 90 && !log.refactored;
+    }).length;
+  }, [archiveLogs]);
 
   const recordTelemetry = useCallback((providerId: string | undefined, rawTokens: number | undefined, score: number) => {
     if (!providerId || rawTokens === undefined) return;
@@ -250,7 +299,7 @@ export function useGameState() {
   // --- Actions ---
   const handleEvaluate = async () => {
     const currentQuestion = availableQuestions[currentIdx];
-    if (!userAnswer.trim() || energy === 0) return;
+    if (!userAnswer.trim() || currentFocus === 0) return;
     
     setIsAnalyzing(true); 
     setError(null); 
@@ -282,23 +331,21 @@ export function useGameState() {
     const { finalExp } = expInfo;
     const category = curQ.category;
 
-    // Archive Logging (Legendary)
-    if (evaluation.score >= 90) {
-      const newEntry: ArchiveEntry = {
-        id: crypto.randomUUID(),
-        date: new Date().toISOString(),
-        type: 'legendary',
-        title: curQ.topic,
-        score: evaluation.score,
-        details: {
-          question: curQ.question,
-          answer: curQ.answer,
-          userAnswer: userAnswer,
-          feedback: evaluation.feedback
-        }
-      };
-      setArchiveLogs(prev => [newEntry, ...prev]);
-    }
+    // Archive Logging (Log all so they rot unless score >= 90)
+    const newEntry: ArchiveEntry = {
+      id: crypto.randomUUID(),
+      date: new Date().toISOString(),
+      type: 'legendary',
+      title: curQ.topic,
+      score: evaluation.score,
+      details: {
+        question: curQ.question,
+        answer: curQ.answer,
+        userAnswer: userAnswer,
+        feedback: evaluation.feedback
+      }
+    };
+    setArchiveLogs(prev => [newEntry, ...prev]);
 
     // Global EXP/Level
     const newGlobalExp = exp + finalExp;
@@ -319,15 +366,23 @@ export function useGameState() {
       return { ...prev, [category]: { level: nLvl, exp: nExp } };
     });
 
-    if (evaluation.score >= 90) setCrystals(prev => prev + 1);
-    setEnergy(prev => Math.max(0, prev - 1));
+    // Rebalanced Crystal Drops & Tech Debt Penalty
+    if (techDebt <= 10) {
+      if (evaluation.score >= 90) {
+        setCrystals(prev => prev + 3);
+      } else if (evaluation.score >= 70) {
+        setCrystals(prev => prev + 1);
+      }
+    }
+    
+    consumeFocus();
     setUserAnswer(''); 
     setEvaluation(null);
     setCurrentIdx(prev => (prev + 1) % availableQuestions.length);
   };
 
   const handleTrainingClaim = (isCorrect: boolean, category: string) => {
-    if (energy === 0) return;
+    if (currentFocus === 0) return;
 
     if (isCorrect) {
       // Global EXP/Level
@@ -350,7 +405,7 @@ export function useGameState() {
       });
     }
 
-    setEnergy(prev => Math.max(0, prev - 1));
+    consumeFocus();
   };
 
   const startRaid = () => {
@@ -454,7 +509,6 @@ export function useGameState() {
     exp,
     level,
     skills,
-    energy,
     streak,
     crystals,
     raidTickets,
@@ -505,8 +559,13 @@ export function useGameState() {
     startCompanyRaid,
     submitRaidQuestion,
     setCrystals,
-    setEnergy,
     setRaidTickets,
-    setInventory
+    setInventory,
+    focusHistory,
+    currentFocus,
+    resetFocus,
+    burnArchiveEntry,
+    refactorArchiveEntry,
+    techDebt
   };
 }

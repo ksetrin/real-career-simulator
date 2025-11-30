@@ -6,7 +6,7 @@ import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 export const ArenaView = ({ gameState }: { gameState: GameState }) => {
   const { 
     raidTickets, 
-    energy, 
+    currentFocus, 
     currentQuestion, 
     userAnswer, 
     setUserAnswer, 
@@ -49,7 +49,7 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
         </button>
       )}
 
-      {energy > 0 ? (
+      {currentFocus > 0 ? (
         <div className="w-full relative animate-in slide-in-from-bottom-4 duration-500">
           <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-25"></div>
           <div className="relative bg-[#111] border border-gray-800 rounded-2xl p-6 md:p-8 shadow-2xl">
@@ -141,8 +141,8 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
       ) : (
         <div className="text-center py-10 md:py-12 px-6 md:px-8 bg-gray-900/20 border border-dashed border-gray-800 rounded-3xl w-full">
           <div className="text-4xl mb-4">🪫</div>
-          <h3 className="text-lg font-bold text-white mb-2">Out of Energy</h3>
-          <p className="text-sm text-gray-500 mb-6">You need to rest or visit the tavern to continue training.</p>
+          <h3 className="text-lg font-bold text-white mb-2">Out of Focus Capacity</h3>
+          <p className="text-sm text-gray-500 mb-6">Your mind is exhausted (0/30 Focus). Rest or visit the tavern to recover.</p>
           <button 
             onClick={() => setCurrentView('tavern')} 
             className="px-6 py-3 bg-yellow-600 text-white font-bold rounded-xl uppercase text-[10px] tracking-widest"

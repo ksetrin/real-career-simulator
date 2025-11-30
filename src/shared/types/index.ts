@@ -38,6 +38,7 @@ export interface ArchiveEntry {
   type: 'legendary' | 'raid';
   title: string;
   score: number;
+  refactored?: boolean;
   details: {
     question?: string;
     answer?: string;

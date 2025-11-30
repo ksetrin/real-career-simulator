@@ -6,7 +6,7 @@ interface MainframeViewProps {
 }
 
 export function MainframeView({ state }: MainframeViewProps) {
-  const { telemetry, skills } = state;
+  const { telemetry, skills, techDebt } = state;
 
   const getMilestoneProgress = () => {
     if (telemetry.totalEffectiveTokens < 10000) return { next: 10000, label: 'Neophyte Node', progress: telemetry.totalEffectiveTokens / 10000 };
@@ -22,6 +22,54 @@ export function MainframeView({ state }: MainframeViewProps) {
       <ViewHeader title="📊 The Neural Matrix" onBack={() => state.setCurrentView('dashboard')} />
 
       <div style={{ marginTop: '30px', display: 'flex', flexDirection: 'column', gap: '30px' }}>
+        
+        {/* Tech Debt Registry */}
+        <div style={{ background: '#111', padding: '20px', borderRadius: '8px', border: techDebt > 10 ? '1px solid #FF0055' : '1px solid #FF5500' }}>
+          <h2 style={{ borderBottom: '1px solid #333', paddingBottom: '10px', marginTop: 0, color: techDebt > 10 ? '#FF0055' : '#FF5500' }}>
+            💾 Tech Debt Registry
+          </h2>
+          <div style={{ margin: '20px 0' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '8px' }}>
+              <span>Accumulated Rotting Answers</span>
+              <span style={{ fontWeight: 'bold', color: techDebt > 10 ? '#FF0055' : '#FF5500' }}>{techDebt} / 10 Threshold</span>
+            </div>
+            
+            <div style={{ width: '100%', background: '#333', height: '12px', borderRadius: '6px', overflow: 'hidden' }}>
+              <div 
+                style={{ 
+                  width: `${Math.min((techDebt / 10) * 100, 100)}%`, 
+                  background: techDebt > 10 ? '#FF0055' : 'linear-gradient(90deg, #FF5500, #FF0055)', 
+                  height: '100%', 
+                  transition: 'width 0.5s' 
+                }} 
+              />
+            </div>
+          </div>
+
+          {techDebt > 10 ? (
+            <div 
+              style={{ 
+                background: '#330011', 
+                border: '1px solid #FF0055', 
+                color: '#FF0055', 
+                padding: '15px', 
+                borderRadius: '6px', 
+                fontWeight: 'bold',
+                textAlign: 'center',
+              }}
+              className="animate-pulse"
+            >
+              ⚠️ CRITICAL TECH DEBT ACCUMULATED!
+              <div style={{ fontSize: '0.8rem', fontWeight: 'normal', marginTop: '5px', color: '#FFAAAA' }}>
+                Crystal generation halted. Refactor or Burn old code in the Archive to recover your economy.
+              </div>
+            </div>
+          ) : (
+            <p style={{ margin: 0, fontSize: '0.85rem', color: '#888' }}>
+              Keep un-reviewed answer logs with low scores under control. Accumulating more than 10 points halts crystal rewards.
+            </p>
+          )}
+        </div>
         
         {/* Section 1: Neural Heat */}
         <div style={{ background: '#111', padding: '20px', borderRadius: '8px', border: '1px solid #00FF41' }}>

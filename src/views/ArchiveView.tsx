@@ -20,6 +20,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
 
   const [isEditing, setIsEditing] = useState(false);
   const [editedAnswer, setEditedAnswer] = useState('');
+  const [logToDelete, setLogToDelete] = useState<typeof archiveLogs[0] | null>(null);
 
   // Handle Speech-to-Text callback
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
@@ -234,8 +235,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                 )}
                 <button
                   onClick={() => {
-                    burnArchiveEntry(selectedLog.id);
-                    setSelectedLog(null);
+                    setLogToDelete(selectedLog);
                   }}
                   className="px-3 py-1 bg-red-950/40 hover:bg-red-900/50 border border-red-500/40 text-red-400 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors"
                 >
@@ -348,7 +348,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        burnArchiveEntry(log.id);
+                        setLogToDelete(log);
                       }}
                       className="px-2 py-1 bg-red-950/20 border border-red-950/60 hover:border-red-600 text-red-500 text-[8px] font-bold rounded uppercase transition-all"
                       title="Burn permanently"
@@ -360,6 +360,52 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
               );
             })
           )}
+        </div>
+      )}
+
+      {/* Sleek, High-Premium Burn Confirmation Modal */}
+      {logToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+          <div className="w-full max-w-md bg-[#111] border border-red-500/30 rounded-[2rem] p-6 md:p-8 shadow-2xl relative animate-in zoom-in-95 duration-300">
+            <div className="absolute inset-0 bg-gradient-to-b from-red-500/5 to-transparent pointer-events-none rounded-[2rem]"></div>
+            
+            <div className="text-center">
+              <div className="text-5xl mb-4">🔥</div>
+              <h3 className="text-lg md:text-xl font-black text-red-500 uppercase tracking-tighter mb-3">
+                Подтверждение Сжигания
+              </h3>
+              <p className="text-xs md:text-sm text-gray-300 leading-relaxed mb-2">
+                Вы собираетесь навсегда уничтожить запись:
+              </p>
+              <div className="bg-black/40 border border-gray-800 rounded-xl p-3 text-xs md:text-sm font-bold text-white font-mono mb-4 truncate">
+                {logToDelete.title}
+              </div>
+              <p className="text-[10px] md:text-xs text-gray-500 leading-relaxed mb-6">
+                Это действие безвозвратно удалит все ответы, вопросы и отзывы Оракула из базы знаний вашего нейроинтерфейса. Уровень техдолга снизится (если запись считалась устаревшей), но восстановить данные будет невозможно.
+              </p>
+
+              <div className="flex gap-3 justify-center">
+                <button
+                  onClick={() => setLogToDelete(null)}
+                  className="px-5 py-2.5 bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-gray-700 text-white font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all"
+                >
+                  Отмена
+                </button>
+                <button
+                  onClick={() => {
+                    burnArchiveEntry(logToDelete.id);
+                    if (selectedLog?.id === logToDelete.id) {
+                      setSelectedLog(null);
+                    }
+                    setLogToDelete(null);
+                  }}
+                  className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all shadow-[0_0_15px_rgba(220,38,38,0.3)]"
+                >
+                  Да, Сжечь! 🔥
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>

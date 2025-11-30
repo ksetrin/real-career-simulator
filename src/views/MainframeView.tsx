@@ -1,5 +1,6 @@
 import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 
 interface MainframeViewProps {
   state: GameState;
@@ -24,21 +25,21 @@ export function MainframeView({ state }: MainframeViewProps) {
       <div style={{ marginTop: '30px', display: 'flex', flexDirection: 'column', gap: '30px' }}>
         
         {/* Tech Debt Registry */}
-        <div style={{ background: '#111', padding: '20px', borderRadius: '8px', border: techDebt > 10 ? '1px solid #FF0055' : '1px solid #FF5500' }}>
-          <h2 style={{ borderBottom: '1px solid #333', paddingBottom: '10px', marginTop: 0, color: techDebt > 10 ? '#FF0055' : '#FF5500' }}>
+        <div style={{ background: '#111', padding: '20px', borderRadius: '8px', border: techDebt >= TECH_DEBT_THRESHOLD ? '1px solid #FF0055' : '1px solid #FF5500' }}>
+          <h2 style={{ borderBottom: '1px solid #333', paddingBottom: '10px', marginTop: 0, color: techDebt >= TECH_DEBT_THRESHOLD ? '#FF0055' : '#FF5500' }}>
             💾 Tech Debt Registry
           </h2>
           <div style={{ margin: '20px 0' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '8px' }}>
               <span>Accumulated Rotting Answers</span>
-              <span style={{ fontWeight: 'bold', color: techDebt > 10 ? '#FF0055' : '#FF5500' }}>{techDebt} / 10 Threshold</span>
+              <span style={{ fontWeight: 'bold', color: techDebt >= TECH_DEBT_THRESHOLD ? '#FF0055' : '#FF5500' }}>{techDebt} / {TECH_DEBT_THRESHOLD} Threshold</span>
             </div>
             
             <div style={{ width: '100%', background: '#333', height: '12px', borderRadius: '6px', overflow: 'hidden' }}>
               <div 
                 style={{ 
-                  width: `${Math.min((techDebt / 10) * 100, 100)}%`, 
-                  background: techDebt > 10 ? '#FF0055' : 'linear-gradient(90deg, #FF5500, #FF0055)', 
+                  width: `${Math.min((techDebt / TECH_DEBT_THRESHOLD) * 100, 100)}%`, 
+                  background: techDebt >= TECH_DEBT_THRESHOLD ? '#FF0055' : 'linear-gradient(90deg, #FF5500, #FF0055)', 
                   height: '100%', 
                   transition: 'width 0.5s' 
                 }} 
@@ -46,7 +47,7 @@ export function MainframeView({ state }: MainframeViewProps) {
             </div>
           </div>
 
-          {techDebt > 10 ? (
+          {techDebt >= TECH_DEBT_THRESHOLD ? (
             <div 
               style={{ 
                 background: '#330011', 
@@ -66,7 +67,7 @@ export function MainframeView({ state }: MainframeViewProps) {
             </div>
           ) : (
             <p style={{ margin: 0, fontSize: '0.85rem', color: '#888' }}>
-              Keep un-reviewed answer logs with low scores under control. Accumulating more than 10 points halts crystal rewards.
+              Keep un-reviewed answer logs with low scores under control. Accumulating more than {TECH_DEBT_THRESHOLD} points halts crystal rewards.
             </p>
           )}
         </div>

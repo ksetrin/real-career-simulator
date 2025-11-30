@@ -1,6 +1,7 @@
 import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { ARTIFACTS } from '../shared/constants';
+import { FOCUS_RESET_COST, TECH_DEBT_FORGIVENESS_COST } from '../shared/constants/economy';
 
 export const TavernView = ({ gameState }: { gameState: GameState }) => {
   const { 
@@ -8,6 +9,7 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
     inventory, 
     setCrystals, 
     resetFocus, 
+    forgiveTechDebt,
     setRaidTickets, 
     setInventory, 
     setCurrentView 
@@ -34,11 +36,28 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
                   </div>
                 </div>
                 <button 
-                  onClick={() => crystals >= 5 && (setCrystals(c => c - 5), resetFocus(10))} 
-                  disabled={crystals < 5} 
+                  onClick={() => crystals >= FOCUS_RESET_COST && (setCrystals(c => c - FOCUS_RESET_COST), resetFocus(10))} 
+                  disabled={crystals < FOCUS_RESET_COST} 
                   className="px-3 md:px-4 py-2 bg-blue-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[9px] md:text-[10px] rounded-lg uppercase"
                 >
-                  Buy (5 💎)
+                  Buy ({FOCUS_RESET_COST} 💎)
+                </button>
+              </div>
+
+              <div className="p-4 bg-gray-900/50 border border-gray-800 rounded-2xl flex items-center justify-between group hover:border-purple-500/30 transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="text-2xl md:text-3xl">📜</div>
+                  <div className="flex flex-col">
+                    <span className="text-[10px] md:text-xs font-bold text-white uppercase tracking-wider">Свиток Прощения</span>
+                    <span className="text-[8px] md:text-[10px] text-gray-500 uppercase">Forgive/Burn oldest 10 tech debt logs</span>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => crystals >= TECH_DEBT_FORGIVENESS_COST && (setCrystals(c => c - TECH_DEBT_FORGIVENESS_COST), forgiveTechDebt())} 
+                  disabled={crystals < TECH_DEBT_FORGIVENESS_COST} 
+                  className="px-3 md:px-4 py-2 bg-purple-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[9px] md:text-[10px] rounded-lg uppercase"
+                >
+                  Buy ({TECH_DEBT_FORGIVENESS_COST} 💎)
                 </button>
               </div>
               

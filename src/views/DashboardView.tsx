@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { GameState } from '../shared/hooks/useGameState';
 import { SettingsModal } from '../widgets/SettingsModal';
+import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
 
 export const DashboardView = ({ gameState }: { gameState: GameState }) => {
   const { 
@@ -14,7 +15,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
   const [showSettings, setShowSettings] = useState(false);
 
   const stats = [
-    { label: 'Focus', value: `${currentFocus}/30`, icon: '🧠', color: 'text-cyan-400' },
+    { label: 'Focus', value: `${currentFocus}/${MAX_FOCUS_CAPACITY}`, icon: '🧠', color: 'text-cyan-400' },
     { label: 'Streak', value: `${streak} Days`, icon: '🔥', color: 'text-orange-500' },
     { label: 'Tickets', value: raidTickets, icon: '🎟️', color: 'text-red-500' },
     { label: 'Artifacts', value: inventory.length, icon: '💍', color: 'text-yellow-500' }

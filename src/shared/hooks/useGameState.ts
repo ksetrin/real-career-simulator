@@ -15,6 +15,17 @@ import {
   ARTIFACTS,
   COMPANIES
 } from '../constants';
+import {
+  MAX_FOCUS_CAPACITY,
+  FOCUS_WINDOW_MS,
+  SCORE_PERFECT_THRESHOLD,
+  SCORE_ACCEPTABLE_THRESHOLD,
+  CRYSTAL_REWARD_PERFECT,
+  CRYSTAL_REWARD_ACCEPTABLE,
+  TECH_DEBT_THRESHOLD,
+  TECH_DEBT_FORGIVENESS_COUNT,
+  REFACTOR_CRYSTAL_REWARD
+} from '../constants/economy';
 import { 
   evaluateWithOracle, 
   evaluateRaidWithOracle 
@@ -192,9 +203,10 @@ export function useGameState() {
     setActiveProviders(prev => prev.filter(pId => pId !== id));
   }, []);
 
-  // --- Focus Capacity & Tech Debt Configurations ---
-  const MAX_FOCUS_CAPACITY = 30;
-  const FOCUS_WINDOW_MS = 4 * 60 * 60 * 1000; // 4 hours
+  // --- Focus Capacity & Tech Debt Configurations & States ---
+  const [refactorEvaluation, setRefactorEvaluation] = useState<Evaluation | null>(null);
+  const [isRefactoringAnalyzing, setIsRefactoringAnalyzing] = useState(false);
+  const [refactorError, setRefactorError] = useState<string | null>(null);
 
   const currentFocus = useMemo(() => {
     const now = Date.now();
@@ -225,13 +237,26 @@ export function useGameState() {
     setArchiveLogs(prev => prev.map(log => log.id === id ? { ...log, refactored: true } : log));
   }, []);
 
+  const forgiveTechDebt = useCallback(() => {
+    setArchiveLogs(prev => {
+      const unRefactored = prev
+        .filter(log => log.type !== 'raid' && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored)
+        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+        .slice(0, TECH_DEBT_FORGIVENESS_COUNT);
+      
+      const unRefactoredIds = new Set(unRefactored.map(log => log.id));
+      return prev.filter(log => !unRefactoredIds.has(log.id));
+    });
+  }, []);
+
+
   const techDebt = useMemo(() => {
     const now = Date.now();
     return archiveLogs.filter(log => {
       if (log.type === 'raid') return false;
       const ageMs = now - new Date(log.date).getTime();
       const isOld = ageMs > 24 * 60 * 60 * 1000; // 24 hours
-      return isOld && log.score < 90 && !log.refactored;
+      return isOld && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
     }).length;
   }, [archiveLogs]);
 
@@ -268,6 +293,51 @@ export function useGameState() {
       };
     });
   }, [providers]);
+
+  const refactorEvaluate = useCallback(async (logId: string, newAnswer: string) => {
+    const log = archiveLogs.find(l => l.id === logId);
+    if (!log || !log.details.question || !log.details.answer) return;
+    
+    setIsRefactoringAnalyzing(true);
+    setRefactorError(null);
+    setRefactorEvaluation(null);
+
+    try {
+      const result = await evaluateWithOracle(
+        log.details.question,
+        log.details.answer,
+        newAnswer,
+        activeProviders,
+        providerKeys,
+        providers
+      );
+      
+      setRefactorEvaluation(result);
+      recordTelemetry(result.providerId, result.tokens, result.score);
+
+      if (result.score >= SCORE_PERFECT_THRESHOLD) {
+        setArchiveLogs(prev => prev.map(item => 
+          item.id === logId 
+            ? { 
+                ...item, 
+                refactored: true, 
+                score: result.score, 
+                details: { 
+                  ...item.details, 
+                  userAnswer: newAnswer, 
+                  feedback: result.feedback 
+                } 
+              } 
+            : item
+        ));
+        setCrystals(prev => prev + REFACTOR_CRYSTAL_REWARD);
+      }
+    } catch (err) {
+      setRefactorError('All Oracle connections failed. Configure a provider in Settings.');
+    } finally {
+      setIsRefactoringAnalyzing(false);
+    }
+  }, [archiveLogs, activeProviders, providerKeys, providers, recordTelemetry]);
 
   // --- Helpers ---
   const calculateExpInfo = () => {
@@ -367,11 +437,11 @@ export function useGameState() {
     });
 
     // Rebalanced Crystal Drops & Tech Debt Penalty
-    if (techDebt <= 10) {
-      if (evaluation.score >= 90) {
-        setCrystals(prev => prev + 3);
-      } else if (evaluation.score >= 70) {
-        setCrystals(prev => prev + 1);
+    if (techDebt < TECH_DEBT_THRESHOLD) {
+      if (evaluation.score >= SCORE_PERFECT_THRESHOLD) {
+        setCrystals(prev => prev + CRYSTAL_REWARD_PERFECT);
+      } else if (evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD) {
+        setCrystals(prev => prev + CRYSTAL_REWARD_ACCEPTABLE);
       }
     }
     
@@ -566,6 +636,12 @@ export function useGameState() {
     resetFocus,
     burnArchiveEntry,
     refactorArchiveEntry,
+    forgiveTechDebt,
+    refactorEvaluate,
+    refactorEvaluation,
+    isRefactoringAnalyzing,
+    refactorError,
+    setRefactorEvaluation,
     techDebt
   };
 }

@@ -2,6 +2,7 @@ import { useRef, useEffect } from 'react';
 import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
+import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
 
 export const ArenaView = ({ gameState }: { gameState: GameState }) => {
   const { 
@@ -17,7 +18,8 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
     handleClaim, 
     startRaid, 
     setCurrentView,
-    expInfo
+    expInfo,
+    techDebt
   } = gameState;
 
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
@@ -114,10 +116,27 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
                   <div className="text-gray-400 text-[10px] md:text-sm italic leading-snug">{evaluation.feedback}</div>
                 </div>
                 
-                {evaluation.score >= 90 && (
-                  <div className="mb-4 p-2 bg-blue-400/10 border border-blue-400/30 rounded-lg text-[8px] md:text-[10px] font-bold text-blue-300 uppercase tracking-widest text-center animate-pulse">
-                    💎 Legendary Answer! Logged to Archive.
+                {techDebt >= TECH_DEBT_THRESHOLD ? (
+                  <div className="mb-4 p-3 bg-red-950/20 border border-red-500/50 rounded-lg text-[9px] md:text-[10px] font-bold text-red-400 uppercase tracking-wider text-center leading-relaxed">
+                    ⚠️ [SYSTEM LOCK ACTIVE]<br/>
+                    Crystal earnings disabled due to critical Tech Debt ({techDebt}/{TECH_DEBT_THRESHOLD}). Refactor or Burn rotting answers in the Archive.
                   </div>
+                ) : (
+                  <>
+                    {evaluation.score >= SCORE_PERFECT_THRESHOLD ? (
+                      <div className="mb-4 p-2 bg-emerald-400/10 border border-emerald-400/30 rounded-lg text-[8px] md:text-[10px] font-bold text-emerald-300 uppercase tracking-widest text-center animate-pulse">
+                        💎 +5 Crystals Earned! (Perfect mastery)
+                      </div>
+                    ) : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? (
+                      <div className="mb-4 p-2 bg-blue-400/10 border border-blue-400/30 rounded-lg text-[8px] md:text-[10px] font-bold text-blue-300 uppercase tracking-widest text-center animate-pulse">
+                        💎 +2 Crystals Earned! (Acceptable mastery)
+                      </div>
+                    ) : (
+                      <div className="mb-4 p-2 bg-yellow-400/10 border border-yellow-400/20 rounded-lg text-[8px] md:text-[10px] font-bold text-yellow-300 uppercase tracking-widest text-center">
+                        ⚠️ +0 Crystals. Try harder for better rewards!
+                      </div>
+                    )}
+                  </>
                 )}
                 
                 {expInfo && expInfo.multiplier > 1 && (
@@ -142,7 +161,7 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
         <div className="text-center py-10 md:py-12 px-6 md:px-8 bg-gray-900/20 border border-dashed border-gray-800 rounded-3xl w-full">
           <div className="text-4xl mb-4">🪫</div>
           <h3 className="text-lg font-bold text-white mb-2">Out of Focus Capacity</h3>
-          <p className="text-sm text-gray-500 mb-6">Your mind is exhausted (0/30 Focus). Rest or visit the tavern to recover.</p>
+          <p className="text-sm text-gray-500 mb-6">Your mind is exhausted (0/40 Focus). Rest or visit the tavern to recover.</p>
           <button 
             onClick={() => setCurrentView('tavern')} 
             className="px-6 py-3 bg-yellow-600 text-white font-bold rounded-xl uppercase text-[10px] tracking-widest"

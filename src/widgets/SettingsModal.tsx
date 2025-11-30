@@ -12,6 +12,8 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
   const [activeTab, setActiveTab] = useState<'connection' | 'storage'>('connection');
   const [importString, setImportString] = useState('');
   const [copyStatus, setCopyStatus] = useState('Copy to Clipboard');
+  const [providerToDelete, setProviderToDelete] = useState<any | null>(null);
+  const [showImportConfirm, setShowImportConfirm] = useState(false);
 
   if (!show) return null;
 
@@ -36,9 +38,7 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
 
   const handleImport = () => {
     if (!importString.trim()) return;
-    if (window.confirm('⚠️ WARNING: This will OVERWRITE your current progress. Are you sure?')) {
-      importSave(importString);
-    }
+    setShowImportConfirm(true);
   };
 
   const toggleProvider = (providerId: string) => {
@@ -182,7 +182,7 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
                         </div>
 
                         <button
-                          onClick={() => deleteProvider(provider.id)}
+                          onClick={() => setProviderToDelete(provider)}
                           className="text-[10px] font-bold text-red-500/60 hover:text-red-400 uppercase tracking-wider transition-colors px-2 py-1 bg-red-950/20 rounded-lg border border-red-900/20"
                         >
                           Delete
@@ -308,6 +308,85 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
           Data encrypted via Nomad Protocol v1.0
         </p>
       </div>
+
+      {/* Provider Delete Confirmation Modal */}
+      {providerToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="bg-[#111] border border-red-500/30 w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative animate-in zoom-in-95 duration-200 text-center">
+            <div className="absolute inset-0 bg-gradient-to-b from-red-500/5 to-transparent pointer-events-none rounded-[2rem]"></div>
+            
+            <div className="text-4xl mb-3">📡</div>
+            <h3 className="text-base font-black text-red-500 uppercase tracking-wider mb-2">
+              Удалить Провайдер?
+            </h3>
+            <p className="text-xs text-gray-300 leading-relaxed mb-2">
+              Вы собираетесь удалить конфигурацию сети:
+            </p>
+            <div className="bg-black/40 border border-gray-800 rounded-lg p-2.5 text-xs font-bold text-white font-mono mb-4 truncate">
+              {providerToDelete.name}
+            </div>
+            <p className="text-[10px] text-gray-500 leading-relaxed mb-6">
+              Это действие полностью сотрет API ключи, конечные URL-адреса и другие настройки провайдера с вашего устройства. Вы потеряете доступ к этой сети, пока не настроите её заново.
+            </p>
+
+            <div className="flex gap-2 justify-center">
+              <button
+                onClick={() => setProviderToDelete(null)}
+                className="px-4 py-2 bg-gray-900 border border-gray-800 text-white font-bold rounded-xl uppercase text-[9px] tracking-wider transition-all"
+              >
+                Отмена
+              </button>
+              <button
+                onClick={() => {
+                  deleteProvider(providerToDelete.id);
+                  setProviderToDelete(null);
+                }}
+                className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl uppercase text-[9px] tracking-wider transition-all shadow-[0_0_15px_rgba(220,38,38,0.3)]"
+              >
+                Да, Удалить
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Save Import & Overwrite Confirmation Modal */}
+      {showImportConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="bg-[#111] border border-red-500/30 w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative animate-in zoom-in-95 duration-200 text-center">
+            <div className="absolute inset-0 bg-gradient-to-b from-red-500/5 to-transparent pointer-events-none rounded-[2rem]"></div>
+            
+            <div className="text-4xl mb-3">⚠️</div>
+            <h3 className="text-base font-black text-red-500 uppercase tracking-wider mb-2">
+              Перезаписать Весь Прогресс?
+            </h3>
+            <p className="text-xs text-gray-300 leading-relaxed mb-4">
+              Внимание! Импорт стороннего сохранения полностью сотрет ваш текущий игровой прогресс, кристаллы, накопленный опыт, навыки и историю ответов!
+            </p>
+            <p className="text-[10px] text-gray-500 leading-relaxed mb-6">
+              Это действие необратимо. Убедитесь, что вы скопировали текущее сохранение в надежное место перед импортом.
+            </p>
+
+            <div className="flex gap-2 justify-center">
+              <button
+                onClick={() => setShowImportConfirm(false)}
+                className="px-4 py-2 bg-gray-900 border border-gray-800 text-white font-bold rounded-xl uppercase text-[9px] tracking-wider transition-all"
+              >
+                Отмена
+              </button>
+              <button
+                onClick={() => {
+                  importSave(importString);
+                  setShowImportConfirm(false);
+                }}
+                className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl uppercase text-[9px] tracking-wider transition-all shadow-[0_0_15px_rgba(220,38,38,0.3)]"
+              >
+                Да, Импортировать
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

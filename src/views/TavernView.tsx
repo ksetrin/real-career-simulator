@@ -1,7 +1,14 @@
 import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { ARTIFACTS } from '../shared/constants';
-import { FOCUS_RESET_COST, TECH_DEBT_FORGIVENESS_COST } from '../shared/constants/economy';
+import { 
+  FOCUS_RESET_COST, 
+  TECH_DEBT_FORGIVENESS_COST,
+  INFLATION_BASE_RATE,
+  JUNIOR_BASE_PRODUCTION_RATE,
+  JUNIOR_UPGRADE_BASE_COST,
+  JUNIOR_UPGRADE_COST_MULTIPLIER
+} from '../shared/constants/economy';
 
 export const TavernView = ({ gameState }: { gameState: GameState }) => {
   const { 
@@ -12,8 +19,16 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
     forgiveTechDebt,
     setRaidTickets, 
     setInventory, 
-    setCurrentView 
+    setCurrentView,
+    level,
+    juniorLevel,
+    upgradeJuniors
   } = gameState;
+
+  const playerLevel = level;
+  const focusResetCost = Math.round(FOCUS_RESET_COST * Math.pow(INFLATION_BASE_RATE, playerLevel));
+  const forgivenessCost = Math.round(TECH_DEBT_FORGIVENESS_COST * Math.pow(INFLATION_BASE_RATE, playerLevel));
+  const juniorUpgradeCost = Math.round(JUNIOR_UPGRADE_BASE_COST * Math.pow(JUNIOR_UPGRADE_COST_MULTIPLIER, juniorLevel));
 
   return (
     <div className="w-full max-w-xl px-1 md:px-0">
@@ -36,11 +51,11 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
                   </div>
                 </div>
                 <button 
-                  onClick={() => crystals >= FOCUS_RESET_COST && (setCrystals(c => c - FOCUS_RESET_COST), resetFocus(10))} 
-                  disabled={crystals < FOCUS_RESET_COST} 
+                  onClick={() => crystals >= focusResetCost && (setCrystals(c => c - focusResetCost), resetFocus(10))} 
+                  disabled={crystals < focusResetCost} 
                   className="px-3 md:px-4 py-2 bg-blue-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[9px] md:text-[10px] rounded-lg uppercase"
                 >
-                  Buy ({FOCUS_RESET_COST} 💎)
+                  Buy ({focusResetCost} 💎)
                 </button>
               </div>
 
@@ -53,11 +68,11 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
                   </div>
                 </div>
                 <button 
-                  onClick={() => crystals >= TECH_DEBT_FORGIVENESS_COST && (setCrystals(c => c - TECH_DEBT_FORGIVENESS_COST), forgiveTechDebt())} 
-                  disabled={crystals < TECH_DEBT_FORGIVENESS_COST} 
+                  onClick={() => crystals >= forgivenessCost && (setCrystals(c => c - forgivenessCost), forgiveTechDebt())} 
+                  disabled={crystals < forgivenessCost} 
                   className="px-3 md:px-4 py-2 bg-purple-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[9px] md:text-[10px] rounded-lg uppercase"
                 >
-                  Buy ({TECH_DEBT_FORGIVENESS_COST} 💎)
+                  Buy ({forgivenessCost} 💎)
                 </button>
               </div>
               
@@ -75,6 +90,30 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
                   className="px-3 md:px-4 py-2 bg-red-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[9px] md:text-[10px] rounded-lg uppercase"
                 >
                   Buy (5 💎)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-4 px-1">Upgrades</h3>
+            <div className="grid gap-3">
+              <div className="p-4 bg-gray-900/50 border border-gray-800 rounded-2xl flex items-center justify-between group hover:border-yellow-500/30 transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="text-2xl md:text-3xl">👨‍💻</div>
+                  <div className="flex flex-col">
+                    <span className="text-[10px] md:text-xs font-bold text-white uppercase tracking-wider">Обучение стажёров</span>
+                    <span className="text-[8px] md:text-[10px] text-gray-500 uppercase">
+                      Level {juniorLevel} &rarr; {juniorLevel + 1} | Passive Rate: {juniorLevel * JUNIOR_BASE_PRODUCTION_RATE} &rarr; {(juniorLevel + 1) * JUNIOR_BASE_PRODUCTION_RATE} 💎/hr
+                    </span>
+                  </div>
+                </div>
+                <button 
+                  onClick={upgradeJuniors} 
+                  disabled={crystals < juniorUpgradeCost} 
+                  className="px-3 md:px-4 py-2 bg-yellow-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold text-[9px] md:text-[10px] rounded-lg uppercase"
+                >
+                  Train ({juniorUpgradeCost} 💎)
                 </button>
               </div>
             </div>

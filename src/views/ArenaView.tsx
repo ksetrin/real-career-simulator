@@ -19,7 +19,8 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
     startRaid, 
     setCurrentView,
     expInfo,
-    techDebt
+    techDebt,
+    clearedQuestions
   } = gameState;
 
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
@@ -59,7 +60,18 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
               <span className="bg-blue-500/10 text-blue-400 px-2 py-1 border border-blue-500/20 rounded truncate max-w-[120px]">
                 {currentQuestion?.topic}
               </span>
-              <span className="text-gray-600 whitespace-nowrap ml-2">Tier {currentQuestion?.minLevel}</span>
+              <div className="flex items-center gap-2">
+                {currentQuestion && clearedQuestions.includes(currentQuestion.id.toString()) ? (
+                  <span className="text-emerald-500/80 text-[8px] border border-emerald-500/20 bg-emerald-500/5 px-2 py-0.5 rounded-full whitespace-nowrap">
+                    ✓ Cleared (+5 💎)
+                  </span>
+                ) : (
+                  <span className="text-cyan-400 text-[8px] border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 rounded-full whitespace-nowrap animate-pulse">
+                    ✨ First-Clear (+50 💎)
+                  </span>
+                )}
+                <span className="text-gray-600 whitespace-nowrap">Tier {currentQuestion?.minLevel}</span>
+              </div>
             </div>
             <h2 className="text-lg md:text-xl font-medium leading-relaxed mb-6 text-white">{currentQuestion?.question}</h2>
             
@@ -124,9 +136,15 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
                 ) : (
                   <>
                     {evaluation.score >= SCORE_PERFECT_THRESHOLD ? (
-                      <div className="mb-4 p-2 bg-emerald-400/10 border border-emerald-400/30 rounded-lg text-[8px] md:text-[10px] font-bold text-emerald-300 uppercase tracking-widest text-center animate-pulse">
-                        💎 +5 Crystals Earned! (Perfect mastery)
-                      </div>
+                      currentQuestion && clearedQuestions.includes(currentQuestion.id.toString()) ? (
+                        <div className="mb-4 p-2 bg-emerald-400/10 border border-emerald-400/30 rounded-lg text-[8px] md:text-[10px] font-bold text-emerald-300 uppercase tracking-widest text-center animate-pulse">
+                          💎 +5 Crystals Earned! (Perfect mastery)
+                        </div>
+                      ) : (
+                        <div className="mb-4 p-2.5 bg-cyan-400/15 border border-cyan-400/35 rounded-lg text-[8px] md:text-[10px] font-bold text-cyan-300 uppercase tracking-widest text-center animate-bounce shadow-[0_0_15px_rgba(6,182,212,0.25)]">
+                          ✨ +50 Crystals! First-Clear Seed Reward! ✨
+                        </div>
+                      )
                     ) : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? (
                       <div className="mb-4 p-2 bg-blue-400/10 border border-blue-400/30 rounded-lg text-[8px] md:text-[10px] font-bold text-blue-300 uppercase tracking-widest text-center animate-pulse">
                         💎 +2 Crystals Earned! (Acceptable mastery)

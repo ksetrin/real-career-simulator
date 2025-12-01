@@ -24,7 +24,11 @@ import {
   CRYSTAL_REWARD_ACCEPTABLE,
   TECH_DEBT_THRESHOLD,
   TECH_DEBT_FORGIVENESS_COUNT,
-  REFACTOR_CRYSTAL_REWARD
+  REFACTOR_CRYSTAL_REWARD,
+  FIRST_CLEAR_CRYSTAL_BONUS,
+  JUNIOR_BASE_PRODUCTION_RATE,
+  JUNIOR_UPGRADE_BASE_COST,
+  JUNIOR_UPGRADE_COST_MULTIPLIER
 } from '../constants/economy';
 import { 
   evaluateWithOracle, 
@@ -96,6 +100,22 @@ export function useGameState() {
   // --- Economy ---
   const [crystals, setCrystals] = useState(() => parseInt(localStorage.getItem('iid_crystals') || '0', 10));
   const [raidTickets, setRaidTickets] = useState(() => parseInt(localStorage.getItem('iid_raid_tickets') || '0', 10));
+
+  // --- Wave 22 states ---
+  const [clearedQuestions, setClearedQuestions] = useState<string[]>(() => {
+    const saved = localStorage.getItem('iid_cleared_questions');
+    try { return saved ? JSON.parse(saved) : []; } catch { return []; }
+  });
+
+  const [juniorLevel, setJuniorLevel] = useState<number>(() => {
+    const saved = localStorage.getItem('iid_junior_level');
+    return saved ? parseInt(saved, 10) : 1;
+  });
+
+  const [lastClaimTimestamp, setLastClaimTimestamp] = useState<number>(() => {
+    const saved = localStorage.getItem('iid_last_claim_timestamp');
+    return saved ? parseInt(saved, 10) : Date.now();
+  });
 
   // --- Artifacts ---
   const [inventory, setInventory] = useState<string[]>(() => {
@@ -182,7 +202,10 @@ export function useGameState() {
     localStorage.setItem('iid_active_providers', JSON.stringify(activeProviders));
     localStorage.setItem('iid_dynamic_providers', JSON.stringify(providers));
     localStorage.setItem('iid_telemetry', JSON.stringify(telemetry));
-  }, [exp, level, currentIdx, focusHistory, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders, providers, telemetry]);
+    localStorage.setItem('iid_cleared_questions', JSON.stringify(clearedQuestions));
+    localStorage.setItem('iid_junior_level', juniorLevel.toString());
+    localStorage.setItem('iid_last_claim_timestamp', lastClaimTimestamp.toString());
+  }, [exp, level, currentIdx, focusHistory, streak, lastPlayedDate, skills, crystals, inventory, raidTickets, archiveLogs, offers, providerKeys, activeProviders, providers, telemetry, clearedQuestions, juniorLevel, lastClaimTimestamp]);
 
   // --- Provider Mutators ---
   const setProviderKey = useCallback((providerId: string, key: string) => {
@@ -213,6 +236,40 @@ export function useGameState() {
     const recent = focusHistory.filter(t => now - t < FOCUS_WINDOW_MS);
     return Math.max(0, MAX_FOCUS_CAPACITY - recent.length);
   }, [focusHistory]);
+
+  const unclaimedCrystals = useMemo(() => {
+    const hoursPassed = Math.min(12, (Date.now() - lastClaimTimestamp) / 3600000);
+    return Math.floor(hoursPassed * JUNIOR_BASE_PRODUCTION_RATE * juniorLevel);
+  }, [lastClaimTimestamp, juniorLevel]);
+
+  const claimIdleCrystals = useCallback(() => {
+    const hoursPassed = Math.min(12, (Date.now() - lastClaimTimestamp) / 3600000);
+    const amount = Math.floor(hoursPassed * JUNIOR_BASE_PRODUCTION_RATE * juniorLevel);
+    
+    setCrystals(prev => prev + amount);
+    setLastClaimTimestamp(Date.now());
+  }, [lastClaimTimestamp, juniorLevel]);
+
+  const upgradeJuniors = useCallback(() => {
+    const cost = Math.round(JUNIOR_UPGRADE_BASE_COST * Math.pow(JUNIOR_UPGRADE_COST_MULTIPLIER, juniorLevel));
+    let success = false;
+    
+    setCrystals(prev => {
+      if (prev >= cost) {
+        success = true;
+        // Claim passive income first to prevent math exploits
+        const hoursPassed = Math.min(12, (Date.now() - lastClaimTimestamp) / 3600000);
+        const unclaimed = Math.floor(hoursPassed * JUNIOR_BASE_PRODUCTION_RATE * juniorLevel);
+        return prev - cost + unclaimed;
+      }
+      return prev;
+    });
+    
+    if (success) {
+      setLastClaimTimestamp(Date.now());
+      setJuniorLevel(lvl => lvl + 1);
+    }
+  }, [juniorLevel, lastClaimTimestamp]);
 
   const consumeFocus = useCallback(() => {
     const now = Date.now();
@@ -439,7 +496,16 @@ export function useGameState() {
     // Rebalanced Crystal Drops & Tech Debt Penalty
     if (techDebt < TECH_DEBT_THRESHOLD) {
       if (evaluation.score >= SCORE_PERFECT_THRESHOLD) {
-        setCrystals(prev => prev + CRYSTAL_REWARD_PERFECT);
+        setClearedQuestions(prev => {
+          const qIdStr = curQ.id.toString();
+          if (!prev.includes(qIdStr)) {
+            setCrystals(c => c + FIRST_CLEAR_CRYSTAL_BONUS);
+            return [...prev, qIdStr];
+          } else {
+            setCrystals(c => c + CRYSTAL_REWARD_PERFECT);
+            return prev;
+          }
+        });
       } else if (evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD) {
         setCrystals(prev => prev + CRYSTAL_REWARD_ACCEPTABLE);
       }
@@ -642,6 +708,14 @@ export function useGameState() {
     isRefactoringAnalyzing,
     refactorError,
     setRefactorEvaluation,
-    techDebt
+    techDebt,
+
+    // Wave 22 passive economy & seed funding exports
+    clearedQuestions,
+    juniorLevel,
+    lastClaimTimestamp,
+    unclaimedCrystals,
+    claimIdleCrystals,
+    upgradeJuniors
   };
 }

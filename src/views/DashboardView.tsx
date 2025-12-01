@@ -9,10 +9,17 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
     streak, 
     raidTickets, 
     inventory, 
-    setCurrentView
+    setCurrentView,
+    unclaimedCrystals,
+    juniorLevel,
+    lastClaimTimestamp,
+    claimIdleCrystals
   } = gameState;
 
   const [showSettings, setShowSettings] = useState(false);
+
+  const hoursPassed = Math.min(12, (Date.now() - lastClaimTimestamp) / 3600000);
+  const bufferPercent = Math.min(100, (hoursPassed / 12) * 100);
 
   const stats = [
     { label: 'Focus', value: `${currentFocus}/${MAX_FOCUS_CAPACITY}`, icon: '🧠', color: 'text-cyan-400' },
@@ -114,6 +121,59 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Idle Engine (Junior Dev Team) Widget */}
+      <div className="bg-gray-900/10 border border-cyan-500/20 p-6 rounded-[2rem] mb-8 md:mb-12 relative overflow-hidden backdrop-blur-md">
+        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-purple-500/5 pointer-events-none" />
+        
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+          <div className="flex-1">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-xl">👨‍💻</span>
+              <span className="text-[10px] font-black text-cyan-400 uppercase tracking-widest">Junior Dev Team</span>
+              <span className="px-2 py-0.5 bg-cyan-950/40 border border-cyan-800/40 rounded-full text-[8px] font-bold text-cyan-300 uppercase">
+                Level {juniorLevel}
+              </span>
+            </div>
+            
+            <h3 className="text-base font-bold text-white mb-1.5">Passive Code Production</h3>
+            <p className="text-[11px] text-gray-400 mb-4 leading-normal font-sans">
+              Ваши стажёры пишут автотесты и фиксят баги. Каждые 12 часов необходимо утверждать их PR, иначе буфер переполнится!
+            </p>
+            
+            {/* Buffer Progress bar */}
+            <div className="space-y-1">
+              <div className="flex justify-between text-[9px] font-bold text-gray-500 uppercase tracking-wider">
+                <span>PR Buffer Capacity</span>
+                <span>{hoursPassed.toFixed(1)}h / 12.0h</span>
+              </div>
+              <div className="w-full h-2.5 bg-black/40 border border-gray-900 rounded-full overflow-hidden p-0.5">
+                <div 
+                  className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-500" 
+                  style={{ width: `${bufferPercent}%` }}
+                />
+              </div>
+            </div>
+          </div>
+          
+          <div className="flex flex-col items-center justify-center shrink-0 min-w-[160px] p-4 bg-black/40 border border-gray-900 rounded-2xl">
+            <span className="text-[8px] font-bold text-gray-500 uppercase tracking-widest mb-1">Unclaimed Crystals</span>
+            <span className="text-3xl font-black text-white mb-3 flex items-center gap-1.5 font-mono">
+              {unclaimedCrystals} <span className="text-xl">💎</span>
+            </span>
+            <button
+              onClick={claimIdleCrystals}
+              disabled={unclaimedCrystals === 0}
+              className="w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 disabled:bg-gray-800/80 disabled:opacity-40 text-white disabled:text-gray-500 font-black text-[9px] uppercase tracking-wider rounded-xl transition-all shadow-[0_0_15px_rgba(6,182,212,0.15)] disabled:shadow-none"
+            >
+              Approve PRs (Claim)
+            </button>
+            <span className="text-[8px] text-cyan-400/60 font-bold uppercase tracking-wider mt-2.5">
+              +{juniorLevel * 0.5} 💎 / Hour Passive
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Navigation Grid - Responsive: 1 col on mobile, 2 on desktop */}

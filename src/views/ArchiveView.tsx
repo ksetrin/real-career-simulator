@@ -48,9 +48,9 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
       
       {selectedLog ? (
         isEditing ? (
-          <div className="animate-in fade-in zoom-in-95 duration-500 bg-[#0c0512] border border-purple-500/50 rounded-[2rem] p-6 md:p-8">
+          <div className="animate-in fade-in zoom-in-95 duration-500 bg-white border border-indigo-200 rounded-[2rem] p-6 md:p-8 shadow-md">
             <div className="flex justify-between items-center mb-6">
-              <span className="text-[10px] md:text-xs font-black text-purple-400 uppercase tracking-widest">
+              <span className="text-[10px] md:text-xs font-black text-indigo-650 uppercase tracking-widest">
                 ⚙️ Refactoring Forge Terminal
               </span>
               <button 
@@ -58,25 +58,25 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                   setIsEditing(false);
                   setRefactorEvaluation(null);
                 }} 
-                className="text-[8px] md:text-[10px] font-black text-gray-500 uppercase tracking-widest"
+                className="text-[8px] md:text-[10px] font-bold text-slate-450 uppercase tracking-widest cursor-pointer"
               >
                 Cancel Forge
               </button>
             </div>
 
             <div className="mb-6">
-              <span className="text-[8px] md:text-[10px] font-bold text-purple-300 uppercase tracking-widest block mb-2">The Question</span>
-              <p className="text-sm md:text-base text-gray-200 leading-relaxed font-mono bg-black/30 p-4 rounded-xl border border-purple-900/30">
+              <span className="text-[8px] md:text-[10px] font-bold text-indigo-600 uppercase tracking-widest block mb-2">The Question</span>
+              <p className="text-sm md:text-base text-slate-800 leading-relaxed font-mono bg-slate-50 p-4 rounded-xl border border-indigo-100/60 shadow-sm">
                 {selectedLog.details.question}
               </p>
             </div>
 
             {refactorEvaluation ? (
               <div className="space-y-6">
-                <div className={`p-5 rounded-2xl border text-center ${
+                <div className={`p-5 rounded-2xl border text-center shadow-sm ${
                   refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD 
-                    ? 'bg-purple-950/20 border-purple-500 text-purple-300' 
-                    : 'bg-red-950/20 border-red-500/50 text-red-300'
+                    ? 'bg-indigo-50 border-indigo-200 text-indigo-750' 
+                    : 'bg-rose-50 border-rose-200 text-rose-750'
                 }`}>
                   <div className="text-xl md:text-2xl font-black mb-2">
                     {refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD ? '🔮 PERFECT REFACTOR!' : '⚠️ REFACTOR ROT DETECTED'}
@@ -84,7 +84,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                   <div className="text-2xl font-black mb-1 font-mono">
                     Score: {refactorEvaluation.score}%
                   </div>
-                  <div className="text-xs uppercase tracking-wider opacity-85">
+                  <div className="text-xs uppercase tracking-wider font-bold">
                     {refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD 
                       ? '💎 +10 Crystals earned! Tech Debt resolved.' 
                       : `Requires >=${SCORE_PERFECT_THRESHOLD}% to resolve Tech Debt.`
@@ -92,9 +92,9 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                   </div>
                 </div>
 
-                <div className="bg-black/30 p-5 rounded-xl border border-white/5">
-                  <span className="text-[8px] md:text-[10px] font-bold text-yellow-500 uppercase tracking-widest block mb-2">Oracle Feedback</span>
-                  <p className="text-xs md:text-sm text-gray-300 leading-relaxed font-mono">{refactorEvaluation.feedback}</p>
+                <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
+                  <span className="text-[8px] md:text-[10px] font-bold text-amber-600 uppercase tracking-widest block mb-2">Oracle Feedback</span>
+                  <p className="text-xs md:text-sm text-slate-700 leading-relaxed font-mono">{refactorEvaluation.feedback}</p>
                 </div>
 
                 <div className="flex gap-3 justify-end">
@@ -105,7 +105,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                         setRefactorEvaluation(null);
                         setSelectedLog(prev => prev ? { ...prev, refactored: true, score: refactorEvaluation.score } : null);
                       }}
-                      className="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl uppercase text-xs tracking-wider"
+                      className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl uppercase text-xs tracking-wider cursor-pointer"
                     >
                       Close Forge
                     </button>
@@ -115,7 +115,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                         onClick={() => {
                           setRefactorEvaluation(null);
                         }}
-                        className="px-6 py-3 bg-gray-900 border border-gray-700 hover:bg-gray-800 text-white font-bold rounded-xl uppercase text-xs tracking-wider"
+                        className="px-6 py-3 bg-slate-105 border border-slate-250 hover:bg-slate-200 text-slate-700 font-bold rounded-xl uppercase text-xs tracking-wider cursor-pointer"
                       >
                         Try Again
                       </button>
@@ -124,7 +124,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                           setIsEditing(false);
                           setRefactorEvaluation(null);
                         }}
-                        className="px-6 py-3 bg-red-950/40 hover:bg-red-900/50 text-red-400 border border-red-500/30 font-bold rounded-xl uppercase text-xs tracking-wider"
+                        className="px-6 py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-xl uppercase text-xs tracking-wider cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -136,10 +136,10 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
               <div className="space-y-6">
                 <div>
                   <div className="flex justify-between items-center mb-2">
-                    <span className="text-[8px] md:text-[10px] font-bold text-purple-300 uppercase tracking-widest">
+                    <span className="text-[8px] md:text-[10px] font-bold text-indigo-600 uppercase tracking-widest">
                       Your Refactored Code/Answer
                     </span>
-                    <span className="text-[8px] font-bold text-gray-500 uppercase">
+                    <span className="text-[8px] font-bold text-slate-450 uppercase">
                       Min score required: {SCORE_PERFECT_THRESHOLD}%
                     </span>
                   </div>
@@ -149,11 +149,11 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                     onChange={(e) => setEditedAnswer(e.target.value)}
                     disabled={isRefactoringAnalyzing}
                     placeholder="Refactor your technical explanation here..."
-                    className="w-full h-32 bg-black/40 border border-purple-900/50 rounded-xl p-4 text-xs md:text-sm font-mono text-gray-100 placeholder-gray-600 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 leading-relaxed resize-none"
+                    className="w-full h-32 bg-white border border-slate-300 rounded-xl p-4 text-xs md:text-sm font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 leading-relaxed resize-none shadow-sm"
                   />
 
                   {sttError && (
-                    <div className="text-[9px] text-red-400 mt-1 uppercase font-black font-mono">
+                    <div className="text-[9px] text-rose-600 mt-1 uppercase font-black font-mono">
                       🎙️ Voice Error: {sttError}
                     </div>
                   )}
@@ -164,10 +164,10 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                         <button
                           type="button"
                           onClick={isListening ? stopListening : startListening}
-                          className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all border text-[9px] md:text-[10px] font-bold uppercase ${
+                          className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all border text-[9px] md:text-[10px] font-bold uppercase cursor-pointer ${
                             isListening 
-                              ? 'bg-red-500/20 border-red-500 text-red-500 animate-pulse' 
-                              : 'bg-gray-900 border-gray-800 text-gray-400 hover:border-purple-500/40'
+                              ? 'bg-rose-50 border-rose-350 text-rose-600 animate-pulse' 
+                              : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-850'
                           }`}
                         >
                           <span>{isListening ? '🔴 Rec...' : '🎙️ Voice Input'}</span>
@@ -178,7 +178,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                 </div>
 
                 {refactorError && (
-                  <div className="p-3 bg-red-950/20 border border-red-500/50 rounded-xl text-red-400 text-xs font-mono">
+                  <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs font-mono">
                     ⚠️ {refactorError}
                   </div>
                 )}
@@ -190,14 +190,14 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                       setRefactorEvaluation(null);
                     }}
                     disabled={isRefactoringAnalyzing}
-                    className="px-4 py-2 border border-gray-800 text-gray-400 font-bold rounded-lg uppercase text-[10px]"
+                    className="px-4 py-2 border border-slate-300 text-slate-500 hover:bg-slate-50 font-bold rounded-lg uppercase text-[10px] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={() => refactorEvaluate(selectedLog.id, editedAnswer)}
                     disabled={isRefactoringAnalyzing || !editedAnswer.trim()}
-                    className="px-6 py-2 bg-purple-600 disabled:bg-gray-800 text-white disabled:text-gray-500 font-bold rounded-lg uppercase text-[10px] tracking-wider flex items-center gap-2"
+                    className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold rounded-lg uppercase text-[10px] tracking-wider flex items-center gap-2 cursor-pointer shadow-sm"
                   >
                     {isRefactoringAnalyzing ? (
                       <>
@@ -213,11 +213,11 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
             )}
           </div>
         ) : (
-          <div className="animate-in fade-in zoom-in-95 duration-500 bg-[#111] border border-gray-800 rounded-[2rem] p-6 md:p-8">
+          <div className="animate-in fade-in zoom-in-95 duration-500 bg-white border border-slate-200 rounded-[2rem] p-6 md:p-8 shadow-md">
             <div className="flex justify-between items-center mb-6">
               <button 
                 onClick={() => setSelectedLog(null)} 
-                className="text-[8px] md:text-[10px] font-black text-gray-500 uppercase tracking-widest"
+                className="text-[8px] md:text-[10px] font-black text-slate-400 hover:text-slate-900 uppercase tracking-widest cursor-pointer bg-transparent border-none"
               >
                 ← Back to List
               </button>
@@ -228,7 +228,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                       setEditedAnswer(selectedLog.details.userAnswer || '');
                       setIsEditing(true);
                     }}
-                    className="px-3 py-1 bg-purple-900/30 hover:bg-purple-900/60 border border-purple-500/40 text-purple-300 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors"
+                    className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors cursor-pointer"
                   >
                     🛠️ Refactor Answer
                   </button>
@@ -237,7 +237,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                   onClick={() => {
                     setLogToDelete(selectedLog);
                   }}
-                  className="px-3 py-1 bg-red-950/40 hover:bg-red-900/50 border border-red-500/40 text-red-400 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors"
+                  className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors cursor-pointer"
                 >
                   🔥 Burn Data
                 </button>
@@ -249,15 +249,15 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                 {selectedLog.refactored ? '⚙️' : selectedLog.type === 'legendary' ? '💎' : '☠️'}
               </span>
               <div className="min-w-0">
-                <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-tighter truncate">
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 uppercase tracking-tighter truncate">
                   {selectedLog.title}
                 </h3>
                 <div className="flex gap-2 items-center mt-1">
-                  <span className="text-[8px] md:text-[10px] text-gray-500 uppercase font-mono">
+                  <span className="text-[8px] md:text-[10px] text-slate-400 uppercase font-mono font-bold">
                     {new Date(selectedLog.date).toLocaleString()}
                   </span>
                   {selectedLog.refactored && (
-                    <span className="text-[7px] md:text-[8px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-1 rounded uppercase font-black">
+                    <span className="text-[7px] md:text-[8px] bg-indigo-50 text-indigo-700 border border-indigo-200 px-1 rounded uppercase font-black">
                       Refactored
                     </span>
                   )}
@@ -269,34 +269,34 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
               {selectedLog.type === 'legendary' ? (
                 <>
                   <div>
-                    <span className="text-[8px] md:text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-2">The Question</span>
-                    <p className="text-sm md:text-base text-white leading-relaxed">{selectedLog.details.question}</p>
+                    <span className="text-[8px] md:text-[10px] font-bold text-blue-600 uppercase tracking-widest block mb-2">The Question</span>
+                    <p className="text-sm md:text-base text-slate-800 leading-relaxed font-sans font-medium">{selectedLog.details.question}</p>
                   </div>
                   <div>
-                    <span className="text-[8px] md:text-[10px] font-bold text-emerald-400 uppercase tracking-widest block mb-2">Your Answer</span>
-                    <p className="text-xs md:text-sm text-gray-400 italic bg-black/40 p-4 rounded-xl border border-white/5">
+                    <span className="text-[8px] md:text-[10px] font-bold text-emerald-600 uppercase tracking-widest block mb-2">Your Answer</span>
+                    <p className="text-xs md:text-sm text-slate-700 italic bg-slate-55 p-4 rounded-xl border border-slate-200 leading-relaxed">
                       {selectedLog.details.userAnswer}
                     </p>
                   </div>
                   <div>
-                    <span className="text-[8px] md:text-[10px] font-bold text-yellow-500 uppercase tracking-widest block mb-2">Oracle Feedback</span>
-                    <p className="text-xs md:text-sm text-gray-400">{selectedLog.details.feedback}</p>
+                    <span className="text-[8px] md:text-[10px] font-bold text-amber-600 uppercase tracking-widest block mb-2">Oracle Feedback</span>
+                    <p className="text-xs md:text-sm text-slate-650 leading-relaxed">{selectedLog.details.feedback}</p>
                   </div>
                 </>
               ) : (
                 <>
                   {selectedLog.details.questions?.map((q, i) => (
-                    <div key={i} className="border-l-2 border-red-900/30 pl-4 md:pl-6 mb-6">
-                      <span className="text-[8px] md:text-[10px] font-bold text-red-500 uppercase tracking-widest block mb-1">Raid Q{i+1}</span>
-                      <p className="text-white text-xs md:text-sm mb-2">{q.question}</p>
-                      <p className="text-gray-500 text-[10px] md:text-xs italic">{selectedLog.details.answers?.[i]}</p>
+                    <div key={i} className="border-l-2 border-rose-200 pl-4 md:pl-6 mb-6">
+                      <span className="text-[8px] md:text-[10px] font-bold text-rose-600 uppercase tracking-widest block mb-1">Raid Q{i+1}</span>
+                      <p className="text-slate-800 font-bold text-xs md:text-sm mb-2">{q.question}</p>
+                      <p className="text-slate-500 text-[10px] md:text-xs italic leading-relaxed">{selectedLog.details.answers?.[i]}</p>
                     </div>
                   ))}
-                  <div className="mt-6 md:mt-8 p-4 md:p-6 bg-red-900/10 border border-red-900/30 rounded-2xl">
-                    <span className="text-[8px] md:text-[10px] font-bold text-red-400 uppercase tracking-widest block mb-2">
+                  <div className="mt-6 md:mt-8 p-4 md:p-6 bg-rose-50 border border-rose-200 rounded-2xl shadow-sm">
+                    <span className="text-[8px] md:text-[10px] font-bold text-rose-700 uppercase tracking-widest block mb-2">
                       Final Verdict ({selectedLog.score}%)
                     </span>
-                    <p className="text-xs md:text-sm text-gray-300 italic">{selectedLog.details.feedback}</p>
+                    <p className="text-xs md:text-sm text-slate-650 italic leading-relaxed">{selectedLog.details.feedback}</p>
                   </div>
                 </>
               )}
@@ -306,7 +306,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
       ) : (
         <div className="grid gap-3 animate-in slide-in-from-left-4 duration-500">
           {archiveLogs.length === 0 ? (
-            <div className="text-center py-20 md:py-24 text-gray-600 font-black uppercase tracking-[0.3em] opacity-20">
+            <div className="text-center py-20 md:py-24 text-slate-350 font-black uppercase tracking-[0.3em] opacity-40">
               The Archive is Empty
             </div>
           ) : (
@@ -315,42 +315,42 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
               return (
                 <div 
                   key={log.id} 
-                  className={`w-full p-5 md:p-6 bg-[#111] border rounded-2xl flex items-center justify-between hover:border-gray-600 transition-all ${rotting ? 'border-red-900/60 bg-red-950/5' : 'border-gray-800'}`}
+                  className={`w-full p-5 md:p-6 bg-white border rounded-2xl flex items-center justify-between hover:border-slate-300 transition-all shadow-sm ${rotting ? 'border-rose-300 bg-rose-50/15' : 'border-slate-200'}`}
                 >
                   <div 
                     onClick={() => setSelectedLog(log)}
                     className="flex items-center gap-4 min-w-0 cursor-pointer flex-1 mr-4"
                   >
-                    <span className="text-xl md:text-2xl shrink-0">
+                    <span className="text-xl md:text-2xl shrink-0 text-slate-700">
                       {log.refactored ? '⚙️' : log.type === 'legendary' ? '💎' : '☠️'}
                     </span>
                     <div className="min-w-0">
                       <div className="flex gap-2 items-center">
-                        <span className="text-xs md:text-sm font-bold text-white block truncate">{log.title}</span>
+                        <span className="text-xs md:text-sm font-bold text-slate-900 block truncate">{log.title}</span>
                         {log.refactored && (
-                          <span className="text-[6px] md:text-[8px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-1 rounded uppercase font-black shrink-0">
+                          <span className="text-[6px] md:text-[8px] bg-indigo-50 text-indigo-700 border border-indigo-200 px-1 rounded uppercase font-black shrink-0">
                             Refactored
                           </span>
                         )}
                         {rotting && (
-                          <span className="text-[6px] md:text-[8px] bg-red-500/10 text-red-400 border border-red-500/20 px-1 rounded uppercase font-black shrink-0 animate-pulse">
+                          <span className="text-[6px] md:text-[8px] bg-rose-50 text-rose-700 border border-rose-200 px-1 rounded uppercase font-black shrink-0 animate-pulse">
                             ⚠️ Tech Debt
                           </span>
                         )}
                       </div>
-                      <span className="text-[7px] md:text-[8px] text-gray-500 uppercase font-mono">
+                      <span className="text-[7px] md:text-[8px] text-slate-400 uppercase font-mono font-bold">
                         {new Date(log.date).toLocaleDateString()}
                       </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-4 shrink-0">
-                    <span className="text-[10px] md:text-xs font-black text-gray-400">{log.score}%</span>
+                    <span className="text-[10px] md:text-xs font-black text-slate-550">{log.score}%</span>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         setLogToDelete(log);
                       }}
-                      className="px-2 py-1 bg-red-950/20 border border-red-950/60 hover:border-red-600 text-red-500 text-[8px] font-bold rounded uppercase transition-all"
+                      className="px-2 py-1 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-[8px] font-bold rounded uppercase transition-all cursor-pointer"
                       title="Burn permanently"
                     >
                       Burn
@@ -365,29 +365,29 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
 
       {/* Sleek, High-Premium Burn Confirmation Modal */}
       {logToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-300">
-          <div className="w-full max-w-md bg-[#111] border border-red-500/30 rounded-[2rem] p-6 md:p-8 shadow-2xl relative animate-in zoom-in-95 duration-300">
-            <div className="absolute inset-0 bg-gradient-to-b from-red-500/5 to-transparent pointer-events-none rounded-[2rem]"></div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+          <div className="w-full max-w-md bg-white border border-rose-200 rounded-[2rem] p-6 md:p-8 shadow-2xl relative animate-in zoom-in-95 duration-300">
+            <div className="absolute inset-0 bg-gradient-to-b from-rose-50/10 to-transparent pointer-events-none rounded-[2rem]"></div>
             
             <div className="text-center">
               <div className="text-5xl mb-4">🔥</div>
-              <h3 className="text-lg md:text-xl font-black text-red-500 uppercase tracking-tighter mb-3">
+              <h3 className="text-lg md:text-xl font-black text-rose-600 uppercase tracking-tighter mb-3">
                 Подтверждение Сжигания
               </h3>
-              <p className="text-xs md:text-sm text-gray-300 leading-relaxed mb-2">
+              <p className="text-xs md:text-sm text-slate-700 leading-relaxed mb-2">
                 Вы собираетесь навсегда уничтожить запись:
               </p>
-              <div className="bg-black/40 border border-gray-800 rounded-xl p-3 text-xs md:text-sm font-bold text-white font-mono mb-4 truncate">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs md:text-sm font-bold text-slate-800 font-mono mb-4 truncate shadow-sm">
                 {logToDelete.title}
               </div>
-              <p className="text-[10px] md:text-xs text-gray-500 leading-relaxed mb-6">
+              <p className="text-[10px] md:text-xs text-slate-500 leading-relaxed mb-6 font-medium">
                 Это действие безвозвратно удалит все ответы, вопросы и отзывы Оракула из базы знаний вашего нейроинтерфейса. Уровень техдолга снизится (если запись считалась устаревшей), но восстановить данные будет невозможно.
               </p>
 
               <div className="flex gap-3 justify-center">
                 <button
                   onClick={() => setLogToDelete(null)}
-                  className="px-5 py-2.5 bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-gray-700 text-white font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all"
+                  className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all cursor-pointer"
                 >
                   Отмена
                 </button>
@@ -399,7 +399,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                     }
                     setLogToDelete(null);
                   }}
-                  className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all shadow-[0_0_15px_rgba(220,38,38,0.3)]"
+                  className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all cursor-pointer shadow-sm"
                 >
                   Да, Сжечь! 🔥
                 </button>

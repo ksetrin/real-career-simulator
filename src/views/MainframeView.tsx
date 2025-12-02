@@ -19,78 +19,80 @@ export function MainframeView({ state }: MainframeViewProps) {
   const currentProg = getMilestoneProgress();
 
   return (
-    <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto', color: '#00FF41' }}>
-      <ViewHeader title="📊 The Neural Matrix" onBack={() => state.setCurrentView('dashboard')} />
+    <div className="w-full max-w-xl px-1 md:px-0">
+      <ViewHeader title="The Neural Matrix" onBack={() => state.setCurrentView('dashboard')} />
 
-      <div style={{ marginTop: '30px', display: 'flex', flexDirection: 'column', gap: '30px' }}>
+      <div className="mt-6 md:mt-8 space-y-6 animate-in slide-in-from-bottom-4 duration-500">
         
         {/* Tech Debt Registry */}
-        <div style={{ background: '#111', padding: '20px', borderRadius: '8px', border: techDebt >= TECH_DEBT_THRESHOLD ? '1px solid #FF0055' : '1px solid #FF5500' }}>
-          <h2 style={{ borderBottom: '1px solid #333', paddingBottom: '10px', marginTop: 0, color: techDebt >= TECH_DEBT_THRESHOLD ? '#FF0055' : '#FF5500' }}>
+        <div className={`p-6 bg-white border rounded-2xl shadow-sm transition-all ${techDebt >= TECH_DEBT_THRESHOLD ? 'border-rose-250 bg-rose-50/10' : 'border-slate-200'}`}>
+          <h2 className={`text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100 flex items-center gap-2 ${techDebt >= TECH_DEBT_THRESHOLD ? 'text-rose-700' : 'text-slate-800'}`}>
             💾 Tech Debt Registry
           </h2>
-          <div style={{ margin: '20px 0' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', marginBottom: '8px' }}>
+          <div className="my-4">
+            <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider mb-2 text-slate-500">
               <span>Accumulated Rotting Answers</span>
-              <span style={{ fontWeight: 'bold', color: techDebt >= TECH_DEBT_THRESHOLD ? '#FF0055' : '#FF5500' }}>{techDebt} / {TECH_DEBT_THRESHOLD} Threshold</span>
+              <span className={`font-black ${techDebt >= TECH_DEBT_THRESHOLD ? 'text-rose-600' : 'text-slate-700'}`}>
+                {techDebt} / {TECH_DEBT_THRESHOLD} Max
+              </span>
             </div>
             
-            <div style={{ width: '100%', background: '#333', height: '12px', borderRadius: '6px', overflow: 'hidden' }}>
+            <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200/60 shadow-inner">
               <div 
-                style={{ 
-                  width: `${Math.min((techDebt / TECH_DEBT_THRESHOLD) * 100, 100)}%`, 
-                  background: techDebt >= TECH_DEBT_THRESHOLD ? '#FF0055' : 'linear-gradient(90deg, #FF5500, #FF0055)', 
-                  height: '100%', 
-                  transition: 'width 0.5s' 
-                }} 
+                className={`h-full transition-all duration-500 ${
+                  techDebt >= TECH_DEBT_THRESHOLD 
+                    ? 'bg-rose-600' 
+                    : 'bg-gradient-to-r from-amber-500 to-rose-500'
+                }`}
+                style={{ width: `${Math.min((techDebt / TECH_DEBT_THRESHOLD) * 100, 100)}%` }}
               />
             </div>
           </div>
 
           {techDebt >= TECH_DEBT_THRESHOLD ? (
-            <div 
-              style={{ 
-                background: '#330011', 
-                border: '1px solid #FF0055', 
-                color: '#FF0055', 
-                padding: '15px', 
-                borderRadius: '6px', 
-                fontWeight: 'bold',
-                textAlign: 'center',
-              }}
-              className="animate-pulse"
-            >
+            <div className="p-4 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-center font-bold text-xs animate-pulse">
               ⚠️ CRITICAL TECH DEBT ACCUMULATED!
-              <div style={{ fontSize: '0.8rem', fontWeight: 'normal', marginTop: '5px', color: '#FFAAAA' }}>
+              <div className="text-[10px] font-medium mt-1 text-rose-600 uppercase tracking-wide">
                 Crystal generation halted. Refactor or Burn old code in the Archive to recover your economy.
               </div>
             </div>
           ) : (
-            <p style={{ margin: 0, fontSize: '0.85rem', color: '#888' }}>
+            <p className="m-0 text-[10px] md:text-xs text-slate-450 uppercase tracking-widest font-bold">
               Keep un-reviewed answer logs with low scores under control. Accumulating more than {TECH_DEBT_THRESHOLD} points halts crystal rewards.
             </p>
           )}
         </div>
         
         {/* Section 1: Neural Heat */}
-        <div style={{ background: '#111', padding: '20px', borderRadius: '8px', border: '1px solid #00FF41' }}>
-          <h2 style={{ borderBottom: '1px solid #333', paddingBottom: '10px', marginTop: 0 }}>Neural Heat (Global Milestones)</h2>
-          <div style={{ margin: '20px 0' }}>
-            <p style={{ margin: 0 }}>Total Quality-Adjusted Tokens: <strong>{telemetry.totalEffectiveTokens.toLocaleString()}</strong></p>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginTop: '10px' }}>
+        <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <h2 className="text-slate-800 text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100">
+            Neural Heat (Global Milestones)
+          </h2>
+          <div className="my-4 space-y-3">
+            <p className="m-0 text-xs md:text-sm text-slate-650 font-bold uppercase tracking-wider">
+              Total Quality-Adjusted Tokens: <strong className="text-blue-600 font-black">{telemetry.totalEffectiveTokens.toLocaleString()}</strong>
+            </p>
+            <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider text-slate-450">
               <span>Progress to {currentProg.label}</span>
-              <span>{Math.round(currentProg.progress * 100)}%</span>
+              <span className="text-slate-700">{Math.round(currentProg.progress * 100)}%</span>
             </div>
-            <div style={{ width: '100%', background: '#333', height: '10px', borderRadius: '5px', marginTop: '5px', overflow: 'hidden' }}>
-              <div style={{ width: `${currentProg.progress * 100}%`, background: '#00FF41', height: '100%', transition: 'width 0.5s' }} />
+            <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200/60 shadow-inner">
+              <div 
+                className="bg-blue-600 h-full transition-all duration-500" 
+                style={{ width: `${currentProg.progress * 100}%` }} 
+              />
             </div>
           </div>
           <div>
-            <h3 style={{ margin: '10px 0' }}>Unlocked Badges:</h3>
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              {telemetry.milestones.length === 0 && <span style={{ opacity: 0.5 }}>No milestones unlocked yet.</span>}
+            <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Unlocked Badges:</h3>
+            <div className="flex gap-2 flex-wrap">
+              {telemetry.milestones.length === 0 && (
+                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider opacity-60">
+                  No milestones unlocked yet.
+                </span>
+              )}
               {telemetry.milestones.map(m => (
-                <span key={m} style={{ background: '#003300', padding: '5px 10px', borderRadius: '4px', border: '1px solid #00FF41' }}>
+                <span key={m} className="bg-emerald-50 text-emerald-700 border border-emerald-250 px-3 py-1.5 rounded-lg text-[9px] md:text-[10px] font-bold uppercase tracking-wider shadow-sm">
                   🏅 {m}
                 </span>
               ))}
@@ -99,29 +101,40 @@ export function MainframeView({ state }: MainframeViewProps) {
         </div>
 
         {/* Section 2: Provider Affinities */}
-        <div style={{ background: '#111', padding: '20px', borderRadius: '8px', border: '1px solid #00FF41' }}>
-          <h2 style={{ borderBottom: '1px solid #333', paddingBottom: '10px', marginTop: 0 }}>Provider Affinities</h2>
-          <div style={{ marginTop: '20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+        <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <h2 className="text-slate-800 text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100">
+            Provider Affinities
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
             <div>
-              <h3 style={{ marginTop: 0 }}>Data Usage</h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                {Object.keys(telemetry.providerTokens).length === 0 && <span style={{ opacity: 0.5 }}>No connections routed yet.</span>}
+              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Data Usage</h3>
+              <ul className="list-none p-0 m-0 space-y-1">
+                {Object.keys(telemetry.providerTokens).length === 0 && (
+                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider opacity-60">
+                    No connections routed yet.
+                  </span>
+                )}
                 {Object.entries(telemetry.providerTokens).map(([pid, tokens]) => {
                   const name = state.providers.find(p => p.id === pid)?.name || pid;
                   return (
-                    <li key={pid} style={{ padding: '8px 0', borderBottom: '1px solid #222' }}>
-                      <strong>{name}</strong>: {tokens.toLocaleString()} ET
+                    <li key={pid} className="py-2 border-b border-slate-100 flex justify-between items-center text-[10px] md:text-xs uppercase tracking-wider font-bold">
+                      <span className="text-slate-700">{name}</span>
+                      <span className="text-blue-600 font-black">{tokens.toLocaleString()} ET</span>
                     </li>
                   );
                 })}
               </ul>
             </div>
             <div>
-              <h3 style={{ marginTop: 0 }}>Corporate Loyalties</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {telemetry.affinities.length === 0 && <span style={{ opacity: 0.5 }}>No affinities forged.</span>}
+              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Corporate Loyalties</h3>
+              <div className="flex flex-col gap-2">
+                {telemetry.affinities.length === 0 && (
+                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider opacity-60">
+                    No affinities forged.
+                  </span>
+                )}
                 {telemetry.affinities.map(a => (
-                  <span key={a} style={{ background: '#330033', padding: '5px 10px', borderRadius: '4px', border: '1px solid #FF00FF', color: '#FF00FF' }}>
+                  <span key={a} className="bg-indigo-50 border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded-lg text-[9px] md:text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm">
                     🔗 {a}
                   </span>
                 ))}
@@ -131,23 +144,32 @@ export function MainframeView({ state }: MainframeViewProps) {
         </div>
 
         {/* Section 3: Competency Matrix */}
-        <div style={{ background: '#111', padding: '20px', borderRadius: '8px', border: '1px solid #00FF41' }}>
-          <h2 style={{ borderBottom: '1px solid #333', paddingBottom: '10px', marginTop: 0 }}>Competency Matrix</h2>
-          <div style={{ marginTop: '20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-            {Object.keys(skills).length === 0 && <span style={{ opacity: 0.5 }}>No skills trained yet.</span>}
+        <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <h2 className="text-slate-800 text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100">
+            Competency Matrix
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            {Object.keys(skills).length === 0 && (
+              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider opacity-60 col-span-2 text-center py-4">
+                No skills trained yet.
+              </span>
+            )}
             {Object.entries(skills).map(([category, data]) => {
               const maxLvl = 10;
               const progress = Math.min(data.level / maxLvl, 1);
               return (
-                <div key={category} style={{ background: '#222', padding: '15px', borderRadius: '6px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', textTransform: 'capitalize', marginBottom: '8px' }}>
-                    <strong>{category}</strong>
-                    <span>Lvl {data.level}</span>
+                <div key={category} className="bg-slate-50 border border-slate-200 p-4 rounded-xl shadow-sm">
+                  <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider mb-2">
+                    <strong className="text-slate-850 capitalize">{category}</strong>
+                    <span className="text-blue-650">Lvl {data.level}</span>
                   </div>
-                  <div style={{ width: '100%', background: '#000', height: '6px', borderRadius: '3px', overflow: 'hidden' }}>
-                    <div style={{ width: `${progress * 100}%`, background: '#00FF41', height: '100%' }} />
+                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden border border-slate-250/30">
+                    <div 
+                      className="bg-blue-600 h-full" 
+                      style={{ width: `${progress * 100}%` }} 
+                    />
                   </div>
-                  <div style={{ fontSize: '0.8rem', opacity: 0.7, marginTop: '5px', textAlign: 'right' }}>
+                  <div className="text-[8px] md:text-[9px] text-slate-450 uppercase tracking-widest font-bold mt-1.5 text-right">
                     {data.exp}/100 EXP
                   </div>
                 </div>
@@ -155,7 +177,6 @@ export function MainframeView({ state }: MainframeViewProps) {
             })}
           </div>
         </div>
-
       </div>
     </div>
   );

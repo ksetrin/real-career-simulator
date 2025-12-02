@@ -37,7 +37,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center bg-[#0a0a0a] text-gray-200 font-sans p-4 overflow-x-hidden">
+    <div className="min-h-screen w-full flex flex-col items-center bg-slate-50 text-slate-900 font-sans p-4 overflow-x-hidden">
       {/* Global Header */}
       <Header />
       <div style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 50 }}>
@@ -49,7 +49,7 @@ export default function App() {
       </main>
 
       {/* Footer Meta */}
-      <footer className="mt-12 mb-4 text-[10px] text-gray-600 uppercase tracking-[0.2em] text-center">
+      <footer className="mt-12 mb-4 text-[10px] text-slate-400 uppercase tracking-[0.2em] text-center">
         Wave 11: Nomad Protocol • Build 0.11.0
       </footer>
 

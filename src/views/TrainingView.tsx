@@ -70,15 +70,15 @@ export const TrainingView = ({ gameState }: { gameState: GameState }) => {
 
   if (currentFocus === 0) {
     return (
-      <div className="w-full max-w-2xl mt-4 md:mt-12 flex flex-col items-center animate-in fade-in duration-700">
+      <div className="w-full max-w-2xl mt-4 md:mt-12 flex flex-col items-center animate-in fade-in duration-700 bg-white border border-dashed border-slate-200 rounded-3xl p-8 shadow-sm">
         <div className="text-6xl mb-6">🍺</div>
-        <h2 className="text-2xl font-black text-red-500 uppercase tracking-widest mb-4">Out of Focus Capacity</h2>
-        <p className="text-gray-400 text-center mb-8">You are too exhausted to train. Rest at the Tavern to restore your focus.</p>
+        <h2 className="text-2xl font-black text-rose-600 uppercase tracking-widest mb-4">Out of Focus Capacity</h2>
+        <p className="text-slate-500 font-medium text-center mb-8">You are too exhausted to train. Rest at the Tavern to restore your focus.</p>
         <div className="flex gap-4">
-          <button onClick={() => setCurrentView('dashboard')} className="px-6 py-3 bg-gray-900 border border-gray-700 text-white font-bold rounded-xl hover:bg-gray-800 transition-all uppercase text-sm tracking-wider">
+          <button onClick={() => setCurrentView('dashboard')} className="px-6 py-3 border border-slate-300 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-all uppercase text-sm tracking-wider cursor-pointer">
             Back
           </button>
-          <button onClick={() => setCurrentView('tavern')} className="px-6 py-3 bg-yellow-600 text-black font-black rounded-xl hover:bg-yellow-500 transition-all uppercase text-sm tracking-wider">
+          <button onClick={() => setCurrentView('tavern')} className="px-6 py-3 bg-amber-600 text-white font-bold rounded-xl hover:bg-amber-700 transition-all uppercase text-sm tracking-wider cursor-pointer shadow-sm">
             Go to Tavern
           </button>
         </div>
@@ -95,30 +95,30 @@ export const TrainingView = ({ gameState }: { gameState: GameState }) => {
         onBack={() => setCurrentView('dashboard')} 
       />
 
-      <div className="mt-8 bg-[#111] border border-gray-800 rounded-3xl p-6 md:p-8 flex flex-col items-center">
-        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-4 border border-gray-700 px-3 py-1 rounded-full">
+      <div className="mt-8 bg-white border border-slate-200 rounded-3xl p-6 md:p-8 flex flex-col items-center shadow-sm">
+        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4 border border-slate-200 bg-slate-50 px-3 py-1 rounded-full">
           {currentQuiz.category}
         </span>
         
-        <h2 className="text-xl md:text-2xl font-medium text-center text-white mb-8">
+        <h2 className="text-xl md:text-2xl font-bold text-center text-slate-800 mb-8 leading-relaxed">
           {currentQuiz.question}
         </h2>
 
         <div className="w-full flex flex-col gap-3">
           {currentQuiz.options.map(option => {
             const isSelected = selectedOptionIds.includes(option.id);
-            let borderClass = isSelected ? 'border-blue-500 bg-blue-500/10' : 'border-gray-800 bg-black hover:border-gray-600';
+            let borderClass = isSelected ? 'border-blue-500 bg-blue-50/40 text-blue-800' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50/30';
             let icon = currentQuiz.multiSelect ? (isSelected ? '☑️' : '⬜️') : (isSelected ? '🔘' : '⚪️');
 
             if (isVerified) {
               if (option.isCorrect) {
-                borderClass = 'border-emerald-500 bg-emerald-500/10';
+                borderClass = 'border-emerald-250 bg-emerald-50 text-emerald-800';
                 icon = '✅';
               } else if (isSelected && !option.isCorrect) {
-                borderClass = 'border-red-500 bg-red-500/10 opacity-70';
+                borderClass = 'border-rose-250 bg-rose-50 text-rose-800 opacity-85';
                 icon = '❌';
               } else {
-                borderClass = 'border-gray-800 bg-black opacity-50';
+                borderClass = 'border-slate-200 bg-white opacity-40';
                 icon = currentQuiz.multiSelect ? '⬜️' : '⚪️';
               }
             }
@@ -128,10 +128,10 @@ export const TrainingView = ({ gameState }: { gameState: GameState }) => {
                 key={option.id}
                 onClick={() => handleOptionToggle(option.id)}
                 disabled={isVerified}
-                className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all text-left ${borderClass} ${!isVerified && !isSelected ? 'hover:bg-gray-900/50' : ''}`}
+                className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all text-left cursor-pointer ${borderClass} ${!isVerified && !isSelected ? 'hover:bg-slate-50/50' : ''}`}
               >
                 <span className="text-xl w-6 text-center">{icon}</span>
-                <span className={`text-sm md:text-base ${isVerified && option.isCorrect ? 'text-emerald-400 font-bold' : 'text-gray-300'}`}>
+                <span className={`text-sm md:text-base ${isVerified && option.isCorrect ? 'text-emerald-700 font-bold' : 'text-slate-700 font-medium'}`}>
                   {option.text}
                 </span>
               </button>
@@ -144,18 +144,18 @@ export const TrainingView = ({ gameState }: { gameState: GameState }) => {
             <button
               onClick={verifyAnswer}
               disabled={selectedOptionIds.length === 0}
-              className="w-full py-4 bg-blue-600 text-white font-black rounded-xl hover:bg-blue-500 active:scale-95 transition-all uppercase tracking-widest text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 active:scale-95 transition-all uppercase tracking-widest text-sm disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 cursor-pointer shadow-sm"
             >
               Verify Answer
             </button>
           ) : (
             <div className="w-full flex flex-col items-center animate-in slide-in-from-bottom-2">
-              <span className={`text-xl font-black uppercase tracking-widest mb-4 ${isCorrect ? 'text-emerald-400' : 'text-red-500'}`}>
+              <span className={`text-xl font-black uppercase tracking-widest mb-4 ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`}>
                 {isCorrect ? 'SUCCESS! +5 EXP' : 'FAILED! -1 Focus'}
               </span>
               <button
                 onClick={handleNext}
-                className={`w-full py-4 text-black font-black rounded-xl hover:opacity-90 active:scale-95 transition-all uppercase tracking-widest text-sm ${isCorrect ? 'bg-emerald-500' : 'bg-red-500'}`}
+                className={`w-full py-4 text-white font-bold rounded-xl hover:opacity-90 active:scale-95 transition-all uppercase tracking-widest text-sm cursor-pointer shadow-sm ${isCorrect ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'}`}
               >
                 Claim & Next
               </button>

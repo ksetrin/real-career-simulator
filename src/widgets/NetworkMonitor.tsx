@@ -23,39 +23,31 @@ export function NetworkMonitor() {
   const renderContent = () => {
     switch (statusEvent.status) {
       case 'idle':
-        return <span style={{ color: '#4CAF50', opacity: 0.8 }}>[ Network: Standby ]</span>;
+        return (
+          <span className="text-emerald-600 font-bold flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            Network: Standby
+          </span>
+        );
       case 'loading':
         return (
-          <span style={{ color: '#FFC107', animation: 'pulse 1.5s infinite' }}>
-            [ Routing ➔ {statusEvent.provider} ]
+          <span className="text-blue-600 font-bold flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping shrink-0" />
+            Routing &rarr; {statusEvent.provider}
           </span>
         );
       case 'fallback':
         return (
-          <span style={{ color: '#F44336' }}>
-            [ {statusEvent.failedProvider} ❌ ➔ Rerouting ➔ {statusEvent.nextProvider} ]
+          <span className="text-rose-600 font-bold flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+            {statusEvent.failedProvider} ❌ &rarr; Rerouting &rarr; {statusEvent.nextProvider}
           </span>
         );
     }
   };
 
   return (
-    <div style={{
-      fontSize: '0.85rem',
-      fontFamily: 'monospace',
-      background: 'rgba(0,0,0,0.4)',
-      padding: '4px 12px',
-      borderRadius: '4px',
-      border: '1px solid #333',
-      display: 'inline-block'
-    }}>
-      <style>{`
-        @keyframes pulse {
-          0% { opacity: 0.6; }
-          50% { opacity: 1; text-shadow: 0 0 8px rgba(255, 193, 7, 0.6); }
-          100% { opacity: 0.6; }
-        }
-      `}</style>
+    <div className="bg-white/95 border border-slate-200 shadow-sm px-4 py-2 rounded-full text-[10px] font-black tracking-widest uppercase inline-flex items-center">
       {renderContent()}
     </div>
   );

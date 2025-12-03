@@ -39,7 +39,7 @@ export default function App() {
   return (
     <div className="min-h-screen w-full flex flex-col items-center bg-slate-50 text-slate-900 font-sans p-4 overflow-x-hidden">
       {/* Global Header */}
-      <Header />
+      <Header gameState={gameState} />
       <div style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 50 }}>
         <NetworkMonitor />
       </div>

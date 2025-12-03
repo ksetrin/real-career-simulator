@@ -25,3 +25,9 @@ dist-ssr
 
 # Project specific ignores
 /docs/README.md
+
+# OMC & Claude Code
+.claude
+.claude-data
+.omc
+omc

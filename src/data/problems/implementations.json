@@ -1,0 +1,66 @@
+[
+  {
+    "id": "js_029",
+    "topic": "Каррирование (Currying)",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое каррирование? Реализуйте универсальную функцию curry.",
+    "answer": "Каррирование — преобразование f(a, b, c) в f(a)(b)(c). Каждый вызов возвращает функцию, ожидающую следующий аргумент. Реализация: function curry(fn) { return function curried(...args) { return args.length >= fn.length ? fn(...args) : (...more) => curried(...args, ...more); }; }. Применение: создание специализированных функций через partial application, функциональное программирование. Пример: const add = curry((a, b) => a + b); const add5 = add(5); add5(3) === 8."
+  },
+  {
+    "id": "js_030",
+    "topic": "Мемоизация",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое мемоизация? Реализуйте функцию memoize.",
+    "answer": "Мемоизация — кэширование результатов вызова функции по аргументам. При повторном вызове с теми же аргументами возвращается кэшированный результат. Реализация: function memoize(fn) { const cache = new Map(); return function(...args) { const key = JSON.stringify(args); if (cache.has(key)) return cache.get(key); const result = fn(...args); cache.set(key, result); return result; }; }. Ограничение: JSON.stringify не работает для циклических ссылок и функций. В React: useMemo, useCallback, React.memo — встроенная мемоизация."
+  },
+  {
+    "id": "js_031",
+    "topic": "Debounce и Throttle",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "В чём разница между debounce и throttle? Реализуйте оба.",
+    "answer": "Debounce: функция вызывается только после N мс с момента последнего вызова. Реализация: function debounce(fn, ms) { let timer; return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); }; }. Применение: поиск при вводе — вызвать API когда пользователь перестал печатать. Throttle: не чаще одного раза в N мс. Реализация: function throttle(fn, ms) { let last = 0; return (...args) => { const now = Date.now(); if (now - last >= ms) { last = now; fn(...args); } }; }. Применение: обработка scroll/resize (не чаще 60fps)."
+  },
+  {
+    "id": "js_036",
+    "topic": "EventEmitter — реализация",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Реализуйте класс EventEmitter с методами on, off, emit, once.",
+    "answer": "class EventEmitter { constructor() { this._events = {}; } on(event, handler) { (this._events[event] ??= []).push(handler); return this; } off(event, handler) { this._events[event] = (this._events[event] || []).filter(h => h !== handler && h._original !== handler); return this; } emit(event, ...args) { [...(this._events[event] || [])].forEach(h => h(...args)); return this; } once(event, handler) { const wrapper = (...args) => { handler(...args); this.off(event, wrapper); }; wrapper._original = handler; return this.on(event, wrapper); } }. Ключевые детали: once через wrapper с _original для корректного off; emit работает со снимком массива (spread) для безопасности при модификации в процессе итерации."
+  },
+  {
+    "id": "js_040",
+    "topic": "compose и pipe",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Реализуйте функции compose и pipe для функциональной композиции.",
+    "answer": "compose применяет функции справа налево: compose(f, g, h)(x) === f(g(h(x))). Реализация: const compose = (...fns) => x => fns.reduceRight((v, f) => f(v), x). pipe применяет слева направо: pipe(h, g, f)(x) === f(g(h(x))). Реализация: const pipe = (...fns) => x => fns.reduce((v, f) => f(v), x). Применение: трансформация данных без временных переменных. Пример: const process = pipe(normalize, validate, transform, format); process(rawData). В TypeScript важна типизация каждой функции — каждая принимает выход предыдущей."
+  },
+  {
+    "id": "js_043",
+    "topic": "Реализация Promise.all",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Реализуйте Promise.all с нуля.",
+    "answer": "function promiseAll(promises) { return new Promise((resolve, reject) => { if (!promises.length) return resolve([]); const results = new Array(promises.length); let remaining = promises.length; promises.forEach((p, i) => { Promise.resolve(p).then(val => { results[i] = val; if (--remaining === 0) resolve(results); }).catch(reject); }); }); }. Ключевые детали: Promise.resolve(p) оборачивает не-промисы; результаты сохраняются по индексу для порядка; любая ошибка немедленно отклоняет (первый reject побеждает); пустой массив сразу резолвится с []."
+  },
+  {
+    "id": "rn_033",
+    "topic": "Reanimated: sticky header через useAnimatedScrollHandler",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Реализуйте sticky header на React Native Reanimated: хедер скрывается при прокрутке вниз и появляется при прокрутке вверх.",
+    "answer": "const translateY = useSharedValue(0); const lastScrollY = useSharedValue(0); const onScroll = useAnimatedScrollHandler({ onScroll: (e) => { const dy = e.contentOffset.y - lastScrollY.value; translateY.value = Math.max(0, Math.min(HEADER_HEIGHT, translateY.value + dy)); lastScrollY.value = e.contentOffset.y; } }); const headerStyle = useAnimatedStyle(() => ({ transform: [{ translateY: withTiming(-translateY.value, { duration: 150 }) }] })); Использование: <Animated.View style={headerStyle} /> и <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16}>. Ключевые детали: вся логика выполняется на UI-thread (worklet) — 60fps без нагрузки на JS-поток; withTiming добавляет плавность; clamp через Math.max/min ограничивает смещение в диапазоне [0, HEADER_HEIGHT]; lastScrollY хранит предыдущую позицию для вычисления дельты."
+  },
+  {
+    "id": "impl_044",
+    "topic": "Currying Implementation",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Реализуйте функцию `sum`, которая поддерживает цепочку вызовов `sum(1)(2)(3)()` и возвращает результат сложения всех аргументов.",
+    "answer": "Курринг преобразует функцию с несколькими аргументами в последовательность функций с одним аргументом.\n```javascript\nfunction sum(a) {\n  return function(b) {\n    if (b === undefined) {\n      return a; // Если аргумент не передан, возвращаем накопленный результат\n    }\n    return sum(a + b); // Возвращаем новую функцию с новым значением\n  };\n}\n// Или более краткий вариант с Symbol.toPrimitive для вызова без скобок sum(1)(2)(3)\nfunction sum(a) {\n  const fn = function(b) {\n    if (b === undefined) return fn;\n    return sum(a + b);\n  };\n  fn.toString = () => a;\n  fn.valueOf = () => a;\n  return fn;\n}\n```\nКлючевой момент: функция должна возвращать саму себя (или функцию, которая при приведении к примитиву вернет сумму), пока не будет явно запрошено значение (вызов без аргументов или преобразование в число/строку)."
+  }
+]

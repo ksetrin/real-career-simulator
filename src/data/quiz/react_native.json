@@ -1,0 +1,562 @@
+[
+  {
+    "id": "rn_q001",
+    "category": "react_native",
+    "question": "Какой flexDirection по умолчанию в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "row",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "column",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "row-reverse",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "column-reverse",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q002",
+    "category": "react_native",
+    "question": "Чем FlatList лучше ScrollView для больших списков?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "FlatList поддерживает горизонтальный скролл, ScrollView — нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "FlatList виртуализирует — рендерит только видимые элементы",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "FlatList работает быстрее при малом числе элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "FlatList автоматически кэширует данные",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q003",
+    "category": "react_native",
+    "question": "Что такое Hermes в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS-движок для стилизации",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "JS-движок с AOT-компиляцией в байт-код, оптимизированный для мобильных",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Библиотека анимаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Менеджер навигации",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q004",
+    "category": "react_native",
+    "question": "useNativeDriver: true в Animated API — что переносит на нативный поток?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Все CSS-свойства включая layout (width, height)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только transform и opacity — без передачи в JS-поток",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Обработчики событий (onPress)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Все анимации без ограничений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q005",
+    "category": "react_native",
+    "question": "AsyncStorage в React Native:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Синхронный — возвращает значение напрямую",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Асинхронный Promise-based, хранит только строки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Встроен в RN — не требует установки пакета",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Шифрует данные по умолчанию",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q006",
+    "category": "react_native",
+    "question": "Platform.OS в React Native может вернуть: (выберите все верные)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'ios'",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "'android'",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "'web'",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "'desktop'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_q007",
+    "category": "react_native",
+    "question": "getItemLayout в FlatList нужен для:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Изменения стиля элементов списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "scrollToIndex и ускорения рендера — заранее знает размер элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Фильтрации данных в списке",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Добавления анимации при прокрутке",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q008",
+    "category": "react_native",
+    "question": "StyleSheet.create() в отличие от inline-объекта: (выберите все верные)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Валидирует стили в development режиме",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Оптимизирует передачу стилей (ID вместо объекта через bridge)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Поддерживает CSS-переменные и медиа-запросы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Позволяет вложенные стили как в SCSS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_q009",
+    "category": "react_native",
+    "question": "Что такое Bridge в старой архитектуре React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS-движок",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Асинхронный JSON-мост между JS-потоком и нативным потоком",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Система навигации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Инструмент сборки бандла",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q010",
+    "category": "react_native",
+    "question": "AppState.addEventListener отслеживает переход приложения в состояния: (выберите все)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'active'",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "'background'",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "'inactive' (iOS)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "'suspended'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_q011",
+    "category": "react_native",
+    "question": "FlashList от Shopify быстрее FlatList потому что:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использует нативный код вместо JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Переиспользует компоненты (recycler pattern), не создаёт новые при прокрутке",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Рендерит всё заранее в памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключает виртуализацию",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q012",
+    "category": "react_native",
+    "question": "Что такое Yoga в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Библиотека анимаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "C++ реализация Flexbox для вычисления layout",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "JavaScript движок",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Инструмент тестирования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q013",
+    "category": "react_native",
+    "question": "Что такое JSI (JavaScript Interface) в новой архитектуре RN?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Новая система навигации",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "C++ слой для прямых синхронных вызовов между JS и нативным кодом без сериализации",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "JSON Schema Interface для типизации API",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "JavaScript Interop слой для WebView",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q014",
+    "category": "react_native",
+    "question": "react-native-mmkv быстрее AsyncStorage потому что:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хранит данные в облаке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использует mmap (memory-mapped файл) и синхронный JSI API",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сжимает данные перед сохранением",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Работает только в памяти без записи на диск",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q015",
+    "category": "react_native",
+    "question": "Notification Service Extension на iOS позволяет:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отправлять push-уведомления с сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Изменять push-уведомление до его показа (добавить изображение, расшифровать)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Управлять разрешениями на уведомления",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Создавать локальные уведомления",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q016",
+    "category": "react_native",
+    "question": "Что такое EAS (Expo Application Services)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Локальный эмулятор для тестирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Облачные сборки, OTA обновления и публикация в сторы от Expo",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Система аналитики для мобильных приложений",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Expo Analytics Service",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q017",
+    "category": "react_native",
+    "question": "useNativeDriver: true НЕ поддерживает анимацию:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "opacity",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "transform (translateX, scale, rotate)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "width, height, margin (layout properties)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "backgroundColor через Animated.Color",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q018",
+    "category": "react_native",
+    "question": "Что такое CNG (Continuous Native Generation) в Expo?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Continuous Integration для нативных сборок",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Генерация ios/ и android/ папок из конфига (не коммитятся, как node_modules)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Кэширование нативного кода для ускорения сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Система обновления нативных модулей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q019",
+    "category": "react_native",
+    "question": "Что является заменой CodePush после его закрытия в 2025?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fastlane OTA",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "EAS Update (expo-updates)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Firebase Remote Config",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "AppCenter v2",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_q020",
+    "category": "react_native",
+    "question": "Какие платформы поддерживает Platform.OS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'ios' и 'android' только",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "'ios', 'android', 'web' и другие",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "'ios', 'android', 'macos', 'windows'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только 'native'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

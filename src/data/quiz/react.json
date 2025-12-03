@@ -1,0 +1,674 @@
+[
+  {
+    "id": "react_q001",
+    "category": "react",
+    "question": "Что вызывает ре-рендер функционального компонента? (выберите все)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Изменение state",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Изменение props",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Изменение ref.current",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ре-рендер родительского компонента",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_q002",
+    "category": "react",
+    "question": "useEffect с пустым массивом зависимостей [] запускается:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При каждом рендере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только при монтировании компонента",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Только при размонтировании",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Никогда",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q003",
+    "category": "react",
+    "question": "Почему индекс массива — плохой key в списках?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Индексы не уникальны внутри одного массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При сортировке/фильтрации React не может сопоставить элементы по identity → потеря state",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "key должен быть строкой, индекс — число",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "React не принимает числа как key",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q004",
+    "category": "react",
+    "question": "Чем useMemo отличается от useCallback?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useMemo мемоизирует функцию, useCallback — результат",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "useMemo мемоизирует результат вычисления, useCallback — саму функцию",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они полностью идентичны",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useCallback работает асинхронно, useMemo — синхронно",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q005",
+    "category": "react",
+    "question": "React.memo предотвращает ре-рендер дочернего компонента когда:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Всегда — при любом ре-рендере родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Props не изменились (shallow comparison)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "State компонента не изменился",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Нет useEffect в компоненте",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q006",
+    "category": "react",
+    "question": "Для чего основного используется useRef?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Как более быстрая замена useState",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Доступ к DOM и хранение мутируемых значений без вызова ре-рендера",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Кэширование результатов вычислений",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Синхронная работа с DOM после рендера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q007",
+    "category": "react",
+    "question": "Правила хуков запрещают вызывать хуки: (выберите все)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Внутри if/else",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Внутри for-циклов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Внутри вложенных функций",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "В начале функционального компонента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_q008",
+    "category": "react",
+    "question": "useLayoutEffect vs useEffect — ключевое отличие:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useLayoutEffect асинхронный, useEffect — синхронный",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "useLayoutEffect синхронен после DOM-мутаций, до отрисовки браузером",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "useLayoutEffect не поддерживает cleanup-функцию",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useLayoutEffect запускается только при монтировании",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q009",
+    "category": "react",
+    "question": "Context API: когда ре-рендерятся компоненты-потребители useContext?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только при монтировании",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При любом изменении value в Provider",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Только когда изменилось их конкретное поле контекста",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Раз в 100мс независимо от изменений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q010",
+    "category": "react",
+    "question": "Что такое React Fiber?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS-движок React Native",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Архитектура reconciliation с прерываемыми единицами работы",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Библиотека для анимаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "HTTP-клиент для серверного рендеринга",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q011",
+    "category": "react",
+    "question": "Что делает setState(prev => prev + 1) в отличие от setState(count + 1)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Результат всегда одинаков",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Гарантирует актуальное предыдущее значение при батчинге и async-обновлениях",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Работает быстрее",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Это единственный способ обновить state",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q012",
+    "category": "react",
+    "question": "Что такое controlled компонент в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компонент обёрнутый в React.memo",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Компонент чьё значение управляется через React state и onChange",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Компонент с useImperativeHandle",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Компонент который не может ре-рендериться",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q013",
+    "category": "react",
+    "question": "Что делает React.StrictMode?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запрещает использование устаревших API и дважды вызывает рендер в dev для выявления проблем",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Включает strict mode JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Запрещает изменение state напрямую",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Улучшает производительность в production",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q014",
+    "category": "react",
+    "question": "Что может поймать Error Boundary?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ошибки в render/lifecycle методах дочерних компонентов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Ошибки в обработчиках событий (onClick и т.д.)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ошибки в setTimeout колбэках",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ошибки в async/await коде",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q015",
+    "category": "react",
+    "question": "Где React Portal рендерит дочерние элементы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Всегда в document.body",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В указанный DOM-узел вне родительской иерархии",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "В скрытый shadow DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "В iframe",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q016",
+    "category": "react",
+    "question": "Когда useReducer предпочтительнее useState?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда состояние простое (boolean, string)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда сложная логика обновлений и следующее состояние зависит от типа действия",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Когда нужна асинхронная логика",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Всегда — useReducer мощнее useState",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q017",
+    "category": "react",
+    "question": "Что такое automatic batching в React 18?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическое разбиение компонентов на чанки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Объединение нескольких setState в один рендер везде (включая setTimeout и Promise)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое мемоизация всех компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Группировка HTTP запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q018",
+    "category": "react",
+    "question": "React Server Components могут: (выберите все верные)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Напрямую обращаться к БД на сервере",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использовать useState",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Не попадать в клиентский JS бандл",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Иметь event handlers (onClick)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_q019",
+    "category": "react",
+    "question": "Что делает useTransition?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавляет CSS анимации к компонентам",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Помечает обновление как несрочное, позволяя UI оставаться отзывчивым",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Откладывает монтирование компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Группирует несколько setState в транзакцию",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q020",
+    "category": "react",
+    "question": "Для чего нужен хук useId()?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Генерирует UUID для ключей в списках",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Генерирует стабильный уникальный ID консистентный между сервером и клиентом",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Создаёт уникальный ID пользователя",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отслеживает рендеры компонента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q021",
+    "category": "react",
+    "question": "Что такое lifting state up?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перемещение state в глобальный Redux store",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поднятие state в ближайшего общего предка двух компонентов для синхронизации",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использование useRef вместо useState",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оптимизация state через useMemo",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q022",
+    "category": "react",
+    "question": "Хук useSyncExternalStore используется для:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Синхронизации компонентов через WebSocket",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Безопасной подписки на внешние хранилища в Concurrent Mode",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Синхронного обновления нескольких useState",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Синхронизации state между вкладками браузера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q023",
+    "category": "react",
+    "question": "В чём разница между useCallback и useMemo?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useCallback мемоизирует функцию, useMemo — результат вычисления",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Они полностью идентичны",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "useMemo мемоизирует функцию, useCallback — результат",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useCallback работает только с async функциями",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_q024",
+    "category": "react",
+    "question": "Какой хук React 19 можно вызывать внутри if/for?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useState",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "use()",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "useEffect",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useCallback",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

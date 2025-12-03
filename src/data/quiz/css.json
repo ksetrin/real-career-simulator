@@ -1,0 +1,506 @@
+[
+  {
+    "id": "css_q001",
+    "category": "css",
+    "question": "box-sizing: border-box означает что width включает:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только content",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "content + padding + border",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "content + padding + border + margin",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только padding",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q002",
+    "category": "css",
+    "question": "z-index работает только на элементах с:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "display: flex",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "position != static (или flex/grid дочерних)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "overflow: hidden",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "display: block",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q003",
+    "category": "css",
+    "question": "Что создаёт новый stacking context? (выберите все верные)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "position + z-index != auto",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "opacity < 1",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "transform != none",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "display: block",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_q004",
+    "category": "css",
+    "question": "position: sticky — как работает элемент?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Всегда фиксирован во viewport как fixed",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Фиксируется при прокрутке пока не выйдет за пределы родительского контейнера",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Выпадает из потока документа полностью",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Работает только в flex-контейнере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q005",
+    "category": "css",
+    "question": "CSS specificity в порядке убывания приоритета:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Элементы > классы > ID > inline",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "inline > ID > классы/атрибуты/псевдоклассы > элементы",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "ID > inline > классы > элементы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только порядок объявления в файле важен",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q006",
+    "category": "css",
+    "question": "Чем CSS Grid принципиально отличается от Flexbox?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Grid быстрее рендерится",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Grid — двумерная система (строки И столбцы), Flexbox — одномерная",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Flexbox поддерживают меньше браузеров",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Grid не поддерживает gap",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q007",
+    "category": "css",
+    "question": "Какие операции вызывают reflow (layout)? (выберите все)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Изменение width или height",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Изменение margin или padding",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Изменение opacity",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Изменение color или background-color",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_q008",
+    "category": "css",
+    "question": "Чем display: none отличается от visibility: hidden?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Разницы нет, оба скрывают элемент",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "display: none удаляет из потока (не занимает место), visibility: hidden скрывает но место сохраняет",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "visibility: hidden работает только в Chrome",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "display: none применимо только к блочным элементам",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q009",
+    "category": "css",
+    "question": "Что делает CSS функция clamp(min, ideal, max)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ограничивает значение в диапазоне [min, max]",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Выбирает минимальное из трёх значений",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обрезает контент блока",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Зажимает позицию sticky элемента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q010",
+    "category": "css",
+    "question": "CSS Custom Properties (переменные) наследуются по DOM?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Нет, только в рамках одного компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Да, дочерние элементы наследуют переменные родителя",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Только если объявлены в :root",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только в Shadow DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q011",
+    "category": "css",
+    "question": "Что такое Container Queries (@container)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Стили зависящие от ширины viewport",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Стили зависящие от размера контейнера элемента, а не viewport",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Запросы к CSS Custom Properties",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Условный рендер CSS блоков",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q012",
+    "category": "css",
+    "question": "isolation: isolate создаёт:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS изоляцию стилей как в Shadow DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Новый stacking context без побочных эффектов (opacity/transform)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Изолированный CSS модуль",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Блок с изолированными z-index переменными",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q013",
+    "category": "css",
+    "question": "CSS @layer позволяет:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Создавать CSS анимации по слоям",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Управлять порядком каскада независимо от специфичности",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Группировать CSS переменные",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Подключать CSS файлы ленивым способом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q014",
+    "category": "css",
+    "question": "Единица fr в CSS Grid означает:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Фиксированный размер в пикселях",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Долю доступного свободного пространства в grid-контейнере",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Размер шрифта относительно родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Fractional: дробь от 100%",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q015",
+    "category": "css",
+    "question": "Чем align-items отличается от align-content в Flexbox?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "align-items выравнивает строки при flex-wrap, align-content — элементы внутри строки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "align-items выравнивает элементы внутри строки; align-content — строки при flex-wrap",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они делают одно и то же",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "align-content работает только с Grid",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q016",
+    "category": "css",
+    "question": "Что делает CSS свойство will-change?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Декларирует что свойство никогда не изменится",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Подсказывает браузеру заранее создать compositor layer для плавных анимаций",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Предотвращает изменение свойства через JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Указывает что стили применятся только после изменения DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q017",
+    "category": "css",
+    "question": "Методология BEM: что означает элемент (E)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Самостоятельный независимый компонент",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Часть блока (через __), не используется вне своего блока",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Модификатор состояния блока",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обёртка вокруг блока",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_q018",
+    "category": "css",
+    "question": "Какие CSS свойства НЕ вызывают reflow при анимации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "width и height",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "transform и opacity",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "margin и padding",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "top и left",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

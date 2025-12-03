@@ -1,0 +1,242 @@
+[
+  {
+    "id": "test_001",
+    "topic": "Пирамида тестирования",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "Что такое пирамида тестирования? Какие типы тестов существуют?",
+    "answer": "Пирамида тестирования (Мартин Фаулер): Unit тесты (основание) — много, дёшевы, быстры, изолированы. Integration тесты (середина) — меньше, проверяют взаимодействие модулей. E2E тесты (вершина) — мало, дорогие, медленные, реальный браузер. Unit: чистые функции, хуки, бизнес-логика — изолированно с моками. Integration: компонент с реальными хуками и замоканным API (MSW). E2E: полный пользовательский сценарий в реальном браузере. 'Trophy' (Kent C. Dodds): акцент на integration, меньше unit (так как unit могут все проходить при сломанной интеграции). Практика для React: unit для хуков/логики, integration с RTL для компонентов, E2E для critical paths."
+  },
+  {
+    "id": "test_002",
+    "topic": "Jest основы",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "Расскажите об основах Jest. Что такое describe, it/test, expect?",
+    "answer": "Jest — test runner + assertion library + mocking framework. describe — группировка тестов логически. it/test — отдельный тест. expect(value).matcher() — утверждения: toBe (строгое равенство), toEqual (глубокое), toBeTruthy/toBeFalsy, toContain, toHaveBeenCalledWith, toThrow. Lifecycle: beforeAll/afterAll (один раз для suite), beforeEach/afterEach (перед/после каждого теста). jest.config.ts — настройка: testEnvironment (jsdom для React), moduleNameMapper (алиасы), setupFilesAfterFramework (global setup). Покрытие: jest --coverage генерирует отчёт. Тест считается хорошим: быстрый, детерминированный, изолированный, читаемый."
+  },
+  {
+    "id": "test_003",
+    "topic": "React Testing Library",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "В чём философия React Testing Library? Как она отличается от Enzyme?",
+    "answer": "RTL философия: 'Test the way users use it'. Тесты взаимодействуют с компонентами через доступные пользователю элементы (текст, роли, placeholder), не через внутренние детали реализации. Enzyme (устарел): тестировал internal state, lifecycle methods, методы компонентов — хрупкие тесты. RTL запросы по приоритету: getByRole (предпочтительно, семантика), getByLabelText (формы), getByPlaceholderText, getByText, getByDisplayValue, getByAltText, getByTestId (последний резерв). Принцип: если тест ломается при рефакторинге без изменения поведения — тест неправильный. userEvent предпочтительнее fireEvent — симулирует реальное взаимодействие."
+  },
+  {
+    "id": "test_004",
+    "topic": "Моки в Jest",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Как работают jest.mock, jest.fn, jest.spyOn? В чём разница?",
+    "answer": "jest.fn(): создаёт mock-функцию, отслеживает вызовы и аргументы. jest.fn(() => 42) задаёт реализацию. jest.mock('module'): мокирует весь модуль — все экспорты становятся jest.fn(). Автоматически поднимается (hoisting) в начало файла. jest.spyOn(obj, 'method'): оборачивает существующий метод в mock, сохраняя оригинальную реализацию по умолчанию. Удобно для частичного мока. mockReturnValue/mockResolvedValue: задать возвращаемое значение. mockImplementation: задать реализацию. Очистка: jest.clearAllMocks (сбрасывает вызовы), jest.resetAllMocks (+ реализации), jest.restoreAllMocks (восстанавливает spyOn). В конфиге: clearMocks: true автоматически."
+  },
+  {
+    "id": "test_005",
+    "topic": "Тестирование async кода",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Как тестировать асинхронный код в Jest + RTL?",
+    "answer": "async/await в тестах: it('loads data', async () => { render(<Component />); await waitFor(() => expect(screen.getByText('Data')).toBeInTheDocument()); }). waitFor: ждёт пока assertion перестанет бросать ошибку (polling). findBy*: встроенный async вариант getBy* (waitFor + getBy). findByText('...') — ждёт появления текста. Тайм-ауты: waitFor({ timeout: 3000 }). Тестирование ошибок: mockRejectedValue + waitFor(() => expect(screen.getByText('Error')).toBeVisible()). act() оборачивает действия вызывающие state updates — RTL делает это автоматически через render/fireEvent/userEvent. Если видите 'Warning: act(...)' — значит async state update не обёрнут."
+  },
+  {
+    "id": "test_006",
+    "topic": "MSW (Mock Service Worker)",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Что такое MSW? Почему предпочтительнее jest.mock для API?",
+    "answer": "MSW (Mock Service Worker) перехватывает сетевые запросы на уровне Service Worker (в браузере) или Node.js request interceptor (в тестах). Преимущества над jest.mock: 1) Перехватывает настоящий fetch — тест проходит через реальный API-слой. 2) Одни и те же handlers для тестов и разработки (dev mock server). 3) Не привязан к реализации (axios, fetch, любая библиотека). Настройка: handlers = [http.get('/api/user', () => HttpResponse.json(mockUser))]; server = setupServer(...handlers); beforeAll(() => server.listen()). MSW v2: новый API с http и HttpResponse. Идеально в паре с React Query — тестируем весь стек данных."
+  },
+  {
+    "id": "test_007",
+    "topic": "Тестирование хуков",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Как тестировать кастомные React хуки?",
+    "answer": "renderHook из @testing-library/react: const { result } = renderHook(() => useCounter(0)); expect(result.current.count).toBe(0); act(() => result.current.increment()); expect(result.current.count).toBe(1). act() обязателен для действий, вызывающих state updates. Для хуков с зависимостями (context, providers): renderHook(() => useUser(), { wrapper: AuthProvider }). Async хуки: await waitFor(() => expect(result.current.data).toBeDefined()). Тестировать хук напрямую или через компонент? Если логика сложная и переиспользуемая — renderHook. Если хук тесно связан с UI — тестировать через компонент. renderHook — реализация того же принципа RTL: тестируй поведение, не детали."
+  },
+  {
+    "id": "test_008",
+    "topic": "Snapshot тестирование",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Что такое snapshot тестирование? Каковы его преимущества и недостатки?",
+    "answer": "Snapshot: рендерим компонент, сохраняем сериализованный вывод в файл (.snap). При следующем запуске сравниваем с сохранённым — если отличается, тест падает. Обновление: jest --updateSnapshot. Преимущества: быстро покрывает UI регрессии, легко добавить, хорошо для компонентов-справочников. Недостатки: 1) Хрупкие — любое намеренное изменение UI требует обновления. 2) Команды часто слепо обновляют (--updateSnapshot) без анализа. 3) Большие снапшоты нечитаемы. 4) Не тестируют поведение. Рекомендация: используйте snapshot для маленьких pure компонентов (иконки, typography). Prefer RTL с explicit assertions для интерактивных компонентов. Visual regression testing — лучшая альтернатива."
+  },
+  {
+    "id": "test_009",
+    "topic": "TDD практика",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Что такое TDD? Когда его стоит применять на фронтенде?",
+    "answer": "TDD (Test-Driven Development): Red → Green → Refactor. Пишем тест (падает), пишем минимальный код (проходит), рефакторим. Преимущества: чистый интерфейс (дизайн через тест), 100% покрытие by default, быстрая обратная связь, документация. Когда подходит для фронтенда: чистая бизнес-логика (функции, хуки), алгоритмы (валидация, форматирование), утилиты. Когда сложно: UI компоненты (сложно заранее написать тест для визуального), exploratory разработка, прототипирование. Практика в BigTech РФ: TDD чаще применяют для критических путей (оплата, авторизация, расчёты) и редко для всего подряд. Важнее иметь тесты, чем написать их строго по TDD."
+  },
+  {
+    "id": "test_010",
+    "topic": "Покрытие кода",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Что измеряет code coverage? Почему 100% покрытие не гарантирует качество?",
+    "answer": "Jest coverage измеряет: Statements (строки выполнены), Branches (ветки if/else покрыты), Functions (функции вызваны), Lines. Конфигурация: coverageThreshold в jest.config — CI падает если ниже порога. Почему 100% ≠ качество: 1) Тест может выполнить строку без meaningful assertion. 2) Не все комбинации входных данных покрыты. 3) Интеграция модулей не проверена. 4) Тесты могут проверять 'что код делает' а не 'должен ли он это делать'. Практика: разумный порог (70-80%) + обязательное покрытие критических путей. Mutation testing более качественная метрика. Важнее: тесты, которые ловят реальные баги."
+  },
+  {
+    "id": "test_011",
+    "topic": "Playwright vs Cypress",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "Сравните Playwright и Cypress для E2E тестирования.",
+    "answer": "Cypress: запускается в браузере (iframe), собственная архитектура. Плюсы: удобный DX, time-travel debugging, automatic waiting. Минусы: один браузер (Chromium по умолчанию), нет настоящего multi-tab, ограниченная работа с файловой системой, медленнее для больших наборов. Playwright: от Microsoft, запускается снаружи браузера через DevTools Protocol. Плюсы: Chromium + Firefox + WebKit (Safari), multi-tab и multi-browser, более быстрый параллелизм, API для мобильных viewport, лучше для сложных сценариев. Минусы: менее наглядный DX из коробки. Тренд 2024-2025: Playwright становится стандартом в BigTech за кросс-браузерность. Cypress — всё ещё популярен в небольших командах."
+  },
+  {
+    "id": "test_012",
+    "topic": "Тестирование React Query",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "Как тестировать компоненты использующие React Query?",
+    "answer": "Проблема: компоненты с useQuery нужен QueryClient Provider. Подход: создать wrapper для renderHook и render: const wrapper = ({ children }) => <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{children}</QueryClientProvider>. retry: false — не ретраить в тестах. Мокирование: MSW перехватывает fetch — React Query работает прозрачно. Альтернатива: jest.mock('./api') и mockResolvedValue. Тестирование loading state: waitForElementToBeRemoved(() => screen.getByText('Loading')). Error state: MSW возвращает http 500 → тест проверяет ошибку. Полезно: @testing-library/react v14+ автоматически оборачивает в act."
+  },
+  {
+    "id": "test_013",
+    "topic": "Accessibility тестирование",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Как тестировать доступность (accessibility) компонентов?",
+    "answer": "jest-axe: запускает axe-core accessibility checker прямо в Jest. const { container } = render(<Button />); const results = await axe(container); expect(results).toHaveNoViolations(). Проверяет: отсутствие alt у изображений, ARIA атрибуты, контрастность, семантика. RTL getByRole: использует ARIA roles — хорошие тесты по умолчанию проверяют accessibility (button, heading, textbox, checkbox). Storybook + Storybook a11y addon: визуальная проверка в процессе разработки. Playwright/Cypress: accessibility audit через axe-playwright. Lighthouse accessibility score в CI. Ограничение автоматических тестов: покрывают ~30% проблем доступности — нужны ручные проверки и тестирование с screen reader."
+  },
+  {
+    "id": "test_014",
+    "topic": "Виртуальный рендер vs реальный DOM",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "В чём разница между jsdom и реальным браузером в тестах? Когда что использовать?",
+    "answer": "jsdom (по умолчанию в Jest): эмулирует DOM в Node.js. Плюсы: быстрый (нет реального браузера), работает в CI без GUI. Минусы: не поддерживает layout (offsetWidth/offsetHeight всегда 0), нет реального CSS, нет IntersectionObserver, ResizeObserver, некоторых WebAPIs. happy-dom: более быстрая альтернатива jsdom, чуть лучше coverage API. Реальный браузер (Playwright, Cypress): полная поддержка всего, медленнее, нужен GUI или headless. Когда jsdom: юнит и интеграционные тесты без layout зависимостей. Когда реальный браузер: анимации, drag-and-drop, scroll behaviour, IntersectionObserver, визуальные регрессии. Vitest поддерживает browser mode с реальным Chromium."
+  },
+  {
+    "id": "test_015",
+    "topic": "Мутационное тестирование",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "Что такое mutation testing? Как оно улучшает качество тест-сьюта?",
+    "answer": "Mutation testing автоматически вносит небольшие изменения (мутации) в код — например меняет === на !===, + на -, удаляет условие — и проверяет падают ли тесты. Если тест не замечает мутацию — это 'выживший мутант', признак слабого теста. Mutation Score = убитые мутанты / всего мутантов. Библиотека для JS: Stryker Mutator. Преимущество перед coverage: code coverage говорит 'строка выполнена', mutation testing говорит 'утверждение правильно'. Пример слабой проверки: expect(result).toBeDefined() — пройдёт даже если result === 42 вместо 43. Mutation testing выявит это. Недостаток: медленно, ложные мутанты (эквивалентные — меняют код но не поведение). Используют для критических модулей."
+  },
+  {
+    "id": "test_016",
+    "topic": "Contract тестирование",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "Что такое contract testing? Как работает Pact?",
+    "answer": "Contract testing: потребитель (фронтенд) и провайдер (backend) независимо проверяют что их интерфейс совместим. Без contract tests: E2E тесты интегрируют оба — медленно, хрупко, требует оба запущены. Pact (Consumer-Driven Contract): фронтенд описывает ожидания (interactions) → генерирует pact-файл → backend верифицирует что соответствует. Если backend меняет API несовместимо — пакт-тест падает без запуска E2E. Преимущества: быстрый feedback при breaking changes, фронтенд и backend могут деплоиться независимо. Применение в BigTech: при микросервисной архитектуре когда команды независимы. Альтернатива: OpenAPI schema validation тестами — менее строго, но проще внедрить."
+  },
+  {
+    "id": "test_017",
+    "topic": "Visual Regression Testing",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "Что такое visual regression testing? Какие инструменты использовать?",
+    "answer": "Visual regression testing: делаем скриншот компонента/страницы, сравниваем с эталоном пиксель за пикселем — при отличии тест падает с diff-изображением. Инструменты: Chromatic (Storybook-интеграция, облако): удобно для UI-библиотек, review изменений в интерфейсе. Percy (BrowserStack): интеграция с CI. Playwright: встроенный expect(page).toHaveScreenshot() — собственный механизм скриншотов. BackstopJS: для страниц через URL. Проблемы: нестабильность из-за анимаций, шрифтов, внешних данных — нужна фиксация. Применение: дизайн-системы, компонентные библиотеки, критичные маркетинговые страницы. В BigTech РФ: Авито и Тинькофф используют Storybook + Chromatic для UI-компонентов."
+  },
+  {
+    "id": "test_018",
+    "topic": "Стратегия тестирования в CI/CD",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "Как организовать эффективную стратегию тестирования в CI/CD pipeline?",
+    "answer": "Принципы: быстрый фидбэк, надёжность (no flaky tests), параллелизм. Pipeline слои: 1) Pre-commit (husky + lint-staged): linting, type check, unit тесты затронутых файлов — <30s. 2) CI on PR: unit + integration тесты параллельно, coverage check — <5 min. 3) Merge to main: full test suite включая E2E (только smoke/critical path) — <15 min. 4) Staging deploy: полный E2E suite. Flaky tests: quarantine (отдельный job, не блокирует merge) + fix SLA. Affected testing: Nx/Turborepo запускают тесты только изменённых пакетов. Test sharding: Playwright --shard разбивает E2E на параллельные runners. Отчёты: Allure или встроенные CI reports с историей прогонов."
+  },
+  {
+    "id": "test_019",
+    "topic": "Detox для React Native",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "Что такое Detox и как тестировать React Native приложения E2E?",
+    "answer": "Detox — E2E тест-фреймворк для React Native от Wix. Запускает реальный симулятор/эмулятор и управляет им программно. Особенность: синхронизация с JS-потоком (ждёт пока приложение 'успокоится' — нет pending анимаций, fetch'ей) — no arbitrary waits. API: element(by.id('loginButton')).tap(); element(by.text('Submit')).tap(); expect(element(by.id('dashboard'))).toBeVisible(). Матчеры: by.id, by.text, by.type. Проблемы: медленная настройка, нужен Mac для iOS, нестабильность при анимациях. Альтернатива: Maestro (YAML-based, проще настройки, кросс-платформенный). Appium: более универсальный, но медленнее. Для критических флоу (онбординг, оплата) E2E оправдан."
+  },
+  {
+    "id": "test_020",
+    "topic": "Property-based тестирование",
+    "category": "testing",
+    "minLevel": 4,
+    "question": "Что такое property-based testing? Как реализовать в JavaScript?",
+    "answer": "Property-based testing: вместо конкретных примеров описываем свойства (инварианты) которым должна удовлетворять функция, фреймворк генерирует сотни случайных входных данных и пытается найти опровержение. Пример: сортировка должна: 1) вернуть тот же набор элементов, 2) каждый элемент ≤ следующего — это свойства, не конкретный тест. При нахождении сбоя: shrinking — автоматическое нахождение минимального воспроизводящего примера. Библиотеки для JS: fast-check (TypeScript-friendly, shrinking), jsverify. Применение: алгоритмы, парсеры, сериализация/десериализация, валидация (round-trip: serialize → deserialize должен дать оригинал). Особенно эффективно находит edge cases которые вручную сложно придумать."
+  },
+  {
+    "id": "test_021",
+    "topic": "Testing Strategy: Unit vs Integration vs E2E",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "Как вы тестировали продукт? Какие инструменты использовали для unit, интеграционных и end-to-end тестов?",
+    "answer": "Стратегия тестирования фронтенда обычно включает: 1) **Unit-тесты**: Тестируют чистые функции, утилиты и изолированные компоненты. Инструменты: Jest, Vitest + Testing Library (для UI компонентов). Фокус на поведении компонента, а не на реализации. 2) **Интеграционные тесты**: Проверяют взаимодействие компонентов друг с другом и с API. Используется тот же Testing Library + MSW (Mock Service Worker) для мокинга сетевых запросов. 3) **E2E (End-to-End) тесты**: Проверяют пользовательские сценарии в браузере. Инструменты: Cypress, Playwright. Важно покрывать критические пути (логин, оплата, основные формы). Также используется Storybook для визуального тестирования и документации компонентов."
+  },
+  {
+    "id": "test_022",
+    "topic": "Валидация дат в Yup",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Какие методы библиотеки `Yup` можно использовать для валидации диапазона дат и проверки корректности значений?",
+    "answer": "Для валидации дат в `Yup` используются следующие методы:\n\n1. **`yup.date()`:** Базовый валидатор для типа Date.\n2. **`min()` / `max()`:** Ограничение количества элементов в массиве (если диапазон представлен массивом).\n3. **`test()`:** Самый мощный инструмент для кастомной логики.\n   - Позволяет проверить, что `startDate <= endDate`.\n   - Можно использовать `this.resolve()` для доступа к значениям других полей.\n   - Пример:\n     ```javascript\n     .test('is-valid-range', 'Некорректный диапазон', function(value) {\n       return value[0] <= value[1];\n     })\n     ```\n4. **`required()`:** Проверка на наличие значения.\n5. **`nullable()`:** Разрешение null значения (если диапазон не выбран).\n\n**Рекомендация:**\nДля сложных зависимостей между полями (например, дата окончания не может быть раньше даты начала другого поля) лучше использовать `when()` или `test()` с доступом к контексту."
+  },
+  {
+    "id": "test_023",
+    "topic": "Unit vs Integration Tests in React",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "В чем разница между юнит-тестами и интеграционными тестами в React? Зачем нужен `act()` в Testing Library?",
+    "answer": "**Юнит-тесты:** Тестируют изолированную единицу кода (функцию, хук, простой компонент) без рендеринга DOM или с минимальным рендерингом. Быстрые, стабильные.\n\n**Интеграционные тесты:** Тестируют взаимодействие нескольких компонентов (например, форма, отправляющая запрос). Рендерят дерево компонентов. Проверяют поведение UI и бизнес-логику. Медленнее, но более надежны для покрытия пользовательских сценариев.\n\n**`act()`:**\nReact работает асинхронно (особенно в React 18 с Automatic Batching). Тестовые рендеры и обновления происходят в фоне. `act()` гарантирует, что все обновления состояния, эффекты и рендеры будут завершены до того, как тест перейдет к ассерциям. В современных версиях Testing Library `act` часто вызывается неявно, но он необходим для проверки невидимых изменений или состояний, которые не сразу отражаются в DOM."
+  },
+  {
+    "id": "test_024",
+    "topic": "Testing Requirements in Fintech",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "Какие требования к тестам существуют в проекте 'Свои Финансы'?",
+    "answer": "1. **Обязательность**: Тесты являются обязательными.\n2. **Покрытие (Coverage)**: Встроенная проверка процента покрытия тестов в CI/CD пайплайнах.\n3. **Блокировка деплоя**: Если покрытие ниже порога, сборка не проходит, код не попадает в тест/продакшен.\n4. **Типы тестов**: Используется **Jest** для юнит-тестов.\n5. **Интеграция**: Тесты являются частью качества кода и не могут быть проигнорированы."
+  },
+  {
+    "id": "test_025",
+    "topic": "Debugging Tools and Techniques",
+    "category": "testing",
+    "minLevel": 1,
+    "question": "Какими инструментами вы пользуетесь для отладки кода? Как вы находите ошибки?",
+    "answer": "Основные инструменты отладки: 1. `console.log` — для быстрой проверки переменных и потока выполнения. 2. Browser DevTools Debugger (Chrome DevTools) — использование точек останова (breakpoints), пошаговое выполнение (step over/into), просмотр call stack и scopes. 3. Vue DevTools Extension — специализированный инструмент для инспекции компонентов, реактивных данных, хуков жизненного цикла и событий. 4. Network Tab — для анализа HTTP-запросов и ответов. 5. Performance Tab — для профилирования и поиска узких мест. Комбинация этих инструментов позволяет эффективно находить логические ошибки, проблемы с производительностью и сетевые инциденты."
+  },
+  {
+    "id": "test_026",
+    "topic": "Testing Strategy: Unit vs Visual",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "Какова стратегия тестирования фронтенд-кода в компании? Какие инструменты используются для юнит-тестов и визуального тестирования?",
+    "answer": "1. **Юнит-тесты**: Покрывают чистую логику, утилиты, хелперы и бизнес-правила, не связанные напрямую с UI. Используются Jest, Vitest, Testing Library. Цель — проверка корректности алгоритмов и функций.\n2. **Визуальное тестирование**: Используется Storybook в связке с инструментами вроде Chromatic или Percy. Позволяет делать скриншоты компонентов в разных состояниях и сравнивать их с эталоном, чтобы предотвратить непреднамеренные изменения в UI (CSS, layout).\n3. **Интеграционные/End-to-end тесты**: Для критических путей могут использоваться Cypress или Playwright.\n4. **Подход**: Тестировать нужно то, что может сломаться. UI-компоненты сложнее тестировать на уровне юнит-тестов из-за зависимости от DOM и стилей, поэтому упор делается на визуальный регрессионный контроль и интеграционные тесты."
+  },
+  {
+    "id": "test_027",
+    "topic": "Code Quality Assurance Methods",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "Какие существуют способы обеспечения качества кода (помимо линтеров)?",
+    "answer": "Способы обеспечения качества кода включают: 1. Статический анализ (Linting: ESLint, Prettier). 2. Написание тестов: Unit-тесты (Jest, Vitest), Integration-тесты, E2E-тесты (Cypress, Playwright). 3. Code Review: ручной осмотр кода коллегами. 4. SonarQube: комплексный анализ технического долга, покрытия кода, уязвимостей. 5. Style Guides: единые соглашения по написанию кода в команде. 6. Pre-commit hooks: автоматическая проверка перед коммитом. 7. API-контракты (например, Swagger/OpenAPI) для бэкенда."
+  },
+  {
+    "id": "test_028",
+    "topic": "Code Review Checklist",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "На что ты обращаешь внимание при код-ревью, чтобы понять, что код имеет недостаточное качество?",
+    "answer": "При код-ревью следует обращать внимание на: 1. Именование: переменные и функции должны иметь понятные, описательные имена (избегать abc, x, data). 2. Дублирование кода (DRY): если логика повторяется, её нужно вынести в утилиты или хуки. 3. Размер компонентов: React-компоненты не должны быть слишком большими (например, >300 строк), логику нужно декомпозировать. 4. Избыточное использование хуков: лишний useMemo или useCallback могут ухудшить производительность и читаемость. 5. Обработка ошибок и крайних случаев. 6. Тестируемость кода."
+  },
+  {
+    "id": "test_029",
+    "topic": "Testing Before/After Refactoring",
+    "category": "testing",
+    "minLevel": 3,
+    "question": "Тесты пишутся до или после рефакторинга? Как убедиться, что поведение не изменилось?",
+    "answer": "Золотое правило: тесты должны писаться ДО рефакторинга (или код должен быть уже покрыт тестами). Это создает «защитную сетку». Если тестов нет, сначала нужно написать тесты, описывающие текущее поведение, и убедиться, что они проходят. Только затем проводить рефакторинг и убеждаться, что тесты продолжают проходить. Писать тесты после рефакторинга рискованно, так как можно не заметить регрессию или неверно интерпретировать новое поведение как правильное."
+  },
+  {
+    "id": "test_030",
+    "topic": "Testing Strategy (Unit vs E2E)",
+    "category": "testing",
+    "minLevel": 2,
+    "question": "Какой тестовый стек вы используете? Почему был выбран Cypress вместо Playwright или Jest? Какие слои тестирования вы покрываете?",
+    "answer": "**Стек тестирования**: Обычно включает Unit-тесты (Jest/Vitest) и E2E-тесты (Cypress/Playwright).\n\n**Почему Cypress**: \n- Исторически сложившийся стек.\n- Хорошая поддержка DOM-событий и инспекции.\n- Простой синтаксис для UI-тестов.\n- Встроенные инструменты дебаггинга (Time Travel).\n\n**Почему Playwright**: \n- Поддержка нескольких браузеров (Chromium, Firefox, WebKit) из коробки.\n- Более быстрая работа за счет протокола DevTools.\n- Auto-waiting (автоматическое ожидание элементов).\n- Поддержка мобильных устройств.\n\n**Стратегия тестирования**:\n1. **Unit-тесты**: Покрывают чистые функции, хуки, утилиты. Высокая скорость, изоляция.\n2. **Component-тесты**: Покрывают компоненты React в изоляции (Storybook Testing).\n3. **E2E-тесты**: Покрывают критические пользовательские сценарии (логин, оплата). Cypress/Playwright.\n\n**Золотой пирамиды**: Много unit-тестов, меньше component-тестов, еще меньше E2E-тестов."
+  }
+]

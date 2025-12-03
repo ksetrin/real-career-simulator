@@ -1,0 +1,66 @@
+[
+  {
+    "id": "js_056",
+    "topic": "Алгоритм: подсчёт кораблей в матрице (Морской бой)",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Напишите функцию, которая принимает двумерный массив (0 и 1) и возвращает количество кораблей. Корабль — это связная группа единиц (горизонтальные или вертикальные). Пример: [[1,0,1],[1,0,1],[0,0,1]] → 3 корабля.",
+    "answer": "Подход: BFS/DFS или flood fill. Для каждой непосещённой 1 запускаем обход в ширину/глубину, помечая все связанные клетки как посещённые — это один корабль. function countShips(grid) { const visited = Array.from({length: grid.length}, () => new Array(grid[0].length).fill(false)); let count = 0; for (let r = 0; r < grid.length; r++) { for (let c = 0; c < grid[0].length; c++) { if (grid[r][c] === 1 && !visited[r][c]) { count++; dfs(grid, visited, r, c); } } } return count; } function dfs(grid, visited, r, c) { if (r < 0 || r >= grid.length || c < 0 || c >= grid[0].length || visited[r][c] || grid[r][c] === 0) return; visited[r][c] = true; dfs(grid, visited, r+1, c); dfs(grid, visited, r-1, c); dfs(grid, visited, r, c+1); dfs(grid, visited, r, c-1); } Сложность: O(m*n) время и пространство. Альтернатива без доп. памяти: мутировать исходный массив (помечать 0). LeetCode 200 'Number of Islands' — тот же паттерн."
+  },
+  {
+    "id": "js_057",
+    "topic": "LRU Cache реализация",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Реализуйте LRU Cache (Least Recently Used) с методами get(key) и put(key, value). O(1) для обеих операций.",
+    "answer": "LRU Cache: при достижении capacity удаляет наименее недавно используемый элемент. O(1) достигается комбинацией Map (O(1) lookup) + doubly linked list (O(1) удаление/вставка). class LRUCache { constructor(capacity) { this.capacity = capacity; this.map = new Map(); } get(key) { if (!this.map.has(key)) return -1; const val = this.map.get(key); this.map.delete(key); this.map.set(key, val); return val; } put(key, value) { if (this.map.has(key)) this.map.delete(key); else if (this.map.size >= this.capacity) this.map.delete(this.map.keys().next().value); this.map.set(key, value); } }. Трюк: Map в JS сохраняет порядок вставки, keys().next().value = самый старый ключ. Применение: кэш HTTP-ответов, мемоизация, кэш изображений. LeetCode 146."
+  },
+  {
+    "id": "js_058",
+    "topic": "Retry с exponential backoff",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Реализуйте функцию retry(fn, retries, delay) с exponential backoff и jitter.",
+    "answer": "async function retry(fn, retries = 3, delay = 1000) { for (let attempt = 0; attempt <= retries; attempt++) { try { return await fn(); } catch (err) { if (attempt === retries) throw err; const backoff = delay * Math.pow(2, attempt); const jitter = Math.random() * backoff * 0.1; await new Promise(r => setTimeout(r, backoff + jitter)); } } }. Exponential backoff: задержка удваивается при каждой попытке (1s, 2s, 4s, 8s). Jitter: случайная добавка чтобы клиенты не штурмовали сервер одновременно. Применение: API-запросы при нестабильной сети, очереди задач. Расширения: передать shouldRetry(error) для условного retry (сетевые ошибки — retry, бизнес-ошибки — нет); maxDelay чтобы не ждать бесконечно."
+  },
+  {
+    "id": "js_059",
+    "topic": "Async pool: N параллельных промисов",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Реализуйте функцию asyncPool(poolLimit, items, iteratorFn) — выполняет не более N промисов одновременно.",
+    "answer": "async function asyncPool(poolLimit, items, iteratorFn) { const results = []; const executing = new Set(); for (const item of items) { const promise = Promise.resolve().then(() => iteratorFn(item, items)); results.push(promise); executing.add(promise); promise.finally(() => executing.delete(promise)); if (executing.size >= poolLimit) { await Promise.race(executing); } } return Promise.all(results); }. Применение: загрузка N файлов параллельно без перегрузки сервера; обработка батча задач. Promise.all([...items.map(fn)]) запускает ВСЕ сразу; asyncPool контролирует конкурентность. Практика: загрузка фотографий в чате, batch API requests, resize изображений. Библиотека: tiny-async-pool (100 строк npm пакет)."
+  },
+  {
+    "id": "js_060",
+    "topic": "Сжатие массива в диапазоны (задача VK)",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Напишите функцию которая преобразует массив чисел в строку диапазонов: [1,4,5,2,3,9,8,11,0] → '0-5,8-9,11'.",
+    "answer": "function toRanges(arr) { const sorted = [...arr].sort((a, b) => a - b); const ranges = []; let start = sorted[0], end = sorted[0]; for (let i = 1; i <= sorted.length; i++) { if (sorted[i] === end + 1) { end = sorted[i]; } else { ranges.push(start === end ? `${start}` : `${start}-${end}`); start = end = sorted[i]; } } return ranges.join(','); }. Шаги: 1) Сортируем. 2) Итерируем, отслеживая начало и конец текущего диапазона. 3) Когда разрыв — закрываем диапазон. 4) Одиночное число — без дефиса. Edge cases: пустой массив, дубликаты (filtered через new Set()), отрицательные числа. Этот паттерн спрашивают в VK. Сложность: O(n log n) из-за сортировки."
+  },
+  {
+    "id": "js_061",
+    "topic": "Deep Equal реализация",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Реализуйте функцию deepEqual(a, b) для глубокого сравнения объектов.",
+    "answer": "function deepEqual(a, b) { if (a === b) return true; if (typeof a !== typeof b) return false; if (a === null || b === null) return false; if (typeof a !== 'object') return a === b; if (Array.isArray(a) !== Array.isArray(b)) return false; const keysA = Object.keys(a); const keysB = Object.keys(b); if (keysA.length !== keysB.length) return false; return keysA.every(key => deepEqual(a[key], b[key])); }. Граничные случаи: NaN === NaN (используй Number.isNaN), Date объекты (сравни .getTime()), Map/Set (конвертировать). Альтернатива JSON.stringify: не обрабатывает undefined, функции, символы, циклические ссылки. Практика: используется в React для сравнения props, в Jest toEqual. Для производительности — быстрая проверка ссылки (a === b) в начале."
+  },
+  {
+    "id": "algo_062",
+    "topic": "Anagram Check Algorithm",
+    "category": "system_design",
+    "minLevel": 2,
+    "question": "Напишите функцию, определяющую, являются ли две строки анаграммами. Оцените сложность.",
+    "answer": "Анаграммы — слова, составленные из одних и тех же букв.\n**Решение 1 (Сортировка)**: Отсортировать символы в обеих строках и сравнить. Сложность: O(N log N) из-за сортировки.\n**Решение 2 (Hash Map / Frequency Array) - Оптимальное**: \n1. Создать объект или массив частот символов.\n2. Пройти по первой строке, увеличивая счетчик символа.\n3. Пройти по второй строке, уменьшая счетчик.\n4. Если все счетчики в нуле — строки анаграммы.\nСложность: O(N) по времени и O(K) по памяти (где K — размер алфавита). Это линейная сложность, что лучше для больших объемов данных."
+  },
+  {
+    "id": "algo_063",
+    "topic": "Recursive Data Structure Flattening",
+    "category": "system_design",
+    "minLevel": 4,
+    "question": "Напишите функцию, которая преобразует вложенный объект (с числовыми ключами, указывающими на глубину) в плоскую структуру (flat object) с составными ключами (например, 'a.0.b'). Как решить эту задачу рекурсией?",
+    "answer": "Задача требует рекурсивного обхода объекта. Ключевой момент — аккуратное формирование ключей.\n\n**Алгоритм**:\n1. Создать результирующий объект.\n2. Функция принимает текущий объект и префикс ключа.\n3. Итерировать по ключам текущего объекта.\n4. Если значение — объект, рекурсивно вызвать функцию, передавая новый префикс (`${prefix}.${key}`).\n5. Если значение — примитив, записать его в результат с полным ключом.\n\n**Пример кода**:\n```javascript\nfunction flattenObject(obj, prefix = '', res = {}) {\n  for (const key in obj) {\n    if (Object.prototype.hasOwnProperty.call(obj, key)) {\n      const value = obj[key];\n      const newKey = prefix ? `${prefix}.${key}` : key;\n      \n      if (typeof value === 'object' && value !== null && !Array.isArray(value)) {\n        flattenObject(value, newKey, res);\n      } else {\n        res[newKey] = value;\n      }\n    }\n  }\n  return res;\n}\n```\n\n**Оптимизация**: Можно использовать итеративный подход с стеком, чтобы избежать переполнения стека вызовов для очень глубоких структур, но для типичных задач фронтенда рекурсия безопасна."
+  }
+]

@@ -1,0 +1,346 @@
+[
+  {
+    "id": "css_001",
+    "topic": "Блочная модель (Box Model)",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Что такое блочная модель CSS? В чём разница между box-sizing: content-box и border-box?",
+    "answer": "Блочная модель: каждый элемент — прямоугольник из content + padding + border + margin. content-box (по умолчанию): width/height относится только к content — padding и border добавляются сверху. Итоговая ширина = width + padding*2 + border*2. border-box: width/height включает padding и border — итоговая ширина равна указанному width. border-box более интуитивен при вёрстке. Практика: *, *::before, *::after { box-sizing: border-box; } — стандартный ресет для всего проекта."
+  },
+  {
+    "id": "css_002",
+    "topic": "display: block vs inline vs inline-block",
+    "category": "css",
+    "minLevel": 1,
+    "question": "В чём разница между display: block, inline и inline-block?",
+    "answer": "block: занимает всю ширину родителя, начинается с новой строки, поддерживает width/height/margin/padding полностью. Примеры: div, p, h1. inline: ширина по контенту, не переносится на новую строку, width/height не применяются, вертикальные margin не работают. Примеры: span, a, em. inline-block: как inline (в потоке текста), но поддерживает width/height/margin/padding как block. Современная замена: flex и grid решают большинство задач, где раньше использовали inline-block."
+  },
+  {
+    "id": "css_003",
+    "topic": "Позиционирование",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Объясните значения CSS свойства position: static, relative, absolute, fixed, sticky.",
+    "answer": "static: по умолчанию, в нормальном потоке документа, top/left/z-index не применяются. relative: в потоке, но можно смещать через top/left (смещение от своей обычной позиции), создаёт stacking context при z-index. absolute: выпадает из потока, позиционируется относительно ближайшего позиционированного предка (не static). fixed: относительно viewport, не скроллируется. sticky: в потоке, 'прилипает' к указанному offset при скролле пока не выйдет за пределы родителя."
+  },
+  {
+    "id": "css_004",
+    "topic": "Специфичность (Specificity)",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Как работает специфичность CSS? Как рассчитывается вес селектора?",
+    "answer": "Специфичность определяет какое правило применяется при конфликте. Вес (a, b, c): a — inline styles (1000), b — ID селекторы (#id = 100), c — классы, атрибуты, псевдоклассы (.class, [attr], :hover = 10), элементы и псевдоэлементы (div, ::before = 1). :not() не добавляет специфичность, но аргумент внутри — добавляет. !important перекрывает всё (кроме другого !important с большей специфичностью). :where() имеет нулевую специфичность. :is()/:has() берёт специфичность самого специфичного аргумента."
+  },
+  {
+    "id": "css_005",
+    "topic": "Flexbox основы",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Как работает Flexbox? Объясните основные свойства.",
+    "answer": "Flex-контейнер: display: flex/inline-flex. Основная ось (main axis) — определяется flex-direction (row/column). Поперечная ось (cross axis) — перпендикулярна. Свойства контейнера: flex-direction, flex-wrap, justify-content (по main axis), align-items (по cross axis для строки), align-content (по cross axis для нескольких строк), gap. Свойства элемента: flex (shorthand: flex-grow flex-shrink flex-basis), align-self (переопределяет align-items), order. flex: 1 === flex: 1 1 0 — элемент растёт, сжимается, базовый размер 0."
+  },
+  {
+    "id": "css_006",
+    "topic": "CSS Grid основы",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Как работает CSS Grid? В чём преимущества перед Flexbox?",
+    "answer": "Grid — двумерная система layout (строки И столбцы одновременно). Контейнер: display: grid, grid-template-columns, grid-template-rows, gap. Единица fr (fraction) делит доступное пространство. Размещение элементов: grid-column: 1 / 3, grid-row: 2, grid-area. repeat(3, 1fr) — три равные колонки. minmax(200px, 1fr) — минимум 200px, максимум 1fr. auto-fill vs auto-fit: auto-fill добавляет пустые треки, auto-fit схлопывает. Grid vs Flexbox: Grid — для двумерных layouts (страницы, карточные сетки); Flexbox — для одномерных (строки или столбцы, навбары, flex-wrap)."
+  },
+  {
+    "id": "css_007",
+    "topic": "z-index и stacking context",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Как работает z-index? Что такое stacking context?",
+    "answer": "z-index управляет порядком наложения элементов по оси Z. Работает только для позиционированных элементов (не static) и flex/grid детей. Stacking context — новый 'слой', внутри которого z-index элементов независим от родительского контекста. Создаётся при: position + z-index (не auto), opacity < 1, transform, filter, will-change, isolation: isolate. Проблема: элемент внутри контекста с z-index: 1 никогда не окажется поверх элемента вне контекста с z-index: 999 — они в разных плоскостях. Диагностика: Chrome DevTools → Layers."
+  },
+  {
+    "id": "css_008",
+    "topic": "CSS переменные",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Как работают CSS Custom Properties (переменные)? В чём их преимущества над переменными препроцессоров?",
+    "answer": "Объявление: --color-primary: #3b82f6; Использование: color: var(--color-primary, fallback). Преимущества над SCSS/LESS переменными: 1) Живые — обновляются в runtime (темы переключаются через JS без перезагрузки). 2) Scoped — можно переопределять для компонента: .dark-theme { --color-primary: #60a5fa; }. 3) Наследуются по DOM. 4) Доступны из JS: getComputedStyle(el).getPropertyValue('--color'). Применение: дизайн-токены, тёмная тема, адаптивные значения (меняются в media queries), анимации через @property."
+  },
+  {
+    "id": "css_009",
+    "topic": "Псевдоклассы и псевдоэлементы",
+    "category": "css",
+    "minLevel": 2,
+    "question": "В чём разница между псевдоклассами (:) и псевдоэлементами (::)?",
+    "answer": "Псевдоклассы (:) — состояния или структурные позиции существующих элементов: :hover, :focus, :active, :checked, :disabled, :nth-child(n), :first-child, :last-child, :not(), :is(), :has(). Псевдоэлементы (::) — создают виртуальные элементы: ::before, ::after (требуют content: ''), ::placeholder, ::selection, ::first-line, ::first-letter. ::before/::after создают inline-элемент внутри родителя, не видимы в DOM, но участвуют в рендеринге. Используются для декоративных элементов, иконок, оверлеев без лишних HTML-тегов."
+  },
+  {
+    "id": "css_010",
+    "topic": "Media queries",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Как работают media queries? Какой подход — mobile-first или desktop-first?",
+    "answer": "Media queries применяют стили при выполнении условий: @media (min-width: 768px), @media (max-width: 1024px), @media (prefers-color-scheme: dark), @media (prefers-reduced-motion: reduce). Mobile-first (рекомендуется): базовые стили для мобильных, расширяем через min-width. Преимущества: меньший базовый CSS загружается на мобильных, логичное прогрессивное улучшение. Desktop-first: базовые стили для десктопа, сужаем через max-width. Современно: container queries (@container) — стили зависят от размера контейнера, а не viewport."
+  },
+  {
+    "id": "css_011",
+    "topic": "BEM методология",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Что такое BEM? Как структурируются классы по этой методологии?",
+    "answer": "BEM (Block Element Modifier) — соглашение об именовании CSS-классов. Block — самостоятельный компонент: .card, .menu. Element — часть блока, не используется вне него: .card__title, .card__image (двойное подчёркивание). Modifier — вариант или состояние блока/элемента: .card--featured, .card__button--disabled (двойное тире). Пример: <div class='card card--featured'><h2 class='card__title'>...</h2></div>. Преимущества: самодокументирование, низкая специфичность (только классы), изоляция. Недостатки: длинные имена классов. В React: часто заменяется CSS Modules или CSS-in-JS."
+  },
+  {
+    "id": "css_012",
+    "topic": "Transition vs Animation",
+    "category": "css",
+    "minLevel": 2,
+    "question": "В чём разница между transition и animation?",
+    "answer": "transition: плавное изменение свойства между двумя состояниями (hover, active, класс добавлен через JS). Синтаксис: transition: property duration timing-function delay. Простой, декларативный, требует триггера. animation: последовательность ключевых кадров (@keyframes), может запускаться автоматически, повторяться, идти в обратном направлении, иметь несколько промежуточных состояний. Синтаксис: animation: name duration timing iteration-count direction fill-mode. Производительность: анимируйте только transform и opacity (compositor layer) — избегайте анимации layout properties (width, height, margin)."
+  },
+  {
+    "id": "css_013",
+    "topic": "Flexbox vs Grid: когда что",
+    "category": "css",
+    "minLevel": 3,
+    "question": "Когда использовать Flexbox, а когда Grid?",
+    "answer": "Flexbox — одномерный layout (строка ИЛИ столбец): навигационные панели, toolbar, выравнивание элементов в ряд/колонку, flex-wrap для адаптивного переноса. Идеален когда размер элементов определяется контентом и нужно равномерно распределить пространство. Grid — двумерный (строки И столбцы): макет страницы, карточные сетки, сложные layout с элементами занимающими несколько ячеек. Контент определяется grid-сеткой, а не наоборот. Практика: используют вместе — Grid для макроструктуры, Flexbox для микровыравнивания внутри компонентов. CSS Grid + named areas отлично читается в командных проектах."
+  },
+  {
+    "id": "css_014",
+    "topic": "Стекирующий контекст подробно",
+    "category": "css",
+    "minLevel": 3,
+    "question": "Перечислите все свойства, создающие новый stacking context.",
+    "answer": "Stacking context создаётся при: position: relative/absolute/fixed/sticky + z-index не auto; opacity < 1; transform (любое значение кроме none); filter; perspective; clip-path; mask/mask-image/mask-border; mix-blend-mode (не normal); isolation: isolate; will-change (при ускоренных свойствах); contain: layout/paint/strict/content; column-span: all; -webkit-overflow-scrolling: touch (устарело). Практическое значение: isolation: isolate — самый чистый способ создать контекст без побочных эффектов. Позволяет изолировать z-index модального окна от всего приложения."
+  },
+  {
+    "id": "css_015",
+    "topic": "CSS каскад и наследование",
+    "category": "css",
+    "minLevel": 3,
+    "question": "Как работает CSS каскад? Каков порядок приоритетов?",
+    "answer": "Каскад определяет какое правило применяется при конфликте. Порядок приоритетов (от высшего): 1) !important (пользовательские > авторские > браузерные). 2) Специфичность селектора. 3) Порядок в таблице стилей (позже написанное перекрывает). 4) Наследование. 5) Браузерные дефолты. Наследование: свойства текста (color, font-*, line-height) наследуются; layout и box свойства (margin, padding, border) — нет. inherit — явно наследовать; initial — сброс к браузерному дефолту; unset — inherit если наследуемое, иначе initial; revert — откат к браузерному стилю. @layer позволяет управлять порядком слоёв каскада."
+  },
+  {
+    "id": "css_016",
+    "topic": "calc, min, max, clamp",
+    "category": "css",
+    "minLevel": 3,
+    "question": "Как использовать CSS функции calc(), min(), max(), clamp()?",
+    "answer": "calc(): вычисляет математическое выражение, можно смешивать единицы: width: calc(100% - 2rem). min(a, b): меньшее из значений — адаптивный размер: font-size: min(4vw, 2rem). max(a, b): большее из значений — минимальный размер: width: max(300px, 50%). clamp(min, ideal, max): зажимает значение в диапазон: font-size: clamp(1rem, 2.5vw, 2rem). Практика: clamp() для fluid typography без media queries; min() для адаптивных отступов; calc() для вычитания высоты навбара из viewport height."
+  },
+  {
+    "id": "css_017",
+    "topic": "will-change",
+    "category": "css",
+    "minLevel": 3,
+    "question": "Для чего используется will-change? Каковы риски злоупотребления?",
+    "answer": "will-change: transform (или opacity, scroll-position) подсказывает браузеру что элемент будет анимироваться — браузер заранее переносит его на compositor layer (GPU). Преимущество: анимации будут плавнее без jank при запуске. Риски злоупотребления: каждый compositor layer потребляет GPU-память, слишком много слоёв → memory pressure → хуже производительность. Правило: добавляйте will-change динамически через JS непосредственно перед анимацией и удаляйте после. Не вешайте на сотни элементов. Современная альтернатива: transform: translateZ(0) или translate3d(0,0,0) — старый хак, but will-change предпочтительнее."
+  },
+  {
+    "id": "css_018",
+    "topic": "CSS Modules vs CSS-in-JS",
+    "category": "css",
+    "minLevel": 3,
+    "question": "Сравните подходы к стилизации: CSS Modules, CSS-in-JS, Tailwind CSS.",
+    "answer": "CSS Modules: классы локальны по умолчанию (хэшируются), нет runtime, обычный CSS с compose. Хорошо: производительность, знакомый синтаксис, TypeScript поддержка. CSS-in-JS (styled-components, Emotion): стили в JS, динамические через props, автоматический critical CSS, но runtime overhead и большой бандл. Zero-runtime CSS-in-JS (Linaria, vanilla-extract): генерирует CSS-файлы при сборке — нет runtime. Tailwind CSS: utility-first, атомарные классы прямо в разметке, минимальный итоговый CSS (purge), не нужны имена классов. Для крупных проектов: Tailwind или CSS Modules + design tokens. React Native: StyleSheet.create или Restyle (типизированная система дизайна)."
+  },
+  {
+    "id": "css_019",
+    "topic": "Container Queries",
+    "category": "css",
+    "minLevel": 3,
+    "question": "Что такое Container Queries? Чем лучше Media Queries для компонентного подхода?",
+    "answer": "Container Queries (@container) позволяют стилизовать элемент в зависимости от размера его контейнера, а не viewport. Настройка: контейнер получает container-type: inline-size (или size), опционально container-name: sidebar. Запрос: @container (min-width: 400px) { .card { flex-direction: row; } }. Преимущество над media queries для компонентов: компонент адаптируется к своему контексту размещения — один и тот же компонент работает в узкой колонке и в широком layout без разных CSS. Поддержка браузерами: Chrome 105+, все современные браузеры."
+  },
+  {
+    "id": "css_020",
+    "topic": "Critical CSS",
+    "category": "css",
+    "minLevel": 4,
+    "question": "Что такое Critical CSS? Как влияет на производительность загрузки?",
+    "answer": "Critical CSS — минимальный набор стилей необходимых для рендеринга 'above the fold' (видимой части страницы без скролла). Инлайнится в <style> в <head> — браузер рисует первый экран без ожидания загрузки полного CSS файла. Остальной CSS загружается асинхронно: <link rel='stylesheet' media='print' onload='this.media=...'> или через загрузчик. Инструменты: critical (npm пакет), Critters (Webpack плагин), Next.js делает это автоматически. Влияние: улучшает FCP (First Contentful Paint) и LCP. Актуально для SSR страниц, меньше для SPA (там Critical CSS = ничто пока не загрузится JS)."
+  },
+  {
+    "id": "css_021",
+    "topic": "Reflow и Repaint",
+    "category": "css",
+    "minLevel": 4,
+    "question": "Что такое reflow (layout) и repaint? Как избежать layout thrashing?",
+    "answer": "Reflow (layout): браузер пересчитывает позиции и размеры элементов — самая дорогая операция. Триггер: изменение геометрических свойств (width, height, margin, padding, position). Repaint: перерисовка без изменения геометрии (color, background, visibility). Compositor-only: transform, opacity — не вызывают ни reflow ни repaint, обрабатываются на GPU. Layout thrashing: чередование чтения (offsetHeight) и записи (style.height) геометрических свойств — принудительный синхронный reflow. Решение: батчировать все чтения, затем все записи; использовать requestAnimationFrame; библиотека FastDOM."
+  },
+  {
+    "id": "css_022",
+    "topic": "@layer",
+    "category": "css",
+    "minLevel": 4,
+    "question": "Что такое CSS Cascade Layers (@layer)? Как использовать?",
+    "answer": "@layer управляет порядком каскада на уровне слоёв — независимо от специфичности и порядка в файле. Объявление порядка: @layer base, components, utilities; (от меньшего к большему приоритету). Добавление в слой: @layer base { button { color: black; } }. Неслоистые стили всегда побеждают слоистые. Применение: подключение CSS библиотек с низким приоритетом без !important: @import url('reset.css') layer(reset); @layer reset, theme, components, utilities. Позволяет архитектурно решить проблему специфичности в крупных проектах."
+  },
+  {
+    "id": "css_023",
+    "topic": "Logical Properties",
+    "category": "css",
+    "minLevel": 4,
+    "question": "Что такое CSS Logical Properties? Зачем они нужны?",
+    "answer": "Logical Properties используют логические направления вместо физических (left/right/top/bottom) для поддержки RTL языков и разных writing modes. Маппинг: margin-left → margin-inline-start, margin-right → margin-inline-end, margin-top → margin-block-start. Сокращения: margin-inline (inline-start + inline-end), padding-block, border-inline. Свойства: inline-size (width), block-size (height), inset-inline-start (left в LTR, right в RTL). Применение: приложения с поддержкой арабского/еврейского (RTL), вертикальных письменностей. В международных продуктах (Avito, Ozon часто выходят на рынки с RTL) logical properties упрощают интернационализацию."
+  },
+  {
+    "id": "css_024",
+    "topic": "CSS :has() селектор",
+    "category": "css",
+    "minLevel": 4,
+    "question": "Что такое :has() и почему его называют 'parent selector'?",
+    "answer": ":has() выбирает элемент, если внутри него есть подходящий потомок: .card:has(img) { padding: 0; } — карточка с картинкой без отступов. form:has(input:invalid) { border-color: red; } — форма с невалидным инпутом. Называют 'parent selector' потому что CSS не имел способа стилизовать родителя на основе дочернего — :has() решает это. Практика: article:has(> h2) — статья с прямым h2-потомком; li:has(+ li) — все li кроме последнего; .sidebar:has(.widget:nth-child(n+4)) — боковая панель с 4+ виджетами. Специфичность: берётся от наиболее специфичного аргумента. Поддержка: все современные браузеры."
+  },
+  {
+    "id": "css_025",
+    "topic": "CSS Houdini",
+    "category": "css",
+    "minLevel": 4,
+    "question": "Что такое CSS Houdini? Какие возможности предоставляет?",
+    "answer": "CSS Houdini — набор низкоуровневых браузерных API открывающих доступ к CSS-движку для разработчиков. APIs: 1) CSS Paint API (Worklet): рисовать кастомные изображения через Canvas-подобный API, использовать как background-image. 2) @property: объявить типизированную CSS переменную — поддерживает анимацию числовых значений, задаёт initial-value, allows-inheritance. 3) Layout API: создавать кастомные layout алгоритмы. 4) Animation Worklet: высокопроизводительные анимации в worklet-потоке. Практически используют: @property для анимации градиентов и числовых CSS-переменных."
+  },
+  {
+    "id": "css_026",
+    "topic": "CSS: Расширение границы за пределы контента",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Дизайнер хочет, чтобы нижняя граница хедера выходила на 10px за пределы ширины контента с обеих сторон. Контент занимает 100% ширины. Как это реализовать в CSS?",
+    "answer": "Нельзя использовать `border-bottom` напрямую на контейнере контента, потому что ширина границы привязана к ширине элемента.\n\n**Решение 1: Псевдоэлемент (`::after`)**\n```css\n.header {\n  position: relative;\n  width: 100%;\n}\n.header::after {\n  content: '';\n  position: absolute;\n  bottom: 0;\n  left: 10px; /* Отступ слева */\n  right: 10px; /* Отступ справа */\n  height: 1px;\n  background-color: gray;\n}\n```\n\n**Решение 2: Margin у отдельного элемента**\nПоместите отдельный `div` для границы внутрь хедера и используйте отрицательные маржи или абсолютное позиционирование.\n\n**Решение 3: `box-shadow`**\nХотя возможно, это менее семантично и сложнее контролировать точные отступы по сравнению с псевдоэлементами."
+  },
+  {
+    "id": "css_027",
+    "topic": "CSS селектор для исключения последнего элемента",
+    "category": "css",
+    "minLevel": 1,
+    "question": "У вас есть список элементов с нижней границей. Вы хотите, чтобы у всех элементов была граница, КРОМЕ последнего. Как выбрать последний элемент, чтобы убрать у него границу? Какой селектор наиболее эффективен?",
+    "answer": "**Неэффективный подход:**\n1. Применить границу ко всем элементам.\n2. Применить `border-bottom: none` к последнему элементу.\n\n**Эффективный подход (через селекторы):**\nИспользовать псевдокласс `:not()` вместе с `:last-child` или `:last-of-type`.\n\n```css\n.item {\n  border-bottom: 1px solid gray;\n}\n\n/* Выбрать все элементы, которые НЕ являются последним ребенком */\n.item:not(:last-child) {\n  border-bottom: 1px solid gray;\n}\n\n/* Или просто применить границу ко всем, и убрать у последнего */\n.item:last-child {\n  border-bottom: none;\n}\n```\n\n**Примечание:** Собеседующий намекнул на оптимизацию путем применения стилей только там, где это нужно. Использование `:not(:last-child)` чище, если вы хотите избежать определения стиля 'сброса' для последнего элемента, эффективно применяя стиль только к целевой группе."
+  },
+  {
+    "id": "css_028",
+    "topic": "CSS анимация переключения сайдбара",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Как реализовать боковое меню, которое скрывается (уезжает за экран) при уменьшении ширины экрана (через media queries) и может быть плавно показано обратно?",
+    "answer": "**1. Скрытие через Media Queries:**\nИспользовать `display: none` или `transform: translateX(-100%)` внутри блока `@media (max-width: ...)` для скрытия сайдбара на малых экранах.\n\n**2. Плавная анимация:**\nИспользовать CSS `transition` по свойству `transform`.\n\n```css\n.sidebar {\n  position: fixed;\n  left: 0;\n  top: 0;\n  height: 100%;\n  width: 250px;\n  background: white;\n  /* Переход по transform для производительности (GPU ускорение) */\n  transition: transform 0.3s ease-in-out;\n  transform: translateX(0); /* Видимый */\n}\n\n/* Скрытое состояние */\n.sidebar.hidden {\n  transform: translateX(-100%);\n}\n\n@media (max-width: 768px) {\n  .sidebar {\n    transform: translateX(-100%); /* По умолчанию скрыт на мобильном */\n  }\n  /* Добавить класс или механизм переключения для возврата */\n  .sidebar.visible {\n    transform: translateX(0);\n  }\n}\n```\n\n**Почему `transform`?**\nАнимация `left` или `margin` вызывает пересчет макета (reflow), что дорого. `transform` вызывает только обновления композитора (repaint/compositing), что дает плавные анимации 60fps."
+  },
+  {
+    "id": "css_029",
+    "topic": "CSS Modules vs Styled Components vs CSS-in-JS",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Чем отличаются CSS Modules, Styled Components и обычный CSS? Плюсы и минусы CSS-in-JS.",
+    "answer": "1. **CSS Modules**: Локальные по умолчанию CSS-классы, сгенерированные сборщиком (Webpack/Vite). Плюсы: нет конфликтов имен, легковесность, стандартный CSS. Минусы: нет доступа к данным компонента (пропсам) из стилей. 2. **Styled Components / Emotion (CSS-in-JS)**: Стилизация через JS. Плюсы: доступ к пропсам (динамические стили), автоматическое добавление префиксов, модульность. Минусы: накладные расходы на рантайм, сложнее отладка в DevTools, потенциальные проблемы с производительностью при большом количестве компонентов. 3. **Обычный CSS**: Плюсы: простота, кэш браузера. Минусы: глобальные конфликты имен, необходимость использования методологий (BEM) для изоляции."
+  },
+  {
+    "id": "css_030",
+    "topic": "CSS Style Isolation",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Что такое изоляция стилей и какие инструменты вы применяете?",
+    "answer": "Изоляция стилей — это предотвращение конфликтов между стилями разных компонентов или библиотек, когда классы с одинаковыми именами пересекаются.\n\nИнструменты:\n1. **CSS Modules:** Генерируют уникальные имена классов на этапе сборки (например, `Button_button__xyz123`). Локальная область видимости по умолчанию.\n2. **CSS-in-JS (Styled Components, Emotion):** Генерируют уникальные классы или используют CSS Variables/Keys динамически. Стили инкапсулированы в компоненте.\n3. **BEM (Block Element Modifier):** Методология именования классов (`.block__element--modifier`), которая помогает избегать конфликтов за счет префиксов, но не гарантирует полную изоляцию без префиксов.\n4. **Shadow DOM:** Полная изоляция стилей на уровне DOM дерева (используется в Web Components).\n5. **Scoped CSS (Vue, Svelte):** Аналогично CSS Modules, но с синтаксисом в рамках фреймворка."
+  },
+  {
+    "id": "css_031",
+    "topic": "CSS @import vs @use",
+    "category": "css",
+    "minLevel": 2,
+    "question": "В чём заключается разница между @import и @use в контексте SCSS?",
+    "answer": "1. **@import (старый синтаксис):**\n   - Копирует содержимое файла напрямую в место импорта.\n   - Может приводить к дублированию кода, если один и тот же файл импортирован несколько раз.\n   - Глобальные переменные и миксины становятся доступны везде.\n   - Медленнее компилируется.\n\n2. **@use (современный синтаксис Sass):**\n   - Не копирует код, а загружает модуль.\n   - Переменные, миксины и функции доступны только через namespace (имя модуля).\n   - Избегает конфликтов имен между модулями.\n   - Кэширует загруженные модули, предотвращая дублирование.\n   - Позволяет объявлять приватные переменные/миксины (начинающиеся с `_`), которые не экспортируются.\n\nРекомендация: Всегда использовать `@use` вместо `@import`."
+  },
+  {
+    "id": "css_032",
+    "topic": "CSS Specificity",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Расскажите про понятие специфичности в CSS и порядок приоритетов.",
+    "answer": "Специфичность — это алгоритм, определяющий, какие стили применяются к элементу, если несколько правил конфликтуют. Она вычисляется в четырех уровнях (в порядке убывания приоритета):\n\n1. **Inline Styles:** Стили, заданные атрибутом `style` (наивысший приоритет, ~1000 очков).\n2. **ID Selectors:** Селекторы по ID (`#id`) (~100 очков).\n3. **Class/Attribute/Pseudo-class Selectors:** Классы (`.class`), атрибуты (`[attr]`), псевдоклассы (`:hover`) (~10 очков).\n4. **Type/Element/Pseudo-element Selectors:** Теги (`div`, `p`) и псевдоэлементы (`::before`) (~1 очко).\n\n**`!important`** переопределяет всю специфичность (использовать с осторожностью).\n\nЕсли специфичность равна, побеждает правило, которое указано позже в коде (Source Order)."
+  },
+  {
+    "id": "css_033",
+    "topic": "CSS Position Values",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Какие значения свойства `position` вы знаете? Охарактеризуйте каждое из них кратко.",
+    "answer": "Основные значения свойства `position`:\n1. **static**: Значение по умолчанию. Элемент находится в обычном потоке документа. Свойства `top`, `left`, `right`, `bottom` и `z-index` не работают.\n2. **relative**: Элемент остается в потоке, но позиционируется относительно своего исходного места. Можно использовать `top`, `left`, `right`, `bottom` для смещения. Другие элементы ведут себя так, будто элемента там нет (он не влияет на поток в плане пустого места, но сам элемент смещается).\n3. **absolute**: Элемент выбивается из нормального потока (не занимает места). Позиционируется относительно ближайшего родительского элемента с `position`, отличным от `static` (обычно `relative`). Если такого родителя нет, позиционирование идет относительно `body` (viewport).\n4. **fixed**: Элемент выбивается из потока и позиционируется относительно окна браузера (viewport). Не двигается при прокрутке страницы.\n5. **sticky**: Гибрид `relative` и `fixed`. Элемент ведет себя как `relative`, пока не достигнет определенной точки прокрутки (задается через `top`, `bottom` и т.д.), после чего «прилипает» к краю viewport, как `fixed`, пока не выйдет из области контейнера."
+  },
+  {
+    "id": "css_034",
+    "topic": "CSS Units: rem vs em",
+    "category": "css",
+    "minLevel": 1,
+    "question": "В чем разница между единицами измерения `rem` и `em`?",
+    "answer": "Разница заключается в том, относительно какого элемента рассчитывается значение:\n- **em**: Относительная единица, которая рассчитывается относительно размера шрифта **родительского** элемента. Если родитель имеет `font-size: 16px`, то `1em` = 16px. Если вложенный элемент меняет свой `font-size`, то `em` внутри него будет считаться от этого нового значения. Это может приводить к каскадному накоплению ошибок (compounding) при глубокой вложенности.\n- **rem**: Относительная единица, которая всегда рассчитывается относительно размера шрифта **корневого элемента** (`<html>` или `<body>`, в зависимости от реализации браузера, но обычно это `<html>`). Если у `html` задано `font-size: 16px`, то `1rem` всегда будет равен 16px, независимо от вложенности. Это делает `rem` более предсказуемым и удобным для масштабирования и обеспечения консистентности размеров."
+  },
+  {
+    "id": "css_035",
+    "topic": "Centering Elements",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Как центрировать элемент по вертикали и горизонтали? Назовите основные способы.",
+    "answer": "Существует несколько основных способов центрирования:\n1. **Flexbox (рекомендуемый)**:\n   ```css\n   .container {\n     display: flex;\n     justify-content: center; /* по горизонтали */\n     align-items: center;     /* по вертикали */\n   }\n   ```\n2. **Grid**:\n   ```css\n   .container {\n     display: grid;\n     place-items: center; /* или justify-items: center; align-items: center; */\n   }\n   ```\n3. **Absolute Positioning + Transform**:\n   ```css\n   .element {\n     position: absolute;\n     top: 50%;\n     left: 50%;\n     transform: translate(-50%, -50%);\n   }\n   ```\n4. **Absolute Positioning + Margins (для известной ширины/высоты)**:\n   ```css\n   .element {\n     position: absolute;\n     top: 0; left: 0; right: 0; bottom: 0;\n     margin: auto;\n     width: 100px; height: 100px;\n   }\n   ```\n5. **Table-cell (устаревший)**: Использование `vertical-align: middle` и `text-align: center` для родительского элемента типа `table-cell`."
+  },
+  {
+    "id": "css_036",
+    "topic": "CSS Modules vs Styled Components",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Какие плюсы и минусы у CSS Modules и Styled Components? В каких случаях что предпочтительнее?",
+    "answer": "**CSS Modules**:\n- **Плюсы**: Легковесные, нет runtime-накладных расходов, стандартный CSS, хорошая интеграция с инструментами сборки (Webpack, Vite), меньше размер бандла.\n- **Минусы**: Нет динамических стилей на основе пропсов (нужны хитрые классы или препроцессоры), сложнее управлять глобальными стилями.\n\n**Styled Components (CSS-in-JS)**:\n- **Плюсы**: Динамические стили на основе пропсов, инкапсуляция без конфликтов имен, удобство написания логики стилей вместе с компонентом.\n- **Минусы**: Runtime-накладные расходы (парсинг стилей на клиенте), увеличение размера бандла (нужна библиотека), сложность отладки в DevTools (стили генерируются динамически), проблемы с серверным рендерингом (SSR) без настройки.\n\n**Когда использовать**: CSS Modules предпочтительны для большинства проектов из-за производительности. Styled Components удобны для сложных UI-библиотек или приложений с частой сменой тем и динамическими стилями."
+  },
+  {
+    "id": "css_037",
+    "topic": "CSS Specificity",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Что такое специфичность селекторов в CSS? В каком порядке они применяются?",
+    "answer": "Специфичность — это алгоритм, определяющий, какое правило CSS применяется к элементу, если несколько правил конфликтуют. Порядок приоритета (от низкого к высокому): 1. Тег-селекторы (div, p). 2. Класс-селекторы (.class), атрибуты ([type='text']). 3. ID-селекторы (#id). 4. Inline-стили (style='...'). 5. `!important` (переопределяет всё, но не рекомендуется к использованию). Специфичность вычисляется как сумма весов. Чем выше специфичность, тем выше приоритет. Если специфичность равна, побеждает правило, которое написано позже в коде (source order)."
+  },
+  {
+    "id": "css_038",
+    "topic": "Flexbox: Grow and Shrink",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Как работают свойства Flex Grow и Flex Shrink?",
+    "answer": "Flex Grow определяет, насколько элемент может расти относительно других элементов в контейнере при наличии свободного пространства. Значение 0 (по умолчанию) означает, что элемент не будет расти. Flex Shrink определяет, насколько элемент может сжиматься относительно других элементов при недостатке места. Значение 1 (по умолчанию) означает, что элемент будет сжиматься. Значение 0 означает, что элемент не будет сжиматься. Эти свойства работают совместно с Flex Basis, определяя итоговый размер элемента."
+  },
+  {
+    "id": "css_039",
+    "topic": "CSS Variables vs Preprocessor Variables",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Чем CSS-переменные (Custom Properties) отличаются от переменных в препроцессорах (SCSS)?",
+    "answer": "CSS Variables (`--var`) — это нативные переменные браузера, которые работают во время выполнения (runtime), могут быть изменены через CSS или JS, наследуются по каскаду и доступны в DevTools. SCSS переменные (`$var`) — работают на этапе компиляции (build time), заменяются на значения в итоговом CSS, не имеют каскадного наследования, недоступны в браузере напрямую. CSS Variables позволяют менять тему на лету, SCSS — нет."
+  },
+  {
+    "id": "css_040",
+    "topic": "Local CSS Variables",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Можно ли сделать локальную CSS-переменную?",
+    "answer": "Да, CSS-переменные наследуются. Чтобы сделать их локальными для конкретного элемента или класса, нужно объявить переменную внутри селектора этого элемента/класса. Переменная будет доступна внутри этого элемента и его потомков, но не будет влиять на другие части DOM, где этот селектор не применяется."
+  },
+  {
+    "id": "css_041",
+    "topic": "CSS Class Isolation",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Какие есть способы изоляции имен классов в CSS (чтобы не было конфликтов)?",
+    "answer": "1. CSS Modules: генерируют уникальные имена классов на этапе сборки. 2. Styled Components / Emotion: CSS-in-JS, изолируют стили через уникальные классы. 3. Shadow DOM (Web Components): полная изоляция стилей. 4. BEM (Block Element Modifier): методология именования, снижающая вероятность конфликтов, но не гарантирующая её. 5. Scoped CSS в Vue/React (через транспиляцию)."
+  },
+  {
+    "id": "css_042",
+    "topic": "CSS Preprocessors and Postprocessors",
+    "category": "css",
+    "minLevel": 2,
+    "question": "Что такое препроцессоры и постпроцессоры CSS? Для чего они используются?",
+    "answer": "Препроцессоры (SCSS, LESS, Stylus) расширяют возможности CSS на этапе разработки:\n1. Переменные: хранение значений цветов, шрифтов и т.д.\n2. Вложенность: позволяет писать CSS в стиле иерархии HTML, улучшая читаемость.\n3. Миксины и наследование: повторное использование блоков кода.\n4. Импорт файлов: модульность стилей.\n\nПостпроцессоры (например, PostCSS) обрабатывают CSS после написания, но до отправки в браузер:\n1. Автопрефиксеры: автоматическое добавление вендорных префиксов (-webkit-, -moz-) для кроссбраузерности.\n2. Минификация: уменьшение размера файлов.\n3. Поддержка новых CSS-свойств: компиляция будущих стандартов CSS в текущие аналоги.\n4. Linting и валидация стилей."
+  },
+  {
+    "id": "css_043",
+    "topic": "Media Queries",
+    "category": "css",
+    "minLevel": 1,
+    "question": "Для чего нужны медиазапросы?",
+    "answer": "Медиазапросы (`@media`) позволяют применять стили в зависимости от характеристик устройства или окна браузера (ширина экрана, ориентация, разрешение, поддержка темной темы). Они являются основой адаптивной верстки (Responsive Web Design), позволяя интерфейсу корректно отображаться на мобильных устройствах, планшетах и десктопах."
+  }
+]

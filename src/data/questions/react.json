@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "react_001",
+    "topic": "JSX",
+    "category": "react",
+    "minLevel": 1,
+    "question": "Что такое JSX? Обязательно ли его использовать в React?",
+    "answer": "JSX — расширение синтаксиса JavaScript, позволяющее писать HTML-подобный код внутри JS. Компилируется в вызовы React.createElement(type, props, ...children). JSX необязателен — можно писать компоненты через прямые вызовы createElement, но JSX значительно читабельнее. С React 17+ новый JSX-трансформ убрал необходимость импортировать React в каждый файл с JSX — компилятор делает это автоматически."
+  },
+  {
+    "id": "react_002",
+    "topic": "Props vs State",
+    "category": "react",
+    "minLevel": 1,
+    "question": "В чём разница между props и state в React?",
+    "answer": "Props (свойства) — данные, передаваемые компоненту снаружи от родителя. Иммутабельны для компонента-получателя. State (состояние) — внутренние данные компонента, которые компонент управляет сам. При изменении state компонент перерисовывается. Props — 'конфигурация извне', state — 'память компонента'. Компонент не должен мутировать props. Для передачи данных от дочернего к родительскому используются callback-функции через props."
+  },
+  {
+    "id": "react_003",
+    "topic": "useState",
+    "category": "react",
+    "minLevel": 1,
+    "question": "Как работает хук useState? Почему нельзя мутировать state напрямую?",
+    "answer": "useState(initialValue) возвращает [value, setter]. setter(newValue) планирует перерисовку и обновляет значение. Прямая мутация (state.items.push(x)) не вызывает перерисовку — React не узнает об изменении. Нужно создавать новый объект/массив: setState([...state, newItem]). Функциональный апдейтер setState(prev => prev + 1) гарантирует актуальное предыдущее значение — необходим при нескольких обновлениях в одном событии или в async-коде."
+  },
+  {
+    "id": "react_004",
+    "topic": "Virtual DOM",
+    "category": "react",
+    "minLevel": 1,
+    "question": "Что такое Virtual DOM? Как он помогает оптимизировать обновления?",
+    "answer": "Virtual DOM — лёгкое JavaScript-представление реального DOM. При изменении state React строит новое дерево VDOM, сравнивает его с предыдущим (diffing/reconciliation), находит минимальный набор изменений и применяет только их к реальному DOM. Реальный DOM дорог для манипуляций — VDOM позволяет батчировать и оптимизировать обновления. Важно: VDOM не всегда быстрее прямой работы с DOM — преимущество в абстракции и предсказуемости, а не в raw performance."
+  },
+  {
+    "id": "react_005",
+    "topic": "Функциональные vs классовые компоненты",
+    "category": "react",
+    "minLevel": 1,
+    "question": "Чем функциональные компоненты отличаются от классовых? Почему функциональные стали стандартом?",
+    "answer": "Классовые компоненты: методы жизненного цикла (componentDidMount, componentDidUpdate, componentWillUnmount), state через this.state, this-binding проблемы, логику сложнее переиспользовать. Функциональные компоненты с хуками (React 16.8+): то же функционально, но без классов и this, логику можно вынести в кастомные хуки и переиспользовать, код короче и читабельнее. React команда рекомендует функциональные компоненты для нового кода. Классовые компоненты не устаревают и поддерживаются."
+  },
+  {
+    "id": "react_006",
+    "topic": "useEffect",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как работает useEffect? Что такое массив зависимостей и функция очистки?",
+    "answer": "useEffect(fn, deps) выполняет побочный эффект после рендера. deps — массив зависимостей: [] — только при монтировании; [a, b] — при изменении a или b; без deps — после каждого рендера. Функция очистки (return () => cleanup()) вызывается при размонтировании или перед следующим запуском эффекта — используется для отмены подписок, очистки таймеров, abort fetch. Правило: все реактивные значения, используемые внутри эффекта, должны быть в массиве зависимостей (ESLint правило exhaustive-deps)."
+  },
+  {
+    "id": "react_007",
+    "topic": "Ключи в списках (key prop)",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Зачем нужен prop key в списках? Почему индекс массива — плохой key?",
+    "answer": "key помогает алгоритму reconciliation определять, какие элементы изменились, добавились или удалились — React сопоставляет элементы по key, не по позиции. Индекс как key проблематичен при сортировке, фильтрации или вставке: React думает что изменились данные в элементе, а не его позиция → лишние перерисовки и потеря state компонентов. Используйте стабильные уникальные идентификаторы из данных (ID из БД, crypto.randomUUID при создании). key не передаётся как prop в компонент."
+  },
+  {
+    "id": "react_008",
+    "topic": "Controlled vs Uncontrolled компоненты",
+    "category": "react",
+    "minLevel": 2,
+    "question": "В чём разница между controlled и uncontrolled компонентами?",
+    "answer": "Controlled: значение формы управляется React state; каждое изменение → onChange → setState → рендер. React — единственный источник истины. Uncontrolled: данные хранятся в DOM, доступ через ref (inputRef.current.value). Когда использовать: controlled — валидация в реальном времени, зависимые поля, синхронизация с другими данными. Uncontrolled — простые формы, файловые инпуты (File API), интеграция с не-React библиотеками, перформанс при большом количестве полей (React Hook Form использует uncontrolled + refs)."
+  },
+  {
+    "id": "react_009",
+    "topic": "useRef",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Для чего используется useRef? Чем отличается от useState?",
+    "answer": "useRef возвращает мутируемый объект { current: value }, сохраняющийся между рендерами. Изменение .current НЕ вызывает перерисовку — отличие от useState. Применения: 1) Доступ к DOM-элементу: ref={inputRef} → inputRef.current.focus(). 2) Хранение мутируемых значений без перерисовки: предыдущее значение, ID таймера, флаги. 3) Хранение актуального значения для callback'ов (избегание stale closure). Антипаттерн: использовать useRef для данных, которые влияют на отображение — для этого useState."
+  },
+  {
+    "id": "react_010",
+    "topic": "Context API",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как работает Context API? Когда использовать вместо prop drilling?",
+    "answer": "Context позволяет передавать данные через дерево компонентов без явной передачи через props. Создание: const Ctx = createContext(defaultValue). Provider: <Ctx.Provider value={data}>. Потребление: useContext(Ctx). Все компоненты, использующие контекст, перерисовываются при изменении value в Provider. Когда использовать: тема, локаль, аутентификация, данные которые нужны многим компонентам на разных уровнях. Когда НЕ использовать: часто меняющиеся данные (перформанс) — лучше state management библиотека или разбивка контекста."
+  },
+  {
+    "id": "react_011",
+    "topic": "Поднятие состояния (Lifting State Up)",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое lifting state up и когда это нужно?",
+    "answer": "Когда два компонента должны синхронизировать состояние, его нужно поднять в их ближайшего общего предка. Паттерн: убираем state из дочерних компонентов, добавляем в родителя, передаём значение и callback для изменения через props. Это делает дочерние компоненты controlled. Альтернативы при глубоком дереве: Context API, composition (component composition), state management (Zustand, Jotai). Lifting state — базовый React-паттерн, важно понимать перед изучением Redux."
+  },
+  {
+    "id": "react_012",
+    "topic": "React.Fragment",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Зачем нужен React.Fragment? Когда его использовать?",
+    "answer": "React-компонент должен возвращать один корневой элемент. React.Fragment (<React.Fragment> или сокращение <>) позволяет группировать элементы без добавления лишнего DOM-узла. Применение: компоненты-оборачиватели, таблицы (нельзя вставлять лишние div между tr/td), условный рендер нескольких элементов. Разница между <> и <React.Fragment>: только React.Fragment поддерживает атрибут key — важно при рендере списков фрагментов."
+  },
+  {
+    "id": "react_013",
+    "topic": "Обработка событий в React",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как работает обработка событий в React? Что такое синтетические события?",
+    "answer": "React использует SyntheticEvent — обёртку над нативными событиями браузера с нормализованным API (устраняет кросс-браузерные различия). В React 17+ события вешаются на корневой DOM-элемент приложения (не на document) — улучшена изоляция при микрофронтендах. Именование: onClick (не onclick), onChange, onSubmit — camelCase. e.preventDefault() — предотвращает дефолтное поведение. e.stopPropagation() — останавливает всплытие. В React нет нужды удалять event listeners вручную — React делает это при размонтировании."
+  },
+  {
+    "id": "react_014",
+    "topic": "Reconciliation алгоритм",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как работает алгоритм reconciliation (согласования) в React?",
+    "answer": "Reconciliation — процесс сравнения нового и старого VDOM деревьев. Эвристики: 1) Элементы разных типов → полное уничтожение поддерева и создание нового. 2) Элементы одного типа → обновление атрибутов, рекурсия по дочерним. 3) Ключи (key) — оптимизация для списков: позволяют React сопоставить элементы при перестановке. Сложность алгоритма O(n) вместо O(n³) благодаря этим эвристикам. React Fiber (16+) сделал reconciliation прерываемым — можно приостанавливать работу между фреймами."
+  },
+  {
+    "id": "react_015",
+    "topic": "React Fiber",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое React Fiber? В чём основное отличие от старого стекового реконсилятора?",
+    "answer": "Fiber — архитектурная переработка React 16. Старый реконсилятор рекурсивно обходил VDOM-дерево синхронно — нельзя было прерваться, длинные обновления блокировали UI. Fiber превращает рендеринг в цепочку прерываемых 'единиц работы' (fiber nodes). Каждый fiber — объект, описывающий узел дерева с указателями на родителя, потомка, соседа. Фазы: render (прерываемая, строит новое дерево, может быть прервана) → commit (синхронная, применяет изменения к DOM). Это основа для Concurrent Mode, Suspense, Transitions."
+  },
+  {
+    "id": "react_016",
+    "topic": "useCallback",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что делает useCallback? Когда его использование оправдано?",
+    "answer": "useCallback(fn, deps) возвращает мемоизированную версию callback-функции — одну и ту же ссылку при одинаковых deps. Нужен когда: 1) Функция передаётся в дочерний компонент, обёрнутый в React.memo — без useCallback на каждом рендере новая ссылка → дочерний всегда перерисовывается. 2) Функция в deps массиве useEffect. Когда НЕ нужен: простые случаи без React.memo — мемоизация сама по себе имеет overhead (память + сравнение deps). Правило: useCallback без React.memo на дочернем — практически бесполезен."
+  },
+  {
+    "id": "react_017",
+    "topic": "useMemo",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что делает useMemo? Чем отличается от useCallback?",
+    "answer": "useMemo(fn, deps) мемоизирует результат вычисления — пересчитывает только при изменении deps. useCallback мемоизирует саму функцию, useMemo — результат её вызова. useMemo(() => fn, deps) === useCallback(fn, deps). Когда оправдан: дорогостоящие вычисления (фильтрация/сортировка больших массивов), создание объекта/массива как props для React.memo компонентов или как deps для useEffect. Антипаттерн: мемоизировать всё подряд — overhead может превысить экономию. Сначала профилируйте, потом оптимизируйте."
+  },
+  {
+    "id": "react_018",
+    "topic": "useReducer",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Когда useReducer предпочтительнее useState?",
+    "answer": "useReducer(reducer, initialState) подходит когда: 1) Несколько связанных состояний, которые меняются вместе. 2) Следующий state зависит от предыдущего и от типа действия. 3) Сложная логика обновления (много условий). 4) Нужна предсказуемость — логика вынесена в pure reducer функцию, легко тестировать. useState проще для независимых примитивных значений. dispatch стабилен между рендерами (не нужен в deps). Redux — глобальный useReducer с дополнительными инструментами (DevTools, middleware, selectors)."
+  },
+  {
+    "id": "react_019",
+    "topic": "Кастомные хуки",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое кастомные хуки? Как правильно их создавать и переиспользовать?",
+    "answer": "Кастомный хук — функция с именем, начинающимся с use, которая вызывает другие хуки. Позволяет извлечь и переиспользовать логику с состоянием между компонентами. Правило: каждый вызов хука создаёт независимое изолированное состояние — два компонента использующих один хук не делят state. Примеры: useLocalStorage, useDebounce, useFetch, useFormField, useWindowSize. При создании: выносите только логику (state + effects), не UI. Хуки заменяют HOC и render props для переиспользования логики."
+  },
+  {
+    "id": "react_020",
+    "topic": "useLayoutEffect vs useEffect",
+    "category": "react",
+    "minLevel": 3,
+    "question": "В чём разница между useLayoutEffect и useEffect?",
+    "answer": "useEffect выполняется асинхронно после того как браузер отрисовал изменения (после paint). useLayoutEffect выполняется синхронно после мутаций DOM, но до отрисовки (перед paint) — аналог componentDidMount/componentDidUpdate в классовых компонентах. Когда использовать useLayoutEffect: измерение размеров DOM-элементов, синхронные мутации DOM для предотвращения визуального мерцания (например, позиционирование tooltip). Риск: useLayoutEffect блокирует отрисовку — долгие операции ухудшают производительность. В большинстве случаев достаточен useEffect."
+  },
+  {
+    "id": "react_021",
+    "topic": "React.memo",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как работает React.memo? Когда его стоит применять?",
+    "answer": "React.memo(Component, compareFn?) — HOC, предотвращающий лишние перерисовки. Компонент перерисовывается только если props изменились (shallow comparison по умолчанию). Второй аргумент — кастомная функция сравнения (возвращает true если props равны → пропустить ре-рендер). Когда оправдан: компонент рендерит дорогостоящий UI, получает одни и те же props при перерисовках родителя. Работает вместе с useCallback (для функций-props) и useMemo (для объектов-props). Без стабильных ссылок на props — React.memo бесполезен."
+  },
+  {
+    "id": "react_022",
+    "topic": "Error Boundaries",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое Error Boundaries? Как реализовать?",
+    "answer": "Error Boundary — классовый компонент с методами componentDidCatch(error, info) и static getDerivedStateFromError(error), перехватывающий JavaScript ошибки в дочернем дереве. Без Error Boundary ошибка размонтирует всё приложение. Применение: оборачивать независимые секции UI — ошибка в одном виджете не ломает другие. Ограничения: не перехватывают ошибки в event handlers (используйте try/catch), async-код, серверный рендеринг. Библиотека react-error-boundary предоставляет готовый функциональный API с хуком useErrorBoundary."
+  },
+  {
+    "id": "react_023",
+    "topic": "Suspense и React.lazy",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как работают Suspense и React.lazy? Для чего используются?",
+    "answer": "React.lazy(() => import('./Component')) — динамический импорт компонента, загружаемого только при необходимости (code splitting). Suspense предоставляет fallback UI пока ленивый компонент загружается: <Suspense fallback={<Spinner />}><LazyComponent /></Suspense>. React 18+: Suspense работает также с данными через use() хук и библиотеки (React Query, Relay). Вложенные Suspense: каждая граница показывает свой fallback независимо. Совместно с Error Boundary: Suspense для загрузки, Error Boundary для ошибок."
+  },
+  {
+    "id": "react_024",
+    "topic": "React Portals",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое React Portals? Когда их использовать?",
+    "answer": "Portal позволяет рендерить дочерний компонент в DOM-узел вне родительского дерева: ReactDOM.createPortal(child, domNode). Несмотря на это, компонент остаётся в React-дереве — события всплывают по React-иерархии, а не DOM-иерархии, context доступен как обычно. Применение: модальные окна (избегание overflow:hidden и z-index проблем), tooltip, dropdown-меню, уведомления — всё что должно быть вне контейнера с overflow или z-index."
+  },
+  {
+    "id": "react_025",
+    "topic": "forwardRef и useImperativeHandle",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как работают forwardRef и useImperativeHandle?",
+    "answer": "По умолчанию ref не передаётся в функциональные компоненты. forwardRef(({ props }, ref) => <input ref={ref} />) позволяет пробросить ref к DOM-элементу или дочернему компоненту. useImperativeHandle(ref, () => ({ focus, blur }), deps) кастомизирует что именно доступно через ref — вместо нативного DOM-элемента предоставляет только нужный API. Применение: UI-библиотеки (expose focus, scroll, measure методы), интеграция с императивными библиотеками. В React 19: ref передаётся как обычный prop, forwardRef не нужен."
+  },
+  {
+    "id": "react_026",
+    "topic": "Батчинг обновлений (React 18)",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое automatic batching в React 18? Чем отличается от предыдущего поведения?",
+    "answer": "Batching — объединение нескольких вызовов setState в один рендер. До React 18: батчинг только внутри React event handlers. В async-коде (setTimeout, Promise.then, native event handlers) каждый setState вызывал отдельный рендер. React 18 (с createRoot): automatic batching везде — setTimeout, Promise.then, нативные обработчики. Это уменьшает количество рендеров. Если нужно отдельное обновление — flushSync(() => setState(...)). Практически: меньше избыточных перерисовок без дополнительных изменений кода."
+  },
+  {
+    "id": "react_027",
+    "topic": "Race conditions в useEffect",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как избежать гонки запросов (race condition) при async операциях в useEffect?",
+    "answer": "Проблема: при быстрой смене зависимости (например, query) старый запрос может завершиться после нового → устаревшие данные. Решения: 1) AbortController: const c = new AbortController(); fetch(url, { signal: c.signal }); return () => c.abort(). 2) Флаг актуальности: let active = true; fetch().then(data => { if (active) setData(data); }); return () => { active = false; }. 3) React Query/SWR — автоматически обрабатывают дедупликацию и отмену. 4) Паттерн из официальной документации React рекомендует вариант с cleanup-функцией."
+  },
+  {
+    "id": "react_028",
+    "topic": "Stale closures в хуках",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое stale closure в React хуках? Как избежать?",
+    "answer": "Stale closure: callback захватывает старое значение state/props из замыкания, не обновляясь при следующих рендерах. Пример: useEffect с [] и setInterval — interval видит начальное значение count. Решения: 1) Добавить значение в deps (но тогда interval пересоздаётся). 2) Функциональный апдейтер: setCount(prev => prev + 1) — не нужен доступ к текущему значению. 3) useRef для хранения актуального значения: const ref = useRef(value); useEffect(() => { ref.current = value; }). 4) useEvent (React RFC) — экспериментальная техника для стабильных обработчиков."
+  },
+  {
+    "id": "react_029",
+    "topic": "useTransition и useDeferredValue",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как работают useTransition и useDeferredValue? В чём разница?",
+    "answer": "Оба связаны с Concurrent Mode для разделения срочных и несрочных обновлений. useTransition: const [isPending, startTransition] = useTransition(). Обёртка startTransition(() => setState(...)) помечает обновление как несрочное — UI остаётся отзывчивым. isPending показывает что переход в процессе. useDeferredValue(value): возвращает отложенную версию значения — React рендерит с актуальным значением когда есть время. Разница: useTransition — контролируете источник (setter), useDeferredValue — входящее значение (props/state от родителя)."
+  },
+  {
+    "id": "react_030",
+    "topic": "React 19: новые возможности",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Какие ключевые возможности добавил React 19?",
+    "answer": "1) Хук use(): единственный хук, вызываемый в условиях и циклах. Поддерживает Promise (интеграция с Suspense) и Context. 2) Server Actions: async функции серверного кода, вызываемые напрямую из клиентских компонентов через form action или обычный вызов. 3) Actions: новая модель обработки форм — автоматическое управление pending/error состоянием. 4) useOptimistic: оптимистичные обновления UI. 5) useFormStatus: доступ к состоянию родительской формы. 6) ref как prop: больше не нужен forwardRef. 7) Document metadata: нативный <title>, <meta> в компонентах без react-helmet."
+  },
+  {
+    "id": "react_031",
+    "topic": "Server Components vs Client Components",
+    "category": "react",
+    "minLevel": 4,
+    "question": "В чём разница между React Server Components и Client Components?",
+    "answer": "Server Components (RSC): рендерятся только на сервере, не попадают в клиентский бандл. Могут напрямую обращаться к БД, файловой системе, секретным переменным. Не могут использовать state, effects, browser APIs, event handlers. Client Components ('use client'): привычные React-компоненты с хуками и интерактивностью. Гидратируются в браузере. Ключевое преимущество RSC: нулевой JS для статичных частей UI, data fetching без waterfall, уменьшение бандла. Архитектура: RSC дерево содержит Client-острова. Текущая реализация: Next.js App Router."
+  },
+  {
+    "id": "react_032",
+    "topic": "HOC паттерн",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что такое HOC (Higher-Order Component)? Когда использовать?",
+    "answer": "HOC — функция, принимающая компонент и возвращающая новый компонент с дополнительным поведением: const withAuth = (Component) => (props) => isAuthenticated ? <Component {...props} /> : <Redirect to='/login' />. Применение: авторизация, логирование, загрузка данных, темы. Проблемы: prop collision (HOC и компонент имеют одноимённые props), wrapper hell (несколько HOC → глубокая вложенность), непрозрачность источника props. Современная альтернатива: кастомные хуки переиспользуют логику без обёртки. HOC всё ещё используют для декларативных обёрток (например, React.memo, connect в Redux)."
+  },
+  {
+    "id": "react_033",
+    "topic": "Render Props паттерн",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что такое паттерн Render Props?",
+    "answer": "Render Props — передача функции в prop (обычно render или children), которую компонент вызывает с внутренними данными: <DataProvider render={({ data }) => <Component data={data} />} />. Или через children: <Mouse>{({ x, y }) => <Pointer x={x} y={y} />}</Mouse>. Позволяет переиспользовать логику с состоянием без HOC-обёрток. Проблемы: многократная вложенность (callback hell в JSX), хуже читаемость. Современная альтернатива: кастомные хуки. Render props всё ещё актуальны для паттернов где визуализация намеренно делегируется потребителю (Headless UI компоненты)."
+  },
+  {
+    "id": "react_034",
+    "topic": "Compound Components паттерн",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что такое паттерн Compound Components? Приведите пример.",
+    "answer": "Compound Components — группа компонентов, делящих неявное состояние через Context: <Select> <Select.Option value='a'>A</Select.Option> <Select.Option value='b'>B</Select.Option> </Select>. Select управляет selectedValue через Context, Select.Option читает его без явной передачи props. Преимущества: гибкий, семантичный API; пользователь контролирует структуру; минимальный props API. Применение: дропдауны, табы, аккордеоны, формы. Реализация: родительский компонент создаёт Context, дочерние читают его через useContext. Примеры в реальных библиотеках: Radix UI, Headless UI, Reach UI."
+  },
+  {
+    "id": "react_035",
+    "topic": "Производительность: профилирование",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как профилировать React-приложение? Какие инструменты и метрики использовать?",
+    "answer": "React DevTools Profiler: запись сессии → фламеграф показывает какие компоненты рендерились и сколько времени заняли. 'Highlight updates' — подсвечивает перерисовки. why-did-you-render: библиотека, логирующая ненужные ре-рендеры с причиной. Chrome DevTools Performance: total blocking time, long tasks. Метрики для оптимизации: количество ре-рендеров дорогих компонентов, commit phase время. Стратегия: сначала найти bottleneck (профайлер), затем применить React.memo/useMemo/useCallback, code splitting, virtualization (react-window). Преждевременная оптимизация без профилирования — антипаттерн."
+  },
+  {
+    "id": "react_036",
+    "topic": "Глобальное состояние без Redux",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как организовать глобальное состояние без Redux? Сравните подходы.",
+    "answer": "1) Context + useReducer: встроено, подходит для редко меняющихся данных (тема, пользователь). Проблема: любое изменение перерисовывает всех подписчиков. 2) Zustand: минималистичный, не требует Provider, selector-based subscriptions (перерисовка только при нужных изменениях), легко работает вне React. 3) Jotai/Recoil: атомарный подход, подписка на отдельные атомы. 4) Valtio: proxy-based state, мутабельный API. Критерии выбора: размер приложения, частота обновлений, нужен ли DevTools, SSR. Для большинства проектов Zustand — оптимальный баланс простоты и возможностей."
+  },
+  {
+    "id": "react_037",
+    "topic": "Context перформанс",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Почему Context вызывает лишние ре-рендеры и как это исправить?",
+    "answer": "Все компоненты вызывающие useContext(Ctx) перерисовываются при любом изменении value в Provider, даже если используют только часть данных. Решения: 1) Разбить на несколько контекстов по частоте изменений: UserContext (редко), ThemeContext (редко), CartContext (часто). 2) Мемоизировать value: useMemo(() => ({ user, login, logout }), [user]). 3) Использовать useContextSelector из use-context-selector для подписки на конкретное поле. 4) Использовать Zustand/Jotai с atom-based subscriptions. 5) Паттерн context + external store с useSyncExternalStore."
+  },
+  {
+    "id": "react_038",
+    "topic": "SSR: гидратация",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что такое гидратация (hydration) в SSR? Какие проблемы может вызывать?",
+    "answer": "Гидратация — процесс 'оживления' серверно-отрендеренного HTML: React сопоставляет существующий DOM с виртуальным деревом и вешает обработчики событий без повторного рендера. Проблемы: Hydration mismatch — server и client рендерят разный HTML (Date.now(), Math.random(), browser-only APIs) → React перерендерит весь компонент и выдаст warning. Решения: suppressHydrationWarning, useEffect для browser-only кода, одинаковый initial state на сервере и клиенте. Selective Hydration (React 18): секции гидратируются по приоритету взаимодействия пользователя."
+  },
+  {
+    "id": "react_039",
+    "topic": "React Query / SWR",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что такое React Query и SWR? Какие проблемы они решают?",
+    "answer": "Библиотеки для управления серверным состоянием (server state). Решают: дедупликацию запросов, кэширование, фоновые обновления, stale-while-revalidate, pagination, optimistic updates, race conditions, loading/error состояния. React Query: useQuery({ queryKey: ['user', id], queryFn: fetchUser }) — богатый API, DevTools, mutations с rollback. SWR: легче, от Vercel, хорошая интеграция с Next.js. Ключевая идея: серверные данные — не UI state (не нужен Redux для этого), они имеют lifecycle кэша. Практически: React Query заменяет 80% кейсов для которых раньше использовали Redux."
+  },
+  {
+    "id": "react_040",
+    "topic": "Code splitting и lazy loading",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как реализовать code splitting в React-приложении?",
+    "answer": "Code splitting — разделение бандла на части, загружаемые по необходимости. Способы: 1) React.lazy + Suspense: наиболее простой для компонентов. 2) Dynamic import(): import('./module').then(m => m.default) — для модулей. 3) Route-based splitting: каждый роут — отдельный чанк (React Router + React.lazy). 4) Vite поддерживает automatic code splitting через динамические импорты. Стратегии загрузки: lazy (при необходимости), prefetch (когда браузер простаивает), preload (скоро понадобится). Анализ бандла: rollup-plugin-visualizer (Vite), webpack-bundle-analyzer."
+  },
+  {
+    "id": "react_041",
+    "topic": "StrictMode и двойной вызов",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Для чего нужен React.StrictMode? Почему эффекты и тело компонента вызываются дважды?",
+    "answer": "StrictMode — инструмент разработки (не влияет на production). Намеренно дважды вызывает тело рендер-функции и эффекты (mount → unmount → mount) для обнаружения: side effects в теле рендера, утечек памяти в эффектах (если cleanup не работает — будет видно при повторном mount), устаревших API. Двойной вызов — только в dev режиме. Практически: если useEffect вызывает баги при двойном mount — это признак что cleanup функция написана неправильно. Пишите cleanup-функции корректно, а не отключайте StrictMode."
+  },
+  {
+    "id": "react_042",
+    "topic": "Reconciliation и перестановка ключей",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как перестановка ключей влияет на reconciliation и производительность?",
+    "answer": "Когда React встречает ключ, которого не было — создаёт новый компонент (монтирование, сброс state). Когда ключ исчезает — размонтирует. Это можно использовать намеренно: изменение key компонента для принудительного сброса state без условного рендеринга. Пример: <UserForm key={userId} /> — при смене userId форма полностью пересоздаётся с чистым state. Перестановка в списках: без ключей React обновляет по позиции (дорого); с правильными ключами — перемещает существующие узлы (дёшево). Ключ должен быть стабильным — не менять при не-изменении данных."
+  },
+  {
+    "id": "react_043",
+    "topic": "Generic компоненты в TypeScript",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как создать generic React-компонент в TypeScript?",
+    "answer": "Проблема: <T> в JSX конфликтует с синтаксисом тегов в .tsx. Решение — добавить extends: function List<T extends { id: string }>({ items, renderItem }: { items: T[]; renderItem: (item: T) => React.ReactNode }) { return <ul>{items.map(item => <li key={item.id}>{renderItem(item)}</li>)}</ul>; }. Или использовать запятую: <T,>. Применение: Table<T>, Select<T>, Autocomplete<T>, Modal<TData> для typed result. Важно типизировать все generic параметры через ограничения (extends) — без них T будет неизвестен потребителю."
+  },
+  {
+    "id": "react_044",
+    "topic": "useSyncExternalStore",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что такое useSyncExternalStore? Когда нужен?",
+    "answer": "useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot?) — хук для подписки на внешние хранилища (не React state) с поддержкой Concurrent Mode. Без него внешние хранилища в Concurrent Mode могут вызвать tearing (разные части UI видят разные версии данных). Используется внутри Zustand, Redux, MobX. Прямое применение: browser APIs (localStorage, window.innerWidth, matchMedia, navigator.onLine). Пример: const isOnline = useSyncExternalStore(subscribe, () => navigator.onLine, () => true). React гарантирует консистентность снимка."
+  },
+  {
+    "id": "react_045",
+    "topic": "useId",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое хук useId? Зачем нужен?",
+    "answer": "useId() генерирует уникальный стабильный ID для компонента, консистентный между сервером и клиентом (избегает hydration mismatch при SSR). Применение: связывание label с input через htmlFor/id, aria-описания (aria-labelledby, aria-describedby), идентификаторы для accessibility атрибутов. Нельзя использовать как key в списках — useId не гарантирует уникальность для динамических списков. Пример: const id = useId(); return <><label htmlFor={id}>Name</label><input id={id} /></>. Каждый вызов useId в одном компоненте даёт разные ID."
+  },
+  {
+    "id": "react_046",
+    "topic": "React фазы: render → commit → useLayoutEffect → paint → useEffect",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Опишите полный цикл от изменения state до того, как пользователь видит результат. Когда срабатывает useLayoutEffect, а когда useEffect?",
+    "answer": "Полный цикл: 1) Render phase (прерываемая в Concurrent Mode): React вызывает функцию компонента, строит новое Fiber-дерево. Должна быть ЧИСТОЙ — никаких побочных эффектов. 2) Commit phase (синхронная, нельзя прерывать): before-mutation → mutation (применение изменений к реальному DOM) → layout. 3) useLayoutEffect: срабатывает СИНХРОННО сразу после мутаций DOM, но ДО отрисовки браузером. Блокирует paint. 4) Browser paint: браузер рисует пиксели на экране. 5) Passive effects: useEffect срабатывает АСИНХРОННО после paint — не блокирует отрисовку. Практически: useLayoutEffect для синхронных DOM-измерений (размеры, позиция) чтобы избежать мерцания; useEffect для всего остального (fetch, subscriptions, таймеры)."
+  },
+  {
+    "id": "react_047",
+    "topic": "Hooks linked list: почему нельзя в условиях",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Почему нельзя вызывать хуки внутри if, for, или вложенных функций? Как React хранит состояние хуков внутри?",
+    "answer": "React хранит состояние хуков в виде связного списка (linked list), привязанного к Fiber-ноде компонента. При каждом рендере React сопоставляет вызов хука по порядку: хук №1 → первый узел списка, хук №2 → второй и т.д. Если порядок вызовов меняется (хук в if пропущен на одном рендере) → React возьмёт значение не того хука → некорректные данные и ошибки. Пример: if (condition) { const [x] = useState(0); } const [y] = useState(''); — если condition меняется между рендерами, y получит значение x. Правило хуков (Rules of Hooks): только на верхнем уровне, только в React-функциях. Хук use() (React 19) — единственное исключение: специально спроектирован для условного вызова."
+  },
+  {
+    "id": "react_048",
+    "topic": "useCallback под капотом: useMemo(() => fn)",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как useCallback реализован под капотом? Что это значит на практике при использовании?",
+    "answer": "useCallback(fn, deps) === useMemo(() => fn, deps) — буквально. Реализация в React: function useCallback(callback, deps) { return useMemo(() => callback, deps); }. Практические следствия: 1) Оба имеют одинаковую стоимость: хранение предыдущих deps и значения, сравнение при каждом рендере. 2) useCallback без React.memo на дочернем компоненте — бесполезный overhead: ссылка стабильна, но никто этим не пользуется. 3) useMemo(() => expensiveCalc(), deps) vs useMemo(() => fn, deps) — разница только в том, что мемоизируется: результат vs сама функция. 4) Inline-функция в JSX ({() => handler(id)}) — useCallback не помогает: это и так новая стрелочная функция на каждом рендере, которую нужно передавать в useCallback."
+  },
+  {
+    "id": "react_049",
+    "topic": "useMemo: ловушка с inline-объектом в deps",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Найдите проблему: `const options = { data, format }; const result = useMemo(() => heavyCalc(options), [options]);` Почему useMemo здесь бесполезен?",
+    "answer": "options — новый объект создаётся на каждом рендере. useMemo сравнивает deps по ссылке (Object.is): options предыдущего рендера !== options текущего — разные объекты в памяти даже при одинаковых значениях. Результат: useMemo пересчитывается каждый рендер, как будто его нет. Аналогичная ловушка: useMemo с deps=[callback], где callback создаётся inline. Исправление 1 (правильное): const result = useMemo(() => heavyCalc({ data, format }), [data, format]) — передавать примитивы/стабильные ссылки напрямую. Исправление 2: const options = useMemo(() => ({ data, format }), [data, format]) — сначала мемоизировать options. Правило: deps должны содержать примитивы или стабильные ссылки — никогда inline-объекты, массивы, функции."
+  },
+  {
+    "id": "react_050",
+    "topic": "Circular dependency: useCallback + useEffect + dispatch → бесконечный рендер",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Почему следующий код вызывает бесконечный ре-рендер? `const cb = useCallback(() => dispatch(setFilters({...filters, loc})), [filters]); useEffect(() => { cb(); }, [cb]);` где dispatch обновляет filters в Redux.",
+    "answer": "Циклическая зависимость: useCallback зависит от filters → при изменении filters создаётся новый cb → useEffect видит новую ссылку cb → вызывает cb() → dispatch обновляет filters → новый filters → новый cb → бесконечно. Корень проблемы: dispatch внутри useCallback меняет данные, от которых сам useCallback зависит. Решения: 1) Вынести логику в Redux thunk — dispatch из компонента уходит в action creator, useEffect не нужен. 2) Убрать filters из deps useCallback, используя функциональный апдейтер dispatch(prev => computeFilters(prev, loc)). 3) Использовать useRef для хранения актуального filters без попадания в deps. Главный принцип: если useEffect вызывает что-то, что меняет deps этого эффекта — это цикл."
+  },
+  {
+    "id": "react_051",
+    "topic": "Code review: хук объявлен после условного return",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что не так в этом коде? `function Component({ visible }) { if (!visible) return null; const [data, setData] = useState(null); useEffect(() => {...}, []); ... }`",
+    "answer": "Нарушение Rules of Hooks: хуки (useState, useEffect) объявлены ПОСЛЕ условного return. При visible=false компонент рендерится с 0 хуками, при visible=true — с 2 хуками. React хранит хуки в связном списке по порядку вызовов — при смене visible порядок меняется, React берёт значение не того хука и бросает ошибку 'Rendered fewer hooks than expected'. Исправление: все хуки должны быть ДО любых return. const [data, setData] = useState(null); if (!visible) return null; Альтернатива: управлять видимостью через условный рендер в родителе: {visible && <Component />} — тогда компонент полностью монтируется/размонтируется."
+  },
+  {
+    "id": "react_052",
+    "topic": "Стратегия декомпозиции компонентов",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Вам нужно отрендерить список файлов/папок. Как вы должны разбить это на компоненты React? Какие ключевые принципы?",
+    "answer": "**Стратегия декомпозиции:**\n1.  **`FileList` (Контейнер):** Управляет состоянием (список элементов) и рендерит список. Может обрабатывать глобальное взаимодействие состояния (например, получение данных).\n2.  **`FileItem` (Презентационный):** Рендерит одну строку/элемент. Получает пропсы (`id`, `name`, `type`, `isFavorite`, `onToggleFavorite`). Не управляет глобальным состоянием.\n3.  **`FavoriteButton` (Опционально):** Если логика переключения сложна или переиспользуется, вынести кнопку в отдельный компонент.\n\n**Ключевые принципы:**\n*   **Единая ответственность:** Каждый компонент делает одно дело.\n*   **Props Drilling vs Context:** Передавать данные вниз через пропсы. Использовать Context или State Management (Zustand/Redux) только если данные глубоко вложены или глобальны.\n*   **Переиспользование:** `FileItem` должен быть переиспользуемым независимо от того, откуда он пришел.\n*   **Производительность:** Мемоизировать (`React.memo`) презентационные компоненты, если родитель часто перерендеривается, но пропсы не изменились."
+  },
+  {
+    "id": "react_053",
+    "topic": "Управление состоянием с помощью Zustand/Redux",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как бы вы реализовали функциональность 'Добавить в избранное' с использованием глобального менеджера состояния, такого как Zustand или Redux? Опишите структуру состояния и поток действий.",
+    "answer": "**Структура состояния:**\nХранить список файлов. У каждого объекта файла должно быть булево свойство `isFavorite`.\n\n```typescript\ninterface FileItem {\n  id: string;\n  name: string;\n  isFavorite: boolean;\n  // ... другие пропсы\n}\n\ninterface AppState {\n  files: FileItem[];\n  toggleFavorite: (id: string) => void;\n}\n```\n\n**Поток действий (Пример Zustand):**\n1.  **Селектор:** Компонент `FileList` подписывается на список файлов через селектор (например, `useSelectFiles`). Это предотвращает лишний перерендер, если меняется только другое состояние.\n2.  **Экшен:** При клике на кнопку вызывается `toggleFavorite(id)`.\n3.  **Логика экшена:** Находит файл в массиве (или по ID в мапе для O(1)) и переключает флаг `isFavorite`. В Zustand это делается через мутацию состояния.\n4.  **Оптимизация:** Важно не клонировать весь массив при каждом изменении, если используется Immer (встроен в Zustand), или использовать мапу для быстрого доступа.\n\n**Почему не Context API?**\nДля списка из тысяч элементов контекст может вызывать перерендер всех потребителей при любом изменении контекста, если не использовать селекторы или разделение контекстов. Zustand/Redux позволяют подписываться только на нужные части состояния."
+  },
+  {
+    "id": "react_054",
+    "topic": "React Query Caching Mechanism",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как работает кэширование в React Query (или RTK Query)? Как избежать повторных запросов при переключении вкладок?",
+    "answer": "React Query (TanStack Query) автоматически кэширует результаты запросов. Механизм:\n1. **Stale-While-Revalidate**: При получении данных они кэшируются. При повторном запросе (например, при переключении вкладки) React Query сначала возвращает кэшированные данные (stale), а затем делает фоновый запрос для обновления (revalidate).\n2. **Refetch Interval**: Можно настроить автоматический рефреш через определенный интервал.\n3. **Query Keys**: Данные кэшируются по уникальным ключам (например, `['users', userId]`). Если ключ совпадает, используется кэш.\n4. **Предотвращение лишних запросов**: Если пользователь быстро переключает вкладки, React Query может отменить предыдущий запрос (cancellation), чтобы не тратить ресурсы сервера. Настройка `staleTime` позволяет указать, сколько данных считаются «свежими» и не требуют рефреша сразу.\nЭто избавляет от необходимости писать ручное управление состоянием загрузки/ошибки/данных."
+  },
+  {
+    "id": "react_055",
+    "topic": "React Hooks: useMemo vs useCallback",
+    "category": "react",
+    "minLevel": 3,
+    "question": "В чем разница между `useMemo` и `useCallback`? Когда использовать каждый?",
+    "answer": "1. **`useMemo`**: Кэширует **результат вычисления** (значение). Возвращает мемоизированное значение. Используется для тяжелых вычислений или предотвращения пересоздания объектов/массивов.\n2. **`useCallback`**: Кэширует **ссылку на функцию**. Возвращает мемоизированную функцию. Используется для передачи функций в child-компоненты (memoized), чтобы избежать их пересоздания и, как следствие, ре-рендеров child-компонентов.\n**Связь**: `useCallback(fn, deps)` эквивалентен `useMemo(() => fn, deps)`."
+  },
+  {
+    "id": "react_056",
+    "topic": "React.memo and Prop Changes",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Почему `React.memo` может не сработать, если родитель передает функцию, и как это исправить?",
+    "answer": "Если родитель передает новую функцию в пропсы при каждом рендере (без `useCallback`), ссылка на функцию меняется. `React.memo` сравнивает пропсы по ссылке (shallow equal). Новая ссылка = «пропсы изменились» = ре-рендер.\n**Исправление**: Обернуть функцию в `useCallback` в родителе, чтобы ссылка оставалась стабильной, если зависимости не изменились. Или использовать `useMemo` для вычисляемых значений."
+  },
+  {
+    "id": "react_057",
+    "topic": "useEffect Cleanup Timing",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Когда выполняется функция очистки (cleanup) в `useEffect`?",
+    "answer": "Функция очистки выполняется:\n1. **Перед каждым повторным выполнением эффекта**: Если зависимости изменились, React сначала выполнит очистку предыдущего эффекта, затем новый эффект.\n2. **При размонтировании компонента**: Когда компонент удаляется из DOM.\nВажно использовать очистку для освобождения ресурсов (таймеры, подписки на события, cancel запросов), чтобы избежать утечек памяти."
+  },
+  {
+    "id": "react_058",
+    "topic": "React Re-render Triggers",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Какие действия вызывают перерендер компонента в React?",
+    "answer": "1. Изменение состояния (`useState`, `useReducer`).\n2. Изменение контекста (`useContext`).\n3. Изменение пропсов (родитель перерендерился и передал новые пропсы).\n4. Ручной вызов `forceUpdate` (редко используется).\n5. Изменение `key` у компонента (принудительно размонтирует и монтирует заново).\n6. Изменение элементов списка (если ключи не совпадают).\nReact Strict Mode также вызывает двойной рендер на mount для обнаружения побочных эффектов."
+  },
+  {
+    "id": "react_059",
+    "topic": "React Fiber Architecture",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что такое React Fiber? Какая основная проблема он решает?",
+    "answer": "React Fiber — это переписанная основная движок рендеринга React (начиная с 16 версии).\n**Проблема**: В старом стековом рендерере процесс обновления был синхронным и непрекращаемым. Если дерево было большим, это блокировало основной поток (UI Freezing).\n**Решение Fiber**:\n1. **Разбиение работы**: Рендеринг разбивается на мелкие задачи (файберы).\n2. **Приоритизация**: Можно прерывать низкоприоритетные обновления для высокоприоритетных (например, ввод пользователя).\n3. **Конкурентный режим**: Поддержка `Suspense`, `Concurrent Mode`, `startTransition`.\n4. **Возобновление**: Возможность приостановить, отменить или повторить работу."
+  },
+  {
+    "id": "react_060",
+    "topic": "Virtual DOM vs React Fiber",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Чем Virtual DOM отличается от React Fiber? Что такое Virtual DOM?",
+    "answer": "1. **Virtual DOM**: Это легковесная JavaScript-копия реального DOM. React создает ее для сравнения изменений (Diffing) и минимизации прямых манипуляций с DOM. Это абстракция данных.\n2. **React Fiber**: Это реализация алгоритма сравнения и обновления Virtual DOM. Это архитектура выполнения. Fiber делает процесс сравнения и применения изменений асинхронным и прерываемым.\n**Взаимосвязь**: Fiber управляет жизненным циклом элементов Virtual DOM, решая, когда и как их обновить."
+  },
+  {
+    "id": "react_061",
+    "topic": "Custom Hook: useDebounce Implementation",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Опишите концептуально, как можно реализовать кастомный хук `useDebounce` для отложенного выполнения функции (например, поиска), который очищает предыдущий таймер при каждом новом вызове.",
+    "answer": "Реализация `useDebounce` обычно включает:\n1. Использование `useState` для хранения текущего значения (debounced value) и, опционально, состояния загрузки/ошибки.\n2. Использование `useEffect` или `useCallback` для управления таймером.\n3. Ключевой момент: очистка предыдущего `setTimeout` при каждом обновлении зависимостей хука или вызове функции обновления. Это предотвращает выполнение старых запросов после того, как пользователь ввел новые данные.\n\nПримерная логика:\n```javascript\nfunction useDebounce(value, delay) {\n  const [debouncedValue, setDebouncedValue] = useState(value);\n\n  useEffect(() => {\n    const handler = setTimeout(() => {\n      setDebouncedValue(value);\n    }, delay);\n\n    // Очистка предыдущего таймера\n    return () => {\n      clearTimeout(handler);\n    };\n  }, [value, delay]);\n\n  return debouncedValue;\n}\n```\nДля выполнения запроса (API call) внутри хука часто используют `useEffect`, который реагирует на изменение `debouncedValue`, или возвращают функцию-обертку, которая устанавливает таймер и сбрасывает предыдущий."
+  },
+  {
+    "id": "react_062",
+    "topic": "State Management: Global vs Local State",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как вы определяете, какие данные хранить в глобальном сторе (Redux/MobX/Zustand), а какие — в локальном состоянии компонента?",
+    "answer": "Критерии выбора:\n1. **Глобальный стор**: Используется для данных, которые:\n   - Нужны нескольким несвязанным компонентам.\n   - Должны синхронизироваться между разными частями приложения.\n   - Требуют персистентности (сохранения) при перезагрузке страницы.\n   - Являются результатом тяжелых вычислений или запросов к API, результат которых не должен пересчитываться при каждом рендере компонента.\n2. **Локальное состояние (`useState`)**: Используется для:\n   - Внутреннего состояния компонента (например, `isOpen`, `inputValue`).\n   - Данных, которые не нужны другим компонентам.\n   - Временных данных, не требующих сохранения.\n\nПлохая практика: хранить в глобальном сторе данные, которые используются только в одном компоненте или передаются вниз по дереву через props (если нет глубокого вложения)."
+  },
+  {
+    "id": "react_063",
+    "topic": "React Render Cycle and Triggers",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Опишите жизненный цикл рендера компонента в React и то, что триггерит перерисовку.",
+    "answer": "React использует виртуальный DOM для оптимизации обновлений. Основные стадии:\n1. **Render Phase**: React вызывает функцию компонента для создания виртуального DOM. На этой стадии не должно быть побочных эффектов.\n2. **Commit Phase**: React применяет изменения к реальному DOM.\n\n**Триггеры перерисовки**:\n- Изменение состояния (`useState`, `useReducer`).\n- Изменение контекста (`useContext`), если компонент подписан на него.\n- Изменение пропсов (props), переданных родителем.\n- Изменение ключей (`key`) в списках.\n- Рендер родителя (если не используется `React.memo` или `PureComponent`).\n\nReact использует batching для группировки обновлений состояния в один ре-рендер для повышения производительности."
+  },
+  {
+    "id": "react_064",
+    "topic": "React.memo Usage and Pitfalls",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое `React.memo`? Всегда ли нужно его использовать? Какие подводные камни?",
+    "answer": "**`React.memo`** — это Higher-Order Component (HOC), который мемоизирует результат рендера компонента. Он предотвращает повторный рендер, если пропсы не изменились (использует поверхностное сравжение `===`).\n\n**Когда использовать**:\n- Для тяжелых компонентов, рендер которых дорог.\n- Для компонентов, которые часто ререндерятся вместе с родителями, но их пропсы не меняются.\n\n**Когда НЕ использовать**:\n- Для простых компонентов (кнопки, текст), так как накладные расходы на сравнение пропсов могут быть выше, чем сам рендер.\n- Если пропсы являются новыми объектами/функциями при каждом рендере родителя (без мемоизации через `useCallback`/`useMemo`), `React.memo` будет бесполезен.\n\n**Подводные камни**:\n- Неправильное сравнение пропсов (по ссылке, а не по значению).\n- Избыточная оптимизация, усложняющая код."
+  },
+  {
+    "id": "react_065",
+    "topic": "Virtual DOM and Reconciliation",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое Virtual DOM и какова его роль в React?",
+    "answer": "**Virtual DOM** — это легковесная JavaScript-копия реального DOM-дерева, хранящаяся в памяти.\n\n**Роль и работа**:\n1. **Синхронизация**: При изменении состояния React создает новое дерево Virtual DOM.\n2. **Diffing (Reconciliation)**: React сравнивает новое Virtual DOM с предыдущим. Используется эвристический алгоритм O(n), который предполагает:\n   - Элементы разных типов создают совершенно разные деревья.\n   - Ключи (`key`) помогают идентифицировать элементы списков.\n3. **Batching Updates**: Вычисляется минимальный набор изменений (patch).\n4. **Commit**: Изменения применяются к реальному DOM пакетно.\n\nЭто позволяет избежать дорогих прямых манипуляций с DOM, которые вызывают рефлоу и рекаст, улучшая производительность."
+  },
+  {
+    "id": "react_066",
+    "topic": "Keys in Lists: Why and When to use Index",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Зачем нужны ключи (`key`) при рендере списков? Когда можно безопасно использовать индекс массива?",
+    "answer": "**Зачем нужны ключи**:\nКлючи помогают React идентифицировать, какие элементы списка изменились, добавились или удались. Без ключей React пересоздает все DOM-узлы при изменении порядка или содержимого, что приводит к потере состояния (например, фокуса в инпутах) и снижению производительности.\n\n**Требования к ключам**:\n- Должны быть уникальными среди братьев.\n- Должны быть стабильными (не меняться при каждом рендере).\n\n**Когда можно использовать индекс**:\n- Список статичен (не сортируется, не фильтруется, не добавляются/удаляются элементы).\n- Порядок элементов никогда не изменится.\n\n**Почему индекс опасен**:\nЕсли порядок элементов меняется, использование индекса может привести к багам (например, несоответствие состояния компонента и отображаемых данных), так как React будет думать, что элемент тот же, хотя он теперь соответствует другим данным."
+  },
+  {
+    "id": "react_067",
+    "topic": "useEffect Infinite Loop",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что произойдет, если вызвать `setState` внутри `useEffect`, у которого в зависимостях есть это же состояние?",
+    "answer": "Это приведет к **бесконечному циклу рендеров**.\n\n**Механизм**:\n1. Компонент рендерится.\n2. `useEffect` запускается, так как состояние изменилось (или при первом рендере).\n3. Внутри эффекта вызывается `setState`.\n4. Это вызывает ре-рендер компонента.\n5. После ре-рендера React проверяет зависимости `useEffect`. Так как состояние изменилось, эффект запускается снова.\n6. Цикл повторяется бесконечно, пока браузер не зависнет или не выдаст ошибку.\n\n**Как избежать**:\n- Правильно указывать зависимости.\n- Использовать функциональное обновление состояния, если новое значение зависит от старого, и проверять условия перед обновлением.\n- Использовать `useRef` для хранения значений, которые не должны триггерить эффекты."
+  },
+  {
+    "id": "react_068",
+    "topic": "SSR vs SPA: Rendering and Performance",
+    "category": "react",
+    "minLevel": 2,
+    "question": "В чем разница между SSR (Server-Side Rendering) и SPA (Single Page Application)? Что происходит с браузером после получения SSR-страницы? Где что быстрее?",
+    "answer": "SPA: Клиент получает пустой HTML и загружает JS-бандл. Первая отрисовка (FCP) медленная, но последующие переходы быстрые (CSR). SSR: Сервер генерирует HTML и отправляет его клиенту. FCP быстрее, контент виден сразу. После получения HTML браузер выполняет **Hydration**: React загружается, находит существующие DOM-узлы и «привязывает» к ним обработчики событий, превращая статичный HTML в интерактивное приложение. **Производительность**: SSR быстрее по первой отрисовке и SEO. CSR быстрее по интерактивности после загрузки (меньше серверных запросов). Разработка на SSR сложнее из-за ограничений (нельзя использовать `window`, `document` на сервере, нужны специальные хуки `useEffect` для клиентских операций)."
+  },
+  {
+    "id": "react_069",
+    "topic": "Code Splitting and Lazy Loading",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как реализовать загрузку контента по мере скачивания ресурсов? Что делать, если бандл большой и пользователь долго видит белый экран?",
+    "answer": "Для оптимизации большой загрузки используют **Code Splitting** и **Lazy Loading**. В React это делается через `React.lazy()` и `Suspense`. Компонент загружается динамически только тогда, когда он нужен (например, при клике или маршрутизации). Внутри `Suspense` можно задать `fallback` (лоадер). Для маршрутизации часто используют `React.lazy` с `React Router`. Также важно использовать `webpack` или `vite` для автоматического разделения бандла на чанки. Если проблема в статике (картинки), их нужно оптимизировать (WebP, SVG) и загружать через CDN, а не инлайнить в бандл."
+  },
+  {
+    "id": "react_070",
+    "topic": "React Fiber and Virtual DOM Diffing",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как работает React под капотом? Что такое Fiber? Как React определяет, нужно ли перерисовывать компонент?",
+    "answer": "React использует **Virtual DOM** для оптимизации обновлений UI. При изменении стейта/пропсов создается новое дерево Virtual DOM. React сравнивает его с предыдущим (алгоритм **Diffing**). **Правила Diffing**: 1) Элементы разных типов (div -> span) приводят к полному пересозданию дерева. 2) Элементы одного типа сравниваются по атрибутам. 3) Ключи (`key`) помогают React идентифицировать элементы в списках, чтобы минимизировать пересоздание. **React Fiber** — это новая архитектура ядра React (с v16), которая позволяет разбивать рендеринг на части, приостанавливать его и возобновлять, а также распределять приоритеты задач (например, анимации имеют высокий приоритет, обновления стейта — низкий). Компонент перерисовывается при изменении: 1) Стейта (`useState`, `useReducer`). 2) Пропсов (если они изменились по ссылке). 3) Контекста (если подписан на него). 4) Родительского компонента (рендер родителя вызывает рендер детей по умолчанию, если не использовать `React.memo`)."
+  },
+  {
+    "id": "react_071",
+    "topic": "useState vs useRef vs useMemo vs useCallback",
+    "category": "react",
+    "minLevel": 2,
+    "question": "В чем разница между `useState`, `useRef`, `useMemo` и `useCallback`? Когда использовать мемоизацию?",
+    "answer": "1. **`useState`**: Вызывает перерисовку компонента при изменении значения. 2. **`useRef`**: Хранит изменяемое значение, которое **не** вызывает перерисовку при изменении `.current`. Полезно для доступа к DOM-элементам или хранения предыдущих значений. 3. **`useMemo`**: Мемоизирует **результат вычисления** (значение). Пересчитывается только при изменении зависимостей. Используется для тяжелых вычислений. 4. **`useCallback`**: Мемоизирует **функцию** (ссылку на функцию). Полезно, когда передаем функцию в дочерний компонент, обернутый в `React.memo`, чтобы избежать егоunnecessary перерисовки. Также важна для зависимостей других хуков (`useEffect`). Мемоизация нужна для оптимизации производительности в больших деревьях компонентов, но не должна применяться без необходимости, так как имеет свою цену."
+  },
+  {
+    "id": "react_072",
+    "topic": "Component Lifecycle in Functional Components",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как отследить стадии жизненного цикла (монтаж, обновление, размонтирование) в функциональном компоненте?",
+    "answer": "В функциональных компонентах жизненный цикл управляется через хук `useEffect`: 1) **Монтаж**: `useEffect(() => { ... }, [])` — пустой массив зависимостей означает выполнение один раз после первой отрисовки. 2) **Обновление**: `useEffect(() => { ... }, [dep])` — эффект запускается при изменении переменных из массива зависимостей. 3) **Размонтирование**: Возврат функции из колбэка `useEffect` (`return () => { cleanup }`) — этот код выполняется перед удалением компонента или перед перезапуском эффекта. Это аналог `componentDidMount`, `componentDidUpdate` и `componentWillUnmount` в классовых компонентах."
+  },
+  {
+    "id": "react_073",
+    "topic": "Publishing and Managing Internal NPM Packages",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как разрабатывать и раздавать UI-кит в виде NPM-пакета? Какие инструменты использовались для сборки и стилизации?",
+    "answer": "Разработка UI-кита: 1. **Структура**: Компоненты, тесты, документация (Storybook). 2. **Сборка**: Использование `Rollup` или `Webpack` для создания бандлов (ESM, CJS, UMD). Важно экскортировать только публичный API. 3. **Стили**: Для UI-кита часто используют CSS Modules или Styled Components. Если используется препроцессор (Less/Sass), его нужно интегрировать в сборку. 4. **Публикация**: Настройка `.npmignore`, `package.json` (main, module, exports). Публикация в приватный реестр (GitLab Registry, NPM Enterprise) или публичный NPM. 5. **Использование**: Установка через `npm install <package>` или `file:` для локальной разработки. Важно версионирование (SemVer)."
+  },
+  {
+    "id": "react_074",
+    "topic": "React vs Angular",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Разработчик на Angular хочет перейти на React. В чем суть React, какие подводные камни и сложности?",
+    "answer": "Суть React: декларативная UI-библиотека, использующая JSX для описания интерфейса и Virtual DOM для оптимизации обновлений. Компонентный подход. Подводные камни при переходе с Angular: 1) Angular — фреймворк (все включено: роутинг, HTTP, формахендлинг), React — библиотека (нужно выбирать сторонние решения: React Router, Redux/Zustand, React Hook Form). 2) В React нет единого стандарта архитектуры (file-based, feature-based), что требует дисциплины. 3) Необходимость понимания экосистемы (HOC, Render Props, Hooks). 4) Отсутствие строгой типизации и структуры по умолчанию, что может привести к 'спагетти-коду' без соблюдения best practices."
+  },
+  {
+    "id": "react_075",
+    "topic": "React Best Practices",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Какие есть best practices в React, чтобы не нагромождать код и избежать костылей?",
+    "answer": "1. Компоненты должны быть маленькими и решать одну задачу (Single Responsibility Principle). Декомпозировать большие компоненты. 2. Выносить логику в кастомные хуки (Custom Hooks) и сервисы, отделяя бизнес-логику от UI. 3. Использовать `React.memo` для оптимизации рендера, где это уместно, но не злоупотреблять им. 4. Избегать прямых манипуляций с DOM через селекторы (`document.querySelector`), использовать `refs` только если необходимо. 5. Унифицировать компоненты (создавать универсальные кнопки/инпуты с пропсами, а не дублировать их). 6. Использовать правильные ключи (`key`) в списках. 7. Следовать соглашениям об именах файлов и структуре папок (например, Feature-Sliced Design или Atomic Design)."
+  },
+  {
+    "id": "react_076",
+    "topic": "useCallback Hook",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Когда нужно использовать хук `useCallback`?",
+    "answer": "`useCallback` возвращает мемоизированную версию коллбэка, которая меняется только при изменении зависимостей. Используется в двух основных случаях: 1. Когда функция передается в оптимизированные компоненты (`React.memo`, `PureComponent`) в качестве пропса, чтобы избежать лишних ререндеров дочернего компонента из-за создания новой функции при каждом рендере родителя. 2. Когда функция передается в зависимости другого хука (например, `useEffect`), чтобы избежать бесконечных циклов или лишних вызовов эффекта, если эта функция не изменилась по смыслу. Без `React.memo` на дочернем компоненте использование `useCallback` обычно не имеет смысла для производительности, но может быть полезно для стабильности ссылок в зависимостях."
+  },
+  {
+    "id": "react_077",
+    "topic": "useCallback vs useMemo",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Можно ли заменить `useCallback` на `useMemo`? Можно ли мемоизировать функцию через `useMemo`?",
+    "answer": "Да, технически можно. `useMemo` возвращает мемоизированное значение. Если передать туда функцию, то она будет мемоизирована так же, как и `useCallback`. `useCallback(fn, deps)` эквивалентен `useMemo(() => fn, deps)`. Разница только в семантике: `useCallback` явно говорит, что мы мемоизируем функцию, `useMemo` — что мы мемоизируем результат вычисления. Для коллбэков лучше использовать `useCallback` для ясности кода."
+  },
+  {
+    "id": "react_078",
+    "topic": "React Keys",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Зачем нужны ключи (keys) в React при рендеринге списков? Какие требования к ним?",
+    "answer": "Keys помогают React идентифицировать, какие элементы списка изменились, добавились или удались. Это оптимизирует работу Virtual DOM (Diffing algorithm). Требования: 1. Ключ должен быть уникальным среди братьев-элементов в массиве. 2. Ключ должен быть стабильным (не меняться при каждом рендере), чтобы React не пересоздавал DOM-элементы зря. Использование индекса массива как ключа допустимо только если список статичен и элементы не переупорядочиваются. Изменение ключа приводит к размонтированию старого компонента и монтированию нового."
+  },
+  {
+    "id": "react_079",
+    "topic": "React Refs",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое `ref` в React? Какие варианты использования и применения концептуально?",
+    "answer": "Ref (ссылка) предоставляет способ доступа к DOM-элементу или значению компонента, которое сохраняется между рендерами, но не вызывает ререндер при изменении. Варианты использования: 1. Доступ к DOM-элементу для фокуса, управления курсором, вызова API браузера (например, `focus()`, `scrollIntoView()`). 2. Хранение мутабельных значений, не связанных с UI (таймеры, предыдущее значение пропса). 3. Callback refs (функция, принимающая DOM-элемент) для более гибкого доступа. 4. Передача рефа в дочерний компонент для доступа к его методам (imperative handle). Концептуально ref — это способ выйти из реактивной модели React в императивную, когда это необходимо."
+  },
+  {
+    "id": "react_080",
+    "topic": "Code Analysis: State Update Bug",
+    "category": "react",
+    "minLevel": 3,
+    "question": "В коде есть `setState(prev => prev)`. При вводе данных в инпут лог не срабатывает. Почему и как исправить?",
+    "answer": "Проблема: `setState` с тем же значением (или ссылкой), что и текущее состояние, не вызывает ререндер. Если `prev` возвращает ту же ссылку объекта или примитив, React считает, что изменений нет. В случае с объектами, если возвращается тот же объект, ререндера не будет. Если нужно обновить состояние, нужно создать новый объект или примитив. Исправление: использовать spread operator для создания нового объекта: `setState(prev => ({ ...prev, value: prev.value + 1 }))`. Также важно связать `input` со стейтом через `value` и `onChange`, чтобы компонент был контролируемым (controlled component)."
+  },
+  {
+    "id": "react_081",
+    "topic": "Code Analysis: Hook with JSX",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Почему неправильно возвращать JSX-компонент напрямую из кастомного хука (например, `useDialog`)?",
+    "answer": "Возвращение JSX из хука нарушает принцип разделения ответственности и best practices: 1. Хуки должны возвращать данные и функции, а не элементы React (JSX). Это делает хук привязанным к конкретной структуре DOM. 2. Это затрудняет переиспользование: если в другом месте нужен другой вид диалога, хук придется дублировать или усложнять. 3. Это мешает мемоизации и оптимизации, так как компонент, определенный внутри хука, может пересоздаваться или некорректно интегрироваться в дерево. 4. Нарушает контракт хука: хук должен быть 'чистым' в плане логики, а JSX — это представление. Правильно возвращать из хука состояние и методы управления, а JSX рендерить в компоненте."
+  },
+  {
+    "id": "react_082",
+    "topic": "React.memo и предотвращение лишних рендеров",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Зачем оборачивать компонент таблицы (или её ячейки) в React.memo? Что произойдет, если этого не сделать?",
+    "answer": "`React.memo` — это Higher-Order Component (HOC), который мемоизирует результат рендеринга компонента. Он предотвращает повторный рендер компонента, если его props остались неизменными.\n\nЕсли не использовать `React.memo` для тяжелой компоненты (например, таблицы с тысячами строк), то при любом рендере родительского компонента (даже если данные внутри таблицы не изменились, но изменилось состояние родителя), таблица будет полностью перерендерена. Это приводит к:\n1. **Низкой производительности:** Браузер тратит ресурсы на создание и удаление DOM-узлов.\n2. **Лагам интерфейса:** Потеря фокуса ввода, дергание экрана.\n3. **Лишним вычислениям:** Пересчет стилей и макетов.\n\nВажно: `React.memo` проводит поверхностное сравнение (shallow comparison) props. Если передается новый объект или функция при каждом рендере (без `useCallback` или `useMemo`), мемоизация не сработает."
+  },
+  {
+    "id": "react_083",
+    "topic": "Декомпозиция компонентов и рефакторинг",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Компонент содержит более 1000 строк JSX, множество состояний и эффектов. Как его оптимизировать и привести к компактному виду?",
+    "answer": "Основной принцип рефакторинга громоздких компонентов — **декомпозиция** (разделение ответственности).\n\n**Шаги оптимизации:**\n1. **Выделение логических блоков:** Разделите JSX на логические части (шапки, строки таблицы, модальные окна, формы) и вынесите их в отдельные компоненты.\n2. **Вынос логики в хуки:** Переместите сложную бизнес-логику и управление состоянием в кастомные хуки (`useCustomHook`). Это сделает компонент чище и тестируемее.\n3. **Разделение состояний:** Не храните все состояния в одном месте, если они относятся к разным частям UI. Распределите их по соответствующим дочерним компонентам или контекстам.\n4. **Управление эффектами:** Проверьте, действительно ли нужны все `useEffect`. Удалите неиспользуемые или объедините зависимые эффекты.\n5. **Конфигурация:** Если компонент становится слишком сложным, рассмотрите возможность вынесения конфигурации (словарей, констант) в отдельные файлы.\n\nЦель: Компонент должен быть простым в чтении и понимании, инкапсулируя только свою непосредственную задачу."
+  },
+  {
+    "id": "react_084",
+    "topic": "useReducer vs useState",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Какие проблемы возникают при объединении множества состояний (например, 10+ полей формы) в одно состояние с помощью `useReducer`? В каких случаях это оправдано?",
+    "answer": "Объединение множества независимых состояний в один объект через `useReducer` может привести к проблемам:\n\n**Проблемы:**\n1. **Лишние рендеры:** При изменении любого поля формы, которое является частью этого общего состояния, перерендерятся все компоненты, подписанные на это состояние (если используется контекст) или все дочерние компоненты, получающие этот объект как prop, даже если их данные не изменились.\n2. **Сложность управления:** Состояние становится большим и сложным для поддержки.\n\n**Когда `useReducer` оправдан:**\n1. **Связанное состояние:** Когда изменение одного поля зависит от другого (например, валидация или логика формы).\n2. **Сложная логика переходов:** КогдаNext state зависит от предыдущего сложным образом.\n3. **Семейство полей формы:** Для небольших форм (5-8 полей) использование `useReducer` или `useForm` (например, `react-hook-form`) может быть удобнее, чем куча `useState`, так как управление состоянием централизовано.\n\n**Решение проблемы лишних рендеров:**\nИспользовать `React.memo` для дочерних компонентов или разделять состояние на независимые `useState` хуки, если поля не связаны логически."
+  },
+  {
+    "id": "react_085",
+    "topic": "useReducer: назначение и принцип работы",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как работает хук `useReducer`? В чем его отличие от `useState`?",
+    "answer": "`useReducer` — это хук для управления состоянием с более сложной логикой, альтернатива `useState`.\n\n**Принцип работы:**\n1. Принимает функцию-редьюсер и начальное состояние.\n2. Редьюсер — это чистая функция `(state, action) => newState`, которая определяет, как состояние изменится в зависимости от действия (action).\n3. Возвращает текущее состояние и функцию `dispatch` для отправки действий.\n\n**Отличие от `useState`:**\n- `useState` лучше подходит для простых, независимых значений (boolean, string, number).\n- `useReducer` лучше подходит для:\n  - Сложной логики обновления состояния.\n  - Когда следующее состояние зависит от предыдущего.\n  - Когда нужно оптимизировать обновление вложенных компонентов (через контекст).\n  - Демонстрации намерений (код становится более декларативным).\n\n**Пример:**\n```javascript\nconst [state, dispatch] = useReducer(reducer, initialState);\n```\n\n**Когда использовать:**\nДля управления состоянием форм, сложными UI-состояниями (например, пошаговые формы, drag-and-drop) или глобальным состоянием (вместе с Context API)."
+  },
+  {
+    "id": "react_086",
+    "topic": "Утечки памяти в useEffect",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как обнаружить и исправить утечку памяти, возникающую из-за использования `useEffect`?",
+    "answer": "Утечки памяти в React чаще всего возникают, когда асинхронные операции или подписки не очищаются при размонтировании компонента.\n\n**Типичные причины:**\n1. Таймеры (`setTimeout`, `setInterval`).\n2. Event listeners (`addEventListener`).\n3. WebSockets или другие сетевые соединения.\n4. Асинхронные запросы (fetch/axios), ответ которых приходит после размонтирования.\n\n**Как исправить:**\nИспользовать функцию очистки (cleanup function), возвращаемую из `useEffect`.\n\n**Примеры:**\n```javascript\n// Таймеры\nuseEffect(() => {\n  const timer = setTimeout(() => { ... }, 1000);\n  return () => clearTimeout(timer);\n}, []);\n\n// Event Listeners\nuseEffect(() => {\n  const handler = () => { ... };\n  window.addEventListener('resize', handler);\n  return () => window.removeEventListener('resize', handler);\n}, []);\n\n// Асинхронные запросы (AbortController)\nuseEffect(() => {\n  const controller = new AbortController();\n  const signal = controller.signal;\n  \n  fetchData(signal).catch(() => {}); // Игнорируем ошибки отмены\n  \n  return () => controller.abort(); // Отмена запроса при размонтировании\n}, [dependencies]);\n```\n\n**Важно:** Функция очистки должна выполняться до того, как компонент размонтируется, или до начала следующего эффекта."
+  },
+  {
+    "id": "react_087",
+    "topic": "Кастомный числовой инпут с Material UI",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как реализовать числовой инпут с форматированием валюты (например, RMB, USD) в Material UI, используя `react-number-format`?",
+    "answer": "Material UI (MUI) `TextField` по умолчанию является текстовым инпутом. Для интеграции `react-number-format` нужно использовать проп `InputComponent` или обернуть компонент.\n\n**Подход 1: Использование `InputComponent` (рекомендуемый для MUI v5+)**\n```javascript\nimport { TextField } from '@mui/material';\nimport { NumericFormat } from 'react-number-format';\n\n// Создаем обертку\nconst NumberFormatCustom = React.forwardRef(function NumberFormatCustom(props, ref) {\n  const { onChange, ...other } = props;\n\n  return (\n    <NumericFormat\n      {...other}\n      getInputRef={ref}\n      onValueChange={(values) => {\n        onChange({\n          target: {\n            name: props.name,\n            value: values.value,\n          },\n        });\n      }}\n      thousandSeparator\n      prefix=\"$\"\n    />\n  );\n});\n\n// Использование\n<TextField\n  InputProps={{\n    inputComponent: NumberFormatCustom,\n  }}\n  label=\"Сумма\"\n  name=\"amount\"\n/>\n```\n\n**Подход 2: Обертка через `components` (в некоторых версиях MUI)**\nМожно передать кастомный инпут через проп `components` или использовать `InputAdornment`, но `InputComponent` является стандартным способом замены нативного инпута.\n\n**Важно:** Убедитесь, что `react-number-format` корректно передает значение в `onChange` в формате, ожидаемом `react-hook-form` или вашим стейт-менеджером (обычно это строка или число)."
+  },
+  {
+    "id": "react_088",
+    "topic": "Реализация диапазона дат в одном инпуте",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как реализовать выбор диапазона дат (дата начала - дата окончания) в рамках одного инпута с выпадающим компонентом, используя `react-hook-form` и `Yup`?",
+    "answer": "Для реализации диапазона дат в одном поле обычно используется компонент типа `DateRangePicker` (например, из `@mui/x-date-pickers` или `react-datepicker`).\n\n**Реализация с `react-hook-form` и `Yup`:**\n\n1. **Схема валидации (Yup):**\n```javascript\nimport * as yup from 'yup';\n\nconst schema = yup.object().shape({\n  dateRange: yup\n    .array()\n    .of(yup.date().required('Дата обязательна'))\n    .min(2, 'Необходимо выбрать оба диапазона')\n    .max(2, 'Необходимо выбрать оба диапазона')\n    .test('valid-range', 'Дата начала должна быть раньше даты окончания', function(value) {\n      if (value && value.length === 2) {\n        return value[0] <= value[1];\n      }\n      return true;\n    })\n    .required('Диапазон дат обязателен'),\n});\n```\n\n2. **Компонент:**\nИспользовать `Controller` из `react-hook-form` для интеграции с кастомным компонентом выбора диапазона.\n\n3. **Обработка данных:**\nПри отправке формы преобразовать массив дат в формат, понятный бэкенду (например, ISO string или timestamp).\n\n4. **UX:**\n- Если пользователь ввел большую дату первой, а меньшую второй, можно автоматически поменять их местами или показать ошибку.\n- Использовать библиотеки вроде `date-fns` для работы с датами."
+  },
+  {
+    "id": "react_089",
+    "topic": "Пошаговые формы (Wizard Forms)",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как реализовать пошаговую форму (цепочку модальных окон), сохраняя данные между шагами и предотвращая потерю данных при перезагрузке?",
+    "answer": "Реализация пошаговой формы требует управления состоянием навигации и сохранения данных.\n\n**Подход:**\n1. **Единый стейт формы:** Использовать `react-hook-form` с единой схемой для всех шагов. Это позволяет хранить все введенные данные в одном месте.\n2. **Управление шагами:**\n   - Хранить текущий шаг в `useState` или в URL (query params).\n   - Использовать условный рендеринг (`if/else` или `switch`) для отображения компонента текущего шага.\n3. **Валидация между шагами:**\n   - Перед переходом на следующий шаг валидировать только текущий шаг (`form.trigger('step1')`).\n   - Если валидация прошла успешно, обновить шаг и сохранить данные.\n4. **Сохранение данных:**\n   - **Локально:** Использовать `localStorage` или `sessionStorage` для сохранения черновика формы. При загрузке страницы восстанавливать данные в `react-hook-form`.\n   - **На сервере:** Отправлять черновик на бэкенд при каждом изменении или переходе между шагами. При загрузке получать данные с сервера и заполнять форму.\n5. **Навигация:**\n   - Кнопки 'Назад' и 'Далее'.\n   - Возможность возврата на предыдущий шаг без потери данных.\n\n**Пример логики:**\n```javascript\nconst handleNext = async () => {\n  const isValid = await form.trigger(currentStepFields);\n  if (isValid) {\n    // Сохранить черновик\n    await saveDraft(form.getValues());\n    setCurrentStep(prev => prev + 1);\n  }\n};\n```\n\n**Важно:** Обрабатывать ошибки сети при сохранении черновика."
+  },
+  {
+    "id": "react_090",
+    "topic": "Валидация доступности ресурса (адреса) в форме",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Как реализовать проверку доступности адреса (или никнейма) в реальном времени при заполнении формы, отправляя запрос на бэкенд?",
+    "answer": "Для проверки доступности ресурса в реальном времени используется асинхронная валидация с дебаунсом.\n\n**Реализация:**\n1. **Поле ввода:** Использовать `TextField` с обработчиком `onChange`.\n2. **Дебаунс:** Применить `debounce` к функции проверки, чтобы не спамить сервер при каждом нажатии клавиши (например, 300-500 мс).\n3. **Асинхронная валидация:**\n   - В `react-hook-form` можно использовать `async` валидаторы в схеме `Yup` или `Zod`.\n   - Либо использовать `useEffect` для отслеживания изменений поля и отправки запроса.\n4. **Состояние загрузки/ошибки:**\n   - Показывать спиннер или текст 'Проверка...' при запросе.\n   - Показывать ошибку 'Адрес занят' или success 'Адрес свободен' при получении ответа.\n\n**Пример с `react-hook-form` и `axios`:**\n```javascript\nconst validateAddress = async (value) => {\n  if (!value) return 'Адрес обязателен';\n  try {\n    const response = await axios.get(`/api/check-address?address=${value}`);\n    if (response.data.isAvailable) return undefined; // Валидно\n    return 'Адрес уже занят';\n  } catch (error) {\n    return 'Ошибка проверки';\n  }\n};\n\n// В схеме Yup\nconst schema = yup.object().shape({\n  address: yup.string().required().async(validateAddress)\n});\n```\n\n**Важно:** Обрабатывать отмену предыдущих запросов (AbortController), если пользователь быстро меняет значение."
+  },
+  {
+    "id": "react_091",
+    "topic": "React Fiber и Virtual DOM",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как React сравнивает два дерева Virtual DOM? Какие правила используются в алгоритме сравнения?",
+    "answer": "React использует алгоритм сравнения (Reconciliation) для минимизации изменений в реальном DOM.\n\n**Правила сравнения:**\n1. **Сравнение типов элементов:**\n   - Если корневой элемент изменил тип (например, `<div>` стал `<span>`), React полностью размонтирует старое дерево и смонтирует новое.\n2. **Сравнение ключей (Keys):**\n   - Для списков элементов React использует ключи для идентификации элементов.\n   - Если ключи совпадают, React сравнивает дочерние элементы рекурсивно.\n   - Если ключи разные, элементы считаются разными и пересоздаются.\n3. **Сравнение свойств (Props):**\n   - Если типы и ключи совпадают, React сравнивает props. Если props изменились, DOM обновляется.\n\n**Производительность:**\n- Сравнение происходит в памяти (Virtual DOM), что быстрее, чем работа с реальным DOM.\n- React использует приоритеты задач (Render Tasks и Commit Tasks) для разделения вычислений и обновления UI.\n\n**Важно:** Правильное использование `key` в списках критично для производительности и корректности состояния компонентов."
+  },
+  {
+    "id": "react_092",
+    "topic": "Процесс Reconciliation",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Опишите процесс Reconciliation в React. Как работают Fiber, WorkInProgress и Current деревья?",
+    "answer": "**Reconciliation** — это процесс обновления Virtual DOM и синхронизации его с реальным DOM.\n\n**Этапы:**\n1. **Render Phase:**\n   - React создает новое дерево компонентов (WorkInProgress tree) на основе обновленного состояния/props.\n   - Сравнивает его с текущим деревом (Current tree).\n   - Вычисляет разницу (diffing).\n   - Это может быть прервано (preemptible) для распределения нагрузки по кадрам.\n2. **Commit Phase:**\n   - После вычисления разницы React применяет изменения к реальному DOM.\n   - Это синхронная операция, не прерываемая.\n\n**Роли деревьев:**\n- **Current Tree:** Текущее состояние DOM в браузере.\n- **WorkInProgress Tree:** Новое состояние, которое вычисляется. После завершения оно становится Current.\n- **Fiber:** Единица работы в React. Каждый элемент дерева имеет свой Fiber-объект, содержащий информацию о состоянии, эффектах и т.д.\n\n**Преимущества Fiber:**\n- Возможность прерывать и возобновлять вычисления.\n- Приоритизация задач (высокий приоритет для ввода, низкий для фоновых обновлений).\n- Лучшая отзывчивость интерфейса."
+  },
+  {
+    "id": "react_093",
+    "topic": "Middleware в Redux",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Когда подключаются middleware в Redux? В какой момент вызова dispatch они срабатывают?",
+    "answer": "**Middleware** в Redux — это расширение, позволяющее перехватывать действия (actions) до того, как они достигнут редьюсера.\n\n**Подключение:**\n- Middleware подключается при создании store с помощью `applyMiddleware`.\n- Пример: `createStore(reducer, applyMiddleware(thunk, logger))`.\n\n**Момент вызова:**\n1. Компонент вызывает `dispatch(action)`.\n2. Действие проходит через цепочку middleware (в порядке подключения).\n3. Каждый middleware может:\n   - Выполнить побочный эффект (асинхронный запрос, логирование).\n   - Изменить action (например, добавить метаданные).\n   - Остановить распространение действия (не вызвать `next(action)`).\n4. Если middleware вызывает `next(action)`, действие передается следующему middleware или редьюсеру.\n5. Редьюсер обрабатывает действие и возвращает новое состояние.\n\n**Примеры middleware:**\n- `redux-thunk`: Для асинхронных действий.\n- `redux-saga`: Для сложной асинхронной логики.\n- `redux-logger`: Для логирования."
+  },
+  {
+    "id": "react_094",
+    "topic": "Оптимизация обновления токена доступа",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как оптимизировать обновление Access Token в middleware, чтобы избежать лишних запросов при множественных одновременных действиях?",
+    "answer": "При одновременных запросах с истекшим токеном может возникнуть проблема 'thundering herd', когда все запросы пытаются обновить токен одновременно.\n\n**Решение:**\n1. **Флаг обновления:** Использовать флаг `isRefreshing` (boolean) в store или контексте.\n2. **Очередь запросов:** Если токен уже обновляется, добавлять новые запросы в очередь.\n3. **Логика:**\n   - При получении 401 Unauthorized:\n     - Если `isRefreshing === false`, установить `isRefreshing = true`, отправить запрос на обновление токена.\n     - После успешного обновления токена:\n       - Обновить сохраненный токен.\n       - Выполнить все запросы из очереди с новым токеном.\n       - Установить `isRefreshing = false`.\n     - Если `isRefreshing === true`, добавить текущий запрос в очередь.\n\n**Пример (псевдокод):**\n```javascript\nlet isRefreshing = false;\nlet failedQueue = [];\n\nconst processQueue = (error, token = null) => {\n  failedQueue.forEach(prom => {\n    if (error) {\n      prom.reject(error);\n    } else {\n      prom.resolve(token);\n    }\n  });\n  failedQueue = [];\n};\n\n// В interceptor\nif (isRefreshing) {\n  return new Promise((resolve, reject) => {\n    failedQueue.push({ resolve, reject });\n  }).then(token => {\n    config.headers.Authorization = `Bearer ${token}`;\n    return axios(config);\n  }).catch(err => Promise.reject(err));\n}\n\nisRefreshing = true;\nreturn refreshToken()\n  .then(token => {\n    isRefreshing = false;\n    processQueue(null, token);\n    config.headers.Authorization = `Bearer ${token}`;\n    return axios(config);\n  })\n  .catch(err => {\n    isRefreshing = false;\n    processQueue(err, null);\n    return Promise.reject(err);\n  });\n```"
+  },
+  {
+    "id": "react_095",
+    "topic": "Server Side Rendering (SSR) в Next.js",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Какие преимущества дает SSR (Server Side Rendering) для производительности и разработки?",
+    "answer": "**SSR (Server Side Rendering)** — это рендеринг компонентов на сервере перед отправкой HTML клиенту.\n\n**Преимущества:**\n1. **SEO:** Поисковые роботы получают готовый HTML, что улучшает индексацию.\n2. **Первая отрисовка (FCP):** Пользователь видит контент быстрее, так как не нужно ждать загрузки JS-бандла и рендеринга на клиенте.\n3. **Производительность на слабых устройствах:** Тяжелые вычисления выполняются на сервере, а не на устройстве пользователя.\n4. **Улучшение метрик Core Web Vitals:** Особенно LCP (Largest Contentful Paint).\n\n**Недостатки:**\n- Увеличенная нагрузка на сервер.\n- Сложность разработки (нужно учитывать серверную и клиентскую среды).\n- Медленнее гидратация (переход от SSR к CSR).\n\n**Next.js:**\n- Предоставляет встроенный SSR через `getServerSideProps` (Page Router) или Server Components (App Router).\n- Автоматически обрабатывает маршрутизацию и оптимизацию."
+  },
+  {
+    "id": "react_096",
+    "topic": "Lazy Loading и Suspense в React 18",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Для чего нужны `React.lazy` и `Suspense`? Как они используются в SSR?",
+    "answer": "**React.lazy** и **Suspense** используются для кододеления (code splitting) и отложенной загрузки компонентов.\n\n**Назначение:**\n- **React.lazy:** Позволяет импортировать компонент динамически (`import()`) вместо статического. Это создает отдельный чанк (bundle), который загружается только при необходимости.\n- **Suspense:** Позволяет показать fallback-контент (спиннер, загрузку) пока компонент загружается или рендерится на сервере.\n\n**Использование:**\n```javascript\nconst LazyComponent = React.lazy(() => import('./Component'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<div>Loading...</div>}>\n      <LazyComponent />\n    </Suspense>\n  );\n}\n```\n\n**В SSR (React 18+):**\n- `Suspense` работает на сервере. Если компонент еще не загрузился, сервер может вернуть fallback или начать гидратацию.\n- `React Dom client` (новый метод гидратации) позволяет более эффективно управлять состоянием загрузки между сервером и клиентом.\n\n**Преимущества:**\n- Уменьшение размера начального бандла.\n- Ускорение первой загрузки приложения.\n- Лучшее использование ресурсов."
+  },
+  {
+    "id": "react_097",
+    "topic": "Virtual DOM and Reconciliation Algorithm",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как работает Virtual DOM? Какие эвристические алгоритмы использует React для оптимизации сравнения?",
+    "answer": "Virtual DOM (VDOM) — это легковесная JS-копия реального DOM. React использует его для минимизации прямых манипуляций с DOM.\n\n**Процесс:**\n1. При изменении состояния React создает новое дерево VDOM.\n2. **Reconciliation:** Сравнивает новое дерево с предыдущим (Diffing).\n3. Вычисляет минимальное количество изменений (patch).\n4. Применяет изменения к реальному DOM одним пакетным обновлением (Batching).\n\n**Эвристики (гипотезы оптимизации):**\n1. **Типы элементов:** Если типы двух элементов различаются (например, `<div>` стал `<span>`), React полностью уничтожает старое дерево и строит новое. Это дорого, но упрощает алгоритм.\n2. **Ключи (Keys):** Использование стабильных ключей для списков помогает React идентифицировать элементы и минимизировать перерисовки дочерних компонентов при изменении порядка."
+  },
+  {
+    "id": "react_098",
+    "topic": "React Fiber Architecture and Batching",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Как работает React Fiber? В чем заключается батчинг (batching) обновлений состояния и в какой фазе он происходит?",
+    "answer": "**React Fiber:**\nНовый движок рендеринга (с React 16), который представляет собой двусвязный список узлов (Fiber nodes). Его главная цель — сделать рендеринг **прерываемым** (interruptible) и **приоритизированным** (priority-based).\n\n**Фазы рендеринга:**\n1. **Render Phase (Reconciliation):** Асинхронная. React обходит дерево, вычисляет изменения, создает список действий. Может быть приостановлена браузером для обработки пользовательского ввода.\n2. **Commit Phase:** Синхронная. Применяет изменения к реальному DOM.\n\n**Батчинг:**\nОбъединение нескольких обновлений состояния (`setState`) в одно перерисовку.\n- **До React 18:** Работал только внутри синхронных колбэков React (например, `onClick`). Не работал внутри `setTimeout`, `Promise`, `Native Event Listeners`.\n- **React 18 (Automatic Batching):** Работает везде по умолчанию. Все обновления состояния, даже внутри асинхронных операций, группируются в одно обновление.\n\n**Почему батчинг работает:**\nFiber-планер собирает обновления в очередь. Если в одной фазе Render получено несколько обновлений одного компонента или связанных компонентов, они объединяются. В фазе Commit применяются все накопленные изменения разом."
+  },
+  {
+    "id": "react_099",
+    "topic": "Suspense and Concurrent Features",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое React Suspense? Где и как он используется в современном стеке (Next.js, TRouter)?",
+    "answer": "Suspense — механизм в React, позволяющий компонентам 'ожидать' что-то (например, данные или код) перед рендерингом.\n\n**Использование:**\n1. **Lazy Loading:** Загрузка компонентов (`React.lazy` + `Suspense`) для разделения кода.\n2. **Data Fetching:** В связке с библиотеками (React Query, SWR) или серверными компонентами Next.js для отображения UI загрузки (fallback) во время получения данных.\n3. **Concurrent Features:** Позволяет React прерывать тяжелые вычисления и возвращаться к ним, показывая fallback, если данные не готовы.\n\n**В Next.js:** Используется для серверного рендеринга (SSR) и гидратации, позволяя загружать страницы частями (Streaming SSR)."
+  },
+  {
+    "id": "react_100",
+    "topic": "React useEffect Lifecycle",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как и какие состояния жизненного цикла можно отловить с помощью useEffect?",
+    "answer": "`useEffect` эмулирует методы жизненного цикла классовых компонентов:\n\n1. **Mounting (Монтирование)**:\n   - `useEffect(() => { ... }, [])` (пустой массив зависимостей).\n   - Запускается после первого рендера.\n\n2. **Updating (Обновление)**:\n   - `useEffect(() => { ... }, [dep])`.\n   - Запускается при изменении зависимостей.\n\n3. **Unmounting (Размонтирование)**:\n   - Возврат функции из `useEffect` (cleanup function).\n   - Вызывается перед размонтированием компонента и перед повторным запуском эффекта (если зависимости изменились).\n\n**Важно:** `useEffect` не блокирует рендеринг. Он выполняется асинхронно после отрисовки. Для синхронных действий до рендера использовать `useLayoutEffect`."
+  },
+  {
+    "id": "react_101",
+    "topic": "React Error Boundaries",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как можно отловить ошибку, возникшую в React компоненте?",
+    "answer": "Использовать **Error Boundaries**.\n\n1. **Классовый компонент** (классический способ):\n   - Реализовать методы `static getDerivedStateFromError()` (для обновления состояния) и `componentDidCatch(error, info)` (для логирования).\n   - Ошибки должны быть пойманы во время рендеринга, lifecycle методов или конструкторов дочерних деревьев.\n\n2. **Функциональные компоненты (React 18+)**:\n   - Можно использовать библиотеки, эмулирующие Error Boundaries.\n   - Либо использовать `React.createRoot` с `unstable_onRecoverableError` для глобальной обработки.\n   - В строгом режиме (Strict Mode) некоторые ошибки могут повторяться для отладки.\n\n**Важно:** Error Boundaries не ловут ошибки в:\n- Обработчиках событий.\n- Асинхронном коде (setTimeout, requestAnimationFrame).\n- Серверном рендеринге.\n- Ошибках, выбрасываемых самим границей.\n- Корневом компоненте (в некоторых версиях React)."
+  },
+  {
+    "id": "react_102",
+    "topic": "React Preventing Re-renders",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как бороться с повторными рендерами в React?",
+    "answer": "1. **Memoization**:\n   - `React.memo()`: Кэширует рендеринг компонента, если props не изменились (по ссылке).\n   - `useMemo()`: Кэширует результат вычислений.\n   - `useCallback()`: Кэширует ссылку на функцию.\n\n2. **Stable References**:\n   - Использовать `useCallback` для функций, передаваемых в дочерние компоненты (особенно мемоизированные).\n   - Использовать `useRef` для значений, не влияющих на рендер.\n\n3. **Component Splitting**:\n   - Разбивать большие компоненты на мелкие, чтобы изменения в одной части не ререндерили всю страницу.\n\n4. **Virtualization**:\n   - Для длинных списков использовать библиотеки (react-window, react-virtualized).\n\n5. **State Colocation**:\n   - Хранить состояние ближе к тому месту, где оно используется.\n\n6. **Key Prop**:\n   - Правильное использование `key` в списках для эффективного обновления DOM."
+  },
+  {
+    "id": "react_103",
+    "topic": "React useState vs Variable",
+    "category": "react",
+    "minLevel": 1,
+    "question": "В чём заключается разница между использованием переменной и Hook useState внутри компонента?",
+    "answer": "1. **useState**:\n   - Значение сохраняется между рендерами.\n   - Изменение состояния вызывает перерисовку (re-render) компонента.\n   - Доступно только в функциональных компонентах (или хуках).\n\n2. **Обычная переменная**:\n   - Пересоздается при каждом рендере.\n   - Не вызывает перерисовку при изменении.\n   - Не сохраняет состояние между рендерами (теряется после завершения функции).\n\n**Итог:** Используйте `useState` для данных, влияющих на UI. Используйте обычные переменные для временных вычислений или ссылок (`useRef` для сохранения ссылок)."
+  },
+  {
+    "id": "react_104",
+    "topic": "React useContext Hook",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Для чего нужен useContext? Как он помогает избежать prop drilling?",
+    "answer": "`useContext` позволяет подписаться на React Context внутри функционального компонента.\n\n**Проблема Prop Drilling**:\nНеобходимость передавать props через множество уровней компонентов, чтобы достичь глубокого дочернего компонента.\n\n**Решение Context**:\n1. Создать контекст через `React.createContext()`.\n2. Обернуть дерево компонентов провайдером `<Context.Provider value={...}>`.\n3. В любом дочернем компоненте вызвать `useContext(Context)` для чтения значения.\n\n**Преимущества**:\n- Упрощение передачи данных (theme, auth, locale).\n- Избегание глубокого передачи props.\n\n**Недостатки**:\n- Изменение значения контекста вызывает ререндер всех потребителей, даже если им не нужны изменения.\n- Менее предсказуемо, чем props.\n\n**Рекомендация:** Использовать для глобальных данных, не меняющихся часто. Для частых изменений рассмотреть Zustand, Redux или паттерн Render Props."
+  },
+  {
+    "id": "react_105",
+    "topic": "React Memoization Costs",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Почему не нужно мемоизировать каждый компонент? Когда это целесообразно?",
+    "answer": "Мемоизация (`React.memo`, `useMemo`, `useCallback`) имеет стоимость:\n\n1. **Сравнение props**: React сравнивает старые и новые props (по ссылке). Это стоит вычислительных ресурсов.\n2. **Создание замыканий**: `useCallback` создает новую функцию только при изменении зависимостей, но само создание функции стоит.\n3. **Усложнение кода**: Увеличивает сложность поддержки и отладки.\n\n**Когда целесообразно**:\n1. **Deeply nested components**: Когда ререндер родителя вызывает ненужный ререндер глубоких детей.\n2. **Expensive calculations**: Когда `useMemo` предотвращает тяжелые вычисления.\n3. **Stable references**: Когда функция передается в `React.memo` компоненту, чтобы избежать лишних ререндеров.\n\n**Когда не нужно**:\n1. Мелкие компоненты с быстрой отрисовкой.\n2. Данные, которые часто меняются (сравнение может быть дороже ререндера).\n\n**Правило:** Мемоизировать только когда есть доказанная проблема производительности (профилирование)."
+  },
+  {
+    "id": "react_106",
+    "topic": "React Reconciliation",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое Reconciliation в React? Алгоритм и эвристики.",
+    "answer": "Reconciliation (Согласование) — это алгоритм, который React использует для обновления DOM при изменении состояния.\n\n**Эвристики (правила оптимизации)**:\n1. **Разные типы элементов**: Если корневой элемент изменил тип (например, `div` -> `span`), старое дерево полностью уничтожается и строится новое.\n2. **Ключи (Keys)**: При рендеринге списков ключи помогают React идентифицировать элементы.\n   - Если ключи совпадают, React обновляет существующий DOM узел.\n   - Если ключи изменились, элемент удаляется и создается новый.\n   - Порядок ключей влияет на перемещение узлов.\n3. **Компоненты того же типа**: React сравнивает props и обновляет только изменившиеся части.\n\n**Fiber Architecture**:\n- Reconciliation разбивается на маленькие задачи (fibers).\n- Позволяет приостанавливать, возобновлять и отменять работу рендеринга.\n- Повышает отзывчивость UI."
+  },
+  {
+    "id": "react_107",
+    "topic": "React Batching",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое батчинг (Batching) в React?",
+    "answer": "Батчинг — это механизм группировки нескольких обновлений состояния в один ререндер.\n\n**Как работает**:\n- Если несколько `setState` или `dispatch` вызываются внутри одного контекста (например, синхронного кода, обработчика события, жизненного цикла), React объединяет их.\n- Компонент ререндерится только один раз с применением всех изменений.\n\n**Преимущества**:\n- Повышение производительности (меньше ререндеров).\n- Предотвращение промежуточных некорректных состояний.\n\n**Границы батчинга**:\n- В React 18 батчинг автоматический для всех обновлений (включая setTimeout, Promise, native events).\n- До React 18 батчинг работал только в реактивных контекстах.\n\n**Пример**: Два `setState` подряд вызовут один ререндер, а не два."
+  },
+  {
+    "id": "react_108",
+    "topic": "React useCallback Purpose",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Зачем нужен useCallback? В каких случаях его необходимо применять?",
+    "answer": "`useCallback` возвращает мемоизированную версию коллбэка, которая меняется только при изменении зависимостей.\n\n**Зачем**:\n1. **Предотвращение лишних ререндеров**: Когда функция передается в дочерний компонент, обернутый в `React.memo`. Без `useCallback` ссылка на функцию меняется при каждом рендере родителя, вызывая ререндер ребенка.\n2. **Зависимости других хуков**: Когда функция используется в массиве зависимостей других хуков (`useEffect`, `useMemo`).\n\n**Когда применять**:\n- Только для функций, передаваемых в мемоизированные компоненты или используемых в зависимостях.\n- Для сложных вычислений внутри функции (хотя лучше выносить их в `useMemo` или внешние функции).\n\n**Не применять** для простых функций, передаваемых напрямую, так как накладные расходы на сравнение могут превысить выгоду."
+  },
+  {
+    "id": "react_109",
+    "topic": "React Concurrent Rendering",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что происходит, когда запущенный рендер прерывается новым обновлением состояния?",
+    "answer": "В React 18 с Concurrent Features:\n\n1. **Приоритизация**: Обновления состояния имеют приоритет. Если новое состояние пришло во время рендеринга, более приоритетная задача (обновление состояния) прерывает текущую низкоприоритетную задачу (рендер).\n2. **Interruptible Rendering**: Fiber-дерево может быть приостановлено. Работа сохраняется в памяти.\n3. **Resume**: После обработки приоритетной задачи, React возобновляет работу с места прерывания.\n4. **No Partial Renders**: Пользователь видит только завершенные рендеры или самые актуальные данные. Промежуточные состояния не отрисовываются.\n\n**Важно**: Если рендер уже начался и не может быть прерван (например, из-за синхронных операций), он завершится, но приоритетные обновления будут обработаны немедленно после."
+  },
+  {
+    "id": "react_110",
+    "topic": "useEffect vs useLayoutEffect",
+    "category": "react",
+    "minLevel": 2,
+    "question": "В чем разница между `useEffect` и `useLayoutEffect`? Когда и какой хук использовать?",
+    "answer": "1. **`useEffect`**: Выполняется **асинхронно** после того, как браузер завершил отрисовку (paint) изменений в DOM. Это позволяет избежать блокировки отрисовки. Используется для большинства побочных эффектов (данные, подписки, таймеры).\n2. **`useLayoutEffect`**: Выполняется **синхронно** после всех изменений в DOM, но **до** того, как браузер произведет отрисовку (paint). Это блокирует визуальное обновление экрана.\n\n**Когда использовать `useLayoutEffect`**: Когда нужно измерить размеры DOM-элементов или выполнить синхронные изменения в DOM, которые должны произойти до того, как пользователь увидит изменение на экране (чтобы избежать мерцания/flash). Например, при расчете позиции модального окна или скролле.\n\n**Когда использовать `useEffect`**: Почти всегда. Если эффект не должен блокировать отрисовку."
+  },
+  {
+    "id": "react_111",
+    "topic": "useRef vs useState",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Зачем нужен `useRef`, если можно хранить состояние в `useState`? В чем принципиальная разница?",
+    "answer": "1. **Вызов рендера**:\n   - `useState`: При изменении состояния (вызове сеттера) компонент принудительно перерендеривается.\n   - `useRef`: Изменение `.current` свойства не вызывает перерендер компонента.\n2. **Сохранение значений между рендерами**:\n   - Оба сохраняют значения между рендерами.\n3. **Доступ к DOM-элементам**:\n   - `useRef` часто используется для прямого доступа к DOM-элементам (например, для фокуса, измерения размеров).\n\n**Использование `useRef`**: Для хранения мутабельных значений, которые не влияют на визуальное представление компонента (таймеры, предыдущие пропсы, ссылки на DOM-узлы). Также используется для обхода зависимости в `useEffect`/`useCallback`, так как ссылка стабильна."
+  },
+  {
+    "id": "react_112",
+    "topic": "Stale Closure in React",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое stale closure (устаревшее замыкание) в React? Как исправить проблему, когда счетчик увеличивается на 1 вместо ожидаемого значения при частых кликах?",
+    "answer": "**Проблема**: Если в `setTimeout` или асинхронном колбэке используется состояние из `useState`, замыкание захватывает значение состояния на момент создания функции. Если состояние изменилось до выполнения колбэка, функция увидит старое значение.\n\nПример:\n```javascript\nconst [count, setCount] = useState(0);\nconst handleClick = () => {\n  setTimeout(() => {\n    setCount(count + 1); // count всегда 0, если функция создана при mount\n  }, 1000);\n};\n```\n\n**Решение**:\n1. **Функциональное обновление**: Использовать функциональную форму сеттера, которая получает предыдущее состояние.\n   ```javascript\n   setCount(prevCount => prevCount + 1);\n   ```\n2. **Добавить `count` в зависимости `useEffect`** (если используется внутри эффекта), чтобы пересоздать функцию при изменении.\n\nДля асинхронных операций внутри компонента функциональное обновление (`prev => prev + 1`) является стандартным и наиболее надежным способом."
+  },
+  {
+    "id": "react_113",
+    "topic": "Lazy Initialization",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое ленивая инициализация состояния в React? Зачем она нужна?",
+    "answer": "Ленивая инициализация (Lazy Initialization) позволяет передать функцию в `useState` вместо начального значения.\n\n```javascript\nconst [state, setState] = useState(() => computeExpensiveValue());\n```\n\n**Зачем нужна**:\n1. **Производительность**: Функция инициализации выполняется **только один раз** при первом рендере компонента. При последующих рендерах (из-за изменения состояния родителя или самого компонента) функция не вызывается. Это критично, если начальное значение вычисляется дорого (тяжелые вычисления, парсинг JSON, сложный DOM-обход).\n2. **Изоляция**: Гарантирует, что начальное значение не пересчитывается при каждом рендере, если оно не зависит от пропсов (в данном контексте). Если нужно пересчитывать при изменении пропсов, лучше использовать `useMemo` или перенести логику в `useEffect`/`useReducer`."
+  },
+  {
+    "id": "react_114",
+    "topic": "React Keys",
+    "category": "react",
+    "minLevel": 1,
+    "question": "Зачем нужны ключи (keys) в списках (lists)? Какие требования к ним?",
+    "answer": "**Зачем нужны**:\nКлючи помогают React идентифицировать, какие элементы списка изменились, добавились или удалились. Без ключей React использует индекс массива, что может привести к:\n1. **Неправильному обновлению состояния**: Если порядок элементов меняется, компоненты могут сохранить свое состояние не от тех данных.\n2. **Проблемам с фокусом ввода**: При вставке элемента в начало списка, все индексы сдвигаются, и React может пересоздать DOM-узлы вместо их перемещения, что сбрасывает состояние ввода (курсор, текст).\n3. **Снижению производительности**: React не может эффективно оптимизировать обновления.\n\n**Требования**:\n1. **Уникальность**: Ключ должен быть уникальным среди братьев и сестер (в пределах списка).\n2. **Стабильность**: Ключ не должен меняться при каждом рендере.\n3. **Примитивность**: Лучше использовать строки или числа.\n\n**Не рекомендуется**: Использовать индекс массива как ключ, если порядок элементов может меняться или элементы могут удаляться/вставляться."
+  },
+  {
+    "id": "react_115",
+    "topic": "React Component Lifecycle",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Опишите жизненный цикл компонента в React (современный, с хуками). Какие стадии проходят данные при обновлении?",
+    "answer": "Жизненный цикл компонента делится на три основные фазы:\n1. **Mounting (Монтирование)**:\n   - Конструктор (в классах).\n   - Рендер (первичный).\n   - `useLayoutEffect` (синхронно после DOM, до paint).\n   - `useEffect` (асинхронно после paint).\n2. **Updating (Обновление)**:\n   - Вызывается при изменении пропсов или состояния.\n   - Рендер.\n   - `useLayoutEffect`.\n   - Paint (отрисовка браузером).\n   - `useEffect`.\n3. **Unmounting (Размонтирование)**:\n   - Функция очистки (return из `useEffect` / `useLayoutEffect`).\n\n**Стадии рендера (под капотом)**:\n1. **Render Phase**: React вычисляет, какие компоненты нужно перерендерить. Эта фаза может прерываться и перезапускаться (в режиме Concurrent Mode / Suspense). Чистая функция.\n2. **Commit Phase**: Синхронное применение изменений в DOM. Вызываются эффекты (`useEffect`)."
+  },
+  {
+    "id": "react_116",
+    "topic": "Refactoring Anti-patterns",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Как отрефакторить компонент, в котором есть неиспользуемое состояние, лишние зависимости в `useEffect` и потенциальные утечки памяти?",
+    "answer": "1. **Удаление неиспользуемого состояния**: Если `useState` объявлен, но не используется в рендере или эффектах, его нужно удалить.\n2. **Оптимизация зависимостей `useEffect`**: Добавить все переменные, используемые внутри эффекта, в массив зависимостей. Удалить те, которые не используются, чтобы избежать бесконечных циклов. Если функция нужна в эффекте, но не должна быть в зависимостях, обернуть её в `useCallback` или определить внутри эффекта.\n3. **Функция очистки**: Добавить функцию возврата (cleanup function) в `useEffect`, которая отписывается от подписок (event listeners, timers, websockets) при размонтировании или перед следующим выполнением эффекта, чтобы предотвратить утечки памяти.\n4. **Управление асинхронными запросами**: Проверять флаг `isCancelled` или использовать `AbortController` для отмены запросов, если компонент был размонтирован до получения ответа.\n5. **Условный рендеринг**: Использовать тернарные операторы или логическое И (`&&`) для отображения состояния загрузки/ошибки вместо лишних DOM-узлов."
+  },
+  {
+    "id": "react_117",
+    "topic": "V-html vs Reactivity",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Какие есть минусы использования директивы v-html? Почему в некоторых случаях лучше использовать реактивные данные?",
+    "answer": "Основной минус v-html — потенциальная угроза безопасности (XSS - Cross-Site Scripting). Если в HTML-строку попадает пользовательский ввод, злоумышленник может внедрить вредоносный скрипт. Кроме того, контент, рендеренный через v-html, не является реактивным. Если данные изменятся, v-html не обновится автоматически, если не вызвать обновление вручную. Для реактивных списков или динамического контента лучше использовать стандартные директивы (v-for, v-if) и реактивные переменные, что обеспечивает безопасность и автоматическое обновление DOM."
+  },
+  {
+    "id": "react_118",
+    "topic": "Refs vs Reactivity in Vue",
+    "category": "react",
+    "minLevel": 2,
+    "question": "В чем разница между использованием ref и reactive? Когда и какой использовать?",
+    "answer": "ref() используется для создания реактивности для примитивных типов (числа, строки, булевы значения) или объектов, когда нужно отслеживать замену самого объекта. Он оборачивает значение в объект с полем `.value`. reactive() используется только для объектов и массивов. Он делает объект глубинно реактивным (deep reactive). Если передать в reactive примитив, он будет обернут в объект, но потеряет реактивность при замене. Важно: reactive не должен использоваться для замены всего объекта (например, `state = newData`), так как реактивность потеряется. Для примитивов всегда используется ref. Для объектов, которые нужно мутировать (изменять свойства), используется reactive или ref с объектом."
+  },
+  {
+    "id": "react_119",
+    "topic": "Watch vs WatchEffect",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Когда лучше использовать watch, а когда watchEffect? Как работает отслеживание зависимостей?",
+    "answer": "watch() используется, когда нужно отслеживать конкретные реактивные источники и иметь доступ к их старым и новым значениям. Он не отслеживает зависимости автоматически, их нужно передавать явно. watchEffect() автоматически отслеживает все реактивные зависимости, к которым обращается функция внутри него во время выполнения. Он запускается сразу и при любом изменении зависимостей. watchEffect проще для использования, когда логика зависит от множества мелких изменений, но сложнее для отладки, так как зависимости скрыты. watch предпочтительнее, когда нужно знать старые значения или откладывать выполнение (lazy)."
+  },
+  {
+    "id": "react_120",
+    "topic": "Ref vs ShallowRef in Vue",
+    "category": "react",
+    "minLevel": 2,
+    "question": "В чем разница между ref и shallowRef в Vue 3? Как они влияют на реактивность?",
+    "answer": "ref() делает данные глубинно реактивными (deep reactive). Если передать объект, все его вложенные свойства становятся реактивными. Это может быть затратно для больших объектов, так как Vue преобразует их в прокси. shallowRef() делает реактивным только само значение переменной (ссылку), но не вложенные свойства. Изменение вложенных свойств не вызовет перерисовку компонента. shallowRef используется для оптимизации производительности на больших объектах, когда нам важно знать только, когда само значение переменной (ссылка) меняется, а не когда меняются ее внутренности. Для принудительной перерисовки при изменении вложенных свойств нужно использовать `triggerRef()`."
+  },
+  {
+    "id": "react_121",
+    "topic": "NextTick in Vue",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Зачем нужен nextTick в Vue? В каких случаях он используется?",
+    "answer": "Vue обновляет DOM асинхронно (batching updates). Когда вы меняете реактивные данные, изменения в DOM не происходят мгновенно. `nextTick` позволяет выполнить колбэк после того, как DOM был обновлен. Используется, когда нужно получить доступ к обновленному DOM сразу после изменения данных (например, чтобы получить высоту элемента, установить фокус на input или проинициализировать стороннюю библиотеку, которая требует готового DOM). Пример: `onUpdated(() => { ... })` или `await nextTick()`."
+  },
+  {
+    "id": "react_122",
+    "topic": "Vue Slots Mechanism",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое слоты (Slots) в Vue? Как они работают и зачем нужны?",
+    "answer": "Слоты (Slots) — это механизм передачи контента из родительского компонента в дочерний. Они позволяют создавать переиспользуемые UI-компоненты, которые могут принимать разный контент. Базовый слот `<slot></slot>` в дочернем компоненте заменяется контентом, переданным родителем. Именованные слоты (`v-slot:name` или `#name`) позволяют передавать несколько блоков контента в разные части компонента (например, header, body, footer). Это делает компоненты более гибкими и универсальными, отделяя структуру компонента от его содержимого."
+  },
+  {
+    "id": "react_123",
+    "topic": "Pure Components",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое чистый компонент (Pure Component)? В чем его суть?",
+    "answer": "Чистый компонент — это компонент, который рендерит одинаковый результат при одинаковых входных данных (props и state), не имеет побочных эффектов (side effects) и не изменяет свои входные данные напрямую. В React это часто реализуется через `React.memo`, который предотвращает перерисовку, если props не изменились. В Vue аналогом может служить компонент, использующий только computed свойства для вывода и не имеющий watch/effects, изменяющих глобальное состояние. Чистые компоненты проще тестировать, отлаживать и оптимизировать, так как их поведение детерминировано."
+  },
+  {
+    "id": "react_124",
+    "topic": "Refactoring React Component: Best Practices",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Перед вами React-компонент, написанный Джуниором. Какие проблемы вы видите в коде и как бы вы его отрефакторили? (Рассматривались проблемы с dangerouslySetInnerHTML, отсутствие value у input, мутация стейта, useEffect зависимости, очистка таймеров, мемоизация).",
+    "answer": "1. **Безопасность**: Замена `dangerouslySetInnerHTML` на безопасные методы рендеринга текста или использование библиотек санитизации (например, DOMPurify) для предотвращения XSS-атак.\n2. **Controlled Components**: Добавление пропса `value` к инпуту для корректной работы контролируемого компонента.\n3. **Иммутабельность**: Запрет на мутацию массивов/объектов напрямую в стейте. Использование функциональных обновлений стейта (`setState(prev => ...)`) или создание копий объектов/массивов перед изменением.\n4. **useEffect**: Разделение эффектов на независимые (одна логика на один ресурс). Удаление неиспользуемых зависимостей. Корректное указание зависимостей массива. Очистка таймеров и event listeners в функции очистки (cleanup function), чтобы избежать утечек памяти.\n5. **Производительность**: Использование `useMemo` для тяжелых вычислений (фильтрация, сортировка) и `useCallback` для функций, передаваемых в дочерние компоненты, чтобы избежать лишних ререндеров.\n6. **Чистота кода**: Деструктуризация пропсов, вынос констант, удаление неиспользуемых переменных."
+  },
+  {
+    "id": "react_125",
+    "topic": "Custom UI Kit vs Headless UI",
+    "category": "react",
+    "minLevel": 3,
+    "question": "В чем разница между созданием собственного UI-кита с нуля, использованием готовых решений (как Material UI) и Headless UI-компонентами? Какие были нюансы при разработке датапикеров и drag-and-drop зон?",
+    "answer": "1. **Custom UI Kit**: Дает полный контроль над дизайном и поведением, но требует огромных ресурсов на поддержку, тестирование (Storybook), доступность (a11y) и кроссбраузерность. Сложные компоненты (Datepicker, Select) требуют глубокой проработки edge cases.\n2. **Headless UI**: Библиотеки (например, Radix UI, Headless UI) предоставляют логику и a11y, но без стилей. Это позволяет полностью кастомизировать внешний вид, не перебивая стили чужих компонентов, и гарантирует правильную работу с клавиатурой и скринридерами.\n3. **Datepicker**: Сложность в обработке разных календарей, локали, доступности и производительности при рендеринге сетки дней.\n4. **Drag-and-Drop**: Реализация с нуля сложна из-за обработки событий мыши/тача, визуальных подсказок и интеграции с списком. Использование библиотек (например, `react-dropzone` для загрузки файлов или `dnd-kit`/`react-beautiful-dnd` для сортировки) значительно упрощает задачу, предоставляя API для валидации файлов, обработки событий и управления состоянием."
+  },
+  {
+    "id": "react_126",
+    "topic": "Virtual DOM and React Fiber",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое Virtual DOM? Как работает сравнение (diffing)? Что такое React Fiber?",
+    "answer": "Virtual DOM (VDOM) — это легковесная копия реального DOM в виде JS-объектов. Она хранится в памяти.\n\nПроцесс обновления:\n1. При изменении состояния React создает новый VDOM.\n2. Происходит сравнение нового VDOM со старым (diffing algorithm).\n3. Вычисляется минимальный набор изменений (patch).\n4. Изменения применяются к реальному DOM (reconciliation).\n\nАлгоритм сравнения (Heuristic O(n) algorithm):\n1. Два элемента разных типов будут создавать разные деревья.\n2. Разработчики могут указать ключ (key) для элементов списка, чтобы React понимал, какие элементы были добавлены, изменены или удалены.\n\nReact Fiber:\nЭто переписанный движок согласования (reconciliation engine) в React 16. Его цель — улучшить производительность рендеринга.\n- Разбиение рендера на единицы работы (файберы), которые можно приостанавлить, возобновить и отменить.\n- Позволяет React обрабатывать обновления с высоким приоритетом (например, ввод пользователя) быстрее, чем фоновые обновления.\n- Поддержка асинхронного рендеринга."
+  },
+  {
+    "id": "react_127",
+    "topic": "React Keys: Duplicates Behavior",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что произойдет, если у двух элементов списка будут одинаковые ключи?",
+    "answer": "Если в списке элементов (например, в цикле map) есть дубликаты ключей, React не может однозначно идентифицировать элементы при обновлении списка.\n\nПоследствия:\n1. Непредсказуемое поведение: React может перепутать элементы, что приведет к неправильному обновлению состояния или пропсов.\n2. Ошибки в консоли: React часто выдает предупреждение: 'Encountered two children with the same key'.\n3. Проблемы с производительностью: алгоритм diffing может работать некорректно.\n4. Потеря состояния: состояние компонентов, использующих дублирующиеся ключи, может сбрасываться или вести себя странно.\n\nРекомендация: Ключи должны быть уникальными среди братьев и сестер. Лучше всего использовать уникальные ID из базы данных."
+  },
+  {
+    "id": "react_128",
+    "topic": "Lifecycle: Class Methods vs Hooks",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Какому хуку функционального компонента соответствуют методы жизненного цикла componentDidMount, componentDidUpdate и componentWillUnmount?",
+    "answer": "1. componentDidMount (после монтирования): \n- Аналог в хуках: useEffect с пустым массивом зависимостей []. Эффект выполняется один раз после первой отрисовки.\n\n2. componentDidUpdate (после обновления):\n- Аналог в хуках: useEffect с массивом зависимостей. Эффект выполняется после каждого рендера, где зависимости изменились.\n\n3. componentWillUnmount (перед размонтированием):\n- Аналог в хуках: функция очистки (cleanup function), возвращаемая из useEffect. Она выполняется перед размонтированием компонента.\n\nПримечание: useLayoutEffect выполняется синхронно после изменения DOM, но перед отрисовкой браузером, что ближе к lifecycle-методам классовых компонентов в части синхронности, но семантически useEffect с cleanup закрывает потребность в cleanup-логике."
+  },
+  {
+    "id": "react_129",
+    "topic": "useEffect vs useLayoutEffect",
+    "category": "react",
+    "minLevel": 3,
+    "question": "В чем разница между useEffect и useLayoutEffect?",
+    "answer": "1. useEffect:\n- Выполняется асинхронно после того, как браузер уже отрисовал изменения на экране.\n- Не блокирует отрисовку UI.\n- Используется для большинства эффектов (запросы к API, подписки, таймеры).\n\n2. useLayoutEffect:\n- Выполняется синхронно сразу после всех изменений в DOM, но ДО того, как браузер отрисует их на экране.\n- Блокирует визуальную отрисовку до завершения эффекта.\n- Используется, когда нужно прочитать параметры DOM-элементов (например, размеры) и внести изменения, чтобы избежать мерцания (FOUC - Flash of Unstyled Content).\n\nВыбор: По умолчанию используйте useEffect. Используйте useLayoutEffect только если есть визуальные артефакты при использовании useEffect."
+  },
+  {
+    "id": "react_130",
+    "topic": "Optimization: useMemo vs useCallback",
+    "category": "react",
+    "minLevel": 3,
+    "question": "В чем разница между useMemo и useCallback? Когда их использовать?",
+    "answer": "1. useMemo:\n- Кэширует результат вычисления (возвращаемое значение функции).\n- Синтаксис: useMemo(() => compute(), deps).\n- Использование: тяжелые вычисления, которые не должны пересчитываться при каждом рендере, если зависимости не изменились.\n\n2. useCallback:\n- Кэширует саму функцию (ссылку на нее).\n- Синтаксис: useCallback(() => fn(), deps).\n- Использование: передачу функций в оптимизированные дочерние компоненты (обернутые в React.memo), чтобы избежать их пересоздания и последующего ререндера. Также важно, когда функция используется в зависимостях других хуков (например, useEffect).\n\nРазница: useMemo кэширует значение, useCallback кэширует функцию. useCallback(fn, deps) по сути является синтаксическим сахаром для useMemo(() => fn, deps)."
+  },
+  {
+    "id": "react_131",
+    "topic": "useRef: DOM and Mutable Values",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое useRef? Для чего он используется? Как он влияет на ререндер?",
+    "answer": "useRef возвращает изменяемый объект, свойство .current которого сохраняется между рендерами.\n\nИспользование:\n1. Доступ к DOM-элементам: получение ссылки на элемент для фокуса, измерения размеров и т.д.\n2. Хранение неизменяемых значений: хранение переменных, которые не должны вызывать ререндер при изменении (например, таймеры, предыдущие пропсы).\n\nВлияние на ререндер:\nИзменение ref.current НЕ вызывает ререндер компонента. Объект ref остается одним и тем же в памяти при каждом рендере. Это делает его полезным для хранения данных, доступ к которым нужен в асинхронных колбеках или эффектах, но которые не влияют на UI."
+  },
+  {
+    "id": "react_132",
+    "topic": "Controlled vs Uncontrolled Components",
+    "category": "react",
+    "minLevel": 2,
+    "question": "В чем разница между управляемыми (controlled) и неуправляемыми (uncontrolled) компонентами?",
+    "answer": "1. Controlled Components (Управляемые):\n- Значение инпута контролируется состоянием React (state).\n- Данные передаются через пропс value.\n- Изменение обрабатывается через onChange, который обновляет стейт.\n- Источник истины (single source of truth) — React state.\n- Плюсы: валидация в реальном времени, контроль формата ввода.\n\n2. Uncontrolled Components (Неуправляемые):\n- Данные обрабатываются самим DOM.\n- Значение хранится внутри DOM.\n- Доступ к значению осуществляется через useRef (ref.current.value).\n- Плюсы: меньше кода, проще интеграция с не-React библиотеками.\n\nВыбор: Контролируемые компоненты предпочтительны в большинстве случаев для предсказуемости. Неуправляемые удобны для простых форм или интеграции с DOM."
+  },
+  {
+    "id": "react_133",
+    "topic": "Prop Drilling and Context API",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое Prop Drilling? Как Context API решает эту проблему?",
+    "answer": "Prop Drilling (Проп-дриллинг) — это передача данных через много уровней вложенных компонентов, которые не используют эти данные напрямую, чтобы передать их глубже.\n\nПроблема:\n- Загромождение кода (пропсы передаются через промежуточные компоненты).\n- Сложность рефакторинга (изменение структуры компонентов требует обновления пропсов везде).\n\nРешение Context API:\n1. Создает глобальное состояние или данные, доступные всему дереву компонентов.\n2. Позволяет компонентам глубоко в дереве получать данные через useContext без передачи пропсов через промежуточные уровни.\n\nМинусы Context:\n- При изменении значения в контексте все компоненты, использующие этот контекст, перерендериваются (если не оптимизировано).\n- Не предназначен для частых обновлений (в отличие от Redux/Zustand)."
+  },
+  {
+    "id": "react_134",
+    "topic": "React 19: New Features",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что нового в React 19? Какие ключевые фичи?",
+    "answer": "React 19 внес значительные изменения, фокусируясь на серверных компонентах и упрощении API:\n1. Server Components (RSC): Становятся стабильными. Позволяют рендерить компоненты только на сервере, уменьшая размер бандла.\n2. Actions: Новый API для обработки форм и мутаций, интегрированный с Suspense.\n3. Hooks: Новые хуки, такие as use(), useOptimistic() для оптимистичных обновлений.\n4. Compiler: Экспериментальный React Compiler (ранее React Forget), который автоматически мемоизирует компоненты и хуки, избавляя от необходимости писать useMemo/useCallback вручную.\n5. Document Metadata: Поддержка <title> и <link> в JSX для управления метаданными документа.\n6. Removal of deprecated APIs: Удаление некоторых устаревших методов."
+  },
+  {
+    "id": "react_135",
+    "topic": "React Component Lifecycle: Update Stage",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Какие триггеры вызывают обновление (re-render) компонента?",
+    "answer": "Компонент перерендеривается при:\n1. Изменении локального состояния (useState, useReducer).\n2. Изменении пропсов (props), переданных от родителя.\n3. Изменении контекста (Context), который потребляется компонентом.\n4. Изменении ключа (key) компонента в списке (приводит к размонтированию и повторному монтированию).\n5. Принудительном обновлении (forceUpdate в классовых компонентах или аналогах).\n6. Изменении состояния родителя, если ребенок не оптимизирован (React.memo).\n\nВажно: Рендер родителя не всегда влечет рендер ребенка. React.memo позволяет пропустить рендер, если пропсы не изменились."
+  },
+  {
+    "id": "react_136",
+    "topic": "Error Boundary",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое Error Boundary? Как он работает?",
+    "answer": "Error Boundary — это React-компонент, который перехватывает JavaScript-ошибки в своем дочернем дереве во время рендеринга, в методах жизненного цикла и в конструкторах.\n\nЦель:\n- Предотвратить краш всего приложения (белый экран).\n- Отобразить резервный UI (fallback UI) вместо упавшего дерева.\n\nРеализация:\n- Работает только как классовый компонент.\n- Должен реализовывать статический метод getDerivedStateFromError() (для обновления состояния) или componentDidCatch() (для логирования ошибок).\n- Не перехватывает ошибки в:\n  * Собственном коде компонента.\n  * Асинхронных колбеках (setTimeout, Promise).\n  * SSR.\n  * Ошибках, выброшенных внутри самого Error Boundary."
+  },
+  {
+    "id": "react_137",
+    "topic": "React Fiber Architecture",
+    "category": "react",
+    "minLevel": 4,
+    "question": "Что такое Fiber-ноды? Как работает алгоритм согласования в React 16+?",
+    "answer": "React Fiber — это переписанная архитектура ядра React.\n\nFiber-node:\n- Каждый элемент в дереве компонентов представлен объектом Fiber.\n- Fibers образуют связанно-списочную структуру (linked list), а не дерево.\n- Они мутабельны (изменяемы) и могут приостанавливаться.\n\nАлгоритм согласования (Reconciliation):\n1. React проходит по дереву Fibers, сравнивая текущие и новые элементы.\n2. Работа разбивается на единицы (файберы), которые выполняются в цикле.\n3. Если есть работа с высоким приоритетом (например, ввод пользователя), React может приостановить текущую фоновую работу и переключиться на приоритетную.\n4. После завершения вычислений изменения применяются к реальному DOM (commit phase).\n\nПреимущества:\n- Возможность разбивать рендер на части.\n- Поддержка асинхронного рендеринга.\n- Улучшенная обработка ошибок."
+  },
+  {
+    "id": "react_138",
+    "topic": "React Fragments",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое React Fragment? Зачем он нужен? Что будет, если изменить ключ фрагмента?",
+    "answer": "React Fragment (<Fragment> или <>...</>) позволяет группировать список детей без добавления лишнего узла в DOM.\n\nЗачем нужен:\n- Требуется, когда компонент должен вернуть несколько элементов (например, в map), но DOM не допускает нескольких корневых элементов.\n- Не создает лишнего div, что улучшает производительность и семантику.\n\nИзменение ключа фрагмента:\nЕсли фрагменту задан ключ (key), и этот ключ меняется, React будет считать, что это новый элемент. Это приведет к размонтированию старого фрагмента и монтированию нового, что вызовет перерендер содержимого внутри него. Фрагмент сам по себе не рендерит DOM-узел, но ключ управляет его идентичностью в дереве React."
+  },
+  {
+    "id": "react_139",
+    "topic": "React Batching",
+    "category": "react",
+    "minLevel": 3,
+    "question": "Что такое батчинг (batching) в React 18? Как его отключить?",
+    "answer": "Батчинг (Batching) — это процесс группировки нескольких обновлений состояния в один рендер.\n\nВ React 18:\n- Автоматический батчинг включен по умолчанию во всех контекстах (синхронный код, таймеры, обработчики событий, fetch).\n- Это повышает производительность, уменьшая количество ререндеров.\n\nОтключение батчинга:\n- Использовать ReactDOM.flushSync(callback). Это гарантирует, что обновления внутри callback будут применены синхронно, без ожидания следующей партии.\n- Использовать unbatchedUpdates (устаревший, не рекомендуется).\n\nЗачем отключать: Когда нужно прочитать DOM сразу после обновления состояния (например, для измерения размеров), чтобы избежать визуальных артефактов."
+  },
+  {
+    "id": "react_140",
+    "topic": "React.memo",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Для чего нужен `React.memo`? Как он работает и какие параметры принимает?",
+    "answer": "`React.memo` — это Higher-Order Component (HOC), который мемоизирует компонент, предотвращая его перерендер, если его пропсы не изменились.\n\n**Как работает**: Он сравнивает текущие пропсы с предыдущими. Если пропсы идентичны (по умолчанию используется строгое сравнение `===`), React пропускает рендер компонента и его дочерних элементов (если они тоже мемоизированы).\n\n**Параметры**:\n1. **Component**: Сам компонент.\n2. **compareFn (опционально)**: Функция для кастомного сравнения пропсов. Принимает `(prevProps, nextProps)` и возвращает `true`, если пропсы равны (не рендерить), и `false`, если не равны (рендерить).\n\n**Важно**: `React.memo` не отменяет перерендер дочерних компонентов, если у них нет собственной мемоизации. Используется для оптимизации производительности в больших деревьях компонентов."
+  },
+  {
+    "id": "react_141",
+    "topic": "useCallback",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Для чего нужен `useCallback`? В каких случаях его целесообразно использовать?",
+    "answer": "`useCallback` возвращает мемоизированную версию колбэка, которая меняется только при изменении значений из массива зависимостей.\n\n**Зачем нужен**:\n1. **Передача в мемоизированные компоненты**: Если функция передается в дочерний компонент, обернутый в `React.memo`, без `useCallback` функция будет создаваться заново при каждом рендере родителя, что заставит `React.memo` считать пропсы изменившимися и вызовет лишний рендер дочернего компонента.\n2. **Зависимости хуков**: Чтобы избежать пересоздания функций в зависимостях `useEffect`, `useMemo` и других хуков, что может вызывать бесконечные циклы или ненужные вычисления.\n\n**Когда не стоит использовать**: В простых компонентах без глубокой вложенности и мемоизации, так как накладные расходы на мемоизацию могут быть сравнимы с созданием новой функции. Использовать только при наличии доказанной проблемы с производительностью."
+  },
+  {
+    "id": "react_142",
+    "topic": "React Portals",
+    "category": "react",
+    "minLevel": 2,
+    "question": "Что такое React Portals? Зачем они нужны?",
+    "answer": "Portals (Порталы) позволяют рендерить дочерние узлы в другое DOM-дерево, отличное от родительского компонента.\n\nСинтаксис: ReactDOM.createPortal(child, container)\n\nЗачем нужны:\n1. Модальные окна и тултипы: чтобы избежать проблем с z-index и overflow (clip) родительских контейнеров. Портал рендерит элемент в body или другой корневой элемент.\n2. Избегание каскадных ререндеров: если родитель имеет сложную логику обновления, портал позволяет изолировать рендеринг модального окна.\n3. Стилизация: проще стилизовать элементы, которые не находятся в иерархии DOM родителя.\n\nВажно: события, происходящие внутри портала, будут всплывать к родительскому компоненту в React-дереве, а не в DOM-дереве."
+  }
+]

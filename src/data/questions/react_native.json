@@ -1,0 +1,330 @@
+[
+  {
+    "id": "rn_001",
+    "topic": "React Native vs React (Web)",
+    "category": "react_native",
+    "minLevel": 1,
+    "question": "В чём ключевые отличия React Native от React для веба?",
+    "answer": "React Native использует нативные компоненты платформы вместо DOM: View → UIView/android.view, Text → UILabel/TextView, Image → UIImageView/ImageView. Стилизация: inline-объекты или StyleSheet.create, подмножество CSS — нет каскада, наследование только для Text, flexbox с иными дефолтами (flexDirection: 'column', alignItems: 'stretch'). Нет HTML-тегов, нет CSS-файлов, нет browser APIs. JavaScript-логика идентична React. Компилируется в нативный код платформы, не WebView."
+  },
+  {
+    "id": "rn_002",
+    "topic": "StyleSheet.create",
+    "category": "react_native",
+    "minLevel": 1,
+    "question": "Зачем использовать StyleSheet.create вместо inline-объектов стилей?",
+    "answer": "StyleSheet.create валидирует стили на этапе разработки (предупреждения о неверных свойствах) и оптимизирует производительность: стили отправляются через мост единожды, а не при каждом рендере. ID-ссылка на стиль передаётся вместо всего объекта. В новой архитектуре (JSI) разница меньше, но StyleSheet.create остаётся хорошей практикой для читаемости и type-safety в TypeScript. Динамические стили всё равно пишутся как объекты или массивы стилей: style={[styles.base, isActive && styles.active]}."
+  },
+  {
+    "id": "rn_003",
+    "topic": "Flexbox в React Native",
+    "category": "react_native",
+    "minLevel": 1,
+    "question": "Чем Flexbox в React Native отличается от CSS Flexbox?",
+    "answer": "Отличия: 1) flexDirection по умолчанию 'column' (в CSS — 'row'). 2) alignContent по умолчанию 'flex-start' (в CSS — 'stretch'). 3) flexShrink по умолчанию 0 (в CSS — 1). 4) Нет flex-wrap по умолчанию. 5) Нет display: grid. 6) gap поддерживается с RN 0.71+. Реализация: Yoga layout engine (C++). Все View являются flex-контейнерами по умолчанию. Значение flex: 1 — компонент занимает доступное пространство родителя. Понимание flexbox критично — это единственная layout-система в RN."
+  },
+  {
+    "id": "rn_004",
+    "topic": "Базовые компоненты",
+    "category": "react_native",
+    "minLevel": 1,
+    "question": "Перечислите основные компоненты React Native и их назначение.",
+    "answer": "View — базовый контейнер-блок (аналог div). Text — для отображения текста (весь текст только в Text). Image — изображения (source={{ uri }} или require). TextInput — поле ввода. ScrollView — прокручиваемый контейнер, рендерит все дочерние элементы сразу. FlatList — виртуализированный список, рендерит только видимые элементы (производительность). SectionList — FlatList с секциями. TouchableOpacity/Pressable — нажимаемые области. Modal — нативный модальный экран. ActivityIndicator — спиннер загрузки. SafeAreaView — отступы от notch/home indicator."
+  },
+  {
+    "id": "rn_005",
+    "topic": "Platform API",
+    "category": "react_native",
+    "minLevel": 1,
+    "question": "Как в React Native писать платформозависимый код?",
+    "answer": "1) Platform.OS: if (Platform.OS === 'ios') или Platform.select({ ios: value, android: value, default: value }). 2) Platform-specific файлы: Component.ios.tsx и Component.android.tsx — Metro автоматически выбирает нужный. 3) Platform.Version: версия платформы (iOS — строка '17.0', Android — число API level). 4) Platform.isPad, Platform.isTV. Когда использовать файлы vs Platform.select: файлы — когда логика/разметка значительно отличается; Platform.select — для небольших различий в стилях или значениях."
+  },
+  {
+    "id": "rn_006",
+    "topic": "React Navigation",
+    "category": "react_native",
+    "minLevel": 2,
+    "question": "Как устроена навигация в React Native? Расскажите о React Navigation.",
+    "answer": "React Navigation — стандартная библиотека навигации. Типы навигаторов: Stack Navigator (стек экранов, нативные переходы), Tab Navigator (нижние/верхние вкладки), Drawer Navigator (боковое меню), Modal Navigator. Вложенная навигация: любой экран может быть контейнером для другого навигатора. Передача параметров: navigation.navigate('Profile', { userId: 123 }), получение: route.params.userId. Глубокие ссылки (deep links): linkingConfig маппирует URL на экраны. TypeScript: типизация через NavigatorScreenParams и ParamList. Альтернатива: Expo Router (file-based routing, аналог Next.js)."
+  },
+  {
+    "id": "rn_007",
+    "topic": "AsyncStorage",
+    "category": "react_native",
+    "minLevel": 2,
+    "question": "Что такое AsyncStorage? Какие ограничения у него есть?",
+    "answer": "@react-native-async-storage/async-storage — асинхронное key-value хранилище (аналог localStorage). API: getItem, setItem, removeItem, clear, getAllKeys. Ограничения: хранит только строки (нужен JSON.stringify/parse для объектов); Android лимит ~6MB по умолчанию; не шифруется (нельзя для sensitive данных). Для sensitive данных: react-native-keychain, expo-secure-store. Для сложных данных: MMKV (быстрее, синхронный API), WatermelonDB, SQLite. Популярный паттерн: zustand-persist + AsyncStorage для персистентного состояния."
+  },
+  {
+    "id": "rn_008",
+    "topic": "FlatList vs ScrollView",
+    "category": "react_native",
+    "minLevel": 2,
+    "question": "Когда использовать FlatList, а когда ScrollView?",
+    "answer": "ScrollView рендерит все дочерние компоненты сразу — подходит для небольшого количества элементов или когда нужна гибкость (разнородный контент, горизонтальный скролл с зумом). FlatList виртуализирует — рендерит только видимые + небольшой буфер. Обязателен для больших списков (50+ элементов). Ключевые props FlatList: keyExtractor, renderItem, data, getItemLayout (оптимизация), initialNumToRender, windowSize, removeClippedSubviews. SectionList — аналог FlatList с секциями. FlashList от Shopify — более производительная альтернатива FlatList с recycling."
+  },
+  {
+    "id": "rn_009",
+    "topic": "Pressable vs TouchableOpacity",
+    "category": "react_native",
+    "minLevel": 2,
+    "question": "Чем Pressable отличается от TouchableOpacity и когда что использовать?",
+    "answer": "TouchableOpacity: уменьшает opacity при нажатии, простой в использовании. Устаревающий API. Pressable (RN 0.63+): современный API, более гибкий. Поддерживает: pressed state (style={(({ pressed }) => ...) для стилей по состоянию), delay настройки, hitSlop, android_ripple для Material-подобного эффекта. Pressable рекомендуется для новых проектов. TouchableHighlight: изменяет цвет фона. TouchableWithoutFeedback: без визуального отклика (для скрытых нажимаемых областей). Для критичных к производительности списков — Pressable с useNativeDriver анимациями."
+  },
+  {
+    "id": "rn_010",
+    "topic": "Клавиатура и KeyboardAvoidingView",
+    "category": "react_native",
+    "minLevel": 2,
+    "question": "Как обрабатывать появление клавиатуры в React Native?",
+    "answer": "KeyboardAvoidingView с behavior: 1) 'padding' — добавляет padding снизу (iOS). 2) 'height' — уменьшает высоту. 3) 'position' — смещает позицию. Проблемы: behavior работает по-разному на iOS и Android. Android часто настраивается через AndroidManifest.xml: windowSoftInputMode='adjustResize' или 'adjustPan'. Keyboard API: Keyboard.addListener('keyboardDidShow', handler). Библиотека react-native-keyboard-controller: более надёжное решение через нативные callbacks. KeyboardAwareScrollView из react-native-keyboard-aware-scroll-view — популярная библиотека для форм."
+  },
+  {
+    "id": "rn_011",
+    "topic": "Bridge архитектура vs JSI: ключевое отличие",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "В чём принципиальная разница между старой Bridge-архитектурой React Native и новой (JSI)? Почему перешли?",
+    "answer": "Bridge (старая): JS-поток и нативный поток изолированы — общаются через асинхронный JSON-мост. Каждый вызов сериализуется → помещается в очередь → десериализуется на другой стороне. Следствия: высокая латентность, нельзя вызвать нативный код синхронно, нет прямого доступа к памяти. JSI (JavaScript Interface, новая): JS-движок (Hermes) получает прямой доступ к C++ объектам через HostObject — вызовы синхронны, без сериализации, с возможностью разделять память. Это фундамент для Fabric (новый рендерер), TurboModules (новые нативные модули) и Codegen (типобезопасный bridge из TS-спецификаций). Результат: быстрее, меньше latency, возможна конкурентность с React 18. Стабильно с RN 0.76 (2024)."
+  },
+  {
+    "id": "rn_012",
+    "topic": "Hermes",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Что такое движок Hermes? Почему он используется вместо JavaScriptCore?",
+    "answer": "Hermes — JavaScript-движок, разработанный Meta специально для React Native. Ключевые оптимизации: 1) AOT-компиляция в байт-код на этапе сборки (не runtime) — сокращает время запуска (TTI). 2) Нет JIT-компилятора — меньше потребление памяти, нет пауз на JIT. 3) Оптимизирован для мобильных устройств с ограниченными ресурсами. Преимущества vs JavaScriptCore: быстрый запуск, меньше RAM, меньший размер бандла. С RN 0.70+ Hermes включён по умолчанию на обеих платформах. Hermes поддерживает все ES2022 фичи."
+  },
+  {
+    "id": "rn_013",
+    "topic": "Yoga Layout Engine",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Что такое Yoga? Как он вычисляет layout?",
+    "answer": "Yoga — cross-platform C++ реализация Flexbox, разработанная Meta. Используется в React Native для вычисления позиций и размеров элементов. Работа: JS-поток передаёт дерево узлов с Flexbox-свойствами → Yoga вычисляет абсолютные координаты (x, y, width, height) в points → платформа конвертирует в пиксели через device pixel ratio. В старой архитектуре Shadow Thread вычислял layout; в Fabric — синхронно в нативном потоке через JSI. Yoga используется не только в RN: Litho (Android), ComponentKit (iOS), Yoga применяется в различных фреймворках."
+  },
+  {
+    "id": "rn_014",
+    "topic": "Animated API",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Как работает Animated API? Что такое useNativeDriver?",
+    "answer": "Animated API: создаём Animated.Value, привязываем к стилям через Animated.View, запускаем анимацию: Animated.timing, Animated.spring, Animated.decay. useNativeDriver: true — переносит анимацию полностью на нативный поток, минуя JS. Поддерживает: transform, opacity. НЕ поддерживает: layout properties (width, height, margin). Без useNativeDriver JS-поток должен обновлять значения на каждом кадре — при загруженном JS-потоке анимация дёргается. Ограничения Animated: не поддерживает сложные физические анимации — для них Reanimated 2+."
+  },
+  {
+    "id": "rn_015",
+    "topic": "React Native Reanimated",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Чем React Native Reanimated отличается от Animated API?",
+    "answer": "Reanimated 2+ выполняет анимации на UI-потоке через worklets — функции, компилируемые для выполнения в нативной среде. Преимущества: плавные 60/120fps даже при загруженном JS-потоке, поддержка layout-свойств (useAnimatedStyle, useDerivedValue), жесты через react-native-gesture-handler. Хуки: useSharedValue (аналог Animated.Value), useAnimatedStyle (стили из shared values), withTiming, withSpring, withDecay, withSequence, withRepeat. Worklets: функции помеченные 'worklet'; — выполняются в JS-runtime на UI-потоке. Стандарт для сложных интерактивных анимаций."
+  },
+  {
+    "id": "rn_016",
+    "topic": "AppState",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Как отслеживать переход приложения в фон и обратно?",
+    "answer": "AppState.addEventListener('change', nextState => ...) где nextState: 'active' (на переднем плане), 'background' (в фоне), 'inactive' (iOS: переходное состояние, напр. при звонке). Паттерн для idle-приложений и таймеров: при переходе в background сохранять Date.now() в AsyncStorage/ref, при возврате в foreground вычислять прошедшее время и обновлять состояние. Это надёжнее чем полагаться на JavaScript-таймеры, которые ОС может дросселировать в фоне. useAppState — кастомный хук для удобного использования. Очищайте listener при размонтировании: subscription.remove()."
+  },
+  {
+    "id": "rn_017",
+    "topic": "Deep Linking",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Как реализовать deep linking в React Native?",
+    "answer": "Deep linking позволяет открывать конкретный экран через URL. Типы: Custom URL scheme (myapp://profile/123) — работает всегда; Universal Links (iOS) / App Links (Android) — HTTPS-ссылки открывают приложение при установке. Настройка: 1) iOS: Info.plist схема + Associated Domains. 2) Android: Intent filters в AndroidManifest.xml. React Navigation: linkingConfig с маппингом path → screen. Обработка: Linking.getInitialURL() для cold start, Linking.addEventListener('url') для foreground. Тестирование: adb shell am start -d 'myapp://...' или npx uri-scheme open."
+  },
+  {
+    "id": "rn_018",
+    "topic": "Push-уведомления",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Как работают push-уведомления в React Native?",
+    "answer": "Стек: FCM (Firebase Cloud Messaging) для Android + APNs для iOS → сервер отправляет через Firebase/OneSignal/Notifee → нативная платформа доставляет. Библиотеки: @notifee/react-native (полный контроль, local + remote), react-native-push-notification, Expo Notifications. Разрешения: на iOS нужен явный запрос разрешения (requestUserPermission). Токен устройства: getToken() → отправить на backend для хранения. Foreground уведомления: обработчик onMessage. Background: нативная обработка + данные в payload. Deep link из нотификации: data.link → navigation. Тестирование: Firebase console или прямой curl к FCM API."
+  },
+  {
+    "id": "rn_019",
+    "topic": "Фоновые задачи",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Как выполнять задачи в фоне в React Native?",
+    "answer": "ОС приостанавливает JS-поток при сворачивании приложения. Для фоновых задач: Android: WorkManager (react-native-background-fetch, react-native-background-actions) — надёжное планирование. iOS: BGTaskScheduler/BackgroundTasks — строго ограничен ОС (короткие задачи, периодические обновления). Для периодических задач: react-native-background-fetch. Для длительных (музыка, геолокация): Headless JS (Android) + Background Modes в Info.plist (iOS). Важно: iOS крайне ограничивает фоновое выполнение — не рассчитывайте на точные интервалы. Для idle-игр: сохранять timestamp и считать офлайн-прогресс при запуске."
+  },
+  {
+    "id": "rn_020",
+    "topic": "Нативные модули",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Что такое Native Modules? Когда и как их создавать?",
+    "answer": "Native Modules позволяют вызывать нативный код (Swift/Objective-C/Java/Kotlin) из JavaScript. Когда нужны: доступ к платформенным API недоступным через RN, интеграция нативных SDK (биометрия, bluetooth, NFC), производительные операции в нативном коде. Старый подход: @ReactMethod (Android) / RCT_EXPORT_METHOD (iOS) + NativeModules.MyModule.method(). Новый подход (Turbo Modules): JSI напрямую, типизированный через Codegen, не требует Bridge. В большинстве случаев достаточно Community packages из React Native Directory. Expo Modules API — самый удобный способ написать нативный модуль сегодня."
+  },
+  {
+    "id": "rn_021",
+    "topic": "JSI в деталях",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Как работает JavaScript Interface (JSI) в новой архитектуре React Native?",
+    "answer": "JSI — слой, позволяющий JS-движку (Hermes) напрямую взаимодействовать с нативным C++ кодом без сериализации. Механизм: C++ объекты регистрируются как хосты-объекты в JS runtime (HostObject) — JS может вызывать их методы синхронно. Последствия: 1) Синхронные нативные вызовы без ожидания очереди Bridge. 2) Shared memory — JS и нативный код видят одни данные без копирования. 3) Прямые ссылки на нативные объекты. Turbo Modules используют JSI для ленивой загрузки нативных модулей — только при первом обращении. Это устраняет главный bottleneck старой архитектуры."
+  },
+  {
+    "id": "rn_022",
+    "topic": "Fabric рендерер",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Что такое Fabric и как он улучшает рендеринг?",
+    "answer": "Fabric — новый рендерер React Native (часть новой архитектуры). Улучшения по сравнению с Legacy рендерером: 1) Синхронный layout через JSI — возможны синхронные измерения без round-trip через Bridge. 2) Concurrency: Fabric интегрирован с React 18 Concurrent Mode — поддерживает приоритеты рендеринга. 3) Унифицированный C++ core для iOS и Android — меньше платформенных расхождений. 4) Shadow Tree теперь в C++ (не отдельный поток). 5) Событийная система переработана. Fabric + Turbo Modules + JSI = New Architecture, которая стала стабильной в RN 0.76."
+  },
+  {
+    "id": "rn_023",
+    "topic": "Codegen",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Что такое Codegen в React Native?",
+    "answer": "Codegen — инструмент генерации нативного кода (C++, Java, Swift/ObjC) из TypeScript/Flow типов. Работает при сборке. Для чего нужен: Turbo Modules и Fabric Native Components описывают JS-интерфейс через TS/Flow типы → Codegen генерирует нативные заглушки и типы → статическая проверка совместимости JS и нативного кода на этапе сборки. Преимущество: раньше несоответствие типов выявлялось только в runtime. Сейчас если изменить нативный метод без обновления TS-описания — ошибка сборки. Expo Modules API использует Codegen под капотом автоматически."
+  },
+  {
+    "id": "rn_024",
+    "topic": "Профилирование производительности",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Как профилировать производительность React Native приложения?",
+    "answer": "Инструменты: 1) React Native Performance Monitor (Shake-меню или dev overlay): FPS JS-потока и UI-потока, RAM. 2) Flipper + React DevTools: профиль компонентов, причины ре-рендеров. 3) Systrace (Android): нативный трейс нативного и JS потоков. 4) Xcode Instruments (iOS): Time Profiler, Allocations для памяти. 5) React DevTools Profiler standalone. Ключевые метрики: JS FPS (должен быть 60), UI FPS (нативная отрисовка, 60+), TTI (Time to Interactive). Частые причины падения FPS: тяжёлые синхронные операции в JS-потоке, неоптимизированные FlatList, анимации без useNativeDriver, огромные деревья компонентов."
+  },
+  {
+    "id": "rn_025",
+    "topic": "Утечки памяти в React Native",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Какие типичные причины утечек памяти в React Native и как их устранить?",
+    "answer": "Типичные причины: 1) Не удалённые event listeners: AppState, Keyboard, Animated.addListener — всегда remove при unmount. 2) Не отменённые async-операции: setState на размонтированном компоненте (исправлено в React 18, но cleanup важен). 3) Closures в setInterval/setTimeout без clearInterval. 4) Ссылки на большие объекты в глобальных переменных или WeakMap. 5) NativeEventEmitter без removeAllListeners. Инструменты: Xcode Memory Debugger (граф объектов), Android Profiler Heap Dump, Flipper Memory plugin. Паттерн: всегда возвращайте cleanup из useEffect."
+  },
+  {
+    "id": "rn_026",
+    "topic": "OTA обновления (CodePush / EAS Update)",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Что такое OTA (over-the-air) обновления в React Native? Чем CodePush отличается от EAS Update?",
+    "answer": "OTA обновления позволяют доставлять обновления JS-бандла без прохождения App Store/Google Play review. Возможно потому что RN приложение = нативная оболочка + JS бандл — обновление бандла не считается изменением нативного кода. CodePush (Microsoft): зрелое решение, AppCenter. EAS Update (Expo): современная альтернатива, интеграция с Expo SDK, поддержка branches. Ограничения OTA: нельзя обновлять нативный код (изменения в андроид/iOS папках), нельзя добавлять новые native modules. Политики: Apple App Store допускает OTA только для исправлений багов, не для смены функционала."
+  },
+  {
+    "id": "rn_027",
+    "topic": "Metro Bundler",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Как работает Metro — бандлер React Native?",
+    "answer": "Metro — JavaScript-бандлер разработанный Meta для React Native. Особенности: быстрая инкрементальная сборка (кэш зависимостей), Hot Module Replacement (HMR) и Fast Refresh (обновление компонентов без потери state), резолюция модулей с поддержкой platform-specific файлов (.ios.js, .android.js). Конфигурация: metro.config.js — настройка resolver, transformer, serializer. Resolver: поддерживает paths aliases, custom extensions. Отличие от Vite/Webpack: Metro оптимизирован для мобильной разработки, поддерживает Hermes bytecode сборку, не поддерживает CSS/ESM нативно. Turborepo может кэшировать Metro сборки."
+  },
+  {
+    "id": "rn_028",
+    "topic": "Offline-first архитектура",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Как проектировать offline-first React Native приложение?",
+    "answer": "Offline-first: приложение работает полностью без сети, синхронизируется при появлении. Компоненты: 1) Локальная БД: WatermelonDB (производительная, реактивная), SQLite, MMKV для простых данных. 2) Определение статуса сети: @react-native-community/netinfo. 3) Очередь операций: действия накапливаются при оффлайне, воспроизводятся при подключении. 4) Conflict resolution: last-write-wins, vector clocks или CRDT для сложных случаев. 5) Optimistic updates: показываем результат сразу, откатываем при ошибке. Практика для idle-игр: все мутации state локальны, синхронизация с сервером опциональна."
+  },
+  {
+    "id": "rn_029",
+    "topic": "Миграция на новую архитектуру",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Как мигрировать React Native приложение на новую архитектуру?",
+    "answer": "Новая архитектура стабильна с RN 0.76 и включена по умолчанию. Шаги миграции: 1) Обновить RN до 0.76+. 2) Включить newArchEnabled=true (android/gradle.properties) и New Architecture в iOS Podfile. 3) Проверить совместимость зависимостей — не все библиотеки поддерживают новую архитектуру (reactnative.directory показывает поддержку). 4) Заменить несовместимые библиотеки на аналоги. 5) Обновить собственные нативные модули на Turbo Modules/Fabric Native Components. Инструмент проверки совместимости: npx react-native-community/upgrade-support. Большинство популярных библиотек уже поддерживают новую архитектуру."
+  },
+  {
+    "id": "rn_030",
+    "topic": "Тестирование React Native",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Как тестировать React Native приложения?",
+    "answer": "Unit/Integration: Jest + @testing-library/react-native (RNTL). RNTL предоставляет render, fireEvent, waitFor — аналогично React Testing Library. Мокирование: react-native автоматически мокируется. E2E: Detox — нативный тест-раннер, запускает реальный симулятор/устройство; Maestro — YAML-декларативные флоу. Snapshot tests: react-test-renderer. Практика: unit тесты для бизнес-логики (не зависят от RN), integration тесты для компонентов с RNTL, E2E для critical user journeys. Detox требует нативную сборку — медленнее, но тестирует реальное поведение нативных элементов."
+  },
+  {
+    "id": "rn_031",
+    "topic": "FlatList getItemLayout: оптимизация и scrollToIndex",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Что такое getItemLayout в FlatList? Когда критически важен?",
+    "answer": "getItemLayout — функция, сообщающая FlatList заранее размер и позицию каждого элемента без рендеринга и измерения. Синтаксис: getItemLayout={(data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })}. Что даёт: 1) scrollToIndex и scrollToOffset работают мгновенно — не нужно рендерить все элементы до нужного. 2) Убирает layout-измерения при рендеринге → быстрее initial render. 3) Улучшает производительность при быстрой прокрутке. Требование: все элементы одинаковой высоты (или известной). Для переменных высот: нужно кешировать высоты вручную или использовать FlashList. Для SectionList: offset должен учитывать высоты заголовков секций. Без getItemLayout: scrollToIndex может не работать или работать медленно на больших списках."
+  },
+  {
+    "id": "rn_032",
+    "topic": "FlashList vs FlatList: recycler pattern",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Как FlashList от Shopify отличается от FlatList? В чём архитектурное отличие и когда стоит мигрировать?",
+    "answer": "FlatList: при прокрутке старые элементы размонтируются, новые монтируются — mount/unmount cycle на каждый элемент, выходящий/входящий во viewport. FlashList использует recycler pattern (как RecyclerView Android / UICollectionView iOS): компоненты не пересоздаются, а переиспользуются с новыми данными — только обновление props. Преимущества: меньше allocations → меньше GC pauses → более плавная прокрутка; быстрее initial render на больших списках. Обязательный prop: estimatedItemSize. Ограничения: компоненты должны корректно обрабатывать смену данных (никакого состояния зависящего от identity); хуже с элементами сильно разной высоты. Когда мигрировать: если FPS падает при прокрутке или список >200 однотипных элементов. Альтернатива: recyclerlistview (Flipkart, ещё более низкоуровневый)."
+  },
+  {
+    "id": "rn_034",
+    "topic": "Notification Service Extension iOS и FirebaseMessagingService Android",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Что такое Notification Service Extension на iOS? Зачем нужен и что можно сделать до показа уведомления?",
+    "answer": "Notification Service Extension (iOS): отдельная mini-target в Xcode, запускается системой ДО показа push-уведомления (до 30 секунд). Применения: 1) Добавить rich media: загрузить изображение/видео по URL из payload и прикрепить к уведомлению. 2) Расшифровать зашифрованный payload (если данные зашифрованы на app-level). 3) Сохранить данные уведомления в App Group хранилище — доступно основному приложению при следующем открытии. 4) Изменить текст, badge, звук перед показом. Важно: без Extension push-данные не доступны пока приложение не откроют. Android: FirebaseMessagingService.onMessageReceived — вызывается даже когда приложение полностью убито (killed). Переопределяем handleNotification для сохранения данных до показа нотификации. Применение в финтехе и idle-играх: сохранять данные о событиях (транзакции, награды) до открытия приложения."
+  },
+  {
+    "id": "rn_035",
+    "topic": "MMKV vs AsyncStorage: детальное сравнение",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Чем react-native-mmkv лучше AsyncStorage? В каких случаях что использовать?",
+    "answer": "AsyncStorage: асинхронный Promise API, только строки (нужен JSON.stringify/parse), работает через Bridge (или JSI в новой архитектуре), Android лимит ~6MB, нет встроенного шифрования. MMKV: синхронный API (getString, set, delete без await), mmap-based хранилище — 30x быстрее AsyncStorage по бенчмаркам, нативная поддержка шифрования (AES-256), работает через JSI, нет фиксированного лимита. Когда MMKV: всё что читается при старте приложения (initial state, feature flags, настройки), интеграция с Zustand/Redux persist, когда нужен синхронный доступ. Когда AsyncStorage: legacy-совместимость, если sync API не нужен. НИ ТОТ ни ДРУГОЙ для токенов: sensitive данные → react-native-keychain или expo-secure-store (Keychain iOS / Android Keystore). MMKV — стандарт в продуктивных RN-приложениях."
+  },
+  {
+    "id": "rn_036",
+    "topic": "Expo 2025: EAS Build, CNG, современный стейт",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Расскажите о современных возможностях Expo. Что такое CNG и EAS? Почему 'Expo плохой' — устаревший стереотип?",
+    "answer": "Expo прошёл путь от ограниченного Managed (только Expo SDK) до полноценного тулинга. Managed workflow: только Expo APIs, нет кастомного нативного кода. Bare workflow: обычный RN + установленные Expo packages, нативные папки в git. CNG (Continuous Native Generation): npx expo prebuild генерирует ios/ и android/ из app.json/app.config.js — нативный код как артефакт (не коммитится, как node_modules), пересоздаётся при изменении конфига. EAS (Expo Application Services): EAS Build — облачные iOS/Android сборки без локального Mac; EAS Update — OTA обновления (CodePush закрыт в марте 2025, EAS Update — замена); EAS Submit — публикация в сторы. Expo Modules API — современный способ писать нативные модули с автоматическим Codegen. Рекомендация 2025: CNG + EAS = стандарт для большинства проектов, даже с кастомным нативным кодом."
+  },
+  {
+    "id": "rn_037",
+    "topic": "Refresh token: race condition и single-flight паттерн",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Несколько запросов одновременно получили 401. Как предотвратить множественные refresh-запросы? Опишите single-flight паттерн.",
+    "answer": "Проблема: 3 параллельных запроса получают 401 → все 3 пытаются обновить refresh token → первый успевает, два остальных получают ошибку (refresh token одноразовый). Single-flight решение: let refreshPromise = null; async function getNewToken() { if (refreshPromise) return refreshPromise; refreshPromise = doActualRefresh().finally(() => { refreshPromise = null; }); return refreshPromise; }. В axios/fetch interceptor: при 401 вызвать getNewToken() — все параллельные запросы ждут одного промиса-рефреша. После получения нового токена — повторить оригинальные запросы. Дополнительная защита на backend: окно ротации (старый refresh валиден ещё N минут), идемпотентный refresh (повторный запрос с тем же old-token = тот же новый token). Для React Native: проблема усугубляется при background → foreground переходе."
+  },
+  {
+    "id": "rn_038",
+    "topic": "CI/CD pipeline для React Native: GitHub Actions + Fastlane",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Опишите полный CI/CD pipeline для React Native приложения: Android и iOS. Какие инструменты и шаги необходимы?",
+    "answer": "Общая структура: триггер (push/PR в main) → install deps → lint/tests → build → upload. Android: GitHub Actions запускает gradlew assembleRelease (APK) или bundleRelease (AAB). Секреты: keystore файл + пароли в GitHub Secrets. Загрузка в Google Play через Service Account JSON (создаётся в Google Play Console → Google Cloud) — используют google-github-actions/upload-google-play или fastlane supply. iOS: без Mac-runner не обойтись (используют macos-latest runner или self-hosted). Fastlane match — управление сертификатами/provisioning profiles через git-репозиторий. Fastlane deliver/pilot — загрузка в TestFlight. Apple App Password (не основной пароль) для аутентификации CI. Ключевые нюансы: для iOS нужен актуальный Xcode (старый → сборки падают при обновлении iOS); Fastlane отлаживать локально перед переносом на CI; CodePush/EAS Update для OTA без CI (закрыт в 2025 → EAS Update)."
+  },
+  {
+    "id": "rn_039",
+    "topic": "SectionList vs FlatList",
+    "category": "react_native",
+    "minLevel": 2,
+    "question": "Чем SectionList отличается от FlatList? Когда использовать каждый?",
+    "answer": "FlatList: плоский список с одним массивом data и единым renderItem. SectionList: список с секциями — data принимает [{title, data: [...]}, ...], renderItem рендерит элементы, renderSectionHeader рендерит заголовки секций. Оба виртуализированы. Когда SectionList: контакты по алфавиту, чат с датами как разделителями, настройки с группами. Производительность: getItemLayout сложнее для SectionList — нужно учитывать высоты заголовков секций и их количество. Общие props: keyExtractor, onEndReached (infinite scroll), refreshControl, ListEmptyComponent, ListHeaderComponent, ListFooterComponent. Альтернатива: FlatList с самодельными разделителями через ItemSeparatorComponent или условный renderItem с проверкой типа элемента."
+  },
+  {
+    "id": "rn_040",
+    "topic": "expo-image vs FastImage: миграция и текущий стандарт",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Почему react-native-fast-image устарел в 2024? Чем заменить и какие преимущества?",
+    "answer": "react-native-fast-image не получил поддержку новой архитектуры React Native и был deprecated сообществом в 2024. expo-image (пакет из Expo SDK, работает в любом RN проекте) стал де-факто стандартом. Преимущества expo-image: 1) Поддержка новой архитектуры (JSI, Fabric). 2) Лучший кэш (disk + memory cache). 3) Placeholder: blurhash (размытый превью до загрузки), thumbhash, contentFit. 4) Transition анимации при загрузке. 5) Поддержка SVG, WebP, AVIF, GIF с анимацией. 6) priority prop (high/low/normal). 7) Полностью типизирован в TypeScript. Установка в Bare проект: npx expo install expo-image. Image компонент из react-native использовать только для простых случаев — нет кэша и нет placeholder."
+  },
+  {
+    "id": "rn_041",
+    "topic": "Certificate Pinning в React Native",
+    "category": "react_native",
+    "minLevel": 4,
+    "question": "Что такое certificate pinning? Зачем нужен в мобильном приложении и как реализовать в RN?",
+    "answer": "Certificate pinning: приложение проверяет не только что сертификат валидный (подписан доверенным CA), но и что это конкретный ожидаемый сертификат/ключ. Зачем: защита от MITM-атак через корпоративные/пользовательские root CA и прокси-серверы (Charles Proxy, mitmproxy) — без pinning HTTPS трафик легко перехватывается. Два типа pinning: Certificate (сам сертификат — истекает и нужно обновлять); Public Key / SPKI (хэш публичного ключа — не зависит от ротации сертификата, предпочтительнее). Реализация: react-native-ssl-pinning — перехватывает fetch, добавляет проверку SPKI. Backup pins: всегда иметь 2-3 запасных пина на случай ротации ключей. Проблема: если потеряешь все пины и нужно обновить — старые версии приложения перестают работать. OTA обновление пинов через динамическую загрузку рискованно."
+  },
+  {
+    "id": "rn_042",
+    "topic": "Flipper deprecated: чем заменить в 2025",
+    "category": "react_native",
+    "minLevel": 3,
+    "question": "Flipper удалён из дефолтной конфигурации RN 0.74+. Какими инструментами пользоваться для отладки?",
+    "answer": "Flipper убран из дефолтного RN template в 0.74 из-за нестабильности и замедления сборки. Замены по задачам: 1) JS-отладка: React DevTools standalone (npx react-devtools) — компоненты, профилирование, стейт. 2) Network инспекция: Proxyman или Charles Proxy (+ certificate pinning выключить на девайсе). 3) Нативная отладка: Android Studio Profiler (CPU, memory, network), Xcode Instruments (Time Profiler, Allocations). 4) JS performance: Hermes inspector через Chrome DevTools (about:inspect). 5) Bundle analysis: Expo Atlas (expo.dev/atlas) или react-native-bundle-visualizer. 6) Нативные логи: adb logcat (Android), Console.app или Xcode (iOS). 7) React Query: встроенный DevTools overlay. Flipper можно установить вручную если нужен, но это не рекомендуется."
+  }
+]

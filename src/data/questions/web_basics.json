@@ -1,0 +1,842 @@
+[
+  {
+    "id": "web_001",
+    "topic": "HTTP vs HTTPS",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "В чём разница между HTTP и HTTPS?",
+    "answer": "HTTP (HyperText Transfer Protocol) — протокол передачи данных в открытом виде. HTTPS — HTTP поверх TLS/SSL — данные шифруются, что обеспечивает: 1) Конфиденциальность — никто не может прочитать трафик. 2) Целостность — данные не изменены в пути. 3) Аутентификацию сервера через SSL-сертификат. TLS-рукопожатие: клиент и сервер согласуют шифр, обмениваются сертификатами, создают симметричный ключ сессии. Практически: HTTPS обязателен для любого сайта с формами, авторизацией и вообще для SEO (Google понижает HTTP сайты)."
+  },
+  {
+    "id": "web_002",
+    "topic": "HTTP методы",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Перечислите HTTP методы и объясните их назначение по REST-семантике.",
+    "answer": "GET: получение ресурса, идемпотентный, безопасный, параметры в URL. POST: создание нового ресурса, тело запроса, не идемпотентный. PUT: полная замена ресурса, идемпотентный. PATCH: частичное обновление, не обязательно идемпотентный. DELETE: удаление ресурса, идемпотентный. HEAD: как GET, но только заголовки (без тела) — для проверки наличия ресурса. OPTIONS: доступные методы для ресурса (используется в CORS preflight). Идемпотентность: повторный запрос с тем же результатом. Безопасность: метод не изменяет состояние сервера."
+  },
+  {
+    "id": "web_003",
+    "topic": "HTTP коды статусов",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Какие классы HTTP статус-кодов существуют? Назовите ключевые коды.",
+    "answer": "1xx — информационные (100 Continue). 2xx — успех: 200 OK, 201 Created, 204 No Content. 3xx — перенаправления: 301 Moved Permanently, 302 Found, 304 Not Modified. 4xx — ошибки клиента: 400 Bad Request, 401 Unauthorized (не аутентифицирован), 403 Forbidden (нет прав), 404 Not Found, 409 Conflict, 422 Unprocessable Entity, 429 Too Many Requests. 5xx — ошибки сервера: 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable. Важно: 401 vs 403 — 401 значит 'войдите', 403 — 'вошли, но прав нет'."
+  },
+  {
+    "id": "web_004",
+    "topic": "REST",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Что такое REST? Каковы его принципы?",
+    "answer": "REST (Representational State Transfer) — архитектурный стиль API. Принципы: 1) Клиент-сервер: разделение ответственности. 2) Stateless: каждый запрос самодостаточен, сервер не хранит состояние клиента. 3) Cacheable: ответы могут кэшироваться. 4) Uniform Interface: единый интерфейс (HTTP методы + URI-ресурсы). 5) Layered System: клиент не знает через сколько уровней работает. Ресурсы — существительные (не глаголы): GET /users, POST /users, GET /users/:id, PUT /users/:id, DELETE /users/:id. REST vs GraphQL: REST — множество endpoint'ов, GraphQL — один endpoint с декларативными запросами."
+  },
+  {
+    "id": "web_005",
+    "topic": "localStorage vs sessionStorage vs cookies",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Чем отличаются localStorage, sessionStorage и cookies?",
+    "answer": "localStorage: хранится до явного удаления, синхронный API, ~5-10MB, не передаётся на сервер автоматически, только строки. sessionStorage: та же область видимости и API что у localStorage, но очищается при закрытии вкладки/браузера. Cookies: автоматически отправляются с каждым HTTP-запросом (заголовок Cookie), expiry/session, httpOnly (недоступен JS — защита от XSS), secure (только HTTPS), sameSite (защита от CSRF), ~4KB. Применение: токены аутентификации — httpOnly cookies (безопаснее); пользовательские настройки — localStorage; временные данные формы — sessionStorage."
+  },
+  {
+    "id": "web_006",
+    "topic": "CORS",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое CORS? Как работает preflight-запрос?",
+    "answer": "CORS (Cross-Origin Resource Sharing) — механизм браузера, ограничивающий запросы к другому origin (схема + домен + порт). Same-Origin Policy: браузер блокирует cross-origin запросы по умолчанию. CORS-заголовки сервера: Access-Control-Allow-Origin, Access-Control-Allow-Methods, Access-Control-Allow-Headers, Access-Control-Allow-Credentials. Preflight (предварительный OPTIONS запрос): отправляется для 'сложных' запросов (не GET/HEAD/POST с простыми заголовками) перед основным. Сервер должен ответить разрешением. CORS — клиентская защита браузера: обходится при server-to-server запросах (Postman не ограничен CORS)."
+  },
+  {
+    "id": "web_007",
+    "topic": "Браузерный pipeline рендеринга",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Опишите pipeline рендеринга браузера: как HTML превращается в пиксели.",
+    "answer": "Этапы: 1) Parsing: HTML → DOM, CSS → CSSOM (параллельно). 2) Style: CSSOM применяется к DOM → Render Tree (только видимые элементы с computed styles). 3) Layout (Reflow): вычисление позиций и размеров каждого элемента в viewport. 4) Paint: растеризация слоёв — заполнение пикселей (цвет, фон, тени). 5) Compositing: слои объединяются GPU в финальный кадр. JS загрузка блокирует парсинг HTML (parser-blocking) — используйте defer/async. CSS блокирует рендеринг (render-blocking) — оптимизируйте Critical CSS."
+  },
+  {
+    "id": "web_008",
+    "topic": "HTTP/1.1 vs HTTP/2 vs HTTP/3",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чём ключевые отличия HTTP/1.1, HTTP/2 и HTTP/3?",
+    "answer": "HTTP/1.1: текстовый протокол, 1 запрос на соединение (keep-alive позволяет переиспользовать, но head-of-line blocking), нет сжатия заголовков. HTTP/2: бинарный, мультиплексирование (множество запросов в одном соединении), сжатие заголовков (HPACK), server push, приоритизация потоков. HTTP/3: поверх QUIC (UDP вместо TCP), устраняет TCP head-of-line blocking, быстрое восстановление соединения, 0-RTT. HTTP/2 делает domain sharding и спрайты менее нужными. HTTP/3 особенно полезен при нестабильном соединении (мобильные сети)."
+  },
+  {
+    "id": "web_009",
+    "topic": "WebSocket",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое WebSocket? Чем отличается от HTTP?",
+    "answer": "WebSocket — протокол двустороннего постоянного соединения между клиентом и сервером. Upgrade: начинается как HTTP request, переключается на WebSocket (Upgrade: websocket). Отличия от HTTP: 1) Дуплексный — сервер может отправлять данные без запроса клиента. 2) Постоянное соединение — нет overhead на установку каждый раз. 3) Низкая латентность. Применение: чаты, real-time уведомления, live-обновления (биржи, спорт), многопользовательские игры, коллаборативное редактирование. Альтернативы: SSE (Server-Sent Events) — однонаправленный поток от сервера; Long Polling — периодические HTTP запросы."
+  },
+  {
+    "id": "web_010",
+    "topic": "JWT аутентификация",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое JWT? Как работает аутентификация через токены?",
+    "answer": "JWT (JSON Web Token): строка из трёх Base64-encoded частей через точку: header.payload.signature. Header: алгоритм подписи. Payload: claims (user id, roles, exp). Signature: HMAC или RSA подпись (проверяет целостность). Важно: JWT не шифрован по умолчанию — не храните sensitive данные в payload. Refresh token паттерн: access token (короткий TTL ~15 мин) + refresh token (длинный, httpOnly cookie). При истечении access — обмениваем refresh на новый access. JWT vs Session: JWT stateless (не нужно хранилище на сервере), но нельзя 'отозвать' до истечения; Session — stateful, можно инвалидировать мгновенно."
+  },
+  {
+    "id": "web_011",
+    "topic": "XSS атаки",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое XSS? Какие типы бывают и как защититься?",
+    "answer": "XSS (Cross-Site Scripting) — инъекция вредоносного JS в страницу. Типы: 1) Stored (Persistent): скрипт сохранён на сервере (комментарий в БД). 2) Reflected: скрипт в URL-параметре, возвращается в ответе. 3) DOM-based: манипуляция DOM через location.hash, document.write. Защита: 1) Экранирование/sanitization вывода (dangerouslySetInnerHTML в React требует ручной санитизации через DOMPurify). 2) Content Security Policy (CSP) — запрещает inline scripts. 3) httpOnly cookies — JS не читает токены. 4) React по умолчанию экранирует JSX-значения. Никогда не вставляйте неэкранированный пользовательский ввод в HTML."
+  },
+  {
+    "id": "web_012",
+    "topic": "CSRF атаки",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое CSRF? Как защититься?",
+    "answer": "CSRF (Cross-Site Request Forgery) — вредоносный сайт заставляет браузер пользователя отправить запрос к другому сайту с его cookies. Пример: <img src='https://bank.com/transfer?to=attacker&amount=1000'> — браузер автоматически шлёт cookies банка. Защита: 1) SameSite=Strict/Lax cookie attribute — браузер не отправляет cookie в cross-site запросах. 2) CSRF token: сервер выдаёт непредсказуемый токен, клиент отправляет его в заголовке (X-CSRF-Token) — вредоносный сайт не может прочитать его из другого origin. 3) Double Submit Cookie pattern. Современно: SameSite=Lax по умолчанию в браузерах значительно снижает риск."
+  },
+  {
+    "id": "web_013",
+    "topic": "Content Security Policy",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое Content Security Policy (CSP)? Как настроить?",
+    "answer": "CSP — HTTP заголовок (Content-Security-Policy), контролирующий откуда браузер может загружать ресурсы. Директивы: default-src 'self' — только с того же origin; script-src 'self' cdn.example.com — скрипты только отсюда; img-src *; style-src 'self' 'unsafe-inline'; connect-src — AJAX/fetch запросы. 'none' — запрещает всё; 'self' — только текущий origin; 'unsafe-inline' и 'unsafe-eval' — ослабляют защиту от XSS. nonce-{random}: <script nonce='abc'> разрешён если nonce совпадает с CSP заголовком. CSPReport-Only для тестирования без блокировки. Мощный инструмент против XSS при правильной настройке."
+  },
+  {
+    "id": "web_014",
+    "topic": "Service Workers и PWA",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое Service Worker? Как используется для PWA?",
+    "answer": "Service Worker — скрипт, работающий в фоне в отдельном потоке, независимо от страницы. Не имеет доступа к DOM. Возможности: перехват fetch-запросов (Cache API — стратегии кэширования), Push Notifications, Background Sync. Жизненный цикл: install → activate → fetch. Стратегии кэширования: Cache First (оффлайн-контент), Network First (свежие данные), Stale-While-Revalidate (быстрый ответ из кэша + фоновое обновление). PWA: Progressive Web App использует SW для оффлайн-работы, возможности 'Добавить на экран' через Web App Manifest. Workbox (Google) упрощает написание SW."
+  },
+  {
+    "id": "web_015",
+    "topic": "Web Workers",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое Web Workers? Чем отличаются от Service Workers?",
+    "answer": "Web Worker — скрипт в отдельном потоке, не блокирующий основной поток. Не имеет доступа к DOM. Общение через postMessage/onmessage. Применение: тяжёлые вычисления (криптография, обработка данных, парсинг), image processing, WebAssembly-задачи. Service Worker vs Web Worker: SW — прокси для сетевых запросов, кэширование, push, работает когда страница закрыта; Web Worker — для вычислений, привязан к вкладке. SharedArrayBuffer + Atomics (Cross-Origin Isolated) позволяет разделять память между потоками без копирования через postMessage."
+  },
+  {
+    "id": "web_016",
+    "topic": "IndexedDB",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое IndexedDB? Когда его использовать вместо localStorage?",
+    "answer": "IndexedDB — встроенная браузерная база данных: транзакционная, объектная (JSON), поддерживает индексы и запросы, асинхронная (не блокирует UI), хранит бинарные данные (Blob, ArrayBuffer). Лимиты: десятки GB (зависит от браузера и свободного места). Когда использовать: большие объёмы данных, оффлайн-приложения, кэш данных, хранение файлов (фото, PDF). localStorage: синхронный, ~5MB, только строки — для небольших настроек. Библиотеки поверх IndexedDB: idb (Promises), Dexie.js (удобный query builder), localForage (унифицированный API с fallback на localStorage)."
+  },
+  {
+    "id": "web_017",
+    "topic": "HTTP кэширование",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Как работает HTTP кэширование? Объясните Cache-Control, ETag, Last-Modified.",
+    "answer": "Cache-Control: max-age=3600 — кэшировать 3600 секунд; no-cache — всегда валидировать с сервером; no-store — не кэшировать вообще; public — кэшировать в CDN; private — только в браузере; immutable — никогда не перепроверять (для хэшированных файлов). Условные запросы: ETag (хэш ресурса) + If-None-Match: если совпадают → 304 Not Modified без тела. Last-Modified + If-Modified-Since: то же по времени изменения. Стратегия для SPA: HTML — no-cache (всегда проверять), JS/CSS/images с хэшем в имени — max-age=31536000, immutable (никогда не изменятся пока есть хэш)."
+  },
+  {
+    "id": "web_018",
+    "topic": "OAuth 2.0 / OpenID Connect",
+    "category": "web_basics",
+    "minLevel": 4,
+    "question": "Как работают OAuth 2.0 и OpenID Connect? В чём разница?",
+    "answer": "OAuth 2.0 — протокол авторизации (делегирования доступа): 'Приложение X может читать мои посты в ВК'. Не про аутентификацию. Flows: Authorization Code + PKCE (для публичных клиентов — SPA, мобильные), Client Credentials (M2M), Device Flow. OpenID Connect (OIDC) — надстройка над OAuth 2.0 для аутентификации: добавляет ID Token (JWT с данными о пользователе), UserInfo endpoint, стандартные scopes (openid, profile, email). OAuth access token — для API; OIDC ID token — для верификации личности пользователя. PKCE (Proof Key for Code Exchange) — обязателен для SPA вместо client_secret."
+  },
+  {
+    "id": "web_019",
+    "topic": "DNS и TCP/IP основы",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Опишите что происходит при вводе URL в браузер до получения страницы.",
+    "answer": "1) DNS lookup: браузер ищет IP для домена (кэш браузера → кэш ОС → DNS resolver провайдера → рекурсивный запрос к DNS-серверам). 2) TCP connection: 3-way handshake (SYN → SYN-ACK → ACK). 3) TLS handshake (для HTTPS): согласование шифра, обмен сертификатами (~1-2 RTT). 4) HTTP request: браузер отправляет GET запрос. 5) Server processing: сервер обрабатывает, формирует ответ. 6) HTTP response: HTML-документ. 7) Parsing и рендеринг: браузер парсит HTML, загружает CSS/JS/images, рендерит страницу. DNS prefetch, preconnect — оптимизации для ускорения этого процесса."
+  },
+  {
+    "id": "web_020",
+    "topic": "WebAssembly",
+    "category": "web_basics",
+    "minLevel": 4,
+    "question": "Что такое WebAssembly (WASM)? В каких случаях применяется на фронтенде?",
+    "answer": "WebAssembly — бинарный формат инструкций для виртуальной машины в браузере. Компилируется из C/C++, Rust, Go и других. Характеристики: выполняется близко к нативной скорости, не замена JavaScript (оба могут работать вместе), безопасная изолированная среда. Применение на фронтенде: 1) Ресурсоёмкие вычисления (видеокодеки, аудиопроцессинг, криптография). 2) Портирование нативных библиотек в браузер (FFmpeg.wasm, SQLite via sql.js). 3) Figma, AutoCAD Web, Google Earth используют WASM для производительности. 4) Blazor (C# в браузере). JS интеграция: import('./module.wasm') или Emscripten-generated JS bindings."
+  },
+  {
+    "id": "web_021",
+    "topic": "Безопасность: HSTS и SRI",
+    "category": "web_basics",
+    "minLevel": 4,
+    "question": "Что такое HSTS и Subresource Integrity (SRI)?",
+    "answer": "HSTS (HTTP Strict Transport Security): сервер инструктирует браузер всегда использовать HTTPS: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload. После первого визита браузер автоматически переключает HTTP→HTTPS. HSTS Preload: список доменов вшитый в браузеры — первый запрос всегда HTTPS без HTTP-редиректа (защита от SSL stripping). SRI (Subresource Integrity): защита от подмены CDN-ресурсов: <script src='cdn.../lib.js' integrity='sha384-...' crossorigin='anonymous'>. Браузер проверяет хэш после загрузки — если не совпадает, ресурс блокируется. Важно при использовании сторонних CDN."
+  },
+  {
+    "id": "web_022",
+    "topic": "GraphQL vs REST",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Чем GraphQL отличается от REST? Когда стоит выбирать GraphQL?",
+    "answer": "REST: множество endpoint'ов, структура ответа фиксирована сервером, часто over-fetching (лишние поля) или under-fetching (N+1 запросов). GraphQL: один endpoint, клиент запрашивает именно нужные поля, строго типизированная схема, интроспекция, subscriptions (real-time). Преимущества GraphQL: гибкость для сложных данных, меньше запросов (можно получить связанные данные в одном запросе), отличный для BFF (Backend for Frontend) и разных клиентов (web + mobile). Недостатки: сложнее кэшировать (POST запросы), N+1 на сервере (DataLoader), overhead для простых CRUD. Применение в BigTech RU: Авито использует GraphQL для web-клиента."
+  },
+  {
+    "id": "web_023",
+    "topic": "Browser Event Loop vs Node.js Event Loop",
+    "category": "web_basics",
+    "minLevel": 4,
+    "question": "Чем Event Loop в браузере отличается от Node.js Event Loop?",
+    "answer": "Браузерный Event Loop: Microtask Queue (Promise.then, queueMicrotask) + Macrotask Queue (setTimeout, I/O) + отдельная очередь для rendering задач. Rendering (requestAnimationFrame) происходит между macrotask'ами — примерно 60 раз/с. Node.js Event Loop: libuv-based, 6 фаз: timers (setTimeout/setInterval) → pending callbacks → idle/prepare → poll (I/O) → check (setImmediate) → close callbacks. setImmediate() vs setTimeout(fn, 0): в Node.js setImmediate всегда выполняется после I/O фазы. process.nextTick() — как микрозадача в браузере: выполняется перед следующей фазой Event Loop."
+  },
+  {
+    "id": "web_024",
+    "topic": "Производительность сети",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое preload, prefetch и preconnect? Когда их использовать?",
+    "answer": "<link rel='preload'>: загружать ресурс с высоким приоритетом немедленно (LCP-изображение, критичный шрифт). Используется для ресурсов нужных на текущей странице. <link rel='prefetch'>: загружать с низким приоритетом в фоне для следующей страницы. <link rel='preconnect'>: заранее установить TCP+TLS соединение с origin (например CDN) — экономит ~100-500ms на первом запросе к этому origin. <link rel='dns-prefetch'>: только DNS lookup, более легковесный чем preconnect. Пример: preconnect к fonts.googleapis.com перед загрузкой Google Fonts. modulepreload для ES-модулей."
+  },
+  {
+    "id": "web_025",
+    "topic": "PerformanceObserver API",
+    "category": "web_basics",
+    "minLevel": 4,
+    "question": "Как измерять производительность веб-страницы программно?",
+    "answer": "Performance API: performance.mark('start'); performance.measure('task', 'start'); performance.getEntriesByType('measure'). PerformanceObserver: новая подписочная модель для получения метрик асинхронно. Метрики Web Vitals: new PerformanceObserver((list) => { for (const entry of list.getEntries()) { console.log(entry.name, entry.startTime); } }).observe({ type: 'largest-contentful-paint', buffered: true }). Types: 'paint' (FP, FCP), 'largest-contentful-paint' (LCP), 'layout-shift' (CLS), 'first-input' (FID/INP), 'longtask', 'navigation', 'resource'. Библиотека web-vitals от Google упрощает сбор Core Web Vitals."
+  },
+  {
+    "id": "web_026",
+    "topic": "HTTPS vs payload-level encryption: когда недостаточно TLS",
+    "category": "web_basics",
+    "minLevel": 4,
+    "question": "HTTPS уже шифрует трафик — зачем добавлять дополнительное шифрование на уровне payload в мобильном приложении?",
+    "answer": "HTTPS защищает канал передачи, но не защищает от: 1) Man-in-the-middle через корневой сертификат: на корпоративных устройствах/эмуляторах устанавливается свой root CA и HTTPS-трафик расшифровывается (Charles Proxy, mitmproxy, Burp Suite). 2) Certificate pinning bypass: Frida, Objection позволяют обойти pinning на рутованных устройствах. 3) Реверс-инжиниринг APK/IPA: можно извлечь логику и URL. Payload-level encryption (двойное шифрование): дополнительный уровень — данные зашифрованы ещё до HTTPS, ключи привязаны к device identity и ротируются. Даже при расшифровке HTTPS-канала злоумышленник видит только зашифрованный payload. Применение: банки, медицинские данные, DRM. Реализация: AES-256 для данных + ECDH/RSA для обмена ключами + rotation при каждой сессии."
+  },
+  {
+    "id": "web_027",
+    "topic": "TanStack Query vs RTK Query vs SWR",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Сравните TanStack Query, RTK Query и SWR. Когда использовать каждый?",
+    "answer": "TanStack Query (React Query): независимая библиотека, богатый API — staleTime (как долго данные свежие), gcTime/cacheTime (как долго хранить в памяти), refetchOnMount/WindowFocus, optimistic updates, infinite queries, prefetching, DevTools. Стандарт де-факто для server state management. Работает вне React (Vue, Svelte). RTK Query: встроен в Redux Toolkit, кэш через теги (providesTags/invalidatesTags), автоматическая инвалидация, тесная интеграция с Redux store и DevTools. Выбирайте если уже на Redux. SWR (Vercel): минималистичный, stale-while-revalidate из коробки, меньший bundle, отличная интеграция с Next.js. Apollo Client: для GraphQL — нормализованный кэш по типам и ID. Главное правило: server state (данные от API) — TanStack Query/SWR/RTK Query; client state (UI) — useState/Zustand. Не нужен Redux для хранения API-ответов."
+  },
+  {
+    "id": "web_028",
+    "topic": "State manager vs localStorage vs Cookie: что куда хранить",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что хранить в state manager (Redux/Zustand/MobX), что в localStorage/AsyncStorage, что в cookies, а что в IndexedDB?",
+    "answer": "State manager (в памяти): UI state (открытые модалки, активные табы), кэш данных от API (с React Query лучше), временные состояния форм. Очищается при перезагрузке. localStorage/AsyncStorage: пользовательские настройки (тема, язык), feature flags, персистентный state (с persist middleware), non-sensitive данные сессии. Синхронный (web) / асинхронный (RN), только строки (~5MB). Cookies: токены аутентификации (httpOnly — недоступны JS), данные нужные серверу при каждом запросе, CSRF-токены. 4KB лимит. sessionStorage: временные данные текущей вкладки (очищаются при закрытии). IndexedDB: большие объёмы данных (файлы, оффлайн-кэш), структурированные данные требующие запросов, PWA/offline-first. Правило для токенов: httpOnly cookie безопаснее localStorage (защита от XSS). Правило для sensitive данных на мобайле: Keychain (iOS) / Keystore (Android) через react-native-keychain, не AsyncStorage."
+  },
+  {
+    "id": "web_029",
+    "topic": "Debouncing",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Поиск отрабатывает не сразу, а только после того, как пользователь перестал вводить текст (например, через 300 мс). Как называется этот прием?",
+    "answer": "Это называется **Debouncing** (Дебаунсинг).\n\n**Суть:** Функция не будет выполняться, пока не пройдет определенное время с момента последнего вызова. Если новые вызовы происходят чаще, таймер сбрасывается.\n\n**Применение:** Оптимизация дорогих операций (поиск, отправка форм, ресайз окна), чтобы избежать лишних вызовов API или перерисовок при быстром вводе данных пользователем."
+  },
+  {
+    "id": "web_030",
+    "topic": "Infinite Scroll и Intersection Observer",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как работает Infinite Scroll? На чем основано определение положения экрана, чтобы понять, что пользователь доскроллил до конца?",
+    "answer": "Используются два основных подхода:\n\n1.  **Intersection Observer API (Современный стандарт):**\n    Создается невидимый элемент (или используется сам контейнер) внизу списка. `IntersectionObserver` отслеживает, когда этот элемент пересекается с viewport. Как только он появляется (или достигает определенного порога), запускается функция загрузки следующих данных.\n    *   Плюсы: Производительность, не требует вычислений скролла.\n\n2.  **Scroll Event Listeners (Устаревший/Дорогой):**\n    Слушатель события `scroll`. Проверка условий: `scrollTop + clientHeight >= scrollHeight`.\n    *   Минусы: Требует дебаунсинга, может вызывать тяжелые перерисовки, если не оптимизирован.\n\n**Рекомендация:** Всегда использовать `IntersectionObserver`."
+  },
+  {
+    "id": "web_031",
+    "topic": "Локальное хранение данных в браузере",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Если вы хотите хранить данные локально в браузере, какие механизмы вы можете использовать?",
+    "answer": "Основные механизмы клиентского хранилища:\n\n1.  **LocalStorage:**\n    *   Хранит строки (key-value).\n    *   Данные сохраняются навсегда, пока пользователь не очистит их или не удалит сайт.\n    *   Синхронный доступ (блокирует поток).\n    *   Ограничение объема (~5-10 МБ).\n\n2.  **SessionStorage:**\n    *   Аналогичен LocalStorage, но данные удаляются при закрытии вкладки/окна.\n    *   Полезно для временных сессий.\n\n3.  **IndexedDB:**\n    *   NoSQL база данных в браузере.\n    *   Подходит для хранения больших объемов структурированных данных.\n    *   Асинхронный API (или промисы в современных реализациях).\n    *   Поддержка транзакций и индексов.\n\n4.  **Cookies:**\n    *   Отправляются с каждым HTTP-запросом.\n    *   Ограничение размера (~4 КБ).\n    *   Используется в основном для сессий и аутентификации, не для больших данных."
+  },
+  {
+    "id": "web_032",
+    "topic": "BroadcastChannel API",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как передать сообщение между двумя вкладками (tab) одного браузера?",
+    "answer": "**BroadcastChannel API.**\n\n**Как работает:**\nСоздает канал с указанным именем. Все окна, вкладки или iframe, подписанные на этот канал, получают сообщения.\n\n```javascript\nconst bc = new BroadcastChannel('my_channel');\nbc.postMessage({ data: 'hello' });\nbc.onmessage = (event) => console.log(event.data);\n```\n\n**Преимущества:**\n*   Простой API.\n*   Работает между вкладками одного источника (origin).\n\n**Альтернативы:**\n*   **SharedWorker:** Общий воркер для нескольких вкладок.\n*   **localStorage events:** Изменение localStorage в одной вкладке вызывает событие `storage` в других вкладках (синхронное, но работает как простой канал сообщений).\n*   **Service Workers:** Для более сложной маршрутизации между вкладками."
+  },
+  {
+    "id": "web_033",
+    "topic": "Реализация Real-time (WebSockets, SSE, Long Polling)",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как поддерживать обратную связь в реальном времени с сервером (получать команды от сервера)?",
+    "answer": "Основные технологии:\n\n1.  **WebSockets:**\n    *   Полнодуплексный канал связи поверх TCP.\n    *   Сервер может отправлять данные клиенту в любой момент без запроса.\n    *   Идеально для чатов, игр, обновлений в реальном времени.\n\n2.  **Server-Sent Events (SSE):**\n    *   Однонаправленная связь от сервера к клиенту.\n    *   Работает поверх HTTP (проще в настройке, чем WebSockets, работает через обычные порты 80/443).\n    *   Автоматическое переподключение.\n    *   Подходит для ленты новостей, уведомлений.\n\n3.  **Long Polling:**\n    *   Клиент делает запрос, сервер держит соединение открытым до появления данных.\n    *   Как только данные есть, сервер отвечает, и клиент сразу делает новый запрос.\n    *   Имитирует real-time, но с накладными расходами на HTTP-заголовки и соединения.\n\n**Выбор:** WebSockets для интерактивности, SSE для простых уведомлений, если WebSocket сложен в инфраструктуре."
+  },
+  {
+    "id": "web_034",
+    "topic": "Аутентификация: Cookies vs Storage",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Какую технологию лучше использовать для авторизации? Что хранить: куки или хранилище (localStorage/sessionStorage)?",
+    "answer": "Рекомендуемый подход: **HttpOnly Cookies** для токенов (или JWT).\n\n**Почему Cookies (HttpOnly):**\n*   **Безопасность:** `HttpOnly` флаг предотвращает доступ к кукам через JavaScript, защищая от XSS (Cross-Site Scripting) атак, которые крадут токены.\n*   **CSRF:** Требуют защиты от CSRF (например, через SameSite атрибут или CSRF-токены), но современные браузеры (SameSite=Lax/Strict) помогают.\n*   **Автоматическая отправка:** Куки отправляются с каждым запросом автоматически.\n\n**Почему не localStorage:**\n*   **Уязвимость XSS:** Если на сайте есть XSS-уязвимость, злоумышленник может легко прочитать токен из `localStorage` и использовать его.\n\n**Компромисс (Access Token + Refresh Token):**\n*   **Access Token:** Можно хранить в памяти (JS variable) или в `Memory Storage`, чтобы не попадать в DOM. Короткое время жизни.\n*   **Refresh Token:** Хранить в `HttpOnly` куке. Используется для получения нового Access Token без повторного ввода пароля.\n\n**Вывод:** Для безопасности `HttpOnly` куки предпочтительнее для чувствительных данных (refresh tokens). Access tokens часто хранят в памяти."
+  },
+  {
+    "id": "web_035",
+    "topic": "HTTP Security Headers (CSP, HttpOnly)",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Какие базовые меры безопасности на фронтенде вы знаете? Как работают заголовки HttpOnly, Secure и Content Security Policy (CSP)?",
+    "answer": "Безопасность фронтенда критична для защиты от XSS и других атак.\n1. **HttpOnly Cookie**: Флаг, запрещающий доступ к cookie через JavaScript (`document.cookie`). Защищает от кражи сессий через XSS.\n2. **Secure Cookie**: Флаг, разрешающий передачу cookie только по HTTPS. Защищает от перехвата данных в сети.\n3. **Content Security Policy (CSP)**: HTTP-заголовок, который определяет источники, из которых браузер разрешает загружать ресурсы (скрипты, стили, изображения, фреймы). Например, `script-src 'self' https://trusted.com` запрещает выполнение инлайн-скриптов и скриптов с недоверенных доменов, эффективно mitigating XSS атаки.\n4. **X-Frame-Options / Frame-ancestors**: Защита от кликджекинга (запрет встраивания сайта в iframe).\n5. **CORS**: Настройка заголовков на бэкенде (Access-Control-Allow-Origin) для разрешения кросс-доменных запросов."
+  },
+  {
+    "id": "web_036",
+    "topic": "CORS Mechanism and Bypass",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое CORS? Как фронтенд-разработчик может обойти CORS-ошибки при локальной разработке?",
+    "answer": "CORS (Cross-Origin Resource Sharing) — механизм безопасности браузера, запрещающий AJAX-запросы к домену, отличному от того, откуда был загружен скрипт (Same-Origin Policy).\n**Обход на этапе разработки:**\n1. **Proxy в Dev-сервере**: Настройка прокси в Vite/Webpack (например, `proxy: '/api'`), который перенаправляет запросы на бэкенд, имитируя тот же origin.\n2. **Browser Extensions**: Плагины вроде 'Allow CORS' (только для тестов, не для продакшена).\n3. **CORS на Бэкенде**: Правильная настройка заголовков `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods` и т.д. на стороне сервера — это единственное правильное решение для продакшена."
+  },
+  {
+    "id": "web_037",
+    "topic": "HTTP/2 Features",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чем основные преимущества HTTP/2 перед HTTP/1.1?",
+    "answer": "HTTP/2 решает проблемы производительности HTTP/1.1:\n1. **Multiplexing**: Несколько запросов/ответов могут передаваться одновременно по одному TCP-соединению. Это устраняет проблему Head-of-Line blocking на уровне приложения (хотя появилась на уровне TCP).\n2. **Binary Protocol**: Данные передаются в бинарном формате, а не текстовом, что делает парсинг быстрее и надежнее.\n3. **Header Compression (HPACK)**: Сжатие заголовков HTTP, что уменьшает объем передаваемых данных, особенно при частых запросах.\n4. **Server Push**: Сервер может отправлять ресурсы клиенту до того, как клиент их запросит (хотя на практике используется редко из-за сложности кэширования).\n5. **Prioritization**: Клиент может указывать приоритет ресурсов."
+  },
+  {
+    "id": "web_038",
+    "topic": "Browser Rendering Pipeline",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Опишите процесс рендеринга страницы браузером (Painting, Layout, Composition).",
+    "answer": "Пайплайн рендеринга:\n1. **HTML Parsing**: Создание DOM-дерева.\n2. **CSS Parsing**: Создание CSSOM-дерева.\n3. **Render Tree**: Объединение DOM и CSSOM. Скрываются элементы с `display: none`.\n4. **Layout (Reflow)**: Вычисление координат и размеров каждого элемента (ширина, высота, позиция).\n5. **Painting**: Заполнение пикселей на экране (границы, цвета, тени).\n6. **Compositing**: Группировка слоев (layers) и отправка их в GPU для отображения. Анимации свойств, влияющих только на композицию (например, `transform`, `opacity`), не вызывают Layout/Paint, что делает их производительными."
+  },
+  {
+    "id": "web_039",
+    "topic": "Event Loop: Microtasks vs Macrotasks",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как работает Event Loop в браузере? В каком порядке выполняются синхронный код, микрозадачи и макрозадачи?",
+    "answer": "Event Loop — это механизм обработки асинхронных операций в JavaScript.\n\n**Порядок выполнения**:\n1. **Call Stack**: Выполняется весь синхронный код.\n2. **Microtask Queue**: После выполнения синхронного кода и перед следующим макрозадачей, Event Loop очищает очередь микрозадач. Сюда входят: `Promise.then/catch/finally`, `MutationObserver`, `queueMicrotask`. Все микрозадачи выполняются до опустошения очереди.\n3. **Macrotask Queue**: После очистки микрозадач выполняется одна макрозадача. Сюда входят: `setTimeout`, `setInterval`, `setImmediate`, I/O, UI рендеринг.\n4. **Render**: Браузер может выполнить перерисовку UI после выполнения макрозадачи.\n\n**Пример**:\n```javascript\nconsole.log('1'); // Sync\nsetTimeout(() => console.log('2'), 0); // Macrotask\nPromise.resolve().then(() => console.log('3')); // Microtask\nconsole.log('4'); // Sync\n// Output: 1, 4, 3, 2\n```"
+  },
+  {
+    "id": "web_040",
+    "topic": "Browser Rendering Pipeline: Parse, Layout, Paint",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Опишите этапы, через которые проходит браузер при загрузке и отрисовке HTML-страницы.",
+    "answer": "1. **Parsing HTML**: Браузер парсит HTML и строит DOM Tree. 2. **Parsing CSS**: Парсит CSS и строит CSSOM Tree. 3. **Render Tree**: Объединяет DOM и CSSOM, исключая элементы, не подлежащие отрисовке (например, `display: none`). 4. **Layout (Reflow)**: Вычисляет геометрию элементов (ширину, высоту, позицию) на экране. 5. **Paint**: Заполняет пиксели (границы, цвета, тени). 6. **Composite**: Объединяет слои (layers) и отправляет их на видеокарту для отрисовки. Проблемы производительности часто возникают на этапах Layout и Paint. Для оптимизации используют `transform` и `opacity` (анимации на GPU, Composition), избегают изменения свойств, вызывающих Reflow (width, height, margin)."
+  },
+  {
+    "id": "web_041",
+    "topic": "CORS: Mechanism and Local Workaround",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое CORS? Как обойти CORS ошибки при локальной разработке?",
+    "answer": "CORS (Cross-Origin Resource Sharing) — механизм безопасности браузера, запрещающий кросс-доменные запросы (например, с `localhost:3000` на `localhost:5000`) без явного разрешения сервера. Сервер должен отправлять заголовки: `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, `Access-Control-Allow-Headers`. **Локальный обход**: Настройка проксирования в инструментах разработки (например, `proxy` в `package.json` для Create React App, `devServer.proxy` в Vite/Webpack). Запросы от фронтенда идут на локальный порт, который перенаправляет их на бэкэнд. CORS заголовки при этом не нужны, так как запросы исходят с одного origin."
+  },
+  {
+    "id": "web_042",
+    "topic": "Environment Variables and Security",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как передавать переменные окружения (API ключи, URL) из этапа сборки в интерфейс? Как обеспечивается безопасность?",
+    "answer": "Переменные окружения подставляются на этапе сборки. В React/Vite используются файлы `.env` (`.env.local` для локалки). Переменные должны начинаться с префикса (например, `REACT_APP_` или `VITE_`), чтобы быть доступными в коде через `process.env.VAR_NAME`. **Безопасность**: Никогда не храните секретные ключи (API keys, JWT tokens) в клиентском коде, если они доступны для просмотра в Network tab. Для локальной разработки можно использовать прокси. Для продакшена критичные данные должны храниться на бэкенде или передаваться через безопасные механизмы (HTTP-only cookies, backend proxy). Если переменные нужны для конфигурации (URL API), их можно выносить в отдельный файл, который не попадает в git (`.gitignore`), или подставлять через CI/CD пайплайн (например, через Docker-переменные или конфиги сервера)."
+  },
+  {
+    "id": "web_043",
+    "topic": "127.0.0.1 and Localhost",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Что такое 127.0.0.1? Как связаны IP-адрес и доменное имя localhost?",
+    "answer": "127.0.0.1 — это IP-адрес петли (loopback address). Он всегда указывает на локальный компьютер (localhost). Трафик, отправленный на этот адрес, не выходит в сеть, а возвращается обратно в стек сетевого протокола самого устройства. `localhost` — это доменное имя, которое по умолчанию резолвится (через `/etc/hosts` или DNS) в IP-адрес 127.0.0.1 (для IPv4) или ::1 (для IPv6). Это позволяет обращаться к локальному серверу по имени, а не по числам."
+  },
+  {
+    "id": "web_044",
+    "topic": "Browser Rendering Pipeline",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что делает браузер, когда пользователь вводит URL и нажимает Enter? Опишите процесс до отрисовки.",
+    "answer": "1. Парсинг URL (протокол, домен, путь). 2. DNS-резолвинг: поиск IP-адреса домена (кэш браузера -> кэш ОС -> hosts -> DNS-сервер). 3. Установление TCP-соединения (three-way handshake). 4. TLS-рукопожатие (если HTTPS) для шифрования. 5. Отправка HTTP-запроса. 6. Получение HTML-ответа. 7. Парсинг HTML и построение DOM-дерева. 8. Парсинг CSS и построение CSSOM-дерева. 9. Построение Render Tree (объединение DOM и CSSOM, исключение скрытых элементов). 10. Layout (рефлоу): расчет координат и размеров каждого элемента. 11. Paint (отрисовка): заполнение пикселей на слоях. 12. Composite (композиция): объединение слоев и отправка на видеокарту."
+  },
+  {
+    "id": "web_045",
+    "topic": "CORS Mechanism",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Как работает CORS (Cross-Origin Resource Sharing)? Что делает фронтенд, что делает бэкенд?",
+    "answer": "CORS — механизм безопасности браузера, запрещающий запросы к ресурсам с другого origin (домен/порт/протокол), если сервер не разрешил это явно. Механизм: 1. Браузер определяет, что запрос перекрестный (cross-origin). 2. Для небезопасных методов (не GET/HEAD с простыми заголовками) браузер отправляет `OPTIONS` запрос (preflight) на сервер. 3. Бэкенд в ответе на `OPTIONS` (или основной запрос) должен вернуть заголовки: `Access-Control-Allow-Origin` (разрешенный origin), `Access-Control-Allow-Methods`, `Access-Control-Allow-Headers`. 4. Если заголовки корректны, браузер разрешает основной запрос. Если нет — блокирует и выдает ошибку CORS. Бэкенд должен корректно конфигурировать эти заголовки."
+  },
+  {
+    "id": "web_046",
+    "topic": "HTTP HEAD Method",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что делает HTTP-метод HEAD? Зачем он нужен?",
+    "answer": "Метод `HEAD` идентичен `GET`, но сервер возвращает только заголовки ответа, без тела (body). Используется для: 1. Проверки наличия ресурса (если статус 200, ресурс существует). 2. Получения метаданных (размер файла, Last-Modified, ETag) без загрузки самого контента, что экономит трафик и время. 3. Валидации кэша. 4. Пинга сервера."
+  },
+  {
+    "id": "web_047",
+    "topic": "Безопасность хранения токенов",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "В чем разница между хранением токенов в Cookies и localStorage с точки зрения безопасности?",
+    "answer": "**localStorage:**\n- **Доступ:** Доступен через JavaScript (`window.localStorage`).\n- **Риски:** Уязвим перед XSS (Cross-Site Scripting). Если злоумышленник внедрит скрипт, он может прочитать токен и отправить его на свой сервер.\n- **HTTP Only:** Нет. Токен всегда доступен клиенту.\n\n**Cookies (HttpOnly):**\n- **Доступ:** Не доступен через JavaScript (если установлен флаг `HttpOnly`).\n- **Риски:** Защищен от XSS. Злоумышленник не может прочитать токен через скрипт.\n- **CSRF:** Уязвим перед CSRF (Cross-Site Request Forgery), если не настроены правильные заголовки (`SameSite`, `CSRF tokens`).\n- **Автоматическая отправка:** Браузер автоматически отправляет куки при каждом запросе к домену.\n\n**Рекомендация:**\n- Для критических токенов использовать `HttpOnly` cookies для защиты от XSS.\n- Настроить `SameSite=Strict` или `Lax` для защиты от CSRF.\n- Использовать HTTPS только (`Secure` flag)."
+  },
+  {
+    "id": "web_048",
+    "topic": "OAuth 2.0 и авторизация",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Какой протокол используется для авторизации через сторонние сервисы (Google, GitHub)? Что такое Redirect URL?",
+    "answer": "**OAuth 2.0** — это стандарт авторизации, позволяющий приложениям получать ограниченный доступ к учетным записям пользователей.\n\n**Процесс:**\n1. Пользователь нажимает 'Войти через Google'.\n2. Приложение перенаправляет пользователя на сервер авторизации Google с параметрами (client_id, redirect_uri, scope).\n3. Пользователь авторизуется в Google.\n4. Google перенаправляет пользователя обратно в приложение по `redirect_uri` с кодом авторизации (`code`).\n5. Приложение обменивает `code` на `access_token` на сервере бэкенда (Backend-to-Backend).\n\n**Redirect URL:**\n- Это URL, куда сервер авторизации перенаправляет пользователя после успешной авторизации.\n- Должен быть предзаписан в настройках приложения (whitelist).\n- Содержит код авторизации в query params (например, `?code=ABC123`).\n\n**Важно:**\n- Обмен кода на токен должен происходить на бэкенде, чтобы не раскрывать client_secret на клиенте.\n- `redirect_uri` должен быть валидным и безопасным."
+  },
+  {
+    "id": "web_049",
+    "topic": "Asynchronicity vs Parallelism vs Concurrency",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чем разница между асинхронностью, параллелизмом и многопоточностью?",
+    "answer": "1. **Асинхронность (Asynchronicity):** Способ выполнения кода, который не блокирует основной поток выполнения. В JavaScript это реализуется через Event Loop, где длительные операции (I/O, таймеры) выносятся в веб-воркеры или очередь событий, а управление возвращается UI. Приложение остается отзывчивым.\n2. **Параллелизм (Parallelism):** Одновременное выполнение нескольких задач на разных ядрах процессора. JavaScript в браузере однопоточный, поэтому нативный параллелизм невозможен без Web Workers.\n3. **Многопоточность (Multithreading):** Архитектура, позволяющая программе иметь несколько потоков выполнения. В отличие от JS, Java или C++ используют многопоточность нативно.\n\nКлючевое отличие: Асинхронность — это про порядок событий и отзывчивость (один поток), параллелизм — про одновременность вычислений (много потоков/ядер)."
+  },
+  {
+    "id": "web_050",
+    "topic": "WebSockets vs Server-Sent Events (SSE) vs Long Polling",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "В чем разница между WebSockets, SSE и Long Polling? Почему SSE стало возможным благодаря HTTP/2?",
+    "answer": "**Long Polling:** Клиент отправляет запрос, сервер держит соединение открытым до появления данных. Недостатки: высокая нагрузка, ограничение на количество соединений на домен (обычно 6), заголовки запроса/ответа тратят трафик.\n\n**WebSockets:** Полнодуплексный протокол поверх TCP. Позволяет серверу и клиенту отправлять данные в любом направлении. Более гибкий, но сложнее в реализации (нужна поддержка на сервере, обработка переподключений).\n\n**SSE (Server-Sent Events):** Однонаправленная связь (сервер -> клиент). Использует HTTP. Проще в реализации, чем WebSockets, поддерживает автопереподключение. Формат данных — текст (обычно JSON).\n\n**Влияние HTTP/2:**\nHTTP/2 ввел **мультиплексирование**. В HTTP/1.1 одно долгое соединение (Long Polling) блокировало загрузку других ресурсов (картинок, скриптов) для этого домена. HTTP/2 позволяет множеству потоков данных идти через одно TCP-соединение параллельно. Это сделало SSE и потоковую передачу данных более эффективными, так как они не блокируют остальные ресурсы страницы так сильно, как в HTTP/1.1."
+  },
+  {
+    "id": "web_051",
+    "topic": "Error Monitoring and Zero Bug Policy",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как используются инструменты мониторинга ошибок (например, Sentry)? Что такое 'Zero Bug Policy'?",
+    "answer": "**Sentry (и аналоги):**\nИнструмент для сбора ошибок с реальных устройств пользователей. Помогает:\n1. Выявлять баги, которые не воспроизводятся локально (кроссбраузерность, старые ОС).\n2. Анализировать стектрейс и контекст (state, props, network) в момент ошибки.\n3. Приоритизировать фиксы по частоте и влиянию на бизнес.\n\n**Zero Bug Policy (ZBP):**\nПрактика, при которой команда обязуется устранять все выявленные ошибки в течение короткого времени (например, одного спринта или 2 недель). Гарантирует, что ошибки не накапливаются и не деградируют качество продукта. Не гарантирует отсутствие ошибок вообще, но гарантирует их оперативное исправление."
+  },
+  {
+    "id": "web_052",
+    "topic": "HTTP Protocol Definition and Purpose",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Что такое протокол HTTP и для каких целей он необходим?",
+    "answer": "HTTP (HyperText Transfer Protocol) — это протокол прикладного уровня, предназначенный для передачи гипертекстовых документов (HTML), но также широко используемый для передачи произвольных данных (JSON, XML и др.). Он работает поверх TCP/IP и является протоколом запрос-ответ (client-server). По умолчанию он является однонаправленным: клиент инициирует запрос, сервер отвечает. В современных реализациях (HTTP/2, HTTP/3) поддерживается двунаправленная коммуникация через механизмы вроде Server Push или WebSockets (которые используют HTTP handshake для перехода). Основные цели: стандартизация обмена данными в вебе, обеспечение безопасности (через HTTPS), кеширование и семантическое описание операций (методы GET, POST и т.д.)."
+  },
+  {
+    "id": "web_053",
+    "topic": "HTTP Request Structure",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Из каких элементов состоит HTTP запрос?",
+    "answer": "HTTP запрос состоит из трех основных частей:\n1. **Start Line (Стартовая строка):** Содержит метод запроса (GET, POST, PUT...), URI-путь (resource path) и версию протокола (например, HTTP/1.1).\n2. **Headers (Заголовки):** Пары ключ-значение, содержащие метаданные запроса (Content-Type, Authorization, User-Agent, Accept и т.д.).\n3. **Body (Тело):** Опциональная часть, содержащая данные payload (например, JSON или FormData). Присутствует не во всех методах (например, GET обычно не имеет тела, хотя спецификация позволяет, но это не рекомендуется)."
+  },
+  {
+    "id": "web_054",
+    "topic": "HTTP GET with Body",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Можно ли в GET запрос положить body? Как это обрабатывается?",
+    "answer": "Технически спецификация HTTP/1.1 (RFC 7231) не запрещает наличие тела в GET запросе, но рекомендует игнорировать его. На практике:\n- Многие браузеры и прокси-серверы могут отбрасывать тело GET запроса или вести себя непредсказуемо.\n- Кэширующие серверы могут проигнорировать GET с телом, так как GET считается безопасным и идемпотентным запросом без побочных эффектов.\n- Серверы могут либо игнорировать тело, либо выдавать ошибку 400 Bad Request, если ожидают только query parameters.\n- В HTTP/2 и HTTP/3 тело в GET запросе допустимо, но использование GET для отправки данных нарушает семантику REST. Для передачи данных следует использовать POST или PUT."
+  },
+  {
+    "id": "web_055",
+    "topic": "CORS Policy and Mechanism",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое CORS (Cross-Origin Resource Sharing) и как он регулируется?",
+    "answer": "CORS — это механизм безопасности браузера, который ограничивает межсайтовые запросы (cross-origin requests). 'Origin' определяется схемой, доменом и портом. Если фронтенд на `example.com` делает запрос к `api.example.net`, браузер проверяет наличие специальных заголовков в ответе сервера:\n- `Access-Control-Allow-Origin`: указывает, какие источники разрешены (можно указать конкретный домен или `*`).\n- `Access-Control-Allow-Methods`: перечисляет разрешенные HTTP-методы (GET, POST, OPTIONS и т.д.).\n- `Access-Control-Allow-Headers`: разрешает отправку определенных заголовков (например, Content-Type: application/json).\n- `Access-Control-Allow-Credentials`: разрешает передачу cookies и авторизационных данных.\nБез этих заголовков браузер заблокирует ответ на клиенте."
+  },
+  {
+    "id": "web_056",
+    "topic": "HTTP OPTIONS Method and Preflight",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Для чего нужен метод OPTIONS? Что такое Preflight запрос?",
+    "answer": "Метод OPTIONS используется для получения информации о возможностях сервера для конкретного ресурса. В контексте CORS он используется для выполнения **Preflight запроса**.\n\nPreflight отправляется браузером автоматически перед 'непростым' запросом (например, POST с Content-Type: application/json или с кастомными заголовками). Этот запрос содержит заголовки `Origin`, `Access-Control-Request-Method` и `Access-Control-Request-Headers`. Сервер отвечает заголовками, разрешающими или запрещающими дальнейшую коммуникацию. Если сервер не поддерживает CORS, он вернет ошибку или не ответит на preflight, и браузер заблокирует основной запрос. Для 'простых' запросов (GET, POST с стандартным Content-Type) preflight не отправляется."
+  },
+  {
+    "id": "web_057",
+    "topic": "Simple vs Complex CORS Requests",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что считается 'простым' запросом в контексте CORS?",
+    "answer": "Простой запрос (Simple Request) — это запрос, который не требует предварительного (preflight) OPTIONS запроса. Он должен соответствовать всем следующим условиям:\n1. **Метод:** GET, HEAD или POST.\n2. **Заголовки:** Только допустимые заголовки (CORS-safelisted): Accept, Accept-Language, Content-Language, Content-Type (только значения: application/x-www-form-urlencoded, multipart/form-data, text/plain), DNT, User-Agent.\n3. **XMLHttpRequestUpload:** Не должен иметь никаких зарегистрированных обработчиков событий.\n4. **Content-Type:** Если он есть, он должен быть одним из перечисленных выше.\nЕсли хотя бы одно условие нарушено, браузер отправляет preflight запрос."
+  },
+  {
+    "id": "web_058",
+    "topic": "HTTP/1.1 vs HTTP/2 Differences",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Какие основные отличия между HTTP/1.1 и HTTP/2?",
+    "answer": "Основные отличия HTTP/2 от HTTP/1.1:\n1. **Бинарный протокол:** HTTP/2 бинарный, а не текстовый, что делает парсинг быстрее и менее подверженным ошибкам.\n2. **Мультиплексирование:** В HTTP/1.1 для каждого запроса требовалось отдельное TCP соединение (или использование pipelining, который имел проблемы с head-of-line blocking). HTTP/2 позволяет передавать несколько запросов и ответов поверх одного TCP соединения одновременно без задержек.\n3. **Сжатие заголовков:** Используется HPACK для сжатия заголовков, уменьшая объем передаваемых данных.\n4. **Server Push:** Сервер может отправлять ресурсы клиенту, даже если клиент их еще не запрашивал (например, CSS/JS для страницы).\n5. **Приоритизация потоков:** Клиент может указывать приоритетность потоков (streams), помогая браузеру загружать важные ресурсы быстрее.\n6. **Head-of-Line Blocking:** В HTTP/1.1 блокировка одного пакета тормозила все последующие в соединении. В HTTP/2 это решено через мультиплексирование (хотя на уровне TCP может возникать своя блокировка, решаемая через HTTP/3/QUIC)."
+  },
+  {
+    "id": "web_059",
+    "topic": "WebSockets vs HTTP",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое WebSocket и чем он отличается от HTTP?",
+    "answer": "WebSocket — это протокол связи, обеспечивающий полнодуплексный (двунаправленный) канал связи поверх одного TCP соединения. \n\nОтличия от HTTP:\n1. **Направление:** HTTP — однонаправленный (client -> server -> response). WebSocket позволяет клиенту и серверу отправлять данные независимо друг от друга в любой момент.\n2. **Жизненный цикл соединения:** HTTP устанавливает соединение для каждого запроса (или использует keep-alive, но все равно по запросу). WebSocket устанавливает соединение один раз (через HTTP handshake) и держит его открытым.\n3. **Накладные расходы:** После установления соединения WebSocket имеет минимальные заголовки, что снижает расход трафика и задержки по сравнению с частыми HTTP запросами.\n4. **Протокол:** WebSocket имеет свой собственный протокол (ws:// или wss://), в то время как HTTP работает поверх TCP напрямую."
+  },
+  {
+    "id": "web_060",
+    "topic": "WebSocket Handshake",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое handshake в контексте WebSocket?",
+    "answer": "Handshake — это процесс инициализации соединения WebSocket, который начинается как обычный HTTP запрос. \n1. Клиент отправляет HTTP GET запрос с заголовком `Upgrade: websocket` и `Connection: Upgrade`.\n2. Клиент также отправляет заголовок `Sec-WebSocket-Key`.\n3. Сервер проверяет ключ, вычисляет ответ с помощью алгоритма SHA-1 и Base64, и возвращает его в заголовке `Sec-WebSocket-Accept`.\n4. Сервер отвечает статусом `101 Switching Protocols`.\nПосле успешного handshake соединение переходит в режим WebSocket, и HTTP заголовки больше не используются для передачи данных."
+  },
+  {
+    "id": "web_061",
+    "topic": "SSE vs WebSockets",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чем различия между Server-Sent Events (SSE) и WebSockets?",
+    "answer": "1. **Направление:** SSE — одностороннее (только сервер -> клиент). WebSocket — двунаправленное.\n2. **Протокол:** SSE работает поверх HTTP (обычно POST или GET с заголовком `Transfer-Encoding: chunked`). WebSocket использует свой собственный протокол после handshake.\n3. **Реализация:** SSE проще в реализации (не требует специальных серверных библиотек, работает через обычный HTTP). WebSocket требует поддержки на обоих концах.\n4. **Формат данных:** SSE передает данные в текстовом формате (event-stream). WebSocket может передавать бинарные данные.\n5. **Автопереподключение:** SSE имеет встроенный механизм автопереподключения. В WebSocket его нужно реализовывать вручную.\n6. **Использование:** SSE подходит для потоковой передачи данных от сервера (новости, уведомления). WebSocket — для чатов, онлайн-игр, двусторонней коммуникации."
+  },
+  {
+    "id": "web_062",
+    "topic": "Semantic HTML Purpose",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Для чего необходима семантическая вёрстка?",
+    "answer": "Семантическая вёрстка (использование тегов `<article>`, `<section>`, `<nav>`, `<header>` и т.д. по их назначению) необходима для:\n1. **SEO:** Поисковые роботы лучше понимают структуру и содержание страницы, что улучшает ранжирование.\n2. **Accessibility (Доступность):** Скринридеры и другие вспомогательные технологии используют семантику для навигации и озвучивания контента пользователям с ограниченными возможностями.\n3. **Поддержка кода:** Код становится более читаемым и понятным для других разработчиков.\n4. **Мобильная оптимизация:** Некоторые браузеры и устройства могут адаптировать отображение на основе семантики."
+  },
+  {
+    "id": "web_063",
+    "topic": "HTML <article> Tag",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Для чего используется тег <article> и как его правильно применять?",
+    "answer": "Тег `<article>` представляет собой самостоятельный, независимый фрагмент документа, который может быть распределен или повторно использован отдельно от остальной части страницы. Примеры: запись в блоге, пост в соцсети, комментарий, новостная статья, продукт в каталоге.\n\nПравила применения:\n- Должен иметь смысл сам по себе.\n- Может быть вложен в `<article>` (например, комментарии к статье внутри статьи), но каждый уровень должен представлять собой независимый контекст.\n- Не следует использовать для простых контейнеров стилей (для этого есть `<div>`)."
+  },
+  {
+    "id": "web_064",
+    "topic": "HTML <section> vs <article>",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чем заключается различие между тегами <article> и <section>?",
+    "answer": "- **`<article>`**: Представляет собой автономный контент, который имеет смысл вне контекста страницы (можно вырезать и опубликовать отдельно). Примеры: посты, комментарии, новости.\n- **`<section>`**: Представляет собой тематическую группировку контента, обычно с заголовком. Он не обязательно должен быть автономным. Примеры: раздел 'О нас', раздел 'Контакты', навигационные блоки.\n\nРазличие: Если контент может жить своей жизнью отдельно — это `<article>`. Если он является частью более крупной структуры страницы и имеет смысловую связь с другими частями — это `<section>`."
+  },
+  {
+    "id": "web_065",
+    "topic": "HTML <main> Tag",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Для чего нужен тег <main> и как его правильно применять?",
+    "answer": "Тег `<main>` определяет основное содержимое документа. Он должен содержать уникальный контент страницы, не включая навигацию, футер, сайдбары и т.д.\n\nПравила:\n- На странице должен быть только один `<main>`.\n- Он не должен быть потомком `<article>`, `<aside>`, `<footer>`, `<header>` или `<nav>`.\n- Контент внутри `<main>` должен быть видимым (не скрываться через `display: none` или `aria-hidden`, если это не модальное окно, которое блокирует основной контент).\n- Скринридеры могут использовать этот тег для быстрого перехода к основному контенту."
+  },
+  {
+    "id": "web_066",
+    "topic": "HTML img alt Attribute",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Как правильно использовать атрибут alt для изображения и для чего он необходим?",
+    "answer": "Атрибут `alt` предоставляет альтернативный текст для изображения.\n\nНазначение:\n1. **Доступность:** Скринридеры озвучивают этот текст для незрячих пользователей.\n2. **Fallback:** Если изображение не загрузилось (ошибка сети, неверный путь), отображается текст `alt`.\n3. **SEO:** Поисковые системы используют его для индексации содержимого изображения.\n\nПравила:\n- Должен быть информативным и описывать суть изображения.\n- Если изображение декоративное (не несет смысловой нагрузки), используйте пустой атрибут `alt=\"\"`, чтобы скринридеры его игнорировали.\n- Не дублируйте текст, уже присутствующий рядом с изображением."
+  },
+  {
+    "id": "web_067",
+    "topic": "HTML role Attribute",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое атрибут role и как он применяется?",
+    "answer": "Атрибут `role` (из набора ARIA - Accessible Rich Internet Applications) указывает скринридерам и другим вспомогательным технологиям, какова функция элемента, если его семантика HTML недостаточна.\n\nПримеры:\n- `<div role=\"button\">` сообщает, что div ведет себя как кнопка.\n- `<div role=\"alert\">` сообщает, что содержимое является важным уведомлением.\n\nВажно: Сначала следует использовать семантические HTML-теги (`<button>`, `<nav>`, `<main>`). `role` используется только тогда, когда семантика HTML не покрывает кейс (например, кастомные компоненты на `<div>` или `<span>`)."
+  },
+  {
+    "id": "web_068",
+    "topic": "HTML <aside> Tag",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Что такое тег <aside> и когда его следует использовать?",
+    "answer": "Тег `<aside>` определяет контент, косвенно связанный с окружающим контентом. Он часто используется для боковых панелей (sidebars), рекламных блоков, ссылок на связанные статьи, определений терминов.\n\nИспользование:\n- Если содержимое можно удалить без потери смысла основной статьи — это `<aside>`.\n- Может использоваться внутри `<article>` для цитат или пояснений, относящихся к статье.\n- Не следует использовать для общей навигации или футера (для этого есть `<nav>` и `<footer>`)."
+  },
+  {
+    "id": "web_069",
+    "topic": "Web Accessibility Definition",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что означает термин Accessibility (a11y) в контексте веба?",
+    "answer": "Accessibility (доступность) — это практика создания веб-сайтов и приложений, которые могут использоваться всеми людьми, включая людей с ограниченными возможностями (зрения, слуха, моторики, когнитивных функций).\n\nКлючевые принципы (WCAG):\n1. **Воспринимаемость:** Контент должен быть представлен так, чтобы пользователи могли его воспринять (альтернативные тексты, субтитры, контрастность).\n2. **Управляемость:** Пользователи должны иметь возможность управлять элементами (клавиатурная навигация, время на выполнение действий).\n3. **Понимаемость:** Информация и управление интерфейсом должны быть понятными.\n4. **Надежность:** Контент должен быть совместим с текущими и будущими вспомогательными технологиями.\n\nТехническая реализация включает ARIA атрибуты, семантический HTML, правильную структуру заголовков и фокус-менеджмент."
+  },
+  {
+    "id": "web_070",
+    "topic": "Screen Readers Functionality",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое скринридер и какие функции он выполняет помимо озвучки?",
+    "answer": "Скринридер — это программное обеспечение, которое преобразует текст и интерфейс в речь (или шрифт Брайля). Помимо озвучки, он:\n1. **Навигация:** Позволяет перемещаться по странице по заголовкам, ссылкам, формам, landmark-ролям.\n2. **Виртуальная курсорная сетка:** Предоставляет доступ к элементам DOM через навигацию клавишами.\n3. **Чтение кода/источника:** Может читать HTML-код для отладки доступности.\n4. **Управление фокусом:** Сообщает о смене фокуса на интерактивных элементах.\n5. **Шрифт Брайля:** Выводит информацию на дисплеи Брайля для слепых пользователей.\n6. **Голосовые команды:** Некоторые скринридеры поддерживают голосовое управление интерфейсом."
+  },
+  {
+    "id": "web_071",
+    "topic": "Hiding Content from Screen Readers",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как скрыть содержимое от скринридера, но оставить его видимым в интерфейсе?",
+    "answer": "Для скрытия от скринридеров, но сохранения видимости:\n1. **`aria-hidden=\"true\"`**: Скрывает элемент и его потомков от скринридеров. Визуально элемент остается видимым. Используйте осторожно, чтобы не скрыть важную информацию.\n2. **`aria-label` или `aria-labelledby`**: Можно использовать для предоставления скрытого текста, который будет прочитан, но визуально не отображен (если combined с визуальным скрытием).\n\nВажно: Не используйте `display: none` или `visibility: hidden` для этой цели, так как они скрывают элемент и от скринридеров, и визуально. Если нужно скрыть визуально, но оставить доступным для скринридеров, используйте классы типа `.sr-only` (position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0);)."
+  },
+  {
+    "id": "web_072",
+    "topic": "Schema.org Microdata",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое микроразметка Schema.org и как она влияет на SEO?",
+    "answer": "Schema.org — это совместный проект поисковых систем (Google, Bing, Yahoo, Yandex) по созданию стандарта структурированных данных.\n\n**Микроразметка**:\n- Добавление атрибутов (JSON-LD, Microdata, RDFa) в HTML для описания контента.\n- Примеры: `Article`, `Product`, `Review`, `Event`, `Person`.\n\n**Влияние на SEO**:\n1. **Rich Snippets**: Поиск может отображать расширенные результаты (рейтинги, цены, даты событий) прямо в выдаче.\n2. **Лучшее понимание контента**: Поисковые роботы точнее индексируют содержание.\n3. **Voice Search & Knowledge Graph**: Улучшает работу голосовых помощников и интеллектуальных карточек.\n\n**Рекомендация**: Использовать JSON-LD формат, так как он не влияет на визуальное отображение HTML и проще в поддержке."
+  },
+  {
+    "id": "web_073",
+    "topic": "Robots.txt and Sitemap",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как используются robots.txt и sitemap.xml для управления индексацией?",
+    "answer": "1. **robots.txt**:\n   - Текстовый файл в корне сайта.\n   - Дает инструкции роботам (User-agent), какие страницы можно/нельзя индексировать (`Disallow`, `Allow`).\n   - **Не является средством безопасности**: Роботы могут игнорировать его. Не скрывает конфиденциальные данные.\n   - Помогает управлять краулингом (экономить бюджет краулинга).\n\n2. **sitemap.xml**:\n   - XML-файл, содержащий список URL-адресов сайта.\n   - Сообщает поисковикам о структуре сайта, важности страниц и частоте обновления.\n   - Ускоряет индексацию новых страниц.\n   - Не гарантирует индексацию, но помогает роботам найти контент.\n\n**Взаимодействие**: robots.txt может блокировать доступ к sitemap.xml, если не указать путь правильно. sitemap.xml указывает, что стоит индексировать, robots.txt — что запрещено."
+  },
+  {
+    "id": "web_074",
+    "topic": "Server-Side Rendering (SSR) Benefits",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Какие две основные задачи выполняет Server-Side Rendering (SSR)?",
+    "answer": "1. **SEO (Search Engine Optimization)**:\n   - Поисковые роботы получают полностью отрендеренный HTML, что упрощает индексацию контента, особенно для динамических приложений.\n   - Не требуется выполнение JavaScript для понимания структуры страницы.\n\n2. **Performance (Fast First Contentful Paint)**:\n   - Пользователь видит контент быстрее, так как сервер отправляет готовую страницу, а не пустой HTML с загрузкой JS-бандла.\n   - Улучшает метрики Core Web Vitals (FCP, LCP).\n   - Снижает нагрузку на клиентские устройства (старые телефоны).\n\n**Недостатки**: Увеличенная нагрузка на сервер, более сложная архитектура, задержка серверного рендеринга."
+  },
+  {
+    "id": "web_075",
+    "topic": "Hydration vs Rehydration",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое гидратация и регидратация в контексте SSR приложений?",
+    "answer": "1. **Гидратация (Hydration)**:\n   - Процесс, при котором на клиенте загружается JavaScript-бандл.\n   - React (или другой фреймворк) связывает (attaches) обработчики событий и интерактивность с уже существующим серверным HTML.\n   - Не перерисовывает DOM, а делает его интерактивным.\n   - Если структура не совпадает, возникает ошибка гидратации.\n\n2. **Регидратация (Rehydration)**:\n   - Повторная гидратация, обычно при навигации внутри SPA (Single Page Application) на SSR-фреймворке.\n   - Когда пользователь переходит на новую страницу, новый HTML может быть получен от сервера, и снова происходит процесс гидратации.\n   - Или, в некоторых архитектурах, сохранение состояния предыдущей гидратации и обновление его новыми данными.\n\n**Важно**: Гидратация должна быть детерминированной, чтобы клиентский HTML совпадал с серверным."
+  },
+  {
+    "id": "web_076",
+    "topic": "SSR vs ISR",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "В чём различия в работе SSR (Server-Side Rendering) и ISR (Incremental Static Regeneration)?",
+    "answer": "1. **SSR (Server-Side Rendering)**:\n   - Страница генерируется на сервере **при каждом запросе**.\n   - Всегда актуальные данные.\n   - Высокая нагрузка на сервер.\n   - Задержка ответа зависит от скорости сервера и базы данных.\n\n2. **ISR (Incremental Static Regeneration)**:\n   - Страница генерируется статически и кэшируется на CDN.\n   - При запросе отдается кэшированная версия (быстро).\n   - В фоне (или при запросе) происходит пересборка страницы по расписанию или триггеру.\n   - Обновление данных происходит с задержкой (stale-while-revalidate).\n   - Низкая нагрузка на сервер, высокая масштабируемость.\n\n**Выбор**: SSR для real-time данных (биржа, новости). ISR для контента, который редко меняется, но должен быть свежим (блоги, каталоги)."
+  },
+  {
+    "id": "web_077",
+    "topic": "Browser Storage Differences",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "В чем принципиальное отличие между `localStorage`, `sessionStorage` и `cookies`?",
+    "answer": "1. **Хранение и доступ**:\n   - `localStorage`: Данные сохраняются бессрочно, пока пользователь не очистит хранилище или скрипт явно не удалит данные. Доступно для всех вкладок одного домена.\n   - `sessionStorage`: Данные сохраняются только в течение сессии (пока открыта вкладка/браузер). Очищается при закрытии вкладки.\n   - `Cookies`: Данные отправляются на сервер с каждым HTTP-запросом (если не установлен флаг `HttpOnly` или `Secure` с ограничениями). Имеют ограничение по размеру (~4КБ) и время жизни (можно установить `Expires` или `Max-Age`).\n2. **Размер**:\n   - `localStorage` / `sessionStorage`: Обычно ~5-10 МБ.\n   - `Cookies`: ~4 КБ.\n3. **Безопасность и производительность**:\n   - `Cookies` увеличивают трафик. `localStorage` и `sessionStorage` не отправляются на сервер автоматически, что делает их более производительными для клиентских данных.\n4. **Удаление**: `Cookies` можно удалить, установив дату истечения в прошлом. `localStorage/sessionStorage` удаляются методом `.removeItem()` или очисткой браузера."
+  },
+  {
+    "id": "web_078",
+    "topic": "Cookie Flags",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое флаги `Secure`, `HttpOnly` и `SameSite` у cookies? Зачем они нужны?",
+    "answer": "1. **`Secure`**: Указывает браузеру отправлять cookie только по защищенному каналу (HTTPS). Защищает от перехвата данных при использовании незащищенного HTTP.\n2. **`HttpOnly`**: Запрещает доступ к cookie из JavaScript (через `document.cookie`). Защищает от XSS-атак, так как злоумышленник не сможет прочесть или модифицировать токен сессии через скрипт.\n3. **`SameSite`**: Контролирует, когда cookie отправляются с кросс-доменными запросами (CSRF-защита).\n   - `Strict`: Cookie не отправляется ни при каких кросс-доменных запросах.\n   - `Lax`: Cookie отправляется при GET-запросах, инициированных пользователем (переход по ссылке), но не при POST или других запросах.\n   - `None`: Cookie отправляется всегда (требует флага `Secure`)."
+  },
+  {
+    "id": "web_079",
+    "topic": "Authorization Implementation",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как обычно реализуется авторизация с использованием Access и Refresh токенов? Как обрабатывается истечение срока действия Access токена?",
+    "answer": "1. **Хранение**: Access Token часто хранится в памяти (переменная) или `sessionStorage` для безопасности. Refresh Token хранится в `localStorage` или `HttpOnly` cookie.\n2. **Запрос**: Access Token отправляется в заголовке `Authorization: Bearer <token>`.\n3. **Обработка 401 Unauthorized**:\n   - Интерцептор (например, Axios interceptor) перехватывает ответ с кодом 401.\n   - Приложение проверяет, не происходит ли уже повторный запрос на обновление токена (чтобы избежать дублирования).\n   - Если нет, отправляется запрос на endpoint обновления токена (`/refresh`) с использованием Refresh Token.\n   - Если обновление успешно: новые токены сохраняются, и оригинальный запрос повторяется с новым Access Token.\n   - Если обновление не удалось: пользователь разлогинивается (редирект на login).\n4. **Pre-emptive Refresh**: В некоторых архитектурах токен обновляется заранее, за несколько минут до истечения, чтобы избежать задержек при запросах."
+  },
+  {
+    "id": "web_080",
+    "topic": "Deleting Cookies",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Как программно удалить cookie с фронтенда?",
+    "answer": "Чтобы удалить cookie, нужно установить её с той же именем, путем (path) и доменом (domain), но с датой истечения (`Expires` или `Max-Age`) в прошлом.\n\nПример:\n```javascript\ndocument.cookie = \"cookieName=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;\";\n```\n\nВажно: Если cookie была установлена с путем `/admin`, то для её удаления путь также должен быть `/admin`. Если путь не указан, браузер использует текущий путь, что может не совпасть с оригинальным путем установки, и cookie не удалится."
+  },
+  {
+    "id": "web_081",
+    "topic": "jQuery-like Library Implementation",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как реализовать мини-версию jQuery (библиотеку с выбором элементов и цепочкой методов)?",
+    "answer": "1. **Конструктор/Функция**: Создать функцию `$`, которая принимает селектор.\n2. **Прототип**: Определить методы (например, `html`, `css`, `on`) на прототипе `$`.\n3. **Возврат `this`**: Каждый метод должен возвращать экземпляр `$` (`return this`), чтобы обеспечить цепочечный вызов (chaining).\n4. **Хранение элементов**: Внутри экземпляра хранить массив найденных DOM-элементов (например, `this.elements`).\n5. **Итерация**: Методы, изменяющие элементы (как `css`), должны итерироваться по `this.elements` и применять изменения.\n6. **Безопасность**: При вставке HTML через `innerHTML` необходимо использовать санитизацию для предотвращения XSS-атак (очистка тегов `<script>` и обработчиков событий).\n\n**Пример структуры**:\n```javascript\nfunction $(selector) {\n  this.elements = document.querySelectorAll(selector);\n}\n\n$.prototype.html = function(html) {\n  this.elements.forEach(el => el.innerHTML = html);\n  return this;\n};\n\n$.prototype.css = function(prop, val) {\n  this.elements.forEach(el => el.style[prop] = val);\n  return this;\n};\n\n// Использование\n$('.box').css('color', 'red').html('Hello');\n```"
+  },
+  {
+    "id": "web_082",
+    "topic": "Microfrontends and Vite Module Federation",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Приходилось ли вам работать с микрофронтендами в рамках Vue? Если да, то с какими инструментами?",
+    "answer": "Да, работа с микрофронтендами (Micro-frontends) — это архитектурный подход, при котором фронтенд-приложение разбивается на несколько независимых частей, которые могут разрабатываться, тестироваться и деплоиться отдельно. В экосистеме Vue одним из популярных инструментов для реализации этого является Vite Plugin Federation (на базе Webpack Module Federation). Он позволяет экспортировать компоненты из одного приложения (host) и импортировать их в другое (remote), обеспечивая разделение бандлов и независимый релиз. Это полезно для больших команд, работающих над разными частями продукта, но добавляет сложность в управлении зависимостями, версиями библиотек и общим состоянием."
+  },
+  {
+    "id": "web_083",
+    "topic": "Race Conditions in Async Requests",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое гонка запросов (Race Condition) при поиске? Как с ней бороться без AbortController?",
+    "answer": "Гонка запросов возникает, когда быстрые запросы, отправленные позже, возвращаются раньше медленных запросов, отправленных ранее. Это приводит к отображению устаревших данных. Пример: пользователь быстро вводит 'A', затем 'AB'. Запрос 'A' вернется позже 'AB', и если обновить состояние результатом 'A', интерфейс откатится. Решение 1 (стандартное): AbortController — позволяет отменить предыдущий запрос перед отправкой следующего. Решение 2 (без AbortController): Использовать идентификатор запроса (например, timestamp или счетчик). При получении ответа проверять, совпадает ли его ID с текущим активным запросом. Если нет — игнорировать ответ. Это предотвращает обновление UI старыми данными."
+  },
+  {
+    "id": "web_084",
+    "topic": "Event Phases in JavaScript",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Какие фазы прохождения события (Event Phases) существуют в JavaScript?",
+    "answer": "Событие проходит три фазы: 1. Фаза погружения (Capturing Phase): Событие идет от корня документа (window/document) вниз к цели события. Можно перехватить здесь, передав `true` как третий аргумент в `addEventListener`. 2. Фаза цели (Target Phase): Событие достигает элемента, на котором произошло. 3. Фаза всплытия (Bubbling Phase): Событие всплывает от цели обратно к корню. Большинство обработчиков срабатывают на этой фазе (по умолчанию `false`). Метод `stopPropagation()` останавливает дальнейшее распространение события."
+  },
+  {
+    "id": "web_085",
+    "topic": "Event Target vs CurrentTarget",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чем разница между event.target и event.currentTarget?",
+    "answer": "event.target — это элемент, на котором непосредственно произошло событие (источник события). event.currentTarget — это элемент, к которому прикреплен обработчик событий (listener). При всплытии (bubbling) event.target остается неизменным (указывает на исходный элемент), а event.currentTarget меняется, указывая на текущий элемент в цепочке обработки. Это полезно для делегирования событий, когда один обработчик висит на родителе, но нужно знать, какой дочерний элемент был нажат."
+  },
+  {
+    "id": "web_086",
+    "topic": "Server-Sent Events (SSE) Implementation",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Как вы реализовывали работу с Server-Sent Events на фронтенде? Как решались вопросы авторизации и реконнекта?",
+    "answer": "Для работы с SSE используется нативный API `EventSource`. Он устанавливает HTTP-соединение, которое остается открытым, позволяя серверу отправлять данные в формате `text/event-stream`.\n\n1. **Авторизация**: Стандартный `EventSource` имеет ограничения на передачу заголовков (headers). Для передачи токенов авторизации обычно используют кастомные библиотеки или прокси-серверы, либо передают токен в query parameters (что менее безопасно, но работает с нативным API). В корпоративной среде часто пишут обертки над `EventSource` или используют WebSocket, если нужна полная двунаправленная связь и гибкость заголовков.\n2. **Реконнект**: Браузер автоматически пытается переподключиться при обрыве соединения с экспоненциальной задержкой. Однако при переключении вкладок или потере сети поведение может быть нестабильным. Надежная реализация требует обработки событий `onerror`, явной проверки статуса соединения и, при необходимости, ручной реализации механизма повторных попыток с логикой backoff.\n3. **Парсинг**: Данные приходят как текстовые строки, разделенные `\\n\\n`. Необходимо парсить их, извлекая тип события (если используется) и данные."
+  },
+  {
+    "id": "web_087",
+    "topic": "HTTP Status Codes",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Чем отличается HTTP код 201 от 200? Чем отличается 401 от 403?",
+    "answer": "200 OK: Запрос успешно выполнен, ответ содержит данные. 201 Created: Ресурс успешно создан (обычно в ответ на POST). 401 Unauthorized: Аутентификация необходима и не прошла успешно (пользователь не вошел в систему). 403 Forbidden: Аутентификация прошла успешно, но у пользователя нет прав доступа к этому ресурсу."
+  },
+  {
+    "id": "web_088",
+    "topic": "Long-Running Requests Handling",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Какие есть варианты реализации получения результата долгого запроса с фронтенда?",
+    "answer": "1. Polling (опрос): фронтенд периодически отправляет запросы (например, каждые 5 сек), пока сервер не вернет готовый результат. Просто, но создает нагрузку. 2. Long Polling: клиент отправляет запрос, сервер держит соединение открытым до появления данных или таймаута. 3. WebSocket: двусторонний канал связи, сервер сам пушит данные клиенту. 4. Server-Sent Events (SSE): односторонняя передача данных от сервера к клиенту через HTTP. 5. WebRTC (для peer-to-peer)."
+  },
+  {
+    "id": "web_089",
+    "topic": "HTTP/1 vs HTTP/2",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чем разница между HTTP/1 и HTTP/2?",
+    "answer": "HTTP/2 вводит ключевые улучшения: 1. Multiplexing: множество запросов/ответов могут передаваться параллельно по одному TCP-соединению, устраняя проблему Head-of-Line blocking. 2. Binary framing: данные передаются в бинарном формате (быстрее парсятся, чем текстовый HTTP/1). 3. Header Compression (HPACK): сжатие заголовков, уменьшение трафика. 4. Server Push: сервер может отправлять ресурсы, которые клиенту могут понадобиться, до того, как он их запросит. HTTP/1 требует отдельного TCP-соединения для каждого параллельного запроса (или использует коннекшн пулинг)."
+  },
+  {
+    "id": "web_090",
+    "topic": "Idempotent Operations",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое идемпотентные и неидемпотентные операции? Является ли DELETE идемпотентным?",
+    "answer": "Идемпотентная операция — та, которую можно выполнять многократно, и результат будет таким же, как после первого выполнения. GET, PUT, DELETE — идемпотентны. POST — неидемпотентно (каждый вызов создает новый ресурс). DELETE идемпотентен: удаление ресурса по ID первый раз возвращает 200/204, последующие удаления того же ID возвращают 404 (или 204 в зависимости от реализации), но состояние ресурса (отсутствие) не меняется. Важно использовать идемпотентные методы для повторных запросов при сбоях сети."
+  },
+  {
+    "id": "web_091",
+    "topic": "Frontend Security (CORS, CSP, Cookies)",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Как обезопасить фронтенд-приложение, упакованное в Docker, и его взаимодействие с бэкендом?",
+    "answer": "Меры безопасности: 1. CORS (Cross-Origin Resource Sharing): настроить на бэкенде строгие правила доступа (allowed origins, methods). 2. CSP (Content Security Policy): заголовок, запрещающий выполнение инлайн-скриптов и загрузку ресурсов с недоверенных доменов (защита от XSS). 3. Cookies: использовать флаги `HttpOnly` (защита от JS-доступа), `Secure` (только HTTPS), `SameSite` (защита от CSRF). 4. HTTPS: обязательное использование TLS для шифрования трафика. 5. Санитизация ввода: защита от XSS на уровне фронтенда (не использовать innerHTML с пользовательским вводом, использовать DOMPurify). 6. Безопасность Docker: минимизация образов, запуск от non-root пользователя."
+  },
+  {
+    "id": "web_092",
+    "topic": "Client-side Storage",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "Какие есть способы сохранить данные на клиенте? В чем отличие localStorage от sessionStorage?",
+    "answer": "Способы: Cookies, localStorage, sessionStorage, IndexedDB, Web Storage API. localStorage: данные сохраняются без срока истечения, доступны на всех вкладках/окнах до ручного удаления. sessionStorage: данные хранятся только во время сессии вкладки (пока вкладка открыта), удаляются при закрытии вкладки, недоступны между вкладками (даже одного сайта)."
+  },
+  {
+    "id": "web_093",
+    "topic": "Async vs Defer Scripts",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чем разница между async и defer загрузкой скриптов?",
+    "answer": "defer: скрипт загружается параллельно с парсингом HTML, но выполняется ПОСЛЕ полного построения DOM, в порядке появления в коде. async: скрипт загружается параллельно, но выполняется НЕМЕДЛЕННО, как только загрузка завершится, прерывая парсинг HTML. Порядок выполнения async-скриптов не гарантирован. Для большинства приложений лучше использовать `defer`."
+  },
+  {
+    "id": "web_094",
+    "topic": "Cross-window Communication",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как пообщаться с соседним окном или вкладкой? Что такое BroadcastChannel и SharedWorker?",
+    "answer": "1. iframe + postMessage: классический способ для вложенных окон. 2. BroadcastChannel API: позволяет общаться между вкладками одного origin. Отправленные сообщения получают все подписанные вкладки. 3. SharedWorker: общий воркер, доступный для всех вкладок одного origin, может хранить состояние. 4. LocalStorage events: изменение localStorage в одной вкладке вызывает событие `storage` в других вкладках того же origin."
+  },
+  {
+    "id": "web_095",
+    "topic": "Accessibility (a11y)",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое Accessibility (a11y)? Что нужно делать для обеспечения доступности?",
+    "answer": "Accessibility — обеспечение равного доступа к веб-контенту для людей с ограниченными возможностями. Меры: 1. Семантический HTML (использовать `<button>`, `<nav>`, `<header>` и т.д.). 2. ARIA-атрибуты (aria-label, aria-live) для скринридеров. 3. Доступность с клавиатуры (фокус, tabindex). 4. Контрастность цветов и текст. 5. Альтернативный текст для изображений (alt). 6. Поддержка увеличения шрифта и темных тем. 7. Тестирование с помощью скринридеров и инструментов (Lighthouse, axe)."
+  },
+  {
+    "id": "web_096",
+    "topic": "Web Components",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое Web Components?",
+    "answer": "Web Components — набор браузерных API, позволяющих создавать переиспользуемые кастомные элементы. Включает: 1. Custom Elements: создание новых HTML-тегов. 2. Shadow DOM: инкапсуляция стилей и разметки. 3. HTML Templates: `<template>` и `<slot>` для определения структуры. Позволяют создавать независимые, переиспользуемые компоненты, не зависящие от фреймворков."
+  },
+  {
+    "id": "web_097",
+    "topic": "Error Monitoring and Tracing",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как настраивать мониторинг ошибок и логирование на фронтенде?",
+    "answer": "1. Error Boundaries (в React): перехватывают ошибки JavaScript в дочерних компонентах. 2. `window.onerror` и `window.addEventListener('unhandledrejection')`: глобальные обработчики ошибок. 3. Инструменты: Sentry, LogRocket, Datadog RUM. Они собирают стектрейсы, информацию о пользователе, действия перед ошибкой. 4. Трейсинг: интеграция с бэкенд-трейсерами (Jaeger, Zipkin) для отслеживания запросов через микросервисы."
+  },
+  {
+    "id": "web_098",
+    "topic": "Chrome DevTools Performance",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Как использовать вкладку Performance в DevTools для оптимизации?",
+    "answer": "1. Записать профиль (Record) во время взаимодействия с приложением. 2. Анализировать таймлайн: искать длительные задачи (Long Tasks), блокировки основного потока. 3. Смотреть вкладку «Layers» для выявления проблем с композитингом. 4. Выявлять утечки памяти (Memory tab). 5. Оптимизировать рендеринг: уменьшать Layout Thrashing, использовать CSS transforms вместо top/left, виртуализировать списки."
+  },
+  {
+    "id": "web_099",
+    "topic": "Iframes: Concept, Pros, Cons, and Security",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "Что такое iframe? Каковы плюсы и минусы их использования? Упомяните вопросы безопасности.",
+    "answer": "iframe (inline frame) используется для встраивания одной HTML-страницы внутри другой. \n\nПлюсы:\n1. Изоляция контента: позволяет загружать сторонний контент (видео, карты, документы) без влияния на основной документ.\n2. Безопасность: sandboxing (хотя в транскрипте не упомянут детально, это ключевой аспект).\n3. Параллельная загрузка: скрипты в iframe могут выполняться параллельно с основным потоком.\n\nМинусы:\n1. Производительность: iframe добавляет лишний HTTP-запрос и потребляет память. Он является тяжеловесным элементом DOM.\n2. SEO: контент внутри iframe плохо индексируется поисковыми системами.\n3. Проблемы с адаптивностью и стилями: стили родителя могут влиять на iframe, и наоборот, что требует настройки.\n4. Сложность коммуникации: взаимодействие между parent и child требует использования postMessage API, что усложняет архитектуру.\n\nБезопасность:\niframe подвержены атакам типа Clickjacking (когда злоумышленник вкладывает сайт в невидимый iframe и подменяет кнопки). Для защиты используется заголовок X-Frame-Options или CSP (Content Security Policy) с директивой frame-ancestors."
+  },
+  {
+    "id": "web_100",
+    "topic": "Image Loading: IMG tag, SVG, Base64",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "В чем разница между картинкой, заданной тегом <img>, SVG и Base64? Как преобразовать изображение с сервера для отображения через <img>?",
+    "answer": "1. Тег <img>: Загружает изображение по URL. Требует отдельного HTTP-запроса к серверу. Кэшируется браузером. Поддерживает растровые форматы (jpg, png, webp).\n\n2. SVG (Scalable Vector Graphics): Это XML-формат векторной графики. Встраивается прямо в HTML или подключается как файл. Преимущества: масштабируемость без потери качества, малый вес для простых иконок, возможность стилизации через CSS и манипуляции через JS. Нет атрибута src в том же смысле, что у img, он является контентом тега <svg>.\n\n3. Base64: Способ кодирования двоичных данных в текстовый формат. Изображение встраивается прямо в код (data:image/...;base64,...). Плюсы: экономия HTTP-запросов, удобно для мелких иконок. Минусы: увеличивает размер HTML-файла (кодирование увеличивает вес на ~33%), нет кэширования как отдельного ресурса.\n\nПреобразование с сервера:\nЕсли нужно отобразить изображение, полученное с сервера (например, blob или arraybuffer), его можно преобразовать в Base64 на клиенте с помощью FileReader API или fetch + blob().then(blob => URL.createObjectURL(blob)) для создания временной ссылки, которую можно подставить в src тега <img>."
+  },
+  {
+    "id": "web_101",
+    "topic": "HTTP Methods: PUT vs PATCH",
+    "category": "web_basics",
+    "minLevel": 1,
+    "question": "В чем разница между HTTP методами PUT и PATCH?",
+    "answer": "1. PUT (Update/Replace):\n- Семантика: Замена всего ресурса. Если отправить PUT-запрос, сервер должен заменить существующий ресурс данными из тела запроса. Если ресурс не существует, его можно создать (создание по идентификатору клиента).\n- Идемпотентность: Да. Многократное выполнение одного и того же запроса PUT дает одинаковый результат.\n\n2. PATCH (Partial Update):\n- Семантика: Частичное обновление ресурса. В теле запроса передаются только те поля, которые нужно изменить. Остальные поля остаются неизменными.\n- Идемпотентность: Не всегда. Зависит от реализации сервера (например, если PATCH добавляет значение к списку, повторный вызов изменит результат).\n\nИспользование:\nPUT используют для полной перезаписи объекта. PATCH используют для обновления конкретных полей (например, изменение email пользователя)."
+  },
+  {
+    "id": "web_102",
+    "topic": "Bundler: Webpack vs Vite",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "В чем принципиальная разница между Webpack и Vite?",
+    "answer": "1. Webpack:\n- Классический бандлер. Собирает все модули в граф зависимостей.\n- Для разработки (dev server) использует Node.js и собирает весь бандл в памяти. Медленный старт при большом количестве модулей.\n- Для продакшена использует Rollup или собственный бандлер для оптимизации.\n\n2. Vite:\n- Использует нативную поддержку ES-модулей в браузере (ESM) для разработки.\n- Dev Server работает на базе Rollup и esbuild. Отдает модули браузеру по запросу (on-demand), что обеспечивает мгновенный старт и обновление (HMR) независимо от размера приложения.\n- Для продакшена использует Rollup для сборки.\n\nКлючевое отличие: Vite быстрее в разработке за счет отсутствия полного бандлинга на этапе dev."
+  },
+  {
+    "id": "web_103",
+    "topic": "WebSockets vs Socket.io",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "В чем разница между нативными WebSockets и Socket.io? Когда стоит использовать Socket.io, а когда нативные WebSockets?",
+    "answer": "**Нативные WebSockets**:\n- Стандартный протокол двунаправленной связи поверх TCP.\n- Требует написания собственной логики обработки переподключений, heartbeats, ошибок.\n- Более низкий оверхед, высокая производительность.\n- Нет fallback на HTTP-запросы.\n\n**Socket.io**:\n- Библиотека, которая поверх WebSockets предоставляет дополнительные возможности.\n- **Automatic Fallback**: Если WebSocket недоступен, автоматически переходит на Polling (AJAX).\n- **Room/Channel**: Встроенная поддержка группировки соединений.\n- **Binary support**: Упрощенная работа с бинарными данными.\n- **Heartbeats**: Автоматическая проверка соединения.\n\n**Когда использовать Socket.io**: Когда важна надежность соединения в нестабильных сетях, нужна поддержка старых браузеров или быстрая разработка с готовыми фичами (комнаты, события).\n\n**Когда использовать нативные WebSockets**: Когда нужна максимальная производительность, полный контроль над протоколом, или вы используете специфические библиотеки для WS в бэкенде (например, ws в Node.js), и хотите минимизировать зависимости."
+  },
+  {
+    "id": "web_104",
+    "topic": "Web Workers",
+    "category": "web_basics",
+    "minLevel": 2,
+    "question": "У вас есть тяжелые вычисления, которые вы хотите вынести в отдельный поток браузера. Чем вы можете воспользоваться?",
+    "answer": "**Web Workers.**\n\n**Назначение:** Позволяют запускать скрипты в фоновых потоках, независимо от основного потока выполнения пользовательского интерфейса (UI thread).\n\n**Преимущества:**\n*   Не блокируют интерфейс (не 'замораживают' страницу во время тяжелых расчетов).\n*   Позволяют использовать многопоточность в JS.\n\n**Ограничения:**\n*   Не имеют доступа к DOM (работают только с данными).\n*   Коммуникация через `postMessage` (копирование данных, а не передача ссылок, хотя Transferable Objects могут оптимизировать это).\n\n**Альтернативы:**\n*   **Service Workers:** Для кэширования и сетевых запросов, но не для тяжелых вычислений UI.\n*   **Offscreen Canvas:** Для рендеринга графики."
+  },
+  {
+    "id": "web_105",
+    "topic": "Critical Rendering Path",
+    "category": "web_basics",
+    "minLevel": 3,
+    "question": "Что такое критический путь рендеринга? Как скрипты влияют на него?",
+    "answer": "Критический путь рендеринга (Critical Rendering Path) — это последовательность шагов, которые браузер выполняет для преобразования HTML/CSS/JS в пиксели на экране: 1. Parse HTML -> DOM. 2. Parse CSS -> CSSOM. 3. Combine DOM + CSSOM -> Render Tree. 4. Layout (вычисление геометрических размеров). 5. Paint (отрисовка). Скрипты `<script>` блокируют парсинг HTML и построение DOM/CSSOM (если нет `async` или `defer`). Чтобы оптимизировать, нужно минимизировать блокирующий JS, использовать `defer` для несущественных скриптов и выгружать критический CSS."
+  }
+]

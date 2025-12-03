@@ -1,0 +1,758 @@
+[
+  {
+    "id": "js_q001",
+    "category": "javascript",
+    "question": "Что вернёт typeof null?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'object'",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "'null'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "'undefined'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "'boolean'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q002",
+    "category": "javascript",
+    "question": "Какой метод массива НЕ мутирует исходный массив?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "sort()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "splice()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "map()",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "push()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q003",
+    "category": "javascript",
+    "question": "Что выведет [10, 9, 2, 1, 100].sort()?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "[1, 2, 9, 10, 100]",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "[1, 10, 100, 2, 9]",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "[100, 10, 9, 2, 1]",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "[1, 9, 2, 10, 100]",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q004",
+    "category": "javascript",
+    "question": "Какие утверждения про let и const верны?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Имеют блочную область видимости",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Поднимаются (hoisting) как var — доступны до объявления",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Попадают в TDZ до строки объявления",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "const запрещает мутацию содержимого объекта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_q005",
+    "category": "javascript",
+    "question": "В каких состояниях может находиться Promise?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "pending",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "fulfilled",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "rejected",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "cancelled",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_q006",
+    "category": "javascript",
+    "question": "Оператор ?? возвращает правый операнд, если левый:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Falsy (0, '', false, null, undefined)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только null или undefined",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Равен false",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Является объектом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q007",
+    "category": "javascript",
+    "question": "Что выполняется первым после синхронного кода в Event Loop?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "setTimeout callback (macrotask)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Promise.then callback (microtask)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "setInterval callback",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "requestAnimationFrame callback",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q008",
+    "category": "javascript",
+    "question": "Что такое замыкание (closure)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Метод класса с приватным доступом",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Функция с доступом к переменным внешнего лексического окружения после его завершения",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Способ закрыть соединение с сервером",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Паттерн проектирования для скрытия данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q009",
+    "category": "javascript",
+    "question": "Чем отличается == от ===?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "=== не работает с объектами",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "== сравнивает только строки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "=== сравнивает значение И тип без приведения типов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Разницы нет в modern JS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q010",
+    "category": "javascript",
+    "question": "Что выведет: for(var i=0; i<3; i++) setTimeout(()=>console.log(i), 0)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "0 1 2",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "3 3 3",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "undefined undefined undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "1 2 3",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q011",
+    "category": "javascript",
+    "question": "Какие методы массива возвращают НОВЫЙ массив?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "map()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "filter()",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "forEach()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "slice()",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_q012",
+    "category": "javascript",
+    "question": "Что такое hoisting переменных var?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Переменная перемещается в начало блока и инициализируется значением",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Объявление поднимается в начало функции, инициализируется undefined",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "var не поднимается, только function declaration",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "var поднимается с реальным значением",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q013",
+    "category": "javascript",
+    "question": "Что такое прототипное наследование в JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Объект наследует свойства от другого объекта через цепочку прототипов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Класс наследует методы от родительского класса через extends",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Функция копирует свойства в новый объект",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Объект делает глубокую копию другого объекта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q014",
+    "category": "javascript",
+    "question": "Что вернёт typeof undefined?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'null'",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "'undefined'",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "'object'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q015",
+    "category": "javascript",
+    "question": "Какие из этих методов массива возвращают новый массив? (выберите все)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "map()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "push()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "filter()",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "slice()",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_q016",
+    "category": "javascript",
+    "question": "Что гарантирует Set в JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хранит элементы в порядке убывания",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хранит только уникальные значения",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Позволяет хранить ключ-значение пары",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ограничивает количество элементов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q017",
+    "category": "javascript",
+    "question": "Чем Map отличается от обычного объекта в плане ключей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Map допускает только строковые ключи",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Map допускает любые типы ключей (объекты, функции и др.)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Map допускает только числовые ключи",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Map не допускает строковые ключи",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q018",
+    "category": "javascript",
+    "question": "Что делает оператор yield в генераторе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Возвращает значение и завершает генератор",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Приостанавливает выполнение и возвращает значение",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Создаёт новый генератор",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Пропускает итерацию",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q019",
+    "category": "javascript",
+    "question": "Что произойдёт с Promise.all если один из промисов упадёт?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ждёт остальных и возвращает результаты + ошибку",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Немедленно отклоняется с ошибкой упавшего промиса (fail-fast)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Игнорирует ошибку и возвращает остальные результаты",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Повторяет упавший промис",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q020",
+    "category": "javascript",
+    "question": "Что всегда возвращает async функция?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Promise",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Iterator",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Observable",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q021",
+    "category": "javascript",
+    "question": "Какие источники создают микрозадачи (microtasks)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "setTimeout",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Promise.then",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "queueMicrotask",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "setInterval",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_q022",
+    "category": "javascript",
+    "question": "Что делает Object.freeze(obj)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запрещает добавление, удаление и изменение свойств (shallow)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Делает глубокую заморозку включая вложенные объекты",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Запрещает только переприсваивание переменной",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Конвертирует объект в неизменяемый Map",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q023",
+    "category": "javascript",
+    "question": "Оператор ?. (optional chaining) возвращает что при обращении к null/undefined?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "null",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Бросает ReferenceError",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "undefined",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "false",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q024",
+    "category": "javascript",
+    "question": "Что такое WeakRef в JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Слабая ссылка на объект, не препятствующая сборке мусора",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Ссылка с ограниченным временем жизни",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Безопасная версия указателя",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ссылка только для readonly доступа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q025",
+    "category": "javascript",
+    "question": "Что произойдёт с переменной var объявленной внутри if-блока?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Будет недоступна вне блока",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поднимется в область видимости функции (или глобальную)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Вызовет ошибку компиляции",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Станет const",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_q026",
+    "category": "javascript",
+    "question": "Какие утверждения о замыканиях верны?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Функция сохраняет доступ к переменным внешней области видимости",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Замыкания могут вызывать утечки памяти",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Замыкания доступны только в классах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Замыкание создаётся только с ключевым словом closure",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_q027",
+    "category": "javascript",
+    "question": "Что такое Symbol.iterator?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Встроенный метод для создания уникальных ID",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Well-known symbol для кастомизации поведения итерации объекта",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Способ скрыть свойства объекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Альтернатива for...in для символов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

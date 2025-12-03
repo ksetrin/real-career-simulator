@@ -1,0 +1,506 @@
+[
+  {
+    "id": "ts_001",
+    "topic": "TypeScript vs JavaScript",
+    "category": "typescript",
+    "minLevel": 1,
+    "question": "Что такое TypeScript? Какие главные преимущества даёт над JavaScript?",
+    "answer": "TypeScript — надмножество JavaScript со статической типизацией, компилируемое в JS. Преимущества: 1) Статические проверки типов до runtime — ловит ошибки на этапе написания. 2) IDE-поддержка: автодополнение, рефакторинг, навигация по коду. 3) Явные интерфейсы — самодокументирующийся код. 4) Поддержка новых возможностей JS (декораторы) до стандартизации. Недостатки: overhead на настройку, компиляцию, типизацию библиотек (@types/...). Для больших командных проектов TypeScript окупается значительным сокращением runtime-ошибок."
+  },
+  {
+    "id": "ts_002",
+    "topic": "Базовые типы",
+    "category": "typescript",
+    "minLevel": 1,
+    "question": "Перечислите основные типы TypeScript. Что такое type annotation и type inference?",
+    "answer": "Примитивы: string, number, boolean, bigint, symbol, null, undefined. Специальные: any (отключает проверки), unknown (безопасная альтернатива any), never (недостижимое значение), void (функции без return). Составные: object, number[] / Array<number>, tuple [string, number], enum. Type annotation: явное указание типа: const x: string = 'a'. Type inference: TS выводит тип автоматически: const x = 'a' → x: string. Предпочитайте inference, аннотируйте только там где вывод невозможен или неочевиден."
+  },
+  {
+    "id": "ts_003",
+    "topic": "type vs interface",
+    "category": "typescript",
+    "minLevel": 1,
+    "question": "В чём разница между type и interface? Когда что использовать?",
+    "answer": "interface поддерживает declaration merging (несколько объявлений с одним именем объединяются), extends для наследования, удобна для объектных форм. type гибче: поддерживает union (A | B), intersection (A & B), mapped types, conditional types, primitive aliases. Ключевые различия: type не расширяем через merging, interface не может описать union. Рекомендация: для объектов, компонентов, классов — interface (merging полезно для расширения сторонних типов). Для union, сложных utility types — type. Главное — согласованность в команде."
+  },
+  {
+    "id": "ts_004",
+    "topic": "Дженерики (Generics)",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое Generics? Зачем они нужны?",
+    "answer": "Generics — параметры типов, делающие функции/классы/интерфейсы переиспользуемыми без потери типизации. function identity<T>(arg: T): T { return arg; } — T выводится из аргумента. Без generics пришлось бы использовать any (теряем типобезопасность) или дублировать код перегрузками. Примеры: function first<T>(arr: T[]): T | undefined; interface ApiResponse<T> { data: T; status: number; }. Ограничения через extends: function getLength<T extends { length: number }>(arg: T): number. Default type: <T = string>."
+  },
+  {
+    "id": "ts_005",
+    "topic": "Union и Intersection типы",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое Union (|) и Intersection (&) типы?",
+    "answer": "Union (A | B): значение может быть одного ИЗ типов. Для работы нужен type narrowing: typeof, instanceof, in, discriminated union по полю-дискриминатору. Intersection (A & B): значение должно соответствовать ОБОИМ типам — объединяет все свойства: type Admin = User & { adminLevel: number }. Практика: Union — для состояний (loading | success | error), разных форматов данных. Intersection — для расширения типов, миксинов: type ComponentProps = ButtonProps & { onClick: () => void }."
+  },
+  {
+    "id": "ts_006",
+    "topic": "Type assertions",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое type assertion (as) и non-null assertion (!)? Какие риски они несут?",
+    "answer": "Type assertion: value as Type — говорит компилятору 'доверяй мне, я знаю тип'. TS не проверяет корректность в runtime. Двойное assertion: value as unknown as OtherType для несовместимых типов. Non-null assertion (!): утверждает, что значение не null/undefined. Риски: при ошибочном утверждении — runtime-ошибка без предупреждения компилятора. Когда оправданно: DOM (document.getElementById('id')! когда уверены), work с плохо типизированными библиотеками. Минимизируйте as/! — это дыры в системе типов."
+  },
+  {
+    "id": "ts_007",
+    "topic": "Optional и readonly",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Как работают optional (?) и readonly модификаторы?",
+    "answer": "Optional (?): свойство может отсутствовать (тип T | undefined). В интерфейсе: interface User { name?: string }. В параметрах: function fn(a: string, b?: number). В отличие от | undefined, optional свойство можно вообще не передавать. readonly: запрещает переприсваивание после инициализации. interface Point { readonly x: number; readonly y: number }. Отличие от const: const запрещает переприсваивание переменной, readonly — свойства объекта. Readonly<T> — utility type, делает все свойства readonly. Важно: readonly — только compile-time, в runtime можно мутировать через as."
+  },
+  {
+    "id": "ts_008",
+    "topic": "Enums",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое enum? Чем numeric отличается от string enum? Есть ли альтернативы?",
+    "answer": "Numeric enum: автоинкремент (0, 1, 2), есть реверс-маппинг (Direction[0] === 'Up'), допускает присваивание любого числа — менее строгий. String enum: каждому члену явное строковое значение, нет реверс-маппинга, более строгий и читаемый в отладке. const enum: инлайнится компилятором, нет объекта в рантайме. Альтернатива (рекомендуется): const Direction = { Up: 'up', Down: 'down' } as const; type Direction = typeof Direction[keyof typeof Direction]; — более предсказуемо, совместимо с plain JS."
+  },
+  {
+    "id": "ts_009",
+    "topic": "Utility Types",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Назовите основные Utility Types TypeScript. На какие группы их можно разделить?",
+    "answer": "Группы: (1) Трансформация свойств: Partial<T>, Required<T>, Readonly<T>. (2) Выбор/исключение свойств: Pick<T,K>, Omit<T,K>. (3) Построение типов: Record<K,V>, Exclude<T,U>, Extract<T,U>, NonNullable<T>. (4) Функциональные: ReturnType<F>, Parameters<F>, InstanceType<C>, Awaited<T>. Для углублённого понимания каждой группы — см. отдельные вопросы."
+  },
+  {
+    "id": "ts_010",
+    "topic": "any vs unknown vs never",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Объясните разницу между any, unknown и never.",
+    "answer": "any: отключает type checking — можно присвоить чему угодно и использовать как угодно. Дыра в системе типов. unknown: тип 'что-то неизвестное' — нельзя использовать без явной проверки (type guard, instanceof, typeof, as). Безопасная альтернатива any при работе с данными от API или try/catch (error имеет тип unknown в strict mode). never: недостижимое значение. Функции никогда не возвращающие управление (throw, бесконечный цикл), exhaustive checks в switch, impossible intersection: string & number === never."
+  },
+  {
+    "id": "ts_011",
+    "topic": "Type Narrowing",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое type narrowing? Перечислите способы сужения типов.",
+    "answer": "Type narrowing — сужение union type до конкретного типа в определённой ветке через проверки. Способы: 1) typeof: if (typeof x === 'string'). 2) instanceof: if (x instanceof Date). 3) in: if ('name' in obj). 4) Discriminated union: if (shape.kind === 'circle'). 5) Truthiness check: if (value). 6) Equality narrowing: if (x === null). 7) Type predicates: function isString(x: unknown): x is string { return typeof x === 'string'; }. 8) Assertion functions: function assertIsNumber(x): asserts x is number. TS анализирует поток выполнения (control flow analysis) автоматически."
+  },
+  {
+    "id": "ts_012",
+    "topic": "Mapped Types",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое Mapped Types? Приведите примеры.",
+    "answer": "Mapped Types создают новый тип трансформацией существующего по ключам. Синтаксис: type Result<T> = { [K in keyof T]: Transform<T[K]> }. Модификаторы: +/-readonly, +/-? (добавить/убрать). Примеры: type Nullable<T> = { [K in keyof T]: T[K] | null }; type Mutable<T> = { -readonly [K in keyof T]: T[K] }. Ремаппинг ключей через as: type Getters<T> = { [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K] }. Основа реализации Partial, Required, Readonly, Record и других стандартных utility types."
+  },
+  {
+    "id": "ts_013",
+    "topic": "Conditional Types",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое Conditional Types? Как работает ключевое слово infer?",
+    "answer": "Conditional Types: T extends U ? X : Y — если T присваивается U, то тип X, иначе Y. Distributive: при передаче union type условный тип применяется к каждому члену по отдельности. infer — извлекает тип в extends позиции: type ReturnType<T> = T extends (...args: any[]) => infer R ? R : never; type UnpackArray<T> = T extends (infer U)[] ? U : T. Реальное применение: Awaited<T> рекурсивно разворачивает Promise через infer, DeepPartial через рекурсию."
+  },
+  {
+    "id": "ts_014",
+    "topic": "Template Literal Types",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое Template Literal Types в TypeScript?",
+    "answer": "Template Literal Types строят строковые типы через шаблоны: type EventName<T extends string> = `on${Capitalize<T>}`. Генерируют union из комбинаций: type Direction = 'top' | 'bottom'; type Side = 'left' | 'right'; type Corner = `${Direction}-${Side}` → 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'. Встроенные: Uppercase<S>, Lowercase<S>, Capitalize<S>, Uncapitalize<S>. Применение: CSS-классы, event names, API paths, i18n ключи. Позволяют отловить опечатки в строках на этапе компиляции."
+  },
+  {
+    "id": "ts_015",
+    "topic": "keyof и typeof в TypeScript",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Как keyof и typeof используются для продвинутой типизации?",
+    "answer": "typeof в TS (не JS) извлекает тип значения на этапе компиляции: const config = { port: 3000 }; type Config = typeof config → { port: number }. keyof получает union ключей: type ConfigKey = keyof Config → 'port'. Паттерны: type ValueOf<T> = T[keyof T] — union всех значений. Типизация по константному объекту: const ROLES = { admin: 'admin', user: 'user' } as const; type Role = typeof ROLES[keyof typeof ROLES] → 'admin' | 'user'. Предпочтительнее enum для совместимости с plain JS."
+  },
+  {
+    "id": "ts_016",
+    "topic": "Ограничения Generics (extends, keyof)",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Как использовать extends для ограничения Generic-параметров?",
+    "answer": "extends ограничивает тип параметра: function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] — K должен быть ключом T. Практические примеры: function merge<T extends object, U extends object>(a: T, b: U): T & U; function pick<T, K extends keyof T>(obj: T, keys: K[]): Pick<T, K>. Несколько ограничений: <T extends Serializable & Comparable>. Default: <T = string>. keyof + T[K] — основа для строго типизированного доступа к свойствам, используется в Partial, Required, Pick, Omit."
+  },
+  {
+    "id": "ts_017",
+    "topic": "Discriminated Unions",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое discriminated union? Как реализовать exhaustive check?",
+    "answer": "Discriminated union — union type, где каждый вариант имеет общее литеральное поле (discriminant): type Shape = { kind: 'circle'; radius: number } | { kind: 'square'; side: number }. По значению kind TS сужает тип в switch/if. Exhaustive check: в default-ветке присваиваем значение типу never — если не все варианты обработаны, компилятор выдаст ошибку: default: const _: never = shape; throw new Error('Unhandled shape'). Применение: Redux actions, API ответы, FSM состояния, паттерн Result (Ok | Err)."
+  },
+  {
+    "id": "ts_018",
+    "topic": "Function Overloads",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое function overloads? Когда предпочесть их над generics?",
+    "answer": "Function overloads: несколько сигнатур одной функции. Сначала объявляются перегрузки (типы), затем реализация (обобщённая, не видна снаружи). Пример: function process(x: string): string; function process(x: number): number; function process(x: string | number): string | number { ... }. Когда overloads лучше generics: разные наборы аргументов → разные типы возврата без общего правила; conditional return type с generics стал бы нечитаемым. Когда generics лучше: функция одинаково работает с любым типом (identity, map, filter)."
+  },
+  {
+    "id": "ts_019",
+    "topic": "ReturnType, Parameters, InstanceType",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Объясните utility types ReturnType, Parameters и InstanceType.",
+    "answer": "ReturnType<F>: тип возвращаемого значения функции. type R = ReturnType<typeof fetch> → Promise<Response>. Полезно для типизации без дублирования. Parameters<F>: tuple тип параметров функции. type P = Parameters<typeof fn> → [string, number]. Применение: decorators, HOF с теми же параметрами что и исходная функция. InstanceType<C>: тип экземпляра конструктора. type I = InstanceType<typeof MyClass>. Вместе позволяют писать адаптеры и прокси без ручного дублирования типов."
+  },
+  {
+    "id": "ts_020",
+    "topic": "infer — продвинутое использование",
+    "category": "typescript",
+    "minLevel": 4,
+    "question": "Реализуйте собственные Awaited<T> и DeepPartial<T> с использованием infer.",
+    "answer": "infer объявляет переменную типа внутри extends conditional type. Awaited<T>: type Awaited<T> = T extends Promise<infer R> ? Awaited<R> : T — рекурсивно разворачивает вложенные Promise. DeepPartial<T>: type DeepPartial<T> = T extends object ? { [K in keyof T]?: DeepPartial<T[K]> } : T — рекурсивно делает все поля необязательными. Тонкость: infer работает только в extends-позиции conditional types; в contravariant позиции (параметры функций) создаёт intersection вместо union."
+  },
+  {
+    "id": "ts_021",
+    "topic": "Ковариантность и контравариантность",
+    "category": "typescript",
+    "minLevel": 4,
+    "question": "Что такое ковариантность и контравариантность в TypeScript?",
+    "answer": "Ковариантность: если Cat extends Animal, то Cat[] extends Animal[] — направление субтипирования сохраняется (позиции возвращаемых значений). Контравариантность: если Cat extends Animal, то (x: Animal) => void extends (x: Cat) => void — направление инвертируется (позиции параметров). С strictFunctionTypes: параметры функций контравариантны — это обеспечивает типобезопасность. Практически: функция, принимающая широкий тип, подходит там где ожидают узкий. Нарушение ковариантности массивов в TS (исторически) позволяет записать Animal в Cat[] — runtime ошибка."
+  },
+  {
+    "id": "ts_022",
+    "topic": "Declaration Merging и Module Augmentation",
+    "category": "typescript",
+    "minLevel": 4,
+    "question": "Что такое declaration merging? Как расширить типы сторонних библиотек?",
+    "answer": "Declaration merging: несколько объявлений с одним именем объединяются. Работает для interface (свойства), namespace (члены), enum (члены). Module augmentation — расширение сторонних типов: declare module 'express' { interface Request { user?: User; } } — добавляет свойство user к Request Express. Глобальное расширение: declare global { interface Window { myProp: string; } }. Применение: типизация middleware (req.user), расширение глобального namespace, типизация env-переменных через declare namespace NodeJS { interface ProcessEnv { API_URL: string; } }."
+  },
+  {
+    "id": "ts_023",
+    "topic": "Branded Types",
+    "category": "typescript",
+    "minLevel": 4,
+    "question": "Что такое branded (nominal) types? Зачем они нужны?",
+    "answer": "TypeScript структурно типизирован: два типа совместимы если имеют одинаковую структуру. Branded types добавляют номинальность: type UserId = string & { _brand: 'UserId' }; type PostId = string & { _brand: 'PostId' }. Создание: const userId = 'abc' as UserId. Теперь функция getUserById(id: UserId) не примет PostId, хотя оба string. Полезно для: ID разных сущностей, единиц измерения (Meters, Seconds), валидированных строк (Email, SafeHTML), денежных значений. Предотвращает случайное смешивание ID разных типов — распространённый баг."
+  },
+  {
+    "id": "ts_024",
+    "topic": "const assertions (as const)",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое as const? Как оно влияет на выводимые типы?",
+    "answer": "as const сужает тип до максимально конкретного literal type и делает все свойства readonly. Без as const: const obj = { a: 1, b: 'hello' } → { a: number; b: string }. С as const: { readonly a: 1; readonly b: 'hello' }. Массивы: [1, 2, 3] as const → readonly [1, 2, 3]. Практика: const ROUTES = { home: '/', about: '/about' } as const; type Route = typeof ROUTES[keyof typeof ROUTES] → '/' | '/about'. Предпочтительнее enum для строковых констант. При передаче массива как tuple: нужен as const для вывода tuple вместо массива."
+  },
+  {
+    "id": "ts_025",
+    "topic": "satisfies оператор",
+    "category": "typescript",
+    "minLevel": 4,
+    "question": "Что такое оператор satisfies (TS 4.9+)? Чем отличается от as?",
+    "answer": "satisfies проверяет соответствие типу, не изменяя выводимый тип. const palette = { red: [255, 0, 0], green: '#00ff00' } satisfies Record<string, string | number[]>. В отличие от as Record<...>, значения сохраняют конкретные типы — palette.red будет [255, 0, 0], а не string | number[], доступны методы массива. Преимущества перед as: не заглушает ошибки (несоответствие структуры → ошибка компилятора), сохраняет inference для литеральных типов. Применение: конфиги, роуты, справочники — нужна и проверка структуры, и точные типы значений."
+  },
+  {
+    "id": "ts_026",
+    "topic": "Рекурсивные типы",
+    "category": "typescript",
+    "minLevel": 4,
+    "question": "Как создавать рекурсивные типы? Каковы ограничения?",
+    "answer": "Рекурсивные типы ссылаются на себя: type JSONValue = string | number | boolean | null | JSONValue[] | { [key: string]: JSONValue }; type TreeNode<T> = { value: T; children: TreeNode<T>[] }. Применение: деревья, рекурсивные структуры данных. Ограничения: TS имеет предел глубины рекурсии (~100 уровней) — Type instantiation is excessively deep. Оптимизация: хвостовая рекурсия в типах поддерживается в современных версиях TS. Для DeepPartial: type DeepPartial<T> = T extends object ? { [K in keyof T]?: DeepPartial<T[K]> } : T."
+  },
+  {
+    "id": "ts_027",
+    "topic": "Декораторы",
+    "category": "typescript",
+    "minLevel": 4,
+    "question": "Что такое декораторы в TypeScript? Виды и применение.",
+    "answer": "Декораторы — функции, аннотирующие классы/методы/свойства/параметры в момент объявления. Стандарт TS 5+ (Stage 3 TC39) отличается от старого experimentalDecorators. Виды: Class (@Component, @Injectable), Method (@Log, @Memoize), Property (@Column, @IsEmail), Parameter (@Param), Accessor. Порядок: снизу вверх для одного элемента. Применение: Angular (@Component, @NgModule), NestJS (@Controller, @Get, @Injectable), TypeORM (@Entity, @Column), MobX (@observable, @action). AOP-паттерны: логирование, авторизация, кэширование без изменения бизнес-логики."
+  },
+  {
+    "id": "ts_028",
+    "topic": "Strict режим tsconfig",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что включает флаг strict в tsconfig.json? Почему важно использовать его?",
+    "answer": "strict: true включает группу флагов: strictNullChecks (null/undefined не входят в другие типы — важнейшее), strictFunctionTypes (контравариантность параметров), strictBindCallApply (типизация bind/call/apply), strictPropertyInitialization (свойства класса должны инициализироваться), noImplicitAny (запрет неявного any), noImplicitThis (запрет any для this), alwaysStrict (strict mode JS во всех файлах). strictNullChecks один устраняет целый класс null pointer ошибок — самую частую причину runtime-ошибок. Новые проекты: всегда strict: true."
+  },
+  {
+    "id": "ts_029",
+    "topic": "TypeScript и React: типизация компонентов",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Как правильно типизировать React-компоненты и хуки в TypeScript?",
+    "answer": "Функциональный компонент: function Button({ label, onClick }: { label: string; onClick: () => void }): JSX.Element — или через React.FC<Props> (не рекомендуется в новом коде, неявно включает children). Generic-компонент: function List<T extends { id: string }>({ items, render }: { items: T[]; render: (item: T) => React.ReactNode }). useState: useState<User | null>(null) — явный параметр когда inference недостаточен. useRef: useRef<HTMLInputElement>(null) — для DOM; useRef<number>(0) — для мутируемых значений. Event handlers: React.ChangeEvent<HTMLInputElement>, React.MouseEvent<HTMLButtonElement>."
+  },
+  {
+    "id": "ts_030",
+    "topic": "TypeScript Project References",
+    "category": "typescript",
+    "minLevel": 4,
+    "question": "Что такое TypeScript project references? Когда полезны в монорепозитории?",
+    "answer": "Project references позволяют разделить проект на части с отдельными tsconfig и инкрементальной компиляцией. В tsconfig: references: [{ path: '../shared' }], в referenced проекте composite: true. Преимущества: 1) Инкрементальная компиляция — только изменённые части перекомпилируются (tsbuildinfo кэш). 2) Явные границы зависимостей между пакетами. 3) Независимые настройки компилятора (strict только в новых пакетах при миграции). В монорепозитории (Turborepo, Nx): project references + paths aliases в tsconfig.base.json — стандартная практика для крупных фронтенд-команд."
+  },
+  {
+    "id": "ts_031",
+    "topic": ".d.ts declaration files",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое .d.ts файлы? Когда и зачем их создавать?",
+    "answer": ".d.ts (declaration files) содержат только TypeScript-типы без JavaScript-рантайма — компилируются в пустой файл. Используются: 1) @types/* пакеты: типизация JS-библиотек без TypeScript (@types/lodash, @types/react). 2) declare module 'pkg': ручное объявление неизвестного модуля — избегает ошибки 'Cannot find module'. 3) declare global { interface Window { myProp: string; } } — расширение глобальных типов (window, process.env). 4) Ambient declarations: declare const __DEV__: boolean — объявить глобальную переменную из нативного окружения. 5) Автогенерация: tsc --declaration, GraphQL codegen, OpenAPI → TypeScript. Файл src/global.d.ts — стандарт для project-wide ambient declarations. Главное: .d.ts не влияет на runtime, только на type checker."
+  },
+  {
+    "id": "ts_032",
+    "topic": "Utility Types: Partial, Required, Readonly",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Объясните Partial<T>, Required<T> и Readonly<T>. Когда каждый полезен на практике?",
+    "answer": "Partial<T>: все свойства становятся необязательными (T | undefined). Применение: функции обновления (updateUser(patch: Partial<User>)), форматы PATCH-запросов, тесты где не нужны все поля. Required<T>: противоположность Partial — все поля обязательны. Применение: когда тип с опциональными полями должен быть полностью заполнен (после валидации). Readonly<T>: все поля readonly — нельзя переприсваивать. Применение: иммутабельные конфиги, Redux state, параметры функций которые не должны мутироваться. Реализация под капотом: Partial<T> = { [K in keyof T]?: T[K] }; Readonly<T> = { readonly [K in keyof T]: T[K] }. Комбинирование: ReadonlyPartial<T> = Readonly<Partial<T>> — всё необязательное и иммутабельное."
+  },
+  {
+    "id": "ts_033",
+    "topic": "Utility Types: Pick и Omit — разница и применение",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "В чём разница между Pick<T,K> и Omit<T,K>? Когда предпочтительнее каждый?",
+    "answer": "Pick<T,K>: создаёт тип только из перечисленных ключей K. type UserPreview = Pick<User, 'id' | 'name' | 'avatar'>. Omit<T,K>: создаёт тип без перечисленных ключей. type UserWithoutPassword = Omit<User, 'password' | 'refreshToken'>. Когда Pick: выбираешь небольшое подмножество из большого типа (2-3 поля из 20). Когда Omit: исключаешь небольшое количество полей (1-2 из 20). Практическое правило: если исключаемых полей меньше — используй Omit; если берёшь меньше — Pick. Реализация: Omit<T,K> = Pick<T, Exclude<keyof T, K>>. Важно: Pick/Omit работают только с ключами первого уровня — для вложенных нужен DeepOmit."
+  },
+  {
+    "id": "ts_034",
+    "topic": "Utility Types: ReturnType, Parameters, Awaited",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Для чего используются ReturnType<F>, Parameters<F> и Awaited<T>? Приведите практические примеры.",
+    "answer": "ReturnType<F>: извлекает тип возвращаемого значения функции. type FetchResult = ReturnType<typeof fetchUser> → Promise<User>. Полезно: типизировать результат без дублирования, адаптировать под изменения API. Parameters<F>: tuple тип параметров функции. type Args = Parameters<typeof createUser> → [name: string, email: string]. Полезно: HOF, декораторы, функции с теми же параметрами. Awaited<T>: рекурсивно разворачивает Promise. Awaited<Promise<Promise<User>>> → User. Полезно: типизировать async функции, работать с результатами awaited промисов. Комбинирование: type AsyncReturnType<F extends (...args: any) => Promise<any>> = Awaited<ReturnType<F>> — тип разрешённого значения async функции."
+  },
+  {
+    "id": "ts_035",
+    "topic": "TypeScript Generics for Merge Function",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Как типизировать функцию `merge`, которая объединяет два объекта, чтобы автодополнение работало для результата?",
+    "answer": "Используйте дженерики и условные типы или пересечение типов.\n```typescript\nfunction merge<T, U>(obj1: T, obj2: U): T & U {\n  return Object.assign({}, obj1, obj2) as T & U;\n}\n```\n`T & U` создает пересечение типов, сохраняя свойства обоих объектов в типе результата. Это позволяет IDE подсказывать свойства как из `obj1`, так и из `obj2`."
+  },
+  {
+    "id": "ts_036",
+    "topic": "TypeScript Enums and keyof operator",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Как получить тип значений Enum в TypeScript с помощью `keyof` и `typeof`?",
+    "answer": "Для получения ключей Enum используется `keyof typeof`:\n```typescript\nenum Colors { White, Black }\ntype ColorKey = keyof typeof Colors; // 'White' | 'Black'\n```\n`typeof Colors` возвращает тип объекта-enum, а `keyof` извлекает его ключи (строки). Это полезно для строгой типизации аргументов функций, принимающих только допустимые значения Enum."
+  },
+  {
+    "id": "ts_037",
+    "topic": "Interface vs Type in TypeScript",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "В чем основные отличия `interface` от `type` в TypeScript? Что такое Declaration Merging?",
+    "answer": "1. **Расширяемость**: `interface` поддерживает множественное наследование через `extends`. `type` расширяется через пересечение `&`.\n2. **Declaration Merging**: Два `interface` с одним именем объединяются (суммируются свойств). Два `type` с одним именем вызовут ошибку дублирования.\n3. **Примитивы**: `type` может описывать примитивы, union, tuple. `interface` только объекты.\n4. **Производительность**: В старых версиях TS `interface` был быстрее, сейчас разница минимальна.\n**Declaration Merging** может быть плюсом (расширение библиотек) и минусом (непредсказуемое поведение при конфликтах имен)."
+  },
+  {
+    "id": "ts_038",
+    "topic": "TypeScript Return Type Inference",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Как определить возвращаемый тип функции, которая возвращает промис с результатом выполнения другой функции?",
+    "answer": "Используйте `ReturnType` утилитарный тип или явное указание.\n```typescript\nfunction myFunction(): Promise<ReturnType<typeof someOtherFunction>> {\n  // ...\n}\n```\nИли, если нужно вывести тип из аргумента, использовать дженерики. TS умеет выводить типы автоматически, но явное указание улучшает читаемость и предотвращает ошибки при изменении сигнатуры внутренней функции."
+  },
+  {
+    "id": "ts_039",
+    "topic": "TypeScript: Compile-time vs Runtime Safety",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Защищает ли TypeScript от ошибок времени выполнения (runtime errors)? Какие риски связаны с типизацией данных, приходящих с бэкенда?",
+    "answer": "Нет, TypeScript не защищает от runtime-ошибок. TS — это надстройка над JS, которая удаляется на этапе компиляции. В браузере выполняется чистый JavaScript.\n\n**Риски:**\n1. **Несоответствие типов данных:** Если бэкенд вернет поле `username` вместо `user`, TS не остановит код, но в рантайме возникнет `undefined` ошибка при обращении к свойствам.\n2. **Библиотеки без типов:** Использование JS-библиотек может привести к потере проверок типов.\n\n**Как защититься:**\n1. **Runtime Validation:** Использовать библиотеки валидации (Zod, Joi, Yup), которые проверяют структуру данных в рантайме и возвращают типизированный результат.\n2. **Type Guards:** Функции, проверяющие тип данных в рантайме.\n3. **Контрактное программирование:** Явное описание контрактов API и их валидация."
+  },
+  {
+    "id": "ts_040",
+    "topic": "Complex Generics in TypeScript",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Приходилось ли писать сложные дженерики? Какие принципы стоит соблюдать при их использовании?",
+    "answer": "Да, сложные дженерики используются для создания типобезопасных утилит, хуков или библиотек.\n\n**Принципы:**\n1. **Читаемость:** Сложные дженерики должны быть хорошо документированы. Если код непонятен команде, его стоит упростить или разбить на более мелкие типы.\n2. **Extensibility:** Использовать `extends` для ограничения типов.\n3. **Utility Types:** Предпочитать встроенные утилиты (`Partial`, `Pick`, `Omit`, `Record`) сложным вычислениям, если это возможно.\n4. **Избегать чрезмерной вложенности:** Если дженерик требует 5+ параметров, возможно, архитектура типа требует пересмотра."
+  },
+  {
+    "id": "ts_041",
+    "topic": "TypeScript Interfaces vs Types",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "В чём заключается разница между интерфейсами (interface) и типами (type) в TypeScript?",
+    "answer": "1. **Расширяемость**:\n   - `interface`: Использует `extends` для наследования. Поддерживает декларативное слияние (declaration merging) интерфейсов с одинаковым именем.\n   - `type`: Использует `&` (intersection) для объединения. Нельзя декларативно слить два типа с одинаковым именем (будет ошибка).\n\n2. **Примитивы и объединения**:\n   - `type`: Может описывать примитивы (`type ID = string | number`), объединения (`|`), пересечения (`&`), кортежи, условные типы.\n   - `interface`: Только для объектов и классов. Нельзя присвоить примитив.\n\n3. **Объявление**:\n   - `interface` может быть расширена в другом месте (declaration merging), что полезно для модулей и расширений (например, добавление свойств к глобальным типам).\n   - `type` — это алиас, он неизменяем после объявления.\n\n4. **Производительность компиляции**:\n   - В сложных случаях `type` может компилироваться быстрее, но разница незначительна.\n\n**Рекомендация:** Использовать `interface` для определения контрактов объектов и классов. Использовать `type` для алиасов примитивов, объединений, сложных вычислений."
+  },
+  {
+    "id": "ts_042",
+    "topic": "TypeScript any vs unknown vs never",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Объясните назначение типов any, unknown и never. В чём разница?",
+    "answer": "1. **`any`**:\n   - Отключает проверку типов. Переменная может иметь любой тип и любые операции.\n   - Опасен, так как может привести к ошибкам runtime.\n\n2. **`unknown`**:\n   - Безопасная версия `any`.\n   - Переменная может иметь любой тип, но **нельзя** выполнять операции с ней, пока не проверен тип (type narrowing) или не выполнено приведение типа (type assertion).\n   - Требует явной обработки, что повышает безопасность.\n\n3. **`never`**:\n   - Тип, который никогда не появляется.\n   - Используется для функций, которые никогда не возвращают управление (бесконечный цикл, всегда выбрасывают исключение).\n   - Используется для exhaustiveness checking в `switch` (если все случаи покрыты, оставшийся `default` будет иметь тип `never`).\n\n**Итог:** `unknown` > `any` по безопасности. `never` — для исключения типовых случаев."
+  },
+  {
+    "id": "ts_043",
+    "topic": "TypeScript Type Assertion",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое утверждение типа (type assertion)? Плюсы и минусы.",
+    "answer": "Утверждение типа (type assertion) — это способ сказать компилятору: 'Доверься мне, я знаю, что этот тип правильный', игнорируя вывод типов.\n\nСинтаксис:\n- `as Type` (в JSX файлах).\n- `<Type> value` (нельзя использовать в JSX).\n\n**Плюсы**:\n- Позволяет обойти ошибки компиляции, когда вы знаете больше о типе, чем TS.\n- Полезно при работе с внешними API, legacy кодом или дженериками.\n\n**Минусы**:\n- Обходит систему типов, перенося потенциальные ошибки на runtime.\n- Может маскировать ошибки разработки.\n- Если предположение неверно, код упадет или поведет себя некорректно.\n\n**Рекомендация:** Использовать только когда необходимо (например, после проверки типа через `typeof` или `instanceof`), избегать слепого использования."
+  },
+  {
+    "id": "ts_044",
+    "topic": "TypeScript Utility Types",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое утилитарные типы (Utility Types) в TypeScript? Назовите основные.",
+    "answer": "Утилитарные типы — это встроенные в TypeScript типы, которые помогают создавать новые типы на основе существующих, уменьшая дублирование кода.\n\nОсновные:\n1. **`Partial<T>`**: Делает все свойства типа T необязательными.\n2. **`Required<T>`**: Делает все свойства обязательными.\n3. **`Readonly<T>`**: Делает все свойства только для чтения.\n4. **`Pick<T, K>`**: Выбирает подмножество свойств K из типа T.\n5. **`Omit<T, K>`**: Исключает свойства K из типа T.\n6. **`Record<K, V>`**: Создает тип с ключами типа K и значениями типа V.\n7. **`Exclude<T, U>`**: Исключает типы из объединения T, которые встречаются в U.\n8. **`Extract<T, U>`**: Извлекает типы из T, которые встречаются в U.\n\nПомогают поддерживать DRY принцип и типобезопасность."
+  },
+  {
+    "id": "ts_045",
+    "topic": "TypeScript Declaration Merging",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое Declaration Merging? Механизм, плюсы и минусы.",
+    "answer": "Declaration Merging (Слияние объявлений) — это механизм TypeScript, при котором несколько объявлений с одним именем объединяются в одно.\n\nПрименяется к:\n1. **Interfaces**: Свойства сливаются. Если есть дублирующиеся свойства, они должны иметь совместимые типы.\n2. **Namespaces**: Объединяют пространства имен.\n3. **Enums**: Числовые enum'ы объединяются (перезаписывают значения).\n\n**Плюсы**:\n- Удобно для расширения глобальных типов или типов из внешних библиотек.\n- Позволяет распределить определение типа по разным файлам.\n\n**Минусы**:\n- Может быть неожиданным, если разработчик не знает о другом объявлении.\n- Сложно отлаживать, если слияние происходит непредвиденным образом.\n- Может привести к путанице в больших кодовых базах.\n\n**Рекомендация:** Использовать осознанно, преимущественно для расширения интерфейсов."
+  },
+  {
+    "id": "ts_046",
+    "topic": "TypeScript Mapped Types",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Что такое сопоставленные типы (Mapped Types)? Для чего нужны и как работают?",
+    "answer": "Mapped Types позволяют создавать новые типы, перебирая ключи существующего типа.\n\nСинтаксис:\n```typescript\ntype NewType<T> = {\n  [K in keyof T]: NewTypeOfValue;\n};\n```\n\nПример:\n```typescript\ntype Readonly<T> = {\n  readonly [P in keyof T]: T[P];\n};\n```\n\n**Возможности**:\n- Изменение модификаторов (`readonly`, `?`).\n- Трансформация типов значений.\n- Использование префиксов/суффиксов ключей (`keyof T` + `string`).\n\nИспользуются для создания утилитарных типов, адаптеров API, кастомных валидаторов и сложных абстракций."
+  },
+  {
+    "id": "ts_047",
+    "topic": "any vs unknown",
+    "category": "typescript",
+    "minLevel": 1,
+    "question": "В чем разница между типами `any` и `unknown`? Почему `unknown` считается более безопасным?",
+    "answer": "1. **`any`**: Отключает проверку типов. Переменная типа `any` может быть присвоена чему угодно, и к ней можно обращаться как к любому типу без ошибок компиляции. Это может привести к ошибкам времени выполнения, если типы не совпадают.\n2. **`unknown`**: Это типобезопасная версия `any`. Переменная типа `unknown` может быть присвоена чему угодно, но **нельзя** выполнять операции над ней (вызывать методы, обращаться к свойствам) без предварительного сужения типа (type narrowing).\n\n`unknown` безопаснее, потому что заставляет разработчика явно проверить тип (например, через `typeof` или `instanceof`) перед использованием значения, предотвращая потенциальные ошибки `TypeError`."
+  },
+  {
+    "id": "ts_048",
+    "topic": "Type Assertion vs Type Guard",
+    "category": "typescript",
+    "minLevel": 1,
+    "question": "Как сообщить TypeScript, что переменная имеет определенный тип, если он определен как `unknown` или `any`? В чем разница между тайп-гардами и приведением типов?",
+    "answer": "1. **Приведение типов (Type Assertion)**: Синтаксис `value as Type` или `<Type>value`. Это инструкция компилятору: «доверься мне, я знаю, что здесь лежит этот тип». Проверка типов на этапе выполнения не происходит. Если тип неверен, ошибка возникнет только во время выполнения.\n2. **Тайп-гарды (Type Guards)**: Использование выражений `typeof`, `instanceof` или пользовательских guard-функций (`is Type`). Это позволяет TypeScript сузить тип переменной в определенном блоке кода. Компилятор проверяет условие, и если оно истинно, он знает точный тип. Это безопаснее, так как защищает от ошибок времени выполнения.\n\nПример для `unknown`:\n```typescript\nif (typeof val === 'string') {\n  console.log(val.length); // OK\n}\n```"
+  },
+  {
+    "id": "ts_049",
+    "topic": "TypeScript Utility Types (Omit, Pick, Partial)",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Какие встроенные утилитарные типы (Utility Types) вы используете в TypeScript? Объясните работу Omit.",
+    "answer": "Популярные Utility Types: 1. `Pick<T, K>` — создает новый тип, выбрав поля K из T. 2. `Omit<T, K>` — создает новый тип, исключая поля K из T. Например, `Omit<User, 'password'>` создаст тип User без поля password. 3. `Partial<T>` — делает все поля опциональными. 4. `Required<T>` — делает все поля обязательными. 5. `Readonly<T>` — делает все поля только для чтения. Эти типы полезны для создания производных типов, DTO, интерфейсов для API ответов и предотвращения мутации данных. Они работают на этапе компиляции и не влияют на рантайм."
+  },
+  {
+    "id": "ts_050",
+    "topic": "Abstract Classes in TypeScript",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое абстрактный класс? Можно ли создавать его экземпляры? Как он используется в TypeScript?",
+    "answer": "Абстрактный класс (abstract class) — это шаблон для других классов. Он не может быть instantiated (создан напрямую) сам по себе. Он служит для определения базового интерфейса и общей логики, которую могут переиспользовать наследники. В TypeScript он объявляется ключевым словом `abstract`. Методы в абстрактном классе могут быть абстрактными (без реализации, только сигнатура) или иметь реализацию. Наследники обязаны реализовать абстрактные методы. Это полезно для создания базовых классов для UI-компонентов или сервисов."
+  },
+  {
+    "id": "ts_051",
+    "topic": "Super Keyword",
+    "category": "typescript",
+    "minLevel": 1,
+    "question": "Зачем нужно ключевое слово super? Где оно встречается?",
+    "answer": "Ключевое слово `super` используется в классах для вызова методов родительского класса. В конструкторах класса оно должно вызываться ДО обращения к `this`. В методах позволяет получить доступ к свойствам или методам родителя, переопределенным в текущем классе. Используется для наследования и расширения функциональности базового класса."
+  },
+  {
+    "id": "ts_052",
+    "topic": "Type Guards",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое Type Guard? Как работает оператор `in`?",
+    "answer": "Type Guard — это выражение, которое проверяет тип переменной во время выполнения и сужает тип в области видимости. Примеры: `typeof x === 'string'`, `Array.isArray(x)`, `x instanceof Class`. Оператор `in` проверяет наличие свойства у объекта. В TypeScript он используется как type guard для сужения типа union: `if ('name' in user) { // type of user is narrowed to objects with 'name' property }`."
+  },
+  {
+    "id": "ts_053",
+    "topic": "Infer Keyword",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Зачем нужно ключевое слово `infer`?",
+    "answer": "`infer` используется внутри условных типов (conditional types) для извлечения типа из другого типа. Позволяет «распаковать» сложный тип. Например, в `ReturnType<T>` или `Parameters<T>` мы используем `infer` чтобы получить тип аргументов или возвращаемого значения функции, не указывая их явно. Это ключевой механизм для создания сложных утилитных типов."
+  },
+  {
+    "id": "ts_054",
+    "topic": "Non-Empty String Type",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Как типизировать непустую строку в TypeScript?",
+    "answer": "Можно использовать шаблонные типы (Template Literal Types) или условные типы. Пример: `type NonEmptyString = string extends '' ? never : string;` (не совсем точно, лучше через проверку). Более правильный способ: `type NonEmptyString = string & { readonly __brand: 'NonEmpty' };` (фишер-тип) или использование условных типов: `type NonEmptyString = T extends '' ? never : T;` при использовании в функции. В TS 4.1+ можно использовать `string & {}` для исключения null/undefined, но для исключения пустой строки лучше использовать пользовательские типы-фильтры или валидацию в рантайме."
+  },
+  {
+    "id": "ts_055",
+    "topic": "Decorators",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое декораторы? Зачем они используются?",
+    "answer": "Декораторы — это специальный вид объявлений, которые могут быть прикреплены к классу, методу, аксессору или свойству. Они позволяют добавлять логику (метаданные, обертки) без изменения исходного кода. Например, `@Injectable()` в Angular для внедрения зависимостей, `@readonly` для запрета изменения. В ES2022 декораторы стали стандартной частью JavaScript/TypeScript. Используются для логирования, кэширования, валидации, авторизации."
+  },
+  {
+    "id": "ts_056",
+    "topic": "TypeScript and CSS Modules",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Как заставить TypeScript понимать CSS-модули?",
+    "answer": "Нужно создать файл декларации типов (например, `css.d.ts` или `modules.d.ts`) в папке `src` или `types`, где описать модуль: `declare module '*.module.css' { const classes: { [key: string]: string }; export default classes; }`. Это позволит импортировать CSS-модули в TS-файлы без ошибок компиляции."
+  },
+  {
+    "id": "ts_057",
+    "topic": "TypeScript: any, unknown, void, never",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "В чем разница между any, unknown, void и never?",
+    "answer": "1. any:\n- Отключает проверку типов. Переменная может иметь любой тип, и к ней можно обращаться как угодно. Опасен, так как компилятор не защитит от ошибок.\n\n2. unknown:\n- Более безопасная версия any. Переменная может иметь любой тип, но перед использованием она должна быть проверена (type guard), чтобы компилятор узнал ее конкретный тип.\n\n3. void:\n- Указывает на отсутствие возвращаемого значения. Обычно используется для функций, которые не возвращают ничего (возвращают undefined или ничего явно).\n\n4. never:\n- Тип, который никогда не встречается. Используется для функций, которые никогда не возвращают управление (бесконечные циклы, всегда выбрасывают ошибку) или для исчерпывающих проверок типов (exhaustive check)."
+  },
+  {
+    "id": "ts_058",
+    "topic": "TypeScript: Interface vs Type vs Abstract Class",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "В чем разница между interface, type и абстрактным классом?",
+    "answer": "1. Interface:\n- Предназначена для описания структуры объектов и сигнатур функций.\n- Поддержерит расширяемость через extends.\n- Поддержит декларативное слияние (declaration merging): два интерфейса с одинаковым именем объединяются.\n- Не может описывать примитивы или объединения (union types) напрямую так же гибко, как type.\n\n2. Type:\n- Более гибкий. Может описывать любые типы: примитивы, union, intersection, tuple, mapped types.\n- Не поддерживает декларативное слияние (ошибка при дублировании имени).\n- Может использоваться для создания алиасов типов.\n\n3. Abstract Class:\n- Класс, который нельзя инстанцировать напрямую. Предназначен для наследования.\n- Может содержать реализацию методов и состояние (поля).\n- Подклассы обязаны реализовать абстрактные методы.\n- Отличается от interface тем, что имеет runtime-поведение и наследование по классам (class-based inheritance), а не только структуру."
+  },
+  {
+    "id": "ts_059",
+    "topic": "TypeScript Utility Types",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Какие утилитарные типы (utility types) вы знаете?",
+    "answer": "1. Record<K, T>: Создает тип с ключами типа K и значениями типа T. Аналог объекта.\n2. Partial<T>: Делает все свойства типа T необязательными.\n3. Required<T>: Делает все свойства типа T обязательными.\n4. Readonly<T>: Делает все свойства типа T неизменяемыми (readonly).\n5. Pick<T, K>: Создает тип, включающий только указанные ключи K из типа T.\n6. Omit<T, K>: Создает тип, исключающий указанные ключи K из типа T.\n7. Exclude<T, U>: Исключает из объединения T типы, которые являются подтипом U.\n8. Extract<T, U>: Извлекает из объединения T типы, которые являются подтипом U.\n9. ReturnType<T>: Извлекает тип возвращаемого значения функции.\n10. Parameters<T>: Извлекает типы параметров функции."
+  },
+  {
+    "id": "ts_060",
+    "topic": "TypeScript: Type Guards",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "Что такое Type Guard? Как он работает?",
+    "answer": "Type Guard (Контроль типа) — это конструкция, которая позволяет сузить тип переменной внутри определенного блока кода.\n\nПримеры:\n1. Проверка typeof: if (typeof x === 'string') { ... } — внутри блока тип x считается string.\n2. Проверка instanceof: if (obj instanceof MyClass) { ... }\n3. Пользовательский guard (User-defined type guard): функция, возвращающая boolean, с возвратом типа (x is SpecificType).\n   function isFish(pet: Fish | Bird): pet is Fish { return pet.swim !== undefined; }\n   if (isFish(pet)) { pet.swim(); } // TS знает, что pet здесь типа Fish.\n\nЭто необходимо для безопасного доступа к специфичным свойствам или методам, когда тип переменной является объединением (union)."
+  },
+  {
+    "id": "ts_061",
+    "topic": "TypeScript: Generics in Higher-Order Functions",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Как типизировать функцию, которая принимает массив любого типа и коллбэк, работающий с элементами этого массива?",
+    "answer": "Использование дженериков (Generics):\n\nfunction processArray<T>(arr: T[], callback: (item: T) => void): void {\n  arr.forEach(item => callback(item));\n}\n\nПример использования:\nprocessArray<string>(['a', 'b'], (s) => console.log(s.toUpperCase()));\nprocessArray<number>([1, 2], (n) => console.log(n * 2));\n\nЕсли коллбэк возвращает значение:\nfunction mapArray<T, U>(arr: T[], callback: (item: T) => U): U[] {\n  return arr.map(callback);\n}\n\nЭто обеспечивает типобезопасность: если передать массив чисел, TS потребует, чтобы callback принимал число и возвращал тип U."
+  },
+  {
+    "id": "ts_062",
+    "topic": "TypeScript Utility Types and Generics",
+    "category": "typescript",
+    "minLevel": 3,
+    "question": "Как вы используете TypeScript в работе? Объясните разницу между `any`, `unknown` и `never`. Приведите пример использования утилитарных типов (например, `Pick`, `Omit`, `Partial`).",
+    "answer": "**Разница типов**:\n- `any`: Отключает проверку типов. Использовать не рекомендуется, так как это ведет к ошибкам времени выполнения.\n- `unknown`: Типобезопасная версия `any`. Перед использованием `unknown` требует проверки типа (type narrowing), например, через `typeof` или пользовательские guards.\n- `never`: Тип, который никогда не появляется. Используется для функций, которые всегда выбрасывают исключение или имеют бесконечный цикл, или как тип в `switch` для проверки исчерпываемости.\n\n**Утилитарные типы**:\n- `Pick<Type, Keys>`: Создает новый тип, включающий только указанные свойства.\n  `type UserPartial = Pick<User, 'name' | 'email'>;`\n- `Omit<Type, Keys>`: Создает новый тип, исключая указанные свойства.\n  `type UserWithoutId = Omit<User, 'id'>;`\n- `Partial<Type>`: Делает все свойства опциональными.\n  `type UserUpdate = Partial<User>;`\n\n**Генерики**: Позволяют создавать переиспользуемые компоненты и функции, работающие с разными типами данных, сохраняя строгую типизацию."
+  },
+  {
+    "id": "ts_063",
+    "topic": "Type vs Interface",
+    "category": "typescript",
+    "minLevel": 2,
+    "question": "В чем разница между `type` и `interface` в TypeScript? В каких случаях что предпочтительнее использовать?",
+    "answer": "1. **Расширение (Extending)**:\n   - `interface`: Используется `extends`. Поддерживает множественное наследование (`interface A extends B, C`).\n   - `type`: Используется пересечение (`&`) или объединение (`|`). `type A = B & C`.\n2. **Объединение имен (Declaration Merging)**:\n   - `interface`: Можно объявить интерфейс с одинаковым именем несколько раз, и они автоматически объединятся (declaration merging). Это полезно для расширения типов из внешних библиотик.\n   - `type`: Нельзя объявить тип с одинаковым именем дважды. Вызовет ошибку компиляции.\n3. **Гибкость**:\n   - `type`: Может описывать любые типы данных (примитивы, union, intersection, tuple, mapped types, conditional types).\n   - `interface`: В основном используется для описания структуры объектов и классов. Не может напрямую описывать примитивы или union-типы (хотя может быть частью union).\n\n**Рекомендация**: Использовать `interface` для описания структуры объектов (особенно публичных API), так как они расширяемы. Использовать `type` для сложных типов, union-ов, mapped-типов и алиасов примитивов."
+  }
+]

@@ -1,0 +1,906 @@
+[
+  {
+    "id": "js_001",
+    "topic": "var, let, const",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чём разница между var, let и const?",
+    "answer": "var имеет функциональную (или глобальную) область видимости, поднимается (hoisting) и инициализируется как undefined, может быть переобъявлен. let и const имеют блочную область видимости, попадают в Temporal Dead Zone до строки объявления и не могут быть переобъявлены. const запрещает повторное присваивание ссылки, но не делает содержимое объекта или массива иммутабельным."
+  },
+  {
+    "id": "js_002",
+    "topic": "Типы данных",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Какие типы данных существуют в JavaScript? Чем примитивы отличаются от объектов?",
+    "answer": "Примитивы (7 типов): string, number, bigint, boolean, undefined, null, symbol. Передаются по значению, иммутабельны. Объекты (Array, Function, Map, Set и др.) передаются по ссылке, мутабельны. При обращении к методу примитива происходит autoboxing — временная обёртка в объект: 'hello'.toUpperCase() создаёт объект String на время вызова."
+  },
+  {
+    "id": "js_003",
+    "topic": "undefined vs null",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чём разница между undefined и null?",
+    "answer": "undefined — значение по умолчанию для необъявленных переменных, отсутствующих аргументов и несуществующих свойств. null — явное программистское значение 'пусто', намеренное отсутствие объекта. typeof undefined === 'undefined', typeof null === 'object' (исторический баг). При строгом сравнении null === undefined → false, при нестрогом null == undefined → true."
+  },
+  {
+    "id": "js_004",
+    "topic": "== vs ===",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чём разница между == и ===? Когда можно использовать нестрогое сравнение?",
+    "answer": "=== сравнивает значение и тип без преобразований. == применяет алгоритм Abstract Equality Comparison: если типы разные — выполняет приведение. Примеры: 0 == '' → true, null == undefined → true, false == '0' → true. Единственный практический случай для == — одновременная проверка на null и undefined: if (x == null). В остальных случаях используйте ===."
+  },
+  {
+    "id": "js_005",
+    "topic": "typeof",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что возвращает оператор typeof? Перечислите все возможные значения.",
+    "answer": "typeof возвращает строку: 'undefined', 'boolean', 'number', 'bigint', 'string', 'symbol', 'function', 'object'. Важные особенности: typeof null === 'object' (баг спецификации), typeof function(){} === 'function' (хотя функция — объект), typeof [] === 'object' (не 'array'). Для проверки массива используйте Array.isArray(), для null — строгое сравнение value === null."
+  },
+  {
+    "id": "js_006",
+    "topic": "NaN",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что такое NaN? Почему NaN !== NaN, и как правильно проверить значение на NaN?",
+    "answer": "NaN (Not a Number) — результат недопустимой математической операции: parseInt('abc'), 0/0, Math.sqrt(-1). По спецификации IEEE 754 NaN — единственное значение, не равное самому себе. typeof NaN === 'number'. Правильная проверка: Number.isNaN(value) — строгая, не приводит тип. Глобальная isNaN() ненадёжна: isNaN('abc') → true из-за неявного приведения к числу."
+  },
+  {
+    "id": "js_007",
+    "topic": "Hoisting",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что такое hoisting (поднятие)? Как оно работает для var, function declaration и let/const?",
+    "answer": "Hoisting — механизм, при котором объявления перемещаются в начало своей области видимости на этапе компиляции. var: поднимается и инициализируется undefined — использование до объявления даёт undefined. function declaration: поднимается целиком — можно вызвать до строки объявления. let/const: поднимаются, но не инициализируются — до строки объявления находятся в Temporal Dead Zone, обращение бросает ReferenceError."
+  },
+  {
+    "id": "js_008",
+    "topic": "Замыкание (Closure)",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что такое замыкание? Приведите практический пример использования.",
+    "answer": "Замыкание — функция вместе с лексическим окружением, в котором она была создана. Функция сохраняет доступ к переменным из внешней области видимости даже после завершения её выполнения. Пример: createCounter() возвращает функцию-инкремент с доступом к приватной переменной count. Применения: инкапсуляция данных, partial application, memoization, event handlers с захватом контекста."
+  },
+  {
+    "id": "js_009",
+    "topic": "Стрелочные функции",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Чем стрелочные функции отличаются от обычных? Когда их не стоит использовать?",
+    "answer": "1) this: стрелочная функция захватывает this из лексического окружения, не имеет собственного. 2) arguments: нет объекта arguments. 3) prototype: нет prototype, нельзя использовать как конструктор с new. 4) Синтаксис: короче, неявный return для однострочных выражений. Когда НЕ использовать: методы объекта где нужен динамический this, обработчики событий где this === element, конструкторы."
+  },
+  {
+    "id": "js_010",
+    "topic": "Область видимости",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что такое лексическая область видимости? Как работает цепочка областей видимости?",
+    "answer": "Лексическая (статическая) область видимости определяется местом написания кода, а не местом вызова. При поиске переменной движок идёт вверх по цепочке: локальная → внешняя → ... → глобальная. Цепочка формируется в момент создания функции. Это основа замыканий. Противоположность — динамическая область видимости (как в Bash), где важен контекст вызова."
+  },
+  {
+    "id": "js_011",
+    "topic": "Прототипное наследование",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как работает прототипное наследование? Что такое __proto__ и prototype?",
+    "answer": "Каждый объект имеет скрытую ссылку [[Prototype]] (доступна через __proto__) на другой объект или null. При обращении к свойству движок ищет его в самом объекте, затем по цепочке прототипов до Object.prototype. prototype — свойство функций-конструкторов: при вызове через new созданный объект получает [[Prototype]] = Constructor.prototype. Object.create(proto) создаёт объект с заданным прототипом."
+  },
+  {
+    "id": "js_012",
+    "topic": "call, apply, bind",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чём разница между call, apply и bind?",
+    "answer": "Все три явно задают this для функции. call(thisArg, arg1, arg2) — немедленно вызывает функцию, аргументы через запятую. apply(thisArg, [arg1, arg2]) — немедленно вызывает, аргументы в массиве. bind(thisArg, ...args) — возвращает новую функцию с привязанным this и опционально зафиксированными первыми аргументами (partial application), не вызывает сразу. bind нельзя переопределить повторным bind или call/apply."
+  },
+  {
+    "id": "js_013",
+    "topic": "this",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как определяется значение this? Объясните правила определения контекста.",
+    "answer": "Правила по приоритету (от высшего к низшему): 1) new binding: new Fn() → this = созданный объект. 2) Явная привязка: call/apply/bind. 3) Неявная привязка: obj.method() → this = obj. 4) Стандартная: func() → undefined (strict) или globalThis. Стрелочные функции — исключение: this из лексического контекста, не подчиняется этим правилам. Потеря контекста происходит при присваивании метода в переменную: const fn = obj.method; fn() — this уже не obj."
+  },
+  {
+    "id": "js_014",
+    "topic": "Event Loop",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как работает Event Loop в JavaScript?",
+    "answer": "JavaScript однопоточный с неблокирующей моделью ввода-вывода. Event Loop постоянно проверяет: если Call Stack пуст — взять задачу из очереди. Компоненты: Call Stack (синхронный стек), Web APIs (таймеры, fetch, DOM events — асинхронные операции вне JS), Microtask Queue (Promise.then, queueMicrotask, MutationObserver), Macrotask Queue (setTimeout, setInterval, I/O). После каждой macrotask полностью очищается microtask queue перед следующей macrotask."
+  },
+  {
+    "id": "js_015",
+    "topic": "Promise",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Что такое Promise? Какие состояния он имеет и как работает цепочка .then()?",
+    "answer": "Promise — объект, представляющий асинхронную операцию. Состояния: pending (ожидание), fulfilled (выполнен), rejected (отклонён) — меняются только один раз. .then(onFulfilled, onRejected) возвращает новый Promise: возвращаемое значение из обработчика становится результатом следующего. .catch(fn) — аналог .then(null, fn). .finally(fn) выполняется в любом случае, не меняет результат. Промисы решают callback hell и гарантируют асинхронность обработчиков."
+  },
+  {
+    "id": "js_016",
+    "topic": "async/await",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как работает async/await? Чем отличается от цепочки .then()?",
+    "answer": "async функция всегда возвращает Promise. await приостанавливает выполнение async-функции до разрешения промиса, не блокируя основной поток. Под капотом — синтаксический сахар над генераторами и промисами. Преимущества перед .then(): линейный читаемый код, привычная обработка ошибок через try/catch, удобная отладка. Ловушка: await в forEach не даёт последовательности — для последовательного выполнения используйте for...of; для параллельного — Promise.all с .map(async fn)."
+  },
+  {
+    "id": "js_017",
+    "topic": "Деструктуризация",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как работает деструктуризация объектов и массивов?",
+    "answer": "Объект: const { a, b: renamed, c = default } = obj — извлекает свойства, поддерживает переименование и дефолтные значения. Массив: const [first, , third, ...rest] = arr — по позиции. Вложенная: const { user: { name } } = data. Применения: параметры функций (const fn = ({ id, name }) => ...), swap переменных ([a, b] = [b, a]), импорты из модулей, работа с ответами API. Деструктуризация в параметрах — стандарт в React компонентах."
+  },
+  {
+    "id": "js_018",
+    "topic": "Spread и Rest",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чём разница между spread (...) и rest (...)?",
+    "answer": "Визуально одинаковы, но работают противоположно. Spread 'разворачивает' итерируемое: [...arr1, ...arr2] — объединение массивов; {...obj1, ...obj2} — слияние объектов (shallow); fn(...args) — передача массива как аргументов. Rest 'собирает' оставшиеся элементы: function fn(first, ...rest) — rest это массив оставшихся аргументов; const { a, ...remaining } = obj — remaining содержит все кроме a. Rest всегда последний параметр."
+  },
+  {
+    "id": "js_019",
+    "topic": "Map и Set",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чём преимущества Map и Set над обычными объектами и массивами?",
+    "answer": "Map vs Object: любой тип ключа (объекты, функции), гарантированный порядок вставки, свойство .size, нет унаследованных ключей от прототипа, лучшая производительность при частых добавлениях/удалениях. Set vs Array: хранит только уникальные значения, O(1) для has/add/delete (у Array includes — O(n)), элегантная дедупликация: [...new Set(arr)]. Оба поддерживают for...of и spread-операции."
+  },
+  {
+    "id": "js_020",
+    "topic": "for...in vs for...of",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чём разница между for...in и for...of?",
+    "answer": "for...in итерирует по перечисляемым свойствам объекта (ключи), включая унаследованные — плохо подходит для массивов (итерирует индексы как строки плюс унаследованные свойства). for...of итерирует по итерируемым объектам (Symbol.iterator): массивы, строки, Map, Set, NodeList — по значениям. Для массивов предпочтительны forEach/map/for...of. for...in применяют для перебора ключей объекта (с hasOwnProperty для безопасности)."
+  },
+  {
+    "id": "js_021",
+    "topic": "Микрозадачи и макрозадачи",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "В чём разница между микрозадачами и макрозадачами? Каков порядок их выполнения?",
+    "answer": "Макрозадачи (Task Queue): setTimeout, setInterval, setImmediate, I/O, UI render. Микрозадачи (Microtask Queue): Promise.then/catch/finally, queueMicrotask(), MutationObserver, async/await-продолжения. Порядок: после каждой макрозадачи Event Loop полностью опустошает очередь микрозадач — включая те, что добавлены в процессе обработки. Затем берётся следующая макрозадача. Следствие: Promise.then всегда выполнится раньше следующего setTimeout(fn, 0)."
+  },
+  {
+    "id": "js_022",
+    "topic": "Promise.all / allSettled / race / any",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Чем отличаются Promise.all, Promise.allSettled, Promise.race и Promise.any?",
+    "answer": "Promise.all: ждёт все, возвращает массив результатов по порядку, при первой ошибке немедленно отклоняется (fail-fast). Promise.allSettled: ждёт все, возвращает [{status, value/reason}] для каждого — никогда не отклоняется. Promise.race: возвращает результат первого завершившегося (fulfilled или rejected). Promise.any: возвращает первый fulfilled, если все rejected — AggregateError. Применение: all — параллельные зависимые запросы; allSettled — нужны все результаты; race — таймаут; any — первый успешный из нескольких источников."
+  },
+  {
+    "id": "js_023",
+    "topic": "WeakMap и WeakSet",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Чем WeakMap и WeakSet отличаются от Map и Set? Для чего используются?",
+    "answer": "WeakMap: ключи только объекты, слабые ссылки — если объект-ключ нигде больше не упоминается, запись автоматически удаляется GC. Не перечисляемый (нет size, forEach, итерации). WeakSet: то же для объектов-значений. Применение WeakMap: хранение данных, связанных с DOM-элементами без риска утечек памяти; кэширование результатов по объекту-ключу. WeakSet: отслеживание посещённых объектов при обходе циклических структур. Главное преимущество — автоматическое освобождение памяти при удалении объекта."
+  },
+  {
+    "id": "js_024",
+    "topic": "Symbol",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое Symbol и для чего используется?",
+    "answer": "Symbol — примитивный тип, каждое значение которого уникально: Symbol('desc') !== Symbol('desc') даже с одинаковым описанием. Применения: 1) Уникальные ключи свойств без конфликтов (не отображаются в for...in и JSON.stringify). 2) Well-known symbols для кастомизации поведения: Symbol.iterator, Symbol.toPrimitive, Symbol.hasInstance, Symbol.asyncIterator. 3) Symbol.for(key) — глобальный реестр для sharing между модулями. 4) 'Скрытые' приватные свойства до появления private class fields (#)."
+  },
+  {
+    "id": "js_025",
+    "topic": "Генераторы",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое генераторы (function*)? Как они связаны с итераторами?",
+    "answer": "Итератор — объект с методом next(), возвращающим { value, done }. Генератор (function*) автоматически создаёт итератор. yield приостанавливает выполнение, возвращая значение. next(value) возобновляет с переданным значением. Применения: ленивые последовательности (бесконечные ряды), пошаговая обработка данных, async-генераторы (async function*) для стриминга. Генераторы — основа Redux-Saga и исторически лежали в основе async/await до его стандартизации."
+  },
+  {
+    "id": "js_026",
+    "topic": "Temporal Dead Zone",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое Temporal Dead Zone (TDZ)?",
+    "answer": "TDZ — период от начала блока до строки объявления переменной let/const. В этот период переменная существует (поднята), но не инициализирована. Любой доступ бросает ReferenceError. Пример: console.log(x); let x = 5; — ReferenceError. Важно: typeof тоже не спасает для let/const в TDZ — бросит ReferenceError (в отличие от var, где typeof вернул бы 'undefined'). TDZ создан намеренно для выявления ошибок использования переменных до инициализации."
+  },
+  {
+    "id": "js_027",
+    "topic": "typeof null === 'object'",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Почему typeof null возвращает 'object'? Как правильно проверить на null?",
+    "answer": "Исторический баг из первой реализации JS (1995). В исходном движке значения хранились с тегом типа в низких битах: объекты имели тег 000, null представлялся нулевым указателем (0x00) — совпадение с тегом объекта. Исправление сломало бы обратную совместимость. Правильные проверки: строгое сравнение value === null, или value == null (дополнительно ловит undefined). Object.prototype.toString.call(null) вернёт '[object Null]'."
+  },
+  {
+    "id": "js_028",
+    "topic": "Shallow vs Deep Copy",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "В чём разница между поверхностным и глубоким копированием? Как реализовать глубокое копирование?",
+    "answer": "Shallow copy копирует только верхний уровень — вложенные объекты/массивы остаются ссылками. Методы: Object.assign({}, obj), spread {...obj}. Deep copy полностью независим от оригинала. Способы: 1) structuredClone(obj) — нативный API, поддерживает Date, Map, Set, RegExp, ArrayBuffer, циклические ссылки; не поддерживает Function, Symbol. 2) JSON.parse(JSON.stringify(obj)) — теряет undefined, Function, Date превращает в строку, Map/Set → {}. 3) Рекурсивная функция. В React state важно не мутировать — shallow copy достаточна для первого уровня."
+  },
+  {
+    "id": "js_032",
+    "topic": "IIFE и модульный паттерн",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое IIFE и модульный паттерн? Зачем они нужны?",
+    "answer": "IIFE (Immediately Invoked Function Expression) — функция, выполняющаяся немедленно: (function() { ... })() или (() => {})(). Создаёт изолированную область видимости. Модульный паттерн использует IIFE для инкапсуляции: возвращает объект с публичными методами, закрывающими приватные переменные. До ES Modules был основным способом изоляции кода. Сегодня заменён нативными import/export, но актуален для легаси-кода и скриптов без бандлера."
+  },
+  {
+    "id": "js_033",
+    "topic": "Optional chaining и Nullish coalescing",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как работают ?. (optional chaining) и ?? (nullish coalescing)?",
+    "answer": "Optional chaining (?.) безопасно обращается к вложенным свойствам: obj?.prop?.nested — если obj или obj.prop равны null/undefined, возвращает undefined вместо ошибки. Работает для свойств (obj?.prop), методов (obj?.method()), индексов (arr?.[0]). Nullish coalescing (??) возвращает правый операнд только если левый === null или === undefined. В отличие от ||, не считает 0, '', false, NaN ложными. Пример: const name = user?.profile?.name ?? 'Аноним'."
+  },
+  {
+    "id": "js_034",
+    "topic": "Приведение типов",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что выведет: 1 + '2', '3' - 1, true + true, null + 1, [] + {}?",
+    "answer": "1 + '2' → '12' (number + string → конкатенация). '3' - 1 → 2 (строка приводится к числу при арифметике). true + true → 2 (boolean → number). null + 1 → 1 (null → 0). [] + {} → '[object Object]' ([] → '', {} → '[object Object]'). Запомнить: оператор + с любой строкой даёт строку; остальные арифметические операции приводят к числу; null → 0, undefined → NaN, false → 0, true → 1."
+  },
+  {
+    "id": "js_035",
+    "topic": "Array.sort",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Почему [10, 9, 2, 1, 100].sort() возвращает [1, 10, 100, 2, 9]? Как правильно отсортировать числа?",
+    "answer": "Array.sort() без аргументов приводит элементы к строкам и сортирует лексикографически: '100' < '2' (сравниваются символы). Метод мутирует исходный массив. Для числовой сортировки: arr.sort((a, b) => a - b) — по возрастанию, (b - a) — по убыванию. V8 использует TimSort (гибрид merge sort и insertion sort), стабильный с ES2019. Иммутабельная версия: arr.toSorted((a, b) => a - b) (ES2023). Для строк с учётом локали: arr.sort((a, b) => a.localeCompare(b, 'ru'))."
+  },
+  {
+    "id": "js_037",
+    "topic": "Proxy и Reflect",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Что такое Proxy и Reflect? Приведите практические примеры использования.",
+    "answer": "Proxy оборачивает объект и перехватывает операции через ловушки (traps): get, set, has, deleteProperty, apply, construct и др. Синтаксис: new Proxy(target, handler). Reflect предоставляет методы для стандартных операций — обычно используется внутри трапов для вызова дефолтного поведения: Reflect.get(target, prop, receiver). Применения: 1) Валидация данных в set. 2) Vue 3 использует Proxy для реактивной системы. 3) Логирование обращений. 4) Ленивая инициализация. 5) Иммутабельные объекты. 6) Виртуальные свойства."
+  },
+  {
+    "id": "js_038",
+    "topic": "Движок V8: JIT, Hidden Classes, Inline Caching",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Как V8 оптимизирует выполнение JavaScript? Что такое Hidden Classes и Inline Caching?",
+    "answer": "V8 парсит JS в AST → компилирует в байт-код (Ignition) → профилирует 'горячий' код → JIT-компилирует в нативный (TurboFan). Hidden Classes: для каждого уникального набора свойств V8 создаёт скрытый класс. Добавление свойств в одном порядке → объекты делят класс → быстрый доступ. Разный порядок → разные классы → деоптимизация. Inline Caching: V8 кэширует тип объекта при первом вызове метода. Если тип совпадает → monomorphic IC → очень быстро. Практика: инициализируйте все свойства в конструкторе в одном порядке."
+  },
+  {
+    "id": "js_039",
+    "topic": "Garbage Collection в V8",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Как работает Garbage Collection в V8? Что такое поколенческий сборщик?",
+    "answer": "V8 использует поколенческий (generational) GC. Heap делится на: Young Generation (новые объекты, два Semi-spaces: From/To) — алгоритм Scavenge (копирующий): живые объекты копируются в другое полупространство, мусор выбрасывается — быстрый, малый объём. Old Generation (пережившие несколько сборок) — Mark-Sweep-Compact: обход графа от корней, освобождение мусора, дефрагментация. Инкрементальная маркировка и конкурентная сборка снижают паузы. Практика: очищайте event listeners, используйте WeakMap для кэшей, избегайте долгоживущих ссылок на DOM."
+  },
+  {
+    "id": "js_041",
+    "topic": "Порядок выполнения: sync + microtask + macrotask",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Что выведет код: console.log('1'); setTimeout(() => console.log('2'), 0); Promise.resolve().then(() => console.log('3')); console.log('4');",
+    "answer": "Вывод: 1, 4, 3, 2. Порядок: весь синхронный код (1, 4) → микрозадачи (Promise.then → 3) → макрозадача (setTimeout → 2). Разбор: console.log('1') → стек, выводит '1'. setTimeout → Web API, колбэк в macrotask queue. Promise.resolve().then → колбэк в microtask queue. console.log('4') → выводит '4'. Стек пуст → полная очистка microtask queue: '3'. Стек и microtask пусты → следующая macrotask: '2'."
+  },
+  {
+    "id": "js_042",
+    "topic": "structuredClone vs JSON vs spread",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Чем structuredClone отличается от JSON.parse(JSON.stringify()) и spread? Когда что использовать?",
+    "answer": "Spread ({...obj}): shallow copy, вложенные объекты — ссылки. JSON round-trip: потери — undefined убирается, Date→string, Function убирается, Map/Set→{}, Symbol убирается, Infinity/NaN→null, циклические ссылки → ошибка. structuredClone: настоящий deep clone, поддерживает Date, Map, Set, RegExp, ArrayBuffer, TypedArray, циклические ссылки. Не поддерживает: Function, Symbol, DOM-узлы. Быстрее JSON для больших объектов. Выбор: shallow → spread; простые data-объекты → JSON; сложные структуры → structuredClone."
+  },
+  {
+    "id": "js_044",
+    "topic": "Tagged template literals",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Что такое Tagged template literals? Как работают и где применяются?",
+    "answer": "Tagged template literals — функция перед template literal: tag`text ${expr} text`. Функция получает массив строк-частей и остальные аргументы — интерполированные значения. Пример: function highlight(strings, ...values) { return strings.reduce((r, s, i) => r + s + (values[i] !== undefined ? '<b>' + values[i] + '</b>' : ''), ''); }. Реальные применения: styled-components (css`...`), безопасные SQL-запросы с экранированием (sql``), html`` (XSS-защита), gql`` (GraphQL-запросы), i18n."
+  },
+  {
+    "id": "js_045",
+    "topic": "ES Modules vs CommonJS",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "В чём разница между ES Modules (import/export) и CommonJS (require)?",
+    "answer": "CommonJS: синхронный require(), разрешается в runtime, циклические зависимости — объект может быть частично заполнен, экспорты — копии значений на момент вызова. ESM: статический import анализируется на этапе парсинга (не runtime), поддерживает tree-shaking, биндинги живые (изменение в экспортирующем модуле видно импортёру), поддерживает top-level await. Интероп в Node.js: .mjs/.cjs или 'type' в package.json. Бандлеры (Vite, Webpack) используют ESM для tree-shaking. Динамический import() работает в обоих."
+  },
+  {
+    "id": "js_046",
+    "topic": "AbortController",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Что такое AbortController и как его использовать для отмены fetch-запросов?",
+    "answer": "AbortController — API для отмены асинхронных операций. controller = new AbortController(), сигнал controller.signal передаётся в fetch: fetch(url, { signal: controller.signal }). При вызове controller.abort() fetch отклоняет промис с AbortError. Паттерн в React useEffect: const controller = new AbortController(); fetch(url, { signal: controller.signal }).catch(e => { if (e.name !== 'AbortError') handleError(e); }); return () => controller.abort(). Это решает race condition при быстрой смене зависимостей. Работает также с XMLHttpRequest, ReadableStream."
+  },
+  {
+    "id": "js_047",
+    "topic": "Паттерн Observable",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Что такое паттерн Observable? Реализуйте минимальный Observable.",
+    "answer": "Observable — поток данных, на который можно подписаться. В отличие от Promise: мультизначный, отменяемый, lazy (не выполняется без подписки). Минимальная реализация: class Observable { constructor(subscriber) { this._subscriber = subscriber; } subscribe(observer) { const sub = this._subscriber({ next: v => observer.next?.(v), error: e => observer.error?.(e), complete: () => observer.complete?.() }); return { unsubscribe: () => sub?.() }; } }. Основа RxJS. Применение: потоки событий, WebSocket, real-time данные, сложные async-флоу с трансформациями (map, filter, switchMap)."
+  },
+  {
+    "id": "js_048",
+    "topic": "Trampolining",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Что такое trampolining и как оно решает проблему stack overflow при глубокой рекурсии?",
+    "answer": "Глубокая рекурсия (~>10k вызовов) вызывает RangeError: Maximum call stack size exceeded. Trampolining: рекурсивная функция возвращает замыкание вместо рекурсивного вызова, внешний цикл выполняет цепочку. Реализация: function trampoline(fn) { return function(...args) { let result = fn(...args); while (typeof result === 'function') result = result(); return result; }; }. Функция: const fact = (n, acc = 1) => n <= 1 ? acc : () => fact(n - 1, n * acc); const factorial = trampoline(fact); factorial(100000). V8 не реализует Tail Call Optimization (кроме Safari), поэтому trampoline — практическое решение."
+  },
+  {
+    "id": "js_049",
+    "topic": "WeakRef и FinalizationRegistry",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Что такое WeakRef и FinalizationRegistry? Когда их стоит использовать?",
+    "answer": "WeakRef — слабая ссылка на объект: не препятствует сборке мусора. ref = new WeakRef(obj); ref.deref() возвращает объект или undefined если уже собран. FinalizationRegistry — регистрирует callback, вызываемый после GC объекта: registry = new FinalizationRegistry(key => cache.delete(key)); registry.register(obj, cacheKey). Применение: кэши без удержания объектов от GC, отладочные инструменты. Ограничения: момент вызова callback не гарантирован и может не произойти при завершении процесса. В большинстве случаев WeakMap предпочтительнее — более предсказуем."
+  },
+  {
+    "id": "js_050",
+    "topic": "Иммутабельные паттерны",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Как работать с иммутабельными данными в JavaScript? Паттерны обновления без мутации.",
+    "answer": "Object.freeze(): поверхностная иммутабельность. Функциональные обновления без мутации: добавление в массив — [...arr, item]; удаление — arr.filter(x => x !== item); обновление — arr.map(x => x.id === id ? {...x, ...update} : x). Обновление вложенного объекта — {...state, user: {...state.user, name: newName}}. Библиотека immer: позволяет писать мутирующий код через Proxy, получая иммутабельный результат — используется в Redux Toolkit. structuredClone + freeze — для строгой иммутабельности. В React: никогда не мутировать стейт напрямую."
+  },
+  {
+    "id": "js_051",
+    "topic": "Дескрипторы свойств (Property Descriptors)",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое дескрипторы свойств объекта? Как работают Object.defineProperty, Object.freeze и Object.seal?",
+    "answer": "Каждое свойство объекта имеет дескрипторы: value (значение), writable (разрешено ли присваивание), enumerable (видно в for...in / Object.keys), configurable (можно ли удалить и переопределить дескриптор). Object.defineProperty(obj, 'key', { value: 42, writable: false, enumerable: false, configurable: false }) — явное управление. Object.freeze(obj): writable: false + configurable: false для всех свойств — shallow (вложенные объекты не заморожены). Object.seal(obj): configurable: false — нельзя добавлять/удалять свойства, но изменять значения можно. Object.isFrozen() / Object.isSealed() — проверка. Применение: иммутабельные конфиги, защита констант, Value Object паттерн."
+  },
+  {
+    "id": "js_052",
+    "topic": "Замыкания в циклах: var vs let в setTimeout",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Почему `for (var i = 0; i < 3; i++) { setTimeout(() => console.log(i), 0); }` выводит 3 3 3, а не 0 1 2? Как исправить несколькими способами?",
+    "answer": "var имеет функциональную область видимости — все три итерации разделяют одну переменную i. К моменту вызова колбэков setTimeout (после очистки стека) цикл завершён, i === 3. Исправления: 1) let вместо var: создаёт новую привязку на каждой итерации → 0 1 2. 2) IIFE: (function(i) { setTimeout(() => console.log(i), 0); })(i) — захват текущего значения. 3) Третий аргумент setTimeout: setTimeout(console.log, 0, i) — i передаётся как аргумент колбэку. 4) bind: setTimeout(console.log.bind(null, i), 0). Ключевое: проблема не в setTimeout, а в том что var не создаёт отдельную переменную для каждой итерации."
+  },
+  {
+    "id": "js_053",
+    "topic": "forEach с async/await: отсутствие последовательности",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Почему array.forEach(async item => { await processItem(item); }) не выполняет операции последовательно? Как добиться последовательного и параллельного выполнения?",
+    "answer": "forEach игнорирует возвращаемое значение колбэка. async-функция возвращает Promise, но forEach его не ожидает — все итерации запускаются параллельно немедленно. Для последовательного выполнения (одна за другой): for...of: for (const item of array) { await processItem(item); }. Или reduce: await array.reduce(async (acc, item) => { await acc; return processItem(item); }, Promise.resolve()). Для параллельного (быстрее, когда операции независимы): await Promise.all(array.map(item => processItem(item))). Правило: если нужен await в цикле — только for...of или for...of с Promise.all для параллельности."
+  },
+  {
+    "id": "js_054",
+    "topic": "Event Loop: порядок с цепочкой Promise.resolve",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Что выведет: console.log('1'); setTimeout(() => console.log('2'), 0); Promise.resolve().then(() => { console.log('3'); return Promise.resolve(); }).then(() => console.log('4')); console.log('5');",
+    "answer": "Вывод: 1 → 5 → 3 → 4 → 2. Разбор: синхронный код выводит '1' и '5'. Первый .then добавлен в microtask queue → выводит '3', return Promise.resolve() создаёт дополнительный microtask tick — следующий .then добавляется в microtask queue. Microtask queue ещё не пуста → выводит '4'. Только после полной очистки microtask queue — macrotask setTimeout → '2'. Ключевой момент: return Promise.resolve() внутри .then добавляет ещё один tick в microtask queue, но не переключается на macrotask. Поэтому '4' появляется до '2' несмотря на то что setTimeout был зарегистрирован раньше второго .then."
+  },
+  {
+    "id": "js_055",
+    "topic": "useRef для timer ID в debounce: почему не useState",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Почему для хранения timer ID в useDebounce хуке используют useRef, а не useState? Что произойдёт если заменить useRef на useState?",
+    "answer": "useState: изменение значения вызывает ре-рендер компонента. Для timer ID ре-рендер не нужен — он только ломает debounce (при каждом setState компонент рендерится, useEffect запускается заново). useRef: изменение .current не вызывает ре-рендер — хранит мутируемое значение между рендерами без побочных эффектов. Реализация useDebounce: const timerRef = useRef(null); useEffect(() => { timerRef.current = setTimeout(() => setValue(value), delay); return () => clearTimeout(timerRef.current); }, [value, delay]); Правило: если значение влияет на UI → useState. Если значение нужно помнить между рендерами, но оно не влияет на отображение → useRef. Примеры для useRef: timer ID, AbortController, предыдущее значение, счётчик рендеров, WebSocket соединение."
+  },
+  {
+    "id": "js_056",
+    "topic": "Поиск элемента в массиве (JS методы)",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Какие встроенные методы JavaScript вы можете использовать для поиска объекта с определенным ID в массиве? Перечислите варианты.",
+    "answer": "Основные методы для поиска:\n1.  **`find(callback)`:** Возвращает *первый* элемент, удовлетворяющий условию. Самый распространенный и читаемый вариант.\n2.  **`findIndex(callback)`:** Возвращает индекс первого подходящего элемента или -1. Полезно, если нужен индекс для удаления или обновления.\n3.  **`filter(callback)`:** Возвращает *массив* всех подходящих элементов. Используется, если элементов может быть несколько.\n4.  **`some(callback)`:** Возвращает `true`, если хотя бы один элемент подходит. Полезно для проверки существования без необходимости получать сам элемент.\n5.  **`includes`:** Работает только для примитивов (чисел, строк) или сравнения по ссылке для объектов (не подходит для поиска по свойству объекта в массиве объектов).\n6.  **Циклы (`for`, `for...of`):** Классический способ. Может быть быстрее в очень горячих путях, но менее читаем и функционален в JS."
+  },
+  {
+    "id": "js_057",
+    "topic": "Рефакторинг плоского массива в дерево (Оптимизация)",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как оптимизировать функцию преобразования плоского массива папок в дерево, чтобы выполнить её за один проход (one-pass)?",
+    "answer": "Для выполнения за один проход (O(N)) необходимо использовать мапу (объект) для быстрого доступа к элементам по ID.\n\n**Алгоритм одного прохода:**\n1.  Создать пустой объект `map` и массив `roots`.\n2.  Пройти по исходному массиву `folders`:\n    *   Для текущего элемента `folder`:\n        *   Создать копию объекта с пустым массивом `children` (если он еще не создан в мапе) и добавить в `map` по ключу `folder.id`.\n        *   Проверить `folder.parentId`:\n            *   Если `parentId` существует и есть элемент с таким ID в `map`:\n                *   Добавить текущий элемент (`map[folder.id]`) в `children` элемента `map[folder.parentId]`.\n            *   Если `parentId` отсутствует (или равен корню):\n                *   Добавить текущий элемент в массив `roots`.\n3.  Вернуть `roots`.\n\n**Почему это работает за один проход?**\nДаже если родитель встречается в массиве *после* ребенка, мы сначала создаем запись в `map` для ребенка. Когда мы дойдем до родителя в цикле, мы найдем ребенка в `map` и добавим его в `children` родителя. Поскольку `map` содержит ссылки на объекты, изменения в объектах внутри `map` автоматически отражаются в структуре, которую мы формируем.\n\n**Важно:** Порядок элементов в исходном массиве не имеет значения для этого подхода, в отличие от некоторых других алгоритмов."
+  },
+  {
+    "id": "js_058",
+    "topic": "Event Loop and Task Queues",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как работает Event Loop? В каком порядке выполняются синхронный код, микрозадачи и макрозадачи?",
+    "answer": "Event Loop — механизм, позволяющий JavaScript выполнять неблокирующие операции.\n1. **Call Stack**: Выполняет синхронный код.\n2. **Microtask Queue**: Очередь микрозадач (Promise.then, async/await, MutationObserver, queueMicrotask). Выполняется **сразу после** очистки Call Stack, до передачи управления браузеру.\n3. **Macrotask Queue**: Очередь макрозадач (setTimeout, setInterval, I/O, UI rendering). Выполняется **одна задача** за раз, после того как будут выполнены все микрозадачи.\n**Порядок**: Синхронный код -> Все микрозадачи -> Одна макрозадача -> Рендеринг (если есть изменения) -> Повтор.\nВажно: Микрозадачи всегда имеют приоритет перед макрозадачами."
+  },
+  {
+    "id": "js_059",
+    "topic": "Function Invocation and 'this' Context",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чем разница между вызовом функции как `myFunc()` и как `new myFunc()`? Что будет в `this`?",
+    "answer": "1. **`myFunc()` (Regular Call)**: `this` ссылается на глобальный объект (`window` в браузере) в non-strict mode, или `undefined` в strict mode. Функция выполняется как обычная процедура.\n2. **`new myFunc()` (Constructor Call)**: \n   - Создается новый пустой объект.\n   - `this` внутри функции ссылается на этот новый объект.\n   - Тело функции выполняется, модифицируя `this`.\n   - Если функция не возвращает собственный объект, `new` возвращает созданный `this`.\nЭто основа прототипного наследования в JS."
+  },
+  {
+    "id": "js_060",
+    "topic": "Loss of Context and bind/call/apply",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Если метод объекта сохранить в переменную и вызвать отдельно, что будет с `this`? Как это исправить?",
+    "answer": "При сохранении метода в переменную (`const method = obj.method`) контекст (`this`) теряется. При вызове `method()` `this` будет глобальным (или `undefined`).\n**Решения:**\n1. **`.bind(this)`**: Создает новую функцию с жестко привязанным контекстом. Возвращает новую функцию.\n2. **`.call(thisArg, arg1, ...)`**: Вызывает функцию сразу с указанным контекстом.\n3. **`.apply(thisArg, [args])`**: Аналог call, но аргументы передаются массивом.\n**Оптимизация**: Если контекст нужен только один раз, лучше использовать `call` или `apply`, чтобы не создавать лишнюю функцию-обертку (как делает `bind`)."
+  },
+  {
+    "id": "js_061",
+    "topic": "Closures and Lexical Environment",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое замыкание (Closure)? Какие объекты создаются в памяти при его работе?",
+    "answer": "Замыкание — это функция вместе с ссылкой на ее лексическое окружение (Lexical Environment).\n**Как работает:**\n1. Когда функция создается, она запоминает переменные из области видимости, в которой была создана, даже после того, как эта область завершила выполнение.\n2. В памяти создается объект лексического окружения, содержащий ссылки на внешние переменные.\n3. Внутренняя функция имеет доступ к этим переменным через цепочку лексических окружений (scope chain).\n**Применение**: Приватные переменные, функции-фабрики, debounce/throttle, сохранение состояния в асинхронных колбэках."
+  },
+  {
+    "id": "js_062",
+    "topic": "Event Loop Execution Order Prediction",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Определите порядок вывода в консоль для кода с setTimeout, Promise и синхронным кодом.",
+    "answer": "Правило: Синхронный код -> Микрозадачи (Promise) -> Макрозадачи (setTimeout).\nПример:\n```javascript\nconsole.log(1); // Sync\nsetTimeout(() => console.log(2), 0); // Macrotask\nPromise.resolve().then(() => console.log(3)); // Microtask\nconsole.log(4); // Sync\nsetTimeout(() => console.log(5), 0); // Macrotask (добавляется после первого)\nPromise.resolve().then(() => console.log(6)); // Microtask\n```\n**Порядок**: 1, 4, 3, 6, 2, 5.\n1. Выполняется синхронный код (1, 4). В очередь макрозадач добавляются 2 и 5. В очередь микрозадач добавляются 3 и 6.\n2. Call Stack пуст. Выполняются микрозадачи (3, 6).\n3. Выполняется первая макрозадача (2). Во время ее выполнения может добавиться новая микрозадача (например, 4 в примере из транскрипта, если там был async/await внутри setTimeout), которая выполнится перед следующей макрозадачей.\n4. Следующая макрозадача (5)."
+  },
+  {
+    "id": "js_063",
+    "topic": "Event Loop Phases and React Synthetic Events",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Какие фазы событий в JS? Чем React-события отличаются от нативных `addEventListener`? Как предотвратить всплытие?",
+    "answer": "Фазы событий: 1) Capturing (погружение), 2) Target (целевая), 3) Bubbling (всплытие). **Нативные события**: `addEventListener('click', handler, useCapture)`. Позволяют ловить на любой фазе. **React-события**: Это синтетические события (SyntheticEvent), обернутые вокруг нативных. Они используют делегирование: React вешает один обработчик на корень дерева (document) и обрабатывает события там. Это дает кроссбраузерность и производительность. **Всплытие**: В React можно вызвать `event.stopPropagation()` внутри обработчика, чтобы остановить всплытие и предотвратить срабатывание обработчиков на родительских элементах. В нативном JS — аналогично."
+  },
+  {
+    "id": "js_064",
+    "topic": "JavaScript Proxy",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое Proxy в JavaScript?",
+    "answer": "Объект `Proxy` позволяет создать обертку над другим объектом (или функцией) и перехватывать базовые операции над ним (чтение свойств, запись, вызов функции, владение свойством и т.д.) через методы-ловушки (traps) в объекте `handler`. Применяется для: 1. Валидации данных. 2. Логирования. 3. Реактивности (как в Vue 3). 4. Создания моков и тестирования. Пример: `new Proxy(target, { get: (target, name) => { console.log('get'); return target[name]; } })`."
+  },
+  {
+    "id": "js_065",
+    "topic": "useCallback и стабильность ссылок",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Нужно ли оборачивать функцию, возвращаемую из useState (например, setState), в useCallback? Почему?",
+    "answer": "Нет, оборачивать функцию состояния (например, `setState` из `useState`) в `useCallback` **не нужно** и бессмысленно.\n\n**Причины:**\n1. **Стабильность ссылки:** React гарантирует, что функции-сеттеры состояния (`setState`, `dispatch` из `useReducer` и т.д.) имеют стабильную ссылку на протяжении всего жизненного цикла компонента. Они не пересоздаются при каждом рендере.\n2. **Избыточность:** `useCallback` возвращает мемоизированную функцию. Поскольку `setState` уже стабилен, оборачивание его в `useCallback` не даст никаких преимуществ, но добавит накладные расходы на создание и поддержку кэша внутри React.\n\n**Когда нужен useCallback:**\nТолько когда вы передаете функцию в качестве prop в дочерний компонент, обернутый в `React.memo`, или когда функция является зависимостью в другом хуке (`useEffect`, `useMemo`), и её пересоздание вызывает нежелательные побочные эффекты."
+  },
+  {
+    "id": "js_066",
+    "topic": "Debounce: механизм работы и замыкания",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как работает `debounce` под капотом? Как он использует замыкания (closures)?",
+    "answer": "**Debounce** — это механизм, который гарантирует, что функция будет выполнена только один раз, если она вызывается многократно с интервалом, превышающим заданное время.\n\n**Механизм работы:**\n1. **Замыкание:** `debounce` возвращает новую функцию, которая имеет доступ к переменной-таймеру (`timer`) из внешней области видимости. Эта переменная хранит ID таймера.\n2. **Сброс таймера:** При каждом вызове debounced-функции старый таймер (`clearTimeout`) очищается, и создается новый таймер (`setTimeout`) на заданную задержку.\n3. **Выполнение:** Если в течение задержки функция не вызывалась повторно, `setTimeout` срабатывает, и выполняется целевая функция.\n\n**Пример реализации:**\n```javascript\nfunction debounce(func, delay) {\n  let timer = null; // Замыкание хранит этот таймер\n  \n  return function(...args) {\n    // Очищаем предыдущий таймер\n    clearTimeout(timer);\n    \n    // Устанавливаем новый таймер\n    timer = setTimeout(() => {\n      func.apply(this, args); // Вызываем функцию с правильным контекстом\n    }, delay);\n  };\n}\n```\n\n**Роль замыкания:**\nПеременная `timer` доступна только внутри возвращаемой функции, что позволяет хранить состояние (ID таймера) между вызовами без использования глобальных переменных или классов."
+  },
+  {
+    "id": "js_067",
+    "topic": "ClearTimeout и управление таймерами",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как `clearTimeout` помогает отменить выполнение отложенной функции? Как он определяет, какой именно таймер нужно отменить?",
+    "answer": "`clearTimeout` принимает ID таймера, который был возвращен функцией `setTimeout`.\n\n**Как это работает:**\n1. **ID таймера:** `setTimeout` возвращает уникальный идентификатор текущего таймера (обычно число).\n2. **Сохранение ID:** Этот ID должен быть сохранен в переменной (в замыкании debounce или в state компонента).\n3. **Отмена:** При вызове `clearTimeout(id)` браузер удаляет запланированное выполнение функции, соответствующей этому ID, из очереди макрозадач.\n\n**В контексте Debounce:**\n- При каждом новом вызове мы вызываем `clearTimeout(prevTimerId)`, чтобы отменить предыдущее запланированное выполнение.\n- Затем мы сохраняем новый ID в `prevTimerId` и вызываем `setTimeout` снова.\n- Если функция не вызывалась в течение задержки, таймер срабатывает, и функция выполняется.\n\n**Важно:** Если вызвать `clearTimeout` с ID, который уже истек или не существует, это не вызовет ошибки, но и не сделает ничего."
+  },
+  {
+    "id": "js_068",
+    "topic": "Throttle: механизм работы",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как работает `throttle`? В чем разница между `throttle` и `debounce`?",
+    "answer": "**Throttle** гарантирует, что функция будет вызываться не чаще, чем один раз за определенный интервал времени.\n\n**Механизм работы:**\n1. **Флаг (isThrottled):** Используется переменная-флаг, которая показывает, выполняется ли функция в данный момент.\n2. **Проверка времени:** При каждом вызове проверяется текущее время (`Date.now()`) и время последнего вызова.\n3. **Выполнение:** Если прошло достаточно времени (интервал), функция выполняется, и время последнего вызова обновляется.\n\n**Пример:**\n```javascript\nfunction throttle(func, limit) {\n  let inThrottle;\n  return function(...args) {\n    if (!inThrottle) {\n      func.apply(this, args);\n      inThrottle = true;\n      setTimeout(() => inThrottle = false, limit);\n    }\n  };\n}\n```\n\n**Разница с Debounce:**\n- **Debounce:** Ждет, пока вызовы прекратятся, и выполняет функцию один раз в конце. Подходит для поиска, ввода текста.\n- **Throttle:** Выполняет функцию периодически, даже если вызовы продолжаются. Подходит для scroll, resize, mousemove событий."
+  },
+  {
+    "id": "js_069",
+    "topic": "Ограничение частоты кликов (кнопка) с помощью Date.now",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как реализовать ограничение на повторную отправку запроса (например, 'Отправить код') в течение 30 секунд, используя `Date.now`?",
+    "answer": "Для ограничения частоты кликов можно использовать сохранение метки времени последнего успешного действия.\n\n**Реализация:**\n1. **Хранение времени:** Сохранять `Date.now()` в `localStorage` или `sessionStorage` (или в состоянии компонента) после успешной отправки.\n2. **Проверка перед отправкой:** При клике проверять разницу между текущим временем и сохраненным временем.\n3. **Логика:**\n   - Если `Date.now() - lastSentTime < 30000` (30 секунд), блокировать кнопку или не выполнять запрос.\n   - Если прошло больше времени, отправить запрос и обновить `lastSentTime`.\n\n**Пример:**\n```javascript\nconst sendCode = async () => {\n  const lastSent = localStorage.getItem('lastCodeSent');\n  const now = Date.now();\n  \n  if (lastSent && (now - lastSent) < 30000) {\n    alert('Подождите 30 секунд');\n    return;\n  }\n  \n  // Отправка запроса...\n  await api.sendCode();\n  localStorage.setItem('lastCodeSent', now);\n};\n```\n\n**Важно:** Для безопасности критических операций проверку времени также нужно делать на бэкенде."
+  },
+  {
+    "id": "js_070",
+    "topic": "Microtasks vs Macrotasks (Promise vs setTimeout)",
+    "category": "javascript",
+    "minLevel": 4,
+    "question": "Чем отличаются Promise (microtasks) и setTimeout (macrotasks) с точки зрения выполнения и влияния на рендеринг?",
+    "answer": "**Event Loop и очереди задач:**\n\n1. **Macrotasks (Макрозадачи):**\n   - Источники: `setTimeout`, `setInterval`, `setImmediate`, I/O, UI рендеринг.\n   - Выполняются по одной за кадр.\n   - После выполнения макрозадачи браузер может выполнить рендеринг.\n\n2. **Microtasks (Микрозадачи):**\n   - Источники: `Promise.then/catch/finally`, `queueMicrotask`, `MutationObserver`.\n   - Имеют более высокий приоритет.\n   - Все микрозадачи из очереди выполняются до того, как будет выполнен рендеринг или следующая макрозадача.\n\n**Влияние на рендеринг:**\n- Если создать много `Promise` задач в цикле, они будут выполняться последовательно, блокируя рендеринг до их завершения.\n- `setTimeout` позволяет 'дать передышку' браузеру, так как после каждой макрозадачи может произойти рендеринг.\n\n**Пример:**\n```javascript\n// Блокирует рендеринг\nfor (let i = 0; i < 100000; i++) {\n  Promise.resolve().then(() => {});\n}\n\n// Не блокирует рендеринг (давая браузеру время на рендер)\nsetTimeout(() => {\n  // heavy work\n}, 0);\n```\n\n**Рекомендация:**\nДля тяжелых вычислений использовать `setTimeout` или Web Workers, чтобы не блокировать основной поток."
+  },
+  {
+    "id": "js_071",
+    "topic": "Infinite Recursion and Stack Overflow",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что произойдет, если вызвать функцию, которая бесконечно вызывает саму себя (синхронно)?",
+    "answer": "Произойдет переполнение стека вызовов (Stack Overflow). JavaScript использует стек вызовов (Call Stack) для отслеживания выполнения функций. Поскольку рекурсия не имеет условия выхода, в стек добавляются новые кадры вызовов до тех пор, пока не будет исчерпан лимит памяти стека. В результате браузер выдаст ошибку 'Maximum call stack size exceeded', и выполнение скрипта прекратится."
+  },
+  {
+    "id": "js_072",
+    "topic": "Microtasks vs Macrotasks: Event Loop Behavior",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Рассмотрите три варианта бесконечного рекурсивного вызова асинхронных функций. Как поведет себя браузер в каждом случае: 1) `async` функция, возвращающая `Promise` и рекурсивно вызывающая себя; 2) `async` функция, делающая `await Promise.resolve()` перед рекурсией; 3) Использование `setTimeout` внутри рекурсии?",
+    "answer": "1. **Без await (только `return test()`):** Это создаст цепочку промисов, но так как нет `await`, рекурсия происходит синхронно до первого резолва. Однако, если внутри нет `await`, стек все равно переполнится синхронно. Если же имеется в виду `test1` который просто возвращает Promise, но не ждет его в рекурсии, то стек не переполнится мгновенно, но будет создан гигантский массив микрозадач. *Корректнее:* Если функция рекурсивно вызывает сама себя внутри `.then()` или без await, но сама функция синхронна — стек переполнится. Если же мы говорим о бесконечном добавлении микрозадач без передачи управления в макрозадачу (например, бесконечный цикл в `Promise.then`), это заблокирует Event Loop, так как очередь микрозадач никогда не очистится, и UI не получит шанс отрисоваться. Интерфейс зависнет.\n\n2. **С `await Promise.resolve()` (test2):** `await` прерывает выполнение текущей синхронной функции и ставит оставшуюся часть в очередь микрозадач. Затем управление передается в макрозадачу (или ожидание следующего тика). Это предотвращает переполнение стека. Однако, если мы делаем это бесконечно, мы создаем бесконечный поток микрозадач. Поскольку микрозадачи имеют высший приоритет, они будут выполняться непрерывно, не давая браузеру обрабатывать UI, рендеринг или другие макрозадачи. **Интерфейс зависнет (UI freeze)**, хотя программа не упадет с ошибкой стека.\n\n3. **С `setTimeout` (test3):** `setTimeout` помещает вызов в очередь макрозадач. После выполнения текущего кадра стека, браузер обрабатывает микрозадачи, затем делает перерыв, проверяет UI (paint/layout) и только потом берет следующую макрозадачу. Это позволяет браузеру обновлять UI между вызовами. **Интерфейс не зависнет**, код будет выполняться бесконечно, но плавно (хоть и неэффективно)."
+  },
+  {
+    "id": "js_073",
+    "topic": "requestAnimationFrame vs setTimeout for Animations",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Почему для анимаций рекомендуется использовать `requestAnimationFrame`, а не `setTimeout`? В чем визуальная разница и как оптимизировать анимации на `setTimeout`, если это необходимо?",
+    "answer": "**Почему `requestAnimationFrame` (rAF):**\n1. **Синхронизация с частотой обновления экрана (VSync):** rAF выполняется перед следующим перерисовкой браузера (обычно 60 FPS). Это гарантирует плавность и отсутствие мерцания.\n2. **Экономия ресурсов:** Если вкладка неактивна, rAF приостанавливается. `setTimeout`/`setInterval` продолжают работать, нагружая процессор.\n3. **Коalescing:** Браузер объединяет изменения стилей, произошедшие во время выполнения rAF, в один рендер.\n\n**Почему `setTimeout` плох для анимаций:**\n- Может выполняться не синхронно с рендерингом, вызывая визуальные артефакты (пропуск кадров, дерганье).\n- Не учитывает состояние вкладки.\n\n**Оптимизация анимаций на `setTimeout` (если rAF недоступен):**\n1. Использовать свойства, не вызывающие Layout/Paint: `transform` и `opacity`. Они обрабатываются на GPU (Compositor thread).\n2. Использовать CSS свойство `will-change`, чтобы заранее сообщить браузеру о планируемых изменениях и выделить ресурсы.\n3. Минимизировать количество обновлений DOM."
+  },
+  {
+    "id": "js_074",
+    "topic": "JavaScript Variable Scope",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что такое область видимости и какие типы областей видимости вам известны?",
+    "answer": "Область видимости (Scope) определяет доступность переменных и функций в различных частях кода.\n\nТипы:\n1. **Global Scope:** Переменные объявлены вне функций. Доступны отовсюду.\n2. **Function Scope (Local Scope):** Переменные, объявленные внутри функции через `var`, доступны только внутри этой функции.\n3. **Block Scope:** Переменные, объявленные через `let` и `const` внутри блока `{}`, доступны только внутри этого блока (циклы, условия).\n4. **Module Scope:** Переменные в ES6 модулях доступны только внутри модуля и экспортируются явно.\n5. **Lexical Scope (Static Scope):** Внутренняя функция имеет доступ к переменным внешней функции, в которой она была определена (а не там, где вызвана)."
+  },
+  {
+    "id": "js_075",
+    "topic": "Map vs WeakMap",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чём разница между коллекциями Map и WeakMap?",
+    "answer": "1. **Ключи:**\n   - `Map`: Ключами могут быть любые значения (примитивы, объекты, функции).\n   - `WeakMap`: Ключами могут быть только объекты (не примитивы). Ключи не могут быть удалены вручную, они удаляются сборщиком мусора, когда на них не осталось других ссылок.\n\n2. **Сборка мусора:**\n   - `Map`: Если ключ не удален из Map, он не будет собран GC, даже если на него нет других ссылок (риск утечки памяти).\n   - `WeakMap`: Если ключ (объект) становится недостижимым из других частей кода, он удаляется из WeakMap и собирается GC.\n\n3. **Итерация:**\n   - `Map`: Можно итерировать (`keys()`, `values()`, `forEach`).\n   - `WeakMap`: Нельзя итерировать. Нельзя получить список всех ключей.\n\n4. **Использование:**\n   - `Map`: Хранение данных, ассоциативных массивов.\n   - `WeakMap`: Приватные данные объектов, кэширование, привязка данных к DOM-элементам без утечек."
+  },
+  {
+    "id": "js_076",
+    "topic": "Reference Types in JavaScript",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что такое ссылочный тип данных? Приведите примеры.",
+    "answer": "Ссылочный тип данных — это тип, переменная которого хранит ссылку (адрес) на объект в памяти, а не само значение.\n\nПримеры ссылочных типов:\n- `Object` (включая массивы, функции, даты, регулярные выражения).\n- `Function`.\n\nВ отличие от примитивных типов (`string`, `number`, `boolean`, `null`, `undefined`, `symbol`, `bigint`), которые хранят значение напрямую. При присваивании ссылочного типа `a = b` обе переменные указывают на один и тот же объект в памяти, поэтому изменение объекта через `a` отразится на `b`. Примитивы копируются по значению."
+  },
+  {
+    "id": "js_077",
+    "topic": "Object.freeze vs const",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чём разница между методом Object.freeze и объявлением переменной через const?",
+    "answer": "1. **`const`**:\n   - Запрещает переназначение переменной. Нельзя сделать `obj = newObj`.\n   - Не препятствует изменению свойств объекта. Можно делать `obj.prop = newValue` или `obj.newProp = value`.\n   - Защита только на уровне привязки имени переменной.\n\n2. **`Object.freeze(obj)`**:\n   - Делает объект неизменяемым (immutable).\n   - Запрещает добавление, удаление и изменение существующих свойств.\n   - Глубина заморозки: только поверхностная (shallow). Свойства, являющиеся объектами, остаются изменяемыми, если их не заморозить отдельно.\n   - Пытаясь изменить свойство замороженного объекта, код не выдаст ошибку (в non-strict mode) или выдаст TypeError (в strict mode), но изменение не произойдет.\n\n**Итог:** `const` защищает ссылку, `Object.freeze` защищает содержимое объекта."
+  },
+  {
+    "id": "js_078",
+    "topic": "Nullish Coalescing vs Ternary Operator",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чём различие между тернарным оператором и оператором нулевого слияния (??)?",
+    "answer": "1. **Тернарный оператор (`condition ? trueVal : falseVal`)**:\n   - Оценивает `condition` как булево значение.\n   - Если `condition` truthy (не null, не undefined, не false, не 0, не '', не NaN), возвращает `trueVal`.\n   - Проблемы: `0`, `''`, `false` считаются falsy, что может привести к неожиданным результатам при проверке данных.\n\n2. **Оператор нулевого слияния (`a ?? b`)**:\n   - Возвращает `a`, если `a` не `null` и не `undefined`.\n   - Возвращает `b`, если `a` равно `null` или `undefined`.\n   - Более безопасен для работы с данными, где `0`, `''` или `false` являются допустимыми значениями.\n\n**Пример:** `let val = 0; console.log(val ?? 10); // 0`. `console.log(val || 10); // 10` (неправильно для числа 0)."
+  },
+  {
+    "id": "js_079",
+    "topic": "JavaScript Function Types",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Какие виды функций существуют в JavaScript и в чём их отличие?",
+    "answer": "1. **Function Declaration (`function name() {}`)**:\n   - Поднимаются (hoisting) на верх области видимости. Можно вызывать до объявления.\n   - Имеют собственное `this` (зависит от контекста вызова).\n\n2. **Function Expression (`const fn = function() {}`)**:\n   - Не поднимаются. Объявление есть, но значение undefined до момента выполнения строки.\n   - Можно использовать анонимными или именованными.\n\n3. **Arrow Functions (`const fn = () => {}`)**:\n   - Не поднимаются.\n   - Не имеют собственного `this`, `arguments`, `super`, `new.target`. Берут их из лексического окружения (где определены).\n   - Нельзя использовать как конструкторы (`new` вызовет ошибку).\n   - Не имеют `prototype`.\n\n4. **Generator Functions (`function* name() {}`)**:\n   - Могут приостанавливать выполнение (`yield`) и возобновлять его позже (`next()`).\n   - Возвращают объект Generator.\n\n5. **Async Functions (`async function name() {}`)**:\n   - Всегда возвращают Promise.\n   - Внутри можно использовать `await`."
+  },
+  {
+    "id": "js_080",
+    "topic": "Generator Functions Mechanism",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Расскажите про функции-генераторы. В чём их особенности и механизм работы?",
+    "answer": "Функции-генераторы объявляются через `function*`. Их особенность — возможность приостанавливать и возобновлять выполнение.\n\nМеханизм:\n1. Вызов генератора возвращает объект Generator, но код функции не выполняется.\n2. Вызов метода `generator.next()` запускает выполнение до первого `yield`.\n3. `yield` приостанавливает выполнение и возвращает значение (объект `{value: ..., done: false}`).\n4. Последующие вызовы `next()` возобновляют выполнение с места приостановки, передавая значение обратно в генератор (если передано).\n5. Когда функция завершается или встречается `return`, `next()` возвращает `{value: ..., done: true}`.\n\nИспользование: асинхронные потоки, бесконечные последовательности, кастомные итераторы, управление сложным состоянием."
+  },
+  {
+    "id": "js_081",
+    "topic": "JavaScript Closures",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Что такое замыкание?",
+    "answer": "Замыкание (Closure) — это функция вместе с ссылкой на её лексическое окружение (переменные из внешней области видимости), в котором она была создана.\n\nДаже после завершения выполнения внешней функции, внутренняя функция сохраняет доступ к её переменным.\n\nПример:\n```javascript\nfunction outer() {\n  let count = 0;\n  return function inner() {\n    count++;\n    return count;\n  };\n}\nconst counter = outer();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2\n```\nЗамыкания используются для приватности данных, создания фабрик функций, частичного применения аргументов (currying) и сохранения состояния."
+  },
+  {
+    "id": "js_082",
+    "topic": "Optimizing Map and Filter Chains",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как можно оптимизировать последовательный вызов map и filter для массива?",
+    "answer": "1. **Использование `reduce`**:\n   - Позволяет выполнить фильтрацию и трансформацию за один проход по массиву (O(n) вместо O(n) + O(n)).\n   - Пример: `arr.reduce((acc, item) => { if (condition) acc.push(transform(item)); return acc; }, [])`.\n   - Меньше накладных расходов на создание промежуточных массивов.\n\n2. **Использование `flatMap`**:\n   - Если `map` возвращает массивы, `flatMap` может объединить их, но не всегда заменяет `filter`.\n\n3. **Использование `for...of` или обычный `for`**:\n   - В критичных к производительности местах циклы могут быть быстрее из-за отсутствия вызовов функций и создания объектов.\n\n4. **Memoization/Кэширование**:\n   - Если данные не меняются, кэшировать результат.\n\n5. **Typed Arrays**: Если работа с числами, использовать `Uint8Array` и т.д. для производительности."
+  },
+  {
+    "id": "js_083",
+    "topic": "Event Loop: Microtasks vs Macrotasks",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Расскажите про типы задач в Event Loop и порядок их выполнения.",
+    "answer": "Event Loop обрабатывает задачи в следующем порядке:\n\n1. **Call Stack:** Выполняется синхронный код.\n2. **Microtask Queue (Очередь микрозадач):**\n   - Источники: `Promise.then/catch/finally`, `queueMicrotask`, `MutationObserver`, `await` (внутри async).\n   - Выполняются все задачи из очереди до опустошения очереди, прежде чем передать управление браузеру для рендеринга или следующей макрозадаче.\n3. **Render:** Браузер обновляет UI (если необходимо).\n4. **Macrotask Queue (Очередь макрозадач):**\n   - Источники: `setTimeout`, `setInterval`, `setImmediate` (Node), I/O, события DOM.\n   - Выполняется **одна** задача за раз, затем цикл повторяется (проверка микрозадач).\n\n**Важно:** Микрозадачи имеют приоритет над макрозадачами и могут заблокировать рендеринг, если их слишком много."
+  },
+  {
+    "id": "js_084",
+    "topic": "Handling Heavy Computations in JS",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Какие инструменты JavaScript вы сможете использовать для большой трудозатратной задачи, чтобы не блокировать основной поток?",
+    "answer": "1. **Web Workers**:\n   - Позволяют запустить скрипт в фоновом потоке.\n   - Не блокируют UI.\n   - Обмен данными через `postMessage` (копирование данных, не разделение памяти).\n   - Идеально для тяжелых вычислений (обработка изображений, криптография, сложные алгоритмы).\n\n2. **Chunking (Разбиение на части)**:\n   - Использование `setTimeout(fn, 0)` или `requestIdleCallback` для разбивки большой задачи на маленькие части, выполняемые в макрозадачах.\n   - Позволяет браузеру обрабатывать события пользователя между частями задачи.\n\n3. **SharedArrayBuffer + Atomics** (Web Workers):\n   - Для обмена данными с нулевым копированием между основным потоком и воркерами (требует заголовков безопасности COOP/COEP).\n\n4. **OffscreenCanvas**:\n   - Для рендеринга графики в фоне."
+  },
+  {
+    "id": "js_085",
+    "topic": "var vs let vs const",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чем различия между `var`, `let` и `const`?",
+    "answer": "1. **Область видимости**:\n   - `var`: Обладает функциональной областью видимости (или глобальной, если объявлена вне функции). Не привязана к блокам `{}`.\n   - `let` и `const`: Обладают блочной областью видимости. Действуют только внутри ближайших фигурных скобок `{}`.\n2. **Всплытие (Hoisting)**:\n   - `var`: Переменная всплывает и инициализируется значением `undefined`. К ней можно обратиться до объявления.\n   - `let` и `const`: Также всплывают, но не инициализируются. Попытка обратиться к ним до объявления вызовет `ReferenceError`. Это состояние называется «Temporal Dead Zone» (TDZ).\n3. **Переназначение**:\n   - `var` и `let`: Могут быть переназначены.\n   - `const`: Не могут быть переназначены (имя привязано к значению). Однако, если значением является объект или массив, его внутреннее состояние можно изменять, так как `const` защищает ссылку, а не само значение.\n4. **Глобальный объект**:\n   - `var` на глобальном уровне создает свойство на объекте `window` (в браузере).\n   - `let` и `const` на глобальном уровне не создают свойств на `window`."
+  },
+  {
+    "id": "js_086",
+    "topic": "Arrow Functions vs Regular Functions",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Какие основные отличия между стрелочными функциями и обычными функциями?",
+    "answer": "1. **Контекст (`this`)**: Обычные функции создают собственное значение `this` в зависимости от того, как они вызваны. Стрелочные функции не имеют собственного `this`; они захватывают `this` из лексического контекста, в котором были созданы.\n2. **Ключевое слово `arguments`**: Обычные функции имеют доступ к аргументам через объект `arguments`. Стрелочные функции не имеют `arguments`, но можно использовать rest-параметры (`...args`).\n3. **Конструктор**: Стрелочные функции нельзя использовать как конструкторы (ошибка `TypeError` при вызове с `new`).\n4. **Методы `call`, `apply`, `bind`**: У стрелочных функций нет собственного `this`, поэтому методы `call`, `apply` и `bind` не могут изменить контекст вызова для них (хотя и не вызывают ошибку, но игнорируют переданный контекст).\n5. **Всплытие (Hoisting)**: Function Declaration всплывает и инициализируется. Function Expression и Arrow Functions не всплывают (находятся в TDZ до момента объявления)."
+  },
+  {
+    "id": "js_087",
+    "topic": "Optional Chaining",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что такое опциональная цепочка (Optional Chaining) и как она работает?",
+    "answer": "Опциональная цепочка (оператор `?.`) позволяет безопасно читать значения свойств по цепочке, не проверяя явно каждый элемент на существование (`null` или `undefined`).\n\nПример: `obj?.prop?.subprop`.\n- Если `obj` равен `null` или `undefined`, выражение немедленно возвращает `undefined`, не пытаясь обратиться к `prop`.\n- Если `obj.prop` равен `null` или `undefined`, выражение возвращается `undefined`, не пытаясь обратиться к `subprop`.\n\nЭто предотвращает возникновение ошибки `TypeError: Cannot read properties of undefined (reading '...')`. Также поддерживается для вызова функций (`fn?.()`) и доступа к индексам массива (`arr?.[0]`)."
+  },
+  {
+    "id": "js_088",
+    "topic": "Nullish Coalescing Operator",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что делает оператор нулевого слияния (Nullish Coalescing Operator) `??`?",
+    "answer": "Оператор `??` возвращает правый операнд, если левый операнд равен `null` или `undefined`. В противном случае он возвращает левый операнд.\n\nКлючевое отличие от логического ИЛИ (`||`) в том, что `||` возвращает правый операнд, если левый является ложным (falsy) значением (включая `0`, `''`, `false`, `NaN`). `??` игнорирует эти falsy значения и реагирует только на `null` и `undefined`.\n\nПример:\n`0 ?? 1` вернет `0`.\n`null ?? 1` вернет `1`.\n`undefined ?? 1` вернет `1`.\n`'' ?? 1` вернет `''`."
+  },
+  {
+    "id": "js_089",
+    "topic": "Object Cloning",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Какие способы копирования объектов вы знаете? В чем разница между поверхностным и глубоким копированием?",
+    "answer": "1. **Поверхностное копирование (Shallow Copy)**: Копирует только первый уровень объекта. Вложенные объекты копируются по ссылке.\n   - `Object.assign({}, obj)`\n   - Spread оператор: `{...obj}`\n   - `Array.prototype.slice()` или `concat()` для массивов.\n2. **Глубокое копирование (Deep Copy)**: Создает полную независимую копию объекта, включая все вложенные структуры.\n   - `structuredClone(obj)`: Встроенный метод браузера/Node.js, поддерживает сложные типы (Date, Map, Set, TypedArrays), но не поддерживает функции или циклические ссылки.\n   - `JSON.parse(JSON.stringify(obj))`: Простой способ, но не работает с функциями, `undefined`, `Symbol`, циклическими ссылками и специальными объектами (Date станет строкой).\n   - Библиотеки: Lodash `_.cloneDeep`, Immer.\n   - Рекурсивная реализация: Написание собственной функции для обхода свойств."
+  },
+  {
+    "id": "js_090",
+    "topic": "Promise Execution",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что выведется в консоль при выполнении следующего кода?\n```javascript\nPromise.resolve(1)\n  .then(res => { console.log(res); throw new Error('err'); })\n  .catch(err => { console.log('catch'); })\n  .then(res => { console.log('finally'); });\n```",
+    "answer": "Вывод:\n1. `1` (результат успешного выполнения первого `.then`)\n2. `catch` (перехват ошибки из первого `.then` во втором `.catch`)\n3. `finally` (выполняется всегда после обработки результата или ошибки, если в `.catch` не было нового выброса ошибки)\n\nОбъяснение: `Promise.resolve(1)` сразу становится выполненным. Первый `.then` получает `1`, выводит его, затем выбрасывает ошибку. Эта ошибка перехватывается `.catch`, который выводит `catch` и возвращает успешный промис (неявно). Следовательно, следующий `.then` выполняется успешно и выводит `finally`."
+  },
+  {
+    "id": "js_091",
+    "topic": "Array Index Access",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чем разница между доступом к элементу массива через квадратные скобки `[]` и через метод `.at()`?",
+    "answer": "1. **Отрицательные индексы**:\n   - `[]`: Не поддерживает отрицательные индексы. `arr[-1]` вернет `undefined` (или создаст свойство с ключом '-1' в объекте).\n   - `.at(-1)`: Поддерживает отрицательные индексы, позволяя обращаться к элементам с конца массива. `arr.at(-1)` вернет последний элемент.\n2. **Границы массива**:\n   - `[]`: При выходе за границы возвращает `undefined`.\n   - `.at()`: При выходе за границы также возвращает `undefined`.\n3. **Читаемость и намерение**:\n   - `.at()` явно указывает намерение обратиться к элементу по индексу, особенно полезно для доступа к последним элементам без вычисления `length - 1`.\n4. **Поддержка**: `.at()` доступен в ES2022+. `[]` поддерживается всегда."
+  },
+  {
+    "id": "js_092",
+    "topic": "Arrow Functions vs Regular Functions",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Когда стоит использовать стрелочные функции (arrow functions) вместо обычных функций в Vue компонентах?",
+    "answer": "Стрелочные функции следует использовать, когда нужно сохранить контекст `this` (в Vue 3 Composition API это менее критично, так как нет `this` в том же смысле, но важно для колбэков) или когда функция используется как колбэк. В Vue 3 Composition API с `<script setup>` контекст не является проблемой, но стрелочные функции полезны для краткости записи. Однако внутри хуков жизненного цикла или методов, где важно использовать `this` (в Options API), обычные функции предпочтительнее, чтобы избежать потери контекста. В Composition API стрелочные функции часто используются для определения реактивных методов или колбэков в `watch`/`computed`."
+  },
+  {
+    "id": "js_093",
+    "topic": "Async/Await and Error Handling",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как правильно обрабатывать ошибки в асинхронных функциях (async/await) в Vue компонентах?",
+    "answer": "При использовании async/await внутри Vue хуков (например, onMounted) или методов, ошибки необходимо перехватывать с помощью конструкции try...catch. Внутри try блока выполняется асинхронный код (например, fetch запрос), а в catch блоке обрабатываются исключения. Важно не забывать сбрасывать состояния загрузки (isLoading = false) и ошибки (error = null) в блоке finally, чтобы интерфейсы корректно обновлялись независимо от исхода операции. Также стоит избегать использования `.catch()` без обработки ошибки, так как это может привести к неперехваченным исключениям (unhandled promise rejection)."
+  },
+  {
+    "id": "js_094",
+    "topic": "Debouncing Search Requests",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как оптимизировать поиск в реальном времени, чтобы не отправлять запрос на каждое нажатие клавиши? Что такое debounce?",
+    "answer": "Для оптимизации поиска используется техника Debounce (задержка выполнения). Суть в том, чтобы отложить выполнение функции (отправки запроса) на определенный интервал времени после последнего срабатывания события. Если пользователь продолжает печатать, таймер сбрасывается. Запрос отправляется только тогда, когда пользователь прекращает ввод на заданное время (например, 300-500 мс). Это снижает нагрузку на сервер и уменьшает количество сетевых запросов. В Vue это можно реализовать через watch с параметром `flush: 'sync'` и таймером, или используя библиотеки утилит (lodash.debounce) или кастомные composables."
+  },
+  {
+    "id": "js_095",
+    "topic": "Debounce vs Throttle",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чем разница между Debounce и Throttle? Приведите примеры использования.",
+    "answer": "Debounce (дебаунс): Откладывает выполнение функции до тех пор, пока не пройдет заданное время с последнего вызова. Если вызовы идут часто, функция выполнится только один раз после прекращения вызовов. Пример: Поле поиска, отправка запроса после того, как пользователь перестал печатать. Throttle (троттлинг): Гарантирует, что функция вызывается не чаще одного раза за определенный интервал времени. Если вызовы идут чаще, они игнорируются до истечения таймера. Пример: Обработка скролла, ресайза окна или кликов кнопки, чтобы предотвратить перегрузку. Debounce похож на setTimeout, Throttle — на setInterval."
+  },
+  {
+    "id": "js_096",
+    "topic": "Function.bind() Method",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Что делает метод Function.prototype.bind? Для чего он используется?",
+    "answer": "Метод `bind()` создает новую функцию, у которой контекст `this` жестко привязан к переданному объекту. Он также позволяет передать начальные аргументы (частичное применение). Пример использования: Когда метод объекта передается как колбэк (например, в `addEventListener` или `setTimeout`), контекст `this` теряется (становится `window` или `undefined` в strict mode). Использование `bind()` сохраняет контекст. Также используется для создания частичных функций (currying), когда некоторые аргументы фиксированы заранее."
+  },
+  {
+    "id": "js_097",
+    "topic": "Event Emitter Implementation",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как реализовать простой Event Emitter (Observer pattern) с методами on, off и emit?",
+    "answer": "Event Emitter — это объект, позволяющий подписываться на события и вызывать колбэки при их возникновении. Реализация: 1. Хранить список слушателей (listeners) в виде объекта, где ключ — имя события, а значение — массив функций. 2. Метод `on(event, callback)`: добавляет callback в массив для данного события. 3. Метод `off(event, callback)`: удаляет конкретный callback из массива события. 4. Метод `emit(event, ...args)`: проходит по массиву слушателей события и вызывает каждый с переданными аргументами. Важно обрабатывать случаи, когда событие еще не зарегистрировано (создавать пустой массив). Для поддержки multiple listeners и отписки конкретного слушателя нужно хранить массивы, а не одну функцию."
+  },
+  {
+    "id": "js_098",
+    "topic": "Safe Property Access (Get Path)",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как безопасно получить свойство из вложенного объекта по строке пути, чтобы избежать ошибок TypeError?",
+    "answer": "Для безопасного доступа к вложенным свойствам (например, `a.b.c.d`), где промежуточные объекты могут быть `null` или `undefined`, нужно использовать проверку на существование каждого уровня. В современном JS можно использовать Optional Chaining (`?.`): `obj?.prop?.nestedProp`. Если нужно получить путь строкой (например, `'a.b.c'`), можно разбить строку на массив ключей и использовать `reduce` с проверкой: `path.split('.').reduce((acc, key) => acc?.[key], obj)`. Это вернет `undefined`, если любой промежуточный шаг отсутствует, вместо выброса ошибки. Также существуют библиотеки (lodash.get) для этого."
+  },
+  {
+    "id": "js_099",
+    "topic": "State Management Comparison: Redux vs MobX",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Какие плюсы и минусы вы видите при работе с MobX и Redux? В чем их ключевые архитектурные различия?",
+    "answer": "Redux следует принципам unidirectional data flow и immutability. Его плюсы: предсказуемость состояния, мощная экосистема (DevTools, middleware), легкость отладки и тестирования, строгая типизация (особенно с TypeScript). Минусы: вербозность (много boilerplate кода для actions/reducers), необходимость глубокого понимания концепции.\n\nMobX использует реактивность на основе observer pattern. Плюсы: меньше шаблонного кода, более интуитивный подход для многих разработчиков, высокая производительность за счет точечных обновлений. Минусы: менее предсказуемая отладка (трудно отследить, что вызвало изменение), риск некорректных ссылок на объекты, потенциальные проблемы с сериализацией состояния.\n\nВыбор зависит от размера проекта и предпочтений команды: для крупных корпоративных приложений часто выбирают Redux за строгость, для более динамичных интерфейсов — MobX за скорость разработки."
+  },
+  {
+    "id": "js_100",
+    "topic": "Arrow Functions",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что такое лямбда-функции (стрелочные функции)? В чем их отличие от function declaration?",
+    "answer": "Стрелочные функции (arrow functions) — это сокращенный синтаксис для написания функций в JavaScript. Особенности: 1. Не имеют собственного контекста `this` (берут `this` из лексического окружения). 2. Не имеют собственного `arguments` объекта (используется rest parameters). 3. Нельзя использовать как конструкторы (нельзя вызвать через `new`). 4. Не поднимаются (hoisting) в область видимости, как function declaration. 5. Более краткий синтаксис для простых функций и колбэков (map, filter, reduce)."
+  },
+  {
+    "id": "js_101",
+    "topic": "Currying",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое каррирование (currying)?",
+    "answer": "Каррирование — это техника преобразования функции, принимающей несколько аргументов, в последовательность функций, каждая из которых принимает только один аргумент. Пример: `add(a, b, c)` превращается в `add(a)(b)(c)`. Это позволяет создавать частично примененные функции (partial application), повышать переиспользуемость кода и создавать более декларативные API. Например: `const add5 = add(5); add5(3) // 8`."
+  },
+  {
+    "id": "js_102",
+    "topic": "Immutability",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Что такое иммутабельность? Откуда она пришла?",
+    "answer": "Иммутабельность — это свойство объекта, означающее, что после его создания его состояние не может быть изменено. В JavaScript это достигается созданием копий объектов (spread syntax, Object.assign) при попытке изменения. Иммутабельность пришла из функционального программирования (FP). Она полезна в React (для оптимизации рендеринга через reference comparison), предотвращает побочные эффекты и упрощает отслеживание изменений состояния (time-travel debugging)."
+  },
+  {
+    "id": "js_103",
+    "topic": "Debounce vs Throttle",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В каких ситуациях применяются debounce и throttle? В чем разница?",
+    "answer": "Оба механизма ограничивают частоту вызова функций. 1. Throttle (ограничение частоты): гарантирует, что функция будет вызываться не чаще одного раза в заданный промежуток времени. Применяется при событиях, происходящих очень часто (scroll, resize, mousemove). Результат вызывается периодически. 2. Debounce (отложенный вызов): гарантирует, что функция будет вызвана только после того, как перестанут происходить события в течение заданного времени. Применяется при поиске (input change), отправке форм. Результат вызывается один раз после прекращения ввода."
+  },
+  {
+    "id": "js_104",
+    "topic": "Promise.all vs Promise.allSettled",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чем разница между Promise.all и Promise.allSettled?",
+    "answer": "Promise.all: принимает массив промисов. Если хотя бы один промис отклоняется (reject), весь `all` сразу отклоняется (fail-fast). Если все успешны — возвращает массив результатов. Promise.allSettled: ждет выполнения ВСЕХ промисов независимо от их статуса. Возвращает массив объектов, где каждый объект описывает статус ('fulfilled' или 'rejected') и значение/причину. Полезен, когда нужно обработать результаты всех запросов, даже если некоторые упали."
+  },
+  {
+    "id": "js_105",
+    "topic": "WeakMap vs Map",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "В чем отличие WeakMap от обычной Map? Можно ли итерировать по ним?",
+    "answer": "WeakMap: ключи должны быть объектами, и они являются «слабыми» ссылками. Если объект-ключ перестает быть достижимым (не используется нигде), он может быть собран сборщиком мусора (GC), и запись из WeakMap исчезнет. Обычная Map удерживает ключи, предотвращая GC. Итерировать по WeakMap нельзя (нет методов keys(), values(), entries()). Обычная Map поддерживает итерацию. WeakMap используется для хранения приватных данных, связанных с объектом, без утечек памяти."
+  },
+  {
+    "id": "js_106",
+    "topic": "Object.keys()",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Какой метод используется для получения всех ключей объекта?",
+    "answer": "Метод `Object.keys(object)` возвращает массив строк, представляющий ключи самого объекта (не унаследованные). Также есть `Object.getOwnPropertyNames()` (включая неперечислимые) и `Reflect.ownKeys()` (включая символы)."
+  },
+  {
+    "id": "js_107",
+    "topic": "Private Fields in JavaScript",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Есть ли приватные поля и методы в JavaScript (не TypeScript)?",
+    "answer": "В современном JavaScript (ES2022+) есть синтаксис приватных полей с использованием символа `#` (например, `#privateField`). Они доступны только внутри класса. До этого использовались соглашения об именах (префикс `_`) или замыкания/символы, но они не были строго приватными на уровне языка (доступны через Object.keys или Reflect, если знать имя)."
+  },
+  {
+    "id": "js_108",
+    "topic": "Object Copying",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Есть ли встроенный метод для копирования объекта?",
+    "answer": "Да, `Object.assign(target, ...sources)` или оператор распространения (spread syntax) `{...obj}`. Они делают поверхностную (shallow) копию. Для глубокой копии (deep copy) встроенного метода нет (нужно использовать библиотеки типа lodash.cloneDeep или кастомные рекурсивные функции, либо structuredClone в современных браузерах)."
+  },
+  {
+    "id": "js_109",
+    "topic": "Event Loop Order",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "В каком порядке выполнится код с setTimeout и Promise?",
+    "answer": "Порядок выполнения в Event Loop: 1. Синхронный код (Call Stack). 2. Microtasks (очередь микрозадач: Promise.then, MutationObserver). 3. Macrotasks (очередь макрозадач: setTimeout, setInterval, I/O). Внутри каждой очереди задачи выполняются по FIFO. Поэтому Promise (microtask) выполнится раньше setTimeout (macrotask), даже если таймаут 0."
+  },
+  {
+    "id": "js_110",
+    "topic": "Debounce with useEffect Bug",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Почему debounce не работает корректно в React useEffect, если зависимость меняется?",
+    "answer": "Если зависимость useEffect меняется, хук пересоздается. Если debounce-функция создается внутри useEffect и зависит от изменяющихся значений, то каждый раз создается новая функция debounce с новым внутренним таймером. Старый таймер не очищается корректно, или счетчики сбиваются. Решение: использовать `useRef` для сохранения ссылки на debounce-функцию или `useDebouncedCallback` из библиотек (например, use-debounce), которые управляют таймером независимо от рендеров."
+  },
+  {
+    "id": "js_111",
+    "topic": "Counter Closure Issue",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как исправить баг с глобальной переменной в счетчике?",
+    "answer": "Если счетчик использует глобальную переменную `var count`, то все экземпляры счетчика будут делить одно и то же значение. Чтобы счетчики работали независимо, нужно создать замыкание (closure) для каждого счетчика. Обернуть логику в функцию-фабрику (factory function), которая возвращает объект с методами инкремента/декремента, используя локальную переменную `count` внутри этой функции. Каждый вызов фабрики создает новый изолированный scope."
+  },
+  {
+    "id": "js_112",
+    "topic": "Implementing Debounce",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как реализовать debounce вручную?",
+    "answer": "Классическая реализация: `function debounce(fn, delay) { let timer; return function(...args) { clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), delay); }; }` Ключевой момент: `timer` хранится в замыкании. При каждом вызове предыдущий таймер очищается, и ставится новый. Функция вызывается только когда прошло `delay` мс с момента последнего вызова."
+  },
+  {
+    "id": "js_113",
+    "topic": "var, let, const: Differences and Hoisting",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чем главное различие между var, let и const? Как работает всплытие (hoisting)?",
+    "answer": "1. Область видимости:\n- var: функциональная область видимости (или глобальная, если объявлена вне функции). Не видит блоков if/for.\n- let и const: блочная область видимости (ограничена блоком {}, if, for и т.д.).\n\n2. Всплытие (Hoisting):\n- var: переменная всплывает в начало области видимости и инициализируется значением undefined. Доступ к ней до объявления возможен, но вернет undefined.\n- let и const: также всплывают, но находятся в 'Temporal Dead Zone' (TDZ) до строки объявления. Попытка доступа до объявления вызовет ReferenceError.\n\n3. Перезапись:\n- var: можно перезаписывать.\n- let: можно перезаписывать.\n- const: нельзя перезаписывать ссылку (переменная должна быть инициализирована при объявлении). Однако, если const хранит объект или массив, его свойства или элементы можно изменять."
+  },
+  {
+    "id": "js_114",
+    "topic": "IIFE (Immediately Invoked Function Expression)",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Что такое IIFE? Зачем она используется? Видна ли переменная, объявленная через const внутри IIFE, за ее пределами?",
+    "answer": "IIFE — это функция, которая создается и немедленно вызывается. Синтаксис: (function() { ... })();\n\nЦели использования:\n1. Создание замкнутой области видимости (closure), чтобы избежать загрязнения глобального пространства имен.\n2. Инкапсуляция переменных и функций, которые не должны быть доступны извне.\n3. Защита от конфликтов имен в старых версиях JS или в модулях.\n\nВидимость переменных:\nПеременная, объявленная через const (или let) внутри IIFE, не видна за ее пределами, так как IIFE создает новую блочную область видимости. Это фундаментальный принцип изоляции кода."
+  },
+  {
+    "id": "js_115",
+    "topic": "Execution Context and this Binding",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Что такое контекст выполнения (execution context)? Как работают методы bind, call, apply? Что произойдет при двойном вызове bind?",
+    "answer": "Контекст выполнения — это среда, в которой код выполняется. Он определяет значение ключевого слова this.\n- Глобальный контекст: this указывает на объект window (в браузере) или global (в Node.js).\n- Контекст функции: this зависит от того, как функция была вызвана.\n\nМетоды привязки контекста:\n1. call(thisArg, arg1, arg2, ...): вызывает функцию сразу, передавая this и аргументы по одному.\n2. apply(thisArg, [argsArray]): вызывает функцию сразу, передавая this и массив аргументов.\n3. bind(thisArg, arg1, ...): не вызывает функцию сразу, а возвращает новую функцию с жестко привязанным контекстом this.\n\nДвойной bind:\nВызов bind() второй раз на уже связанной функции не изменит контекст. Контекст, установленный первым bind, является постоянным. Последующие вызовы bind игнорируются (хотя аргументы могут дополняться). Это связано с тем, что bind возвращает новую функцию, которая уже имеет фиксированный this."
+  },
+  {
+    "id": "js_116",
+    "topic": "Array Methods: Mutating vs Non-Mutating",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Какие методы массивов не мутируют (не изменяют) исходный массив?",
+    "answer": "Методы, возвращающие новый массив или значение, не изменяющие оригинал:\n1. map(): создает новый массив с результатами вызова функции.\n2. filter(): создает новый массив с элементами, прошедшими проверку.\n3. slice(): возвращает копию части массива.\n4. concat(): объединяет массивы, возвращая новый.\n5. join(): объединяет элементы в строку.\n6. reduce(): вычисляет одно значение, не меняя массив.\n7. forEach(): хотя и не возвращает новый массив, но и не мутирует его (если внутри функции не делать этого явно).\n\nМетоды, мутирующие массив:\npush, pop, shift, unshift, reverse, sort, splice."
+  },
+  {
+    "id": "js_117",
+    "topic": "Prototypes and Inheritance Chain",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Что такое прототипы? Что находится в начале цепочки прототипов? Как получить собственные ключи объекта?",
+    "answer": "Прототипы — это механизм наследования в JavaScript. Каждый объект имеет внутреннюю ссылку на другой объект, который называется его прототипом. Если свойство не найдено в объекте, поиск продолжается в прототипе.\n\nЦепочка прототипов:\nВ конце цепочки находится объект Object.prototype. У него прототип равен null. Таким образом, Object.prototype является вершиной цепочки наследования для большинства объектов.\n\nСобственные ключи объекта:\n1. Object.keys(obj): возвращает массив собственных перечисляемых ключей.\n2. Object.getOwnPropertyNames(obj): возвращает все собственные ключи (включая неперечисляемые).\n3. obj.hasOwnProperty(prop): проверяет, есть ли свойство у самого объекта, а не унаследовано от прототипа.\n\nВажно: for...in перебирает и собственные, и унаследованные перечисляемые свойства, поэтому для получения только собственных ключей необходимо использовать проверку hasOwnProperty."
+  },
+  {
+    "id": "js_118",
+    "topic": "Async/Await Refactoring",
+    "category": "javascript",
+    "minLevel": 3,
+    "question": "Как оптимизировать последовательное выполнение асинхронных задач (Promise chains) для ускорения загрузки данных? Когда стоит использовать `Promise.all`, а когда последовательный `await`?",
+    "answer": "Если асинхронные задачи **не зависят** друг от друга (т.е. для запуска задачи B не нужны данные из задачи A), их следует выполнять параллельно с помощью `Promise.all` или `Promise.allSettled`.\n\n**Пример оптимизации**:\n```javascript\n// Медленно: последовательно\nconst data1 = await fetchData1();\nconst data2 = await fetchData2();\n\n// Быстро: параллельно\nconst [data1, data2] = await Promise.all([fetchData1(), fetchData2()]);\n```\n\n**Когда использовать `Promise.all`**:\n- Все задачи независимы.\n- Нужно получить результаты всех задач.\n- Если одна задача упадет, вся цепочка упадет (для игнорирования ошибок используйте `Promise.allSettled`).\n\n**Когда использовать последовательный `await`**:\n- Задача B зависит от результата задачи A.\n- Нужно ограничить количество параллельных запросов (throttling) для защиты сервера.\n\n**Важно**: Параллельное выполнение не всегда быстрее, если задачи тяжелые и блокируют основной поток, но для сетевых запросов это стандартная практика оптимизации."
+  },
+  {
+    "id": "js_119",
+    "topic": "Event Loop",
+    "category": "javascript",
+    "minLevel": 2,
+    "question": "Как работает Event Loop в JavaScript? Опишите порядок выполнения задач.",
+    "answer": "JavaScript использует однопоточный Event Loop для обработки асинхронных операций. Процесс выглядит так:\n1. **Синхронный код**: Выполняется в Call Stack. Когда стек пуст, Event Loop проверяет очереди.\n2. **Microtasks (Микрозадачи)**: Имеют высший приоритет. Сюда относятся: `Promise.then/catch/finally`, `MutationObserver`, `queueMicrotask`. Все микрозадачи из очереди выполняются до опустошения очереди.\n3. **Render (Отрисовка)**: После выполнения всех микрозадач браузер может выполнить отрисовку (reflow/repaint), если это необходимо.\n4. **Macrotasks (Макрозадачи)**: Сюда относятся: `setTimeout`, `setInterval`, `I/O`, UI рендеринг. Event Loop берет одну макрозадачу из очереди и помещает её в Call Stack. После её выполнения снова проверяются микрозадачи.\n\nПорядок: Синхронный код -> Все микрозадачи -> Отрисовка -> Одна макрозадача -> Все микрозадачи -> Отрисовка -> Следующая макрозадача и т.д."
+  }
+]

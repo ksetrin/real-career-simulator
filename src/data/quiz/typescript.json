@@ -1,0 +1,590 @@
+[
+  {
+    "id": "ts_q001",
+    "category": "typescript",
+    "question": "Что делает Partial<T>?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Делает все свойства readonly",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Делает все свойства необязательными",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Выбирает подмножество свойств",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Исключает null и undefined из типов свойств",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q002",
+    "category": "typescript",
+    "question": "Что поддерживает declaration merging (объединение нескольких объявлений)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "type",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "interface",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "const enum",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "class (только через extends)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q003",
+    "category": "typescript",
+    "question": "Чем unknown безопаснее any?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "unknown компилируется быстрее",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "unknown нельзя использовать без явной проверки типа (type guard)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "unknown совместим со всеми типами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "unknown не может быть null",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q004",
+    "category": "typescript",
+    "question": "Что возвращает keyof T?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Массив ключей объекта в рантайме",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Union тип из всех ключей T",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Тип значений объекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Число ключей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q005",
+    "category": "typescript",
+    "question": "Тип never используется для: (выберите все подходящие)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Функций которые никогда не возвращают управление (throw/infinite loop)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Exhaustive check в switch/if — default: const x: never = value",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Описания undefined значений",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Невозможных intersection типов (string & number)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "ts_q006",
+    "category": "typescript",
+    "question": "Что делает as const? (выберите все верные утверждения)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Делает все свойства readonly",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Сужает тип до литерального ('ok' вместо string)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Делает глубокое замораживание в рантайме как Object.freeze",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Запрещает переприсваивание переменной (как const)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "ts_q007",
+    "category": "typescript",
+    "question": "Что может делать type, но не может interface?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Расширяться через extends",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Описывать union типы (A | B)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использоваться для классов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Иметь необязательные свойства",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q008",
+    "category": "typescript",
+    "question": "Что вернёт ReturnType<typeof fn> если fn: () => Promise<number>?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "number",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Promise<number>",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "() => Promise<number>",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "void",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q009",
+    "category": "typescript",
+    "question": "Что делает Pick<User, 'id' | 'name'>?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Удаляет поля id и name из User",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Создаёт тип только с полями id и name из User",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Делает поля id и name обязательными",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Делает поля id и name readonly",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q010",
+    "category": "typescript",
+    "question": "Как TypeScript реализует Partial<T> под капотом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "type Partial<T> = { [K in keyof T]?: T[K] }",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "type Partial<T> = { [K in keyof T]: T[K] | undefined }",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "type Partial<T> = Omit<T, keyof T>",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "type Partial<T> = T extends object ? { [K: string]: T } : T",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q011",
+    "category": "typescript",
+    "question": "Что возвращает keyof typeof someObject?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Массив значений объекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Union тип ключей объекта",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Тип каждого значения объекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Количество ключей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q012",
+    "category": "typescript",
+    "question": "Что делает -? в mapped type?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Делает свойство обязательным (убирает optional)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Делает свойство readonly",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Исключает null из типа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Инвертирует значение свойства",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q013",
+    "category": "typescript",
+    "question": "Для чего используется ключевое слово infer?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для явного приведения типов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для извлечения типа в позиции conditional type",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для создания generic constraints",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для отключения type checking",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q014",
+    "category": "typescript",
+    "question": "Что такое discriminated union?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Union где каждый вариант имеет общее литеральное поле для различия",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Union из примитивных типов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Пересечение нескольких типов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Union который нельзя расширить",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q015",
+    "category": "typescript",
+    "question": "Чем satisfies отличается от as?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "satisfies проверяет тип без изменения выводимого типа; as — принудительное приведение",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "satisfies работает только с объектами, as — с примитивами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Разницы нет, это синонимы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "satisfies отключает type checking для значения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q016",
+    "category": "typescript",
+    "question": "Что такое Template Literal Types?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Строковые типы построенные через шаблоны: type E<T extends string> = `on${T}`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "TypeScript версия template literals из JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Способ встраивать выражения в типы во время выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Типы для Tagged template literals",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q017",
+    "category": "typescript",
+    "question": "В каком случае тип становится never?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Функция всегда бросает исключение или имеет бесконечный цикл",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Переменная не инициализирована",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Функция возвращает undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Значение равно null",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q018",
+    "category": "typescript",
+    "question": "Что делает Awaited<T> utility type?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавляет async к функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Рекурсивно разворачивает Promise: Awaited<Promise<string>> = string",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Ждёт разрешения типа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Делает все свойства async",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q019",
+    "category": "typescript",
+    "question": "Что такое branded types и для чего они нужны?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Типы с торговой маркой из @types библиотек",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавление номинальности к структурной типизации TS (UserId ≠ PostId)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Типы для CSS-in-JS компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Readonly версии существующих типов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ts_q020",
+    "category": "typescript",
+    "question": "Какие из утверждений про strict режим tsconfig верны?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Включает strictNullChecks",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Включает noImplicitAny",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Запрещает использование any полностью",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Включает strictFunctionTypes",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "ts_q021",
+    "category": "typescript",
+    "question": "Что такое Declaration Merging и для чего применяется?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Несколько interface с одним именем объединяются — используется для расширения сторонних типов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Слияние двух type aliases",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Импорт типов из нескольких файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Наследование interface через extends",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

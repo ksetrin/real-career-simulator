@@ -1,4 +1,4 @@
-import type { GameState } from '../shared/hooks/useGameState';
+import { useGameStore } from '../shared/store/useGameStore';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { ARTIFACTS } from '../shared/constants';
 import { 
@@ -10,20 +10,21 @@ import {
   JUNIOR_UPGRADE_COST_MULTIPLIER
 } from '../shared/constants/economy';
 
-export const TavernView = ({ gameState }: { gameState: GameState }) => {
-  const { 
-    crystals, 
-    inventory, 
-    setCrystals, 
-    resetFocus, 
-    forgiveTechDebt,
-    setRaidTickets, 
-    setInventory, 
-    setCurrentView,
-    level,
-    juniorLevel,
-    upgradeJuniors
-  } = gameState;
+export const TavernView = () => {
+  // Subscribe to Zustand state
+  const crystals = useGameStore(state => state.crystals);
+  const inventory = useGameStore(state => state.inventory);
+  const level = useGameStore(state => state.level);
+  const juniorLevel = useGameStore(state => state.juniorLevel);
+
+  // Store actions
+  const setCrystals = useGameStore(state => state.actions.setCrystals);
+  const resetFocus = useGameStore(state => state.actions.resetFocus);
+  const forgiveTechDebt = useGameStore(state => state.actions.forgiveTechDebt);
+  const setRaidTickets = useGameStore(state => state.actions.setRaidTickets);
+  const setInventory = useGameStore(state => state.actions.setInventory);
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const upgradeJuniors = useGameStore(state => state.actions.upgradeJuniors);
 
   const playerLevel = level;
   const focusResetCost = Math.round(FOCUS_RESET_COST * Math.pow(INFLATION_BASE_RATE, playerLevel));
@@ -42,7 +43,7 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
           <div>
             <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-455 mb-4 px-1">Consumables</h3>
             <div className="grid gap-3">
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-blue-300 transition-all">
+              <div className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-blue-300 transition-all">
                 <div className="flex items-center gap-4">
                   <div className="text-2xl md:text-3xl">🧪</div>
                   <div className="flex flex-col">
@@ -59,7 +60,7 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
                 </button>
               </div>
 
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-indigo-300 transition-all">
+              <div className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-indigo-300 transition-all">
                 <div className="flex items-center gap-4">
                   <div className="text-2xl md:text-3xl">📜</div>
                   <div className="flex flex-col">
@@ -76,7 +77,7 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
                 </button>
               </div>
               
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-rose-300 transition-all">
+              <div className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-rose-300 transition-all">
                 <div className="flex items-center gap-4">
                   <div className="text-2xl md:text-3xl">🎟️</div>
                   <div className="flex flex-col">
@@ -98,7 +99,7 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
           <div>
             <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-455 mb-4 px-1">Upgrades</h3>
             <div className="grid gap-3">
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-amber-300 transition-all">
+              <div className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-amber-300 transition-all">
                 <div className="flex items-center gap-4">
                   <div className="text-2xl md:text-3xl">👨‍💻</div>
                   <div className="flex flex-col">
@@ -125,7 +126,7 @@ export const TavernView = ({ gameState }: { gameState: GameState }) => {
               {ARTIFACTS.map(art => {
                 const isOwned = inventory.includes(art.id);
                 return (
-                  <div key={art.id} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between hover:border-amber-350 transition-all shadow-sm">
+                  <div key={art.id} className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between hover:border-amber-350 transition-all shadow-sm">
                     <div className="flex items-center gap-4 max-w-[65%]">
                       <div className="text-xl md:text-2xl shrink-0">{art.icon}</div>
                       <div className="flex flex-col min-w-0">

@@ -1,7 +1,9 @@
-import type { GameState } from '../shared/hooks/useGameState';
+import { useGameStore } from '../shared/store/useGameStore';
 
-export const Header = ({ gameState }: { gameState: GameState }) => {
-  const { level, exp, crystals } = gameState;
+export const Header = () => {
+  const level = useGameStore(state => state.level);
+  const exp = useGameStore(state => state.exp);
+  const crystals = useGameStore(state => state.crystals);
 
   return (
     <div className="w-full max-w-2xl flex justify-between items-end mb-12 px-2">

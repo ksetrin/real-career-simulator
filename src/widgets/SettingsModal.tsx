@@ -1,32 +1,31 @@
 import { useState } from 'react';
 import { exportSave, importSave } from '../shared/utils/saveManager';
-import type { GameState } from '../shared/hooks/useGameState';
+import { useGameStore } from '../shared/store/useGameStore';
 
 interface SettingsModalProps {
   show: boolean;
   onClose: () => void;
-  gameState: GameState;
 }
 
-export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) => {
+export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
   const [activeTab, setActiveTab] = useState<'connection' | 'storage'>('connection');
   const [importString, setImportString] = useState('');
   const [copyStatus, setCopyStatus] = useState('Copy to Clipboard');
   const [providerToDelete, setProviderToDelete] = useState<any | null>(null);
   const [showImportConfirm, setShowImportConfirm] = useState(false);
 
-  if (!show) return null;
+  // Subscribe to Zustand store
+  const providers = useGameStore(state => state.providers);
+  const providerKeys = useGameStore(state => state.providerKeys);
+  const activeProviders = useGameStore(state => state.activeProviders);
+  
+  const setActiveProviders = useGameStore(state => state.actions.setActiveProviders);
+  const setProviderKey = useGameStore(state => state.actions.setProviderKey);
+  const addProvider = useGameStore(state => state.actions.addProvider);
+  const updateProvider = useGameStore(state => state.actions.updateProvider);
+  const deleteProvider = useGameStore(state => state.actions.deleteProvider);
 
-  const {
-    providers,
-    providerKeys,
-    activeProviders,
-    setActiveProviders,
-    setProviderKey,
-    addProvider,
-    updateProvider,
-    deleteProvider
-  } = gameState;
+  if (!show) return null;
 
   const currentSave = exportSave();
 
@@ -63,7 +62,7 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
 
   const handleAddCustom = () => {
     addProvider({
-      id: '', // Will be overridden by UUID in useGameState
+      id: '', // Will be overridden by UUID in store
       name: 'Custom Provider',
       baseUrl: 'http://localhost:1234/v1/chat/completions',
       defaultModel: 'local-model',
@@ -74,19 +73,19 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-sm animate-in fade-in p-4">
       <div className="bg-white border border-slate-200 w-full max-w-lg rounded-[2.5rem] p-8 md:p-10 shadow-2xl relative overflow-hidden max-h-[90vh] flex flex-col">
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-50 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-55 to-transparent pointer-events-none" />
 
         {/* Header */}
         <div className="flex justify-between items-center mb-6 relative z-10">
           <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter">System Settings</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-900 transition-colors text-xl font-bold">✕</button>
+          <button onClick={onClose} className="text-slate-450 hover:text-slate-900 transition-colors text-xl font-bold cursor-pointer">✕</button>
         </div>
 
         {/* Tab Switcher */}
         <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-55 border border-slate-200 rounded-2.5xl mb-6 flex-shrink-0 relative z-10">
           <button
             onClick={() => setActiveTab('connection')}
-            className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all ${
+            className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all cursor-pointer ${
               activeTab === 'connection'
                 ? 'bg-white border border-slate-200 text-blue-600 shadow-sm font-bold'
                 : 'text-slate-500 hover:text-slate-800'
@@ -96,7 +95,7 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
           </button>
           <button
             onClick={() => setActiveTab('storage')}
-            className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all ${
+            className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all cursor-pointer ${
               activeTab === 'storage'
                 ? 'bg-white border border-slate-200 text-blue-600 shadow-sm font-bold'
                 : 'text-slate-500 hover:text-slate-800'
@@ -125,7 +124,7 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
                           <button
                             onClick={() => moveProvider(providerId, 'up')}
                             disabled={idx === 0}
-                            className="text-slate-400 hover:text-blue-600 disabled:opacity-20 transition-colors text-xs px-1"
+                            className="text-slate-400 hover:text-blue-600 disabled:opacity-20 transition-colors text-xs px-1 cursor-pointer"
                             title="Move Up"
                           >
                             ▲
@@ -133,7 +132,7 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
                           <button
                             onClick={() => moveProvider(providerId, 'down')}
                             disabled={idx === activeProviders.length - 1}
-                            className="text-slate-400 hover:text-blue-600 disabled:opacity-20 transition-colors text-xs px-1"
+                            className="text-slate-400 hover:text-blue-600 disabled:opacity-20 transition-colors text-xs px-1 cursor-pointer"
                             title="Move Down"
                           >
                             ▼
@@ -183,7 +182,7 @@ export const SettingsModal = ({ show, onClose, gameState }: SettingsModalProps) 
 
                         <button
                           onClick={() => setProviderToDelete(provider)}
-                          className="text-[10px] font-bold text-rose-600 hover:text-rose-700 uppercase tracking-wider transition-colors px-2 py-1 bg-rose-50 rounded-lg border border-rose-200/50"
+                          className="text-[10px] font-bold text-rose-600 hover:text-rose-700 uppercase tracking-wider transition-colors px-2 py-1 bg-rose-50 rounded-lg border border-rose-200/50 cursor-pointer"
                         >
                           Delete
                         </button>

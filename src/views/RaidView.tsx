@@ -1,20 +1,21 @@
 import { useRef, useEffect } from 'react';
-import type { GameState } from '../shared/hooks/useGameState';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { COMPANIES } from '../shared/constants';
+import { useGameStore } from '../shared/store/useGameStore';
 
-export const RaidView = ({ gameState }: { gameState: GameState }) => {
-  const { 
-    raidState, 
-    raidQuestions, 
-    raidCurrentIdx, 
-    raidUserAnswer, 
-    setRaidUserAnswer, 
-    submitRaidQuestion, 
-    raidResult, 
-    setRaidState,
-    targetCompanyId
-  } = gameState;
+export const RaidView = () => {
+  // Subscribe to Zustand state
+  const raidState = useGameStore(state => state.raidState);
+  const raidQuestions = useGameStore(state => state.raidQuestions);
+  const raidCurrentIdx = useGameStore(state => state.raidCurrentIdx);
+  const raidUserAnswer = useGameStore(state => state.raidUserAnswer);
+  const raidResult = useGameStore(state => state.raidResult);
+  const targetCompanyId = useGameStore(state => state.targetCompanyId);
+
+  // Store actions
+  const setRaidUserAnswer = useGameStore(state => state.actions.setRaidUserAnswer);
+  const submitRaidQuestion = useGameStore(state => state.actions.submitRaidQuestion);
+  const setRaidState = useGameStore(state => state.actions.setRaidState);
 
   const targetCompany = targetCompanyId ? COMPANIES.find(c => c.id === targetCompanyId) : null;
 
@@ -42,7 +43,7 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
         <div className="flex justify-between items-center mb-6 md:mb-8">
           <span className="text-xl md:text-2xl font-black text-rose-600 tracking-tighter uppercase italic">BOSS RAID</span>
           <span className="text-[8px] md:text-[10px] font-bold text-rose-700 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
-            {raidState === 'active' ? `Q ${raidCurrentIdx + 1} / 3` : 'JUDGEMENT'}
+            {raidState === 'active' ? `Q ${raidCurrentIdx + 1} / ${raidQuestions.length}` : 'JUDGEMENT'}
           </span>
         </div>
 
@@ -84,7 +85,7 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
                 disabled={!raidUserAnswer.trim()}
                 className="w-full py-4 bg-rose-600 text-white font-bold rounded-xl hover:bg-rose-700 active:scale-95 transition-all uppercase tracking-widest text-xs md:text-sm cursor-pointer shadow-sm disabled:opacity-50"
               >
-                {raidCurrentIdx < 2 ? 'Next Question' : 'Submit Raid'}
+                {raidCurrentIdx < raidQuestions.length - 1 ? 'Next Question' : 'Submit Raid'}
               </button>
               
               {sttError && (
@@ -107,7 +108,7 @@ export const RaidView = ({ gameState }: { gameState: GameState }) => {
           <div className="animate-in zoom-in-95 duration-500">
             <div className={`p-8 md:p-12 rounded-[2rem] border-2 text-center ${raidResult.score >= 80 ? (targetCompany ? 'bg-amber-50 border-amber-300' : 'bg-emerald-50 border-emerald-300') : 'bg-rose-50 border-rose-300'}`}>
               <div className="text-6xl md:text-7xl mb-6">{raidResult.score >= 80 ? (targetCompany ? targetCompany.icon : '👑') : '💀'}</div>
-              <h2 className={`text-3xl md:text-5xl font-black mb-2 uppercase tracking-tighter ${raidResult.score >= 80 ? (targetCompany ? 'text-amber-700' : 'text-emerald-700') : 'text-rose-750'}`}>
+              <h2 className={`text-3xl md:text-5xl font-black mb-2 uppercase tracking-tighter ${raidResult.score >= 80 ? (targetCompany ? 'text-amber-700' : 'text-emerald-705') : 'text-rose-750'}`}>
                 {raidResult.score >= 80 ? (targetCompany ? 'OFFER RECEIVED' : 'VICTORY') : 'DEFEAT'}
               </h2>
               <div className="text-2xl md:text-3xl font-mono mb-6 md:mb-8 opacity-65 italic text-slate-500 font-bold">{raidResult.score}/100</div>

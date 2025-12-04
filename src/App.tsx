@@ -1,4 +1,5 @@
-import { useGameState } from './shared/hooks/useGameState';
+import { useEffect } from 'react';
+import { useGameStore } from './shared/store/useGameStore';
 import { Header } from './widgets/Header';
 import { LevelUpModal } from './widgets/LevelUpModal';
 import { DashboardView } from './views/DashboardView';
@@ -11,35 +12,44 @@ import { CareerView } from './views/CareerView';
 import { TrainingView } from './views/TrainingView';
 import { MainframeView } from './views/MainframeView';
 import { NetworkMonitor } from './widgets/NetworkMonitor';
-export default function App() {
-  const gameState = useGameState();
 
-  // --- Main Render Logic ---
-  
+export default function App() {
+  const currentView = useGameStore(state => state.currentView);
+  const raidState = useGameStore(state => state.raidState);
+  const level = useGameStore(state => state.level);
+  const showLevelUp = useGameStore(state => state.showLevelUp);
+  const setShowLevelUp = useGameStore(state => state.actions.setShowLevelUp);
+  const checkDailyReset = useGameStore(state => state.actions.checkDailyReset);
+
+  // Daily Reset Engine runs once on component load
+  useEffect(() => {
+    checkDailyReset();
+  }, [checkDailyReset]);
+
   // 1. Raid Mode (Full screen overlay)
-  if (gameState.raidState !== 'inactive') {
-    return <RaidView gameState={gameState} />;
+  if (raidState !== 'inactive') {
+    return <RaidView />;
   }
 
   // 2. Standard View Router
   const renderView = () => {
-    switch (gameState.currentView) {
-      case 'dashboard': return <DashboardView gameState={gameState} />;
-      case 'arena':     return <ArenaView gameState={gameState} />;
-      case 'talents':   return <TalentsView gameState={gameState} />;
-      case 'tavern':    return <TavernView gameState={gameState} />;
-      case 'career':    return <CareerView gameState={gameState} />;
-      case 'training':  return <TrainingView gameState={gameState} />;
-      case 'mainframe': return <MainframeView state={gameState} />;
-      case 'archive':   return <ArchiveView gameState={gameState} />;
-      default:          return <DashboardView gameState={gameState} />;
+    switch (currentView) {
+      case 'dashboard': return <DashboardView />;
+      case 'arena':     return <ArenaView />;
+      case 'talents':   return <TalentsView />;
+      case 'tavern':    return <TavernView />;
+      case 'career':    return <CareerView />;
+      case 'training':  return <TrainingView />;
+      case 'mainframe': return <MainframeView />;
+      case 'archive':   return <ArchiveView />;
+      default:          return <DashboardView />;
     }
   };
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center bg-slate-50 text-slate-900 font-sans p-4 overflow-x-hidden">
       {/* Global Header */}
-      <Header gameState={gameState} />
+      <Header />
       <div style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 50 }}>
         <NetworkMonitor />
       </div>
@@ -55,9 +65,9 @@ export default function App() {
 
       {/* Global Level Up Modal */}
       <LevelUpModal 
-        level={gameState.level} 
-        show={gameState.showLevelUp} 
-        onClose={() => gameState.setShowLevelUp(false)} 
+        level={level} 
+        show={showLevelUp} 
+        onClose={() => setShowLevelUp(false)} 
       />
     </div>
   );

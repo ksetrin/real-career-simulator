@@ -1,12 +1,16 @@
-import type { GameState } from '../shared/hooks/useGameState';
+import { useGameStore } from '../shared/store/useGameStore';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { CATEGORY_LABELS, CATEGORY_GRADIENTS } from '../shared/constants';
 
-export const TalentsView = ({ gameState }: { gameState: GameState }) => {
-  const { skills, setCurrentView } = gameState;
+export const TalentsView = () => {
+  // Subscribe to Zustand state
+  const skills = useGameStore(state => state.skills);
+
+  // Store actions
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
 
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full max-w-xl px-1 md:px-0">
       <ViewHeader title="Skill Mastery" onBack={() => setCurrentView('dashboard')} />
       <div className="grid gap-4 animate-in slide-in-from-right-4 duration-500">
         {Object.entries(skills).map(([id, data]) => (

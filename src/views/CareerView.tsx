@@ -1,19 +1,21 @@
-import type { GameState } from '../shared/hooks/useGameState';
+import { useGameStore } from '../shared/store/useGameStore';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { COMPANIES } from '../shared/constants';
 
-export const CareerView = ({ gameState }: { gameState: GameState }) => {
-  const { 
-    crystals, 
-    offers, 
-    startCompanyRaid 
-  } = gameState;
+export const CareerView = () => {
+  // Subscribe to Zustand state
+  const crystals = useGameStore(state => state.crystals);
+  const offers = useGameStore(state => state.offers);
+
+  // Store actions
+  const startCompanyRaid = useGameStore(state => state.actions.startCompanyRaid);
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
 
   return (
     <div className="w-full max-w-4xl mt-4 md:mt-8 animate-in fade-in duration-700 px-2 md:px-0">
       <ViewHeader 
         title="Career Map" 
-        onBack={() => gameState.setCurrentView('dashboard')} 
+        onBack={() => setCurrentView('dashboard')} 
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
@@ -74,7 +76,7 @@ export const CareerView = ({ gameState }: { gameState: GameState }) => {
                     ? 'bg-amber-50 text-amber-700 border border-amber-250 cursor-not-allowed'
                     : canAfford
                       ? 'bg-blue-600 text-white hover:bg-blue-700 active:scale-95 shadow-sm'
-                      : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
+                      : 'bg-slate-105 text-slate-400 cursor-not-allowed border border-slate-200'
                 }`}
               >
                 {isOwned 

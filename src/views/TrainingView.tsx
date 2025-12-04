@@ -1,17 +1,18 @@
 import { useState, useEffect } from 'react';
-import type { GameState } from '../shared/hooks/useGameState';
 import type { QuizQuestion } from '../shared/types';
 import { ViewHeader } from '../widgets/ViewHeader';
-import quizData from '../data/quiz.json';
+import quizData from '../data/quiz';
+import { useGameStore, selectCurrentFocus } from '../shared/store/useGameStore';
 
 const allQuizzes = quizData as QuizQuestion[];
 
-export const TrainingView = ({ gameState }: { gameState: GameState }) => {
-  const { 
-    currentFocus, 
-    handleTrainingClaim,
-    setCurrentView
-  } = gameState;
+export const TrainingView = () => {
+  // Subscribe to Zustand state
+  const currentFocus = useGameStore(selectCurrentFocus);
+
+  // Store actions
+  const handleTrainingClaim = useGameStore(state => state.actions.handleTrainingClaim);
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
 
   const [currentQuiz, setCurrentQuiz] = useState<QuizQuestion | null>(null);
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
@@ -73,7 +74,7 @@ export const TrainingView = ({ gameState }: { gameState: GameState }) => {
       <div className="w-full max-w-2xl mt-4 md:mt-12 flex flex-col items-center animate-in fade-in duration-700 bg-white border border-dashed border-slate-200 rounded-3xl p-8 shadow-sm">
         <div className="text-6xl mb-6">🍺</div>
         <h2 className="text-2xl font-black text-rose-600 uppercase tracking-widest mb-4">Out of Focus Capacity</h2>
-        <p className="text-slate-500 font-medium text-center mb-8">You are too exhausted to train. Rest at the Tavern to restore your focus.</p>
+        <p className="text-slate-550 font-medium text-center mb-8">You are too exhausted to train. Rest at the Tavern to restore your focus.</p>
         <div className="flex gap-4">
           <button onClick={() => setCurrentView('dashboard')} className="px-6 py-3 border border-slate-300 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-all uppercase text-sm tracking-wider cursor-pointer">
             Back
@@ -100,7 +101,7 @@ export const TrainingView = ({ gameState }: { gameState: GameState }) => {
           {currentQuiz.category}
         </span>
         
-        <h2 className="text-xl md:text-2xl font-bold text-center text-slate-800 mb-8 leading-relaxed">
+        <h2 className="text-xl md:text-2xl font-bold text-center text-slate-805 mb-8 leading-relaxed">
           {currentQuiz.question}
         </h2>
 

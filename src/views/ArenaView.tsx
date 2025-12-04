@@ -1,27 +1,34 @@
 import { useRef, useEffect } from 'react';
-import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
+import { 
+  useGameStore, 
+  selectCurrentFocus, 
+  selectCurrentQuestion, 
+  selectExpInfo, 
+  selectTechDebt 
+} from '../shared/store/useGameStore';
 
-export const ArenaView = ({ gameState }: { gameState: GameState }) => {
-  const { 
-    raidTickets, 
-    currentFocus, 
-    currentQuestion, 
-    userAnswer, 
-    setUserAnswer, 
-    isAnalyzing, 
-    evaluation, 
-    error: oracleError, 
-    handleEvaluate, 
-    handleClaim, 
-    startRaid, 
-    setCurrentView,
-    expInfo,
-    techDebt,
-    clearedQuestions
-  } = gameState;
+export const ArenaView = () => {
+  // Subscribe to Zustand state and selectors
+  const raidTickets = useGameStore(state => state.raidTickets);
+  const currentFocus = useGameStore(selectCurrentFocus);
+  const currentQuestion = useGameStore(selectCurrentQuestion);
+  const userAnswer = useGameStore(state => state.userAnswer);
+  const isAnalyzing = useGameStore(state => state.isAnalyzing);
+  const evaluation = useGameStore(state => state.evaluation);
+  const oracleError = useGameStore(state => state.error);
+  const expInfo = useGameStore(selectExpInfo);
+  const techDebt = useGameStore(selectTechDebt);
+  const clearedQuestions = useGameStore(state => state.clearedQuestions);
+
+  // Store Actions
+  const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);
+  const handleEvaluate = useGameStore(state => state.actions.handleEvaluate);
+  const handleClaim = useGameStore(state => state.actions.handleClaim);
+  const startRaid = useGameStore(state => state.actions.startRaid);
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
 
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
     // State Appending: Preserves typed part and adds verbal part with a leading space if needed
@@ -91,7 +98,7 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
                       className={`absolute bottom-4 right-4 p-3 rounded-full transition-all duration-350 cursor-pointer ${
                         isListening 
                           ? 'bg-blue-600 text-white shadow-sm animate-pulse' 
-                          : 'bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700'
+                          : 'bg-slate-105 text-slate-500 hover:bg-slate-200 hover:text-slate-700'
                       }`}
                       title={isListening ? 'Stop Listening' : 'Voice Input'}
                     >
@@ -121,7 +128,7 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
                 )}
               </div>
             ) : (
-              <div className="mt-4 p-4 md:p-6 bg-slate-50 border border-slate-200 rounded-xl">
+              <div className="mt-4 p-4 md:p-6 bg-slate-55 border border-slate-200 rounded-xl">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="text-2xl md:text-3xl font-black text-blue-600">{evaluation.score}%</div>
                   <div className="text-slate-600 text-[10px] md:text-sm italic leading-snug">{evaluation.feedback}</div>
@@ -149,7 +156,7 @@ export const ArenaView = ({ gameState }: { gameState: GameState }) => {
                         💎 +2 Crystals Earned! (Acceptable mastery)
                       </div>
                     ) : (
-                      <div className="mb-4 p-2 bg-slate-100 border border-slate-200 rounded-lg text-[8px] md:text-[10px] font-bold text-slate-600 uppercase tracking-widest text-center">
+                      <div className="mb-4 p-2 bg-slate-105 border border-slate-200 rounded-lg text-[8px] md:text-[10px] font-bold text-slate-600 uppercase tracking-widest text-center">
                         ⚠️ +0 Crystals. Try harder for better rewards!
                       </div>
                     )}

@@ -1,20 +1,25 @@
 import { useState } from 'react';
-import type { GameState } from '../shared/hooks/useGameState';
 import { SettingsModal } from '../widgets/SettingsModal';
 import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
+import { 
+  useGameStore, 
+  selectCurrentFocus, 
+  selectUnclaimedCrystals 
+} from '../shared/store/useGameStore';
 
-export const DashboardView = ({ gameState }: { gameState: GameState }) => {
-  const { 
-    currentFocus, 
-    streak, 
-    raidTickets, 
-    inventory, 
-    setCurrentView,
-    unclaimedCrystals,
-    juniorLevel,
-    lastClaimTimestamp,
-    claimIdleCrystals
-  } = gameState;
+export const DashboardView = () => {
+  // Subscribe to Zustand store state and selectors
+  const currentFocus = useGameStore(selectCurrentFocus);
+  const streak = useGameStore(state => state.streak);
+  const raidTickets = useGameStore(state => state.raidTickets);
+  const inventory = useGameStore(state => state.inventory);
+  const juniorLevel = useGameStore(state => state.juniorLevel);
+  const lastClaimTimestamp = useGameStore(state => state.lastClaimTimestamp);
+  const unclaimedCrystals = useGameStore(selectUnclaimedCrystals);
+
+  // Store actions
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const claimIdleCrystals = useGameStore(state => state.actions.claimIdleCrystals);
 
   const [showSettings, setShowSettings] = useState(false);
 
@@ -54,7 +59,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
       desc: 'Check your skills progression.', 
       icon: '🔮', 
       color: 'hover:border-indigo-300 hover:shadow-md', 
-      textColor: 'text-indigo-600' 
+      textColor: 'text-indigo-650' 
     },
     { 
       view: 'tavern', 
@@ -63,7 +68,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
       desc: 'Buy energy, artifacts and raid tickets.', 
       icon: '🍺', 
       color: 'hover:border-amber-300 hover:shadow-md', 
-      textColor: 'text-amber-600' 
+      textColor: 'text-amber-650' 
     },
     { 
       view: 'career', 
@@ -110,7 +115,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
          </button>
       </div>
 
-      {/* Stats Grid - Responsive: 2 cols on mobile, 4 on desktop */}
+      {/* Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-12">
         {stats.map(stat => (
           <div key={stat.label} className="bg-white border border-slate-200 p-4 rounded-2xl flex flex-col justify-center shadow-sm">
@@ -176,7 +181,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
         </div>
       </div>
 
-      {/* Navigation Grid - Responsive: 1 col on mobile, 2 on desktop */}
+      {/* Navigation Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         {navItems.map(item => (
           <button 
@@ -192,7 +197,7 @@ export const DashboardView = ({ gameState }: { gameState: GameState }) => {
         ))}
       </div>
 
-      <SettingsModal show={showSettings} onClose={() => setShowSettings(false)} gameState={gameState} />
+      <SettingsModal show={showSettings} onClose={() => setShowSettings(false)} />
     </div>
   );
 };

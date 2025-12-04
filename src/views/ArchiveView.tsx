@@ -1,22 +1,23 @@
-import type { GameState } from '../shared/hooks/useGameState';
-import { ViewHeader } from '../widgets/ViewHeader';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { useState, useEffect } from 'react';
 import { SCORE_PERFECT_THRESHOLD } from '../shared/constants/economy';
+import { ViewHeader } from '../widgets/ViewHeader';
+import { useGameStore } from '../shared/store/useGameStore';
 
-export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
-  const { 
-    archiveLogs, 
-    selectedLog, 
-    setSelectedLog, 
-    setCurrentView,
-    burnArchiveEntry,
-    refactorEvaluate,
-    refactorEvaluation,
-    isRefactoringAnalyzing,
-    refactorError,
-    setRefactorEvaluation
-  } = gameState;
+export const ArchiveView = () => {
+  // Subscribe to Zustand state
+  const archiveLogs = useGameStore(state => state.archiveLogs);
+  const selectedLog = useGameStore(state => state.selectedLog);
+  const refactorEvaluation = useGameStore(state => state.refactorEvaluation);
+  const isRefactoringAnalyzing = useGameStore(state => state.isRefactoringAnalyzing);
+  const refactorError = useGameStore(state => state.refactorError);
+
+  // Store actions
+  const setSelectedLog = useGameStore(state => state.actions.setSelectedLog);
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const burnArchiveEntry = useGameStore(state => state.actions.burnArchiveEntry);
+  const refactorEvaluate = useGameStore(state => state.actions.refactorEvaluate);
+  const setRefactorEvaluation = useGameStore(state => state.actions.setRefactorEvaluation);
 
   const [isEditing, setIsEditing] = useState(false);
   const [editedAnswer, setEditedAnswer] = useState('');
@@ -58,7 +59,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                   setIsEditing(false);
                   setRefactorEvaluation(null);
                 }} 
-                className="text-[8px] md:text-[10px] font-bold text-slate-450 uppercase tracking-widest cursor-pointer"
+                className="text-[8px] md:text-[10px] font-bold text-slate-450 uppercase tracking-widest cursor-pointer bg-transparent border-none"
               >
                 Cancel Forge
               </button>
@@ -66,7 +67,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
 
             <div className="mb-6">
               <span className="text-[8px] md:text-[10px] font-bold text-indigo-600 uppercase tracking-widest block mb-2">The Question</span>
-              <p className="text-sm md:text-base text-slate-800 leading-relaxed font-mono bg-slate-50 p-4 rounded-xl border border-indigo-100/60 shadow-sm">
+              <p className="text-sm md:text-base text-slate-800 leading-relaxed font-mono bg-slate-55 p-4 rounded-xl border border-indigo-100/60 shadow-sm">
                 {selectedLog.details.question}
               </p>
             </div>
@@ -75,7 +76,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
               <div className="space-y-6">
                 <div className={`p-5 rounded-2xl border text-center shadow-sm ${
                   refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD 
-                    ? 'bg-indigo-50 border-indigo-200 text-indigo-750' 
+                    ? 'bg-indigo-50 border-indigo-250 text-indigo-750' 
                     : 'bg-rose-50 border-rose-200 text-rose-750'
                 }`}>
                   <div className="text-xl md:text-2xl font-black mb-2">
@@ -103,7 +104,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                       onClick={() => {
                         setIsEditing(false);
                         setRefactorEvaluation(null);
-                        setSelectedLog(prev => prev ? { ...prev, refactored: true, score: refactorEvaluation.score } : null);
+                        setSelectedLog(selectedLog ? { ...selectedLog, refactored: true, score: refactorEvaluation.score } : null);
                       }}
                       className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl uppercase text-xs tracking-wider cursor-pointer"
                     >
@@ -166,7 +167,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                           onClick={isListening ? stopListening : startListening}
                           className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all border text-[9px] md:text-[10px] font-bold uppercase cursor-pointer ${
                             isListening 
-                              ? 'bg-rose-50 border-rose-350 text-rose-600 animate-pulse' 
+                              ? 'bg-rose-50 border-rose-350 text-rose-605 animate-pulse' 
                               : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-850'
                           }`}
                         >
@@ -237,7 +238,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                   onClick={() => {
                     setLogToDelete(selectedLog);
                   }}
-                  className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors cursor-pointer"
+                  className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-705 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors cursor-pointer"
                 >
                   🔥 Burn Data
                 </button>
@@ -350,7 +351,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
                         e.stopPropagation();
                         setLogToDelete(log);
                       }}
-                      className="px-2 py-1 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-[8px] font-bold rounded uppercase transition-all cursor-pointer"
+                      className="px-2 py-1 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-705 text-[8px] font-bold rounded uppercase transition-all cursor-pointer"
                       title="Burn permanently"
                     >
                       Burn
@@ -371,7 +372,7 @@ export const ArchiveView = ({ gameState }: { gameState: GameState }) => {
             
             <div className="text-center">
               <div className="text-5xl mb-4">🔥</div>
-              <h3 className="text-lg md:text-xl font-black text-rose-600 uppercase tracking-tighter mb-3">
+              <h3 className="text-lg md:text-xl font-black text-rose-605 uppercase tracking-tighter mb-3">
                 Подтверждение Сжигания
               </h3>
               <p className="text-xs md:text-sm text-slate-700 leading-relaxed mb-2">

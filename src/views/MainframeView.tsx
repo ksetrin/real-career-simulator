@@ -1,13 +1,16 @@
-import type { GameState } from '../shared/hooks/useGameState';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
+import { useGameStore, selectTechDebt } from '../shared/store/useGameStore';
 
-interface MainframeViewProps {
-  state: GameState;
-}
+export function MainframeView() {
+  // Subscribe to Zustand state
+  const telemetry = useGameStore(state => state.telemetry);
+  const skills = useGameStore(state => state.skills);
+  const providers = useGameStore(state => state.providers);
+  const techDebt = useGameStore(selectTechDebt);
 
-export function MainframeView({ state }: MainframeViewProps) {
-  const { telemetry, skills, techDebt } = state;
+  // Store actions
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
 
   const getMilestoneProgress = () => {
     if (telemetry.totalEffectiveTokens < 10000) return { next: 10000, label: 'Neophyte Node', progress: telemetry.totalEffectiveTokens / 10000 };
@@ -20,7 +23,7 @@ export function MainframeView({ state }: MainframeViewProps) {
 
   return (
     <div className="w-full max-w-xl px-1 md:px-0">
-      <ViewHeader title="The Neural Matrix" onBack={() => state.setCurrentView('dashboard')} />
+      <ViewHeader title="The Neural Matrix" onBack={() => setCurrentView('dashboard')} />
 
       <div className="mt-6 md:mt-8 space-y-6 animate-in slide-in-from-bottom-4 duration-500">
         
@@ -72,7 +75,7 @@ export function MainframeView({ state }: MainframeViewProps) {
             <p className="m-0 text-xs md:text-sm text-slate-650 font-bold uppercase tracking-wider">
               Total Quality-Adjusted Tokens: <strong className="text-blue-600 font-black">{telemetry.totalEffectiveTokens.toLocaleString()}</strong>
             </p>
-            <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider text-slate-450">
+            <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider text-slate-455">
               <span>Progress to {currentProg.label}</span>
               <span className="text-slate-700">{Math.round(currentProg.progress * 100)}%</span>
             </div>
@@ -115,7 +118,7 @@ export function MainframeView({ state }: MainframeViewProps) {
                   </span>
                 )}
                 {Object.entries(telemetry.providerTokens).map(([pid, tokens]) => {
-                  const name = state.providers.find(p => p.id === pid)?.name || pid;
+                  const name = providers.find(p => p.id === pid)?.name || pid;
                   return (
                     <li key={pid} className="py-2 border-b border-slate-100 flex justify-between items-center text-[10px] md:text-xs uppercase tracking-wider font-bold">
                       <span className="text-slate-700">{name}</span>
@@ -158,10 +161,10 @@ export function MainframeView({ state }: MainframeViewProps) {
               const maxLvl = 10;
               const progress = Math.min(data.level / maxLvl, 1);
               return (
-                <div key={category} className="bg-slate-50 border border-slate-200 p-4 rounded-xl shadow-sm">
+                <div key={category} className="bg-slate-55 border border-slate-200 p-4 rounded-xl shadow-sm">
                   <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider mb-2">
                     <strong className="text-slate-850 capitalize">{category}</strong>
-                    <span className="text-blue-650">Lvl {data.level}</span>
+                    <span className="text-blue-655">Lvl {data.level}</span>
                   </div>
                   <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden border border-slate-250/30">
                     <div 

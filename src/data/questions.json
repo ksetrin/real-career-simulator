@@ -618,6 +618,156 @@
     "question": "Как вы используете нейросети (ChatGPT, Claude, Copilot) в работе? Для каких задач они полезны, а для каких опасны?"
   },
   {
+    "id": "algo_001",
+    "category": "algorithms",
+    "topic": "Big O нотация",
+    "question": "Что такое Big O нотация? Объясните O(1), O(log n), O(n), O(n log n), O(n²)."
+  },
+  {
+    "id": "algo_002",
+    "category": "algorithms",
+    "topic": "Структуры данных: Stack и Queue",
+    "question": "Что такое Stack и Queue? Где используются в разработке?"
+  },
+  {
+    "id": "algo_003",
+    "category": "algorithms",
+    "topic": "Hash Table (Map/Object)",
+    "question": "Как работает Hash Table? Почему доступ O(1)?"
+  },
+  {
+    "id": "algo_004",
+    "category": "algorithms",
+    "topic": "Binary Search",
+    "question": "Как работает бинарный поиск? Каковы требования и сложность?"
+  },
+  {
+    "id": "algo_005",
+    "category": "algorithms",
+    "topic": "Two Pointers паттерн",
+    "question": "Что такое паттерн Two Pointers? Когда применяется?"
+  },
+  {
+    "id": "algo_006",
+    "category": "algorithms",
+    "topic": "Sliding Window паттерн",
+    "question": "Что такое Sliding Window? Классические задачи с этим паттерном."
+  },
+  {
+    "id": "algo_007",
+    "category": "algorithms",
+    "topic": "Деревья: BFS и DFS",
+    "question": "Чем отличается BFS от DFS для обхода дерева? Когда что использовать?"
+  },
+  {
+    "id": "algo_008",
+    "category": "algorithms",
+    "topic": "Динамическое программирование: основы",
+    "question": "Что такое динамическое программирование? Объясните на примере задачи Fibonacci или Coin Change."
+  },
+  {
+    "id": "algo_009",
+    "category": "algorithms",
+    "topic": "Linked List: основные операции",
+    "question": "Как работает связный список? Преимущества перед массивом и основные операции."
+  },
+  {
+    "id": "algo_010",
+    "category": "algorithms",
+    "topic": "Sorting алгоритмы",
+    "question": "Сравните Merge Sort, Quick Sort и Bubble Sort. Когда что использовать?"
+  },
+  {
+    "id": "algo_011",
+    "category": "algorithms",
+    "topic": "Graph: представление и базовые алгоритмы",
+    "question": "Как представить граф в коде? Что такое топологическая сортировка?"
+  },
+  {
+    "id": "algo_012",
+    "category": "algorithms",
+    "topic": "Valid Parentheses (стек)",
+    "question": "Напишите алгоритм проверки корректности скобочной последовательности. Какова сложность?"
+  },
+  {
+    "id": "algo_013",
+    "category": "algorithms",
+    "topic": "Reverse Linked List",
+    "question": "Как развернуть односвязный список? Итеративный и рекурсивный подходы."
+  },
+  {
+    "id": "algo_014",
+    "category": "algorithms",
+    "topic": "Detect Cycle in Linked List (Floyd's)",
+    "question": "Как обнаружить цикл в связном списке? Алгоритм Floyd's Cycle Detection."
+  },
+  {
+    "id": "algo_015",
+    "category": "algorithms",
+    "topic": "Maximum Profit (Stocks)",
+    "question": "Дан массив цен акций. Найдите максимальную прибыль от одной покупки и продажи."
+  },
+  {
+    "id": "algo_016",
+    "category": "algorithms",
+    "topic": "Merge Intervals",
+    "question": "Объедините перекрывающиеся интервалы из массива [[1,3],[2,6],[8,10],[15,18]]."
+  },
+  {
+    "id": "algo_017",
+    "category": "algorithms",
+    "topic": "Priority Queue / Heap",
+    "question": "Что такое Heap (куча)? Как реализовать Priority Queue? Применение в алгоритмах."
+  },
+  {
+    "id": "algo_018",
+    "category": "algorithms",
+    "topic": "Top K Elements",
+    "question": "Найдите K наибольших элементов в массиве. Несколько подходов и их сложность."
+  },
+  {
+    "id": "algo_019",
+    "category": "algorithms",
+    "topic": "Binary Tree: Max Depth и Level Order",
+    "question": "Найдите максимальную глубину бинарного дерева. Как выполнить обход по уровням?"
+  },
+  {
+    "id": "algo_020",
+    "category": "algorithms",
+    "topic": "Validate BST",
+    "question": "Как проверить что бинарное дерево является BST? Типичная ошибка при наивной проверке."
+  },
+  {
+    "id": "algo_021",
+    "category": "algorithms",
+    "topic": "LRU Cache алгоритм",
+    "question": "Спроектируйте LRU Cache с O(1) операциями get и put."
+  },
+  {
+    "id": "algo_022",
+    "category": "algorithms",
+    "topic": "Longest Common Subsequence (DP)",
+    "question": "Что такое Longest Common Subsequence? Как решить через динамическое программирование?"
+  },
+  {
+    "id": "algo_023",
+    "category": "algorithms",
+    "topic": "Count Islands (Matrix DFS)",
+    "question": "Подсчитайте количество островов в матрице 0/1. Оцените сложность."
+  },
+  {
+    "id": "algo_024",
+    "category": "algorithms",
+    "topic": "Trie: реализация и применение",
+    "question": "Что такое Trie (префиксное дерево)? Реализация и применение."
+  },
+  {
+    "id": "algo_025",
+    "category": "algorithms",
+    "topic": "Greedy алгоритмы",
+    "question": "Что такое greedy подход? Когда применяется и когда не работает?"
+  },
+  {
     "id": "arch_001",
     "category": "architecture",
     "topic": "SOLID принципы",
@@ -1240,6 +1390,246 @@
     "category": "css",
     "topic": "Media Queries",
     "question": "Для чего нужны медиазапросы?"
+  },
+  {
+    "id": "db_001",
+    "category": "databases",
+    "topic": "SQL JOIN типы",
+    "question": "Какие типы JOIN существуют в SQL? Чем INNER JOIN отличается от LEFT JOIN?"
+  },
+  {
+    "id": "db_002",
+    "category": "databases",
+    "topic": "Индексы в базах данных",
+    "question": "Что такое индексы в SQL? Какие типы бывают и когда индекс вреден?"
+  },
+  {
+    "id": "db_003",
+    "category": "databases",
+    "topic": "ACID транзакции",
+    "question": "Что такое ACID? Объясните каждое свойство на примере."
+  },
+  {
+    "id": "db_004",
+    "category": "databases",
+    "topic": "N+1 проблема в ORM",
+    "question": "Что такое N+1 проблема? Как она возникает в ORM и как решается?"
+  },
+  {
+    "id": "db_005",
+    "category": "databases",
+    "topic": "PostgreSQL vs MongoDB: когда что выбирать",
+    "question": "Когда выбирать PostgreSQL, а когда MongoDB? Какие сценарии для каждого?"
+  },
+  {
+    "id": "db_006",
+    "category": "databases",
+    "topic": "Redis: типы данных и применение",
+    "question": "Какие типы данных поддерживает Redis? Для каких задач он используется?"
+  },
+  {
+    "id": "db_007",
+    "category": "databases",
+    "topic": "Нормализация БД",
+    "question": "Что такое нормализация? Объясните 1NF, 2NF, 3NF на примере."
+  },
+  {
+    "id": "db_008",
+    "category": "databases",
+    "topic": "Database migrations",
+    "question": "Что такое database migrations? Как управлять схемой БД в командной разработке?"
+  },
+  {
+    "id": "db_009",
+    "category": "databases",
+    "topic": "Connection Pooling",
+    "question": "Что такое connection pooling? Почему важен и как настроить?"
+  },
+  {
+    "id": "db_010",
+    "category": "databases",
+    "topic": "SQL Window Functions",
+    "question": "Что такое оконные функции (Window Functions) в SQL? Приведите примеры."
+  },
+  {
+    "id": "db_011",
+    "category": "databases",
+    "topic": "NoSQL: типы и применение",
+    "question": "Какие типы NoSQL баз данных существуют? Когда использовать каждый?"
+  },
+  {
+    "id": "db_012",
+    "category": "databases",
+    "topic": "Оптимизация SQL запросов",
+    "question": "Как оптимизировать медленный SQL запрос? Инструменты и подходы."
+  },
+  {
+    "id": "db_013",
+    "category": "databases",
+    "topic": "GROUP BY vs HAVING",
+    "question": "В чём разница между WHERE и HAVING? Когда использовать каждый?"
+  },
+  {
+    "id": "db_014",
+    "category": "databases",
+    "topic": "CTE (Common Table Expressions)",
+    "question": "Что такое CTE в SQL? Чем отличается от подзапроса? Что такое рекурсивный CTE?"
+  },
+  {
+    "id": "db_015",
+    "category": "databases",
+    "topic": "NULL в SQL",
+    "question": "Как SQL обрабатывает NULL? Типичные ошибки при работе с NULL."
+  },
+  {
+    "id": "db_016",
+    "category": "databases",
+    "topic": "Isolation levels и проблемы конкурентности",
+    "question": "Какие проблемы возникают при параллельных транзакциях? Уровни изоляции SQL."
+  },
+  {
+    "id": "db_017",
+    "category": "databases",
+    "topic": "Deadlock в БД",
+    "question": "Что такое deadlock в базе данных? Как предотвратить и обнаружить?"
+  },
+  {
+    "id": "db_018",
+    "category": "databases",
+    "topic": "Репликация: master-slave",
+    "question": "Как работает репликация master-slave в PostgreSQL? Зачем нужна?"
+  },
+  {
+    "id": "db_019",
+    "category": "databases",
+    "topic": "Шардирование (Sharding)",
+    "question": "Что такое шардирование? Стратегии шардирования и их trade-offs."
+  },
+  {
+    "id": "db_020",
+    "category": "databases",
+    "topic": "Cursor-based vs Offset Pagination",
+    "question": "Чем cursor-based пагинация лучше offset? Как реализовать?"
+  },
+  {
+    "id": "db_021",
+    "category": "databases",
+    "topic": "UPSERT и ON CONFLICT",
+    "question": "Что такое UPSERT? Как реализовать в PostgreSQL?"
+  },
+  {
+    "id": "db_022",
+    "category": "databases",
+    "topic": "Materialized Views",
+    "question": "Что такое Materialized View? Чем отличается от обычного View?"
+  },
+  {
+    "id": "db_023",
+    "category": "databases",
+    "topic": "PostgreSQL JSONB",
+    "question": "Чем JSONB отличается от JSON в PostgreSQL? Индексирование JSONB."
+  },
+  {
+    "id": "db_024",
+    "category": "databases",
+    "topic": "Soft Delete паттерн",
+    "question": "Что такое soft delete? Преимущества, недостатки и реализация."
+  },
+  {
+    "id": "ops_001",
+    "category": "devops",
+    "topic": "Docker: основные концепции",
+    "question": "Что такое Docker? Чем отличается от виртуальной машины?"
+  },
+  {
+    "id": "ops_002",
+    "category": "devops",
+    "topic": "Dockerfile: best practices",
+    "question": "Как написать оптимальный Dockerfile? Что такое multi-stage build?"
+  },
+  {
+    "id": "ops_003",
+    "category": "devops",
+    "topic": "Docker Compose",
+    "question": "Для чего нужен Docker Compose? Как описать многоконтейнерное приложение?"
+  },
+  {
+    "id": "ops_004",
+    "category": "devops",
+    "topic": "CI/CD концепции",
+    "question": "Что такое CI и CD? Чем Continuous Delivery отличается от Continuous Deployment?"
+  },
+  {
+    "id": "ops_005",
+    "category": "devops",
+    "topic": "GitHub Actions",
+    "question": "Как устроен GitHub Actions? Опишите workflow для Node.js проекта."
+  },
+  {
+    "id": "ops_006",
+    "category": "devops",
+    "topic": "Nginx: базовая конфигурация",
+    "question": "Для чего используется Nginx в production? Что такое reverse proxy?"
+  },
+  {
+    "id": "ops_007",
+    "category": "devops",
+    "topic": "Kubernetes: базовые концепции",
+    "question": "Что такое Pod, Deployment, Service и Ingress в Kubernetes?"
+  },
+  {
+    "id": "ops_008",
+    "category": "devops",
+    "topic": "Environment variables и secrets management",
+    "question": "Как безопасно управлять секретами в CI/CD и production?"
+  },
+  {
+    "id": "ops_009",
+    "category": "devops",
+    "topic": "Мониторинг и логирование",
+    "question": "Как организовать мониторинг и логирование Node.js приложения в production?"
+  },
+  {
+    "id": "ops_010",
+    "category": "devops",
+    "topic": "GitFlow и стратегии ветвления",
+    "question": "Что такое GitFlow? Какие стратегии ветвления существуют?"
+  },
+  {
+    "id": "ops_011",
+    "category": "devops",
+    "topic": "Docker Networking",
+    "question": "Как работает сеть в Docker? Типы сетей и их применение."
+  },
+  {
+    "id": "ops_012",
+    "category": "devops",
+    "topic": "Docker Volumes",
+    "question": "Как работают Docker Volumes? Чем отличаются от bind mounts?"
+  },
+  {
+    "id": "ops_013",
+    "category": "devops",
+    "topic": "Health Checks",
+    "question": "Что такое health checks в Docker и Kubernetes? Как настроить?"
+  },
+  {
+    "id": "ops_014",
+    "category": "devops",
+    "topic": "Blue-Green и Canary Deployment",
+    "question": "Что такое Blue-Green и Canary deployment? В чём отличие?"
+  },
+  {
+    "id": "ops_015",
+    "category": "devops",
+    "topic": "Kubernetes: ConfigMap и Secret",
+    "question": "Как передавать конфигурацию в Kubernetes Pod? ConfigMap vs Secret."
+  },
+  {
+    "id": "ops_016",
+    "category": "devops",
+    "topic": "SLA, SLO, SLI",
+    "question": "Что такое SLA, SLO, SLI? Как связаны с Error Budget?"
   },
   {
     "id": "js_001",
@@ -1918,6 +2308,222 @@
     "category": "javascript",
     "topic": "Event Loop",
     "question": "Как работает Event Loop в JavaScript? Опишите порядок выполнения задач."
+  },
+  {
+    "id": "next_001",
+    "category": "next",
+    "topic": "App Router vs Pages Router",
+    "question": "Чем App Router отличается от Pages Router в Next.js? Когда использовать App Router?"
+  },
+  {
+    "id": "next_002",
+    "category": "next",
+    "topic": "Server Components vs Client Components",
+    "question": "Что такое React Server Components в Next.js? Как решить когда компонент серверный?"
+  },
+  {
+    "id": "next_003",
+    "category": "next",
+    "topic": "Data Fetching в App Router",
+    "question": "Как работает data fetching в Next.js App Router? Что такое Request Memoization?"
+  },
+  {
+    "id": "next_004",
+    "category": "next",
+    "topic": "Next.js: Middleware и Authentication",
+    "question": "Как работает Middleware в Next.js? Как реализовать защищённые роуты?"
+  },
+  {
+    "id": "next_005",
+    "category": "next",
+    "topic": "Next.js Performance: Image и Font оптимизация",
+    "question": "Как next/image и next/font улучшают производительность? Что они делают под капотом?"
+  },
+  {
+    "id": "next_006",
+    "category": "next",
+    "topic": "ISR: Incremental Static Regeneration",
+    "question": "Как работает ISR в Next.js? Чем отличается от SSR и SSG?"
+  },
+  {
+    "id": "next_007",
+    "category": "next",
+    "topic": "Nested Layouts в App Router",
+    "question": "Как работают вложенные layouts в Next.js App Router?"
+  },
+  {
+    "id": "next_008",
+    "category": "next",
+    "topic": "Error Handling в App Router",
+    "question": "Как обрабатывать ошибки в Next.js App Router? Файлы error.tsx и not-found.tsx."
+  },
+  {
+    "id": "next_009",
+    "category": "next",
+    "topic": "Server Actions",
+    "question": "Что такое Server Actions в Next.js? Как использовать для мутаций?"
+  },
+  {
+    "id": "next_010",
+    "category": "next",
+    "topic": "Next.js Caching: 4 уровня",
+    "question": "Сколько уровней кэширования в Next.js? Как ими управлять?"
+  },
+  {
+    "id": "next_011",
+    "category": "next",
+    "topic": "Internationalization в Next.js",
+    "question": "Как добавить i18n (интернационализацию) в Next.js App Router?"
+  },
+  {
+    "id": "next_012",
+    "category": "next",
+    "topic": "Next.js и Edge Runtime",
+    "question": "Что такое Edge Runtime в Next.js? Отличия от Node.js Runtime."
+  },
+  {
+    "id": "next_013",
+    "category": "next",
+    "topic": "Next.js Metadata API",
+    "question": "Как управлять SEO метаданными в Next.js App Router?"
+  },
+  {
+    "id": "node_001",
+    "category": "node",
+    "topic": "Node.js Event Loop vs Browser",
+    "question": "Чем Event Loop в Node.js отличается от браузерного? Что такое фазы Event Loop в Node?"
+  },
+  {
+    "id": "node_002",
+    "category": "node",
+    "topic": "process.nextTick vs setImmediate",
+    "question": "В чём разница между process.nextTick() и setImmediate()? Когда каждый выполняется?"
+  },
+  {
+    "id": "node_003",
+    "category": "node",
+    "topic": "Streams в Node.js",
+    "question": "Что такое Streams в Node.js? Какие типы существуют и что такое backpressure?"
+  },
+  {
+    "id": "node_004",
+    "category": "node",
+    "topic": "worker_threads vs cluster",
+    "question": "Чем worker_threads отличается от cluster в Node.js? Когда использовать каждый?"
+  },
+  {
+    "id": "node_005",
+    "category": "node",
+    "topic": "Express middleware паттерн",
+    "question": "Как работает middleware в Express? Что такое цепочка middleware и как обрабатываются ошибки?"
+  },
+  {
+    "id": "node_006",
+    "category": "node",
+    "topic": "NestJS: Dependency Injection и декораторы",
+    "question": "Как работает Dependency Injection в NestJS? Что такое Module, Controller, Service, Provider?"
+  },
+  {
+    "id": "node_007",
+    "category": "node",
+    "topic": "CommonJS vs ES Modules в Node.js",
+    "question": "Как Node.js поддерживает CommonJS и ES Modules? В чём отличия и как их смешивать?"
+  },
+  {
+    "id": "node_008",
+    "category": "node",
+    "topic": "Асинхронная обработка ошибок",
+    "question": "Как правильно обрабатывать ошибки в асинхронном Node.js коде? Что такое unhandledRejection?"
+  },
+  {
+    "id": "node_009",
+    "category": "node",
+    "topic": "Environment Variables и конфигурация",
+    "question": "Как управлять конфигурацией и переменными окружения в Node.js приложении?"
+  },
+  {
+    "id": "node_010",
+    "category": "node",
+    "topic": "HTTP сервер: Node vs Express vs Fastify",
+    "question": "Как создать HTTP-сервер в Node.js? Чем Fastify быстрее Express?"
+  },
+  {
+    "id": "node_011",
+    "category": "node",
+    "topic": "Node.js и CPU-intensive задачи",
+    "question": "Почему CPU-intensive задачи блокируют Event Loop в Node.js? Как решить?"
+  },
+  {
+    "id": "node_012",
+    "category": "node",
+    "topic": "Кэширование в Node.js приложениях",
+    "question": "Какие стратегии кэширования используются в Node.js бэкенде?"
+  },
+  {
+    "id": "node_013",
+    "category": "node",
+    "topic": "fs модуль: async vs sync",
+    "question": "Как работать с файловой системой в Node.js? Когда использовать sync vs async методы?"
+  },
+  {
+    "id": "node_014",
+    "category": "node",
+    "topic": "Buffer и работа с бинарными данными",
+    "question": "Что такое Buffer в Node.js? Как работать с бинарными данными?"
+  },
+  {
+    "id": "node_015",
+    "category": "node",
+    "topic": "Кэш require() и Module система",
+    "question": "Как работает кэширование в системе модулей Node.js (require)?"
+  },
+  {
+    "id": "node_016",
+    "category": "node",
+    "topic": "Graceful Shutdown в Node.js",
+    "question": "Как реализовать graceful shutdown в Node.js приложении?"
+  },
+  {
+    "id": "node_017",
+    "category": "node",
+    "topic": "TypeScript в Node.js",
+    "question": "Как настроить TypeScript для Node.js проекта? Что такое ts-node и tsx?"
+  },
+  {
+    "id": "node_018",
+    "category": "node",
+    "topic": "Тестирование Node.js приложений",
+    "question": "Как тестировать Node.js API? Что такое supertest?"
+  },
+  {
+    "id": "node_019",
+    "category": "node",
+    "topic": "Rate Limiting в Node.js",
+    "question": "Как реализовать rate limiting в Node.js API? Алгоритмы и инструменты."
+  },
+  {
+    "id": "node_020",
+    "category": "node",
+    "topic": "WebSocket сервер на Node.js",
+    "question": "Как создать WebSocket сервер в Node.js? Что такое ws библиотека?"
+  },
+  {
+    "id": "node_021",
+    "category": "node",
+    "topic": "Отладка Node.js",
+    "question": "Как отлаживать Node.js приложение? Инструменты и методы."
+  },
+  {
+    "id": "node_022",
+    "category": "node",
+    "topic": "Обработка multipart/form-data",
+    "question": "Как обрабатывать загрузку файлов в Node.js/Express?"
+  },
+  {
+    "id": "node_023",
+    "category": "node",
+    "topic": "PM2 и управление процессами",
+    "question": "Зачем нужен PM2? Как использовать для production деплоя Node.js?"
   },
   {
     "id": "perf_001",
@@ -3240,76 +3846,268 @@
     "question": "Flipper удалён из дефолтной конфигурации RN 0.74+. Какими инструментами пользоваться для отладки?"
   },
   {
+    "id": "sec_001",
+    "category": "security",
+    "topic": "XSS: типы и защита",
+    "question": "Какие типы XSS атак существуют? Как защититься на фронтенде и бэкенде?"
+  },
+  {
+    "id": "sec_002",
+    "category": "security",
+    "topic": "CSRF: механизм и защита",
+    "question": "Как работает CSRF атака? Современные методы защиты."
+  },
+  {
+    "id": "sec_003",
+    "category": "security",
+    "topic": "SQL Injection",
+    "question": "Что такое SQL Injection? Как защититься?"
+  },
+  {
+    "id": "sec_004",
+    "category": "security",
+    "topic": "OAuth 2.0 и OIDC",
+    "question": "Как работает OAuth 2.0 Authorization Code Flow с PKCE? Чем OIDC дополняет OAuth?"
+  },
+  {
+    "id": "sec_005",
+    "category": "security",
+    "topic": "HTTPS/TLS и Certificate Pinning",
+    "question": "Как работает TLS handshake? Что такое certificate pinning и когда нужен?"
+  },
+  {
+    "id": "sec_006",
+    "category": "security",
+    "topic": "Безопасное хранение паролей",
+    "question": "Как правильно хранить пароли пользователей? Что такое bcrypt и почему нельзя SHA256?"
+  },
+  {
+    "id": "sec_007",
+    "category": "security",
+    "topic": "JWT: best practices и уязвимости",
+    "question": "Какие уязвимости есть у JWT? Как безопасно реализовать JWT аутентификацию?"
+  },
+  {
+    "id": "sec_008",
+    "category": "security",
+    "topic": "Основные веб-уязвимости (OWASP Top 10)",
+    "question": "Назовите топ-5 уязвимостей из OWASP Top 10 и способы их предотвращения."
+  },
+  {
+    "id": "sec_009",
+    "category": "security",
+    "topic": "Helmet.js и Security Headers",
+    "question": "Что такое Helmet.js? Какие HTTP заголовки безопасности он устанавливает?"
+  },
+  {
+    "id": "sec_010",
+    "category": "security",
+    "topic": "Валидация и санитизация входных данных",
+    "question": "Как правильно валидировать входные данные в Node.js API?"
+  },
+  {
+    "id": "sec_011",
+    "category": "security",
+    "topic": "RBAC реализация",
+    "question": "Как реализовать Role-Based Access Control (RBAC) в Node.js API?"
+  },
+  {
+    "id": "sec_012",
+    "category": "security",
+    "topic": "Dependency scanning и supply chain security",
+    "question": "Как защититься от уязвимостей в npm зависимостях?"
+  },
+  {
+    "id": "sec_013",
+    "category": "security",
+    "topic": "API Security: аутентификация API ключей",
+    "question": "Как безопасно реализовать API key аутентификацию?"
+  },
+  {
+    "id": "sec_014",
+    "category": "security",
+    "topic": "Защита от Clickjacking",
+    "question": "Что такое clickjacking? Как защититься?"
+  },
+  {
+    "id": "sec_015",
+    "category": "security",
+    "topic": "Timing attacks и constant-time comparison",
+    "question": "Что такое timing attack? Почему нельзя сравнивать секреты через ===?"
+  },
+  {
+    "id": "sec_016",
+    "category": "security",
+    "topic": "HTTPS и TLS настройка",
+    "question": "Как настроить HTTPS для Node.js приложения в production?"
+  },
+  {
     "id": "soft_001",
     "category": "soft_skills",
-    "topic": "Структура ответа: тезис + 3 пункта + вывод",
-    "question": "Как структурировать технический ответ чтобы звучать как Senior, а не Middle?"
+    "topic": "Самопрезентация на техническом собеседовании",
+    "question": "Расскажи о себе и своём опыте."
   },
   {
     "id": "soft_002",
     "category": "soft_skills",
-    "topic": "STAR(L) формат кейса",
-    "question": "Как правильно рассказать о техническом кейсе на собеседовании? Что такое STAR+L?"
+    "topic": "Описание проекта и личный вклад в командной работе",
+    "question": "Расскажи о последнем проекте. Какова была твоя роль?"
   },
   {
     "id": "soft_003",
     "category": "soft_skills",
-    "topic": "Причина ухода: как правильно объяснить",
-    "question": "Как отвечать на вопрос 'Почему ушли с предыдущего места?' для разных ситуаций?"
+    "topic": "Причина ухода с прошлого места",
+    "question": "Почему ты сейчас в поиске работы?"
   },
   {
     "id": "soft_004",
     "category": "soft_skills",
-    "topic": "Самопрезентация на техническом собеседовании",
-    "question": "Как построить самопрезентацию на техническом собеседовании? Структура на 3 и 5 минут."
+    "topic": "Сложная техническая задача — STAR",
+    "question": "Расскажи о самой сложной технической задаче которую решал."
   },
   {
     "id": "soft_005",
     "category": "soft_skills",
-    "topic": "Уточняющие вопросы перед System Design",
-    "question": "Какие уточняющие вопросы задать перед ответом на System Design задачу?"
+    "topic": "Провал или серьёзная ошибка",
+    "question": "Расскажи о провале или ошибке которую ты совершил в работе."
   },
   {
     "id": "soft_006",
     "category": "soft_skills",
-    "topic": "Senior vs Middle: маркеры в ответах",
-    "question": "Чем ответы Senior разработчика отличаются от Middle на техническом собеседовании?"
+    "topic": "Конфликт в команде",
+    "question": "Приведи пример конфликта с коллегой или в команде. Как ты его решил?"
   },
   {
     "id": "soft_007",
     "category": "soft_skills",
-    "topic": "Вопросы к интервьюеру в конце",
-    "question": "Какие вопросы задать интервьюеру в конце собеседования? Почему это важно?"
+    "topic": "Слабые стороны",
+    "question": "Назови свои слабые стороны."
   },
   {
     "id": "soft_008",
     "category": "soft_skills",
-    "topic": "Как рассказывать о факапах и слабостях",
-    "question": "Как правильно рассказать о техническом факапе, ошибке или слабой стороне?"
+    "topic": "Зарплатные ожидания",
+    "question": "Какие у тебя зарплатные ожидания?"
   },
   {
     "id": "soft_009",
     "category": "soft_skills",
-    "topic": "Метрики в кейсах: как добыть если нет доступа",
-    "question": "Как добавить конкретные метрики в кейс, если нет доступа к аналитике прошлого проекта?"
+    "topic": "Почему именно эта компания",
+    "question": "Почему ты хочешь работать именно у нас?"
   },
   {
     "id": "soft_010",
     "category": "soft_skills",
-    "topic": "Live-coding сессия: поведение и стратегия",
-    "question": "Как вести себя во время live-coding сессии на собеседовании?"
+    "topic": "Вопросы к интервьюеру в конце собеседования",
+    "question": "Какие вопросы у тебя есть к нам?"
   },
   {
     "id": "soft_011",
     "category": "soft_skills",
-    "topic": "Культурные особенности РФ БигТех собеседований",
-    "question": "Какие культурные особенности важно знать при собеседовании в российский БигТех (Сбер, Озон, T-Банк, Авито)?"
+    "topic": "Когда не знаешь ответ",
+    "question": "Что делаешь если на техническом собеседовании не знаешь ответ на вопрос?"
   },
   {
     "id": "soft_012",
     "category": "soft_skills",
-    "topic": "Обработка ситуации 'не знаю ответ'",
-    "question": "Как правильно реагировать когда не знаешь ответ на техническом собеседовании?"
+    "topic": "Личный вклад в командном продукте",
+    "question": "Ты работал в команде из 10+ человек над большим продуктом. Как описать свой вклад?"
+  },
+  {
+    "id": "soft_013",
+    "category": "soft_skills",
+    "topic": "Live coding паника и застревание",
+    "question": "Ты застрял во время live coding и не знаешь как продолжить. Опиши свои действия."
+  },
+  {
+    "id": "soft_014",
+    "category": "soft_skills",
+    "topic": "Профессиональное развитие",
+    "question": "Что ты делал в последние 6 месяцев для профессионального развития?"
+  },
+  {
+    "id": "soft_015",
+    "category": "soft_skills",
+    "topic": "Несогласие с решением команды",
+    "question": "Расскажи о случае когда ты не согласился с техническим решением. Как поступил?"
+  },
+  {
+    "id": "soft_016",
+    "category": "soft_skills",
+    "topic": "Структура развёрнутого технического ответа",
+    "question": "Объясни разницу между MobX и Redux. (Оценивается структура ответа)"
+  },
+  {
+    "id": "soft_017",
+    "category": "soft_skills",
+    "topic": "Уточняющие вопросы перед System Design",
+    "question": "Спроектируй мобильное приложение для доставки еды. (Оценивается процесс до ответа)"
+  },
+  {
+    "id": "soft_018",
+    "category": "soft_skills",
+    "topic": "Карьерные цели",
+    "question": "Где ты видишь себя через 3 года?"
+  },
+  {
+    "id": "soft_019",
+    "category": "soft_skills",
+    "topic": "Работа с legacy кодом без тестов",
+    "question": "Тебе нужно доработать функционал в старом модуле без документации и тестов. Как подходишь к задаче?"
+  },
+  {
+    "id": "soft_020",
+    "category": "soft_skills",
+    "topic": "Оценка задач и срыв дедлайна",
+    "question": "Ты оценил задачу в 3 дня, но в процессе понял что нужно 7. Что делаешь?"
+  },
+  {
+    "id": "soft_021",
+    "category": "soft_skills",
+    "topic": "Объяснение технического долга менеджеру",
+    "question": "Как ты объяснишь нетехническому менеджеру почему нужно выделить спринт на рефакторинг без новых фич?"
+  },
+  {
+    "id": "soft_022",
+    "category": "soft_skills",
+    "topic": "Пробел в резюме или долгий поиск работы",
+    "question": "У тебя пробел в резюме 6+ месяцев. Что происходило?"
+  },
+  {
+    "id": "soft_023",
+    "category": "soft_skills",
+    "topic": "Опыт менторства и онбординга",
+    "question": "Был ли у тебя опыт менторства или онбординга новых разработчиков? Как подходил к этому?"
+  },
+  {
+    "id": "soft_024",
+    "category": "soft_skills",
+    "topic": "Взаимодействие с бэкендом и дизайнером",
+    "question": "Как ты выстраиваешь работу с бэкенд-разработчиком и дизайнером при реализации фичи?"
+  },
+  {
+    "id": "soft_025",
+    "category": "soft_skills",
+    "topic": "Code review: даёшь и принимаешь фидбек",
+    "question": "Как ты проводишь code review? Что делаешь если получил критику на свой PR?"
+  },
+  {
+    "id": "soft_026",
+    "category": "soft_skills",
+    "topic": "Быстрое освоение новой технологии",
+    "question": "Расскажи о кейсе когда тебе нужно было быстро освоить незнакомую технологию для задачи."
+  },
+  {
+    "id": "soft_027",
+    "category": "soft_skills",
+    "topic": "Приоритизация при нескольких срочных задачах",
+    "question": "У тебя три срочные задачи, времени на все нет. Как приоритизируешь?"
+  },
+  {
+    "id": "soft_028",
+    "category": "soft_skills",
+    "topic": "Ожидания от новой работы",
+    "question": "Что для тебя важно в новом месте работы?"
   },
   {
     "id": "sd_001",
@@ -4162,6 +4960,84 @@
     "category": "typescript",
     "topic": "Type vs Interface",
     "question": "В чем разница между `type` и `interface` в TypeScript? В каких случаях что предпочтительнее использовать?"
+  },
+  {
+    "id": "vue_001",
+    "category": "vue",
+    "topic": "Options API vs Composition API",
+    "question": "Чем Composition API отличается от Options API во Vue 3? Когда использовать каждый?"
+  },
+  {
+    "id": "vue_002",
+    "category": "vue",
+    "topic": "ref vs reactive в Vue 3",
+    "question": "В чём разница между ref() и reactive() в Vue 3?"
+  },
+  {
+    "id": "vue_003",
+    "category": "vue",
+    "topic": "computed vs watch vs watchEffect",
+    "question": "Когда использовать computed, watch и watchEffect во Vue 3?"
+  },
+  {
+    "id": "vue_004",
+    "category": "vue",
+    "topic": "Pinia vs Vuex",
+    "question": "Чем Pinia отличается от Vuex? Почему Pinia стала стандартом для Vue 3?"
+  },
+  {
+    "id": "vue_005",
+    "category": "vue",
+    "topic": "Nuxt 3: SSR и Data Fetching",
+    "question": "Как работает SSR в Nuxt 3? Чем useFetch отличается от useAsyncData?"
+  },
+  {
+    "id": "vue_006",
+    "category": "vue",
+    "topic": "Vue lifecycle hooks",
+    "question": "Каков жизненный цикл компонента во Vue 3? Как hooks в Composition API соответствуют Options API?"
+  },
+  {
+    "id": "vue_007",
+    "category": "vue",
+    "topic": "Vue директивы и слоты",
+    "question": "Что такое слоты (slots) в Vue? Чем scoped slots отличаются от обычных?"
+  },
+  {
+    "id": "vue_008",
+    "category": "vue",
+    "topic": "v-model: кастомизация в Vue 3",
+    "question": "Как кастомизировать v-model в Vue 3? Как реализовать v-model для компонента?"
+  },
+  {
+    "id": "vue_009",
+    "category": "vue",
+    "topic": "Teleport компонент",
+    "question": "Что такое Teleport в Vue 3? Когда используется?"
+  },
+  {
+    "id": "vue_010",
+    "category": "vue",
+    "topic": "defineProps, defineEmits, defineExpose",
+    "question": "Что такое defineProps, defineEmits и defineExpose в Vue 3 Composition API?"
+  },
+  {
+    "id": "vue_011",
+    "category": "vue",
+    "topic": "Vue Router: Navigation Guards",
+    "question": "Как работают Navigation Guards во Vue Router? Типы и порядок выполнения."
+  },
+  {
+    "id": "vue_012",
+    "category": "vue",
+    "topic": "Performance: v-memo и shallowRef",
+    "question": "Как оптимизировать производительность во Vue 3? v-memo и shallowRef."
+  },
+  {
+    "id": "vue_013",
+    "category": "vue",
+    "topic": "Composition API: Composables",
+    "question": "Что такое composables во Vue 3? Как создать и когда использовать?"
   },
   {
     "id": "web_001",

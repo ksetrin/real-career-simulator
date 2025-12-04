@@ -1,0 +1,202 @@
+[
+  {
+    "id": "algo_001",
+    "topic": "Big O нотация",
+    "category": "algorithms",
+    "minLevel": 1,
+    "question": "Что такое Big O нотация? Объясните O(1), O(log n), O(n), O(n log n), O(n²).",
+    "answer": "Big O описывает верхнюю границу роста сложности алгоритма при увеличении входных данных. O(1): константное время — доступ к элементу массива по индексу. O(log n): логарифмическое — бинарный поиск, каждый шаг делит задачу пополам. O(n): линейное — перебор массива. O(n log n): merge sort, quick sort (среднее). O(n²): вложенные циклы — bubble sort. O(2ⁿ): экспоненциальное — перебор всех подмножеств. Пространственная сложность: сколько памяти использует алгоритм. Правило: константы и меньшие члены игнорируются — O(2n) = O(n)."
+  },
+  {
+    "id": "algo_002",
+    "topic": "Структуры данных: Stack и Queue",
+    "category": "algorithms",
+    "minLevel": 1,
+    "question": "Что такое Stack и Queue? Где используются в разработке?",
+    "answer": "Stack (LIFO): добавление и удаление с одного конца. Операции: push/pop O(1). Применение в разработке: Call Stack (стек вызовов JavaScript), undo/redo, обход дерева DFS итеративный, валидация скобок. Queue (FIFO): добавление в конец, удаление из начала. Операции: enqueue/dequeue O(1). Применение: Task Queue (Event Loop), BFS обход, системы очередей (Bull, RabbitMQ), print queue. В JS: Array как Stack (push/pop) и Queue (push/shift, но shift O(n) — для производительности использовать двусвязный список или deque)."
+  },
+  {
+    "id": "algo_003",
+    "topic": "Hash Table (Map/Object)",
+    "category": "algorithms",
+    "minLevel": 1,
+    "question": "Как работает Hash Table? Почему доступ O(1)?",
+    "answer": "Hash Table: ключ → hash function → индекс в массиве. Hash function вычисляет позицию за O(1). Collision (коллизия): два ключа дают один индекс. Решения: Chaining (связный список в ячейке), Open Addressing (следующая свободная ячейка). Среднее: O(1) для get/set/delete. Worst case (много коллизий): O(n). Load factor: при заполнении >70-75% hash table resize (×2). В JS: Object и Map — реализации hash table. Map лучше Object для частых add/delete, хранит порядок вставки, любые ключи."
+  },
+  {
+    "id": "algo_004",
+    "topic": "Binary Search",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Как работает бинарный поиск? Каковы требования и сложность?",
+    "answer": "Требование: отсортированный массив. Алгоритм: left=0, right=n-1. Берём middle = (left+right)/2. Если arr[middle] === target — нашли. Если target < arr[middle] — ищем в левой половине. Если target > arr[middle] — в правой. Сложность: O(log n) — каждый шаг делит область поиска пополам. 1M элементов → максимум 20 итераций. Применение: поиск в отсортированных данных, нахождение границы в монотонной функции (leftmost/rightmost target). Ошибки: integer overflow в middle = (left+right)/2 → использовать left + (right-left)/2."
+  },
+  {
+    "id": "algo_005",
+    "topic": "Two Pointers паттерн",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Что такое паттерн Two Pointers? Когда применяется?",
+    "answer": "Two Pointers: два указателя движутся по массиву/строке, сближаясь или в одном направлении. Задачи: Pair with target sum в отсортированном массиве: left=0, right=n-1, двигаем в зависимости от суммы. Reverse array: swap left и right, двигаем навстречу. Remove duplicates in-place. Fast/Slow pointers: обнаружение цикла в связном списке (Floyd's algorithm). Sliding window — разновидность two pointers для подстрок/подмассивов. Сложность: O(n) вместо O(n²) для вложенных циклов. Требование: часто нужен отсортированный массив или специфическая структура."
+  },
+  {
+    "id": "algo_006",
+    "topic": "Sliding Window паттерн",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Что такое Sliding Window? Классические задачи с этим паттерном.",
+    "answer": "Sliding Window: окно фиксированного или переменного размера скользит по массиву/строке. Fixed window: max sum of k consecutive elements — двигаем окно, добавляем правый элемент, удаляем левый. O(n) вместо O(n×k). Variable window: longest substring without repeating characters — расширяем пока нет дублей, сжимаем когда появляется. Паттерн: right pointer расширяет, left pointer сжимает при нарушении условия. Применение: max/min в подмассиве, подстроки с условием, rate limiting (sliding window counter). Сложность: O(n)."
+  },
+  {
+    "id": "algo_007",
+    "topic": "Деревья: BFS и DFS",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Чем отличается BFS от DFS для обхода дерева? Когда что использовать?",
+    "answer": "BFS (Breadth-First Search): обход уровень за уровнем, использует Queue. Применение: кратчайший путь в невзвешенном графе, level-order traversal, поиск ближайшего соседа. DFS (Depth-First Search): идёт вглубь до листа, потом возвращается. Варианты: Preorder (root → left → right), Inorder (left → root → right — даёт отсортированный BST), Postorder (left → right → root). Использует Stack или рекурсию. Применение: проверка пути, топологическая сортировка, обнаружение цикла, serialize/deserialize дерева. Память: BFS хранит целый уровень — может быть много; DFS хранит путь от корня до листа."
+  },
+  {
+    "id": "algo_008",
+    "topic": "Динамическое программирование: основы",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Что такое динамическое программирование? Объясните на примере задачи Fibonacci или Coin Change.",
+    "answer": "DP — оптимизация рекурсии через сохранение результатов подзадач (memoization/tabulation). Fibonacci без DP: O(2ⁿ). Fibonacci с memoization: memo[n] = fib(n-1)+fib(n-2), каждое значение вычисляется один раз → O(n). Coin Change: минимальное количество монет для суммы S. dp[0]=0, dp[i] = min(dp[i-coin]+1 for coin in coins if coin<=i). Bottom-up tabulation: заполняем таблицу от меньших подзадач к большим. Признаки DP задачи: оптимальная подструктура (решение из подзадач) + overlapping subproblems (одни подзадачи решаются повторно)."
+  },
+  {
+    "id": "algo_009",
+    "topic": "Linked List: основные операции",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Как работает связный список? Преимущества перед массивом и основные операции.",
+    "answer": "Linked List: узлы (value + next pointer) динамически связаны. Преимущества над массивом: O(1) вставка/удаление в начало; нет необходимости в непрерывной памяти; динамический размер. Недостатки: O(n) случайный доступ; дополнительная память на pointer; хуже cache locality. Операции: insert head O(1), insert tail O(n) без tail pointer, delete O(n) поиск + O(1) удаление, reverse O(n). Doubly Linked List: prev+next pointers — O(1) удаление если есть узел. Применение: реализация Queue, LRU Cache, Browser history."
+  },
+  {
+    "id": "algo_010",
+    "topic": "Sorting алгоритмы",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Сравните Merge Sort, Quick Sort и Bubble Sort. Когда что использовать?",
+    "answer": "Bubble Sort: O(n²) время, O(1) память. Только для обучения. Merge Sort: O(n log n) всегда, O(n) память. Стабильный (сохраняет порядок равных). Хорош для linked lists и внешней сортировки. Quick Sort: O(n log n) среднее, O(n²) worst case (pivot-зависимо), O(log n) память. Нестабильный. Быстрее на практике из-за cache locality. Insertion Sort: O(n²) worst, O(n) best (почти отсортированный). Используется для малых массивов (TimSort). V8: TimSort (Merge Sort + Insertion Sort) — стабильный, O(n log n). Для интервью: знать Merge Sort и Quick Sort реализацию + их trade-offs."
+  },
+  {
+    "id": "algo_011",
+    "topic": "Graph: представление и базовые алгоритмы",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Как представить граф в коде? Что такое топологическая сортировка?",
+    "answer": "Adjacency Matrix: 2D массив, O(V²) память, O(1) проверка ребра. Adjacency List: Map/объект где ключ — вершина, значение — список соседей. O(V+E) память, O(degree) проверка ребра. Предпочтительно для разреженных графов. Топологическая сортировка: линейный порядок вершин DAG (directed acyclic graph) где для каждого ребра u→v, u идёт до v. Алгоритм Kahn's (BFS): считаем in-degree вершин, добавляем нулевые в queue, обрабатываем уменьшая in-degree соседей. Применение: порядок сборки модулей, планирование задач с зависимостями, Makefile."
+  },
+  {
+    "id": "algo_012",
+    "topic": "Valid Parentheses (стек)",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Напишите алгоритм проверки корректности скобочной последовательности. Какова сложность?",
+    "answer": "Используем Stack. Для каждого символа: открывающая скобка → push. Закрывающая → pop и проверяем соответствие паре. Если стек пуст при pop или в конце стек не пуст → невалидно. Сложность O(n) время, O(n) память. Применение в разработке: валидация JSON/HTML, проверка выражений, IDE подсветка. Расширение: добавить поддержку {[()]} — Map для соответствий пар."
+  },
+  {
+    "id": "algo_013",
+    "topic": "Reverse Linked List",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Как развернуть односвязный список? Итеративный и рекурсивный подходы.",
+    "answer": "Итеративно: три указателя prev=null, curr=head, next. Цикл: next=curr.next → curr.next=prev → prev=curr → curr=next. Возврат prev. O(n) время, O(1) память. Рекурсивно: базовый случай head==null || head.next==null. newHead = reverse(head.next). head.next.next = head. head.next = null. O(n) время, O(n) стек. Итеративный предпочтительнее из-за O(1) памяти. Применение: palindrome check для linked list (reverse second half)."
+  },
+  {
+    "id": "algo_014",
+    "topic": "Detect Cycle in Linked List (Floyd's)",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Как обнаружить цикл в связном списке? Алгоритм Floyd's Cycle Detection.",
+    "answer": "Floyd's Tortoise and Hare: два указателя — slow (1 шаг) и fast (2 шага). Если есть цикл — они обязательно встретятся (fast догонит slow внутри цикла). Если fast достиг null — цикла нет. Нахождение начала цикла: после встречи slow возвращаем в head. Движем оба по 1 шагу — встретятся на начале цикла. Сложность: O(n) время, O(1) память. Альтернатива через Set: O(n) время и O(n) память — хуже по памяти."
+  },
+  {
+    "id": "algo_015",
+    "topic": "Maximum Profit (Stocks)",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Дан массив цен акций. Найдите максимальную прибыль от одной покупки и продажи.",
+    "answer": "Один проход: minPrice = prices[0], maxProfit = 0. Для каждой цены: обновляем minPrice = min(minPrice, price). maxProfit = max(maxProfit, price - minPrice). O(n) время, O(1) память. Ключевой инсайт: продаём по текущей цене, купили по минимуму до этого момента. Для нескольких транзакций (II вариант): суммируем все положительные разности prices[i] - prices[i-1]. Это greedy подход O(n)."
+  },
+  {
+    "id": "algo_016",
+    "topic": "Merge Intervals",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Объедините перекрывающиеся интервалы из массива [[1,3],[2,6],[8,10],[15,18]].",
+    "answer": "Сортируем по началу интервала O(n log n). Проходим по интервалам: если текущий перекрывается с последним в result (current.start <= last.end) — объединяем: last.end = max(last.end, current.end). Иначе добавляем в result. Результат: [[1,6],[8,10],[15,18]]. Применение: calendar scheduling, IP ranges, code coverage. O(n log n) время (сортировка), O(n) память. Частный случай: Meeting Rooms — проверить есть ли перекрытие (sorted by start, compare current.start < prev.end)."
+  },
+  {
+    "id": "algo_017",
+    "topic": "Priority Queue / Heap",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Что такое Heap (куча)? Как реализовать Priority Queue? Применение в алгоритмах.",
+    "answer": "Binary Heap: полное бинарное дерево. Min-heap: родитель ≤ детей. Max-heap: родитель ≥ детей. Хранится в массиве: parent = floor((i-1)/2), left = 2i+1, right = 2i+2. insert O(log n): добавить в конец + sift up. extractMin/Max O(log n): swap корень с последним + sift down. peek O(1). Применение: Top-K элементов (heap size K), Dijkstra, Merge K sorted lists, Median finder (два heap), task scheduling. В JS нет встроенного Heap — реализовывать вручную или использовать библиотеку."
+  },
+  {
+    "id": "algo_018",
+    "topic": "Top K Elements",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Найдите K наибольших элементов в массиве. Несколько подходов и их сложность.",
+    "answer": "Подход 1 — Sort: O(n log n). Взять последние K. Подход 2 — Min-Heap size K: O(n log k). Для каждого элемента: если heap.size < K → push. Иначе если элемент > heap.peek() → pop + push. Результат: heap содержит K наибольших. Подход 3 — Quickselect: O(n) среднее, O(n²) worst. Partition как в QuickSort, рекурсивно идём только в нужную сторону. Для K-th largest element: Quickselect оптимален. Для постоянного получения top-K из потока данных: Min-Heap size K лучший вариант."
+  },
+  {
+    "id": "algo_019",
+    "topic": "Binary Tree: Max Depth и Level Order",
+    "category": "algorithms",
+    "minLevel": 2,
+    "question": "Найдите максимальную глубину бинарного дерева. Как выполнить обход по уровням?",
+    "answer": "Max Depth рекурсивно: если node==null → 0. return 1 + max(depth(left), depth(right)). O(n) время. Level Order (BFS): Queue с root. Пока queue не пуст: size = queue.length (все узлы текущего уровня) → обрабатываем size узлов, добавляем их детей. Инкрементируем depth. O(n) время и память. Применение level order: сериализация/десериализация дерева, нахождение минимальной глубины, zigzag traversal. DFS для max depth проще и O(1) доп. памяти (не считая стека рекурсии)."
+  },
+  {
+    "id": "algo_020",
+    "topic": "Validate BST",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Как проверить что бинарное дерево является BST? Типичная ошибка при наивной проверке.",
+    "answer": "Наивная ошибка: проверять только left.val < root.val < right.val — не учитывает всё поддерево. Правильно: передавать диапазон [min, max]. isValid(node, min=-Inf, max=+Inf): if node==null → true. if node.val <= min || node.val >= max → false. return isValid(left, min, node.val) && isValid(right, node.val, max). Альтернатива: inorder traversal BST должен давать строго возрастающую последовательность. O(n) оба подхода."
+  },
+  {
+    "id": "algo_021",
+    "topic": "LRU Cache алгоритм",
+    "category": "algorithms",
+    "minLevel": 4,
+    "question": "Спроектируйте LRU Cache с O(1) операциями get и put.",
+    "answer": "Структура: HashMap + Doubly Linked List. HashMap: key → node для O(1) доступа. DLL: порядок использования, head = most recent, tail = least recent. get(key): если есть → переместить node в head → вернуть value. Иначе -1. put(key, val): если есть → обновить + переместить в head. Иначе: создать node + добавить в head + в map. Если превышен capacity → удалить tail node + из map. Все операции O(1). В JavaScript: Map сохраняет порядок вставки → можно эмулировать LRU через Map (delete + re-insert для обновления порядка). LeetCode 146."
+  },
+  {
+    "id": "algo_022",
+    "topic": "Longest Common Subsequence (DP)",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Что такое Longest Common Subsequence? Как решить через динамическое программирование?",
+    "answer": "LCS('abcde', 'ace') = 3 ('ace'). Subsequence: символы в том же порядке, не обязательно подряд. DP таблица dp[i][j] = длина LCS первых i символов строки 1 и j символов строки 2. Если s1[i]==s2[j]: dp[i][j] = dp[i-1][j-1] + 1. Иначе: dp[i][j] = max(dp[i-1][j], dp[i][j-1]). Сложность O(m×n) время и память. Оптимизация памяти: только две строки dp (O(min(m,n))). Применение: diff утилиты (git diff), биоинформатика (сравнение ДНК), spell checker."
+  },
+  {
+    "id": "algo_023",
+    "topic": "Count Islands (Matrix DFS)",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Подсчитайте количество островов в матрице 0/1. Оцените сложность.",
+    "answer": "DFS/BFS. Проходим по матрице. При встрече '1': инкрементируем count, запускаем DFS который помечает все связанные '1' как посещённые (меняем на '0' или используем visited). DFS: проверяем 4 направления (или 8 для diagonal). Сложность O(m×n) — каждая клетка посещается максимум один раз. Union-Find альтернатива: каждую '1' соединяем с соседними '1', count = количество компонент. Применение: connected components в графе, flood fill (Photoshop paint bucket)."
+  },
+  {
+    "id": "algo_024",
+    "topic": "Trie: реализация и применение",
+    "category": "algorithms",
+    "minLevel": 4,
+    "question": "Что такое Trie (префиксное дерево)? Реализация и применение.",
+    "answer": "Trie: дерево для хранения строк, каждый узел — символ, путь от корня = строка. Узел: children[26] (или Map) + isEndOfWord. insert(word): O(m) где m = длина слова. search(word): O(m). startsWith(prefix): O(m). Пространство: O(n × m × alphabet). Применение: autocomplete, spell checker, IP routing (longest prefix match), word search в матрице. Преимущество над hashmap: поиск по префиксу O(m) vs O(n) для всех ключей. Сжатый Trie (Radix Tree): объединяет цепочки узлов — меньше памяти."
+  },
+  {
+    "id": "algo_025",
+    "topic": "Greedy алгоритмы",
+    "category": "algorithms",
+    "minLevel": 3,
+    "question": "Что такое greedy подход? Когда применяется и когда не работает?",
+    "answer": "Greedy: на каждом шаге выбираем локально оптимальное решение в надежде получить глобальный оптимум. Работает когда: задача имеет greedy choice property (локальный оптимум ведёт к глобальному) и optimal substructure. Примеры: Activity Selection (сортировка по end time), Huffman Coding, Dijkstra, Kruskal's MST, Change Making (с правильными номиналами). Не работает когда: 0/1 Knapsack (нужен DP), Travelling Salesman. Проверка: можно ли доказать exchange argument (если swap greedy choice на другой — не улучшит). Greedy O(n log n) обычно (из-за сортировки) vs DP O(n²)."
+  }
+]

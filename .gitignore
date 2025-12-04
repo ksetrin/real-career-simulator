@@ -24,10 +24,13 @@ dist-ssr
 *.sw?
 
 # Project specific ignores
-/docs/README.md
+/docs/GIT.md
 
 # OMC & Claude Code
 .claude
 .claude-data
 .omc
 omc
+
+# Data Utils
+src/data/utils

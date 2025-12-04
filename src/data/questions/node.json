@@ -1,0 +1,186 @@
+[
+  {
+    "id": "node_001",
+    "topic": "Node.js Event Loop vs Browser",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Чем Event Loop в Node.js отличается от браузерного? Что такое фазы Event Loop в Node?",
+    "answer": "Node.js Event Loop имеет 6 фаз (libuv): timers (setTimeout/setInterval) → pending callbacks → idle/prepare → poll (I/O) → check (setImmediate) → close callbacks. В браузере фаз нет — только Microtask Queue и Macrotask Queue. Ключевые отличия: setImmediate() — только в Node, выполняется в фазе check после poll; process.nextTick() — выполняется перед следующей фазой Event Loop (не в следующей итерации); poll фаза блокирует если нет pending I/O. В браузере render step происходит между macrotasks — в Node его нет."
+  },
+  {
+    "id": "node_002",
+    "topic": "process.nextTick vs setImmediate",
+    "category": "node",
+    "minLevel": 3,
+    "question": "В чём разница между process.nextTick() и setImmediate()? Когда каждый выполняется?",
+    "answer": "process.nextTick(): добавляет callback в 'nextTick queue' которая очищается ПОСЛЕ текущей операции и ДО следующей фазы Event Loop — даже до microtasks (Promise.then). setImmediate(): выполняется в фазе check Event Loop — после poll (I/O) фазы. Порядок: текущая операция → nextTick queue → microtasks (Promise) → следующая фаза Event Loop → ... → check (setImmediate). Практика: nextTick для критичных колбэков которые нельзя откладывать; setImmediate для операций после I/O."
+  },
+  {
+    "id": "node_003",
+    "topic": "Streams в Node.js",
+    "category": "node",
+    "minLevel": 3,
+    "question": "Что такое Streams в Node.js? Какие типы существуют и что такое backpressure?",
+    "answer": "Streams — абстракция для работы с потоками данных без загрузки всего в память. Типы: Readable (источник данных: fs.createReadStream), Writable (приёмник: fs.createWriteStream), Duplex (оба: TCP socket), Transform (трансформация: zlib.createGzip). Backpressure: механизм управления скоростью когда Writable не успевает за Readable. write() возвращает false когда буфер заполнен — Readable должен остановить подачу данных через pause(). pipe() автоматически управляет backpressure. Без backpressure: утечки памяти при быстром источнике и медленном приёмнике."
+  },
+  {
+    "id": "node_004",
+    "topic": "worker_threads vs cluster",
+    "category": "node",
+    "minLevel": 3,
+    "question": "Чем worker_threads отличается от cluster в Node.js? Когда использовать каждый?",
+    "answer": "cluster: форкает процессы (child_process.fork), каждый процесс имеет свою память и Event Loop. Использует IPC для коммуникации. Идеально для HTTP-серверов — распределяет соединения между ядрами. worker_threads: потоки внутри одного процесса, могут разделять память через SharedArrayBuffer + Atomics. Идеально для CPU-intensive задач (шифрование, обработка данных) без создания отдельных серверов. Правило: cluster для масштабирования HTTP-сервера по ядрам; worker_threads для тяжёлых вычислений внутри одного запроса."
+  },
+  {
+    "id": "node_005",
+    "topic": "Express middleware паттерн",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как работает middleware в Express? Что такое цепочка middleware и как обрабатываются ошибки?",
+    "answer": "Middleware — функция (req, res, next) которая выполняется последовательно. next() передаёт управление следующему middleware. Цепочка: request → auth middleware → validation → route handler → response. Error middleware имеет 4 параметра: (err, req, res, next) — регистрируется последним. Если middleware вызывает next(err) — Express пропускает обычные middleware и передаёт в error handler. Важно: если не вызвать next() и не отправить response — запрос зависнет. app.use() без пути применяется ко всем маршрутам."
+  },
+  {
+    "id": "node_006",
+    "topic": "NestJS: Dependency Injection и декораторы",
+    "category": "node",
+    "minLevel": 3,
+    "question": "Как работает Dependency Injection в NestJS? Что такое Module, Controller, Service, Provider?",
+    "answer": "NestJS использует IoC-контейнер на основе TypeScript декораторов. Module (@Module) — контейнер компонентов, определяет providers и exports. Controller (@Controller) — обрабатывает HTTP-запросы. Service (@Injectable) — бизнес-логика. Provider — любой класс с @Injectable в providers массиве модуля. DI: когда NestJS создаёт Controller, автоматически инжектирует зависимости через constructor по типам TypeScript. Scopes: Singleton (по умолчанию), Request (новый инстанс на запрос), Transient (новый инстанс каждый раз)."
+  },
+  {
+    "id": "node_007",
+    "topic": "CommonJS vs ES Modules в Node.js",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как Node.js поддерживает CommonJS и ES Modules? В чём отличия и как их смешивать?",
+    "answer": "CommonJS (require/module.exports): синхронный, динамический, по умолчанию в Node.js для .js файлов. ES Modules (import/export): статический анализ, async loading, поддерживается через .mjs или \"type\": \"module\" в package.json. Отличия: CJS — объекты копируются; ESM — живые биндинги. Смешивание: из ESM можно import() CJS; из CJS нельзя require() ESM (только async import()). Для библиотек рекомендуется dual package: exports поле в package.json с .cjs и .mjs вариантами."
+  },
+  {
+    "id": "node_008",
+    "topic": "Асинхронная обработка ошибок",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как правильно обрабатывать ошибки в асинхронном Node.js коде? Что такое unhandledRejection?",
+    "answer": "Паттерны: 1) async/await + try/catch — современный стандарт. 2) Callback convention: первый аргумент — error (err-first). 3) Promise .catch(). unhandledRejection — событие когда Promise отклонён без .catch(). process.on('unhandledRejection', (reason, promise) => {}) — глобальный handler. uncaughtException — синхронная необработанная ошибка — после неё процесс нужно завершить (состояние непредсказуемо). В продакшене: always use domain или global handlers + перезапускать процесс через PM2/systemd."
+  },
+  {
+    "id": "node_009",
+    "topic": "Environment Variables и конфигурация",
+    "category": "node",
+    "minLevel": 1,
+    "question": "Как управлять конфигурацией и переменными окружения в Node.js приложении?",
+    "answer": "process.env — доступ к переменным окружения. dotenv — загружает .env файл в process.env (только для разработки, не для продакшена). Паттерны: 1) .env для локальной разработки; CI/CD inject для продакшена. 2) Validation при старте приложения (Joi/Zod/envalid) — fail fast если обязательная переменная отсутствует. 3) Config object — централизованный config.ts экспортирует типизированный объект вместо прямого process.env в коде. Безопасность: никогда не коммитить .env с секретами; использовать .env.example как шаблон."
+  },
+  {
+    "id": "node_010",
+    "topic": "HTTP сервер: Node vs Express vs Fastify",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как создать HTTP-сервер в Node.js? Чем Fastify быстрее Express?",
+    "answer": "Нативный: http.createServer((req, res) => { res.end('Hello') }). Express: надстройка над http, middleware-архитектура, огромная экосистема, но медленнее из-за legacy дизайна. Fastify: схема-based валидация через JSON Schema, компиляция роутов, быстрее парсинг JSON (до 2x vs Express). Производительность: Fastify использует fast-json-stringify для сериализации и find-my-way для роутинга. Выбор: Express — если нужна огромная экосистема плагинов; Fastify — новые проекты где важна производительность; NestJS поверх обоих — корпоративные приложения."
+  },
+  {
+    "id": "node_011",
+    "topic": "Node.js и CPU-intensive задачи",
+    "category": "node",
+    "minLevel": 3,
+    "question": "Почему CPU-intensive задачи блокируют Event Loop в Node.js? Как решить?",
+    "answer": "Node.js однопоточный — долгая синхронная операция блокирует обработку всех запросов. Пример: шифрование большого файла в основном потоке → все HTTP запросы ждут. Решения: 1) worker_threads — вычисления в отдельном потоке. 2) child_process — отдельный процесс. 3) Chunking через setImmediate/process.nextTick — разбить задачу на части давая Event Loop обработать другие события. 4) Native addons (C++) для максимальной производительности. Правило: если операция занимает >10ms — вынести из основного потока."
+  },
+  {
+    "id": "node_012",
+    "topic": "Кэширование в Node.js приложениях",
+    "category": "node",
+    "minLevel": 3,
+    "question": "Какие стратегии кэширования используются в Node.js бэкенде?",
+    "answer": "In-memory: простой объект/Map — быстро, но не шарится между процессами и теряется при рестарте. Redis: внешний кэш — шарится между инстансами, TTL, Pub/Sub. node-cache, lru-cache — библиотеки для in-process кэша с TTL и LRU eviction. HTTP-кэширование: Cache-Control заголовки, ETag/Last-Modified. Стратегии: Cache-Aside (приложение управляет), Read-Through (кэш прозрачен), Write-Through (запись через кэш). Инвалидация: по TTL, по событию, при обновлении данных. Redis pub/sub для инвалидации кэша в distributed системах."
+  },
+  {
+    "id": "node_013",
+    "topic": "fs модуль: async vs sync",
+    "category": "node",
+    "minLevel": 1,
+    "question": "Как работать с файловой системой в Node.js? Когда использовать sync vs async методы?",
+    "answer": "fs.readFile(path, callback) — асинхронный, не блокирует Event Loop. fs.readFileSync(path) — синхронный, блокирует — использовать только при старте приложения (загрузка конфигов). fs.promises.readFile(path) — Promise API (предпочтительно с async/await). fs/promises — submodule для promise-based методов. Streams: fs.createReadStream() — для больших файлов без загрузки в память. fs.watch() — мониторинг изменений файлов. path модуль: path.join(), path.resolve(), path.dirname(), path.extname() — кросс-платформенная работа с путями. __dirname vs import.meta.url: в ESM нет __dirname, используйте new URL('.', import.meta.url).pathname."
+  },
+  {
+    "id": "node_014",
+    "topic": "Buffer и работа с бинарными данными",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Что такое Buffer в Node.js? Как работать с бинарными данными?",
+    "answer": "Buffer: класс для хранения бинарных данных фиксированного размера (не расширяется). Создание: Buffer.from('hello', 'utf8'), Buffer.alloc(10), Buffer.allocUnsafe(10) (быстрее, содержит случайные данные). Кодировки: utf8, hex, base64, binary. Конвертация: buf.toString('base64'), buf.toString('hex'). Работа с потоками: данные приходят как Buffer chunks. Практика: парсинг бинарных протоколов, работа с изображениями, шифрование. TypedArrays: Buffer является Uint8Array. SharedArrayBuffer + Atomics: разделяемая память между worker_threads. Base64 encoding: Buffer.from(str).toString('base64') → Buffer.from(b64, 'base64').toString('utf8')."
+  },
+  {
+    "id": "node_015",
+    "topic": "Кэш require() и Module система",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как работает кэширование в системе модулей Node.js (require)?",
+    "answer": "require() кэширует модуль после первой загрузки в require.cache по абсолютному пути. Повторный require() возвращает кэшированный экспорт — не выполняет файл снова. Это значит: модули — синглтоны по умолчанию. Инвалидация кэша: delete require.cache[require.resolve('./module')] — перезагрузит при следующем require(). Circular dependencies: A requires B, B requires A — частично выполненный экспорт. Решение: перестроить зависимости или использовать dynamic require. ESM отличие: import кэшируется по URL, live bindings (изменения в экспорте видны импортёру). require.resolve(): возвращает абсолютный путь без загрузки."
+  },
+  {
+    "id": "node_016",
+    "topic": "Graceful Shutdown в Node.js",
+    "category": "node",
+    "minLevel": 3,
+    "question": "Как реализовать graceful shutdown в Node.js приложении?",
+    "answer": "При SIGTERM/SIGINT: 1) Остановить принимать новые запросы. 2) Дождаться завершения текущих запросов. 3) Закрыть соединения с БД, очереди. 4) Завершить процесс. Реализация: process.on('SIGTERM', async () => { server.close(async () => { await db.disconnect(); await redis.quit(); process.exit(0); }); }). Timeout: если graceful shutdown не завершился за N секунд — force kill. В Kubernetes: SIGTERM при остановке pod, потом SIGKILL через terminationGracePeriodSeconds (30s default). HTTP Keep-Alive: установить Connection: close заголовок при shutdown чтобы клиенты реконнектились. health check /readiness должен вернуть 503 при начале shutdown."
+  },
+  {
+    "id": "node_017",
+    "topic": "TypeScript в Node.js",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как настроить TypeScript для Node.js проекта? Что такое ts-node и tsx?",
+    "answer": "tsconfig.json для Node: target: 'ES2022', module: 'CommonJS' или 'NodeNext', strict: true, outDir: './dist'. Build: tsc → запуск из dist/. ts-node: выполняет TypeScript напрямую без компиляции — медленнее, для разработки. tsx: более быстрая альтернатива ts-node на основе esbuild — watch mode. @types/node: типы для Node.js API (обязательно). ESM + TypeScript: module: 'NodeNext', moduleResolution: 'NodeNext', расширения .js в импортах (import from './file.js' — TypeScript найдёт .ts). Path aliases: tsconfig paths + tsc-alias или tsup для сборки. Production: всегда компилировать в JS, не использовать ts-node в production."
+  },
+  {
+    "id": "node_018",
+    "topic": "Тестирование Node.js приложений",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как тестировать Node.js API? Что такое supertest?",
+    "answer": "Unit тесты: Jest/Vitest — тестируем бизнес-логику, сервисы, утилиты изолированно. Integration тесты: supertest — HTTP клиент для тестирования Express/Fastify без запуска сервера. const res = await request(app).post('/api/users').send({name: 'Alice'}). expect(res.status).toBe(201). Изоляция БД: отдельная test БД или транзакции которые откатываются после каждого теста. MSW (Mock Service Worker): мокирование внешних HTTP запросов. Testcontainers: реальная PostgreSQL/Redis в Docker для тестов. E2E: supertest против реального запущенного сервера. Coverage: jest --coverage, Istanbul. @faker-js/faker: генерация тестовых данных."
+  },
+  {
+    "id": "node_019",
+    "topic": "Rate Limiting в Node.js",
+    "category": "node",
+    "minLevel": 3,
+    "question": "Как реализовать rate limiting в Node.js API? Алгоритмы и инструменты.",
+    "answer": "Алгоритмы: Fixed Window (счётчик на N секунд — thundering herd на границе окна), Sliding Window (точнее, но сложнее), Token Bucket (N токенов добавляются в секунду, бёрст допустим), Leaky Bucket (очередь с постоянным выходом). Express: express-rate-limit middleware. Redis-based: rate-limiter-flexible — distributed rate limiting для нескольких инстансов. Ключ: IP, userId, API key. Headers: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset. DDoS защита: на уровне Nginx/CDN (Cloudflare) — до Node.js. Разные лимиты по endpoint: /auth — строже, /api — мягче."
+  },
+  {
+    "id": "node_020",
+    "topic": "WebSocket сервер на Node.js",
+    "category": "node",
+    "minLevel": 3,
+    "question": "Как создать WebSocket сервер в Node.js? Что такое ws библиотека?",
+    "answer": "ws: минималистичная WebSocket библиотека. const wss = new WebSocketServer({ port: 8080 }). wss.on('connection', (ws) => { ws.on('message', data => ws.send(data)); ws.on('close', () => {}); }). Heartbeat: ws.ping() + pong event для обнаружения мёртвых соединений. Broadcast: wss.clients.forEach(client => client.readyState === WebSocket.OPEN && client.send(data)). Rooms (ручная реализация): Map<roomId, Set<ws>>. Интеграция с Express: server.on('upgrade', wss.handleUpgrade). Socket.io поверх ws: добавляет rooms, namespaces, fallback, events. Масштабирование: Redis pub/sub между несколькими Node процессами — каждый процесс публикует в Redis, все получают и бродкастят своим клиентам."
+  },
+  {
+    "id": "node_021",
+    "topic": "Отладка Node.js",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как отлаживать Node.js приложение? Инструменты и методы.",
+    "answer": "node --inspect (или --inspect-brk для паузы при старте): открывает DevTools протокол. Chrome: chrome://inspect. VS Code: launch.json с type: 'node'. console.log: простейший debug, но засоряет код. debug npm пакет: управляемый вывод через DEBUG env variable (DEBUG=express:* node app.js). Node.js built-in debugger: node inspect file.js — CLI debugger. Performance profiling: node --prof app.js → node --prof-process isolate-*.log. Memory leaks: node --expose-gc + process.memoryUsage(), Chrome Memory profiler через --inspect. Async stack traces: --async-context-api или --experimental-vm-modules. Production: Sentry, New Relic с async stack traces поддержкой."
+  },
+  {
+    "id": "node_022",
+    "topic": "Обработка multipart/form-data",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Как обрабатывать загрузку файлов в Node.js/Express?",
+    "answer": "multipart/form-data: стандартный формат для file upload. multer: middleware для Express. const upload = multer({ dest: 'uploads/', limits: { fileSize: 5MB } }). router.post('/upload', upload.single('file'), (req, res) => { req.file — метаданные. req.body — другие поля }). Хранение: diskStorage (на диск), memoryStorage (в буфер, осторожно с большими файлами). Cloudflare/S3 upload: multer-s3 или стриминг напрямую в S3 без сохранения локально. Безопасность: проверять MIME type (fileFilter), расширение, размер. Не доверять Content-Type от клиента — использовать file-type библиотеку для проверки magic bytes. Virus scan: ClamAV для uploaded files."
+  },
+  {
+    "id": "node_023",
+    "topic": "PM2 и управление процессами",
+    "category": "node",
+    "minLevel": 2,
+    "question": "Зачем нужен PM2? Как использовать для production деплоя Node.js?",
+    "answer": "PM2: process manager для Node.js. Функции: автоматический рестарт при краше, cluster mode (использование всех CPU), мониторинг, логи, zero-downtime reload. Запуск: pm2 start app.js --name myapp. Cluster: pm2 start app.js -i max (число CPU). ecosystem.config.js: конфигурация с env переменными для dev/prod. Zero-downtime: pm2 reload myapp (по одному перезапускает процессы). Автостарт: pm2 startup (systemd/upstart script). Мониторинг: pm2 monit, pm2 logs. В Docker: обычно НЕ используют PM2 — Docker сам управляет процессом, используют node напрямую. Kubernetes: тоже не нужен PM2 — K8s управляет контейнерами."
+  }
+]

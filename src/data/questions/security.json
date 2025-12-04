@@ -1,0 +1,130 @@
+[
+  {
+    "id": "sec_001",
+    "topic": "XSS: типы и защита",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Какие типы XSS атак существуют? Как защититься на фронтенде и бэкенде?",
+    "answer": "Stored XSS: вредоносный скрипт сохранён в БД → выполняется у каждого пользователя. Reflected XSS: скрипт в URL параметре → в ответе сервера. DOM-based XSS: скрипт через DOM manipulation (document.write, innerHTML). Защита фронтенд: никогда не использовать innerHTML с пользовательскими данными — textContent или DOMPurify. React по умолчанию экранирует JSX (dangerouslySetInnerHTML требует явного решения). Защита бэкенд: HTML-экранирование вывода, Content Security Policy (запрет inline scripts), HttpOnly cookies (недоступны JS). Тест: попробовать <script>alert(1)</script> в полях ввода."
+  },
+  {
+    "id": "sec_002",
+    "topic": "CSRF: механизм и защита",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Как работает CSRF атака? Современные методы защиты.",
+    "answer": "CSRF: злоумышленный сайт заставляет браузер отправить запрос от имени авторизованного пользователя (браузер автоматически отправляет cookies). Пример: <img src='https://bank.com/transfer?amount=1000&to=attacker'>. Защита: SameSite=Lax/Strict cookie attribute (браузер не отправляет cookie в cross-site запросах) — основная защита в 2024. CSRF tokens: сервер выдаёт токен → клиент отправляет в заголовке → сервер верифицирует. Double Submit Cookie pattern. Custom headers: например X-Requested-With (cross-origin запросы не могут добавлять custom headers без CORS preflight). SameSite=Lax по умолчанию в современных браузерах значительно снизил риск CSRF."
+  },
+  {
+    "id": "sec_003",
+    "topic": "SQL Injection",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Что такое SQL Injection? Как защититься?",
+    "answer": "SQL Injection: вставка SQL кода в пользовательский ввод. Пример: login = \"' OR '1'='1\" → SELECT * FROM users WHERE login='' OR '1'='1'. Защита: Parameterized queries/Prepared statements — никогда строковая конкатенация SQL. ORM: Prisma/Sequelize параметризуют запросы автоматически. Principle of Least Privilege: DB user только с нужными правами. Input validation: проверка типов и форматов. Escaping: крайний случай если parameterized queries невозможны. Тест: sqlmap для автоматического поиска. Хранимые процедуры: не защищают от SQL injection если внутри конкатенация."
+  },
+  {
+    "id": "sec_004",
+    "topic": "OAuth 2.0 и OIDC",
+    "category": "security",
+    "minLevel": 3,
+    "question": "Как работает OAuth 2.0 Authorization Code Flow с PKCE? Чем OIDC дополняет OAuth?",
+    "answer": "OAuth 2.0: протокол авторизации (делегирование доступа). Authorization Code Flow + PKCE: 1) code_verifier (random) → code_challenge (SHA256 hash). 2) Redirect на auth server с code_challenge. 3) Получаем code. 4) Обмениваем code + code_verifier на tokens. PKCE предотвращает перехват authorization code (без client_secret). OIDC (OpenID Connect): надстройка OAuth 2.0 для аутентификации. Добавляет ID Token (JWT с user info), UserInfo endpoint, стандартные scopes (openid, profile, email). Access Token: для API. ID Token: для приложения (кто пользователь). Refresh Token: httpOnly cookie. SPA: Authorization Code + PKCE (не Implicit Flow — deprecated)."
+  },
+  {
+    "id": "sec_005",
+    "topic": "HTTPS/TLS и Certificate Pinning",
+    "category": "security",
+    "minLevel": 3,
+    "question": "Как работает TLS handshake? Что такое certificate pinning и когда нужен?",
+    "answer": "TLS handshake: 1) Client Hello (supported cipher suites). 2) Server Hello + Certificate. 3) Client верифицирует certificate через CA chain. 4) Key exchange (ECDHE). 5) Symmetric key установлен. HSTS: HTTP Strict Transport Security — браузер запоминает что сайт только HTTPS. Certificate Pinning: приложение проверяет не только что certificate подписан доверенным CA, но и что это конкретный сертификат/public key (SPKI hash). Защита от: MITM через корпоративные CA, mitmproxy. Когда нужен: мобильные banking приложения, чувствительные данные. Риски: если сертификат обновится — приложение сломается → используйте backup pins и SPKI pinning."
+  },
+  {
+    "id": "sec_006",
+    "topic": "Безопасное хранение паролей",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Как правильно хранить пароли пользователей? Что такое bcrypt и почему нельзя SHA256?",
+    "answer": "Никогда: plain text, MD5, SHA256/SHA512 (fast hashes — уязвимы к rainbow tables и brute force). Password hashing functions: bcrypt, Argon2id (рекомендован OWASP), scrypt. Особенности: 1) Salt: уникальная случайная строка для каждого пароля — предотвращает rainbow tables. 2) Work factor/iterations: намеренно медленные (bcrypt cost=12 → 0.3сек) — brute force нерентабелен. Argon2id: memory-hard, стойкость к GPU/ASIC атакам. Реализация: bcryptjs/argon2 в Node.js. При логине: bcrypt.compare(plaintext, hash) — всегда сравниваем хэши, не шифруем повторно. Pepper: дополнительный секрет из env (не в БД)."
+  },
+  {
+    "id": "sec_007",
+    "topic": "JWT: best practices и уязвимости",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Какие уязвимости есть у JWT? Как безопасно реализовать JWT аутентификацию?",
+    "answer": "Уязвимости: 1) alg:none — атака когда сервер принимает unsigned token. Всегда верифицировать алгоритм. 2) RS256 vs HS256: не путать — атака подмены public key как HMAC secret. Хранение: Access Token в памяти (не localStorage — XSS), Refresh Token в httpOnly cookie. Срок жизни: access short (15 мин), refresh long (7 дней) с rotation. Revocation: JWT stateless — нельзя отозвать без blacklist. Альтернатива: opaque tokens + Redis для invalidation. Payload: не хранить чувствительные данные — base64 decoded. Claims: exp (expiry), iat (issued at), iss (issuer), sub (subject) — всегда верифицировать."
+  },
+  {
+    "id": "sec_008",
+    "topic": "Основные веб-уязвимости (OWASP Top 10)",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Назовите топ-5 уязвимостей из OWASP Top 10 и способы их предотвращения.",
+    "answer": "1) Broken Access Control: проверки авторизации только на клиенте, IDOR (Insecure Direct Object Reference). Защита: авторизация на сервере для каждого запроса. 2) Cryptographic Failures: слабые алгоритмы, данные в plain text. Защита: HTTPS, bcrypt для паролей, AES-256 для данных. 3) Injection (SQL/XSS/Command): пользовательские данные как код. Защита: parameterized queries, escaping, CSP. 4) Security Misconfiguration: default passwords, debug mode в prod, лишние endpoints. 5) Vulnerable Components: устаревшие зависимости. Защита: npm audit, Dependabot, SBOM. Rate Limiting: защита от brute force и DoS."
+  },
+  {
+    "id": "sec_009",
+    "topic": "Helmet.js и Security Headers",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Что такое Helmet.js? Какие HTTP заголовки безопасности он устанавливает?",
+    "answer": "Helmet: Express middleware устанавливающий security headers. Заголовки: Content-Security-Policy (запрет inline scripts, trusted sources), X-Frame-Options: DENY (защита от clickjacking), X-Content-Type-Options: nosniff (не интерпретировать content-type неверно), Strict-Transport-Security (HSTS — только HTTPS), Referrer-Policy (контроль реферера), Permissions-Policy (ограничение browser features — camera, microphone). X-Powered-By: Express — Helmet удаляет (не раскрывать стек). Использование: app.use(helmet()) — разумные дефолты. Кастомизация: helmet({ contentSecurityPolicy: { directives: { ... } } }). Проверка: securityheaders.com анализирует заголовки вашего сайта."
+  },
+  {
+    "id": "sec_010",
+    "topic": "Валидация и санитизация входных данных",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Как правильно валидировать входные данные в Node.js API?",
+    "answer": "Принцип: валидируй всё что приходит от пользователя — body, params, query, headers. Библиотеки: Zod (TypeScript-first, рекомендуется), Joi, Yup. Zod пример: const schema = z.object({ email: z.string().email(), age: z.number().int().min(18) }). schema.parse(req.body) — бросает ошибку. schema.safeParse() — возвращает { success, data/error }. Санитизация vs валидация: валидация — проверка формата; санитизация — очистка (trim whitespace, normalize unicode). HTML санитизация: DOMPurify (браузер) или sanitize-html (Node) для HTML контента. SQL: никогда не конкатенировать — parameterized queries. Whitelist подход: определить что разрешено, а не что запрещено."
+  },
+  {
+    "id": "sec_011",
+    "topic": "RBAC реализация",
+    "category": "security",
+    "minLevel": 3,
+    "question": "Как реализовать Role-Based Access Control (RBAC) в Node.js API?",
+    "answer": "RBAC: пользователям назначаются роли, ролям — права. Схема БД: users → user_roles → roles → role_permissions → permissions. Middleware подход: const requirePermission = (permission) => async (req, res, next) => { const userPerms = await getUserPermissions(req.user.id); if (!userPerms.includes(permission)) return res.status(403).json({error: 'Forbidden'}); next(); }. Использование: router.delete('/users/:id', requirePermission('users:delete'), handler). JWT с ролями: хранить roles в payload для быстрой проверки без БД-запроса (но нет revocation). Иерархические роли: admin наследует moderator наследует user. ABAC (Attribute-Based): более гибко — доступ на основе атрибутов ресурса и пользователя (owner может редактировать свои посты). casl.js: популярная библиотека для Node.js RBAC/ABAC."
+  },
+  {
+    "id": "sec_012",
+    "topic": "Dependency scanning и supply chain security",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Как защититься от уязвимостей в npm зависимостях?",
+    "answer": "npm audit: проверяет зависимости на известные CVE. npm audit fix: автоматически исправляет. npm audit fix --force: может сломать совместимость. Dependabot (GitHub): автоматические PR для обновления уязвимых пакетов. Snyk: более продвинутый сканер, мониторинг в реальном времени. Lock файлы: package-lock.json или yarn.lock — фиксируют точные версии. npm ci вместо npm install в CI — строго по lock файлу. Package integrity: npm проверяет integrity hash. Риски: typosquatting (lodahs вместо lodash), dependency confusion, malicious packages. .npmrc: registry=https://registry.npmjs.org/ — явно указывать registry. Анализ нового пакета перед установкой: число загрузок, активность, publish access."
+  },
+  {
+    "id": "sec_013",
+    "topic": "API Security: аутентификация API ключей",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Как безопасно реализовать API key аутентификацию?",
+    "answer": "Генерация: crypto.randomBytes(32).toString('hex') — 256-bit случайный ключ. Хранение: никогда plain text — хранить SHA-256 хэш (API ключи не нужно восстанавливать → SHA-256 достаточно, bcrypt избыточен). Передача: Authorization: Bearer <key> header. Рекомендуем pk_ / sk_ префиксы для публичных/секретных ключей. Scopes: ключу назначаются права (read-only, write). Rate limiting по API ключу. Rotation: возможность invalidate + выдать новый. Audit log: логировать все запросы с API ключом. Пример: const apiKey = req.headers.authorization?.split(' ')[1]; const hash = crypto.createHash('sha256').update(apiKey).digest('hex'); const key = await db.apiKeys.findOne({ hash });. Expiry: API ключи с TTL для временного доступа."
+  },
+  {
+    "id": "sec_014",
+    "topic": "Защита от Clickjacking",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Что такое clickjacking? Как защититься?",
+    "answer": "Clickjacking: злоумышленник встраивает легитимный сайт в прозрачный iframe, жертва кликает думая что взаимодействует с другим сайтом. Пример: прозрачная кнопка 'Like' поверх кнопки 'Купить'. Защита: X-Frame-Options: DENY (запрет встраивания в iframe) или SAMEORIGIN (только с того же домена). Content-Security-Policy: frame-ancestors 'none' (более современный способ). JavaScript framebusting: if (window.top !== window.self) { window.top.location = window.location; } — НЕ надёжный способ, обходится через sandbox iframe. Helmet: helmet.frameguard({ action: 'deny' }). Исключения: если нужны iframe (платёжные виджеты) — CSP frame-ancestors с whitelist."
+  },
+  {
+    "id": "sec_015",
+    "topic": "Timing attacks и constant-time comparison",
+    "category": "security",
+    "minLevel": 3,
+    "question": "Что такое timing attack? Почему нельзя сравнивать секреты через ===?",
+    "answer": "Timing attack: измерение времени выполнения для получения информации. Строковое сравнение === прерывается на первом несовпадающем символе → разное время для 'a' vs 'aaaa...z' → можно побайтово перебрать секрет. Constant-time comparison: сравниваем всегда все байты независимо от результата. Node.js: crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b)). Применение: проверка HMAC, API ключей, CSRF токенов, webhook signatures. Пример webhook verification: const sig = req.headers['x-signature']; const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex'); crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected)). !== вместо timingSafeEqual → уязвимость даже при HMAC проверке."
+  },
+  {
+    "id": "sec_016",
+    "topic": "HTTPS и TLS настройка",
+    "category": "security",
+    "minLevel": 2,
+    "question": "Как настроить HTTPS для Node.js приложения в production?",
+    "answer": "Правильный подход: не терминировать TLS в Node.js — использовать Nginx или Load Balancer. Nginx SSL termination: получает HTTPS, к Node.js по HTTP (внутренняя сеть). Certbot + Let's Encrypt: бесплатные сертификаты. certbot --nginx -d example.com. Auto-renewal: certbot renew через cron. Если TLS в Node.js: https.createServer({ key, cert, ca }, app). HSTS: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload. TLS версии: минимум TLS 1.2, рекомендуется TLS 1.3. Cipher suites: современные ECDHE + AES-GCM. SSL Labs: проверить конфигурацию на ssllabs.com/ssltest. Минимальный redirect: всегда редиректить HTTP → HTTPS (301 Redirect)."
+  }
+]

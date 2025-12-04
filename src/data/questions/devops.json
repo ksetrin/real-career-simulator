@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ops_001",
+    "topic": "Docker: основные концепции",
+    "category": "devops",
+    "minLevel": 1,
+    "question": "Что такое Docker? Чем отличается от виртуальной машины?",
+    "answer": "Docker: контейнеризация — изоляция процессов через namespaces и cgroups Linux, разделяют ядро хоста. VM: полная виртуализация с отдельным ядром ОС. Отличия: Docker легче (секунды старт vs минуты), меньше ресурсов, меньше изоляции. Image: неизменяемый шаблон. Container: запущенный экземпляр image. Layer: каждая инструкция Dockerfile создаёт layer (кэшируется). Registry: Docker Hub, Gitlab Registry — хранилище images. Команды: docker build -t name . → создать image. docker run -p 3000:3000 name → запустить. docker-compose up → поднять несколько сервисов."
+  },
+  {
+    "id": "ops_002",
+    "topic": "Dockerfile: best practices",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Как написать оптимальный Dockerfile? Что такое multi-stage build?",
+    "answer": "Порядок слоёв: редко меняющиеся инструкции вверху (FROM, COPY package.json, RUN npm install) — кэш не инвалидируется при изменении кода. Multi-stage build: несколько FROM — финальный image только с production артефактами без dev-зависимостей и исходников. FROM node:18 AS builder → RUN npm build → FROM nginx:alpine → COPY --from=builder /dist. .dockerignore: исключить node_modules, .git, .env. Non-root user: USER node для безопасности. Минимальный base image: node:18-alpine вместо node:18. COPY vs ADD: COPY предпочтительнее (ADD имеет магию с архивами). ENV vs ARG: ARG только при сборке, ENV в runtime."
+  },
+  {
+    "id": "ops_003",
+    "topic": "Docker Compose",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Для чего нужен Docker Compose? Как описать многоконтейнерное приложение?",
+    "answer": "Docker Compose — инструмент для запуска нескольких контейнеров из docker-compose.yml. Ключевые поля: services (контейнеры), networks (изолированные сети), volumes (постоянные данные). depends_on: порядок запуска (но не готовности — нужен healthcheck). environment/env_file: переменные окружения. ports: 'host:container' маппинг. volumes: именованные (postgres_data:/var/lib/postgresql/data) для персистентности. restart: always/unless-stopped для production. docker-compose up -d: фоновый запуск. docker-compose logs -f: live логи. Profiles: группы сервисов для разных окружений (dev/test/prod)."
+  },
+  {
+    "id": "ops_004",
+    "topic": "CI/CD концепции",
+    "category": "devops",
+    "minLevel": 1,
+    "question": "Что такое CI и CD? Чем Continuous Delivery отличается от Continuous Deployment?",
+    "answer": "CI (Continuous Integration): автоматическая сборка и тестирование при каждом push. Цель: быстро найти ошибки интеграции. CD (Continuous Delivery): расширение CI — код всегда готов к деплою в production, но деплой требует ручного подтверждения. Continuous Deployment: деплой в production автоматически при прохождении всех проверок. Типичный pipeline: push → lint → unit tests → build → integration tests → staging deploy → (approval) → production deploy. Артефакты: Docker image, npm package, binary — результат сборки сохраняется. Rollback: быстрый откат к предыдущей версии при проблемах."
+  },
+  {
+    "id": "ops_005",
+    "topic": "GitHub Actions",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Как устроен GitHub Actions? Опишите workflow для Node.js проекта.",
+    "answer": "Структура: .github/workflows/*.yml. Компоненты: workflow (файл) → jobs (параллельные/sequential) → steps (команды). Triggers: on: push, pull_request, schedule, workflow_dispatch. Runners: ubuntu-latest, macos-latest, windows-latest или self-hosted. Пример workflow: on push → checkout → setup-node → npm ci → npm test → docker build → docker push. Secrets: Settings → Secrets — безопасное хранение токенов. Cache: actions/cache для node_modules (ключ по package-lock.json hash). Matrix strategy: тестирование на нескольких версиях Node одновременно. Artifacts: upload-artifact для сохранения build output между jobs."
+  },
+  {
+    "id": "ops_006",
+    "topic": "Nginx: базовая конфигурация",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Для чего используется Nginx в production? Что такое reverse proxy?",
+    "answer": "Nginx роли: Reverse Proxy (перенаправляет запросы к backend), Static file server (быстрее Node.js), Load Balancer, SSL termination. Reverse Proxy: клиент → Nginx (80/443) → Node.js приложение (3000). Nginx скрывает backend, управляет SSL, кэширует. Конфигурация: server { listen 80; location / { proxy_pass http://localhost:3000; } }. SSL termination: Nginx декриптует HTTPS, к backend идёт HTTP. Load balancing: upstream backend { server app1:3000; server app2:3000; } — round-robin по умолчанию. Кэширование: proxy_cache для статических ресурсов. Gzip: gzip on; для сжатия ответов."
+  },
+  {
+    "id": "ops_007",
+    "topic": "Kubernetes: базовые концепции",
+    "category": "devops",
+    "minLevel": 3,
+    "question": "Что такое Pod, Deployment, Service и Ingress в Kubernetes?",
+    "answer": "Pod: минимальная единица деплоя, содержит один или несколько контейнеров, разделяют сеть и хранилище. Deployment: управляет ReplicaSet — поддерживает N реплик Pod, rolling update, rollback. kubectl rollout undo deployment/app. Service: стабильный endpoint для доступа к Pod (у Pod меняются IP). Типы: ClusterIP (внутри кластера), NodePort (порт на ноде), LoadBalancer (external LB). Ingress: HTTP/HTTPS роутинг к Services по path/hostname. ConfigMap: конфигурация (не секреты). Secret: зашифрованные данные (пароли, токены). Namespace: изоляция ресурсов (dev/staging/prod). HPA (HorizontalPodAutoscaler): автомасштабирование по CPU/memory."
+  },
+  {
+    "id": "ops_008",
+    "topic": "Environment variables и secrets management",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Как безопасно управлять секретами в CI/CD и production?",
+    "answer": "Никогда: секреты в коде, git history. Локальная разработка: .env файл + .gitignore. CI/CD: GitHub Secrets / GitLab Variables — инжектятся в pipeline, не видны в логах. Kubernetes: Secret объекты (base64 encoded, не encrypted by default — используй sealed-secrets или Vault). Cloud: AWS Secrets Manager, Google Secret Manager, Azure Key Vault. HashiCorp Vault: централизованное хранилище с dynamic secrets (временные credentials). Rotation: регулярная ротация секретов. Audit: логирование доступа к секретам. .env.example: шаблон с placeholder значениями в репозитории."
+  },
+  {
+    "id": "ops_009",
+    "topic": "Мониторинг и логирование",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Как организовать мониторинг и логирование Node.js приложения в production?",
+    "answer": "Логирование: structured logs (JSON), уровни (error/warn/info/debug), correlation ID для трейсинга запроса. Библиотеки: winston, pino (быстрее), morgan (HTTP). ELK Stack: Elasticsearch + Logstash + Kibana. Cloud: Datadog, New Relic, Grafana Cloud. Метрики: Prometheus + Grafana — CPU, memory, request rate, error rate, latency. Трейсинг: OpenTelemetry / Jaeger для distributed tracing. Alerting: PagerDuty/OpsGenie при превышении порогов. Sentry: ошибки с stack trace от реальных пользователей. Health check endpoint: /health возвращает статус сервиса + зависимостей (БД, Redis)."
+  },
+  {
+    "id": "ops_010",
+    "topic": "GitFlow и стратегии ветвления",
+    "category": "devops",
+    "minLevel": 1,
+    "question": "Что такое GitFlow? Какие стратегии ветвления существуют?",
+    "answer": "GitFlow: main (production) + develop (интеграция) + feature/* + release/* + hotfix/*. Сложный но предсказуемый для больших команд с релизными циклами. Trunk-based development: все разработчики пушат в main/trunk, feature flags для незаконченных фич. Быстрее, меньше merge конфликтов — предпочтителен для CI/CD. GitHub Flow: main + feature branches + PR/MR → merge в main → deploy. Проще GitFlow. Conventional Commits: feat/fix/chore/docs/refactor + scope — основа для semantic versioning и changelog. Squash merge: один commit на feature branch — чистая история. Rebase vs Merge: rebase — линейная история, merge — сохраняет context."
+  },
+  {
+    "id": "ops_011",
+    "topic": "Docker Networking",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Как работает сеть в Docker? Типы сетей и их применение.",
+    "answer": "Bridge (default): контейнеры общаются по имени внутри сети. docker network create mynet. Isolated от хоста. Host: контейнер использует сеть хоста напрямую. Лучшая производительность, нет изоляции. None: нет сети. Overlay: для Docker Swarm — контейнеры на разных хостах. В Docker Compose: сервисы в одном compose файле автоматически в одной bridge сети. Обращение по имени сервиса: db, redis. Expose vs Ports: expose — для контейнеров внутри сети. ports — для внешнего доступа ('3000:3000'). DNS: Docker встроенный DNS resolver — контейнеры находят друг друга по имени. Firewall: ufw/iptables — Docker добавляет правила автоматически, может конфликтовать."
+  },
+  {
+    "id": "ops_012",
+    "topic": "Docker Volumes",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Как работают Docker Volumes? Чем отличаются от bind mounts?",
+    "answer": "Volume: управляется Docker, хранится в /var/lib/docker/volumes. Bind mount: монтирует директорию хоста в контейнер. Named volume: postgres_data:/var/lib/postgresql/data — данные переживают остановку контейнера. Анонимный volume: /var/lib/postgresql/data — создаётся автоматически, сложнее управлять. Bind mount для разработки: ./src:/app/src — hot reload изменений. tmpfs mount: в памяти, не персистентен — для временных данных. Backup: docker run --rm -v postgres_data:/data -v $(pwd):/backup ubuntu tar cvf /backup/backup.tar /data. Права доступа: user внутри контейнера должен иметь права на volume. Когда volume: production данные (БД). Когда bind mount: разработка (sync кода)."
+  },
+  {
+    "id": "ops_013",
+    "topic": "Health Checks",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Что такое health checks в Docker и Kubernetes? Как настроить?",
+    "answer": "Docker HEALTHCHECK: HEALTHCHECK --interval=30s --timeout=10s --retries=3 CMD curl -f http://localhost:3000/health || exit 1. Статусы: starting, healthy, unhealthy. Docker Compose: healthcheck: test, interval, timeout, retries, start_period. Kubernetes Probes: Liveness (контейнер жив? → restart если нет), Readiness (готов принимать трафик? → убрать из Service если нет), Startup (для медленного старта — отключает liveness пока не пройдёт). /health endpoint: должен проверять БД соединение, Redis, внешние зависимости. Ответ: 200 OK { status: 'ok', db: 'connected' } или 503 { status: 'error', db: 'disconnected' }. Разделяй liveness (процесс жив) и readiness (готов к запросам)."
+  },
+  {
+    "id": "ops_014",
+    "topic": "Blue-Green и Canary Deployment",
+    "category": "devops",
+    "minLevel": 3,
+    "question": "Что такое Blue-Green и Canary deployment? В чём отличие?",
+    "answer": "Blue-Green: два идентичных окружения (blue=production, green=новая версия). Деплой в green → тестируем → переключаем трафик целиком → blue становится резервным. Zero downtime, мгновенный rollback (переключить обратно). Минус: двойные ресурсы. Canary: постепенный rollout — сначала 5% трафика на новую версию, мониторим метрики, увеличиваем до 100%. Nginx: upstream с weight. Kubernetes: два Deployment с разным числом replica. Istio/Argo Rollouts: автоматический canary с анализом метрик. Feature flags: canary на уровне приложения без инфраструктурных изменений. Rolling update (default в K8s): заменяет pods постепенно без downtime."
+  },
+  {
+    "id": "ops_015",
+    "topic": "Kubernetes: ConfigMap и Secret",
+    "category": "devops",
+    "minLevel": 2,
+    "question": "Как передавать конфигурацию в Kubernetes Pod? ConfigMap vs Secret.",
+    "answer": "ConfigMap: нечувствительная конфигурация (порты, URLs, feature flags). Создание: kubectl create configmap app-config --from-literal=PORT=3000. Использование в Pod: envFrom → configMapRef или volumes → монтировать как файл. Secret: чувствительные данные (пароли, API keys). Хранятся base64 encoded (НЕ зашифровано by default). Encrypted at rest: включить через EncryptionConfiguration. SealedSecrets или External Secrets Operator: безопасное хранение в git. Vault Agent Injector: injecting secrets как файлы. Обновление без рестарта: volume mount — обновляется автоматически. env переменные — требуют рестарт. Best practice: никогда не хардкодить секреты в Docker image, не коммитить в git."
+  },
+  {
+    "id": "ops_016",
+    "topic": "SLA, SLO, SLI",
+    "category": "devops",
+    "minLevel": 3,
+    "question": "Что такое SLA, SLO, SLI? Как связаны с Error Budget?",
+    "answer": "SLI (Service Level Indicator): измеримая метрика качества сервиса. Примеры: доступность (% запросов с 2xx), latency (% запросов < 200ms), error rate. SLO (Service Level Objective): целевое значение SLI. Пример: availability > 99.9% за 30 дней. SLA (Service Level Agreement): юридическое соглашение с клиентом — что происходит при нарушении SLO (компенсации). Error Budget: 100% - SLO = допустимый объём downtime. 99.9% → 43.8 мин/месяц. Если error budget исчерпан → заморозить новые деплои, сосредоточиться на reliability. Google SRE: error budget снимает напряжение между dev (хотят деплоить) и ops (хотят стабильности)."
+  }
+]

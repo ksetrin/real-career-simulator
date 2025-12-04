@@ -1,0 +1,194 @@
+[
+  {
+    "id": "db_001",
+    "topic": "SQL JOIN типы",
+    "category": "databases",
+    "minLevel": 1,
+    "question": "Какие типы JOIN существуют в SQL? Чем INNER JOIN отличается от LEFT JOIN?",
+    "answer": "INNER JOIN: только записи с совпадением в обеих таблицах. LEFT JOIN: все записи из левой таблицы + совпадения из правой (NULL если нет совпадения). RIGHT JOIN: зеркало LEFT JOIN. FULL OUTER JOIN: все записи из обеих таблиц. CROSS JOIN: декартово произведение (каждая строка левой × каждая правой). SELF JOIN: таблица соединяется сама с собой (иерархии). Практика: LEFT JOIN используется когда нужны все основные записи независимо от наличия связанных (все пользователи даже без заказов)."
+  },
+  {
+    "id": "db_002",
+    "topic": "Индексы в базах данных",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Что такое индексы в SQL? Какие типы бывают и когда индекс вреден?",
+    "answer": "Индекс — структура данных (обычно B-tree) ускоряющая поиск за счёт дополнительного хранилища. Типы: Clustered (данные физически отсортированы — один на таблицу, это PK), Non-clustered (отдельная структура со ссылками). Составной индекс: по нескольким столбцам — работает для запросов по первым N столбцам. Partial: только для части строк. Когда вреден: таблицы с частыми INSERT/UPDATE/DELETE (индекс надо обновлять); таблицы с малым числом строк; столбцы с низкой кардинальностью (boolean). EXPLAIN/EXPLAIN ANALYZE — анализ использования индексов."
+  },
+  {
+    "id": "db_003",
+    "topic": "ACID транзакции",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Что такое ACID? Объясните каждое свойство на примере.",
+    "answer": "Atomicity: транзакция выполняется полностью или откатывается целиком. Перевод денег: списание + зачисление — либо оба, либо ни одного. Consistency: транзакция переводит БД из одного валидного состояния в другое. Нарушение constraint невозможно. Isolation: параллельные транзакции не видят промежуточных состояний друг друга. Уровни: Read Uncommitted < Read Committed < Repeatable Read < Serializable. Durability: зафиксированные данные сохраняются даже при сбое (WAL — Write-Ahead Log). PostgreSQL по умолчанию: Read Committed."
+  },
+  {
+    "id": "db_004",
+    "topic": "N+1 проблема в ORM",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Что такое N+1 проблема? Как она возникает в ORM и как решается?",
+    "answer": "N+1: 1 запрос для получения N объектов + N запросов для связанных данных каждого. Пример с Prisma: posts.forEach(post => getAuthor(post.authorId)) — 1 запрос для posts + N для authors. Решения: Eager Loading (include): один JOIN запрос вместо N+1. DataLoader (batch): группирует N запросов в один WHERE id IN (...). Raw SQL с JOIN. Обнаружение: логирование всех SQL запросов; prisma.$on('query'), hibernate.show_sql, Django DEBUG=True. В GraphQL: DataLoader обязателен для resolver'ов чтобы избежать N+1."
+  },
+  {
+    "id": "db_005",
+    "topic": "PostgreSQL vs MongoDB: когда что выбирать",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Когда выбирать PostgreSQL, а когда MongoDB? Какие сценарии для каждого?",
+    "answer": "PostgreSQL: структурированные данные со сложными связями; ACID транзакции критичны; complex queries с JOIN; стабильная схема. MongoDB: документо-ориентированные данные (вложенные объекты); гибкая/часто меняющаяся схема; горизонтальное шардирование; высокая скорость записи без JOIN. PostgreSQL выигрывает: финансы, e-commerce, любые данные с отношениями. MongoDB выигрывает: CMS, каталоги, логи, real-time аналитика. PostgreSQL JSONB: хранит JSON с индексированием — часто устраняет необходимость в MongoDB."
+  },
+  {
+    "id": "db_006",
+    "topic": "Redis: типы данных и применение",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Какие типы данных поддерживает Redis? Для каких задач он используется?",
+    "answer": "Типы: String (кэш, счётчики, сессии), List (очереди, последние N элементов), Hash (объекты), Set (уникальные элементы, теги), Sorted Set (рейтинги, скользящие окна), Stream (события), HyperLogLog (приближённый count distinct), Bitmap. Применение: Session storage (TTL), Rate limiting (INCR + EXPIRE), Job queues (Bull/BullMQ), Pub/Sub (real-time события), Caching (Cache-Aside), Leaderboards (Sorted Set). Персистентность: RDB (снапшоты) и AOF (append-only log). Важно: Redis in-memory — потеря данных при сбое без персистентности."
+  },
+  {
+    "id": "db_007",
+    "topic": "Нормализация БД",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Что такое нормализация? Объясните 1NF, 2NF, 3NF на примере.",
+    "answer": "1NF: атомарные значения (нет массивов в ячейках), уникальный PK. Нарушение: phone = '79001234567, 79009876543'. 2NF: нет частичной зависимости от составного PK (каждый не-ключевой атрибут зависит от всего PK). 3NF: нет транзитивных зависимостей (не-ключевой атрибут не зависит от другого не-ключевого). Денормализация: намеренное нарушение нормализации ради производительности (дублирование данных чтобы избежать JOIN). OLTP: нормализация. OLAP/DWH: денормализация (Star Schema)."
+  },
+  {
+    "id": "db_008",
+    "topic": "Database migrations",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Что такое database migrations? Как управлять схемой БД в командной разработке?",
+    "answer": "Migration — версионированный файл изменений схемы (CREATE TABLE, ALTER COLUMN, ADD INDEX). Инструменты: Prisma Migrate, Flyway, Liquibase, Knex.js migrations, Django migrations. Принципы: 1) Каждая миграция — один атомарный шаг вперёд. 2) Backward compatibility: новые поля nullable или с DEFAULT, старые не удалять сразу. 3) Zero-downtime: expand → migrate data → contract. Хранение истории: таблица _migrations в БД хранит применённые миграции. Rollback: DOWN migration или новая миграция для отката. CI/CD: автоматическое применение миграций при деплое."
+  },
+  {
+    "id": "db_009",
+    "topic": "Connection Pooling",
+    "category": "databases",
+    "minLevel": 3,
+    "question": "Что такое connection pooling? Почему важен и как настроить?",
+    "answer": "Connection pooling — пул переиспользуемых соединений с БД. Создание соединения дорого (TCP handshake, auth, SSL) — pool держит N открытых соединений. При запросе берёт из пула → после запроса возвращает обратно. PgBouncer: proxy перед PostgreSQL, агрегирует тысячи app-соединений в десятки БД-соединений. Режимы: Session (одно соединение на сессию), Transaction (на время транзакции), Statement (наименее совместимый). Prisma/pg: pool_size = количество CPU × 2. Проблема N+1 соединений: в serverless функциях создаётся новый pool на каждый invocation — используйте PgBouncer или Neon serverless driver."
+  },
+  {
+    "id": "db_010",
+    "topic": "SQL Window Functions",
+    "category": "databases",
+    "minLevel": 3,
+    "question": "Что такое оконные функции (Window Functions) в SQL? Приведите примеры.",
+    "answer": "Window functions вычисляют результат для каждой строки по набору строк (окну) без GROUP BY. Синтаксис: function() OVER (PARTITION BY ... ORDER BY ...). ROW_NUMBER(): порядковый номер строки в окне. RANK()/DENSE_RANK(): ранг с/без пропусков. LAG()/LEAD(): предыдущее/следующее значение. SUM/AVG OVER: накопительный итог. Пример: SELECT name, salary, AVG(salary) OVER (PARTITION BY department) as dept_avg FROM employees — средняя зарплата по отделу для каждой строки. В отличие от GROUP BY сохраняют все строки."
+  },
+  {
+    "id": "db_011",
+    "topic": "NoSQL: типы и применение",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Какие типы NoSQL баз данных существуют? Когда использовать каждый?",
+    "answer": "Document (MongoDB, CouchDB): JSON-like документы, гибкая схема — CMS, каталоги, профили. Key-Value (Redis, DynamoDB): простое хранение по ключу — кэш, сессии, конфиги. Column-Family (Cassandra, HBase): данные по колонкам — аналитика, time-series, IoT. Graph (Neo4j, Amazon Neptune): связи и отношения — социальные сети, рекомендации. Search (Elasticsearch): full-text search — поиск по продуктам, логам. Time-Series (InfluxDB, TimescaleDB): метрики, мониторинг. Правило: реляционная БД — default choice; NoSQL когда специфические требования к scale или структуре данных."
+  },
+  {
+    "id": "db_012",
+    "topic": "Оптимизация SQL запросов",
+    "category": "databases",
+    "minLevel": 3,
+    "question": "Как оптимизировать медленный SQL запрос? Инструменты и подходы.",
+    "answer": "EXPLAIN ANALYZE: показывает план выполнения запроса и реальное время. Seq Scan → Index Scan — добавить индекс. Nested Loop vs Hash Join: при большом числе строк Hash Join эффективнее. Проблемы: функция на индексированном столбце в WHERE (LOWER(email)) — индекс не работает. SELECT * — загружает ненужные столбцы. N+1 queries. Решения: добавить индексы на WHERE/JOIN/ORDER BY столбцы; materialized views для сложных агрегаций; denormalization для hot paths; query caching. pg_stat_statements: статистика по всем запросам — найти самые медленные."
+  },
+  {
+    "id": "db_013",
+    "topic": "GROUP BY vs HAVING",
+    "category": "databases",
+    "minLevel": 1,
+    "question": "В чём разница между WHERE и HAVING? Когда использовать каждый?",
+    "answer": "WHERE фильтрует строки ДО группировки. HAVING фильтрует группы ПОСЛЕ GROUP BY. Порядок выполнения SQL: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. WHERE не может использовать агрегатные функции (COUNT, SUM). HAVING — может. Пример: SELECT dept, COUNT(*) as cnt FROM employees WHERE salary > 50000 GROUP BY dept HAVING COUNT(*) > 5. Ошибка: WHERE COUNT(*) > 5 — синтаксическая ошибка. Производительность: WHERE эффективнее (фильтрует до агрегации, меньше данных обрабатывается)."
+  },
+  {
+    "id": "db_014",
+    "topic": "CTE (Common Table Expressions)",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Что такое CTE в SQL? Чем отличается от подзапроса? Что такое рекурсивный CTE?",
+    "answer": "CTE (WITH clause): именованный временный результирующий набор. WITH cte AS (SELECT ...) SELECT * FROM cte. Отличия от подзапроса: читабельность (имя вместо вложенного запроса), переиспользование в одном запросе, рекурсия. Рекурсивный CTE: anchor member (начальный запрос) UNION ALL recursive member (ссылается на CTE). Применение: иерархические данные (организационная структура, категории товаров). WITH RECURSIVE tree AS (SELECT id, name, parent_id FROM cats WHERE parent_id IS NULL UNION ALL SELECT c.id, c.name, c.parent_id FROM cats c JOIN tree t ON c.parent_id = t.id). Ограничение: MAXRECURSION для предотвращения бесконечных циклов."
+  },
+  {
+    "id": "db_015",
+    "topic": "NULL в SQL",
+    "category": "databases",
+    "minLevel": 1,
+    "question": "Как SQL обрабатывает NULL? Типичные ошибки при работе с NULL.",
+    "answer": "NULL означает отсутствие значения (не 0, не пустая строка). Три-значная логика: TRUE, FALSE, UNKNOWN. NULL = NULL → UNKNOWN (не TRUE). Проверка: IS NULL / IS NOT NULL (не = NULL). Агрегатные функции: COUNT(*) считает всё, COUNT(column) игнорирует NULL. SUM/AVG также игнорируют NULL. NULL в WHERE: строки с NULL не попадают в результат (UNKNOWN ≠ TRUE). COALESCE(a, b, c): первое не-NULL значение. NULLIF(a, b): NULL если a=b, иначе a. Ошибки: 'abc' || NULL = NULL (конкатенация), ORDER BY NULL последний (ASC) или первый (DESC) — зависит от СУБД."
+  },
+  {
+    "id": "db_016",
+    "topic": "Isolation levels и проблемы конкурентности",
+    "category": "databases",
+    "minLevel": 3,
+    "question": "Какие проблемы возникают при параллельных транзакциях? Уровни изоляции SQL.",
+    "answer": "Проблемы: Dirty Read (чтение незафиксированных данных), Non-repeatable Read (повторное чтение даёт разный результат), Phantom Read (новые строки появляются при повторном запросе). Уровни ISO: Read Uncommitted (грязные чтения возможны), Read Committed (без dirty read, default PostgreSQL), Repeatable Read (без non-repeatable, default MySQL/InnoDB), Serializable (полная изоляция, максимальные блокировки). Компромисс: выше изоляция → больше блокировок → меньше параллельности. PostgreSQL: MVCC (Multiversion Concurrency Control) — читатели не блокируют писателей."
+  },
+  {
+    "id": "db_017",
+    "topic": "Deadlock в БД",
+    "category": "databases",
+    "minLevel": 3,
+    "question": "Что такое deadlock в базе данных? Как предотвратить и обнаружить?",
+    "answer": "Deadlock: транзакция A ждёт блокировку которую держит B, B ждёт блокировку которую держит A — взаимная блокировка. СУБД обнаруживает через граф ожидания (wait-for graph) и прерывает одну транзакцию (victim). Предотвращение: 1) Всегда захватывать блокировки в одном порядке. 2) Минимизировать время удержания блокировок. 3) Использовать SELECT FOR UPDATE NOWAIT (немедленная ошибка). 4) Row-level locking вместо table-level. Retry логика: при deadlock error — повторить транзакцию. PostgreSQL лог: deadlock found when waiting for ShareLock."
+  },
+  {
+    "id": "db_018",
+    "topic": "Репликация: master-slave",
+    "category": "databases",
+    "minLevel": 3,
+    "question": "Как работает репликация master-slave в PostgreSQL? Зачем нужна?",
+    "answer": "Репликация: данные копируются с primary (master) на один или несколько replica (slave). Streaming Replication (PostgreSQL): replica получает WAL (Write-Ahead Log) записи в реальном времени. Async (default): primary не ждёт подтверждения — возможна потеря данных при failover. Sync: primary ждёт хотя бы один replica — гарантия без потерь, но медленнее. Применение: Read Scaling (чтение с replica), Backup (снапшоты с replica не нагружают primary), High Availability (failover при сбое primary). Replication Lag: задержка между primary и replica — читая с replica можно получить устаревшие данные."
+  },
+  {
+    "id": "db_019",
+    "topic": "Шардирование (Sharding)",
+    "category": "databases",
+    "minLevel": 4,
+    "question": "Что такое шардирование? Стратегии шардирования и их trade-offs.",
+    "answer": "Sharding: горизонтальное разбиение данных по нескольким БД (shards). Каждый shard — независимая БД с подмножеством данных. Стратегии: Range sharding (по диапазону ключа, hotspot проблема), Hash sharding (равномерное распределение, нет range queries), Directory sharding (lookup таблица shard→keys, гибко но bottleneck). Проблемы: JOIN между shards невозможен; транзакции только внутри shard; resharding сложен (consistent hashing снижает количество перемещений). Когда нужен: размер данных не влезает на один сервер или запросы не масштабируются репликацией. Альтернативы: вертикальное масштабирование, партиционирование (в рамках одной БД)."
+  },
+  {
+    "id": "db_020",
+    "topic": "Cursor-based vs Offset Pagination",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Чем cursor-based пагинация лучше offset? Как реализовать?",
+    "answer": "OFFSET проблемы: SELECT * FROM posts OFFSET 10000 LIMIT 10 — сканирует 10010 строк, отбрасывает 10000. При вставке новых записей — дубли или пропуски страниц. Cursor-based: вместо OFFSET используем последнее значение предыдущей страницы. SELECT * FROM posts WHERE id > :last_id ORDER BY id LIMIT 10. O(log n) с индексом. Плюсы: стабильные результаты, производительность не зависит от позиции. Минусы: нельзя перейти на произвольную страницу, только вперёд/назад. Compound cursor: для сортировки по нескольким полям (created_at, id). Применение: бесконечный скролл, API с большими наборами данных."
+  },
+  {
+    "id": "db_021",
+    "topic": "UPSERT и ON CONFLICT",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Что такое UPSERT? Как реализовать в PostgreSQL?",
+    "answer": "UPSERT: INSERT + UPDATE если запись существует (INSERT OR UPDATE). PostgreSQL: INSERT INTO users(id, name, email) VALUES(1, 'Alice', 'a@b.com') ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, email=EXCLUDED.email. ON CONFLICT DO NOTHING: игнорировать конфликт. EXCLUDED: таблица значений которые пытались вставить. Идемпотентность: UPSERT идемпотентен — повторный вызов с теми же данными даёт тот же результат. Применение: синхронизация данных, обновление счётчиков (ON CONFLICT DO UPDATE SET count=users.count+1), ETL процессы. MySQL: INSERT ... ON DUPLICATE KEY UPDATE. SQLite: INSERT OR REPLACE."
+  },
+  {
+    "id": "db_022",
+    "topic": "Materialized Views",
+    "category": "databases",
+    "minLevel": 3,
+    "question": "Что такое Materialized View? Чем отличается от обычного View?",
+    "answer": "View: виртуальная таблица, запрос выполняется каждый раз при обращении. Materialized View: результат запроса физически сохранён на диске. Обновление: REFRESH MATERIALIZED VIEW — пересчитывает данные. Concurrent refresh: REFRESH MATERIALIZED VIEW CONCURRENTLY — не блокирует чтение (нужен unique index). Применение: сложные аналитические запросы которые дорого пересчитывать каждый раз (дашборды, агрегации). Trade-off: быстрое чтение ↔ данные могут быть устаревшими до следующего REFRESH. Автоматическое обновление: cron job или триггер. Индексы можно создавать на materialized view."
+  },
+  {
+    "id": "db_023",
+    "topic": "PostgreSQL JSONB",
+    "category": "databases",
+    "minLevel": 3,
+    "question": "Чем JSONB отличается от JSON в PostgreSQL? Индексирование JSONB.",
+    "answer": "JSON: хранит как текст, медленнее запросы. JSONB: бинарный формат, не сохраняет порядок ключей, убирает дубли ключей, быстрее запросы. Операторы: -> (достать объект), ->> (достать как текст), @> (содержит), ? (ключ существует). Индексы: GIN индекс для jsonb — поддерживает @>, ?, ?|, ?&. BTREE на конкретный путь: CREATE INDEX ON table ((data->>'email')). jsonb_path_query: XPath-подобные запросы для глубокой выборки. Когда JSONB в PostgreSQL vs MongoDB: если данные преимущественно реляционные с небольшой нереляционной частью — JSONB в PostgreSQL избавляет от второй СУБД."
+  },
+  {
+    "id": "db_024",
+    "topic": "Soft Delete паттерн",
+    "category": "databases",
+    "minLevel": 2,
+    "question": "Что такое soft delete? Преимущества, недостатки и реализация.",
+    "answer": "Soft delete: не удаляем строку физически, помечаем как удалённую через deleted_at timestamp или is_deleted boolean. Преимущества: сохранение истории, возможность восстановления, audit trail, FK целостность. Реализация: добавить deleted_at TIMESTAMPTZ nullable. Все запросы: WHERE deleted_at IS NULL. Restore: UPDATE SET deleted_at = NULL. ORM поддержка: Prisma через middleware, Sequelize через paranoid: true. Проблемы: индексы должны включать deleted_at (partial index: WHERE deleted_at IS NULL). Дублирование unique constraint: email уникален только для активных пользователей → partial unique index: CREATE UNIQUE INDEX ON users(email) WHERE deleted_at IS NULL. Периодическая архивация или hard delete старых записей."
+  }
+]

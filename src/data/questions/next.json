@@ -1,0 +1,106 @@
+[
+  {
+    "id": "next_001",
+    "topic": "App Router vs Pages Router",
+    "category": "next",
+    "minLevel": 2,
+    "question": "Чем App Router отличается от Pages Router в Next.js? Когда использовать App Router?",
+    "answer": "Pages Router (legacy): файлы в /pages, getServerSideProps/getStaticProps для data fetching, _app.tsx для layout. App Router (Next.js 13+): файлы в /app, Server Components по умолчанию, вложенные layouts, loading.tsx/error.tsx. App Router преимущества: Server Components (меньше JS на клиенте), Streaming SSR, параллельный data fetching, Suspense из коробки. Миграция: Pages и App Router можно использовать одновременно. Новые проекты: App Router. Когда Pages Router: legacy проекты, экосистема не поддерживает App Router."
+  },
+  {
+    "id": "next_002",
+    "topic": "Server Components vs Client Components",
+    "category": "next",
+    "minLevel": 2,
+    "question": "Что такое React Server Components в Next.js? Как решить когда компонент серверный?",
+    "answer": "Server Components: рендерятся только на сервере, не попадают в бандл, могут async/await напрямую, доступ к БД/файлам. НЕ могут: useState/useEffect, event handlers, browser APIs. Client Components: 'use client' директива вверху файла, интерактивность, браузерные API. Правило: компонент по умолчанию серверный. Добавить 'use client' если: useState/useEffect, onClick/onChange, window/document, сторонние библиотеки с browser API. Паттерн: серверный компонент фетчит данные → передаёт как props в клиентский для интерактивности. Boundaries: 'use client' превращает всё дерево потомков в клиентские."
+  },
+  {
+    "id": "next_003",
+    "topic": "Data Fetching в App Router",
+    "category": "next",
+    "minLevel": 3,
+    "question": "Как работает data fetching в Next.js App Router? Что такое Request Memoization?",
+    "answer": "В App Router async Server Components фетчат данные напрямую: async function Page() { const data = await fetch(url); }. fetch расширен Next.js: автоматическое кэширование. Опции: { cache: 'force-cache' } (default, ISR), { cache: 'no-store' } (SSR, каждый запрос), { next: { revalidate: 60 } } (ISR, раз в 60с). Request Memoization: одинаковые fetch запросы в одном render pass автоматически дедуплицируются. Параллельный fetching: const [data1, data2] = await Promise.all([fetch1(), fetch2()]). Server Actions: form actions и mutations на сервере, revalidatePath/revalidateTag для инвалидации кэша."
+  },
+  {
+    "id": "next_004",
+    "topic": "Next.js: Middleware и Authentication",
+    "category": "next",
+    "minLevel": 3,
+    "question": "Как работает Middleware в Next.js? Как реализовать защищённые роуты?",
+    "answer": "Middleware (middleware.ts в корне): выполняется на Edge Runtime перед каждым запросом. Может: redirect, rewrite, изменить headers. Паттерн для аутентификации: проверить JWT/session в middleware → redirect на /login если нет. config.matcher: ограничить middleware нужными path. NextAuth.js/Auth.js: популярное решение OAuth + credentials. withAuth middleware wrapper. Компоненты: SessionProvider (client), getServerSession() (server). Edge-совместимый: jose вместо jsonwebtoken для JWT на Edge. Важно: middleware не имеет доступа к Node.js APIs (fs, crypto)."
+  },
+  {
+    "id": "next_005",
+    "topic": "Next.js Performance: Image и Font оптимизация",
+    "category": "next",
+    "minLevel": 2,
+    "question": "Как next/image и next/font улучшают производительность? Что они делают под капотом?",
+    "answer": "next/image: автоматический resize под устройство (srcset), WebP/AVIF conversion, lazy loading, CLS prevention (резервирует место). Требует width/height или fill. Remote images: настроить domains в next.config.js. next/font: загружает Google Fonts локально (нет внешних запросов при рендере), font-display: optional по умолчанию (нет CLS), CSS variables для использования в Tailwind. Преимущества: шрифты не блокируют рендер, нет FOUT. Script: next/script с strategy (lazyOnload/afterInteractive/beforeInteractive). Bundle Analyzer: @next/bundle-analyzer для анализа размера бандла."
+  },
+  {
+    "id": "next_006",
+    "topic": "ISR: Incremental Static Regeneration",
+    "category": "next",
+    "minLevel": 3,
+    "question": "Как работает ISR в Next.js? Чем отличается от SSR и SSG?",
+    "answer": "SSG: страница генерируется при сборке, статический HTML. Быстро, но данные устаревают. SSR: страница генерируется при каждом запросе, свежие данные. Медленнее. ISR: страница генерируется при сборке + обновляется в фоне по taймеру. fetch({ next: { revalidate: 60 } }) → обновление раз в 60 секунд. On-demand ISR: revalidatePath('/products') или revalidateTag('products') после мутации — инвалидирует кэш немедленно. Stale-while-revalidate: пользователь получает stale страницу, в фоне генерируется новая. Применение: страницы продуктов, блог (не нужна real-time свежесть, но устаревание неприемлемо)."
+  },
+  {
+    "id": "next_007",
+    "topic": "Nested Layouts в App Router",
+    "category": "next",
+    "minLevel": 2,
+    "question": "Как работают вложенные layouts в Next.js App Router?",
+    "answer": "Layout файл (layout.tsx) применяется ко всем маршрутам в директории и сохраняется при навигации (не перемонтируется). Вложение: app/layout.tsx → app/dashboard/layout.tsx → app/dashboard/settings/page.tsx — три уровня layout. Параметры: layout получает children (текущая страница). Частичный рендеринг: при навигации между /dashboard/settings и /dashboard/profile — layout.tsx не перерендеривается. RootLayout: обязательный, содержит <html> и <body>. Route Groups: (group) — папка без влияния на URL, отдельный layout для группы маршрутов. Template: template.tsx — монтируется заново при каждой навигации (в отличие от layout)."
+  },
+  {
+    "id": "next_008",
+    "topic": "Error Handling в App Router",
+    "category": "next",
+    "minLevel": 2,
+    "question": "Как обрабатывать ошибки в Next.js App Router? Файлы error.tsx и not-found.tsx.",
+    "answer": "error.tsx: Error Boundary для маршрута. 'use client' обязателен. Props: error (Error объект), reset (функция retry). Изолирует ошибки — остальной UI продолжает работать. global-error.tsx: обёртывает root layout. not-found.tsx: вызывается через notFound() из next/navigation или при 404. loading.tsx: Suspense fallback — показывается пока страница загружается (Server Component async fetch). Иерархия: error.tsx ловит ошибки в том же сегменте и дочерних. Серверные ошибки: в production Next.js не показывает детали — только generic message. В development: показывает stack trace. try/catch в Server Component: возвращать fallback UI без error.tsx."
+  },
+  {
+    "id": "next_009",
+    "topic": "Server Actions",
+    "category": "next",
+    "minLevel": 3,
+    "question": "Что такое Server Actions в Next.js? Как использовать для мутаций?",
+    "answer": "Server Actions: async функции с 'use server' директивой, выполняются на сервере, вызываются с клиента. Форма: <form action={serverAction}>. Программно: await updateUser(data). Без отдельного API endpoint. Валидация: zod на сервере. Revalidation: revalidatePath('/users') или revalidateTag('users') после мутации → инвалидирует кэш. useFormState (React 19: useActionState): управление состоянием формы с Server Action. useFormStatus: isPending для loading state. Безопасность: Next.js автоматически добавляет CSRF защиту. Ограничения: не для long-running операций (таймаут). Когда НЕ использовать: complex business logic лучше в API routes. redirect() внутри Server Action перенаправляет пользователя."
+  },
+  {
+    "id": "next_010",
+    "topic": "Next.js Caching: 4 уровня",
+    "category": "next",
+    "minLevel": 3,
+    "question": "Сколько уровней кэширования в Next.js? Как ими управлять?",
+    "answer": "1) Request Memoization: одинаковые fetch() в одном render pass дедуплицируются — in-memory, только на сервере. 2) Data Cache: fetch результаты кэшируются на файловой системе между запросами. { cache: 'force-cache' } (default). Инвалидация: revalidatePath, revalidateTag, time-based. 3) Full Route Cache: HTML и RSC payload страниц кэшируется на сервере (static routes). 4) Router Cache (Client-side): браузер кэширует RSC payload для быстрой навигации. Очищается при navigate away или автоматически через 30s (dynamic) / 5min (static). Отключение: { cache: 'no-store' } или dynamic = 'force-dynamic' в route segment config. unstable_noStore(): отключить кэш для конкретного компонента."
+  },
+  {
+    "id": "next_011",
+    "topic": "Internationalization в Next.js",
+    "category": "next",
+    "minLevel": 2,
+    "question": "Как добавить i18n (интернационализацию) в Next.js App Router?",
+    "answer": "App Router: нет встроенного i18n (в отличие от Pages Router). Стандартный подход: [locale] папка в app/. middleware.ts: определяет locale из Accept-Language header, cookies, перенаправляет. next-intl: популярная библиотека. useTranslations('namespace') хук. getTranslations() для Server Components. Статическая генерация: generateStaticParams с locale параметром. Форматирование: Intl.NumberFormat, Intl.DateTimeFormat — нативно. SEO: <html lang={locale}>, alternate hreflang ссылки в metadata. Переключение языка: Link с новым locale параметром. RTL поддержка: dir='rtl' на <html>, Tailwind rtl: модификатор."
+  },
+  {
+    "id": "next_012",
+    "topic": "Next.js и Edge Runtime",
+    "category": "next",
+    "minLevel": 3,
+    "question": "Что такое Edge Runtime в Next.js? Отличия от Node.js Runtime.",
+    "answer": "Edge Runtime: V8-based, не полный Node.js. Быстрый cold start (< 1ms vs 100ms Node.js). Ближе к пользователю (CDN edge). Ограничения: нет fs, нет crypto полного, нет native addons, нет некоторых npm пакетов. Поддерживаемые API: fetch, Request/Response, URL, TextEncoder, Streams, Web Crypto API. Использование: middleware.ts всегда Edge. API routes: export const runtime = 'edge'. Когда Edge: JWT проверка, геолокация, A/B testing, redirect логика. Когда Node.js: работа с файлами, native modules, complex business logic. Vercel: Edge Functions деплоятся глобально. Cloudflare Workers: аналог."
+  },
+  {
+    "id": "next_013",
+    "topic": "Next.js Metadata API",
+    "category": "next",
+    "minLevel": 2,
+    "question": "Как управлять SEO метаданными в Next.js App Router?",
+    "answer": "Static metadata: export const metadata: Metadata = { title: 'My Page', description: '...' }. Dynamic: export async function generateMetadata({ params }) { const product = await getProduct(params.id); return { title: product.name }; }. Metadata объект: title (с template: '%s | Site Name'), description, openGraph, twitter, robots, canonical. Title Template: layout.tsx задаёт template, страницы задают только title. openGraph: og:image, og:title для соц. сетей. Twitter Cards: twitter: { card: 'summary_large_image' }. Vercel OG: @vercel/og — генерация og:image с JSX. robots.txt: app/robots.ts → export default function robots(): MetadataRoute.Robots. sitemap.xml: app/sitemap.ts."
+  }
+]

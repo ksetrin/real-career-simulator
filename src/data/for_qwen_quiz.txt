@@ -1,0 +1,69 @@
+//batch1
+Ты — Data Engineer создающий quiz-вопросы для подготовки к собеседованиям.
+
+Ниже список вопросов с ответами в формате JSON.
+По каждому вопросу создай quiz с 4 вариантами ответа.
+
+ПРАВИЛА:
+1. Сформулируй вопрос quiz кратко и ясно (можно взять часть оригинального вопроса).
+2. Ровно 4 варианта ответа: один правильный, три правдоподобных неправильных.
+3. Неправильные варианты должны быть реалистичными (не абсурдными).
+4. multiSelect: true — только если правильных ответов больше одного.
+5. Категория — строго из списка: "javascript", "typescript", "react", "react_native",
+   "css", "web_basics", "architecture", "performance", "testing", "system_design", "ai".
+
+ФОРМАТ ВЫВОДА — только чистый JSON массив без маркдаун-кавычек:
+[
+  {
+    "id": "уникальный ID в формате {prefix}_quiz_{число}",
+    "category": "категория",
+    "question": "Текст вопроса quiz",
+    "options": [
+      {"id": "o1", "text": "...", "isCorrect": true},
+      {"id": "o2", "text": "...", "isCorrect": false},
+      {"id": "o3", "text": "...", "isCorrect": false},
+      {"id": "o4", "text": "...", "isCorrect": false}
+    ],
+    "multiSelect": false
+  }
+]
+
+ИСХОДНЫЕ ВОПРОСЫ:
+[
+  {
+    "id": "js_001",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чём разница между var, let и const?",
+    "answer": "var имеет функциональную (или глобальную) область видимости, поднимается (hoisting) и инициализируется как undefined, может быть переобъявлен. let и const имеют блочную область видимости, попадают в Temporal Dead Zone до строки объявления и не могут быть переобъявлены. const запрещает повторное присваивание ссылки, но не делает содержимое объекта или массива иммутабельным."
+  },
+  {
+    "id": "js_002",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Какие типы данных существуют в JavaScript? Чем примитивы отличаются от объектов?",
+    "answer": "Примитивы (7 типов): string, number, bigint, boolean, undefined, null, symbol. Передаются по значению, иммутабельны. Объекты (Array, Function, Map, Set и др.) передаются по ссылке, мутабельны. При обращении к методу примитива происходит autoboxing — временная обёртка в объект: 'hello'.toUpperCase() создаёт объект String на время вызова."
+  },
+  {
+    "id": "js_003",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чём разница между undefined и null?",
+    "answer": "undefined — значение по умолчанию для необъявленных переменных, отсутствующих аргументов и несуществующих свойств. null — явное программистское значение 'пусто', намеренное отсутствие объекта. typeof undefined === 'undefined', typeof null === 'object' (исторический баг). При строгом сравнении null === undefined → false, при нестрогом null == undefined → true."
+  },
+  {
+    "id": "js_004",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "В чём разница между == и ===? Когда можно использовать нестрогое сравнение?",
+    "answer": "=== сравнивает значение и тип без преобразований. == применяет алгоритм Abstract Equality Comparison: если типы разные — выполняет приведение. Примеры: 0 == '' → true, null == undefined → true, false == '0' → true. Единственный практический случай для == — одновременная проверка на null и undefined: if (x == null). В остальных случаях используйте ===."
+  },
+  {
+    "id": "js_005",
+    "category": "javascript",
+    "minLevel": 1,
+    "question": "Что возвращает оператор typeof? Перечислите все возможные значения.",
+    "answer": "typeof возвращает строку: 'undefined', 'boolean', 'number', 'bigint', 'string', 'symbol', 'function', 'object'. Важные особенности: typeof null === 'object' (баг спецификации), typeof function(){} === 'function' (хотя функция — объект), typeof [] === 'object' (не 'array'). Для проверки массива используйте Array.isArray(), для null — строгое сравнение value === null."
+  }
+]
+

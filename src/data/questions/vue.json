@@ -1,0 +1,106 @@
+[
+  {
+    "id": "vue_001",
+    "topic": "Options API vs Composition API",
+    "category": "vue",
+    "minLevel": 1,
+    "question": "Чем Composition API отличается от Options API во Vue 3? Когда использовать каждый?",
+    "answer": "Options API: логика организована по типам (data, methods, computed, watch). Проблема: логика одной фичи размазана по разным опциям. Composition API (<script setup>): логика организована по функциональным единицам (composables). ref() и reactive() для реактивных данных, computed(), watch(). Преимущества Composition API: лучше code splitting по фичам, лучше TypeScript поддержка, composables (переиспользование логики). setup() заменяет beforeCreate/created хуки. Vue 3 поддерживает оба API. Recommendation: Composition API для новых проектов, Options API совместим и поддерживается."
+  },
+  {
+    "id": "vue_002",
+    "topic": "ref vs reactive в Vue 3",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "В чём разница между ref() и reactive() в Vue 3?",
+    "answer": "ref(): оборачивает значение в {value: ...}. Работает с примитивами и объектами. В template не нужен .value. Реактивность при переприсваивании (ref.value = newObject). reactive(): оборачивает объект через Proxy. Не работает с примитивами. Потеря реактивности при деструктуризации (const {count} = reactive({count: 0}) — count не реактивен). toRefs(): конвертирует reactive в объект из ref. Правило: ref() для примитивов и когда нужно переприсваивание; reactive() для сложных объектов без переприсваивания. Vue 3.2+: toValue() для работы с ref и значениями одновременно."
+  },
+  {
+    "id": "vue_003",
+    "topic": "computed vs watch vs watchEffect",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "Когда использовать computed, watch и watchEffect во Vue 3?",
+    "answer": "computed(): кэшированное производное значение, пересчитывается только при изменении зависимостей. Только для чтения (если не getter/setter). Использовать для derived state. watch(source, callback): явная зависимость, доступны old/new значения, lazy по умолчанию. Использовать для side effects при изменении данных (API call, localStorage). watchEffect(callback): запускается немедленно, автоматически отслеживает зависимости внутри. Нет доступа к old значениям. Использовать для immediate side effects. Порядок приоритета: computed > watchEffect > watch по семантике чистоты."
+  },
+  {
+    "id": "vue_004",
+    "topic": "Pinia vs Vuex",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "Чем Pinia отличается от Vuex? Почему Pinia стала стандартом для Vue 3?",
+    "answer": "Vuex: единый store с mutations (синхронные), actions (async), getters. Boilerplate: namespaced modules, mapGetters/mapActions. Pinia: несколько store-ов (по фиче), нет mutations — actions могут быть синхронными и async. Лучший TypeScript support (автоматический вывод типов). DevTools поддержка. defineStore с Options или Setup API. Меньше boilerplate. Pinia используется напрямую без mapGetters: const store = useStore(); store.count++. Pinia — официальный стейт-менеджер для Vue 3. Vuex 5 так и не вышел — Pinia его заменила."
+  },
+  {
+    "id": "vue_005",
+    "topic": "Nuxt 3: SSR и Data Fetching",
+    "category": "vue",
+    "minLevel": 3,
+    "question": "Как работает SSR в Nuxt 3? Чем useFetch отличается от useAsyncData?",
+    "answer": "Nuxt 3 использует Vue 3 + Nitro server. SSR: компоненты рендерятся на сервере, HTML отправляется клиенту, потом hydration. useFetch: shorthand для useAsyncData + $fetch. Автоматическое dedupe запросов. useAsyncData: более гибкий, key для кэша, transform, pick для фильтрации. $fetch: аналог fetch но с Nuxt server middleware. Server routes: server/api/*.ts — backend endpoints без отдельного сервера. Composables: auto-import из composables/. Modules: @nuxtjs/tailwindcss, @nuxt/image. Universal rendering: SSR по умолчанию, ClientOnly компонент для browser-only кода."
+  },
+  {
+    "id": "vue_006",
+    "topic": "Vue lifecycle hooks",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "Каков жизненный цикл компонента во Vue 3? Как hooks в Composition API соответствуют Options API?",
+    "answer": "Порядок: setup() → onBeforeMount → onMounted → (updates: onBeforeUpdate → onUpdated) → onBeforeUnmount → onUnmounted. Соответствие: created → setup(), mounted → onMounted, updated → onUpdated, destroyed → onUnmounted. onMounted: DOM доступен — запросы данных, инициализация сторонних библиотек. onUnmounted: cleanup — removeEventListener, clearInterval, unsubscribe. onBeforeUpdate/onUpdated: редко используются. <KeepAlive>: onActivated/onDeactivated для кэшированных компонентов. SSR: только setup(), onServerPrefetch() — остальные не вызываются на сервере."
+  },
+  {
+    "id": "vue_007",
+    "topic": "Vue директивы и слоты",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "Что такое слоты (slots) в Vue? Чем scoped slots отличаются от обычных?",
+    "answer": "Slot: точка вставки контента из родителя в шаблон дочернего компонента. <slot /> — unnamed slot. <slot name='header' /> — named slot. Использование: <template #header>. Scoped slots: дочерний компонент передаёт данные родителю через slot. <slot :item='item' /> → <template #default='{ item }'>. Применение: renderless компоненты (логика без шаблона), Table с кастомными ячейками, List с кастомным renderItem. Отличие от React children: Vue slots ленивые (рендерятся дочерним компонентом). Provide/Inject: альтернатива prop drilling для глубокого дерева."
+  },
+  {
+    "id": "vue_008",
+    "topic": "v-model: кастомизация в Vue 3",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "Как кастомизировать v-model в Vue 3? Как реализовать v-model для компонента?",
+    "answer": "v-model в Vue 3 — сокращение для :modelValue + @update:modelValue. В компоненте: defineProps(['modelValue']) + emit('update:modelValue', newVal). Множественные v-model: v-model:title='title' + v-model:content='content' → defineProps(['title', 'content']). Модификаторы: v-model.lazy → defineProps(['modelValueModifiers']). defineModel() (Vue 3.4+): const model = defineModel() — автоматически создаёт prop и emit. const [firstName, firstNameModifiers] = defineModel('firstName'). Применение: кастомные инпуты, date pickers, слайдеры. Отличие от Vue 2: было :value + @input, сейчас :modelValue + @update:modelValue."
+  },
+  {
+    "id": "vue_009",
+    "topic": "Teleport компонент",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "Что такое Teleport в Vue 3? Когда используется?",
+    "answer": "Teleport: рендерит содержимое в другой DOM узел вне иерархии компонента. <Teleport to='body'><Modal /></Teleport> — Modal рендерится в body, а не внутри текущего компонента. Зачем: модальные окна, тултипы, уведомления — нужны вне overflow:hidden или z-index контекста родителя. :disabled='true': отключить teleport (условно). Несколько Teleport в одно место: порядок добавления в DOM. Vue реактивность сохраняется: компонент в теле body всё ещё видит provide из родительского дерева. Аналог React Portal. Использование в SSR: to='body' — клиентский рендеринг (нет body на сервере)."
+  },
+  {
+    "id": "vue_010",
+    "topic": "defineProps, defineEmits, defineExpose",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "Что такое defineProps, defineEmits и defineExpose в Vue 3 Composition API?",
+    "answer": "defineProps: объявляет принимаемые props. const props = defineProps<{ title: string; count?: number }>() — TypeScript синтаксис. withDefaults(defineProps<...>(), { count: 0 }) — значения по умолчанию. defineEmits: объявляет события. const emit = defineEmits<{ change: [value: string]; submit: [] }>(). emit('change', newValue). defineExpose: открывает методы/свойства для родителя через ref. defineExpose({ focus, reset }). Родитель: childRef.value.focus(). По умолчанию: script setup компоненты закрыты (не expose ничего). defineModel (Vue 3.4+): сокращение для prop + emit пары. Все эти макросы — компилируются, не импортируются."
+  },
+  {
+    "id": "vue_011",
+    "topic": "Vue Router: Navigation Guards",
+    "category": "vue",
+    "minLevel": 3,
+    "question": "Как работают Navigation Guards во Vue Router? Типы и порядок выполнения.",
+    "answer": "Global guards: router.beforeEach(to, from, next) — перед каждым переходом. router.afterEach — после. Per-route: beforeEnter в route config. Component guards: onBeforeRouteLeave, onBeforeRouteUpdate. Порядок: beforeEach → beforeEnter → component.beforeRouteEnter → afterEach. next(): next() — продолжить. next(false) — отменить. next('/login') — редирект. Async guards: можно использовать async/await. Применение: проверка аутентификации, подтверждение ухода с формы, загрузка данных. Lazy loading routes: component: () => import('./views/Home.vue') — code splitting по маршруту. Meta поля: route.meta.requiresAuth — удобно для условной логики в guards."
+  },
+  {
+    "id": "vue_012",
+    "topic": "Performance: v-memo и shallowRef",
+    "category": "vue",
+    "minLevel": 3,
+    "question": "Как оптимизировать производительность во Vue 3? v-memo и shallowRef.",
+    "answer": "v-memo: мемоизация части шаблона. v-memo='[item.id, item.selected]' — перерендер только при изменении зависимостей. Полезно для больших списков со стабильными элементами. v-once: рендерить один раз (статический контент). shallowRef vs ref: shallowRef отслеживает только .value (не вложенные), shallowReactive — первый уровень. Подходит для больших объектов которые меняются целиком. v-for + :key: стабильные ключи для эффективного патчинга. React.memo аналог: функциональные компоненты через defineComponent + shouldUpdate. watchEffect vs computed: computed кэшируется — предпочтительнее для тяжёлых вычислений. Vue DevTools: Performance вкладка показывает время рендера компонентов."
+  },
+  {
+    "id": "vue_013",
+    "topic": "Composition API: Composables",
+    "category": "vue",
+    "minLevel": 2,
+    "question": "Что такое composables во Vue 3? Как создать и когда использовать?",
+    "answer": "Composable: функция использующая Composition API для инкапсуляции и переиспользования логики с состоянием. Соглашение: имя начинается с use (useFetch, useMousePosition). export function useCounter(initial = 0) { const count = ref(initial); const increment = () => count.value++; return { count, increment }; }. В компоненте: const { count, increment } = useCounter(10). Каждый вызов — изолированное состояние (в отличие от Vuex). Async composable: можно использовать await внутри (в отличие от React hooks). Аналог React Custom Hooks. Тестирование: composable тестируется отдельно от компонента через @vue/test-utils. Отличие от mixins: нет конфликтов имён, явный источник данных, TypeScript поддержка."
+  }
+]

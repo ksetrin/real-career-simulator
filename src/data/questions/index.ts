@@ -12,6 +12,13 @@ import testQuestions from './testing.json';
 import softQuestions from './soft_skills.json';
 import sdQuestions from './system_design.json';
 import aiQuestions from './ai.json';
+import nodeQuestions from './node.json';
+import dbQuestions from './databases.json';
+import algoQuestions from './algorithms.json';
+import opsQuestions from './devops.json';
+import vueQuestions from './vue.json';
+import nextQuestions from './next.json';
+import secQuestions from './security.json';
 
 const allQuestions: Question[] = [
   ...(jsQuestions as Question[]),
@@ -26,6 +33,13 @@ const allQuestions: Question[] = [
   ...(softQuestions as Question[]),
   ...(sdQuestions as Question[]),
   ...(aiQuestions as Question[]),
+  ...(nodeQuestions as Question[]),
+  ...(dbQuestions as Question[]),
+  ...(algoQuestions as Question[]),
+  ...(opsQuestions as Question[]),
+  ...(vueQuestions as Question[]),
+  ...(nextQuestions as Question[]),
+  ...(secQuestions as Question[]),
 ];
 
 export default allQuestions;

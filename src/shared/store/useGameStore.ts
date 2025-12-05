@@ -274,7 +274,13 @@ const getInitialStateFromOldKeys = (): GameStoreState => {
 
 export const useGameStore = create<GameStore>()(
   persist(
-    (set, get) => {
+    (
+      set: (
+        partial: GameStore | Partial<GameStore> | ((state: GameStore) => GameStore | Partial<GameStore>),
+        replace?: false
+      ) => void,
+      get: () => GameStore
+    ) => {
       const initialState = getInitialStateFromOldKeys();
 
       const actions: GameStoreActions = {
@@ -559,7 +565,7 @@ export const useGameStore = create<GameStore>()(
             focusHistory: newFocusHistory,
             userAnswer: '',
             evaluation: null,
-            currentIdx: (state.currentIdx + 1) % available.length
+            currentIdx: available.length > 0 ? (state.currentIdx + 1) % available.length : 0
           };
         }),
 
@@ -753,6 +759,37 @@ export const useGameStore = create<GameStore>()(
           }
         }
         return serializedState;
+      },
+      merge: (persistedState: any, currentState: any) => {
+        if (!persistedState) return currentState;
+        const merged = { ...currentState, ...persistedState };
+        
+        // Ensure actions and functions are never overwritten by persisted state
+        merged.actions = currentState.actions;
+        for (const [key, val] of Object.entries(currentState)) {
+          if (typeof val === 'function') {
+            merged[key] = val;
+          }
+        }
+
+        // Sanitize numbers to prevent NaNs or invalid values
+        if (typeof merged.level !== 'number' || isNaN(merged.level) || merged.level < 1) {
+          merged.level = 1;
+        }
+        if (typeof merged.currentIdx !== 'number' || isNaN(merged.currentIdx) || merged.currentIdx < 0) {
+          merged.currentIdx = 0;
+        }
+        if (typeof merged.exp !== 'number' || isNaN(merged.exp) || merged.exp < 0) {
+          merged.exp = 0;
+        }
+        if (typeof merged.crystals !== 'number' || isNaN(merged.crystals) || merged.crystals < 0) {
+          merged.crystals = 0;
+        }
+        if (typeof merged.raidTickets !== 'number' || isNaN(merged.raidTickets) || merged.raidTickets < 0) {
+          merged.raidTickets = 0;
+        }
+
+        return merged;
       }
     }
   )
@@ -760,12 +797,17 @@ export const useGameStore = create<GameStore>()(
 
 // --- Derived State Selectors ---
 export const selectAvailableQuestions = (state: GameStoreState) => {
-  return allQuestions.filter(q => q.minLevel <= state.level);
+  const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
+  return allQuestions.filter(q => q.minLevel <= lvl);
 };
 
 export const selectCurrentQuestion = (state: GameStoreState) => {
   const available = selectAvailableQuestions(state);
-  return available[state.currentIdx] || available[0];
+  if (available.length === 0) {
+    return allQuestions[0];
+  }
+  const idx = typeof state.currentIdx === 'number' && !isNaN(state.currentIdx) && state.currentIdx >= 0 ? state.currentIdx : 0;
+  return available[idx % available.length] || available[0] || allQuestions[0];
 };
 
 export const selectCurrentFocus = (state: GameStoreState) => {

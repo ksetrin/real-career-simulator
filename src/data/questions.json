@@ -768,6 +768,36 @@
     "question": "Что такое greedy подход? Когда применяется и когда не работает?"
   },
   {
+    "id": "sd_012",
+    "category": "algorithms",
+    "topic": "Алгоритм преобразования плоского массива в дерево",
+    "question": "У вас есть плоский массив объектов папок с полями `id`, `parentId` и `children` (изначально пустым или null). Вам нужно преобразовать этот массив в древовидную структуру, где у каждого узла есть вложенный массив `children`, содержащий его прямых потомков. Как это сделать эффективно?"
+  },
+  {
+    "id": "sd_016",
+    "category": "algorithms",
+    "topic": "Tree Traversal: Recursive Flattening",
+    "question": "Дано дерево объектов (или вложенных структур). Необходимо обойти его и собрать все примитивные значения в плоский массив. Как реализовать обход?"
+  },
+  {
+    "id": "sd_022",
+    "category": "algorithms",
+    "topic": "Hash Table vs Map",
+    "question": "Чем хэш-таблица (hash table) отличается от карты (map)?"
+  },
+  {
+    "id": "sd_033",
+    "category": "algorithms",
+    "topic": "Anagram Grouping Algorithm",
+    "question": "Как эффективно сгруппировать анаграммы в массиве строк? Опишите алгоритм."
+  },
+  {
+    "id": "sd_035",
+    "category": "algorithms",
+    "topic": "Big O Notation",
+    "question": "Что такое нотация Big O? Какую сложность алгоритма можно считать хорошей?"
+  },
+  {
     "id": "arch_001",
     "category": "architecture",
     "topic": "SOLID принципы",
@@ -1132,6 +1162,42 @@
     "category": "architecture",
     "topic": "Micro-frontends Architecture",
     "question": "Что такое микрофронтенды? Какие преимущества и недостатки этого подхода? Как решаются проблемы изоляции стилей и совместного состояния?"
+  },
+  {
+    "id": "sd_002",
+    "category": "architecture",
+    "topic": "System Design: чат/мессенджер",
+    "question": "Спроектируйте мобильный чат/мессенджер (аналог Telegram). Ключевые архитектурные решения."
+  },
+  {
+    "id": "sd_005",
+    "category": "architecture",
+    "topic": "System Design: offline-first мобильное приложение",
+    "question": "Как спроектировать offline-first мобильное приложение? Архитектура синхронизации."
+  },
+  {
+    "id": "sd_017",
+    "category": "architecture",
+    "topic": "Dependency Inversion Principle (DIP)",
+    "question": "Что такое принцип инверсии зависимостей (Dependency Inversion Principle) и как он применяется в разработке?"
+  },
+  {
+    "id": "sd_036",
+    "category": "architecture",
+    "topic": "Microfrontend Architecture Challenges",
+    "question": "Какие архитектурные проблемы возникают при использовании микрофронтендов? Как решается проблема независимых релизов?"
+  },
+  {
+    "id": "sd_037",
+    "category": "architecture",
+    "topic": "Essence of Good Architecture",
+    "question": "В чем суть хорошей архитектуры в разработке ПО? Чего пытаются достичь методологии и паттерны?"
+  },
+  {
+    "id": "sd_046",
+    "category": "architecture",
+    "topic": "Distributed Architecture Basics",
+    "question": "Что такое распределенная архитектура? Как решить проблему синхронизации данных в разных дата-центрах?"
   },
   {
     "id": "css_001",
@@ -1536,6 +1602,36 @@
     "question": "Что такое soft delete? Преимущества, недостатки и реализация."
   },
   {
+    "id": "sd_009",
+    "category": "databases",
+    "topic": "Сравнение реляционных и NoSQL баз данных",
+    "question": "Сравните PostgreSQL и MongoDB. В каких сценариях вы выберете одну над другой? Когда стоит рассмотреть Redis или другие решения?"
+  },
+  {
+    "id": "sd_010",
+    "category": "databases",
+    "topic": "Проектирование схемы БД для иерархических данных",
+    "question": "Проектируйте схему базы данных для хранения структуры файловой системы, где папки могут содержать файлы и другие папки (рекурсивная иерархия). Как хранить иерархию? Как реализовать 'Избранное', которое индивидуально для каждого пользователя? Что такое расширение Ltree в PostgreSQL?"
+  },
+  {
+    "id": "sd_015",
+    "category": "databases",
+    "topic": "Data Transformation: Filter, Aggregate, Sort, Slice",
+    "question": "Дан массив объектов с полями `customerID`, `status`, `amount`. Необходимо вернуть массив `customerID` тех клиентов, у которых статус `completed`. Результаты должны быть отсортированы по убыванию суммы всех заказов (агрегация по `customerID`) и обрезаны до первых N элементов."
+  },
+  {
+    "id": "sd_018",
+    "category": "databases",
+    "topic": "Architecture: Dynamic Form Generator from JSON/XML",
+    "question": "Как спроектировать архитектуру на фронтенде для системы, которая генерирует множество (N) разных форм на основе данных, приходящих с бэкенда (например, JSON/XML)?"
+  },
+  {
+    "id": "sd_034",
+    "category": "databases",
+    "topic": "Two Sum Problem",
+    "question": "Решите задачу: найти в массиве чисел пару элементов, сумма которых равна заданному целевому числу (target). Верните индексы или сами числа. Как оптимизировать решение?"
+  },
+  {
     "id": "ops_001",
     "category": "devops",
     "topic": "Docker: основные концепции",
@@ -1630,6 +1726,18 @@
     "category": "devops",
     "topic": "SLA, SLO, SLI",
     "question": "Что такое SLA, SLO, SLI? Как связаны с Error Budget?"
+  },
+  {
+    "id": "sd_013",
+    "category": "devops",
+    "topic": "CI/CD Pipeline for Frontend",
+    "question": "Какой у вас опыт работы с процессами доставки продукта (Delivery), в частности с настройкой CI/CD пайплайнов для фронтенд-проектов? Что именно вы настраивали?"
+  },
+  {
+    "id": "sd_039",
+    "category": "devops",
+    "topic": "Sprint Delivery and Release Process",
+    "question": "Как организован процесс релизов фронтенд-приложений? Как часто происходит выгрузка в продакшн?"
   },
   {
     "id": "js_001",
@@ -2308,6 +2416,30 @@
     "category": "javascript",
     "topic": "Event Loop",
     "question": "Как работает Event Loop в JavaScript? Опишите порядок выполнения задач."
+  },
+  {
+    "id": "sd_024",
+    "category": "javascript",
+    "topic": "Object-Oriented Programming (OOP)",
+    "question": "Что такое ООП? Какие у него плюсы и минусы?"
+  },
+  {
+    "id": "sd_025",
+    "category": "javascript",
+    "topic": "Polymorphism Example",
+    "question": "Приведите пример полиморфизма."
+  },
+  {
+    "id": "sd_029",
+    "category": "javascript",
+    "topic": "Event Loop Code Execution Order",
+    "question": "Напишите порядок вывода в консоль для следующего кода: console.log(1); setTimeout(() => console.log(2), 0); Promise.resolve().then(() => console.log(3)); console.log(4);"
+  },
+  {
+    "id": "sd_045",
+    "category": "javascript",
+    "topic": "OOP Principles",
+    "question": "Какие основные принципы ООП? Что такое инкапсуляция и абстракция?"
   },
   {
     "id": "next_001",
@@ -4110,16 +4242,22 @@
     "question": "Что для тебя важно в новом месте работы?"
   },
   {
+    "id": "sd_019",
+    "category": "soft_skills",
+    "topic": "Problem Solving Strategy: Stuck on Task",
+    "question": "Что вы делаете, если застряли на технической задаче и не знаете, как её решить?"
+  },
+  {
+    "id": "sd_020",
+    "category": "soft_skills",
+    "topic": "Legacy Code Refactoring Strategy",
+    "question": "Вам нужно доработать функционал в старом модуле без тестов и рефакторинга. Ваши действия?"
+  },
+  {
     "id": "sd_001",
     "category": "system_design",
     "topic": "System Design фреймворк RADIO",
     "question": "Как структурировать ответ на System Design задачу? Опишите фреймворк."
-  },
-  {
-    "id": "sd_002",
-    "category": "system_design",
-    "topic": "System Design: чат/мессенджер",
-    "question": "Спроектируйте мобильный чат/мессенджер (аналог Telegram). Ключевые архитектурные решения."
   },
   {
     "id": "sd_003",
@@ -4132,12 +4270,6 @@
     "category": "system_design",
     "topic": "System Design: поиск с автодополнением",
     "question": "Спроектируйте поиск с автодополнением (как в Google или поиск товаров)."
-  },
-  {
-    "id": "sd_005",
-    "category": "system_design",
-    "topic": "System Design: offline-first мобильное приложение",
-    "question": "Как спроектировать offline-first мобильное приложение? Архитектура синхронизации."
   },
   {
     "id": "sd_006",
@@ -4158,34 +4290,10 @@
     "question": "Спроектируйте совместный редактор с realtime синхронизацией (Notion-like)."
   },
   {
-    "id": "sd_009",
-    "category": "system_design",
-    "topic": "Сравнение реляционных и NoSQL баз данных",
-    "question": "Сравните PostgreSQL и MongoDB. В каких сценариях вы выберете одну над другой? Когда стоит рассмотреть Redis или другие решения?"
-  },
-  {
-    "id": "sd_010",
-    "category": "system_design",
-    "topic": "Проектирование схемы БД для иерархических данных",
-    "question": "Проектируйте схему базы данных для хранения структуры файловой системы, где папки могут содержать файлы и другие папки (рекурсивная иерархия). Как хранить иерархию? Как реализовать 'Избранное', которое индивидуально для каждого пользователя? Что такое расширение Ltree в PostgreSQL?"
-  },
-  {
     "id": "sd_011",
     "category": "system_design",
     "topic": "Схема базы данных для системы прав доступа",
     "question": "Как вы реализуете систему прав доступа для файлов и папок? (Собеседующий упомянул, что права работают одинаково для обоих типов)."
-  },
-  {
-    "id": "sd_012",
-    "category": "system_design",
-    "topic": "Алгоритм преобразования плоского массива в дерево",
-    "question": "У вас есть плоский массив объектов папок с полями `id`, `parentId` и `children` (изначально пустым или null). Вам нужно преобразовать этот массив в древовидную структуру, где у каждого узла есть вложенный массив `children`, содержащий его прямых потомков. Как это сделать эффективно?"
-  },
-  {
-    "id": "sd_013",
-    "category": "system_design",
-    "topic": "CI/CD Pipeline for Frontend",
-    "question": "Какой у вас опыт работы с процессами доставки продукта (Delivery), в частности с настройкой CI/CD пайплайнов для фронтенд-проектов? Что именно вы настраивали?"
   },
   {
     "id": "sd_014",
@@ -4194,70 +4302,16 @@
     "question": "Как эффективно удалить дубликаты из массива объектов по ключу ID? Сравните Map и Set."
   },
   {
-    "id": "sd_015",
-    "category": "system_design",
-    "topic": "Data Transformation: Filter, Aggregate, Sort, Slice",
-    "question": "Дан массив объектов с полями `customerID`, `status`, `amount`. Необходимо вернуть массив `customerID` тех клиентов, у которых статус `completed`. Результаты должны быть отсортированы по убыванию суммы всех заказов (агрегация по `customerID`) и обрезаны до первых N элементов."
-  },
-  {
-    "id": "sd_016",
-    "category": "system_design",
-    "topic": "Tree Traversal: Recursive Flattening",
-    "question": "Дано дерево объектов (или вложенных структур). Необходимо обойти его и собрать все примитивные значения в плоский массив. Как реализовать обход?"
-  },
-  {
-    "id": "sd_017",
-    "category": "system_design",
-    "topic": "Dependency Inversion Principle (DIP)",
-    "question": "Что такое принцип инверсии зависимостей (Dependency Inversion Principle) и как он применяется в разработке?"
-  },
-  {
-    "id": "sd_018",
-    "category": "system_design",
-    "topic": "Architecture: Dynamic Form Generator from JSON/XML",
-    "question": "Как спроектировать архитектуру на фронтенде для системы, которая генерирует множество (N) разных форм на основе данных, приходящих с бэкенда (например, JSON/XML)?"
-  },
-  {
-    "id": "sd_019",
-    "category": "system_design",
-    "topic": "Problem Solving Strategy: Stuck on Task",
-    "question": "Что вы делаете, если застряли на технической задаче и не знаете, как её решить?"
-  },
-  {
-    "id": "sd_020",
-    "category": "system_design",
-    "topic": "Legacy Code Refactoring Strategy",
-    "question": "Вам нужно доработать функционал в старом модуле без тестов и рефакторинга. Ваши действия?"
-  },
-  {
     "id": "sd_021",
     "category": "system_design",
     "topic": "Data Structures Overview",
     "question": "Какие структуры данных вы знаете? Какие особенности можно выделить?"
   },
   {
-    "id": "sd_022",
-    "category": "system_design",
-    "topic": "Hash Table vs Map",
-    "question": "Чем хэш-таблица (hash table) отличается от карты (map)?"
-  },
-  {
     "id": "sd_023",
     "category": "system_design",
     "topic": "Functional Programming (FP)",
     "question": "Что такое функциональное программирование (ФП)? Какие у него плюсы и минусы?"
-  },
-  {
-    "id": "sd_024",
-    "category": "system_design",
-    "topic": "Object-Oriented Programming (OOP)",
-    "question": "Что такое ООП? Какие у него плюсы и минусы?"
-  },
-  {
-    "id": "sd_025",
-    "category": "system_design",
-    "topic": "Polymorphism Example",
-    "question": "Приведите пример полиморфизма."
   },
   {
     "id": "sd_026",
@@ -4278,12 +4332,6 @@
     "question": "Как отобразить таблицу из огромного CSV-файла (2 ГБ) в браузере без получения ошибки Out of Memory? Какие структуры данных и алгоритмы использовать?"
   },
   {
-    "id": "sd_029",
-    "category": "system_design",
-    "topic": "Event Loop Code Execution Order",
-    "question": "Напишите порядок вывода в консоль для следующего кода: console.log(1); setTimeout(() => console.log(2), 0); Promise.resolve().then(() => console.log(3)); console.log(4);"
-  },
-  {
     "id": "sd_030",
     "category": "system_design",
     "topic": "Max Profit Stock Trading Algorithm",
@@ -4302,46 +4350,10 @@
     "question": "Что такое чистая функция? Какие требования она должна удовлетворять?"
   },
   {
-    "id": "sd_033",
-    "category": "system_design",
-    "topic": "Anagram Grouping Algorithm",
-    "question": "Как эффективно сгруппировать анаграммы в массиве строк? Опишите алгоритм."
-  },
-  {
-    "id": "sd_034",
-    "category": "system_design",
-    "topic": "Two Sum Problem",
-    "question": "Решите задачу: найти в массиве чисел пару элементов, сумма которых равна заданному целевому числу (target). Верните индексы или сами числа. Как оптимизировать решение?"
-  },
-  {
-    "id": "sd_035",
-    "category": "system_design",
-    "topic": "Big O Notation",
-    "question": "Что такое нотация Big O? Какую сложность алгоритма можно считать хорошей?"
-  },
-  {
-    "id": "sd_036",
-    "category": "system_design",
-    "topic": "Microfrontend Architecture Challenges",
-    "question": "Какие архитектурные проблемы возникают при использовании микрофронтендов? Как решается проблема независимых релизов?"
-  },
-  {
-    "id": "sd_037",
-    "category": "system_design",
-    "topic": "Essence of Good Architecture",
-    "question": "В чем суть хорошей архитектуры в разработке ПО? Чего пытаются достичь методологии и паттерны?"
-  },
-  {
     "id": "sd_038",
     "category": "system_design",
     "topic": "Sprint Planning and Bug Management",
     "question": "Как у вас был выстроен процесс оценки задач и наполнения спринтов? Как обрабатывались баги, которые возникали во время тестирования в текущем спринте?"
-  },
-  {
-    "id": "sd_039",
-    "category": "system_design",
-    "topic": "Sprint Delivery and Release Process",
-    "question": "Как организован процесс релизов фронтенд-приложений? Как часто происходит выгрузка в продакшн?"
   },
   {
     "id": "sd_040",
@@ -4372,18 +4384,6 @@
     "category": "system_design",
     "topic": "Hashing and Hash Sum",
     "question": "Что такое хеширование? Что такое хэш-сумма? Как она работает?"
-  },
-  {
-    "id": "sd_045",
-    "category": "system_design",
-    "topic": "OOP Principles",
-    "question": "Какие основные принципы ООП? Что такое инкапсуляция и абстракция?"
-  },
-  {
-    "id": "sd_046",
-    "category": "system_design",
-    "topic": "Distributed Architecture Basics",
-    "question": "Что такое распределенная архитектура? Как решить проблему синхронизации данных в разных дата-центрах?"
   },
   {
     "id": "sd_047",

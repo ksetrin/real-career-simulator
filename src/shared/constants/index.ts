@@ -17,18 +17,46 @@ export const DEFAULT_SKILLS: Skills = {
 
 export const CATEGORY_LABELS: Record<string, string> = {
   javascript: 'JavaScript',
+  typescript: 'TypeScript',
   react: 'React Core',
   react_native: 'React Native',
-  architecture: 'Architecture',
-  web_basics: 'Web Basics'
+  css: 'CSS & Styling',
+  web_basics: 'Web Basics',
+  architecture: 'Software Architecture',
+  performance: 'Performance Tuning',
+  testing: 'Testing & QA',
+  soft_skills: 'Soft Skills',
+  system_design: 'System Design',
+  ai: 'AI & LLMs',
+  node: 'Node.js & Backend',
+  databases: 'Databases & SQL',
+  algorithms: 'Algorithms & DS',
+  devops: 'DevOps & CI/CD',
+  vue: 'Vue.js',
+  next: 'Next.js & SSR',
+  security: 'Web Security'
 };
 
 export const CATEGORY_GRADIENTS: Record<string, string> = {
   javascript: 'from-yellow-400 to-yellow-600',
+  typescript: 'from-blue-400 to-blue-600',
   react: 'from-cyan-400 to-cyan-600',
-  react_native: 'from-blue-500 to-blue-700',
+  react_native: 'from-indigo-400 to-indigo-600',
+  css: 'from-pink-400 to-pink-600',
+  web_basics: 'from-emerald-400 to-emerald-600',
   architecture: 'from-purple-500 to-purple-700',
-  web_basics: 'from-emerald-400 to-emerald-600'
+  performance: 'from-amber-500 to-amber-700',
+  testing: 'from-rose-500 to-rose-700',
+  soft_skills: 'from-teal-400 to-teal-600',
+  system_design: 'from-violet-500 to-violet-700',
+  ai: 'from-fuchsia-500 to-fuchsia-700',
+  node: 'from-green-500 to-green-700',
+  databases: 'from-cyan-500 to-cyan-700',
+  algorithms: 'from-red-500 to-red-700',
+  devops: 'from-slate-500 to-slate-700',
+  vue: 'from-emerald-500 to-emerald-700',
+  next: 'from-neutral-700 to-neutral-900',
+  security: 'from-orange-500 to-orange-700'
 };
 
 export const COMPANIES: Company[] = [

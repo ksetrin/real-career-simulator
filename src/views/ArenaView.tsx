@@ -19,9 +19,14 @@ export const ArenaView = () => {
   const isAnalyzing = useGameStore(state => state.isAnalyzing);
   const evaluation = useGameStore(state => state.evaluation);
   const oracleError = useGameStore(state => state.error);
-  const expInfo = useGameStore(selectExpInfo);
+  const inventory = useGameStore(state => state.inventory);
+  const offers = useGameStore(state => state.offers);
+  const currentIdx = useGameStore(state => state.currentIdx);
+  const level = useGameStore(state => state.level);
   const techDebt = useGameStore(selectTechDebt);
   const clearedQuestions = useGameStore(state => state.clearedQuestions);
+
+  const expInfo = selectExpInfo({ evaluation, inventory, offers, currentIdx, level } as any);
 
   // Store Actions
   const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);

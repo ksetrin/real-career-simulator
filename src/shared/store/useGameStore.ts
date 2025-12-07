@@ -462,8 +462,7 @@ export const useGameStore = create<GameStore>()(
 
         handleEvaluate: async () => {
           const state = get();
-          const available = selectAvailableQuestions(state);
-          const currentQuestion = available[state.currentIdx];
+          const currentQuestion = selectCurrentQuestion(state);
           const currentFocus = selectCurrentFocus(state);
           if (!state.userAnswer.trim() || currentFocus === 0) return;
           
@@ -494,7 +493,7 @@ export const useGameStore = create<GameStore>()(
         handleClaim: () => set((state) => {
           const expInfo = selectExpInfo(state);
           const available = selectAvailableQuestions(state);
-          const curQ = available[state.currentIdx];
+          const curQ = selectCurrentQuestion(state);
           if (!expInfo || !curQ || !state.evaluation) return {};
           
           const { finalExp } = expInfo;
@@ -835,8 +834,7 @@ export const selectExpInfo = (state: GameStoreState) => {
   if (!state.evaluation) return null;
   const baseExp = Math.round(state.evaluation.score / 5);
   let multiplier = 1;
-  const available = selectAvailableQuestions(state);
-  const curQ = available[state.currentIdx];
+  const curQ = selectCurrentQuestion(state);
   if (!curQ) return { baseExp, multiplier, finalExp: baseExp };
 
   state.inventory.forEach(artId => {

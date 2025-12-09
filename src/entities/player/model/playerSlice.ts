@@ -1,21 +1,30 @@
 import type { StateCreator } from 'zustand';
-import type { Question, Evaluation, Skills } from '../../../shared/types';
+import type { Question, Evaluation, Skills, ArchiveEntry } from '../../../shared/types';
 import { DEFAULT_SKILLS, ARTIFACTS, COMPANIES } from '../../../shared/constants';
-import {
-  SCORE_PERFECT_THRESHOLD,
-  SCORE_ACCEPTABLE_THRESHOLD,
-  CRYSTAL_REWARD_PERFECT,
-  CRYSTAL_REWARD_ACCEPTABLE,
-  TECH_DEBT_THRESHOLD,
-  FIRST_CLEAR_CRYSTAL_BONUS,
-  MAX_FOCUS_CAPACITY,
-} from '../../../shared/constants/economy';
-import { evaluateWithOracle } from '../../../shared/api/oracle';
 import questionsData from '../../../data/questions';
-import { calcCurrentFocus, filterRecentFocus } from '../../economy/lib/focusCalc';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
 
 const allQuestions = questionsData as Question[];
+
+export interface EvaluationResultPayload {
+  entry: ArchiveEntry;
+  expAfter: number;
+  levelAfter: number;
+  showLevelUp: boolean;
+  skills: Skills;
+  crystalReward: number;
+  clearedQuestions: string[];
+  focusHistory: number[];
+  nextIdx: number;
+}
+
+export interface TrainingResultPayload {
+  expAfter: number;
+  levelAfter: number;
+  showLevelUp: boolean;
+  skills: Skills;
+  focusHistory: number[];
+}
 
 export interface PlayerSlice {
   level: number;
@@ -27,9 +36,8 @@ export interface PlayerSlice {
   clearedQuestions: string[];
   inventory: string[];
   setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
-  handleEvaluate: () => Promise<void>;
-  handleClaim: () => void;
-  handleTrainingClaim: (isCorrect: boolean, category: string) => void;
+  applyEvaluationResult: (payload: EvaluationResultPayload) => void;
+  applyTrainingResult: (payload: TrainingResultPayload) => void;
   checkDailyReset: () => void;
 }
 
@@ -76,7 +84,7 @@ export const selectExpInfo = (state: {
   return { baseExp, multiplier, finalExp: Math.round(baseExp * multiplier) };
 };
 
-export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, get) => ({
+export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set) => ({
   level: 1,
   exp: 0,
   skills: DEFAULT_SKILLS,
@@ -91,125 +99,27 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
       inventory: typeof val === 'function' ? val(state.inventory) : val,
     })),
 
-  handleEvaluate: async () => {
-    const state = get() as any;
-    const currentQuestion = selectCurrentQuestion(state);
-    const currentFocus = calcCurrentFocus(state.focusHistory);
-    if (!state.userAnswer.trim() || currentFocus === 0) return;
+  applyEvaluationResult: (payload) =>
+    set((state: any) => ({
+      archiveLogs: [payload.entry, ...state.archiveLogs],
+      exp: payload.expAfter,
+      level: payload.levelAfter,
+      showLevelUp: payload.showLevelUp,
+      skills: payload.skills,
+      crystals: state.crystals + payload.crystalReward,
+      clearedQuestions: payload.clearedQuestions,
+      focusHistory: payload.focusHistory,
+      userAnswer: '',
+      currentIdx: payload.nextIdx,
+    })),
 
-    set({ isAnalyzing: true, error: null, evaluation: null });
-
-    try {
-      const result = await evaluateWithOracle(
-        currentQuestion.question,
-        currentQuestion.answer,
-        state.userAnswer,
-        state.activeProviders,
-        state.providerKeys,
-        state.providers,
-      );
-      set({ evaluation: result });
-      state.recordTelemetry(result.providerId, result.tokens, result.score);
-    } catch {
-      set({ error: 'All Oracle connections failed. Configure a provider in Settings.' });
-    } finally {
-      set({ isAnalyzing: false });
-    }
-  },
-
-  handleClaim: () =>
-    set((s: any) => {
-      const expInfo = selectExpInfo(s);
-      const available = selectAvailableQuestions(s);
-      const curQ = selectCurrentQuestion(s);
-      if (!expInfo || !curQ || !s.evaluation) return {};
-
-      const { finalExp } = expInfo;
-      const category = curQ.category;
-
-      const newEntry = {
-        id: crypto.randomUUID(),
-        date: new Date().toISOString(),
-        type: 'legendary' as const,
-        title: curQ.topic,
-        score: s.evaluation.score,
-        details: {
-          question: curQ.question,
-          answer: curQ.answer,
-          userAnswer: s.userAnswer,
-          feedback: s.evaluation.feedback,
-        },
-      };
-
-      const newArchiveLogs = [newEntry, ...s.archiveLogs];
-
-      let newExp = s.exp + finalExp;
-      let newLevel = s.level;
-      let showLevelUp = s.showLevelUp;
-      if (newExp >= 100) { newExp -= 100; newLevel += 1; showLevelUp = true; }
-
-      const newSkills = { ...s.skills };
-      const skillData = newSkills[category] || { level: 1, exp: 0 };
-      let nExp = skillData.exp + finalExp;
-      let nLvl = skillData.level;
-      if (nExp >= 100) { nLvl += 1; nExp -= 100; }
-      newSkills[category] = { level: nLvl, exp: nExp };
-
-      let newCrystals = s.crystals;
-      const newClearedQuestions = [...s.clearedQuestions];
-
-      if (selectTechDebt({ archiveLogs: newArchiveLogs }) < TECH_DEBT_THRESHOLD) {
-        if (s.evaluation.score >= SCORE_PERFECT_THRESHOLD) {
-          const qIdStr = curQ.id.toString();
-          if (!newClearedQuestions.includes(qIdStr)) {
-            newCrystals += FIRST_CLEAR_CRYSTAL_BONUS;
-            newClearedQuestions.push(qIdStr);
-          } else {
-            newCrystals += CRYSTAL_REWARD_PERFECT;
-          }
-        } else if (s.evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD) {
-          newCrystals += CRYSTAL_REWARD_ACCEPTABLE;
-        }
-      }
-
-      const newFocusHistory = [...filterRecentFocus(s.focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
-
-      return {
-        archiveLogs: newArchiveLogs,
-        exp: newExp,
-        level: newLevel,
-        showLevelUp,
-        skills: newSkills,
-        crystals: newCrystals,
-        clearedQuestions: newClearedQuestions,
-        focusHistory: newFocusHistory,
-        userAnswer: '',
-        evaluation: null,
-        currentIdx: available.length > 0 ? (s.currentIdx + 1) % available.length : 0,
-      };
-    }),
-
-  handleTrainingClaim: (isCorrect, category) =>
-    set((s: any) => {
-      if (calcCurrentFocus(s.focusHistory) === 0) return {};
-
-      let newExp = s.exp;
-      let newLevel = s.level;
-      let showLevelUp = s.showLevelUp;
-      const newSkills = { ...s.skills };
-
-      if (isCorrect) {
-        newExp += 5;
-        if (newExp >= 100) { newExp -= 100; newLevel += 1; showLevelUp = true; }
-        const sk = newSkills[category] || { level: 1, exp: 0 };
-        let nExp = sk.exp + 5;
-        let nLvl = sk.level;
-        if (nExp >= 100) { nLvl += 1; nExp -= 100; }
-        newSkills[category] = { level: nLvl, exp: nExp };
-      }
-
-      const newFocusHistory = [...filterRecentFocus(s.focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
-      return { exp: newExp, level: newLevel, showLevelUp, skills: newSkills, focusHistory: newFocusHistory };
+  applyTrainingResult: (payload) =>
+    set({
+      exp: payload.expAfter,
+      level: payload.levelAfter,
+      showLevelUp: payload.showLevelUp,
+      skills: payload.skills,
+      focusHistory: payload.focusHistory,
     }),
 
   checkDailyReset: () =>
@@ -227,3 +137,5 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
       return { streak: newStreak, lastPlayedDate: today };
     }),
 });
+
+export { selectTechDebt };

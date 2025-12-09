@@ -2,9 +2,9 @@ import { useRef, useEffect } from 'react';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { COMPANIES } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
+import { useSubmitRaid } from '../features/submit-raid/model/useSubmitRaid';
 
 export const RaidView = () => {
-  // Subscribe to Zustand state
   const raidState = useGameStore(state => state.raidState);
   const raidQuestions = useGameStore(state => state.raidQuestions);
   const raidCurrentIdx = useGameStore(state => state.raidCurrentIdx);
@@ -12,15 +12,14 @@ export const RaidView = () => {
   const raidResult = useGameStore(state => state.raidResult);
   const targetCompanyId = useGameStore(state => state.targetCompanyId);
 
-  // Store actions
   const setRaidUserAnswer = useGameStore(state => state.actions.setRaidUserAnswer);
-  const submitRaidQuestion = useGameStore(state => state.actions.submitRaidQuestion);
   const setRaidState = useGameStore(state => state.actions.setRaidState);
+
+  const { submitRaidQuestion } = useSubmitRaid();
 
   const targetCompany = targetCompanyId ? COMPANIES.find(c => c.id === targetCompanyId) : null;
 
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
-    // State Appending: Preserves typed part and adds verbal part with a leading space if needed
     setRaidUserAnswer(prev => {
       const needsSpace = prev.length > 0 && !prev.endsWith(' ');
       return prev + (needsSpace ? ' ' : '') + transcript;
@@ -28,7 +27,7 @@ export const RaidView = () => {
   });
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  
+
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.scrollTop = textareaRef.current.scrollHeight;
@@ -56,7 +55,6 @@ export const RaidView = () => {
               <h2 className="text-lg md:text-xl font-bold leading-relaxed mb-6 text-slate-800">
                 {raidQuestions[raidCurrentIdx]?.question}
               </h2>
-              
               <div className="relative mb-6">
                 <textarea
                   ref={textareaRef}
@@ -69,8 +67,8 @@ export const RaidView = () => {
                   <button
                     onClick={isListening ? stopListening : startListening}
                     className={`absolute bottom-4 right-4 p-3 rounded-full transition-all duration-350 cursor-pointer ${
-                      isListening 
-                        ? 'bg-rose-600 text-white shadow-sm animate-pulse' 
+                      isListening
+                        ? 'bg-rose-600 text-white shadow-sm animate-pulse'
                         : 'bg-rose-50 border border-rose-200 text-rose-400 hover:bg-rose-100 hover:text-rose-700'
                     }`}
                     title={isListening ? 'Stop Listening' : 'Voice Input'}
@@ -79,7 +77,6 @@ export const RaidView = () => {
                   </button>
                 )}
               </div>
-
               <button
                 onClick={submitRaidQuestion}
                 disabled={!raidUserAnswer.trim()}
@@ -87,7 +84,6 @@ export const RaidView = () => {
               >
                 {raidCurrentIdx < raidQuestions.length - 1 ? 'Next Question' : 'Submit Raid'}
               </button>
-              
               {sttError && (
                 <div className="mt-4 p-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl animate-in fade-in">
                   Voice Error: {sttError}
@@ -114,17 +110,17 @@ export const RaidView = () => {
               <div className="text-2xl md:text-3xl font-mono mb-6 md:mb-8 opacity-65 italic text-slate-500 font-bold">{raidResult.score}/100</div>
               <p className="text-slate-650 mb-8 md:mb-12 text-sm md:text-lg italic leading-relaxed">"{raidResult.feedback}"</p>
               <div className="grid grid-cols-2 gap-3 md:gap-4 mb-8">
-                 <div className="p-3 md:p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
-                   <span className="text-[8px] md:text-[10px] text-slate-450 uppercase block mb-1 font-bold">Experience</span>
-                   <span className="text-lg md:text-xl font-bold text-slate-800">+{raidResult.score >= 80 ? 100 : 10}</span>
-                 </div>
-                 <div className="p-3 md:p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
-                   <span className="text-[8px] md:text-[10px] text-slate-450 uppercase block mb-1 font-bold">Crystals</span>
-                   <span className="text-lg md:text-xl font-bold text-blue-650">+{raidResult.score >= 80 ? 5 : 0}</span>
-                 </div>
+                <div className="p-3 md:p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                  <span className="text-[8px] md:text-[10px] text-slate-450 uppercase block mb-1 font-bold">Experience</span>
+                  <span className="text-lg md:text-xl font-bold text-slate-800">+{raidResult.score >= 80 ? 100 : 10}</span>
+                </div>
+                <div className="p-3 md:p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                  <span className="text-[8px] md:text-[10px] text-slate-450 uppercase block mb-1 font-bold">Crystals</span>
+                  <span className="text-lg md:text-xl font-bold text-blue-650">+{raidResult.score >= 80 ? 5 : 0}</span>
+                </div>
               </div>
-              <button 
-                onClick={() => setRaidState('inactive')} 
+              <button
+                onClick={() => setRaidState('inactive')}
                 className="w-full py-4 bg-slate-900 hover:bg-slate-850 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-xs md:text-sm cursor-pointer shadow-sm"
               >
                 Return to Base

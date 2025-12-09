@@ -2,17 +2,14 @@ import { useState, useEffect } from 'react';
 import type { QuizQuestion } from '../shared/types';
 import { ViewHeader } from '../widgets/ViewHeader';
 import quizData from '../data/quiz';
-import { useGameStore, selectCurrentFocus } from '../shared/store/useGameStore';
+import { useGameStore } from '../shared/store/useGameStore';
+import { useTrainingClaim } from '../features/training-claim/model/useTrainingClaim';
 
 const allQuizzes = quizData as QuizQuestion[];
 
 export const TrainingView = () => {
-  // Subscribe to Zustand state
-  const currentFocus = useGameStore(selectCurrentFocus);
-
-  // Store actions
-  const handleTrainingClaim = useGameStore(state => state.actions.handleTrainingClaim);
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const { currentFocus, claimTraining } = useTrainingClaim();
 
   const [currentQuiz, setCurrentQuiz] = useState<QuizQuestion | null>(null);
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
@@ -20,7 +17,6 @@ export const TrainingView = () => {
   const [isCorrect, setIsCorrect] = useState(false);
 
   const loadRandomQuiz = () => {
-    // Basic random logic, ignoring level unlocking for now as per instructions
     const randomIndex = Math.floor(Math.random() * allQuizzes.length);
     setCurrentQuiz(allQuizzes[randomIndex]);
     setSelectedOptionIds([]);
@@ -34,12 +30,9 @@ export const TrainingView = () => {
 
   const handleOptionToggle = (optionId: string) => {
     if (isVerified || !currentQuiz) return;
-    
     if (currentQuiz.multiSelect) {
-      setSelectedOptionIds(prev => 
-        prev.includes(optionId) 
-          ? prev.filter(id => id !== optionId)
-          : [...prev, optionId]
+      setSelectedOptionIds(prev =>
+        prev.includes(optionId) ? prev.filter(id => id !== optionId) : [...prev, optionId]
       );
     } else {
       setSelectedOptionIds([optionId]);
@@ -48,24 +41,16 @@ export const TrainingView = () => {
 
   const verifyAnswer = () => {
     if (!currentQuiz || selectedOptionIds.length === 0) return;
-
-    const correctOptionIds = currentQuiz.options
-      .filter(o => o.isCorrect)
-      .map(o => o.id);
-
-    // Multi-select validation: must select ALL correct options and ZERO incorrect options
+    const correctOptionIds = currentQuiz.options.filter(o => o.isCorrect).map(o => o.id);
     const isAllCorrectSelected = correctOptionIds.every(id => selectedOptionIds.includes(id));
     const isNoIncorrectSelected = selectedOptionIds.every(id => correctOptionIds.includes(id));
-    
-    const correct = isAllCorrectSelected && isNoIncorrectSelected;
-    
-    setIsCorrect(correct);
+    setIsCorrect(isAllCorrectSelected && isNoIncorrectSelected);
     setIsVerified(true);
   };
 
   const handleNext = () => {
     if (!currentQuiz) return;
-    handleTrainingClaim(isCorrect, currentQuiz.category);
+    claimTraining(isCorrect, currentQuiz.category);
     loadRandomQuiz();
   };
 
@@ -91,39 +76,24 @@ export const TrainingView = () => {
 
   return (
     <div className="w-full max-w-2xl mt-4 md:mt-8 animate-in fade-in duration-700 px-2 md:px-0">
-      <ViewHeader 
-        title="Training Grounds" 
-        onBack={() => setCurrentView('dashboard')} 
-      />
-
+      <ViewHeader title="Training Grounds" onBack={() => setCurrentView('dashboard')} />
       <div className="mt-8 bg-white border border-slate-200 rounded-3xl p-6 md:p-8 flex flex-col items-center shadow-sm">
         <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4 border border-slate-200 bg-slate-50 px-3 py-1 rounded-full">
           {currentQuiz.category}
         </span>
-        
         <h2 className="text-xl md:text-2xl font-bold text-center text-slate-805 mb-8 leading-relaxed">
           {currentQuiz.question}
         </h2>
-
         <div className="w-full flex flex-col gap-3">
           {currentQuiz.options.map(option => {
             const isSelected = selectedOptionIds.includes(option.id);
             let borderClass = isSelected ? 'border-blue-500 bg-blue-50/40 text-blue-800' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50/30';
             let icon = currentQuiz.multiSelect ? (isSelected ? '☑️' : '⬜️') : (isSelected ? '🔘' : '⚪️');
-
             if (isVerified) {
-              if (option.isCorrect) {
-                borderClass = 'border-emerald-250 bg-emerald-50 text-emerald-800';
-                icon = '✅';
-              } else if (isSelected && !option.isCorrect) {
-                borderClass = 'border-rose-250 bg-rose-50 text-rose-800 opacity-85';
-                icon = '❌';
-              } else {
-                borderClass = 'border-slate-200 bg-white opacity-40';
-                icon = currentQuiz.multiSelect ? '⬜️' : '⚪️';
-              }
+              if (option.isCorrect) { borderClass = 'border-emerald-250 bg-emerald-50 text-emerald-800'; icon = '✅'; }
+              else if (isSelected && !option.isCorrect) { borderClass = 'border-rose-250 bg-rose-50 text-rose-800 opacity-85'; icon = '❌'; }
+              else { borderClass = 'border-slate-200 bg-white opacity-40'; icon = currentQuiz.multiSelect ? '⬜️' : '⚪️'; }
             }
-
             return (
               <button
                 key={option.id}
@@ -139,7 +109,6 @@ export const TrainingView = () => {
             );
           })}
         </div>
-
         <div className="w-full mt-8 flex flex-col items-center min-h-[80px]">
           {!isVerified ? (
             <button

@@ -16,6 +16,8 @@ export interface EconomySlice {
   offers: string[];
   setCrystals: (val: number | ((prev: number) => number)) => void;
   setRaidTickets: (val: number | ((prev: number) => number)) => void;
+  addCrystals: (amount: number) => void;
+  deductCrystals: (amount: number) => void;
   claimIdleCrystals: () => void;
   upgradeJuniors: () => void;
   consumeFocus: () => void;
@@ -45,6 +47,12 @@ export const createEconomySlice: StateCreator<any, [], [], EconomySlice> = (set)
     set((state: EconomySlice) => ({
       raidTickets: typeof val === 'function' ? val(state.raidTickets) : val,
     })),
+
+  addCrystals: (amount) =>
+    set((state: EconomySlice) => ({ crystals: state.crystals + amount })),
+
+  deductCrystals: (amount) =>
+    set((state: EconomySlice) => ({ crystals: Math.max(0, state.crystals - amount) })),
 
   claimIdleCrystals: () =>
     set((state: EconomySlice) => ({

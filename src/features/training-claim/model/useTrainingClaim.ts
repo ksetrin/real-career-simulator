@@ -1,0 +1,45 @@
+import { useGameStore, selectCurrentFocus } from '../../../shared/store/useGameStore';
+import { filterRecentFocus } from '../../../entities/economy/lib/focusCalc';
+import { MAX_FOCUS_CAPACITY } from '../../../shared/constants/economy';
+
+export const useTrainingClaim = () => {
+  const exp = useGameStore(s => s.exp);
+  const level = useGameStore(s => s.level);
+  const skills = useGameStore(s => s.skills);
+  const focusHistory = useGameStore(s => s.focusHistory);
+  const showLevelUp = useGameStore(s => s.showLevelUp);
+  const currentFocus = useGameStore(selectCurrentFocus);
+
+  const applyTrainingResult = useGameStore(s => s.actions.applyTrainingResult);
+
+  const claimTraining = (isCorrect: boolean, category: string) => {
+    if (currentFocus === 0) return;
+
+    let expAfter = exp;
+    let levelAfter = level;
+    let levelUpState = showLevelUp;
+    const newSkills = { ...skills };
+
+    if (isCorrect) {
+      expAfter += 5;
+      if (expAfter >= 100) { expAfter -= 100; levelAfter += 1; levelUpState = true; }
+      const sk = newSkills[category] || { level: 1, exp: 0 };
+      let nExp = sk.exp + 5;
+      let nLvl = sk.level;
+      if (nExp >= 100) { nLvl += 1; nExp -= 100; }
+      newSkills[category] = { level: nLvl, exp: nExp };
+    }
+
+    const newFocusHistory = [...filterRecentFocus(focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
+
+    applyTrainingResult({
+      expAfter,
+      levelAfter,
+      showLevelUp: levelUpState,
+      skills: newSkills,
+      focusHistory: newFocusHistory,
+    });
+  };
+
+  return { currentFocus, claimTraining };
+};

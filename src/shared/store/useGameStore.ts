@@ -4,13 +4,12 @@ import type { Skills, LLMProvider, TelemetryState } from '../types';
 import { DEFAULT_SKILLS } from '../constants';
 import { createAppSlice, type AppSlice } from '../../entities/app/model/appSlice';
 import { createArenaSlice, type ArenaSlice } from '../../entities/arena/model/arenaSlice';
-import { createPlayerSlice, type PlayerSlice } from '../../entities/player/model/playerSlice';
+import { createPlayerSlice, type PlayerSlice, type EvaluationResultPayload, type TrainingResultPayload } from '../../entities/player/model/playerSlice';
 import { createEconomySlice, type EconomySlice } from '../../entities/economy/model/economySlice';
 import { createSettingsSlice, type SettingsSlice } from '../../entities/settings/model/settingsSlice';
 import { createArchiveSlice, type ArchiveSlice } from '../../entities/archive/model/archiveSlice';
-import { createRaidSlice, type RaidSlice } from '../../entities/raid/model/raidSlice';
+import { createRaidSlice, type RaidSlice, type RaidResultPayload } from '../../entities/raid/model/raidSlice';
 
-// Re-export selectors for backward compatibility — views import these from this path
 export { selectAvailableQuestions, selectCurrentQuestion, selectExpInfo } from '../../entities/player/model/playerSlice';
 export { selectCurrentFocus, selectUnclaimedCrystals } from '../../entities/economy/model/economySlice';
 export { selectTechDebt } from '../../entities/archive/model/archiveSlice';
@@ -23,13 +22,14 @@ export interface GameStoreActions {
   setShowLevelUp: ArenaSlice['setShowLevelUp'];
   // player
   setInventory: PlayerSlice['setInventory'];
-  handleEvaluate: PlayerSlice['handleEvaluate'];
-  handleClaim: PlayerSlice['handleClaim'];
-  handleTrainingClaim: PlayerSlice['handleTrainingClaim'];
+  applyEvaluationResult: PlayerSlice['applyEvaluationResult'];
+  applyTrainingResult: PlayerSlice['applyTrainingResult'];
   checkDailyReset: PlayerSlice['checkDailyReset'];
   // economy
   setCrystals: EconomySlice['setCrystals'];
   setRaidTickets: EconomySlice['setRaidTickets'];
+  addCrystals: EconomySlice['addCrystals'];
+  deductCrystals: EconomySlice['deductCrystals'];
   claimIdleCrystals: EconomySlice['claimIdleCrystals'];
   upgradeJuniors: EconomySlice['upgradeJuniors'];
   consumeFocus: EconomySlice['consumeFocus'];
@@ -42,25 +42,27 @@ export interface GameStoreActions {
   deleteProvider: SettingsSlice['deleteProvider'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];
-  setRefactorEvaluation: ArchiveSlice['setRefactorEvaluation'];
   burnArchiveEntry: ArchiveSlice['burnArchiveEntry'];
   refactorArchiveEntry: ArchiveSlice['refactorArchiveEntry'];
   forgiveTechDebt: ArchiveSlice['forgiveTechDebt'];
   recordTelemetry: ArchiveSlice['recordTelemetry'];
-  refactorEvaluate: ArchiveSlice['refactorEvaluate'];
+  applyRefactorResult: ArchiveSlice['applyRefactorResult'];
   // raid
   setRaidState: RaidSlice['setRaidState'];
   setRaidUserAnswer: RaidSlice['setRaidUserAnswer'];
   startRaid: RaidSlice['startRaid'];
   startCompanyRaid: RaidSlice['startCompanyRaid'];
-  submitRaidQuestion: RaidSlice['submitRaidQuestion'];
+  advanceRaid: RaidSlice['advanceRaid'];
+  beginRaidEvaluation: RaidSlice['beginRaidEvaluation'];
+  applyRaidResult: RaidSlice['applyRaidResult'];
 }
 
 export type GameState = AppSlice & ArenaSlice & PlayerSlice & EconomySlice & SettingsSlice & ArchiveSlice & RaidSlice & {
   actions: GameStoreActions;
 };
 
-// Legacy migration: reads discrete localStorage keys written before the persist middleware existed
+export type { EvaluationResultPayload, TrainingResultPayload, RaidResultPayload };
+
 const getInitialStateFromOldKeys = () => {
   const exp = parseInt(localStorage.getItem('iid_exp') || '0', 10);
   const level = parseInt(localStorage.getItem('iid_level') || '1', 10);
@@ -99,11 +101,9 @@ const getInitialStateFromOldKeys = () => {
   try { activeProviders = JSON.parse(localStorage.getItem('iid_active_providers') || 'null') || ['groq']; } catch {}
 
   const defaultProvider: LLMProvider = {
-    id: 'groq',
-    name: 'Groq',
+    id: 'groq', name: 'Groq',
     baseUrl: 'https://api.groq.com/openai/v1/chat/completions',
-    defaultModel: 'qwen/qwen3-32b',
-    requiresKey: true,
+    defaultModel: 'qwen/qwen3-32b', requiresKey: true,
   };
   let providers: LLMProvider[] = [defaultProvider];
   try {
@@ -135,26 +135,20 @@ export const useGameStore = create<GameState>()(
       const legacy = getInitialStateFromOldKeys();
 
       return {
-        ...app,
-        ...arena,
-        ...player,
-        ...economy,
-        ...settings,
-        ...archive,
-        ...raid,
-        // Legacy keys override slice defaults; persist.merge will further override if iid_gamestate exists
+        ...app, ...arena, ...player, ...economy, ...settings, ...archive, ...raid,
         ...legacy,
         actions: {
           setCurrentView: app.setCurrentView,
           setUserAnswer: arena.setUserAnswer,
           setShowLevelUp: arena.setShowLevelUp,
           setInventory: player.setInventory,
-          handleEvaluate: player.handleEvaluate,
-          handleClaim: player.handleClaim,
-          handleTrainingClaim: player.handleTrainingClaim,
+          applyEvaluationResult: player.applyEvaluationResult,
+          applyTrainingResult: player.applyTrainingResult,
           checkDailyReset: player.checkDailyReset,
           setCrystals: economy.setCrystals,
           setRaidTickets: economy.setRaidTickets,
+          addCrystals: economy.addCrystals,
+          deductCrystals: economy.deductCrystals,
           claimIdleCrystals: economy.claimIdleCrystals,
           upgradeJuniors: economy.upgradeJuniors,
           consumeFocus: economy.consumeFocus,
@@ -165,17 +159,18 @@ export const useGameStore = create<GameState>()(
           updateProvider: settings.updateProvider,
           deleteProvider: settings.deleteProvider,
           setSelectedLog: archive.setSelectedLog,
-          setRefactorEvaluation: archive.setRefactorEvaluation,
           burnArchiveEntry: archive.burnArchiveEntry,
           refactorArchiveEntry: archive.refactorArchiveEntry,
           forgiveTechDebt: archive.forgiveTechDebt,
           recordTelemetry: archive.recordTelemetry,
-          refactorEvaluate: archive.refactorEvaluate,
+          applyRefactorResult: archive.applyRefactorResult,
           setRaidState: raid.setRaidState,
           setRaidUserAnswer: raid.setRaidUserAnswer,
           startRaid: raid.startRaid,
           startCompanyRaid: raid.startCompanyRaid,
-          submitRaidQuestion: raid.submitRaidQuestion,
+          advanceRaid: raid.advanceRaid,
+          beginRaidEvaluation: raid.beginRaidEvaluation,
+          applyRaidResult: raid.applyRaidResult,
         },
       } as GameState;
     },
@@ -184,31 +179,22 @@ export const useGameStore = create<GameState>()(
       partialize: (state: GameState) => {
         const out: Record<string, unknown> = {};
         for (const [key, value] of Object.entries(state)) {
-          if (key !== 'actions' && typeof value !== 'function') {
-            out[key] = value;
-          }
+          if (key !== 'actions' && typeof value !== 'function') out[key] = value;
         }
         return out as GameState;
       },
       merge: (persistedState: unknown, currentState: GameState): GameState => {
         if (!persistedState) return currentState;
         const merged = Object.assign({}, currentState, persistedState as Partial<GameState>) as GameState;
-
-        // Restore all functions and the actions object from currentState
         merged.actions = currentState.actions;
         for (const [key, val] of Object.entries(currentState)) {
-          if (typeof val === 'function') {
-            (merged as Record<string, unknown>)[key] = val;
-          }
+          if (typeof val === 'function') (merged as Record<string, unknown>)[key] = val;
         }
-
-        // Sanitize critical numbers to prevent NaN / invalid state
         if (typeof merged.level !== 'number' || isNaN(merged.level) || merged.level < 1) merged.level = 1;
         if (typeof merged.currentIdx !== 'number' || isNaN(merged.currentIdx) || merged.currentIdx < 0) merged.currentIdx = 0;
         if (typeof merged.exp !== 'number' || isNaN(merged.exp) || merged.exp < 0) merged.exp = 0;
         if (typeof merged.crystals !== 'number' || isNaN(merged.crystals) || merged.crystals < 0) merged.crystals = 0;
         if (typeof merged.raidTickets !== 'number' || isNaN(merged.raidTickets) || merged.raidTickets < 0) merged.raidTickets = 0;
-
         return merged;
       },
     },

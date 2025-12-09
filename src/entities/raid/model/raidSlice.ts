@@ -1,10 +1,19 @@
 import type { StateCreator } from 'zustand';
 import type { Question, Evaluation, RaidState, ArchiveEntry } from '../../../shared/types';
 import { COMPANIES } from '../../../shared/constants';
-import { evaluateRaidWithOracle } from '../../../shared/api/oracle';
 import questionsData from '../../../data/questions';
 
 const allQuestions = questionsData as Question[];
+
+export interface RaidResultPayload {
+  result: Evaluation;
+  entry: ArchiveEntry;
+  raidAnswers: string[];
+  exp: number;
+  level: number;
+  crystals: number;
+  offers: string[];
+}
 
 export interface RaidSlice {
   raidState: RaidState;
@@ -18,10 +27,12 @@ export interface RaidSlice {
   setRaidUserAnswer: (ans: string | ((prev: string) => string)) => void;
   startRaid: () => void;
   startCompanyRaid: (companyId: string) => void;
-  submitRaidQuestion: () => Promise<void>;
+  advanceRaid: (newAnswers: string[]) => void;
+  beginRaidEvaluation: (newAnswers: string[]) => void;
+  applyRaidResult: (payload: RaidResultPayload) => void;
 }
 
-export const createRaidSlice: StateCreator<any, [], [], RaidSlice> = (set, get) => ({
+export const createRaidSlice: StateCreator<any, [], [], RaidSlice> = (set) => ({
   raidState: 'inactive',
   raidQuestions: [],
   raidAnswers: [],
@@ -59,12 +70,10 @@ export const createRaidSlice: StateCreator<any, [], [], RaidSlice> = (set, get) 
     set((state: any) => {
       const company = COMPANIES.find(c => c.id === companyId);
       if (!company || state.crystals < company.cost) return {};
-
       const companyQs = allQuestions
         .filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1)
         .sort(() => 0.5 - Math.random())
         .slice(0, company.questionsCount);
-
       return {
         raidQuestions: companyQs.length > 0 ? companyQs : allQuestions.slice(0, company.questionsCount),
         raidAnswers: [],
@@ -76,67 +85,25 @@ export const createRaidSlice: StateCreator<any, [], [], RaidSlice> = (set, get) 
       };
     }),
 
-  submitRaidQuestion: async () => {
-    const state = get() as any;
-    const newAnswers = [...state.raidAnswers, state.raidUserAnswer];
+  advanceRaid: (newAnswers) =>
+    set((state: RaidSlice) => ({
+      raidAnswers: newAnswers,
+      raidUserAnswer: '',
+      raidCurrentIdx: state.raidCurrentIdx + 1,
+    })),
 
-    set({ raidAnswers: newAnswers, raidUserAnswer: '' });
+  beginRaidEvaluation: (newAnswers) =>
+    set({ raidAnswers: newAnswers, raidUserAnswer: '', raidState: 'evaluating' }),
 
-    if (state.raidCurrentIdx < state.raidQuestions.length - 1) {
-      set({ raidCurrentIdx: state.raidCurrentIdx + 1 });
-      return;
-    }
-
-    set({ raidState: 'evaluating' });
-    try {
-      const result = await evaluateRaidWithOracle(
-        state.raidQuestions,
-        newAnswers,
-        state.activeProviders,
-        state.providerKeys,
-        state.providers,
-      );
-
-      const newEntry: ArchiveEntry = {
-        id: crypto.randomUUID(),
-        date: new Date().toISOString(),
-        type: 'raid',
-        title: state.targetCompanyId ? 'Company Interview Result' : 'Boss Raid Result',
-        score: result.score,
-        details: { questions: state.raidQuestions, answers: newAnswers, feedback: result.feedback },
-      };
-
-      set((s: any) => {
-        let newExp = s.exp;
-        let newLevel = s.level;
-        let newCrystals = s.crystals;
-        const newOffers = [...s.offers];
-
-        if (result.score >= 80) {
-          if (s.targetCompanyId && !newOffers.includes(s.targetCompanyId)) {
-            newOffers.push(s.targetCompanyId);
-          }
-          newExp += 100;
-          if (newExp >= 100) { newExp -= 100; newLevel += 1; }
-          newCrystals += 5;
-        } else {
-          newExp = (newExp + 10) % 100;
-        }
-
-        return {
-          raidResult: result,
-          raidState: 'result',
-          archiveLogs: [newEntry, ...s.archiveLogs],
-          exp: newExp,
-          level: newLevel,
-          crystals: newCrystals,
-          offers: newOffers,
-        };
-      });
-
-      state.recordTelemetry(result.providerId, result.tokens, result.score);
-    } catch {
-      set({ error: 'All Oracle connections failed.', raidState: 'inactive' });
-    }
-  },
+  applyRaidResult: (payload) =>
+    set((state: any) => ({
+      raidResult: payload.result,
+      raidState: 'result',
+      raidAnswers: payload.raidAnswers,
+      archiveLogs: [payload.entry, ...state.archiveLogs],
+      exp: payload.exp,
+      level: payload.level,
+      crystals: payload.crystals,
+      offers: payload.offers,
+    })),
 });

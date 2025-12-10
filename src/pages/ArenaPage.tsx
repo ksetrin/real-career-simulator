@@ -4,8 +4,10 @@ import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
 import { useGameStore, selectCurrentFocus, selectCurrentQuestion, selectTechDebt } from '../shared/store/useGameStore';
 import { useEvaluateAnswer } from '../features/evaluate-answer/model/useEvaluateAnswer';
+import { TechDebtWarning } from '../entities/economy/ui/TechDebtWarning';
+import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
 
-export const ArenaView = () => {
+export const ArenaPage = () => {
   const { isAnalyzing, evaluation, error: oracleError, expInfo, handleEvaluate, handleClaim } = useEvaluateAnswer();
 
   const raidTickets = useGameStore(state => state.raidTickets);
@@ -117,10 +119,7 @@ export const ArenaView = () => {
                 </div>
 
                 {techDebt >= TECH_DEBT_THRESHOLD ? (
-                  <div className="mb-4 p-3.5 bg-rose-50 border border-rose-250 rounded-lg text-[9px] md:text-[10px] font-bold text-rose-700 uppercase tracking-wider text-center leading-relaxed">
-                    ⚠️ [SYSTEM LOCK ACTIVE]<br/>
-                    Crystal earnings disabled due to critical Tech Debt ({techDebt}/{TECH_DEBT_THRESHOLD}). Refactor or Burn rotting answers in the Archive.
-                  </div>
+                  <TechDebtWarning techDebt={techDebt} threshold={TECH_DEBT_THRESHOLD} />
                 ) : (
                   <>
                     {evaluation.score >= SCORE_PERFECT_THRESHOLD ? (
@@ -164,17 +163,10 @@ export const ArenaView = () => {
           </div>
         </div>
       ) : (
-        <div className="text-center py-10 md:py-12 px-6 md:px-8 bg-white border border-dashed border-slate-200 rounded-3xl w-full shadow-sm">
-          <div className="text-4xl mb-4">🪫</div>
-          <h3 className="text-lg font-bold text-slate-800 mb-2">Out of Focus Capacity</h3>
-          <p className="text-sm text-slate-500 mb-6 font-medium">Your mind is exhausted (0/40 Focus). Rest or visit the tavern to recover.</p>
-          <button
-            onClick={() => setCurrentView('tavern')}
-            className="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl uppercase text-[10px] tracking-widest cursor-pointer transition-colors shadow-sm"
-          >
-            Visit Tavern
-          </button>
-        </div>
+        <FocusIndicator
+          description="Your mind is exhausted (0/40 Focus). Rest or visit the tavern to recover."
+          onVisitTavern={() => setCurrentView('tavern')}
+        />
       )}
     </div>
   );

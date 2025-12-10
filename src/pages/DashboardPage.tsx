@@ -3,8 +3,9 @@ import { SettingsModal } from '../widgets/SettingsModal';
 import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
 import { useGameStore, selectCurrentFocus } from '../shared/store/useGameStore';
 import { useClaimIdleRewards } from '../features/claim-idle-rewards/model/useClaimIdleRewards';
+import { StatCard } from '../entities/player/ui/StatCard';
 
-export const DashboardView = () => {
+export const DashboardPage = () => {
   const currentFocus = useGameStore(selectCurrentFocus);
   const streak = useGameStore(state => state.streak);
   const raidTickets = useGameStore(state => state.raidTickets);
@@ -55,13 +56,7 @@ export const DashboardView = () => {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-12">
         {stats.map(stat => (
-          <div key={stat.label} className="bg-white border border-slate-200 p-4 rounded-2xl flex flex-col justify-center shadow-sm">
-            <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest block mb-1">{stat.label}</span>
-            <div className="flex items-center gap-2">
-              <span className="text-lg">{stat.icon}</span>
-              <span className={`text-sm font-black ${stat.color}`}>{stat.value}</span>
-            </div>
-          </div>
+          <StatCard key={stat.label} {...stat} />
         ))}
       </div>
 

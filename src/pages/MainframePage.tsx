@@ -2,7 +2,7 @@ import { ViewHeader } from '../widgets/ViewHeader';
 import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { useGameStore, selectTechDebt } from '../shared/store/useGameStore';
 
-export function MainframeView() {
+export function MainframePage() {
   // Subscribe to Zustand state
   const telemetry = useGameStore(state => state.telemetry);
   const skills = useGameStore(state => state.skills);

@@ -4,7 +4,7 @@ import { ARTIFACTS } from '../shared/constants';
 import { JUNIOR_BASE_PRODUCTION_RATE } from '../shared/constants/economy';
 import { useTavernTransaction } from '../features/tavern-transaction/model/useTavernTransaction';
 
-export const TavernView = () => {
+export const TavernPage = () => {
   const { crystals, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem } = useTavernTransaction();
 
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);

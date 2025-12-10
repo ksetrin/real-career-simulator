@@ -1,0 +1,67 @@
+import { useEffect } from 'react';
+import { useGameStore } from '../shared/store/useGameStore';
+import { Header } from '../widgets/Header';
+import { LevelUpModal } from '../widgets/LevelUpModal';
+import { DashboardPage } from '../pages/DashboardPage';
+import { ArenaPage } from '../pages/ArenaPage';
+import { TalentsPage } from '../pages/TalentsPage';
+import { TavernPage } from '../pages/TavernPage';
+import { CareerPage } from '../pages/CareerPage';
+import { TrainingPage } from '../pages/TrainingPage';
+import { MainframePage } from '../pages/MainframePage';
+import { ArchivePage } from '../pages/ArchivePage';
+import { RaidPage } from '../pages/RaidPage';
+import { NetworkMonitor } from '../widgets/NetworkMonitor';
+
+export default function App() {
+  const currentView = useGameStore(state => state.currentView);
+  const raidState = useGameStore(state => state.raidState);
+  const level = useGameStore(state => state.level);
+  const showLevelUp = useGameStore(state => state.showLevelUp);
+  const setShowLevelUp = useGameStore(state => state.actions.setShowLevelUp);
+  const checkDailyReset = useGameStore(state => state.actions.checkDailyReset);
+
+  useEffect(() => {
+    checkDailyReset();
+  }, [checkDailyReset]);
+
+  if (raidState !== 'inactive') {
+    return <RaidPage />;
+  }
+
+  const renderView = () => {
+    switch (currentView) {
+      case 'dashboard': return <DashboardPage />;
+      case 'arena':     return <ArenaPage />;
+      case 'talents':   return <TalentsPage />;
+      case 'tavern':    return <TavernPage />;
+      case 'career':    return <CareerPage />;
+      case 'training':  return <TrainingPage />;
+      case 'mainframe': return <MainframePage />;
+      case 'archive':   return <ArchivePage />;
+      default:          return <DashboardPage />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen w-full flex flex-col items-center bg-slate-50 text-slate-900 font-sans p-4 overflow-x-hidden">
+      <Header />
+      <div style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 50 }}>
+        <NetworkMonitor />
+      </div>
+      <main className="w-full flex flex-col items-center flex-1">
+        {renderView()}
+      </main>
+
+      <footer className="mt-12 mb-4 text-[10px] text-slate-400 uppercase tracking-[0.2em] text-center">
+        Wave 11: Nomad Protocol • Build 0.11.0
+      </footer>
+
+      <LevelUpModal
+        level={level}
+        show={showLevelUp}
+        onClose={() => setShowLevelUp(false)}
+      />
+    </div>
+  );
+}

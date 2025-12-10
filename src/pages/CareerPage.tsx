@@ -2,7 +2,7 @@ import { useGameStore } from '../shared/store/useGameStore';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { COMPANIES } from '../shared/constants';
 
-export const CareerView = () => {
+export const CareerPage = () => {
   // Subscribe to Zustand state
   const crystals = useGameStore(state => state.crystals);
   const offers = useGameStore(state => state.offers);

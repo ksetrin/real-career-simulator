@@ -2,7 +2,7 @@ import { useGameStore } from '../shared/store/useGameStore';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { CATEGORY_LABELS, CATEGORY_GRADIENTS } from '../shared/constants';
 
-export const TalentsView = () => {
+export const TalentsPage = () => {
   // Subscribe to Zustand state
   const skills = useGameStore(state => state.skills);
 

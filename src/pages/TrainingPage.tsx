@@ -4,10 +4,11 @@ import { ViewHeader } from '../widgets/ViewHeader';
 import quizData from '../data/quiz';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useTrainingClaim } from '../features/training-claim/model/useTrainingClaim';
+import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
 
 const allQuizzes = quizData as QuizQuestion[];
 
-export const TrainingView = () => {
+export const TrainingPage = () => {
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
   const { currentFocus, claimTraining } = useTrainingClaim();
 
@@ -56,18 +57,12 @@ export const TrainingView = () => {
 
   if (currentFocus === 0) {
     return (
-      <div className="w-full max-w-2xl mt-4 md:mt-12 flex flex-col items-center animate-in fade-in duration-700 bg-white border border-dashed border-slate-200 rounded-3xl p-8 shadow-sm">
-        <div className="text-6xl mb-6">🍺</div>
-        <h2 className="text-2xl font-black text-rose-600 uppercase tracking-widest mb-4">Out of Focus Capacity</h2>
-        <p className="text-slate-550 font-medium text-center mb-8">You are too exhausted to train. Rest at the Tavern to restore your focus.</p>
-        <div className="flex gap-4">
-          <button onClick={() => setCurrentView('dashboard')} className="px-6 py-3 border border-slate-300 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-all uppercase text-sm tracking-wider cursor-pointer">
-            Back
-          </button>
-          <button onClick={() => setCurrentView('tavern')} className="px-6 py-3 bg-amber-600 text-white font-bold rounded-xl hover:bg-amber-700 transition-all uppercase text-sm tracking-wider cursor-pointer shadow-sm">
-            Go to Tavern
-          </button>
-        </div>
+      <div className="w-full max-w-2xl mt-4 md:mt-12 animate-in fade-in duration-700">
+        <FocusIndicator
+          description="You are too exhausted to train. Rest at the Tavern to restore your focus."
+          onBack={() => setCurrentView('dashboard')}
+          onVisitTavern={() => setCurrentView('tavern')}
+        />
       </div>
     );
   }

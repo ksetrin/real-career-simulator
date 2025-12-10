@@ -4,7 +4,7 @@ import { COMPANIES } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSubmitRaid } from '../features/submit-raid/model/useSubmitRaid';
 
-export const RaidView = () => {
+export const RaidPage = () => {
   const raidState = useGameStore(state => state.raidState);
   const raidQuestions = useGameStore(state => state.raidQuestions);
   const raidCurrentIdx = useGameStore(state => state.raidCurrentIdx);

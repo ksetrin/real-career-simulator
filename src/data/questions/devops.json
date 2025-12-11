@@ -128,7 +128,7 @@
     "answer": "SLI (Service Level Indicator): измеримая метрика качества сервиса. Примеры: доступность (% запросов с 2xx), latency (% запросов < 200ms), error rate. SLO (Service Level Objective): целевое значение SLI. Пример: availability > 99.9% за 30 дней. SLA (Service Level Agreement): юридическое соглашение с клиентом — что происходит при нарушении SLO (компенсации). Error Budget: 100% - SLO = допустимый объём downtime. 99.9% → 43.8 мин/месяц. Если error budget исчерпан → заморозить новые деплои, сосредоточиться на reliability. Google SRE: error budget снимает напряжение между dev (хотят деплоить) и ops (хотят стабильности)."
   },
   {
-    "id": "sd_013",
+    "id": "ops_017",
     "topic": "CI/CD Pipeline for Frontend",
     "category": "devops",
     "minLevel": 3,
@@ -136,7 +136,7 @@
     "answer": "Опыт работы с CI/CD критичен для современных фронтенд-разработчиков. Типичные задачи включают:\n1. **Настройка стадий пайплайна**: Линтинг (ESLint), форматирование (Prettier), проверка типов (TypeScript), запуск тестов (Jest, Vitest, Cypress).\n2. **Блокировка сборок**: Если линтер или тесты падают, сборка не должна идти в прод.\n3. **Оптимизация сборки**: Настройка Webpack/Vite для уменьшения размера бандла (tree-shaking, code splitting, lazy loading).\n4. **Деплой**: Настройка деплоя на статические хостинги (Vercel, Netlify, S3, Nginx).\nКандидат должен уметь описать, как он интегрирует фронтенд-инструменты в общий DevOps-процесс, обеспечивая качество кода и скорость доставки."
   },
   {
-    "id": "sd_039",
+    "id": "ops_018",
     "topic": "Sprint Delivery and Release Process",
     "category": "devops",
     "minLevel": 2,

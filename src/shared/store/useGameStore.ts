@@ -181,14 +181,14 @@ export const useGameStore = create<GameState>()(
         for (const [key, value] of Object.entries(state)) {
           if (key !== 'actions' && typeof value !== 'function') out[key] = value;
         }
-        return out as GameState;
+        return out as unknown as GameState;
       },
       merge: (persistedState: unknown, currentState: GameState): GameState => {
         if (!persistedState) return currentState;
         const merged = Object.assign({}, currentState, persistedState as Partial<GameState>) as GameState;
         merged.actions = currentState.actions;
         for (const [key, val] of Object.entries(currentState)) {
-          if (typeof val === 'function') (merged as Record<string, unknown>)[key] = val;
+          if (typeof val === 'function') (merged as unknown as Record<string, unknown>)[key] = val;
         }
         if (typeof merged.level !== 'number' || isNaN(merged.level) || merged.level < 1) merged.level = 1;
         if (typeof merged.currentIdx !== 'number' || isNaN(merged.currentIdx) || merged.currentIdx < 0) merged.currentIdx = 0;

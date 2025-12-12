@@ -20,6 +20,7 @@ export const ArenaPage = () => {
   const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);
   const startRaid = useGameStore(state => state.actions.startRaid);
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const skipCurrentQuestion = useGameStore(state => state.actions.skipCurrentQuestion);
 
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
     setUserAnswer(prev => {
@@ -103,6 +104,14 @@ export const ArenaPage = () => {
                   className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-xs md:text-sm cursor-pointer shadow-sm disabled:opacity-40 disabled:bg-slate-200"
                 >
                   {isAnalyzing ? "Oracle is analyzing..." : "Submit to Oracle"}
+                </button>
+
+                <button
+                  onClick={skipCurrentQuestion}
+                  disabled={isAnalyzing}
+                  className="w-full mt-3 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl transition-all uppercase tracking-widest text-xs cursor-pointer border border-slate-300 disabled:opacity-40"
+                >
+                  Skip Question
                 </button>
 
                 {(sttError || oracleError) && (

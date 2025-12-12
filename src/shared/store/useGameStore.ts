@@ -25,6 +25,7 @@ export interface GameStoreActions {
   applyEvaluationResult: PlayerSlice['applyEvaluationResult'];
   applyTrainingResult: PlayerSlice['applyTrainingResult'];
   checkDailyReset: PlayerSlice['checkDailyReset'];
+  skipCurrentQuestion: PlayerSlice['skipCurrentQuestion'];
   // economy
   setCrystals: EconomySlice['setCrystals'];
   setRaidTickets: EconomySlice['setRaidTickets'];
@@ -145,6 +146,7 @@ export const useGameStore = create<GameState>()(
           applyEvaluationResult: player.applyEvaluationResult,
           applyTrainingResult: player.applyTrainingResult,
           checkDailyReset: player.checkDailyReset,
+          skipCurrentQuestion: player.skipCurrentQuestion,
           setCrystals: economy.setCrystals,
           setRaidTickets: economy.setRaidTickets,
           addCrystals: economy.addCrystals,

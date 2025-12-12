@@ -5,6 +5,7 @@ export interface Question {
   minLevel: number;
   question: string;
   answer: string;
+  tier?: number;
 }
 
 export interface Evaluation {

@@ -123,7 +123,7 @@ export const useEvaluateAnswer = () => {
       }
     }
 
-    const available = selectAvailableQuestions({ level });
+    const available = selectAvailableQuestions({ level: levelAfter });
     const newFocusHistory = [...filterRecentFocus(focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
 
     applyEvaluationResult({

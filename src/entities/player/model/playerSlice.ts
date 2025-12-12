@@ -39,11 +39,14 @@ export interface PlayerSlice {
   applyEvaluationResult: (payload: EvaluationResultPayload) => void;
   applyTrainingResult: (payload: TrainingResultPayload) => void;
   checkDailyReset: () => void;
+  skipCurrentQuestion: () => void;
 }
 
 export const selectAvailableQuestions = (state: { level: number }): Question[] => {
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
-  return allQuestions.filter(q => q.minLevel <= lvl);
+  const allowedTier = Math.floor((lvl - 1) / 5) + 1;
+  const available = allQuestions.filter(q => (q.tier || 1) <= allowedTier);
+  return available.length > 0 ? available : allQuestions;
 };
 
 export const selectCurrentQuestion = (state: { level: number; currentIdx: number }): Question => {
@@ -135,6 +138,15 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set) =
         else if (diffDays > 1) newStreak = 1;
       }
       return { streak: newStreak, lastPlayedDate: today };
+    }),
+
+  skipCurrentQuestion: () =>
+    set((state: any) => {
+      const available = selectAvailableQuestions({ level: state.level });
+      return {
+        currentIdx: available.length > 0 ? (state.currentIdx + 1) % available.length : 0,
+        userAnswer: '', // Reset the textarea input
+      };
     }),
 });
 

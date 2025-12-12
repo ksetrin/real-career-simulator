@@ -26,6 +26,7 @@ export interface GameStoreActions {
   applyTrainingResult: PlayerSlice['applyTrainingResult'];
   checkDailyReset: PlayerSlice['checkDailyReset'];
   skipCurrentQuestion: PlayerSlice['skipCurrentQuestion'];
+  toggleCategory: PlayerSlice['toggleCategory'];
   // economy
   setCrystals: EconomySlice['setCrystals'];
   setRaidTickets: EconomySlice['setRaidTickets'];
@@ -147,6 +148,7 @@ export const useGameStore = create<GameState>()(
           applyTrainingResult: player.applyTrainingResult,
           checkDailyReset: player.checkDailyReset,
           skipCurrentQuestion: player.skipCurrentQuestion,
+          toggleCategory: player.toggleCategory,
           setCrystals: economy.setCrystals,
           setRaidTickets: economy.setRaidTickets,
           addCrystals: economy.addCrystals,
@@ -197,6 +199,7 @@ export const useGameStore = create<GameState>()(
         if (typeof merged.exp !== 'number' || isNaN(merged.exp) || merged.exp < 0) merged.exp = 0;
         if (typeof merged.crystals !== 'number' || isNaN(merged.crystals) || merged.crystals < 0) merged.crystals = 0;
         if (typeof merged.raidTickets !== 'number' || isNaN(merged.raidTickets) || merged.raidTickets < 0) merged.raidTickets = 0;
+        if (!Array.isArray(merged.selectedCategories)) merged.selectedCategories = [];
         return merged;
       },
     },

@@ -5,11 +5,13 @@ import quizData from '../data/quiz';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useTrainingClaim } from '../features/training-claim/model/useTrainingClaim';
 import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
+import { CategorySelector } from '../features/toggle-category/ui/CategorySelector';
 
 const allQuizzes = quizData as QuizQuestion[];
 
 export const TrainingPage = () => {
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const selectedCategories = useGameStore(state => state.selectedCategories);
   const { currentFocus, claimTraining } = useTrainingClaim();
 
   const [currentQuiz, setCurrentQuiz] = useState<QuizQuestion | null>(null);
@@ -18,8 +20,13 @@ export const TrainingPage = () => {
   const [isCorrect, setIsCorrect] = useState(false);
 
   const loadRandomQuiz = () => {
-    const randomIndex = Math.floor(Math.random() * allQuizzes.length);
-    setCurrentQuiz(allQuizzes[randomIndex]);
+    const filteredQuizzes = allQuizzes.filter(q => {
+      const qCategory = q.category || q.id.split('-')[0];
+      return selectedCategories.length === 0 || selectedCategories.includes(qCategory);
+    });
+    const quizzesToUse = filteredQuizzes.length > 0 ? filteredQuizzes : allQuizzes;
+    const randomIndex = Math.floor(Math.random() * quizzesToUse.length);
+    setCurrentQuiz(quizzesToUse[randomIndex] || null);
     setSelectedOptionIds([]);
     setIsVerified(false);
     setIsCorrect(false);
@@ -27,7 +34,7 @@ export const TrainingPage = () => {
 
   useEffect(() => {
     loadRandomQuiz();
-  }, []);
+  }, [selectedCategories]);
 
   const handleOptionToggle = (optionId: string) => {
     if (isVerified || !currentQuiz) return;
@@ -72,7 +79,15 @@ export const TrainingPage = () => {
   return (
     <div className="w-full max-w-2xl mt-4 md:mt-8 animate-in fade-in duration-700 px-2 md:px-0">
       <ViewHeader title="Training Grounds" onBack={() => setCurrentView('dashboard')} />
-      <div className="mt-8 bg-white border border-slate-200 rounded-3xl p-6 md:p-8 flex flex-col items-center shadow-sm">
+
+      <div className="w-full mt-6 bg-slate-50 border border-slate-200 rounded-3xl p-6 shadow-sm">
+        <h3 className="text-xs font-bold text-slate-700 uppercase tracking-widest mb-3">
+          Select Disciplines (Leave empty for all)
+        </h3>
+        <CategorySelector />
+      </div>
+
+      <div className="w-full mt-8 bg-white border border-slate-200 rounded-3xl p-6 md:p-8 flex flex-col items-center shadow-sm">
         <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4 border border-slate-200 bg-slate-50 px-3 py-1 rounded-full">
           {currentQuiz.category}
         </span>

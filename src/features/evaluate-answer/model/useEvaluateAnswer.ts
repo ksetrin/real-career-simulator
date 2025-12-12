@@ -41,6 +41,7 @@ export const useEvaluateAnswer = () => {
   const showLevelUp = useGameStore(s => s.showLevelUp);
   const currentFocus = useGameStore(selectCurrentFocus);
   const currentQuestion = useGameStore(selectCurrentQuestion);
+  const selectedCategories = useGameStore(s => s.selectedCategories);
 
   const applyEvaluationResult = useGameStore(s => s.actions.applyEvaluationResult);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
@@ -123,7 +124,7 @@ export const useEvaluateAnswer = () => {
       }
     }
 
-    const available = selectAvailableQuestions({ level: levelAfter });
+    const available = selectAvailableQuestions({ level: levelAfter, selectedCategories });
     const newFocusHistory = [...filterRecentFocus(focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
 
     applyEvaluationResult({

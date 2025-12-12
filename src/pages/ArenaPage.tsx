@@ -16,6 +16,7 @@ export const ArenaPage = () => {
   const userAnswer = useGameStore(state => state.userAnswer);
   const techDebt = useGameStore(selectTechDebt);
   const clearedQuestions = useGameStore(state => state.clearedQuestions);
+  const selectedCategories = useGameStore(state => state.selectedCategories);
 
   const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);
   const startRaid = useGameStore(state => state.actions.startRaid);
@@ -52,6 +53,22 @@ export const ArenaPage = () => {
 
       {currentFocus > 0 ? (
         <div className="w-full relative animate-in slide-in-from-bottom-4 duration-500">
+          {/* Active Disciplines Indicator */}
+          <div className="w-full mb-3.5 px-1 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold text-slate-400">
+            <span>Disciplines:</span>
+            {selectedCategories.length === 0 ? (
+              <span className="bg-slate-50 text-slate-500 px-2.5 py-0.5 border border-slate-200 rounded-lg">
+                All
+              </span>
+            ) : (
+              selectedCategories.map(cat => (
+                <span key={cat} className="bg-blue-50 text-blue-600 px-2.5 py-0.5 border border-blue-200/60 rounded-lg">
+                  {cat}
+                </span>
+              ))
+            )}
+          </div>
+
           <div className="relative bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md">
             <div className="mb-4 flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">
               <span className="bg-blue-50 text-blue-700 px-2.5 py-1 border border-blue-200/60 rounded truncate max-w-[120px]">

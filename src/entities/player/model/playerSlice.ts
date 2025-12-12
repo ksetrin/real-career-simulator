@@ -35,21 +35,31 @@ export interface PlayerSlice {
   lastPlayedDate: string;
   clearedQuestions: string[];
   inventory: string[];
+  selectedCategories: string[];
   setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
   applyEvaluationResult: (payload: EvaluationResultPayload) => void;
   applyTrainingResult: (payload: TrainingResultPayload) => void;
   checkDailyReset: () => void;
   skipCurrentQuestion: () => void;
+  toggleCategory: (category: string) => void;
 }
 
-export const selectAvailableQuestions = (state: { level: number }): Question[] => {
+export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[] }): Question[] => {
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
   const allowedTier = Math.floor((lvl - 1) / 5) + 1;
-  const available = allQuestions.filter(q => (q.tier || 1) <= allowedTier);
+  const selectedCats = state.selectedCategories || [];
+  
+  const available = allQuestions.filter(q => {
+    const matchesTier = (q.tier || 1) <= allowedTier;
+    const qCategory = q.category || String(q.id).split('-')[0];
+    const matchesCategory = selectedCats.length === 0 || selectedCats.includes(qCategory);
+    return matchesTier && matchesCategory;
+  });
+
   return available.length > 0 ? available : allQuestions;
 };
 
-export const selectCurrentQuestion = (state: { level: number; currentIdx: number }): Question => {
+export const selectCurrentQuestion = (state: { level: number; currentIdx: number; selectedCategories?: string[] }): Question => {
   const available = selectAvailableQuestions(state);
   if (available.length === 0) return allQuestions[0];
   const idx =
@@ -96,6 +106,7 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set) =
   lastPlayedDate: '',
   clearedQuestions: [],
   inventory: [],
+  selectedCategories: [],
 
   setInventory: (val) =>
     set((state: any) => ({
@@ -142,11 +153,22 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set) =
 
   skipCurrentQuestion: () =>
     set((state: any) => {
-      const available = selectAvailableQuestions({ level: state.level });
+      const available = selectAvailableQuestions({
+        level: state.level,
+        selectedCategories: state.selectedCategories,
+      });
       return {
         currentIdx: available.length > 0 ? (state.currentIdx + 1) % available.length : 0,
         userAnswer: '', // Reset the textarea input
       };
+    }),
+
+  toggleCategory: (category: string) =>
+    set((state: any) => {
+      const selected = state.selectedCategories.includes(category)
+        ? state.selectedCategories.filter((c: string) => c !== category)
+        : [...state.selectedCategories, category];
+      return { selectedCategories: selected, currentIdx: 0 };
     }),
 });
 

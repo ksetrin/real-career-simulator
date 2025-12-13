@@ -3,7 +3,6 @@ import {
   useGameStore,
   selectCurrentQuestion,
   selectCurrentFocus,
-  selectAvailableQuestions,
   selectExpInfo,
   selectTechDebt,
 } from '../../../shared/store/useGameStore';
@@ -34,7 +33,7 @@ export const useEvaluateAnswer = () => {
   const skills = useGameStore(s => s.skills);
   const clearedQuestions = useGameStore(s => s.clearedQuestions);
   const focusHistory = useGameStore(s => s.focusHistory);
-  const currentIdx = useGameStore(s => s.currentIdx);
+  const currentQuestionId = useGameStore(s => s.currentQuestionId);
   const inventory = useGameStore(s => s.inventory);
   const offers = useGameStore(s => s.offers);
   const archiveLogs = useGameStore(s => s.archiveLogs);
@@ -46,7 +45,7 @@ export const useEvaluateAnswer = () => {
   const applyEvaluationResult = useGameStore(s => s.actions.applyEvaluationResult);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
-  const expInfo = selectExpInfo({ evaluation, inventory, offers, currentIdx, level });
+  const expInfo = selectExpInfo({ evaluation, inventory, offers, currentQuestionId, level, selectedCategories });
 
   const handleEvaluate = async () => {
     if (!userAnswer.trim() || currentFocus === 0) return;
@@ -73,7 +72,7 @@ export const useEvaluateAnswer = () => {
 
   const handleClaim = () => {
     if (!evaluation || !currentQuestion) return;
-    const info = selectExpInfo({ evaluation, inventory, offers, currentIdx, level });
+    const info = selectExpInfo({ evaluation, inventory, offers, currentQuestionId, level, selectedCategories });
     if (!info) return;
 
     const { finalExp } = info;
@@ -124,7 +123,6 @@ export const useEvaluateAnswer = () => {
       }
     }
 
-    const available = selectAvailableQuestions({ level: levelAfter, selectedCategories });
     const newFocusHistory = [...filterRecentFocus(focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
 
     applyEvaluationResult({
@@ -136,7 +134,6 @@ export const useEvaluateAnswer = () => {
       crystalReward,
       clearedQuestions: newClearedQuestions,
       focusHistory: newFocusHistory,
-      nextIdx: available.length > 0 ? (currentIdx + 1) % available.length : 0,
     });
 
     setEvaluation(null);

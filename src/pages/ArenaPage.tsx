@@ -17,11 +17,13 @@ export const ArenaPage = () => {
   const techDebt = useGameStore(selectTechDebt);
   const clearedQuestions = useGameStore(state => state.clearedQuestions);
   const selectedCategories = useGameStore(state => state.selectedCategories);
+  const currentQuestionId = useGameStore(state => state.currentQuestionId);
 
   const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);
   const startRaid = useGameStore(state => state.actions.startRaid);
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
   const skipCurrentQuestion = useGameStore(state => state.actions.skipCurrentQuestion);
+  const rollNextQuestion = useGameStore(state => state.actions.rollNextQuestion);
 
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
     setUserAnswer(prev => {
@@ -31,6 +33,12 @@ export const ArenaPage = () => {
   });
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (currentQuestionId === null) {
+      rollNextQuestion();
+    }
+  }, [currentQuestionId, rollNextQuestion]);
 
   useEffect(() => {
     if (textareaRef.current) {

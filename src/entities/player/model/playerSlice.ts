@@ -30,18 +30,20 @@ export interface PlayerSlice {
   level: number;
   exp: number;
   skills: Skills;
-  currentIdx: number;
   streak: number;
   lastPlayedDate: string;
   clearedQuestions: string[];
   inventory: string[];
   selectedCategories: string[];
+  currentQuestionId: string | null;
+  seenQuestionsToday: string[];
   setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
-  applyEvaluationResult: (payload: EvaluationResultPayload) => void;
+  applyEvaluationResult: (payload: Omit<EvaluationResultPayload, 'nextIdx'>) => void;
   applyTrainingResult: (payload: TrainingResultPayload) => void;
   checkDailyReset: () => void;
   skipCurrentQuestion: () => void;
   toggleCategory: (category: string) => void;
+  rollNextQuestion: () => void;
 }
 
 export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[] }): Question[] => {
@@ -59,22 +61,22 @@ export const selectAvailableQuestions = (state: { level: number; selectedCategor
   return available.length > 0 ? available : allQuestions;
 };
 
-export const selectCurrentQuestion = (state: { level: number; currentIdx: number; selectedCategories?: string[] }): Question => {
+export const selectCurrentQuestion = (state: { currentQuestionId: string | null; level: number; selectedCategories?: string[] }): Question => {
+  if (state.currentQuestionId) {
+    const found = allQuestions.find(q => String(q.id) === String(state.currentQuestionId));
+    if (found) return found;
+  }
   const available = selectAvailableQuestions(state);
-  if (available.length === 0) return allQuestions[0];
-  const idx =
-    typeof state.currentIdx === 'number' && !isNaN(state.currentIdx) && state.currentIdx >= 0
-      ? state.currentIdx
-      : 0;
-  return available[idx % available.length] || available[0] || allQuestions[0];
+  return available[0] || allQuestions[0];
 };
 
 export const selectExpInfo = (state: {
   evaluation: Evaluation | null;
   inventory: string[];
   offers: string[];
-  currentIdx: number;
+  currentQuestionId: string | null;
   level: number;
+  selectedCategories?: string[];
 }) => {
   if (!state.evaluation) return null;
   const baseExp = Math.round(state.evaluation.score / 5);
@@ -97,35 +99,44 @@ export const selectExpInfo = (state: {
   return { baseExp, multiplier, finalExp: Math.round(baseExp * multiplier) };
 };
 
-export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set) => ({
+export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, get) => ({
   level: 1,
   exp: 0,
   skills: DEFAULT_SKILLS,
-  currentIdx: 0,
   streak: 1,
   lastPlayedDate: '',
   clearedQuestions: [],
   inventory: [],
   selectedCategories: [],
+  currentQuestionId: null,
+  seenQuestionsToday: [],
 
   setInventory: (val) =>
     set((state: any) => ({
       inventory: typeof val === 'function' ? val(state.inventory) : val,
     })),
 
-  applyEvaluationResult: (payload) =>
-    set((state: any) => ({
-      archiveLogs: [payload.entry, ...state.archiveLogs],
-      exp: payload.expAfter,
-      level: payload.levelAfter,
-      showLevelUp: payload.showLevelUp,
-      skills: payload.skills,
-      crystals: state.crystals + payload.crystalReward,
-      clearedQuestions: payload.clearedQuestions,
-      focusHistory: payload.focusHistory,
-      userAnswer: '',
-      currentIdx: payload.nextIdx,
-    })),
+  applyEvaluationResult: (payload) => {
+    set((state: any) => {
+      const currentQuestionId = state.currentQuestionId;
+      const seen = currentQuestionId && !state.seenQuestionsToday.includes(currentQuestionId)
+        ? [...state.seenQuestionsToday, currentQuestionId]
+        : state.seenQuestionsToday;
+      return {
+        archiveLogs: [payload.entry, ...state.archiveLogs],
+        exp: payload.expAfter,
+        level: payload.levelAfter,
+        showLevelUp: payload.showLevelUp,
+        skills: payload.skills,
+        crystals: state.crystals + payload.crystalReward,
+        clearedQuestions: payload.clearedQuestions,
+        focusHistory: payload.focusHistory,
+        userAnswer: '',
+        seenQuestionsToday: seen,
+      };
+    });
+    get().rollNextQuestion();
+  },
 
   applyTrainingResult: (payload) =>
     set({
@@ -148,28 +159,70 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set) =
         if (diffDays === 1) newStreak += 1;
         else if (diffDays > 1) newStreak = 1;
       }
-      return { streak: newStreak, lastPlayedDate: today };
+      return { streak: newStreak, lastPlayedDate: today, seenQuestionsToday: [] };
     }),
 
-  skipCurrentQuestion: () =>
+  skipCurrentQuestion: () => {
     set((state: any) => {
-      const available = selectAvailableQuestions({
-        level: state.level,
-        selectedCategories: state.selectedCategories,
-      });
+      const currentQuestionId = state.currentQuestionId;
+      const seen = currentQuestionId && !state.seenQuestionsToday.includes(currentQuestionId)
+        ? [...state.seenQuestionsToday, currentQuestionId]
+        : state.seenQuestionsToday;
       return {
-        currentIdx: available.length > 0 ? (state.currentIdx + 1) % available.length : 0,
-        userAnswer: '', // Reset the textarea input
+        userAnswer: '',
+        seenQuestionsToday: seen,
       };
-    }),
+    });
+    get().rollNextQuestion();
+  },
 
-  toggleCategory: (category: string) =>
+  toggleCategory: (category: string) => {
     set((state: any) => {
       const selected = state.selectedCategories.includes(category)
         ? state.selectedCategories.filter((c: string) => c !== category)
         : [...state.selectedCategories, category];
-      return { selectedCategories: selected, currentIdx: 0 };
-    }),
+      return { selectedCategories: selected, currentQuestionId: null };
+    });
+    get().rollNextQuestion();
+  },
+
+  rollNextQuestion: () => {
+    const today = new Date().toISOString().split('T')[0];
+    set((state: any) => {
+      let seen = state.seenQuestionsToday;
+      let lastDate = state.lastPlayedDate;
+      if (lastDate !== today) {
+        seen = [];
+        lastDate = today;
+      }
+
+      const available = selectAvailableQuestions({
+        level: state.level,
+        selectedCategories: state.selectedCategories,
+      });
+
+      let pool = available.filter((q: Question) => !seen.includes(String(q.id)));
+      if (pool.length === 0) {
+        seen = [];
+        pool = available;
+      }
+
+      if (pool.length === 0) {
+        return {
+          seenQuestionsToday: seen,
+          lastPlayedDate: lastDate,
+          currentQuestionId: null,
+        };
+      }
+
+      const randomQ = pool[Math.floor(Math.random() * pool.length)];
+      return {
+        seenQuestionsToday: seen,
+        lastPlayedDate: lastDate,
+        currentQuestionId: String(randomQ.id),
+      };
+    });
+  },
 });
 
 export { selectTechDebt };

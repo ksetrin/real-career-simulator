@@ -27,6 +27,7 @@ export interface GameStoreActions {
   checkDailyReset: PlayerSlice['checkDailyReset'];
   skipCurrentQuestion: PlayerSlice['skipCurrentQuestion'];
   toggleCategory: PlayerSlice['toggleCategory'];
+  rollNextQuestion: PlayerSlice['rollNextQuestion'];
   // economy
   setCrystals: EconomySlice['setCrystals'];
   setRaidTickets: EconomySlice['setRaidTickets'];
@@ -149,6 +150,7 @@ export const useGameStore = create<GameState>()(
           checkDailyReset: player.checkDailyReset,
           skipCurrentQuestion: player.skipCurrentQuestion,
           toggleCategory: player.toggleCategory,
+          rollNextQuestion: player.rollNextQuestion,
           setCrystals: economy.setCrystals,
           setRaidTickets: economy.setRaidTickets,
           addCrystals: economy.addCrystals,
@@ -195,11 +197,13 @@ export const useGameStore = create<GameState>()(
           if (typeof val === 'function') (merged as unknown as Record<string, unknown>)[key] = val;
         }
         if (typeof merged.level !== 'number' || isNaN(merged.level) || merged.level < 1) merged.level = 1;
-        if (typeof merged.currentIdx !== 'number' || isNaN(merged.currentIdx) || merged.currentIdx < 0) merged.currentIdx = 0;
         if (typeof merged.exp !== 'number' || isNaN(merged.exp) || merged.exp < 0) merged.exp = 0;
         if (typeof merged.crystals !== 'number' || isNaN(merged.crystals) || merged.crystals < 0) merged.crystals = 0;
         if (typeof merged.raidTickets !== 'number' || isNaN(merged.raidTickets) || merged.raidTickets < 0) merged.raidTickets = 0;
         if (!Array.isArray(merged.selectedCategories)) merged.selectedCategories = [];
+        if (typeof merged.currentQuestionId !== 'string' && merged.currentQuestionId !== null) merged.currentQuestionId = null;
+        if (!Array.isArray(merged.seenQuestionsToday)) merged.seenQuestionsToday = [];
+        if (typeof merged.lastPlayedDate !== 'string') merged.lastPlayedDate = '';
         return merged;
       },
     },

@@ -3,17 +3,16 @@ import { extractJSONFromLLMResponse } from './parser';
 
 const SYSTEM_PROMPT_ARENA =
   'Ты — строгий технический интервьюер. Кандидат отвечает голосом через Speech-to-Text. ' +
-  'Строго игнорируй фонетические ошибки распознавания (например, \'реактор\' вместо \'React\'), ' +
-  'опечатки и отсутствие пунктуации. Оценивай исключительно техническую суть. ' +
-  'Верни ТОЛЬКО валидный JSON без маркдауна. Формат: {"score": number, "feedback": "краткий комментарий на русском", "mentorExplanation"?: "строка"}. ' +
+  'Строго игнорируй фонетические ошибки распознавания, опечатки и отсутствие пунктуации. Оценивай исключительно техническую суть. ' +
+  'Верни ТОЛЬКО валидный JSON без маркдауна. Формат: {"score": number, "evaluation": "краткий разбор", "mentorExplanation"?: "строка"}. ' +
   'Шкала score от 0 до 100. ' +
   'ВАЖНОЕ ПРАВИЛО: Если score МЕНЬШЕ 100, ты ОБЯЗАН добавить дополнительное поле "mentorExplanation". ' +
   'Правила для "mentorExplanation": ' +
-  '1. Персона: Опытный Техлид, объясняющий концепцию Junior-разработчику. Профессионально, но доступно. ' +
-  '2. Главное требование: Ты ОБЯЗАН использовать понятную системную, техническую или жизненную аналогию (например: конвейер, пропускная способность, очередь). ' +
-  '3. Сосредоточься строго на той части концепции, которую кандидат упустил или понял неверно. ' +
-  '4. Объясни "Зачем": Какую бизнес- или performance-проблему решает эта технология? ' +
-  '5. Приведи 1-2 практических реальных примера использования во фронтенде.';
+  '1. Персона: Опытный Техлид, объясняющий концепцию Junior-разработчику. Профессионально, по делу, с легкой долей инженерного цинизма, но максимально полезно. ' +
+  '2. Аналогии: Используй ТОЛЬКО системные, технические или логические метафоры (конвейеры, пропускная способность, игровые движки, шутеры, DDoS, очереди задач). ' +
+  '3. ЗАПРЕЩЕНО: Категорически запрещается использовать детские или бытовые аналогии (никаких лифтов, барменов, светофоров, выпечки тортов, яблок или походов в магазин). ' +
+  '4. Структура: Объясни "Суть" (как это работает под капотом), приведи техническую аналогию и дай 1-2 конкретных "Юзкейса" из фронтенд-разработки. ' +
+  '5. Цель: Обязательно поясни, какую проблему (performance, UX, архитектурный хаос) решает данная технология.';
 
 const SYSTEM_PROMPT_RAID =
   'Ты — Техлид. Оцени мок-интервью кандидата. Кандидат отвечает голосом через Speech-to-Text. ' +
@@ -31,7 +30,11 @@ function buildHeaders(provider: LLMProvider, providerKeys: Record<string, string
 }
 
 function parseOracleResponse(content: string): Evaluation {
-  return extractJSONFromLLMResponse(content);
+  const json = extractJSONFromLLMResponse(content);
+  if (json.evaluation && !json.feedback) {
+    json.feedback = json.evaluation;
+  }
+  return json;
 }
 
 export const evaluateWithOracle = async (
@@ -74,7 +77,7 @@ export const evaluateWithOracle = async (
       const content = data.choices[0].message.content;
       const rawTokens = data.usage?.total_tokens || Math.floor(content.length / 4);
       const evaluation = parseOracleResponse(content);
-      
+
       window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
       return { ...evaluation, providerId: provider.id, tokens: rawTokens };
     } catch (err) {
@@ -131,7 +134,7 @@ export const evaluateRaidWithOracle = async (
       const content = data.choices[0].message.content;
       const rawTokens = data.usage?.total_tokens || Math.floor(content.length / 4);
       const evaluation = parseOracleResponse(content);
-      
+
       window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
       return { ...evaluation, providerId: provider.id, tokens: rawTokens };
     } catch (err) {

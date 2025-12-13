@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
@@ -18,6 +19,7 @@ export const ArenaPage = () => {
   const clearedQuestions = useGameStore(state => state.clearedQuestions);
   const selectedCategories = useGameStore(state => state.selectedCategories);
   const currentQuestionId = useGameStore(state => state.currentQuestionId);
+  const mentorExplanation = useGameStore(state => state.mentorExplanation);
 
   const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);
   const startRaid = useGameStore(state => state.actions.startRaid);
@@ -176,6 +178,23 @@ export const ArenaPage = () => {
                       </div>
                     )}
                   </>
+                )}
+
+                {mentorExplanation && (
+                  <div className="mb-4 bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 relative overflow-hidden">
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-indigo-400"></div>
+                    
+                    <div className="flex items-center gap-2 mb-3">
+                      <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <h4 className="font-semibold text-indigo-900 text-sm uppercase tracking-wider">Tech Lead's Note</h4>
+                    </div>
+                    
+                    <div className="text-slate-700 leading-relaxed text-sm [&>p]:mb-2 [&>strong]:font-semibold [&>strong]:text-indigo-950 [&_code]:bg-indigo-100/50 [&_code]:text-indigo-800 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md [&_code]:text-[0.85em] [&_code]:font-mono">
+                      <ReactMarkdown>{mentorExplanation}</ReactMarkdown>
+                    </div>
+                  </div>
                 )}
 
                 {expInfo && expInfo.multiplier > 1 && (

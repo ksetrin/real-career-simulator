@@ -20,6 +20,7 @@ export interface GameStoreActions {
   // arena
   setUserAnswer: ArenaSlice['setUserAnswer'];
   setShowLevelUp: ArenaSlice['setShowLevelUp'];
+  setMentorExplanation: ArenaSlice['setMentorExplanation'];
   // player
   setInventory: PlayerSlice['setInventory'];
   applyEvaluationResult: PlayerSlice['applyEvaluationResult'];
@@ -144,6 +145,7 @@ export const useGameStore = create<GameState>()(
           setCurrentView: app.setCurrentView,
           setUserAnswer: arena.setUserAnswer,
           setShowLevelUp: arena.setShowLevelUp,
+          setMentorExplanation: arena.setMentorExplanation,
           setInventory: player.setInventory,
           applyEvaluationResult: player.applyEvaluationResult,
           applyTrainingResult: player.applyTrainingResult,

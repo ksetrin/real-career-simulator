@@ -132,6 +132,7 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
         clearedQuestions: payload.clearedQuestions,
         focusHistory: payload.focusHistory,
         userAnswer: '',
+        mentorExplanation: null,
         seenQuestionsToday: seen,
       };
     });
@@ -170,6 +171,7 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
         : state.seenQuestionsToday;
       return {
         userAnswer: '',
+        mentorExplanation: null,
         seenQuestionsToday: seen,
       };
     });

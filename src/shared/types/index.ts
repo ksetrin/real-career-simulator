@@ -11,6 +11,7 @@ export interface Question {
 export interface Evaluation {
   score: number;
   feedback: string;
+  mentorExplanation?: string;
   providerId?: string;
   tokens?: number;
 }
@@ -45,6 +46,7 @@ export interface ArchiveEntry {
     answer?: string;
     userAnswer?: string;
     feedback?: string;
+    mentorExplanation?: string;
     questions?: Question[];
     answers?: string[];
   };

@@ -62,6 +62,8 @@ export const useEvaluateAnswer = () => {
         providers,
       );
       setEvaluation(result);
+      const setMentorExplanation = useGameStore.getState().actions.setMentorExplanation;
+      setMentorExplanation(result.mentorExplanation || null);
       recordTelemetry(result.providerId, result.tokens, result.score);
     } catch {
       setError('All Oracle connections failed. Configure a provider in Settings.');
@@ -89,6 +91,7 @@ export const useEvaluateAnswer = () => {
         answer: currentQuestion.answer,
         userAnswer,
         feedback: evaluation.feedback,
+        mentorExplanation: evaluation.mentorExplanation,
       },
     };
 

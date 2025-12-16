@@ -26,6 +26,13 @@ src/features/
 | `training-claim` | `useTrainingClaim` | `TrainingPage` |
 | `toggle-category` | (CategorySelector UI) | `TrainingPage` |
 
+## TypeScript Requirements
+
+- All hook return types must be explicitly annotated or unambiguously inferrable.
+- All parameters of returned functions must be typed.
+- No `any`. If a function receives data from a dynamic source (e.g., an API response), accept it as `unknown` and narrow before use.
+- Payload types for store actions (e.g., `EvaluationResultPayload`) are imported with `import type` from the entity slice that defines them.
+
 ## Feature Hook Contract
 
 A feature hook must:

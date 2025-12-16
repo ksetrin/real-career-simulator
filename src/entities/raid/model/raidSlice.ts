@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { Question, Evaluation, RaidState, ArchiveEntry } from '../../../shared/types';
+import type { BaseGameState } from '../../../shared/store/storeState';
 import { COMPANIES } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
 
@@ -32,7 +33,7 @@ export interface RaidSlice {
   applyRaidResult: (payload: RaidResultPayload) => void;
 }
 
-export const createRaidSlice: StateCreator<any, [], [], RaidSlice> = (set) => ({
+export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (set) => ({
   raidState: 'inactive',
   raidQuestions: [],
   raidAnswers: [],
@@ -49,7 +50,7 @@ export const createRaidSlice: StateCreator<any, [], [], RaidSlice> = (set) => ({
     })),
 
   startRaid: () =>
-    set((state: any) => {
+    set((state: BaseGameState) => {
       if (state.raidTickets <= 0) return {};
       const hardQs = allQuestions
         .filter(q => q.minLevel >= 2)
@@ -67,7 +68,7 @@ export const createRaidSlice: StateCreator<any, [], [], RaidSlice> = (set) => ({
     }),
 
   startCompanyRaid: (companyId) =>
-    set((state: any) => {
+    set((state: BaseGameState) => {
       const company = COMPANIES.find(c => c.id === companyId);
       if (!company || state.crystals < company.cost) return {};
       const companyQs = allQuestions
@@ -96,7 +97,7 @@ export const createRaidSlice: StateCreator<any, [], [], RaidSlice> = (set) => ({
     set({ raidAnswers: newAnswers, raidUserAnswer: '', raidState: 'evaluating' }),
 
   applyRaidResult: (payload) =>
-    set((state: any) => ({
+    set((state: BaseGameState) => ({
       raidResult: payload.result,
       raidState: 'result',
       raidAnswers: payload.raidAnswers,

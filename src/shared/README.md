@@ -24,6 +24,20 @@ src/shared/
     saveManager.ts       localStorage utilities.
 ```
 
+## TypeScript Requirements
+
+- No `any` is permitted anywhere in this layer.
+- Dynamic JSON parsing returns `Record<string, unknown>`. Callers narrow or cast with `as unknown as T` and must have a comment explaining the boundary.
+- Browser APIs without standard TypeScript lib coverage (e.g., Web Speech API) must have a declaration file in `src/shared/types/*.d.ts`. Use interface augmentation to extend the global `Window` type.
+
+## Store State Type (`storeState.ts`)
+
+Defines `BaseGameState` as the intersection of all entity slice interfaces:
+```
+BaseGameState = AppSlice & ArenaSlice & PlayerSlice & EconomySlice & SettingsSlice & ArchiveSlice & RaidSlice
+```
+This file is imported with `import type` only by entity slice files. The circular type dependency is intentional and resolved safely by TypeScript's type erasure. When a new slice is added, add it to `BaseGameState` here AND to `GameState` in `useGameStore.ts`.
+
 ## Store Facade (`useGameStore.ts`)
 
 This file is the only place that calls `create()` and `persist()`. It:

@@ -82,6 +82,30 @@ Cross-imports between features (feature A importing from feature B) are forbidde
 3. Create `src/entities/<domain>/lib/` for pure functions if needed.
 4. Create `src/entities/<domain>/ui/` for presentational components if needed.
 
+## TypeScript Requirements
+
+Every file in this codebase must satisfy strict TypeScript. `npx tsc --noEmit` must always exit with zero errors.
+
+### Prohibited
+
+- `any` type annotation in any form (`: any`, `as any`, `<any>`, implicit `any`). Zero tolerance.
+- Untyped function parameters or return values.
+- Untyped component props (all props must have an explicit interface or inline type).
+
+### Required
+
+- All function parameters and return types must be explicitly annotated when TypeScript cannot infer them unambiguously.
+- All React component prop types must be defined as a local interface in the same file.
+- Cross-slice `set` callbacks in Zustand slices must use `BaseGameState` (from `src/shared/store/storeState.ts`) as the parameter type, not `any`.
+- Slice creators must be typed as `StateCreator<BaseGameState, [], [], SliceType>`.
+- Browser APIs without TypeScript lib coverage must have a type declaration file under `src/shared/types/*.d.ts`.
+- Dynamic JSON responses (e.g., from LLM) must be typed as `Record<string, unknown>` at the parse boundary, then narrowed or cast explicitly at the consumer.
+
+### Allowed Exceptions (must be commented)
+
+- `as unknown as T` at explicit parse/cast boundaries (e.g., `extractJSONFromLLMResponse` consumer in `oracle.ts`).
+- `import type { BaseGameState }` in entity slice files creates circular type-only imports. This is safe in TypeScript because type imports are erased at compile time. Do not convert these to value imports.
+
 ## Hard Constraints
 
 - No backend. No external databases. No server-side code.

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SettingsModal } from '../widgets/SettingsModal';
 import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
 import { useGameStore, selectCurrentFocus } from '../shared/store/useGameStore';
+import type { ViewType } from '../shared/types';
 import { useClaimIdleRewards } from '../features/claim-idle-rewards/model/useClaimIdleRewards';
 import { StatCard } from '../entities/player/ui/StatCard';
 
@@ -29,7 +30,7 @@ export const DashboardPage = () => {
     { label: 'Artifacts', value: inventory.length, icon: '💍', color: 'text-amber-600' }
   ];
 
-  const navItems = [
+  const navItems: Array<{ view: ViewType; label: string; title: string; desc: string; icon: string; color: string; textColor: string }> = [
     { view: 'arena', label: 'Training', title: 'Enter Arena', desc: 'Practise single questions and earn EXP.', icon: '⚔️', color: 'hover:border-blue-300 hover:shadow-md', textColor: 'text-blue-600' },
     { view: 'archive', label: 'Knowledge', title: 'Archive', desc: 'Review your legendary answers and raids.', icon: '📜', color: 'hover:border-emerald-300 hover:shadow-md', textColor: 'text-emerald-600' },
     { view: 'talents', label: 'Mastery', title: 'Talent Tree', desc: 'Check your skills progression.', icon: '🔮', color: 'hover:border-indigo-300 hover:shadow-md', textColor: 'text-indigo-650' },
@@ -111,7 +112,7 @@ export const DashboardPage = () => {
         {navItems.map(item => (
           <button
             key={item.view}
-            onClick={() => setCurrentView(item.view as any)}
+            onClick={() => setCurrentView(item.view)}
             className={`group relative bg-white border border-slate-200 p-6 md:p-8 rounded-3xl text-left ${item.color} transition-all overflow-hidden cursor-pointer shadow-sm`}
           >
             <div className="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all">{item.icon}</div>

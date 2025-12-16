@@ -30,6 +30,14 @@ Not every domain requires all three subdirectories. Create only what is needed.
 | `arena` | `userAnswer`, `showLevelUp`, `mentorExplanation` | — | — |
 | `app` | `currentView` | — | — |
 
+## TypeScript Requirements for Slices
+
+- Slice creator type: `StateCreator<BaseGameState, [], [], SliceType>`. Import `BaseGameState` with `import type { BaseGameState } from '../../../shared/store/storeState'`.
+- `set` callbacks that access only the slice's own state may annotate the parameter as `SliceType`. Callbacks that access cross-slice state must annotate the parameter as `BaseGameState`.
+- `get()` returns `BaseGameState` — no cast required for cross-slice field access.
+- The `import type { BaseGameState }` creates a circular type-only import. This is intentional and safe. Do not remove it or convert it to a value import.
+- Payload interfaces for batch setters (e.g., `EvaluationResultPayload`) are exported from the slice file and imported with `import type` by feature hooks.
+
 ## Slice Rules
 
 - Slice actions are synchronous and atomic. They call `set()` exactly once per action.

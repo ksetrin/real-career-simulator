@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { LLMProvider } from '../shared/types';
 import { exportSave, importSave } from '../shared/utils/saveManager';
 import { useGameStore } from '../shared/store/useGameStore';
 
@@ -11,7 +12,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
   const [activeTab, setActiveTab] = useState<'connection' | 'storage'>('connection');
   const [importString, setImportString] = useState('');
   const [copyStatus, setCopyStatus] = useState('Copy to Clipboard');
-  const [providerToDelete, setProviderToDelete] = useState<any | null>(null);
+  const [providerToDelete, setProviderToDelete] = useState<LLMProvider | null>(null);
   const [showImportConfirm, setShowImportConfirm] = useState(false);
 
   // Subscribe to Zustand store

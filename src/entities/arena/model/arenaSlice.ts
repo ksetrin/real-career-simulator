@@ -1,4 +1,5 @@
 import type { StateCreator } from 'zustand';
+import type { BaseGameState } from '../../../shared/store/storeState';
 
 export interface ArenaSlice {
   userAnswer: string;
@@ -9,7 +10,7 @@ export interface ArenaSlice {
   setMentorExplanation: (expl: string | null) => void;
 }
 
-export const createArenaSlice: StateCreator<any, [], [], ArenaSlice> = (set) => ({
+export const createArenaSlice: StateCreator<BaseGameState, [], [], ArenaSlice> = (set) => ({
   userAnswer: '',
   showLevelUp: false,
   mentorExplanation: null,

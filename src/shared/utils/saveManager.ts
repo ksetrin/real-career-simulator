@@ -7,7 +7,7 @@ import { useGameStore } from '../store/useGameStore';
 
 export const exportSave = (): string => {
   const state = useGameStore.getState();
-  const saveData: Record<string, any> = {};
+  const saveData: Record<string, unknown> = {};
   
   // Filter out actions (functions) and nested actions object
   Object.entries(state).forEach(([key, value]) => {

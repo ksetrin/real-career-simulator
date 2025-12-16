@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { LLMProvider } from '../../../shared/types';
+import type { BaseGameState } from '../../../shared/store/storeState';
 
 export interface SettingsSlice {
   providers: LLMProvider[];
@@ -20,7 +21,7 @@ const DEFAULT_PROVIDERS: LLMProvider[] = [{
   requiresKey: true,
 }];
 
-export const createSettingsSlice: StateCreator<any, [], [], SettingsSlice> = (set) => ({
+export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSlice> = (set) => ({
   providers: DEFAULT_PROVIDERS,
   providerKeys: {},
   activeProviders: ['groq'],

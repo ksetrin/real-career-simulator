@@ -3,7 +3,7 @@
  * Sanitizes reasoning models' <think> tags, strips markdown wrappers,
  * and extracts the outermost object boundaries to prevent SyntaxErrors.
  */
-export function extractJSONFromLLMResponse(rawText: string): any {
+export function extractJSONFromLLMResponse(rawText: string): Record<string, unknown> {
   if (!rawText) {
     throw new Error('LLM response content is empty.');
   }

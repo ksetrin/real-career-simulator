@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { Question, Evaluation, Skills, ArchiveEntry } from '../../../shared/types';
+import type { BaseGameState } from '../../../shared/store/storeState';
 import { DEFAULT_SKILLS, ARTIFACTS, COMPANIES } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
@@ -99,7 +100,7 @@ export const selectExpInfo = (state: {
   return { baseExp, multiplier, finalExp: Math.round(baseExp * multiplier) };
 };
 
-export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, get) => ({
+export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice> = (set, get) => ({
   level: 1,
   exp: 0,
   skills: DEFAULT_SKILLS,
@@ -112,12 +113,12 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
   seenQuestionsToday: [],
 
   setInventory: (val) =>
-    set((state: any) => ({
+    set((state: BaseGameState) => ({
       inventory: typeof val === 'function' ? val(state.inventory) : val,
     })),
 
   applyEvaluationResult: (payload) => {
-    set((state: any) => {
+    set((state: BaseGameState) => {
       const currentQuestionId = state.currentQuestionId;
       const seen = currentQuestionId && !state.seenQuestionsToday.includes(currentQuestionId)
         ? [...state.seenQuestionsToday, currentQuestionId]
@@ -149,7 +150,7 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
     }),
 
   checkDailyReset: () =>
-    set((s: any) => {
+    set((s: BaseGameState) => {
       const today = new Date().toISOString().split('T')[0];
       if (s.lastPlayedDate === today) return {};
       let newStreak = s.streak;
@@ -164,7 +165,7 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
     }),
 
   skipCurrentQuestion: () => {
-    set((state: any) => {
+    set((state: BaseGameState) => {
       const currentQuestionId = state.currentQuestionId;
       const seen = currentQuestionId && !state.seenQuestionsToday.includes(currentQuestionId)
         ? [...state.seenQuestionsToday, currentQuestionId]
@@ -179,7 +180,7 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
   },
 
   toggleCategory: (category: string) => {
-    set((state: any) => {
+    set((state: BaseGameState) => {
       const selected = state.selectedCategories.includes(category)
         ? state.selectedCategories.filter((c: string) => c !== category)
         : [...state.selectedCategories, category];
@@ -190,7 +191,7 @@ export const createPlayerSlice: StateCreator<any, [], [], PlayerSlice> = (set, g
 
   rollNextQuestion: () => {
     const today = new Date().toISOString().split('T')[0];
-    set((state: any) => {
+    set((state: BaseGameState) => {
       let seen = state.seenQuestionsToday;
       let lastDate = state.lastPlayedDate;
       if (lastDate !== today) {

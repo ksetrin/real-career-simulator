@@ -1,6 +1,9 @@
 import React from 'react';
-import allQuestions from '../../../data/questions';
+import type { Question } from '../../../shared/types';
+import allQuestionsData from '../../../data/questions';
 import { useToggleCategory } from '../model/useToggleCategory';
+
+const allQuestions = allQuestionsData as Question[];
 
 const CATEGORY_NAMES: Record<string, string> = {
   javascript: 'JavaScript',
@@ -29,7 +32,7 @@ export const CategorySelector: React.FC = () => {
 
   // Extract unique categories dynamically
   const categories = React.useMemo(() => {
-    const cats = allQuestions.map((q: any) => q.category || String(q.id).split('-')[0]);
+    const cats = allQuestions.map(q => q.category || String(q.id).split('-')[0]);
     return Array.from(new Set(cats)).sort() as string[];
   }, []);
 

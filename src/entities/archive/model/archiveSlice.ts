@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { ArchiveEntry, TelemetryState } from '../../../shared/types';
+import type { BaseGameState } from '../../../shared/store/storeState';
 import { SCORE_PERFECT_THRESHOLD, TECH_DEBT_FORGIVENESS_COUNT } from '../../../shared/constants/economy';
 import { calcEffectiveTokens, calcUpdatedTelemetry } from '../lib/telemetryCalc';
 
@@ -31,7 +32,7 @@ const EMPTY_TELEMETRY: TelemetryState = {
   affinities: [],
 };
 
-export const createArchiveSlice: StateCreator<any, [], [], ArchiveSlice> = (set, get) => ({
+export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlice> = (set, get) => ({
   archiveLogs: [],
   selectedLog: null,
   telemetry: EMPTY_TELEMETRY,
@@ -60,9 +61,8 @@ export const createArchiveSlice: StateCreator<any, [], [], ArchiveSlice> = (set,
 
   recordTelemetry: (providerId, rawTokens, score) => {
     if (!providerId || rawTokens === undefined) return;
-    const fullState = get() as any;
-    const providerName: string =
-      (fullState.providers as Array<{ id: string; name: string }>)?.find(p => p.id === providerId)?.name ?? providerId;
+    const fullState = get();
+    const providerName: string = fullState.providers.find(p => p.id === providerId)?.name ?? providerId;
     const effectiveTokens = calcEffectiveTokens(rawTokens, score);
     set((state: ArchiveSlice) => ({
       telemetry: calcUpdatedTelemetry(state.telemetry, providerId, providerName, effectiveTokens),

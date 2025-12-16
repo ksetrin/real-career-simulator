@@ -40,10 +40,10 @@ function buildHeaders(provider: LLMProvider, providerKeys: Record<string, string
 
 function parseOracleResponse(content: string): Evaluation {
   const json = extractJSONFromLLMResponse(content);
-  if (json.evaluation && !json.feedback) {
-    json.feedback = json.evaluation;
+  if (json['evaluation'] && !json['feedback']) {
+    json['feedback'] = json['evaluation'];
   }
-  return json;
+  return json as unknown as Evaluation;
 }
 
 export const evaluateWithOracle = async (

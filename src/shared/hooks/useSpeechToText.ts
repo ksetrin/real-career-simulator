@@ -12,8 +12,8 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
   const [isListening, setIsListening] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
-  const recognitionRef = useRef<any>(null);
-  const isSupported = typeof window !== 'undefined' && !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const isSupported = typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   
   const onTranscriptRef = useRef(onTranscript);
   useEffect(() => {
@@ -23,7 +23,7 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
   const interimTranscriptRef = useRef<string>('');
   const soundDetectedRef = useRef<boolean>(false);
   const isManuallyStoppedRef = useRef<boolean>(false);
-  const stopTimeoutRef = useRef<any>(null);
+  const stopTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const flushInterim = useCallback(() => {
     const text = interimTranscriptRef.current.trim();
@@ -53,8 +53,9 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
     isManuallyStoppedRef.current = false;
     setError(null);
     
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    const recognition = new SpeechRecognition();
+    const SpeechRecognitionCtor = window.SpeechRecognition ?? window.webkitSpeechRecognition;
+    if (!SpeechRecognitionCtor) return;
+    const recognition = new SpeechRecognitionCtor();
     recognitionRef.current = recognition;
     
     recognition.continuous = true;
@@ -70,7 +71,7 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
       soundDetectedRef.current = true;
     };
 
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event: SpeechRecognitionEvent) => {
       let finalTranscript = '';
       let interimTranscript = '';
       
@@ -90,7 +91,7 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
       }
     };
 
-    recognition.onerror = (event: any) => {
+    recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
       if (event.error === 'not-allowed') {
         isManuallyStoppedRef.current = true;
         setError('Доступ к микрофону запрещен. Проверьте разрешения в браузере и настройках macOS.');

@@ -1,4 +1,5 @@
 import type { StateCreator } from 'zustand';
+import type { BaseGameState } from '../../../shared/store/storeState';
 import {
   JUNIOR_UPGRADE_BASE_COST,
   JUNIOR_UPGRADE_COST_MULTIPLIER,
@@ -30,7 +31,7 @@ export const selectCurrentFocus = (state: { focusHistory: number[] }): number =>
 export const selectUnclaimedCrystals = (state: { lastClaimTimestamp: number; juniorLevel: number }): number =>
   calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel);
 
-export const createEconomySlice: StateCreator<any, [], [], EconomySlice> = (set) => ({
+export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlice> = (set) => ({
   crystals: 0,
   focusHistory: [],
   juniorLevel: 1,

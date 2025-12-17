@@ -29,9 +29,9 @@ export function extractJSONFromLLMResponse(rawText: string): Record<string, unkn
 
   // 4. Parse
   try {
-    return JSON.parse(jsonSubstring);
+    return JSON.parse(jsonSubstring) as Record<string, unknown>;
   } catch (err) {
-    // 5. Fallback
-    throw new Error(`Failed to parse sanitized LLM response. Sanitized string: "${jsonSubstring}". Original error: ${err}`);
+    // 5. Fallback - attach original error cause
+    throw new Error(`Failed to parse sanitized LLM response. Sanitized string: "${jsonSubstring}". Original error: ${err}`, { cause: err });
   }
 }

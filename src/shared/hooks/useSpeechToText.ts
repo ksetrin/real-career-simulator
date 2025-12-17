@@ -45,7 +45,11 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
     
     // Clean up previous instance
     if (recognitionRef.current) {
-      try { recognitionRef.current.stop(); } catch(e) {}
+      try {
+        recognitionRef.current.stop();
+      } catch {
+        /* Ignore stop errors for clean disposal */
+      }
     }
     
     interimTranscriptRef.current = '';
@@ -112,7 +116,8 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
         // Браузер отключил микрофон сам (из-за паузы). Мы принудительно запускаем его снова!
         try {
           recognition.start();
-        } catch (e) {
+        } catch {
+          /* Ignore auto-restart start errors */
           setIsListening(false);
         }
       } else {
@@ -127,7 +132,7 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
 
     try {
       recognition.start();
-    } catch (err) {
+    } catch {
       setError('Не удалось запустить распознавание речи.');
       setIsListening(false);
     }
@@ -145,7 +150,11 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
     // прийти ответ от сервера Google с последними сказанными словами.
     stopTimeoutRef.current = setTimeout(() => {
       if (recognitionRef.current) {
-        try { recognitionRef.current.stop(); } catch (e) {}
+        try {
+          recognitionRef.current.stop();
+        } catch {
+          /* Ignore post-timeout stop errors */
+        }
       }
     }, 1000);
   }, []);
@@ -154,7 +163,11 @@ export const useSpeechToText = (onTranscript: (text: string) => void) => {
     return () => {
       if (recognitionRef.current) {
         isManuallyStoppedRef.current = true;
-        try { recognitionRef.current.stop(); } catch (e) {}
+        try {
+          recognitionRef.current.stop();
+        } catch {
+          /* Ignore unmount stop errors */
+        }
       }
     };
   }, []);

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import type { QuizQuestion } from '../shared/types';
 import { ViewHeader } from '../widgets/ViewHeader';
 import quizData from '../data/quiz';
@@ -9,32 +9,32 @@ import { CategorySelector } from '../features/toggle-category/ui/CategorySelecto
 
 const allQuizzes = quizData as QuizQuestion[];
 
-export const TrainingPage = () => {
+const TrainingPageContent = () => {
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
   const selectedCategories = useGameStore(state => state.selectedCategories);
   const { currentFocus, claimTraining } = useTrainingClaim();
 
-  const [currentQuiz, setCurrentQuiz] = useState<QuizQuestion | null>(null);
-  const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
-  const [isVerified, setIsVerified] = useState(false);
-  const [isCorrect, setIsCorrect] = useState(false);
-
-  const loadRandomQuiz = () => {
+  const getRandomQuiz = useCallback((): QuizQuestion | null => {
     const filteredQuizzes = allQuizzes.filter(q => {
       const qCategory = q.category || q.id.split('-')[0];
       return selectedCategories.length === 0 || selectedCategories.includes(qCategory);
     });
     const quizzesToUse = filteredQuizzes.length > 0 ? filteredQuizzes : allQuizzes;
     const randomIndex = Math.floor(Math.random() * quizzesToUse.length);
-    setCurrentQuiz(quizzesToUse[randomIndex] || null);
+    return quizzesToUse[randomIndex] || null;
+  }, [selectedCategories]);
+
+  const [currentQuiz, setCurrentQuiz] = useState<QuizQuestion | null>(() => getRandomQuiz());
+  const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
+  const [isVerified, setIsVerified] = useState(false);
+  const [isCorrect, setIsCorrect] = useState(false);
+
+  const loadRandomQuiz = useCallback(() => {
+    setCurrentQuiz(getRandomQuiz());
     setSelectedOptionIds([]);
     setIsVerified(false);
     setIsCorrect(false);
-  };
-
-  useEffect(() => {
-    loadRandomQuiz();
-  }, [selectedCategories]);
+  }, [getRandomQuiz]);
 
   const handleOptionToggle = (optionId: string) => {
     if (isVerified || !currentQuiz) return;
@@ -80,7 +80,7 @@ export const TrainingPage = () => {
     <div className="w-full max-w-2xl mt-4 md:mt-8 animate-in fade-in duration-700 px-2 md:px-0">
       <ViewHeader title="Training Grounds" onBack={() => setCurrentView('dashboard')} />
 
-      <div className="w-full mt-6 bg-slate-50 border border-slate-200 rounded-3xl p-6 shadow-sm">
+      <div className="w-full mt-6 bg-slate-55 border border-slate-200 rounded-3xl p-6 shadow-sm">
         <h3 className="text-xs font-bold text-slate-700 uppercase tracking-widest mb-3">
           Select Disciplines (Leave empty for all)
         </h3>
@@ -145,4 +145,9 @@ export const TrainingPage = () => {
       </div>
     </div>
   );
+};
+
+export const TrainingPage = () => {
+  const selectedCategories = useGameStore(state => state.selectedCategories);
+  return <TrainingPageContent key={selectedCategories.join(',')} />;
 };

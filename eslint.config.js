@@ -11,28 +11,30 @@ export default defineConfig([
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
-      tseslint.configs.recommended,
+      ...tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
     languageOptions: {
       globals: globals.browser,
+      parserOptions: {
+        project: ['./tsconfig.app.json', './tsconfig.node.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
     rules: {
       // Treat explicit `any` as a build error, not a warning.
       // Use `unknown` for dynamic data, or narrow the type explicitly.
       '@typescript-eslint/no-explicit-any': 'error',
 
-      // Allow empty catch blocks for intentional error suppression (e.g., localStorage parse fallbacks).
-      // Always add a comment inside the block to explain the intent.
-      'no-empty': ['error', { allowEmptyCatch: true }],
+      // Every catch block must have a handling or comment explaining intentional suppression.
+      'no-empty': 'error',
 
       // Prevent implicit `any` from spreading through untyped assignments.
-      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'error',
 
-      // Allow `as unknown as T` casts at explicit parse boundaries (e.g., LLM JSON parsing).
-      // These must be accompanied by a comment explaining the boundary.
-      '@typescript-eslint/no-unsafe-return': 'off',
+      // Prevent unsafe type returns that escape typings.
+      '@typescript-eslint/no-unsafe-return': 'error',
     },
   },
 ])

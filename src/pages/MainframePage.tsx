@@ -1,6 +1,7 @@
 import { ViewHeader } from '../widgets/ViewHeader';
 import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
-import { useGameStore, selectTechDebt } from '../shared/store/useGameStore';
+import { useGameStore } from '../shared/store/useGameStore';
+import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 
 export function MainframePage() {
   // Subscribe to Zustand state

@@ -1,51 +1,11 @@
 import type { StateCreator } from 'zustand';
-import type { Question, Evaluation, Skills, ArchiveEntry } from '../../../shared/types';
-import type { BaseGameState } from '../../../shared/store/storeState';
+import type { Question, Evaluation } from '../../../shared/types';
+import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload } from '../../../shared/store/types';
 import { DEFAULT_SKILLS, ARTIFACTS, COMPANIES } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
 
 const allQuestions = questionsData as Question[];
-
-export interface EvaluationResultPayload {
-  entry: ArchiveEntry;
-  expAfter: number;
-  levelAfter: number;
-  showLevelUp: boolean;
-  skills: Skills;
-  crystalReward: number;
-  clearedQuestions: string[];
-  focusHistory: number[];
-  nextIdx: number;
-}
-
-export interface TrainingResultPayload {
-  expAfter: number;
-  levelAfter: number;
-  showLevelUp: boolean;
-  skills: Skills;
-  focusHistory: number[];
-}
-
-export interface PlayerSlice {
-  level: number;
-  exp: number;
-  skills: Skills;
-  streak: number;
-  lastPlayedDate: string;
-  clearedQuestions: string[];
-  inventory: string[];
-  selectedCategories: string[];
-  currentQuestionId: string | null;
-  seenQuestionsToday: string[];
-  setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
-  applyEvaluationResult: (payload: Omit<EvaluationResultPayload, 'nextIdx'>) => void;
-  applyTrainingResult: (payload: TrainingResultPayload) => void;
-  checkDailyReset: () => void;
-  skipCurrentQuestion: () => void;
-  toggleCategory: (category: string) => void;
-  rollNextQuestion: () => void;
-}
 
 export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[] }): Question[] => {
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
@@ -229,3 +189,4 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
 });
 
 export { selectTechDebt };
+export type { PlayerSlice, EvaluationResultPayload, TrainingResultPayload };

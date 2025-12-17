@@ -38,6 +38,17 @@ function buildHeaders(provider: LLMProvider, providerKeys: Record<string, string
   return headers;
 }
 
+interface OracleResponse {
+  choices: Array<{
+    message: {
+      content: string;
+    };
+  }>;
+  usage?: {
+    total_tokens: number;
+  };
+}
+
 function parseOracleResponse(content: string): Evaluation {
   const json = extractJSONFromLLMResponse(content);
   if (json['evaluation'] && !json['feedback']) {
@@ -82,7 +93,7 @@ export const evaluateWithOracle = async (
         continue;
       }
 
-      const data = await response.json();
+      const data = (await response.json()) as OracleResponse;
       const content = data.choices[0].message.content;
       const rawTokens = data.usage?.total_tokens || Math.floor(content.length / 4);
       const evaluation = parseOracleResponse(content);
@@ -139,7 +150,7 @@ export const evaluateRaidWithOracle = async (
         continue;
       }
 
-      const data = await response.json();
+      const data = (await response.json()) as OracleResponse;
       const content = data.choices[0].message.content;
       const rawTokens = data.usage?.total_tokens || Math.floor(content.length / 4);
       const evaluation = parseOracleResponse(content);

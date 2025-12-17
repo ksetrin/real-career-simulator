@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
-import { useGameStore } from '../shared/store/useGameStore';
+import { useGameStore, registerGameStore } from '../shared/store/useGameStore';
+import { useGameStoreImpl } from './store/useGameStore';
 import { Header } from '../widgets/Header';
+
+registerGameStore(useGameStoreImpl);
 import { LevelUpModal } from '../widgets/LevelUpModal';
 import { DashboardPage } from '../pages/DashboardPage';
 import { ArenaPage } from '../pages/ArenaPage';

@@ -1,17 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { LLMProvider } from '../../../shared/types';
-import type { BaseGameState } from '../../../shared/store/storeState';
-
-export interface SettingsSlice {
-  providers: LLMProvider[];
-  providerKeys: Record<string, string>;
-  activeProviders: string[];
-  setActiveProviders: (providers: string[]) => void;
-  setProviderKey: (providerId: string, key: string) => void;
-  addProvider: (provider: LLMProvider) => void;
-  updateProvider: (id: string, updatedFields: Partial<LLMProvider>) => void;
-  deleteProvider: (id: string) => void;
-}
+import type { BaseGameState, SettingsSlice } from '../../../shared/store/types';
 
 const DEFAULT_PROVIDERS: LLMProvider[] = [{
   id: 'groq',
@@ -29,23 +18,24 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   setActiveProviders: (providers) => set({ activeProviders: providers }),
 
   setProviderKey: (providerId, key) =>
-    set((state: SettingsSlice) => ({
+    set((state: BaseGameState) => ({
       providerKeys: { ...state.providerKeys, [providerId]: key },
     })),
 
   addProvider: (provider) =>
-    set((state: SettingsSlice) => ({
+    set((state: BaseGameState) => ({
       providers: [...state.providers, { ...provider, id: crypto.randomUUID() }],
     })),
 
   updateProvider: (id, updatedFields) =>
-    set((state: SettingsSlice) => ({
+    set((state: BaseGameState) => ({
       providers: state.providers.map(p => p.id === id ? { ...p, ...updatedFields } : p),
     })),
 
   deleteProvider: (id) =>
-    set((state: SettingsSlice) => ({
+    set((state: BaseGameState) => ({
       providers: state.providers.filter(p => p.id !== id),
       activeProviders: state.activeProviders.filter(pId => pId !== id),
     })),
 });
+export type { SettingsSlice };

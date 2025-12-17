@@ -1,5 +1,5 @@
 import type { StateCreator } from 'zustand';
-import type { BaseGameState } from '../../../shared/store/storeState';
+import type { BaseGameState, EconomySlice } from '../../../shared/store/types';
 import {
   JUNIOR_UPGRADE_BASE_COST,
   JUNIOR_UPGRADE_COST_MULTIPLIER,
@@ -7,23 +7,6 @@ import {
 } from '../../../shared/constants/economy';
 import { calcUnclaimedCrystals } from '../lib/idleCalc';
 import { filterRecentFocus, calcCurrentFocus } from '../lib/focusCalc';
-
-export interface EconomySlice {
-  crystals: number;
-  focusHistory: number[];
-  juniorLevel: number;
-  lastClaimTimestamp: number;
-  raidTickets: number;
-  offers: string[];
-  setCrystals: (val: number | ((prev: number) => number)) => void;
-  setRaidTickets: (val: number | ((prev: number) => number)) => void;
-  addCrystals: (amount: number) => void;
-  deductCrystals: (amount: number) => void;
-  claimIdleCrystals: () => void;
-  upgradeJuniors: () => void;
-  consumeFocus: () => void;
-  resetFocus: (count: number) => void;
-}
 
 export const selectCurrentFocus = (state: { focusHistory: number[] }): number =>
   calcCurrentFocus(state.focusHistory);
@@ -40,29 +23,29 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
   offers: [],
 
   setCrystals: (val) =>
-    set((state: EconomySlice) => ({
+    set((state: BaseGameState) => ({
       crystals: typeof val === 'function' ? val(state.crystals) : val,
     })),
 
   setRaidTickets: (val) =>
-    set((state: EconomySlice) => ({
+    set((state: BaseGameState) => ({
       raidTickets: typeof val === 'function' ? val(state.raidTickets) : val,
     })),
 
   addCrystals: (amount) =>
-    set((state: EconomySlice) => ({ crystals: state.crystals + amount })),
+    set((state: BaseGameState) => ({ crystals: state.crystals + amount })),
 
   deductCrystals: (amount) =>
-    set((state: EconomySlice) => ({ crystals: Math.max(0, state.crystals - amount) })),
+    set((state: BaseGameState) => ({ crystals: Math.max(0, state.crystals - amount) })),
 
   claimIdleCrystals: () =>
-    set((state: EconomySlice) => ({
+    set((state: BaseGameState) => ({
       crystals: state.crystals + calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel),
       lastClaimTimestamp: Date.now(),
     })),
 
   upgradeJuniors: () =>
-    set((state: EconomySlice) => {
+    set((state: BaseGameState) => {
       const cost = Math.round(
         JUNIOR_UPGRADE_BASE_COST * Math.pow(JUNIOR_UPGRADE_COST_MULTIPLIER, state.juniorLevel),
       );
@@ -76,12 +59,13 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
     }),
 
   consumeFocus: () =>
-    set((state: EconomySlice) => ({
+    set((state: BaseGameState) => ({
       focusHistory: [...filterRecentFocus(state.focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY),
     })),
 
   resetFocus: (count) =>
-    set((state: EconomySlice) => ({
+    set((state: BaseGameState) => ({
       focusHistory: [...state.focusHistory].sort((a, b) => a - b).slice(count),
     })),
 });
+export type { EconomySlice };

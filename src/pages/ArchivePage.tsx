@@ -1,5 +1,5 @@
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { SCORE_PERFECT_THRESHOLD } from '../shared/constants/economy';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -24,15 +24,17 @@ export const ArchivePage = () => {
     setEditedAnswer(transcript);
   });
 
-  useEffect(() => {
+  const [now] = useState(() => Date.now());
+
+  const handleSelectLog = (log: typeof archiveLogs[0] | null) => {
+    setSelectedLog(log);
     setIsEditing(false);
     setEditedAnswer('');
     setRefactorEvaluation(null);
-  }, [selectedLog, setRefactorEvaluation]);
+  };
 
   const isRotting = (log: typeof archiveLogs[0]) => {
     if (log.type === 'raid') return false;
-    const now = Date.now();
     const ageMs = now - new Date(log.date).getTime();
     const isOld = ageMs > 24 * 60 * 60 * 1000;
     return isOld && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
@@ -196,7 +198,7 @@ export const ArchivePage = () => {
           <div className="animate-in fade-in zoom-in-95 duration-500 bg-white border border-slate-200 rounded-[2rem] p-6 md:p-8 shadow-md">
             <div className="flex justify-between items-center mb-6">
               <button
-                onClick={() => setSelectedLog(null)}
+                onClick={() => handleSelectLog(null)}
                 className="text-[8px] md:text-[10px] font-black text-slate-400 hover:text-slate-900 uppercase tracking-widest cursor-pointer bg-transparent border-none"
               >
                 ← Back to List
@@ -290,7 +292,7 @@ export const ArchivePage = () => {
                 key={log.id}
                 log={log}
                 rotting={isRotting(log)}
-                onSelect={setSelectedLog}
+                onSelect={handleSelectLog}
                 onBurn={(e, l) => { e.stopPropagation(); setLogToDelete(l); }}
               />
             ))
@@ -322,7 +324,7 @@ export const ArchivePage = () => {
                 <button
                   onClick={() => {
                     burnArchiveEntry(logToDelete.id);
-                    if (selectedLog?.id === logToDelete.id) setSelectedLog(null);
+                    if (selectedLog?.id === logToDelete.id) handleSelectLog(null);
                     setLogToDelete(null);
                   }}
                   className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all cursor-pointer shadow-sm"

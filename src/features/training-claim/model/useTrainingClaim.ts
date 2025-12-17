@@ -1,4 +1,5 @@
-import { useGameStore, selectCurrentFocus } from '../../../shared/store/useGameStore';
+import { useGameStore } from '../../../shared/store/useGameStore';
+import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
 import { filterRecentFocus } from '../../../entities/economy/lib/focusCalc';
 import { MAX_FOCUS_CAPACITY } from '../../../shared/constants/economy';
 

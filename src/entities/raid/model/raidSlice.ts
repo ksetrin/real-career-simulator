@@ -1,37 +1,10 @@
 import type { StateCreator } from 'zustand';
-import type { Question, Evaluation, RaidState, ArchiveEntry } from '../../../shared/types';
-import type { BaseGameState } from '../../../shared/store/storeState';
+import type { Question } from '../../../shared/types';
+import type { BaseGameState, RaidSlice, RaidResultPayload } from '../../../shared/store/types';
 import { COMPANIES } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
 
 const allQuestions = questionsData as Question[];
-
-export interface RaidResultPayload {
-  result: Evaluation;
-  entry: ArchiveEntry;
-  raidAnswers: string[];
-  exp: number;
-  level: number;
-  crystals: number;
-  offers: string[];
-}
-
-export interface RaidSlice {
-  raidState: RaidState;
-  raidQuestions: Question[];
-  raidAnswers: string[];
-  raidCurrentIdx: number;
-  raidResult: Evaluation | null;
-  raidUserAnswer: string;
-  targetCompanyId: string | null;
-  setRaidState: (state: RaidState) => void;
-  setRaidUserAnswer: (ans: string | ((prev: string) => string)) => void;
-  startRaid: () => void;
-  startCompanyRaid: (companyId: string) => void;
-  advanceRaid: (newAnswers: string[]) => void;
-  beginRaidEvaluation: (newAnswers: string[]) => void;
-  applyRaidResult: (payload: RaidResultPayload) => void;
-}
 
 export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (set) => ({
   raidState: 'inactive',
@@ -45,7 +18,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
   setRaidState: (state) => set({ raidState: state }),
 
   setRaidUserAnswer: (val) =>
-    set((state: RaidSlice) => ({
+    set((state: BaseGameState) => ({
       raidUserAnswer: typeof val === 'function' ? val(state.raidUserAnswer) : val,
     })),
 
@@ -87,7 +60,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
     }),
 
   advanceRaid: (newAnswers) =>
-    set((state: RaidSlice) => ({
+    set((state: BaseGameState) => ({
       raidAnswers: newAnswers,
       raidUserAnswer: '',
       raidCurrentIdx: state.raidCurrentIdx + 1,
@@ -108,3 +81,4 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
       offers: payload.offers,
     })),
 });
+export type { RaidSlice, RaidResultPayload };

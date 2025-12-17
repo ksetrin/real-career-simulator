@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { SettingsModal } from '../widgets/SettingsModal';
 import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
-import { useGameStore, selectCurrentFocus } from '../shared/store/useGameStore';
+import { useGameStore } from '../shared/store/useGameStore';
+import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import type { ViewType } from '../shared/types';
 import { useClaimIdleRewards } from '../features/claim-idle-rewards/model/useClaimIdleRewards';
 import { StatCard } from '../entities/player/ui/StatCard';
@@ -20,7 +21,9 @@ export const DashboardPage = () => {
 
   const [showSettings, setShowSettings] = useState(false);
 
-  const hoursPassed = Math.min(12, (Date.now() - lastClaimTimestamp) / 3600000);
+  const [now] = useState(() => Date.now());
+
+  const hoursPassed = Math.min(12, (now - lastClaimTimestamp) / 3600000);
   const bufferPercent = Math.min(100, (hoursPassed / 12) * 100);
 
   const stats = [

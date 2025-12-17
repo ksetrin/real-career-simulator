@@ -1,11 +1,8 @@
 import { useState } from 'react';
-import {
-  useGameStore,
-  selectCurrentQuestion,
-  selectCurrentFocus,
-  selectExpInfo,
-  selectTechDebt,
-} from '../../../shared/store/useGameStore';
+import { useGameStore } from '../../../shared/store/useGameStore';
+import { selectCurrentQuestion, selectExpInfo } from '../../../entities/player/model/playerSlice';
+import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
+import { selectTechDebt } from '../../../entities/archive/model/archiveSlice';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
 import { filterRecentFocus } from '../../../entities/economy/lib/focusCalc';
 import {

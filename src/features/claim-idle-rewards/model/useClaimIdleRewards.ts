@@ -1,4 +1,5 @@
-import { useGameStore, selectUnclaimedCrystals } from '../../../shared/store/useGameStore';
+import { useGameStore } from '../../../shared/store/useGameStore';
+import { selectUnclaimedCrystals } from '../../../entities/economy/model/economySlice';
 
 export const useClaimIdleRewards = () => {
   const unclaimedCrystals = useGameStore(selectUnclaimedCrystals);

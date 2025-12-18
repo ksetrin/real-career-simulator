@@ -37,4 +37,84 @@ export default defineConfig([
       '@typescript-eslint/no-unsafe-return': 'error',
     },
   },
+  {
+    files: ['src/shared/**/*'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/entities/**', '**/features/**', '**/widgets/**', '**/pages/**', '**/app/**'],
+              message: 'Shared layer must not import from higher layers (entities, features, widgets, pages, app).'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    files: ['src/entities/**/*'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/features/**', '**/widgets/**', '**/pages/**', '**/app/**'],
+              message: 'Entities layer must not import from higher layers (features, widgets, pages, app).'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    files: ['src/features/**/*'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/widgets/**', '**/pages/**', '**/app/**'],
+              message: 'Features layer must not import from higher layers (widgets, pages, app).'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    files: ['src/widgets/**/*'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/pages/**', '**/app/**'],
+              message: 'Widgets layer must not import from higher layers (pages, app).'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    files: ['src/pages/**/*'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/app/**'],
+              message: 'Pages layer must not import from app layer.'
+            }
+          ]
+        }
+      ]
+    }
+  },
 ])

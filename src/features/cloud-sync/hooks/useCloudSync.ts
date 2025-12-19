@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { pushState, listenState } from '../api/syncApi';
-import { importSave } from '../../../shared/utils/saveManager';
+import { exportSave, importSave } from '../../../shared/utils/saveManager';
 
 // Custom debounce implementation to prevent hammering Firestore
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -15,6 +15,25 @@ function debounce<T extends (...args: any[]) => void>(func: T, wait: number): (.
   };
 }
 
+interface GameSaveState {
+  state?: {
+    level?: number;
+    exp?: number;
+    crystals?: number;
+  };
+}
+
+const parseSaveString = (base64String: string): GameSaveState | null => {
+  try {
+    const utf8String = atob(base64String);
+    const jsonString = decodeURIComponent(escape(utf8String));
+    return JSON.parse(jsonString) as GameSaveState;
+  } catch (err) {
+    console.error('[CloudSync] Error parsing save string:', err);
+    return null;
+  }
+};
+
 export const useCloudSync = () => {
   const [syncCode, setSyncCodeState] = useState<string | null>(() => {
     return localStorage.getItem('iid_sync_code');
@@ -25,8 +44,65 @@ export const useCloudSync = () => {
   // Debounced push state function to prevent hitting rate limits
   const debouncedPush = useMemo(() => {
     return debounce(async (code: string) => {
-      await pushState(code);
+      if (document.hasFocus()) {
+        await pushState(code);
+      }
     }, 30000); // 30 seconds debounce
+  }, []);
+
+  // Strict anti-downgrade handler for cloud snapshots
+  const handleCloudUpdate = useCallback((cloudData: string, code: string) => {
+    const localData = exportSave();
+
+    // Direct comparison shortcut
+    if (cloudData === localData) {
+      return;
+    }
+
+    const cloudState = parseSaveString(cloudData);
+    const localState = parseSaveString(localData);
+
+    if (!cloudState || !cloudState.state) {
+      console.warn('[CloudSync] Invalid or unparseable cloud state received.');
+      return;
+    }
+
+    if (!localState || !localState.state) {
+      // Emergency fallback if local state is somehow completely corrupted
+      importSave(cloudData);
+      return;
+    }
+
+    const cloudLevel = cloudState.state.level ?? 1;
+    const cloudExp = cloudState.state.exp ?? 0;
+    const cloudCrystals = cloudState.state.crystals ?? 0;
+
+    const localLevel = localState.state.level ?? 1;
+    const localExp = localState.state.exp ?? 0;
+    const localCrystals = localState.state.crystals ?? 0;
+
+    // Strict validation rules
+    const isCloudAhead =
+      cloudLevel > localLevel ||
+      (cloudLevel === localLevel && cloudExp > localExp) ||
+      (cloudLevel === localLevel && cloudExp === localExp && cloudCrystals > localCrystals);
+
+    const isLocalAhead =
+      localLevel > cloudLevel ||
+      (localLevel === cloudLevel && localExp > cloudExp) ||
+      (localLevel === cloudLevel && localExp === cloudExp && localCrystals > cloudCrystals);
+
+    if (isCloudAhead) {
+      console.log(`[CloudSync] Cloud state is ahead (Lvl ${cloudLevel}/${cloudExp}exp) vs local (Lvl ${localLevel}/${localExp}exp). Importing cloud progress.`);
+      importSave(cloudData);
+    } else if (isLocalAhead) {
+      console.log(`[CloudSync] Local progress is ahead (Lvl ${localLevel}/${localExp}exp) vs cloud (Lvl ${cloudLevel}/${cloudExp}exp). Pushing local state to overwrite cloud.`);
+      if (document.hasFocus()) {
+        pushState(code);
+      }
+    } else {
+      console.log('[CloudSync] Local and cloud state are logically identical. Skipping update.');
+    }
   }, []);
 
   // Initialize/start synchronization
@@ -41,13 +117,15 @@ export const useCloudSync = () => {
     setSyncCodeState(code);
 
     // Initial push to cloud when code is first generated/established
-    pushState(code);
+    if (document.hasFocus()) {
+      pushState(code);
+    }
 
     // Listen for cloud changes
     unsubscribeRef.current = listenState(code, (cloudData) => {
-      importSave(cloudData);
+      handleCloudUpdate(cloudData, code);
     });
-  }, []);
+  }, [handleCloudUpdate]);
 
   // Connect to an existing sync code (starts subscription)
   const connectSync = useCallback(async (code: string): Promise<boolean> => {
@@ -62,11 +140,11 @@ export const useCloudSync = () => {
     }
 
     unsubscribeRef.current = listenState(formattedCode, (cloudData) => {
-      importSave(cloudData);
+      handleCloudUpdate(cloudData, formattedCode);
     });
 
     return true;
-  }, []);
+  }, [handleCloudUpdate]);
 
   // Disconnect from synchronization
   const disconnectSync = useCallback(() => {
@@ -97,19 +175,21 @@ export const useCloudSync = () => {
     // Start listening on mount/syncCode active if not already listening
     if (!unsubscribeRef.current) {
       unsubscribeRef.current = listenState(syncCode, (cloudData) => {
-        importSave(cloudData);
+        handleCloudUpdate(cloudData, syncCode);
       });
     }
 
     // Subscribe to all state changes in Zustand
     const unsubscribeZustand = useGameStore.subscribe(() => {
-      debouncedPush(syncCode);
+      if (document.hasFocus()) {
+        debouncedPush(syncCode);
+      }
     });
 
     return () => {
       unsubscribeZustand();
     };
-  }, [syncCode, debouncedPush]);
+  }, [syncCode, debouncedPush, handleCloudUpdate]);
 
   // Cleanup Firestore listener on unmount
   useEffect(() => {
@@ -128,7 +208,7 @@ export const useCloudSync = () => {
     connectSync,
     disconnectSync,
     pushImmediately: async () => {
-      if (syncCode) {
+      if (syncCode && document.hasFocus()) {
         await pushState(syncCode);
       }
     }

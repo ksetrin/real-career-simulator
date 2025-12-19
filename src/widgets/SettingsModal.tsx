@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { LLMProvider } from '../shared/types';
 import { exportSave, importSave } from '../shared/utils/saveManager';
 import { useGameStore } from '../shared/store/useGameStore';
+import { CloudSyncManager } from '../features/cloud-sync/ui/CloudSyncManager';
 
 interface SettingsModalProps {
   show: boolean;
@@ -273,7 +274,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                 <textarea
                   readOnly
                   value={currentSave}
-                  className="w-full h-24 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-[10px] font-mono text-slate-600 focus:outline-none resize-none"
+                  className="w-full h-24 bg-slate-55 border border-slate-200 rounded-2xl p-4 text-[10px] font-mono text-slate-600 focus:outline-none resize-none"
                 />
                 <button
                   onClick={handleCopy}
@@ -282,6 +283,9 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                   {copyStatus}
                 </button>
               </div>
+
+              {/* Cloud Synchronization Section */}
+              <CloudSyncManager />
 
               {/* Import Section */}
               <div>

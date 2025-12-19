@@ -16,8 +16,12 @@ import { ArchivePage } from '../pages/ArchivePage';
 import { RaidPage } from '../pages/RaidPage';
 import { NetworkMonitor } from '../widgets/NetworkMonitor';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
+import { useCloudSync } from '../features/cloud-sync/hooks/useCloudSync';
 
 export default function App() {
+  // Bootstrap Optional Cloud Synchronization
+  useCloudSync();
+
   const currentView = useGameStore(state => state.currentView);
   const raidState = useGameStore(state => state.raidState);
   const level = useGameStore(state => state.level);

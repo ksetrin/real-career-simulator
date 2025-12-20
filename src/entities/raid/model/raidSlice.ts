@@ -1,10 +1,92 @@
 import type { StateCreator } from 'zustand';
-import type { Question } from '../../../shared/types';
-import type { BaseGameState, RaidSlice, RaidResultPayload } from '../../../shared/store/types';
+import type { Question, Offer, OfferRarity } from '../../../shared/types';
+import type { BaseGameState, RaidSlice } from '../../../shared/store/types';
 import { COMPANIES } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
 
 const allQuestions = questionsData as Question[];
+
+const STARTUP_NAMES = ['CodeCrafters', 'ByteSize', 'PulseAI', 'SaaSify', 'DevFlow', 'NeuronDev'];
+const FINTECH_NAMES = ['Apex Finance', 'WealthWave', 'CryptoVault', 'GoldmanSachs-tier', 'SafeLedger', 'QuantumCapital'];
+const BIGTECH_NAMES = ['GigaCorp', 'OmniSystems', 'NebulaCloud', 'CoreTech', 'TitanSystems', 'NovaSolutions'];
+
+export const generateOffer = (
+  difficulty: 'junior' | 'senior' | 'architect',
+  companyId: string | null
+): Offer => {
+  // 1. Roll rarity
+  const rand = Math.random() * 100;
+  let rarity: OfferRarity = 'Common';
+  
+  if (difficulty === 'junior') {
+    if (rand < 5) rarity = 'Epic';
+    else if (rand < 30) rarity = 'Rare';
+    else rarity = 'Common';
+  } else if (difficulty === 'senior') {
+    if (rand < 5) rarity = 'Legendary';
+    else if (rand < 25) rarity = 'Epic';
+    else if (rand < 75) rarity = 'Rare';
+    else rarity = 'Common';
+  } else { // architect
+    if (rand < 20) rarity = 'Legendary';
+    else if (rand < 70) rarity = 'Epic';
+    else rarity = 'Rare';
+  }
+
+  // 2. Determine company name
+  let companyName = '';
+  if (companyId) {
+    const compObj = COMPANIES.find(c => c.id === companyId);
+    companyName = compObj ? compObj.name : 'Unknown Enterprise';
+  } else {
+    // Standard Boss Raid drops a random name
+    const list =
+      difficulty === 'junior'
+        ? STARTUP_NAMES
+        : difficulty === 'senior'
+        ? FINTECH_NAMES
+        : BIGTECH_NAMES;
+    companyName = list[Math.floor(Math.random() * list.length)];
+  }
+
+  // 3. Set ranges based on rarity
+  let expMult = 1.0;
+  let cryMult = 1.0;
+  let penalty = 0;
+
+  if (rarity === 'Common') {
+    // 1.1x to 1.3x
+    expMult = parseFloat((1.1 + Math.random() * 0.2).toFixed(2));
+    cryMult = parseFloat((1.1 + Math.random() * 0.2).toFixed(2));
+    penalty = 0;
+  } else if (rarity === 'Rare') {
+    // 1.3x to 1.6x
+    expMult = parseFloat((1.3 + Math.random() * 0.3).toFixed(2));
+    cryMult = parseFloat((1.3 + Math.random() * 0.3).toFixed(2));
+    penalty = 1;
+  } else if (rarity === 'Epic') {
+    // 1.6x to 2.2x
+    expMult = parseFloat((1.6 + Math.random() * 0.6).toFixed(2));
+    cryMult = parseFloat((1.6 + Math.random() * 0.6).toFixed(2));
+    penalty = Math.floor(2 + Math.random() * 2); // 2 or 3
+  } else { // Legendary
+    // 2.2x to 3.5x
+    expMult = parseFloat((2.2 + Math.random() * 1.3).toFixed(2));
+    cryMult = parseFloat((2.2 + Math.random() * 1.3).toFixed(2));
+    penalty = Math.floor(4 + Math.random() * 3); // 4, 5, or 6
+  }
+
+  return {
+    id: crypto.randomUUID(),
+    companyName,
+    rarity,
+    multipliers: {
+      exp: expMult,
+      crystals: cryMult,
+    },
+    techDebtPenalty: penalty,
+  };
+};
 
 export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (set) => ({
   raidState: 'inactive',
@@ -14,6 +96,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
   raidResult: null,
   raidUserAnswer: '',
   targetCompanyId: null,
+  rolledOffer: null,
 
   setRaidState: (state) => set({ raidState: state }),
 
@@ -37,6 +120,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
         targetCompanyId: null,
         raidState: 'active',
         raidTickets: state.raidTickets - 1,
+        rolledOffer: null,
       };
     }),
 
@@ -56,6 +140,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
         targetCompanyId: companyId,
         raidState: 'active',
         crystals: state.crystals - company.cost,
+        rolledOffer: null,
       };
     }),
 
@@ -79,6 +164,8 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
       level: payload.level,
       crystals: payload.crystals,
       offers: payload.offers,
+      rolledOffer: payload.rolledOffer,
     })),
 });
-export type { RaidSlice, RaidResultPayload };
+export type { RaidSlice };
+

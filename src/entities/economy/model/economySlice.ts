@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { BaseGameState, EconomySlice } from '../../../shared/store/types';
+import type { Offer } from '../../../shared/types';
 import {
   JUNIOR_UPGRADE_BASE_COST,
   JUNIOR_UPGRADE_COST_MULTIPLIER,
@@ -11,8 +12,8 @@ import { filterRecentFocus, calcCurrentFocus } from '../lib/focusCalc';
 export const selectCurrentFocus = (state: { focusHistory: number[] }): number =>
   calcCurrentFocus(state.focusHistory);
 
-export const selectUnclaimedCrystals = (state: { lastClaimTimestamp: number; juniorLevel: number }): number =>
-  calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel);
+export const selectUnclaimedCrystals = (state: { lastClaimTimestamp: number; juniorLevel: number; activeOffer: Offer | null }): number =>
+  calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel, state.activeOffer?.multipliers.crystals || 1.0);
 
 export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlice> = (set) => ({
   crystals: 0,
@@ -21,6 +22,7 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
   lastClaimTimestamp: Date.now(),
   raidTickets: 0,
   offers: [],
+  activeOffer: null,
 
   setCrystals: (val) =>
     set((state: BaseGameState) => ({
@@ -40,7 +42,7 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
 
   claimIdleCrystals: () =>
     set((state: BaseGameState) => ({
-      crystals: state.crystals + calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel),
+      crystals: state.crystals + calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel, state.activeOffer?.multipliers.crystals || 1.0),
       lastClaimTimestamp: Date.now(),
     })),
 
@@ -50,7 +52,7 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
         JUNIOR_UPGRADE_BASE_COST * Math.pow(JUNIOR_UPGRADE_COST_MULTIPLIER, state.juniorLevel),
       );
       if (state.crystals < cost) return {};
-      const unclaimed = calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel);
+      const unclaimed = calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel, state.activeOffer?.multipliers.crystals || 1.0);
       return {
         crystals: state.crystals - cost + unclaimed,
         lastClaimTimestamp: Date.now(),
@@ -67,5 +69,27 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
     set((state: BaseGameState) => ({
       focusHistory: [...state.focusHistory].sort((a, b) => a - b).slice(count),
     })),
+
+  equipOffer: (offerId) =>
+    set((state: BaseGameState) => {
+      const found = state.offers.find(o => o.id === offerId);
+      return { activeOffer: found || null };
+    }),
+
+  addOffer: (offer) =>
+    set((state: BaseGameState) => ({
+      offers: [...state.offers, offer],
+    })),
+
+  removeOffer: (offerId) =>
+    set((state: BaseGameState) => {
+      const filteredOffers = state.offers.filter(o => o.id !== offerId);
+      const isCurrentlyEquipped = state.activeOffer?.id === offerId;
+      return {
+        offers: filteredOffers,
+        activeOffer: isCurrentlyEquipped ? null : state.activeOffer,
+      };
+    }),
 });
 export type { EconomySlice };
+

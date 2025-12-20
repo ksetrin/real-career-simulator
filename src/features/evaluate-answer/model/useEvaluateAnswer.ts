@@ -32,7 +32,7 @@ export const useEvaluateAnswer = () => {
   const focusHistory = useGameStore(s => s.focusHistory);
   const currentQuestionId = useGameStore(s => s.currentQuestionId);
   const inventory = useGameStore(s => s.inventory);
-  const offers = useGameStore(s => s.offers);
+  const activeOffer = useGameStore(s => s.activeOffer);
   const archiveLogs = useGameStore(s => s.archiveLogs);
   const showLevelUp = useGameStore(s => s.showLevelUp);
   const currentFocus = useGameStore(selectCurrentFocus);
@@ -42,7 +42,7 @@ export const useEvaluateAnswer = () => {
   const applyEvaluationResult = useGameStore(s => s.actions.applyEvaluationResult);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
-  const expInfo = selectExpInfo({ evaluation, inventory, offers, currentQuestionId, level, selectedCategories });
+  const expInfo = selectExpInfo({ evaluation, inventory, activeOffer, currentQuestionId, level, selectedCategories });
 
   const handleEvaluate = async () => {
     if (!userAnswer.trim() || currentFocus === 0) return;
@@ -71,7 +71,7 @@ export const useEvaluateAnswer = () => {
 
   const handleClaim = () => {
     if (!evaluation || !currentQuestion) return;
-    const info = selectExpInfo({ evaluation, inventory, offers, currentQuestionId, level, selectedCategories });
+    const info = selectExpInfo({ evaluation, inventory, activeOffer, currentQuestionId, level, selectedCategories });
     if (!info) return;
 
     const { finalExp } = info;

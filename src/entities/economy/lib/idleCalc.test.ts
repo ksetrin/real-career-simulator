@@ -32,6 +32,15 @@ describe('idleCalc math utilities', () => {
     expect(calcUnclaimedCrystals(baseTime, 10)).toBe(60);
   });
 
+  it('should apply crystalMultiplier to unclaimed crystals', () => {
+    const baseTime = Date.now();
+    // 2 hours passed
+    vi.setSystemTime(baseTime + 2 * 3600000);
+    // rate = 0.5/hour * level 2 * 1.5 crystalMultiplier = 1.5 crystals/hour. For 2 hours = 3 crystals
+    expect(calcUnclaimedCrystals(baseTime, 2, 1.5)).toBe(3);
+  });
+
+
   it('should correctly calculate elapsed hours', () => {
     const baseTime = Date.now();
     vi.setSystemTime(baseTime + 6 * 3600000);

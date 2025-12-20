@@ -11,6 +11,7 @@ export const RaidPage = () => {
   const raidUserAnswer = useGameStore(state => state.raidUserAnswer);
   const raidResult = useGameStore(state => state.raidResult);
   const targetCompanyId = useGameStore(state => state.targetCompanyId);
+  const rolledOffer = useGameStore(state => state.rolledOffer);
 
   const setRaidUserAnswer = useGameStore(state => state.actions.setRaidUserAnswer);
   const setRaidState = useGameStore(state => state.actions.setRaidState);
@@ -109,6 +110,7 @@ export const RaidPage = () => {
               </h2>
               <div className="text-2xl md:text-3xl font-mono mb-6 md:mb-8 opacity-65 italic text-slate-500 font-bold">{raidResult.score}/100</div>
               <p className="text-slate-650 mb-8 md:mb-12 text-sm md:text-lg italic leading-relaxed">"{raidResult.feedback}"</p>
+              
               <div className="grid grid-cols-2 gap-3 md:gap-4 mb-8">
                 <div className="p-3 md:p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
                   <span className="text-[8px] md:text-[10px] text-slate-450 uppercase block mb-1 font-bold">Experience</span>
@@ -119,6 +121,43 @@ export const RaidPage = () => {
                   <span className="text-lg md:text-xl font-bold text-blue-650">+{raidResult.score >= 80 ? 5 : 0}</span>
                 </div>
               </div>
+
+              {raidResult.score >= 80 && rolledOffer && (
+                <div className="mb-8 p-6 bg-slate-900 border border-slate-800 rounded-2xl text-left shadow-lg relative overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-350">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-rose-500/10 to-transparent rounded-full blur-2xl"></div>
+                  
+                  <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full border mb-3 inline-block shadow-sm ${
+                    rolledOffer.rarity === 'Legendary' ? 'text-amber-400 bg-amber-950/40 border-amber-800 animate-pulse' :
+                    rolledOffer.rarity === 'Epic' ? 'text-purple-400 bg-purple-950/40 border-purple-800' :
+                    rolledOffer.rarity === 'Rare' ? 'text-blue-400 bg-blue-950/40 border-blue-800' :
+                    'text-slate-400 bg-slate-950/40 border-slate-800'
+                  }`}>
+                    {rolledOffer.rarity} Offer
+                  </span>
+                  
+                  <h3 className="text-xl font-black text-white tracking-tight mb-4 font-mono">
+                    {rolledOffer.companyName}
+                  </h3>
+                  
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-850">
+                      <span className="text-[8px] text-slate-500 uppercase block font-bold">EXP Mult</span>
+                      <span className="text-sm font-mono font-black text-rose-400">{rolledOffer.multipliers.exp}x</span>
+                    </div>
+                    <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-850">
+                      <span className="text-[8px] text-slate-500 uppercase block font-bold">Crystal Mult</span>
+                      <span className="text-sm font-mono font-black text-cyan-400">{rolledOffer.multipliers.crystals}x</span>
+                    </div>
+                    <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-850">
+                      <span className="text-[8px] text-slate-500 uppercase block font-bold">Tech Debt</span>
+                      <span className={`text-sm font-mono font-black ${rolledOffer.techDebtPenalty > 0 ? 'text-amber-500' : 'text-slate-400'}`}>
+                        +{rolledOffer.techDebtPenalty}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <button
                 onClick={() => setRaidState('inactive')}
                 className="w-full py-4 bg-slate-900 hover:bg-slate-850 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-xs md:text-sm cursor-pointer shadow-sm"

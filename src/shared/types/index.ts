@@ -94,3 +94,17 @@ export interface LLMProvider {
   defaultModel: string;
   requiresKey: boolean;
 }
+
+export type OfferRarity = 'Common' | 'Rare' | 'Epic' | 'Legendary';
+
+export interface Offer {
+  id: string;
+  companyName: string;
+  rarity: OfferRarity;
+  multipliers: {
+    exp: number;
+    crystals: number;
+  };
+  techDebtPenalty: number;
+}
+

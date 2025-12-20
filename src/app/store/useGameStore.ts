@@ -9,6 +9,8 @@ import { createSettingsSlice } from '../../entities/settings/model/settingsSlice
 import { createArchiveSlice } from '../../entities/archive/model/archiveSlice';
 import { createRaidSlice } from '../../entities/raid/model/raidSlice';
 import { getInitialStateFromOldKeys } from '../../shared/utils/storageMigration';
+import { COMPANIES } from '../../shared/constants';
+import type { Offer } from '../../shared/types';
 
 export const useGameStoreImpl = create<GameState>()(
   persist(
@@ -22,6 +24,32 @@ export const useGameStoreImpl = create<GameState>()(
       const raid = createRaidSlice(set, get, store);
       const legacy = getInitialStateFromOldKeys();
 
+      const migratedOffers: Offer[] = [];
+      if (Array.isArray(legacy.offers)) {
+        legacy.offers.forEach((offerId: any) => {
+          const company = COMPANIES.find(c => c.id === offerId);
+          if (company) {
+            migratedOffers.push({
+              id: crypto.randomUUID(),
+              companyName: company.name,
+              rarity: 'Common',
+              multipliers: {
+                exp: company.offerMultiplier,
+                crystals: company.offerMultiplier,
+              },
+              techDebtPenalty: 0,
+            });
+          }
+        });
+      }
+
+      const typedLegacy = {
+        ...legacy,
+        offers: migratedOffers,
+        activeOffer: null as Offer | null,
+        rolledOffer: null as Offer | null,
+      };
+
       return {
         ...app,
         ...arena,
@@ -30,7 +58,7 @@ export const useGameStoreImpl = create<GameState>()(
         ...settings,
         ...archive,
         ...raid,
-        ...legacy,
+        ...typedLegacy,
         actions: {
           setCurrentView: app.setCurrentView,
           setUserAnswer: arena.setUserAnswer,
@@ -51,6 +79,9 @@ export const useGameStoreImpl = create<GameState>()(
           upgradeJuniors: economy.upgradeJuniors,
           consumeFocus: economy.consumeFocus,
           resetFocus: economy.resetFocus,
+          equipOffer: economy.equipOffer,
+          addOffer: economy.addOffer,
+          removeOffer: economy.removeOffer,
           setActiveProviders: settings.setActiveProviders,
           setProviderKey: settings.setProviderKey,
           addProvider: settings.addProvider,
@@ -102,6 +133,35 @@ export const useGameStoreImpl = create<GameState>()(
         if (typeof merged.currentQuestionId !== 'string' && merged.currentQuestionId !== null) merged.currentQuestionId = null;
         if (!Array.isArray(merged.seenQuestionsToday)) merged.seenQuestionsToday = [];
         if (typeof merged.lastPlayedDate !== 'string') merged.lastPlayedDate = '';
+
+        // Migrate legacy string[] offers to structured Offer[] inventory
+        if (Array.isArray(merged.offers) && merged.offers.length > 0 && typeof merged.offers[0] === 'string') {
+          const legacyOfferIds = merged.offers as unknown as string[];
+          const migratedOffers: Offer[] = [];
+          
+          legacyOfferIds.forEach(offerId => {
+            const company = COMPANIES.find(c => c.id === offerId);
+            if (company) {
+              migratedOffers.push({
+                id: crypto.randomUUID(),
+                companyName: company.name,
+                rarity: 'Common',
+                multipliers: {
+                  exp: company.offerMultiplier,
+                  crystals: company.offerMultiplier,
+                },
+                techDebtPenalty: 0,
+              });
+            }
+          });
+          
+          merged.offers = migratedOffers;
+        }
+
+        if (!Array.isArray(merged.offers)) merged.offers = [];
+        if (merged.activeOffer === undefined) merged.activeOffer = null;
+        if (merged.rolledOffer === undefined) merged.rolledOffer = null;
+
         return merged;
       },
     },

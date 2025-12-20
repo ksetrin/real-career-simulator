@@ -6,7 +6,8 @@ import type {
   LLMProvider,
   TelemetryState,
   RaidState,
-  ViewType
+  ViewType,
+  Offer
 } from '../types';
 
 export interface AppSlice {
@@ -68,7 +69,8 @@ export interface EconomySlice {
   juniorLevel: number;
   lastClaimTimestamp: number;
   raidTickets: number;
-  offers: string[];
+  offers: Offer[];
+  activeOffer: Offer | null;
   setCrystals: (val: number | ((prev: number) => number)) => void;
   setRaidTickets: (val: number | ((prev: number) => number)) => void;
   addCrystals: (amount: number) => void;
@@ -77,6 +79,9 @@ export interface EconomySlice {
   upgradeJuniors: () => void;
   consumeFocus: () => void;
   resetFocus: (count: number) => void;
+  equipOffer: (offerId: string) => void;
+  addOffer: (offer: Offer) => void;
+  removeOffer: (offerId: string) => void;
 }
 
 export interface SettingsSlice {
@@ -109,7 +114,8 @@ export interface RaidResultPayload {
   exp: number;
   level: number;
   crystals: number;
-  offers: string[];
+  offers: Offer[];
+  rolledOffer: Offer | null;
 }
 
 export interface RaidSlice {
@@ -120,6 +126,7 @@ export interface RaidSlice {
   raidResult: Evaluation | null;
   raidUserAnswer: string;
   targetCompanyId: string | null;
+  rolledOffer: Offer | null;
   setRaidState: (state: RaidState) => void;
   setRaidUserAnswer: (ans: string | ((prev: string) => string)) => void;
   startRaid: () => void;
@@ -153,6 +160,9 @@ export interface GameStoreActions {
   upgradeJuniors: EconomySlice['upgradeJuniors'];
   consumeFocus: EconomySlice['consumeFocus'];
   resetFocus: EconomySlice['resetFocus'];
+  equipOffer: EconomySlice['equipOffer'];
+  addOffer: EconomySlice['addOffer'];
+  removeOffer: EconomySlice['removeOffer'];
   // settings
   setActiveProviders: SettingsSlice['setActiveProviders'];
   setProviderKey: SettingsSlice['setProviderKey'];

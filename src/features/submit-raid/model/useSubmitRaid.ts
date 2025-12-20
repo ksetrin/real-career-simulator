@@ -1,6 +1,7 @@
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateRaidWithOracle } from '../../../shared/api/oracle';
-import type { ArchiveEntry } from '../../../shared/types';
+import type { ArchiveEntry, Offer } from '../../../shared/types';
+import { generateOffer } from '../../../entities/raid/model/raidSlice';
 
 export const useSubmitRaid = () => {
   const raidCurrentIdx = useGameStore(s => s.raidCurrentIdx);
@@ -54,9 +55,15 @@ export const useSubmitRaid = () => {
       let newLevel = level;
       let newCrystals = crystals;
       const newOffers = [...offers];
+      let rolled: Offer | null = null;
 
       if (result.score >= 80) {
-        if (targetCompanyId && !newOffers.includes(targetCompanyId)) newOffers.push(targetCompanyId);
+        const diff = targetCompanyId
+          ? (targetCompanyId === 'startup' ? 'junior' : targetCompanyId === 'fintech' ? 'senior' : 'architect')
+          : (level < 5 ? 'junior' : level < 10 ? 'senior' : 'architect');
+
+        rolled = generateOffer(diff, targetCompanyId);
+        newOffers.push(rolled);
         newExp += 100;
         if (newExp >= 100) { newExp -= 100; newLevel += 1; }
         newCrystals += 5;
@@ -64,7 +71,16 @@ export const useSubmitRaid = () => {
         newExp = (newExp + 10) % 100;
       }
 
-      applyRaidResult({ result, entry, raidAnswers: newAnswers, exp: newExp, level: newLevel, crystals: newCrystals, offers: newOffers });
+      applyRaidResult({
+        result,
+        entry,
+        raidAnswers: newAnswers,
+        exp: newExp,
+        level: newLevel,
+        crystals: newCrystals,
+        offers: newOffers,
+        rolledOffer: rolled,
+      });
       recordTelemetry(result.providerId, result.tokens, result.score);
     } catch {
       setRaidState('inactive');
@@ -73,3 +89,4 @@ export const useSubmitRaid = () => {
 
   return { submitRaidQuestion };
 };
+

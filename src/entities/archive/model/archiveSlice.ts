@@ -1,16 +1,17 @@
 import type { StateCreator } from 'zustand';
-import type { ArchiveEntry, TelemetryState } from '../../../shared/types';
+import type { ArchiveEntry, TelemetryState, Offer } from '../../../shared/types';
 import type { BaseGameState, ArchiveSlice } from '../../../shared/store/types';
 import { SCORE_PERFECT_THRESHOLD, TECH_DEBT_FORGIVENESS_COUNT } from '../../../shared/constants/economy';
 import { calcEffectiveTokens, calcUpdatedTelemetry } from '../lib/telemetryCalc';
 
-export const selectTechDebt = (state: { archiveLogs: ArchiveEntry[] }): number => {
+export const selectTechDebt = (state: { archiveLogs: ArchiveEntry[]; activeOffer?: Offer | null }): number => {
   const now = Date.now();
-  return state.archiveLogs.filter(log => {
+  const baseTechDebt = state.archiveLogs.filter(log => {
     if (log.type === 'raid') return false;
     const ageMs = now - new Date(log.date).getTime();
     return ageMs > 24 * 60 * 60 * 1000 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   }).length;
+  return baseTechDebt + (state.activeOffer?.techDebtPenalty || 0);
 };
 
 const EMPTY_TELEMETRY: TelemetryState = {

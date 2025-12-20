@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand';
-import type { Question, Evaluation } from '../../../shared/types';
+import type { Question, Evaluation, Offer } from '../../../shared/types';
 import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload } from '../../../shared/store/types';
-import { DEFAULT_SKILLS, ARTIFACTS, COMPANIES } from '../../../shared/constants';
+import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
 
@@ -34,7 +34,7 @@ export const selectCurrentQuestion = (state: { currentQuestionId: string | null;
 export const selectExpInfo = (state: {
   evaluation: Evaluation | null;
   inventory: string[];
-  offers: string[];
+  activeOffer: Offer | null;
   currentQuestionId: string | null;
   level: number;
   selectedCategories?: string[];
@@ -52,10 +52,9 @@ export const selectExpInfo = (state: {
     }
   });
 
-  state.offers.forEach(offerId => {
-    const company = COMPANIES.find(c => c.id === offerId);
-    if (company) multiplier *= company.offerMultiplier;
-  });
+  if (state.activeOffer) {
+    multiplier *= state.activeOffer.multipliers.exp;
+  }
 
   return { baseExp, multiplier, finalExp: Math.round(baseExp * multiplier) };
 };

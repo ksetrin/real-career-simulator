@@ -18,7 +18,8 @@ export const CareerPage = () => {
 
   // Dev QA helper
   useEffect(() => {
-    (window as any).addTestOffer = (rarity: 'Common' | 'Rare' | 'Epic' | 'Legendary') => {
+    const win = window as typeof globalThis & { addTestOffer?: (rarity: 'Common' | 'Rare' | 'Epic' | 'Legendary') => void };
+    win.addTestOffer = (rarity: 'Common' | 'Rare' | 'Epic' | 'Legendary') => {
       const companyName = rarity === 'Legendary' ? 'GigaCorp Quantum' :
                           rarity === 'Epic' ? 'Goldman FinTech' :
                           rarity === 'Rare' ? 'CryptoVault Inc' : 'Stealth AI Startup';
@@ -43,7 +44,7 @@ export const CareerPage = () => {
     };
 
     return () => {
-      delete (window as any).addTestOffer;
+      delete win.addTestOffer;
     };
   }, []);
 

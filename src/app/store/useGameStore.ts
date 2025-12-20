@@ -26,7 +26,7 @@ export const useGameStoreImpl = create<GameState>()(
 
       const migratedOffers: Offer[] = [];
       if (Array.isArray(legacy.offers)) {
-        legacy.offers.forEach((offerId: any) => {
+        legacy.offers.forEach((offerId: string) => {
           const company = COMPANIES.find(c => c.id === offerId);
           if (company) {
             migratedOffers.push({

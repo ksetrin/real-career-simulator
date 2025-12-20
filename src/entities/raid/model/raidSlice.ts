@@ -16,7 +16,7 @@ export const generateOffer = (
 ): Offer => {
   // 1. Roll rarity
   const rand = Math.random() * 100;
-  let rarity: OfferRarity = 'Common';
+  let rarity: OfferRarity;
   
   if (difficulty === 'junior') {
     if (rand < 5) rarity = 'Epic';
@@ -34,7 +34,7 @@ export const generateOffer = (
   }
 
   // 2. Determine company name
-  let companyName = '';
+  let companyName: string;
   if (companyId) {
     const compObj = COMPANIES.find(c => c.id === companyId);
     companyName = compObj ? compObj.name : 'Unknown Enterprise';
@@ -50,9 +50,9 @@ export const generateOffer = (
   }
 
   // 3. Set ranges based on rarity
-  let expMult = 1.0;
-  let cryMult = 1.0;
-  let penalty = 0;
+  let expMult: number;
+  let cryMult: number;
+  let penalty: number;
 
   if (rarity === 'Common') {
     // 1.1x to 1.3x

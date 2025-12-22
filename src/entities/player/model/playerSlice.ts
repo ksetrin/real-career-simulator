@@ -4,6 +4,7 @@ import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResul
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
+import { selectSkillEffects } from '../../skills/model/skillsSlice';
 
 const allQuestions = questionsData as Question[];
 
@@ -38,6 +39,7 @@ export const selectExpInfo = (state: {
   currentQuestionId: string | null;
   level: number;
   selectedCategories?: string[];
+  unlockedSkills?: string[];
 }) => {
   if (!state.evaluation) return null;
   const baseExp = Math.round(state.evaluation.score / 5);
@@ -54,6 +56,11 @@ export const selectExpInfo = (state: {
 
   if (state.activeOffer) {
     multiplier *= state.activeOffer.multipliers.exp;
+  }
+
+  if (state.unlockedSkills) {
+    const skillEffects = selectSkillEffects(state.unlockedSkills);
+    multiplier *= skillEffects.expBoost;
   }
 
   return { baseExp, multiplier, finalExp: Math.round(baseExp * multiplier) };

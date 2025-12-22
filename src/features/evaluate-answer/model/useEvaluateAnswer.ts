@@ -38,11 +38,12 @@ export const useEvaluateAnswer = () => {
   const currentFocus = useGameStore(selectCurrentFocus);
   const currentQuestion = useGameStore(selectCurrentQuestion);
   const selectedCategories = useGameStore(s => s.selectedCategories);
+  const unlockedSkills = useGameStore(s => s.unlockedSkills);
 
   const applyEvaluationResult = useGameStore(s => s.actions.applyEvaluationResult);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
-  const expInfo = selectExpInfo({ evaluation, inventory, activeOffer, currentQuestionId, level, selectedCategories });
+  const expInfo = selectExpInfo({ evaluation, inventory, activeOffer, currentQuestionId, level, selectedCategories, unlockedSkills });
 
   const handleEvaluate = async () => {
     if (!userAnswer.trim() || currentFocus === 0) return;
@@ -57,6 +58,7 @@ export const useEvaluateAnswer = () => {
         activeProviders,
         providerKeys,
         providers,
+        unlockedSkills
       );
       setEvaluation(result);
       const setMentorExplanation = useGameStore.getState().actions.setMentorExplanation;
@@ -71,7 +73,7 @@ export const useEvaluateAnswer = () => {
 
   const handleClaim = () => {
     if (!evaluation || !currentQuestion) return;
-    const info = selectExpInfo({ evaluation, inventory, activeOffer, currentQuestionId, level, selectedCategories });
+    const info = selectExpInfo({ evaluation, inventory, activeOffer, currentQuestionId, level, selectedCategories, unlockedSkills });
     if (!info) return;
 
     const { finalExp } = info;

@@ -12,10 +12,11 @@ const BIGTECH_NAMES = ['GigaCorp', 'OmniSystems', 'NebulaCloud', 'CoreTech', 'Ti
 
 export const generateOffer = (
   difficulty: 'junior' | 'senior' | 'architect',
-  companyId: string | null
+  companyId: string | null,
+  rarityBoost = 0.0
 ): Offer => {
   // 1. Roll rarity
-  const rand = Math.random() * 100;
+  const rand = (Math.random() * 100) * Math.max(0.1, 1 - rarityBoost);
   let rarity: OfferRarity;
   
   if (difficulty === 'junior') {

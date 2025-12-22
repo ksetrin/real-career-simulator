@@ -2,6 +2,7 @@ import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateRaidWithOracle } from '../../../shared/api/oracle';
 import type { ArchiveEntry, Offer } from '../../../shared/types';
 import { generateOffer } from '../../../entities/raid/model/raidSlice';
+import { selectSkillEffects } from '../../../entities/skills/model/skillsSlice';
 
 export const useSubmitRaid = () => {
   const raidCurrentIdx = useGameStore(s => s.raidCurrentIdx);
@@ -16,6 +17,7 @@ export const useSubmitRaid = () => {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
+  const unlockedSkills = useGameStore(s => s.unlockedSkills);
 
   const advanceRaid = useGameStore(s => s.actions.advanceRaid);
   const beginRaidEvaluation = useGameStore(s => s.actions.beginRaidEvaluation);
@@ -40,6 +42,7 @@ export const useSubmitRaid = () => {
         activeProviders,
         providerKeys,
         providers,
+        unlockedSkills
       );
 
       const entry: ArchiveEntry = {
@@ -62,7 +65,8 @@ export const useSubmitRaid = () => {
           ? (targetCompanyId === 'startup' ? 'junior' : targetCompanyId === 'fintech' ? 'senior' : 'architect')
           : (level < 5 ? 'junior' : level < 10 ? 'senior' : 'architect');
 
-        rolled = generateOffer(diff, targetCompanyId);
+        const skillEffects = selectSkillEffects(unlockedSkills);
+        rolled = generateOffer(diff, targetCompanyId, skillEffects.rarityBoost);
         newOffers.push(rolled);
         newExp += 100;
         if (newExp >= 100) { newExp -= 100; newLevel += 1; }

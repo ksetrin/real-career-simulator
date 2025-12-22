@@ -3,15 +3,28 @@ import type { ArchiveEntry, TelemetryState, Offer } from '../../../shared/types'
 import type { BaseGameState, ArchiveSlice } from '../../../shared/store/types';
 import { SCORE_PERFECT_THRESHOLD, TECH_DEBT_FORGIVENESS_COUNT } from '../../../shared/constants/economy';
 import { calcEffectiveTokens, calcUpdatedTelemetry } from '../lib/telemetryCalc';
+import { selectSkillEffects } from '../../skills/model/skillsSlice';
 
-export const selectTechDebt = (state: { archiveLogs: ArchiveEntry[]; activeOffer?: Offer | null }): number => {
+export const selectTechDebt = (state: {
+  archiveLogs: ArchiveEntry[];
+  activeOffer?: Offer | null;
+  unlockedSkills?: string[];
+}): number => {
   const now = Date.now();
   const baseTechDebt = state.archiveLogs.filter(log => {
     if (log.type === 'raid') return false;
     const ageMs = now - new Date(log.date).getTime();
     return ageMs > 24 * 60 * 60 * 1000 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   }).length;
-  return baseTechDebt + (state.activeOffer?.techDebtPenalty || 0);
+
+  let reduction = 0;
+  if (state.unlockedSkills) {
+    const effects = selectSkillEffects(state.unlockedSkills);
+    reduction = effects.techDebtReduction;
+  }
+
+  const finalTechDebt = baseTechDebt + (state.activeOffer?.techDebtPenalty || 0) - reduction;
+  return Math.max(0, finalTechDebt);
 };
 
 const EMPTY_TELEMETRY: TelemetryState = {

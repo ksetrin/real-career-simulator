@@ -8,6 +8,7 @@ import { createEconomySlice } from '../../entities/economy/model/economySlice';
 import { createSettingsSlice } from '../../entities/settings/model/settingsSlice';
 import { createArchiveSlice } from '../../entities/archive/model/archiveSlice';
 import { createRaidSlice } from '../../entities/raid/model/raidSlice';
+import { createSkillsSlice } from '../../entities/skills/model/skillsSlice';
 import { getInitialStateFromOldKeys } from '../../shared/utils/storageMigration';
 import { COMPANIES } from '../../shared/constants';
 import type { Offer } from '../../shared/types';
@@ -22,6 +23,7 @@ export const useGameStoreImpl = create<GameState>()(
       const settings = createSettingsSlice(set, get, store);
       const archive = createArchiveSlice(set, get, store);
       const raid = createRaidSlice(set, get, store);
+      const skills = createSkillsSlice(set, get, store);
       const legacy = getInitialStateFromOldKeys();
 
       const migratedOffers: Offer[] = [];
@@ -58,9 +60,11 @@ export const useGameStoreImpl = create<GameState>()(
         ...settings,
         ...archive,
         ...raid,
+        ...skills,
         ...typedLegacy,
         actions: {
           setCurrentView: app.setCurrentView,
+          unlockSkill: skills.unlockSkill,
           setUserAnswer: arena.setUserAnswer,
           setShowLevelUp: arena.setShowLevelUp,
           setMentorExplanation: arena.setMentorExplanation,
@@ -161,6 +165,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (!Array.isArray(merged.offers)) merged.offers = [];
         if (merged.activeOffer === undefined) merged.activeOffer = null;
         if (merged.rolledOffer === undefined) merged.rolledOffer = null;
+        if (!Array.isArray(merged.unlockedSkills)) merged.unlockedSkills = [];
 
         return merged;
       },

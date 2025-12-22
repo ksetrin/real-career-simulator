@@ -63,7 +63,8 @@ export const evaluateWithOracle = async (
   userAnswer: string,
   activeProviders: string[],
   providerKeys: Record<string, string>,
-  providers: LLMProvider[]
+  providers: LLMProvider[],
+  unlockedSkills: string[] = []
 ): Promise<Evaluation> => {
   for (let i = 0; i < activeProviders.length; i++) {
     const providerId = activeProviders[i];
@@ -78,7 +79,12 @@ export const evaluateWithOracle = async (
         body: JSON.stringify({
           model: provider.defaultModel,
           messages: [
-            { role: 'system', content: SYSTEM_PROMPT_ARENA },
+            {
+              role: 'system',
+              content: unlockedSkills.includes('small_talk')
+                ? `${SYSTEM_PROMPT_ARENA}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their answer is conceptually correct but lacks absolute precision, award them an extra +5 to +10 points to their score (do not exceed 100).`
+                : SYSTEM_PROMPT_ARENA,
+            },
             { role: 'user', content: `Вопрос: ${question}\nЭталон: ${correctAnswer}\nОтвет кандидата: ${userAnswer}` }
           ],
           temperature: 0.3
@@ -116,7 +122,8 @@ export const evaluateRaidWithOracle = async (
   answers: string[],
   activeProviders: string[],
   providerKeys: Record<string, string>,
-  providers: LLMProvider[]
+  providers: LLMProvider[],
+  unlockedSkills: string[] = []
 ): Promise<Evaluation> => {
   const batchPrompt = questions
     .map((q, i) => `Q${i + 1}: ${q.question}\nAns${i + 1}: ${answers[i]}`)
@@ -135,7 +142,12 @@ export const evaluateRaidWithOracle = async (
         body: JSON.stringify({
           model: provider.defaultModel,
           messages: [
-            { role: 'system', content: SYSTEM_PROMPT_RAID },
+            {
+              role: 'system',
+              content: unlockedSkills.includes('small_talk')
+                ? `${SYSTEM_PROMPT_RAID}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their transcribed answers are slightly rough but they understand the technical substance, award them an extra +5 to +10 points to their score (do not exceed 100).`
+                : SYSTEM_PROMPT_RAID,
+            },
             { role: 'user', content: batchPrompt }
           ],
           temperature: 0.5

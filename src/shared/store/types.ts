@@ -136,9 +136,16 @@ export interface RaidSlice {
   applyRaidResult: (payload: RaidResultPayload) => void;
 }
 
+export interface SkillsSlice {
+  unlockedSkills: string[];
+  unlockSkill: (skillId: string) => void;
+}
+
 export interface GameStoreActions {
   // app
   setCurrentView: AppSlice['setCurrentView'];
+  // skills
+  unlockSkill: SkillsSlice['unlockSkill'];
   // arena
   setUserAnswer: ArenaSlice['setUserAnswer'];
   setShowLevelUp: ArenaSlice['setShowLevelUp'];
@@ -186,7 +193,7 @@ export interface GameStoreActions {
   applyRaidResult: RaidSlice['applyRaidResult'];
 }
 
-export type BaseGameState = AppSlice & ArenaSlice & PlayerSlice & EconomySlice & SettingsSlice & ArchiveSlice & RaidSlice;
+export type BaseGameState = AppSlice & ArenaSlice & PlayerSlice & EconomySlice & SettingsSlice & ArchiveSlice & RaidSlice & SkillsSlice;
 
 export type GameState = BaseGameState & {
   actions: GameStoreActions;

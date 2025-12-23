@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { selectSkillEffects } from './skillsSlice';
+import { selectSkillEffects, createSkillsSlice } from './skillsSlice';
+import type { BaseGameState } from '../../../shared/store/types';
 
 describe('Skills Tree model logic', () => {
   it('should return default multipliers when no skills are unlocked', () => {
@@ -12,7 +13,6 @@ describe('Skills Tree model logic', () => {
   });
 
   it('should accumulate multipliers correctly when skills are unlocked', () => {
-    // ats_optimization (+10% rarity) and clean_architecture (+15% exp)
     const effects = selectSkillEffects(['ats_optimization', 'clean_architecture']);
     expect(effects.expBoost).toBe(1.15);
     expect(effects.crystalBoost).toBe(1.0);
@@ -21,7 +21,6 @@ describe('Skills Tree model logic', () => {
   });
 
   it('should apply tier 2 skills correctly', () => {
-    // small_talk (+5% leniency) and stress_tolerance (-5 tech debt)
     const effects = selectSkillEffects(['small_talk', 'stress_tolerance']);
     expect(effects.leniencyBoost).toBe(0.05);
     expect(effects.techDebtReduction).toBe(5);
@@ -31,5 +30,56 @@ describe('Skills Tree model logic', () => {
     const effects = selectSkillEffects(['clean_architecture', 'system_design_mastery']);
     expect(effects.crystalBoost).toBe(1.20);
     expect(effects.expBoost).toBe(1.15);
+  });
+
+  it('should enforce category level prerequisites during unlockSkill', () => {
+    const mockState: Partial<BaseGameState> = {
+      unlockedSkills: [],
+      crystals: 500,
+      level: 10,
+      exp: 0,
+      skills: {
+        frontend: { level: 1, exp: 0 } // Required level for ats_optimization is 2
+      }
+    };
+
+    let updatedState: Partial<BaseGameState> = {};
+    const setMock = (fn: (state: BaseGameState) => Partial<BaseGameState>) => {
+      updatedState = fn(mockState as BaseGameState);
+    };
+
+    const slice = createSkillsSlice(
+      setMock as unknown as Parameters<typeof createSkillsSlice>[0],
+      (() => ({})) as unknown as Parameters<typeof createSkillsSlice>[1],
+      {} as unknown as Parameters<typeof createSkillsSlice>[2]
+    );
+    
+    // Unlock attempts should fail when category level is insufficient (level 1 < 2)
+    slice.unlockSkill('ats_optimization');
+    expect(updatedState).toEqual({});
+
+    // Setting category level to 2 satisfies the prereq
+    const mockStatePassed: Partial<BaseGameState> = {
+      unlockedSkills: [],
+      crystals: 500,
+      level: 10,
+      exp: 0,
+      skills: {
+        frontend: { level: 2, exp: 0 }
+      }
+    };
+
+    let passedState: Partial<BaseGameState> = {};
+    const setMockPassed = (fn: (state: BaseGameState) => Partial<BaseGameState>) => {
+      passedState = fn(mockStatePassed as BaseGameState);
+    };
+
+    const slicePassed = createSkillsSlice(
+      setMockPassed as unknown as Parameters<typeof createSkillsSlice>[0],
+      (() => ({})) as unknown as Parameters<typeof createSkillsSlice>[1],
+      {} as unknown as Parameters<typeof createSkillsSlice>[2]
+    );
+    slicePassed.unlockSkill('ats_optimization');
+    expect(passedState.unlockedSkills).toContain('ats_optimization');
   });
 });

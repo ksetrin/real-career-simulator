@@ -43,6 +43,10 @@ export const createSkillsSlice: StateCreator<BaseGameState, [], [], SkillsSlice>
       const hasDeps = skill.dependencies.every(depId => state.unlockedSkills.includes(depId));
       if (!hasDeps) return {};
 
+      // Check tech stack category level
+      const userCategoryLevel = state.skills[skill.requiredCategory]?.level ?? 1;
+      if (userCategoryLevel < skill.requiredCategoryLevel) return {};
+
       // Check funds
       if (state.crystals < skill.cost.crystals) return {};
 

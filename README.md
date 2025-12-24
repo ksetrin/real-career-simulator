@@ -125,3 +125,8 @@ Every file in this codebase must satisfy strict TypeScript. `npx tsc --noEmit` m
 - `src/features/README.md` — feature hook contract
 - `src/entities/README.md` — domain model, slice and UI component rules
 - `src/shared/README.md` — shared layer contents and access rules
+
+## Game Design & Encyclopedia Reference
+
+- [docs/GAME_ENCYCLOPEDIA.md](docs/GAME_ENCYCLOPEDIA.md) — Comprehensive guide to all game mechanics, resource flows, formulas, Zustand slices, and cross-slice dependency safeguards.
+

@@ -1,10 +1,40 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { HelpDrawer } from '../widgets/HelpDrawer';
+import type { HelpSection } from '../widgets/HelpDrawer';
 import { COMPANIES } from '../shared/constants';
 import type { Offer } from '../shared/types';
 
+const CAREER_HELP: HelpSection[] = [
+  {
+    icon: '🏢',
+    title: 'Собеседования в компаниях',
+    content: 'Каждая компания — это серия вопросов. Если средний балл всех ответов ≥ 80 — ты проходишь собеседование и получаешь постоянный оффер-контракт с множителями.',
+    tips: [
+      'Сложность вопросов зависит от престижности компании.',
+      'Чем выше бонус EXP оффера — тем ценнее контракт.',
+    ],
+  },
+  {
+    icon: '⚔️',
+    title: 'Босс-Рейды',
+    content: '3 вопроса уровня Senior за 1 билет 🏟️. При среднем балле ≥ 80 — случайный оффер-контракт. Редкость оффера вырастает с навыками Resume Optimization в Matrix.',
+  },
+  {
+    icon: '📜',
+    title: 'Офферы-контракты',
+    content: 'Постоянные мультипликаторы EXP и кристаллов. Можно экипировать один активный контракт. Некоторые офферы имеют штраф на техдолг — выбирай внимательно!',
+  },
+  {
+    icon: '💡',
+    title: 'Стратегия',
+    content: 'Проходи собеседования только после практики на Арене. Сначала возьми контракт с максимальным бонусом EXP для ускорения прокачки.',
+  },
+];
+
 export const CareerPage = () => {
+  const [showHelp, setShowHelp] = useState(false);
   // Subscribe to Zustand state
   const crystals = useGameStore(state => state.crystals);
   const offers = useGameStore(state => state.offers);
@@ -68,9 +98,11 @@ export const CareerPage = () => {
 
   return (
     <div className="w-full max-w-4xl mt-4 md:mt-8 animate-in fade-in duration-700 px-2 md:px-0 font-sans pb-16">
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Career Map" sections={CAREER_HELP} />
       <ViewHeader 
         title="Career Hub & Dungeons" 
-        onBack={() => setCurrentView('dashboard')} 
+        onBack={() => setCurrentView('dashboard')}
+        onHelp={() => setShowHelp(true)}
       />
 
       {/* SECTION 1: ACTIVE EMPLOYMENT */}

@@ -2,11 +2,51 @@ import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { useState } from 'react';
 import { SCORE_PERFECT_THRESHOLD } from '../shared/constants/economy';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { HelpDrawer } from '../widgets/HelpDrawer';
+import type { HelpSection } from '../widgets/HelpDrawer';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useRefactorArchive } from '../features/refactor-archive/model/useRefactorArchive';
 import { LogEntryCard } from '../entities/archive/ui/LogEntryCard';
 
+const ARCHIVE_HELP: HelpSection[] = [
+  {
+    icon: '📁',
+    title: 'Что такое Архив',
+    content: 'Здесь хранятся все твои ответы с Арены и результаты рейдов. Каждая запись показывает вопрос, твой ответ и оценку Оракула.',
+  },
+  {
+    icon: '⚠️',
+    title: 'Технический долг',
+    content: 'Любой ответ ниже 90 баллов становится «техдолгом» через 24 часа. При 20+ единицах долга кристаллы на Арене перестают начисляться!',
+    tips: [
+      'Красная подсветка записи = активный техдолг.',
+      'Рейдовые записи никогда не создают техдолг.',
+    ],
+  },
+  {
+    icon: '🛠️',
+    title: 'Рефакторинг',
+    content: 'Лучший способ исправить ситуацию. Переписываешь ответ и отправляешь Оракулу снова. При оценке ≥ 90 — долг снимается и ты получаешь +10 💎.',
+  },
+  {
+    icon: '✋',
+    title: 'Амнистия',
+    content: 'Списывает 10 старых записей техдолга бесплатно. Без награды, но быстро снижает уровень долга если записей много.',
+  },
+  {
+    icon: '🔥',
+    title: 'Сжигание логов',
+    content: 'Полностью удаляет запись из архива. Техдолг снижается, но история ответа теряется навсегда. Используй в крайнем случае.',
+  },
+  {
+    icon: '💡',
+    title: 'Стратегия',
+    content: 'Приоритет: Рефакторинг > Амнистия > Сжигание. Рефакторинг приносит деньги, закрепляет знания и снимает долг.',
+  },
+];
+
 export const ArchivePage = () => {
+  const [showHelp, setShowHelp] = useState(false);
   const archiveLogs = useGameStore(state => state.archiveLogs);
   const selectedLog = useGameStore(state => state.selectedLog);
 
@@ -42,7 +82,8 @@ export const ArchivePage = () => {
 
   return (
     <div className="w-full max-w-xl px-1 md:px-0">
-      <ViewHeader title="Knowledge Archive" onBack={() => setCurrentView('dashboard')} />
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Knowledge Archive" sections={ARCHIVE_HELP} />
+      <ViewHeader title="Knowledge Archive" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
 
       {selectedLog ? (
         isEditing ? (

@@ -1,17 +1,49 @@
+import { useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { HelpDrawer } from '../widgets/HelpDrawer';
+import type { HelpSection } from '../widgets/HelpDrawer';
 import { ARTIFACTS } from '../shared/constants';
 import { JUNIOR_BASE_PRODUCTION_RATE } from '../shared/constants/economy';
 import { useTavernTransaction } from '../features/tavern-transaction/model/useTavernTransaction';
 
+const TAVERN_HELP: HelpSection[] = [
+  {
+    icon: '🦪',
+    title: 'Сброс Фокуса',
+    content: 'Убирает 10 старых записей истории фокуса — эффективно восстанавливает 10 единиц энергии сразу. Полезно если нужно продолжать работу прямо сейчас.',
+  },
+  {
+    icon: '📜',
+    title: 'Свиток Прощения',
+    content: 'Удаляет 10 старых записей техдолга из архива. Быстро снижает долг без рефакторинга. Альтернатива В архиве (Forgive).',
+  },
+  {
+    icon: '🏟️',
+    title: 'Билет в Рейд',
+    content: 'Даёт доступ к Bosss Raid в разделе Career. Каждый рейд — 3 вопроса Senior-уровня и случайный оффер при успехе.',
+  },
+  {
+    icon: '👨‍💻',
+    title: 'Обучение стажёров',
+    content: 'Повышает уровень команды — растёт пассивная генерация кристаллов в час. То же самое есть и на Главной странице.',
+  },
+  {
+    icon: '💍',
+    title: 'Артефакты',
+    content: 'Постоянные мультипликаторы EXP. Глобальные (для всех категорий) и специфичные (для одной темы). Скапливаются — купи несколько для максимального эффекта.',
+  },
+];
+
 export const TavernPage = () => {
   const { crystals, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem } = useTavernTransaction();
-
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const [showHelp, setShowHelp] = useState(false);
 
   return (
     <div className="w-full max-w-xl px-1 md:px-0">
-      <ViewHeader title="Oracle's Tavern" onBack={() => setCurrentView('dashboard')} />
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Oracle's Tavern" sections={TAVERN_HELP} />
+      <ViewHeader title="Oracle's Tavern" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
       <div className="relative animate-in zoom-in-95 duration-500 flex flex-col items-center py-8 md:py-12 px-6 md:px-8 bg-white border border-slate-200 rounded-[2rem] overflow-hidden shadow-sm">
         <div className="absolute inset-0 bg-gradient-to-b from-slate-55/40 to-transparent pointer-events-none"></div>
         <div className="text-6xl md:text-7xl mb-6 animate-pulse">🍺</div>

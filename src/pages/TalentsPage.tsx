@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { HelpDrawer } from '../widgets/HelpDrawer';
+import type { HelpSection } from '../widgets/HelpDrawer';
 import { SKILLS_CONFIG, selectSkillEffects, type SkillNode } from '../entities/skills';
 import { evaluateWithOracle } from '../shared/api/oracle';
 
@@ -27,6 +29,40 @@ export const TalentsPage = () => {
   const [isGrading, setIsGrading] = useState(false);
   const [gradingError, setGradingError] = useState<string | null>(null);
   const [gradeResult, setGradeResult] = useState<{ score: number; feedback: string; passed: boolean } | null>(null);
+  const [showHelp, setShowHelp] = useState(false);
+
+  const TALENTS_HELP: HelpSection[] = [
+    {
+      icon: '🔮',
+      title: 'ИТ Competency Matrix',
+      content: 'Дерево навыков с 3 ветками. Каждый навык — реальная профессиональная компетенция, дающая постоянный пассивный бонус.',
+    },
+    {
+      icon: '📚',
+      title: 'Ветка Resume Optimization',
+      content: 'Улучшает шансы получить редкий оффер после рейда или собеседования. (ATS Оптимизация, LinkedIn Присутствие, ...)',
+    },
+    {
+      icon: '🌸',
+      title: 'Ветка Soft Skills',
+      content: 'Снижает техдолг и делает Оракула мягче при оценке. (Leniency бонус: Оракул менее строг к формулировкам)',
+    },
+    {
+      icon: '📈',
+      title: 'Ветка Hard Engineering',
+      content: 'Увеличивает кристаллы от стажёров и бонус EXP. (Crystal Boost, EXP Boost множители)',
+    },
+    {
+      icon: '🔓',
+      title: 'Как разблокировать',
+      content: 'Нажми на карточку навыка → Откроется Study Center. Прочитай теорию → ответь на Practical Challenge → Оракул оценивает ответ.',
+      tips: [
+        'Для разблокировки нужен уровень категории, кристаллы, EXP и оценка ≥ 80.',
+        'Предыдущий навык в цепочке должен быть изучен.',
+        'Начни с Hard Engineering — пассивные кристаллы ускоряют всё остальное.',
+      ],
+    },
+  ];
 
   // Dynamic QA Helper Action
   const addTestCurrencies = () => {
@@ -194,7 +230,8 @@ export const TalentsPage = () => {
 
   return (
     <div className="w-full max-w-6xl px-2 md:px-0 mx-auto text-slate-200">
-      <ViewHeader title="IT Competency Matrix" onBack={() => setCurrentView('dashboard')} />
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="IT Competency Matrix" sections={TALENTS_HELP} />
+      <ViewHeader title="IT Competency Matrix" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
 
       <div className="grid lg:grid-cols-4 gap-6 animate-in fade-in duration-500">
         

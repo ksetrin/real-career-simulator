@@ -1,6 +1,8 @@
 import { useState, useCallback } from 'react';
 import type { QuizQuestion } from '../shared/types';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { HelpDrawer } from '../widgets/HelpDrawer';
+import type { HelpSection } from '../widgets/HelpDrawer';
 import quizData from '../data/quiz';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useTrainingClaim } from '../features/training-claim/model/useTrainingClaim';
@@ -9,10 +11,34 @@ import { CategorySelector } from '../features/toggle-category/ui/CategorySelecto
 
 const allQuizzes = quizData as QuizQuestion[];
 
+const TRAINING_HELP: HelpSection[] = [
+  {
+    icon: '📚',
+    title: 'Что такое Тренировка',
+    content: 'Быстрые тесты с вариантами ответов. Не нужно писать длинные ответы — просто выбери правильный. Хорошо для повторения и быстрой прокачки EXP.',
+  },
+  {
+    icon: '⚡',
+    title: 'Фокус и награды',
+    content: 'Каждый тест тратит 1 Фокус. Правильный ответ = +5 EXP в тему вопроса. Неправильный ответ = только списание фокуса, EXP не дает.',
+  },
+  {
+    icon: '🎟️',
+    title: 'Отличие от Арены',
+    content: 'На Арене ты пишешь развёрнутые ответы — получаешь больше EXP и кристаллов. Тренировка — для быстрой прокачки новых тем без техдолга.',
+  },
+  {
+    icon: '💡',
+    title: 'Советы',
+    content: 'Используй фильтр категорий чтобы сосредоточиться на слабых местах. Тренировка не создаёт техдолг никогда.',
+  },
+];
+
 const TrainingPageContent = () => {
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
   const selectedCategories = useGameStore(state => state.selectedCategories);
   const { currentFocus, claimTraining } = useTrainingClaim();
+  const [showHelp, setShowHelp] = useState(false);
 
   const getRandomQuiz = useCallback((): QuizQuestion | null => {
     const filteredQuizzes = allQuizzes.filter(q => {
@@ -78,7 +104,8 @@ const TrainingPageContent = () => {
 
   return (
     <div className="w-full max-w-2xl mt-4 md:mt-8 animate-in fade-in duration-700 px-2 md:px-0">
-      <ViewHeader title="Training Grounds" onBack={() => setCurrentView('dashboard')} />
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Training Grounds" sections={TRAINING_HELP} />
+      <ViewHeader title="Training Grounds" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
 
       <div className="w-full mt-6 bg-slate-55 border border-slate-200 rounded-3xl p-6 shadow-sm">
         <h3 className="text-xs font-bold text-slate-700 uppercase tracking-widest mb-3">

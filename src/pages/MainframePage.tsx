@@ -1,9 +1,41 @@
+import { useState } from 'react';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { HelpDrawer } from '../widgets/HelpDrawer';
+import type { HelpSection } from '../widgets/HelpDrawer';
 import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 
+const MAINFRAME_HELP: HelpSection[] = [
+  {
+    icon: '📊',
+    title: 'Техдолг Registry',
+    content: 'Показывает текущее количество техдолга. При достижении 20 — кристаллы на Арене замораживаются. Управляй через Archive.',
+  },
+  {
+    icon: '🧠',
+    title: 'Neural Heat (Токены)',
+    content: 'Счётчик эффективных токенов Оракула. Чем выше балл оценки — тем больше токенов засчитывается. Мильстоны: 10K, 50K, 250K токенов.',
+    tips: [
+      'Neophyte Node — 10 000 токенов',
+      'Data Weaver — 50 000 токенов',
+      'Oracle Incarnate — 250 000 токенов',
+    ],
+  },
+  {
+    icon: '🔗',
+    title: 'Провайдер Affinities',
+    content: 'Статистика по каждому ЛЛМ-провайдеру. Corporate Loyalties — звания за активное использование определённых провайдеров.',
+  },
+  {
+    icon: '💻',
+    title: 'Матрица навыков',
+    content: 'Уровни в каждой категории (Frontend, Backend, DevOps...). Прокачивается через ответы на Арене. Важно для разблокировки навыков в IT Competency Matrix.',
+  },
+];
+
 export function MainframePage() {
+  const [showHelp, setShowHelp] = useState(false);
   // Subscribe to Zustand state
   const telemetry = useGameStore(state => state.telemetry);
   const skills = useGameStore(state => state.skills);
@@ -24,7 +56,8 @@ export function MainframePage() {
 
   return (
     <div className="w-full max-w-xl px-1 md:px-0">
-      <ViewHeader title="The Neural Matrix" onBack={() => setCurrentView('dashboard')} />
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="The Mainframe" sections={MAINFRAME_HELP} />
+      <ViewHeader title="The Neural Matrix" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
 
       <div className="mt-6 md:mt-8 space-y-6 animate-in slide-in-from-bottom-4 duration-500">
         

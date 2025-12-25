@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { SettingsModal } from '../widgets/SettingsModal';
+import { HelpDrawer } from '../widgets/HelpDrawer';
+import type { HelpSection } from '../widgets/HelpDrawer';
 import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
@@ -20,6 +22,35 @@ export const DashboardPage = () => {
   const { unclaimedCrystals, claim } = useClaimIdleRewards();
 
   const [showSettings, setShowSettings] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+
+  const DASHBOARD_HELP: HelpSection[] = [
+    {
+      icon: '🏠',
+      title: 'Главная — твой Офис',
+      content: 'Здесь живёт твоя команда стажёров. Пока тебя нет, они работают и приносят кристаллы каждый час. Максимальный буфер — 12 часов работы.',
+    },
+    {
+      icon: '💎',
+      title: 'Пассивный доход',
+      content: 'Стажёры зарабатывают 0.5 кристалла в час за каждый уровень. Навыки ветки Hard Engineering и активный оффер дополнительно множат доход.',
+    },
+    {
+      icon: '⚡',
+      title: 'Фокус',
+      content: 'Отображается в панели навигации. С максимумом 40 зарядов. Каждые 4 часа — +1 заряд восстанавливается. Управляй через Таверну.',
+    },
+    {
+      icon: '🔥',
+      title: 'Стрик',
+      content: 'Ежедневный заход поддерживает стрик. Стрик имеет влияние на будущие механики (в разработке).',
+    },
+    {
+      icon: '🚦',
+      title: 'Навигация',
+      content: 'Используй карточки в половине экрана для перехода в разделы. Arena — главное место прокачки.',
+    },
+  ];
 
   const [now] = useState(() => Date.now());
 
@@ -50,12 +81,21 @@ export const DashboardPage = () => {
           <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Active Node</span>
           <span className="text-xs font-mono font-bold text-blue-600">IDD_USER_01</span>
         </div>
-        <button
-          onClick={() => setShowSettings(true)}
-          className="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-all text-lg shadow-sm cursor-pointer"
-        >
-          ⚙️
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowHelp(true)}
+            title="Справка"
+            className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm text-slate-500 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 transition-all text-sm font-black"
+          >
+            ?
+          </button>
+          <button
+            onClick={() => setShowSettings(true)}
+            className="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-all text-lg shadow-sm cursor-pointer"
+          >
+            ⚙️
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-12">
@@ -126,6 +166,7 @@ export const DashboardPage = () => {
         ))}
       </div>
 
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Dashboard" sections={DASHBOARD_HELP} />
       <SettingsModal show={showSettings} onClose={() => setShowSettings(false)} />
     </div>
   );

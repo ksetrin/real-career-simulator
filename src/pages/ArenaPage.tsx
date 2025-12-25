@@ -1,6 +1,8 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { ViewHeader } from '../widgets/ViewHeader';
+import { HelpDrawer } from '../widgets/HelpDrawer';
+import type { HelpSection } from '../widgets/HelpDrawer';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -11,7 +13,51 @@ import { useEvaluateAnswer } from '../features/evaluate-answer/model/useEvaluate
 import { TechDebtWarning } from '../entities/economy/ui/TechDebtWarning';
 import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
 
+const ARENA_HELP: HelpSection[] = [
+  {
+    icon: '⚔️',
+    title: 'Как это работает',
+    content: 'Тебе показывается реальный технический вопрос из собеседований. Ты пишешь развёрнутый ответ своими словами — ИИ-Оракул оценивает его от 0 до 100.',
+  },
+  {
+    icon: '🏆',
+    title: 'Система оценок',
+    content: 'Оракул оценивает глубину и полноту ответа по трём уровням:',
+    tips: [
+      'Score ≥ 90 (Отлично!) — максимум кристаллов. Первый идеальный ответ на вопрос = бонус +50 💎!',
+      'Score 75–89 (Зачёт) — стандартная награда +2 💎 и опыт.',
+      'Score < 75 (Провал) — 0 💎. Запись уходит в архив и через 24 ч станет Техдолгом.',
+    ],
+  },
+  {
+    icon: '⚡',
+    title: 'Фокус (энергия)',
+    content: 'Каждый ответ стоит 1 единицу Фокуса. Максимум 40 зарядов. Один заряд восстанавливается каждые 4 часа. Если фокус на нуле — подожди или купи восстановление в Таверне.',
+  },
+  {
+    icon: '⚠️',
+    title: 'Технический долг',
+    content: 'Если у тебя накопится 20+ единиц техдолга (плохих ответов старше 24 часов) — кристаллы на Арене перестанут начисляться. Иди в Архив и сделай Рефакторинг!',
+  },
+  {
+    icon: '🎤',
+    title: 'Голосовой ввод',
+    content: 'Нажми иконку микрофона и говори ответ вслух. Тренирует устную речь — как на реальном техническом интервью. Работает только в Chrome.',
+  },
+  {
+    icon: '💡',
+    title: 'Советы',
+    content: 'Не копируй готовые ответы — Оракул это распознаёт. Пиши своими словами, даже если ответ неполный.',
+    tips: [
+      'Выбирай знакомые категории в фильтре вопросов для начала.',
+      'Читай фидбек Оракула — там конкретные подсказки что улучшить.',
+      'Ответы ≥ 90 баллов не создают техдолг никогда.',
+    ],
+  },
+];
+
 export const ArenaPage = () => {
+  const [showHelp, setShowHelp] = useState(false);
   const { isAnalyzing, evaluation, error: oracleError, expInfo, handleEvaluate, handleClaim } = useEvaluateAnswer();
 
   const raidTickets = useGameStore(state => state.raidTickets);
@@ -53,7 +99,8 @@ export const ArenaPage = () => {
 
   return (
     <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
-      <ViewHeader title="The Arena" onBack={() => setCurrentView('dashboard')} />
+      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="The Arena" sections={ARENA_HELP} />
+      <ViewHeader title="The Arena" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
 
       {raidTickets > 0 && (
         <button

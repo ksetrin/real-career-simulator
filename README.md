@@ -128,5 +128,8 @@ Every file in this codebase must satisfy strict TypeScript. `npx tsc --noEmit` m
 
 ## Game Design & Encyclopedia Reference
 
-- [docs/GAME_ENCYCLOPEDIA.md](docs/GAME_ENCYCLOPEDIA.md) — Comprehensive guide to all game mechanics, resource flows, formulas, Zustand slices, and cross-slice dependency safeguards.
+- [docs/GAME_ENCYCLOPEDIA.md](docs/GAME_ENCYCLOPEDIA.md) — **Player Guide**: User-friendly guide to all views, resources, tips and strategies.
+- [docs/AGENT_CONTEXT.md](docs/AGENT_CONTEXT.md) — **Agent Context Map**: Change Impact Map, Feature Hook Registry, and full State Shape — read before coding.
+- [docs/SYSTEM_FLOWS.md](docs/SYSTEM_FLOWS.md) — **Data Flow Diagrams**: Mermaid diagrams for all 6 core game loops.
+- [docs/MECHANICS_REGISTRY.md](docs/MECHANICS_REGISTRY.md) — **Mechanics Registry**: Catalog of all 19 game mechanics with files, dependencies, and edge cases.
 

@@ -5,6 +5,7 @@ import type { HelpSection } from '../widgets/HelpDrawer';
 import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
+import { WeaknessRadar } from '../features/weakness-radar/ui/WeaknessRadar';
 
 const MAINFRAME_HELP: HelpSection[] = [
   {
@@ -60,7 +61,10 @@ export function MainframePage() {
       <ViewHeader title="The Neural Matrix" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
 
       <div className="mt-6 md:mt-8 space-y-6 animate-in slide-in-from-bottom-4 duration-500">
-        
+
+        {/* Interview Readiness Radar */}
+        <WeaknessRadar />
+
         {/* Tech Debt Registry */}
         <div className={`p-6 bg-white border rounded-2xl shadow-sm transition-all ${techDebt >= TECH_DEBT_THRESHOLD ? 'border-rose-250 bg-rose-50/10' : 'border-slate-200'}`}>
           <h2 className={`text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100 flex items-center gap-2 ${techDebt >= TECH_DEBT_THRESHOLD ? 'text-rose-700' : 'text-slate-800'}`}>

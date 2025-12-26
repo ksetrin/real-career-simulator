@@ -41,6 +41,10 @@ export interface ArchiveEntry {
   title: string;
   score: number;
   refactored?: boolean;
+  nextReviewDate?: string;
+  reviewInterval?: number;
+  reviewEaseFactor?: number;
+  reviewStreak?: number;
   details: {
     question?: string;
     answer?: string;
@@ -78,7 +82,7 @@ export interface QuizQuestion {
 }
 
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
-export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe';
+export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe' | 'review';
 
 export interface TelemetryState {
   totalEffectiveTokens: number;

@@ -14,6 +14,7 @@ import { TrainingPage } from '../pages/TrainingPage';
 import { MainframePage } from '../pages/MainframePage';
 import { ArchivePage } from '../pages/ArchivePage';
 import { RaidPage } from '../pages/RaidPage';
+import { ReviewPage } from '../pages/ReviewPage';
 import { NetworkMonitor } from '../widgets/NetworkMonitor';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
 import { useCloudSync } from '../features/cloud-sync/hooks/useCloudSync';
@@ -51,6 +52,7 @@ export default function App() {
       case 'training':  return <TrainingPage />;
       case 'mainframe': return <MainframePage />;
       case 'archive':   return <ErrorBoundary><ArchivePage /></ErrorBoundary>;
+      case 'review':    return <ReviewPage />;
       default:          return <DashboardPage />;
     }
   };
@@ -67,7 +69,7 @@ export default function App() {
         </main>
 
         <footer className="mt-12 mb-4 text-[10px] text-slate-400 uppercase tracking-[0.2em] text-center">
-          Wave 11: Nomad Protocol • Build 0.11.0
+          Wave 33: Competency Skill Matrix • Build 0.33.0
         </footer>
 
         <LevelUpModal

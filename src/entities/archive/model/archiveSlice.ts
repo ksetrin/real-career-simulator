@@ -4,6 +4,7 @@ import type { BaseGameState, ArchiveSlice } from '../../../shared/store/types';
 import { SCORE_PERFECT_THRESHOLD, TECH_DEBT_FORGIVENESS_COUNT } from '../../../shared/constants/economy';
 import { calcEffectiveTokens, calcUpdatedTelemetry } from '../lib/telemetryCalc';
 import { selectSkillEffects } from '../../skills/model/skillsSlice';
+import { calcSM2 } from '../lib/sm2';
 
 export const selectTechDebt = (state: {
   archiveLogs: ArchiveEntry[];
@@ -79,5 +80,32 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
           : item,
       ),
     })),
+
+  scheduleReview: (logId, score) =>
+    set((state: BaseGameState) => ({
+      archiveLogs: state.archiveLogs.map(log => {
+        if (log.id !== logId) return log;
+        const sm2 = calcSM2(score, {
+          interval: log.reviewInterval,
+          easeFactor: log.reviewEaseFactor,
+          reviewStreak: log.reviewStreak,
+        });
+        return {
+          ...log,
+          nextReviewDate: sm2.nextReviewDate,
+          reviewInterval: sm2.interval,
+          reviewEaseFactor: sm2.easeFactor,
+          reviewStreak: sm2.reviewStreak,
+        };
+      }),
+    })),
 });
+
+export const selectReviewsDueToday = (archiveLogs: ArchiveEntry[]): ArchiveEntry[] => {
+  const now = new Date();
+  return archiveLogs.filter(
+    log => log.type !== 'raid' && log.nextReviewDate && new Date(log.nextReviewDate) <= now,
+  );
+};
+
 export type { ArchiveSlice };

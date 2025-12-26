@@ -15,6 +15,7 @@ import {
   MAX_FOCUS_CAPACITY,
 } from '../../../shared/constants/economy';
 import type { Evaluation, ArchiveEntry } from '../../../shared/types';
+import { getInitialSM2 } from '../../../entities/archive/lib/sm2';
 
 export const useEvaluateAnswer = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -79,12 +80,22 @@ export const useEvaluateAnswer = () => {
     const { finalExp } = info;
     const category = currentQuestion.category;
 
+    const initialSM2 = evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
+      ? getInitialSM2(evaluation.score)
+      : null;
+
     const entry: ArchiveEntry = {
       id: crypto.randomUUID(),
       date: new Date().toISOString(),
       type: 'legendary',
       title: currentQuestion.topic,
       score: evaluation.score,
+      ...(initialSM2 && {
+        nextReviewDate: initialSM2.nextReviewDate,
+        reviewInterval: initialSM2.interval,
+        reviewEaseFactor: initialSM2.easeFactor,
+        reviewStreak: initialSM2.reviewStreak,
+      }),
       details: {
         question: currentQuestion.question,
         answer: currentQuestion.answer,

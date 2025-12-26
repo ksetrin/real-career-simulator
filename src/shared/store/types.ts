@@ -105,6 +105,7 @@ export interface ArchiveSlice {
   forgiveTechDebt: () => void;
   recordTelemetry: (providerId: string | undefined, rawTokens: number | undefined, score: number) => void;
   applyRefactorResult: (logId: string, score: number, userAnswer: string, feedback: string) => void;
+  scheduleReview: (logId: string, score: number) => void;
 }
 
 export interface RaidResultPayload {
@@ -183,6 +184,7 @@ export interface GameStoreActions {
   forgiveTechDebt: ArchiveSlice['forgiveTechDebt'];
   recordTelemetry: ArchiveSlice['recordTelemetry'];
   applyRefactorResult: ArchiveSlice['applyRefactorResult'];
+  scheduleReview: ArchiveSlice['scheduleReview'];
   // raid
   setRaidState: RaidSlice['setRaidState'];
   setRaidUserAnswer: RaidSlice['setRaidUserAnswer'];

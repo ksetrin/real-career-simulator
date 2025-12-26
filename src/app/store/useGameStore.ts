@@ -97,6 +97,7 @@ export const useGameStoreImpl = create<GameState>()(
           forgiveTechDebt: archive.forgiveTechDebt,
           recordTelemetry: archive.recordTelemetry,
           applyRefactorResult: archive.applyRefactorResult,
+          scheduleReview: archive.scheduleReview,
           setRaidState: raid.setRaidState,
           setRaidUserAnswer: raid.setRaidUserAnswer,
           startRaid: raid.startRaid,

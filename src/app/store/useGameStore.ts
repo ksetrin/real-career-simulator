@@ -75,6 +75,8 @@ export const useGameStoreImpl = create<GameState>()(
           skipCurrentQuestion: player.skipCurrentQuestion,
           toggleCategory: player.toggleCategory,
           rollNextQuestion: player.rollNextQuestion,
+          completeDailyChallenge: player.completeDailyChallenge,
+          checkDailyChallengeReset: player.checkDailyChallengeReset,
           setCrystals: economy.setCrystals,
           setRaidTickets: economy.setRaidTickets,
           addCrystals: economy.addCrystals,

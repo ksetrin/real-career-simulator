@@ -54,6 +54,10 @@ export interface PlayerSlice {
   selectedCategories: string[];
   currentQuestionId: string | null;
   seenQuestionsToday: string[];
+  dailyChallengeDate: string;
+  dailyChallengeCompleted: boolean;
+  dailyChallengeStreak: number;
+  dailyChallengeLastDate: string;
   setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
   applyEvaluationResult: (payload: EvaluationResultPayload) => void;
   applyTrainingResult: (payload: TrainingResultPayload) => void;
@@ -61,6 +65,8 @@ export interface PlayerSlice {
   skipCurrentQuestion: () => void;
   toggleCategory: (category: string) => void;
   rollNextQuestion: () => void;
+  completeDailyChallenge: (crystalReward: number) => void;
+  checkDailyChallengeReset: () => void;
 }
 
 export interface EconomySlice {
@@ -159,6 +165,8 @@ export interface GameStoreActions {
   skipCurrentQuestion: PlayerSlice['skipCurrentQuestion'];
   toggleCategory: PlayerSlice['toggleCategory'];
   rollNextQuestion: PlayerSlice['rollNextQuestion'];
+  completeDailyChallenge: PlayerSlice['completeDailyChallenge'];
+  checkDailyChallengeReset: PlayerSlice['checkDailyChallengeReset'];
   // economy
   setCrystals: EconomySlice['setCrystals'];
   setRaidTickets: EconomySlice['setRaidTickets'];

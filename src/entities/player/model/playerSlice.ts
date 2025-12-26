@@ -5,6 +5,7 @@ import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
 import { selectSkillEffects } from '../../skills/model/skillsSlice';
+import { getTodayDateStr } from '../lib/dailyChallenge';
 
 const allQuestions = questionsData as Question[];
 
@@ -77,6 +78,10 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   selectedCategories: [],
   currentQuestionId: null,
   seenQuestionsToday: [],
+  dailyChallengeDate: '',
+  dailyChallengeCompleted: false,
+  dailyChallengeStreak: 0,
+  dailyChallengeLastDate: '',
 
   setInventory: (val) =>
     set((state: BaseGameState) => ({
@@ -192,6 +197,31 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       };
     });
   },
+
+  completeDailyChallenge: (crystalReward) =>
+    set((state: BaseGameState) => {
+      const today = getTodayDateStr();
+      const prev = state.dailyChallengeLastDate;
+      let newStreak = 1;
+      if (prev) {
+        const diffMs = new Date(today).getTime() - new Date(prev).getTime();
+        const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) newStreak = state.dailyChallengeStreak + 1;
+      }
+      return {
+        dailyChallengeCompleted: true,
+        dailyChallengeStreak: newStreak,
+        dailyChallengeLastDate: today,
+        crystals: state.crystals + crystalReward,
+      };
+    }),
+
+  checkDailyChallengeReset: () =>
+    set((state: BaseGameState) => {
+      const today = getTodayDateStr();
+      if (state.dailyChallengeDate === today) return {};
+      return { dailyChallengeDate: today, dailyChallengeCompleted: false };
+    }),
 });
 
 export { selectTechDebt };

@@ -9,6 +9,7 @@ import type { ViewType } from '../shared/types';
 import { useClaimIdleRewards } from '../features/claim-idle-rewards/model/useClaimIdleRewards';
 import { StatCard } from '../entities/player/ui/StatCard';
 import { ReviewWidget } from '../features/spaced-repetition/ui/ReviewWidget';
+import { DailyChallengeWidget } from '../features/daily-challenge/ui/DailyChallengeWidget';
 
 export const DashboardPage = () => {
   const currentFocus = useGameStore(selectCurrentFocus);
@@ -99,6 +100,7 @@ export const DashboardPage = () => {
         </div>
       </div>
 
+      <DailyChallengeWidget onStart={() => setCurrentView('daily-challenge')} />
       <ReviewWidget onStart={() => setCurrentView('review')} />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-12">

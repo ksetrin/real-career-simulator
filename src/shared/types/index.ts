@@ -82,7 +82,7 @@ export interface QuizQuestion {
 }
 
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
-export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe' | 'review';
+export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe' | 'review' | 'daily-challenge';
 
 export interface TelemetryState {
   totalEffectiveTokens: number;

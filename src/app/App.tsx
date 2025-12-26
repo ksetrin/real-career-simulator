@@ -15,6 +15,7 @@ import { MainframePage } from '../pages/MainframePage';
 import { ArchivePage } from '../pages/ArchivePage';
 import { RaidPage } from '../pages/RaidPage';
 import { ReviewPage } from '../pages/ReviewPage';
+import { DailyChallengePage } from '../pages/DailyChallengePage';
 import { NetworkMonitor } from '../widgets/NetworkMonitor';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
 import { useCloudSync } from '../features/cloud-sync/hooks/useCloudSync';
@@ -29,10 +30,12 @@ export default function App() {
   const showLevelUp = useGameStore(state => state.showLevelUp);
   const setShowLevelUp = useGameStore(state => state.actions.setShowLevelUp);
   const checkDailyReset = useGameStore(state => state.actions.checkDailyReset);
+  const checkDailyChallengeReset = useGameStore(state => state.actions.checkDailyChallengeReset);
 
   useEffect(() => {
     checkDailyReset();
-  }, [checkDailyReset]);
+    checkDailyChallengeReset();
+  }, [checkDailyReset, checkDailyChallengeReset]);
 
   if (raidState !== 'inactive') {
     return (
@@ -52,8 +55,9 @@ export default function App() {
       case 'training':  return <TrainingPage />;
       case 'mainframe': return <MainframePage />;
       case 'archive':   return <ErrorBoundary><ArchivePage /></ErrorBoundary>;
-      case 'review':    return <ReviewPage />;
-      default:          return <DashboardPage />;
+      case 'review':           return <ReviewPage />;
+      case 'daily-challenge': return <DailyChallengePage />;
+      default:                return <DashboardPage />;
     }
   };
 

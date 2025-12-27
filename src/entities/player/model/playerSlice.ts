@@ -6,6 +6,7 @@ import questionsData from '../../../data/questions';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
 import { selectSkillEffects } from '../../skills/model/skillsSlice';
 import { getTodayDateStr } from '../lib/dailyChallenge';
+import { getWeightedQuestion } from '../lib/adaptiveSelection';
 
 const allQuestions = questionsData as Question[];
 
@@ -194,7 +195,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         };
       }
 
-      const randomQ = pool[Math.floor(Math.random() * pool.length)];
+      const randomQ = getWeightedQuestion(pool, state.skills);
       return {
         seenQuestionsToday: seen,
         lastPlayedDate: lastDate,

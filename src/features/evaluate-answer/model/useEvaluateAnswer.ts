@@ -89,6 +89,7 @@ export const useEvaluateAnswer = () => {
       date: new Date().toISOString(),
       type: 'legendary',
       title: currentQuestion.topic,
+      category: currentQuestion.category,
       score: evaluation.score,
       ...(initialSM2 && {
         nextReviewDate: initialSM2.nextReviewDate,

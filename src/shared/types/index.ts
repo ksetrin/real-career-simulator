@@ -39,6 +39,7 @@ export interface ArchiveEntry {
   date: string;
   type: 'legendary' | 'raid';
   title: string;
+  category?: string;
   score: number;
   refactored?: boolean;
   nextReviewDate?: string;

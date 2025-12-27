@@ -5,6 +5,7 @@ import { HelpDrawer } from '../widgets/HelpDrawer';
 import type { HelpSection } from '../widgets/HelpDrawer';
 import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
+import { ROLES } from '../shared/constants/roles';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import { selectCurrentQuestion } from '../entities/player/model/playerSlice';
@@ -70,11 +71,14 @@ export const ArenaPage = () => {
   const currentQuestionId = useGameStore(state => state.currentQuestionId);
   const mentorExplanation = useGameStore(state => state.mentorExplanation);
 
+  const targetRole = useGameStore(state => state.targetRole);
+
   const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);
   const startRaid = useGameStore(state => state.actions.startRaid);
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
   const skipCurrentQuestion = useGameStore(state => state.actions.skipCurrentQuestion);
   const rollNextQuestion = useGameStore(state => state.actions.rollNextQuestion);
+  const setSelectedCategories = useGameStore(state => state.actions.setSelectedCategories);
 
   const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
     setUserAnswer(prev => {
@@ -113,6 +117,25 @@ export const ArenaPage = () => {
 
       {currentFocus > 0 ? (
         <div className="w-full relative animate-in slide-in-from-bottom-4 duration-500">
+          {/* Target Mode button */}
+          {targetRole && (() => {
+            const role = ROLES.find(r => r.id === targetRole);
+            if (!role) return null;
+            const isActive = role.categories.every(c => selectedCategories.includes(c)) && selectedCategories.length === role.categories.length;
+            return (
+              <button
+                onClick={() => setSelectedCategories(isActive ? [] : role.categories)}
+                className={`w-full mb-2 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-xl border transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-indigo-50 text-indigo-600 border-indigo-200 hover:bg-indigo-100'
+                }`}
+              >
+                🎯 {isActive ? '✓ Target Mode Active' : `Activate Target Mode: ${role.label}`}
+              </button>
+            );
+          })()}
+
           {/* Active Disciplines Indicator */}
           <div className="w-full mb-3.5 px-1 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold text-slate-400">
             <span>Disciplines:</span>

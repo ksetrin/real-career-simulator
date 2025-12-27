@@ -64,6 +64,7 @@ export interface PlayerSlice {
   checkDailyReset: () => void;
   skipCurrentQuestion: () => void;
   toggleCategory: (category: string) => void;
+  setSelectedCategories: (categories: string[]) => void;
   rollNextQuestion: () => void;
   completeDailyChallenge: (crystalReward: number) => void;
   checkDailyChallengeReset: () => void;
@@ -94,11 +95,13 @@ export interface SettingsSlice {
   providers: LLMProvider[];
   providerKeys: Record<string, string>;
   activeProviders: string[];
+  targetRole: string;
   setActiveProviders: (providers: string[]) => void;
   setProviderKey: (providerId: string, key: string) => void;
   addProvider: (provider: LLMProvider) => void;
   updateProvider: (id: string, updatedFields: Partial<LLMProvider>) => void;
   deleteProvider: (id: string) => void;
+  setTargetRole: (role: string) => void;
 }
 
 export interface ArchiveSlice {
@@ -179,12 +182,14 @@ export interface GameStoreActions {
   equipOffer: EconomySlice['equipOffer'];
   addOffer: EconomySlice['addOffer'];
   removeOffer: EconomySlice['removeOffer'];
+  setSelectedCategories: PlayerSlice['setSelectedCategories'];
   // settings
   setActiveProviders: SettingsSlice['setActiveProviders'];
   setProviderKey: SettingsSlice['setProviderKey'];
   addProvider: SettingsSlice['addProvider'];
   updateProvider: SettingsSlice['updateProvider'];
   deleteProvider: SettingsSlice['deleteProvider'];
+  setTargetRole: SettingsSlice['setTargetRole'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];
   burnArchiveEntry: ArchiveSlice['burnArchiveEntry'];

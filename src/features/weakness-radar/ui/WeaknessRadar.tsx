@@ -1,14 +1,29 @@
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { computeReadiness, getTopWeaknesses, getOverallReadiness } from '../../../entities/archive/lib/weaknessCalc';
 import { RadarChart } from '../../../shared/ui/RadarChart';
+import { ROLES } from '../../../shared/constants/roles';
 
 export const WeaknessRadar = () => {
   const skills = useGameStore(s => s.skills);
-  const readiness = computeReadiness(skills);
+  const targetRole = useGameStore(s => s.targetRole);
+  const setTargetRole = useGameStore(s => s.actions.setTargetRole);
 
+  const readiness = computeReadiness(skills);
   const chartPoints = readiness.map(r => ({ label: r.label, value: r.readiness }));
   const weaknesses = getTopWeaknesses(readiness, 3);
   const overall = getOverallReadiness(readiness);
+
+  const activeRole = ROLES.find(r => r.id === targetRole) ?? null;
+  const roleReadiness = activeRole
+    ? Math.round(
+        activeRole.categories
+          .map(cat => {
+            const r = readiness.find(rd => rd.category === cat);
+            return r ? r.readiness : 0;
+          })
+          .reduce((s, v) => s + v, 0) / activeRole.categories.length * 100
+      )
+    : null;
 
   const readinessColor =
     overall >= 70 ? 'text-emerald-600' :
@@ -17,9 +32,21 @@ export const WeaknessRadar = () => {
 
   return (
     <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-      <h2 className="text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100 flex items-center gap-2 text-slate-800">
-        🎯 Interview Readiness Report
-      </h2>
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <h2 className="text-sm md:text-base font-black uppercase tracking-wider text-slate-800">
+          🎯 Interview Readiness Report
+        </h2>
+        <select
+          value={targetRole}
+          onChange={e => setTargetRole(e.target.value)}
+          className="text-[10px] font-bold text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:border-indigo-400 cursor-pointer"
+        >
+          <option value="">All categories</option>
+          {ROLES.map(r => (
+            <option key={r.id} value={r.id}>{r.label}</option>
+          ))}
+        </select>
+      </div>
 
       {readiness.length === 0 ? (
         <div className="py-8 text-center">
@@ -31,8 +58,20 @@ export const WeaknessRadar = () => {
           <div className="flex-shrink-0 flex flex-col items-center">
             <RadarChart points={chartPoints} size={240} />
             <div className="mt-2 text-center">
-              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Overall Readiness</span>
-              <div className={`text-2xl font-black ${readinessColor}`}>{overall}%</div>
+              {roleReadiness !== null ? (
+                <>
+                  <span className="text-[9px] font-bold text-indigo-500 uppercase tracking-widest">
+                    {activeRole?.label} Readiness
+                  </span>
+                  <div className={`text-2xl font-black ${readinessColor}`}>{roleReadiness}%</div>
+                  <span className="text-[8px] text-slate-400">Overall: {overall}%</span>
+                </>
+              ) : (
+                <>
+                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Overall Readiness</span>
+                  <div className={`text-2xl font-black ${readinessColor}`}>{overall}%</div>
+                </>
+              )}
             </div>
           </div>
 

@@ -14,6 +14,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   providers: DEFAULT_PROVIDERS,
   providerKeys: {},
   activeProviders: ['groq'],
+  targetRole: '',
 
   setActiveProviders: (providers) => set({ activeProviders: providers }),
 
@@ -37,5 +38,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
       providers: state.providers.filter(p => p.id !== id),
       activeProviders: state.activeProviders.filter(pId => pId !== id),
     })),
+
+  setTargetRole: (role) => set({ targetRole: role }),
 });
 export type { SettingsSlice };

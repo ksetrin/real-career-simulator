@@ -150,6 +150,11 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
     get().rollNextQuestion();
   },
 
+  setSelectedCategories: (categories) => {
+    set({ selectedCategories: categories, currentQuestionId: null });
+    get().rollNextQuestion();
+  },
+
   toggleCategory: (category: string) => {
     set((state: BaseGameState) => {
       const selected = state.selectedCategories.includes(category)

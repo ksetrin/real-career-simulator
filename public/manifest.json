@@ -1,0 +1,19 @@
+{
+  "name": "Idle Interview Defense",
+  "short_name": "IID",
+  "description": "The gamified IT interview simulator — answer real questions, beat tech debt, get offers.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "games", "productivity"]
+}

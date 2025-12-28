@@ -16,6 +16,7 @@ import {
 } from '../../../shared/constants/economy';
 import type { Evaluation, ArchiveEntry } from '../../../shared/types';
 import { getInitialSM2 } from '../../../entities/archive/lib/sm2';
+import { getCurrentEvent } from '../../../entities/player/lib/weeklyEvent';
 
 export const useEvaluateAnswer = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -139,13 +140,16 @@ export const useEvaluateAnswer = () => {
 
     const newFocusHistory = [...filterRecentFocus(focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
 
+    const eventMultiplier = getCurrentEvent().crystalMultiplier;
+    const finalCrystalReward = crystalReward > 0 ? Math.round(crystalReward * eventMultiplier) : 0;
+
     applyEvaluationResult({
       entry,
       expAfter,
       levelAfter,
       showLevelUp: levelUpState,
       skills: newSkills,
-      crystalReward,
+      crystalReward: finalCrystalReward,
       clearedQuestions: newClearedQuestions,
       focusHistory: newFocusHistory,
     });

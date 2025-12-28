@@ -10,6 +10,7 @@ import { useClaimIdleRewards } from '../features/claim-idle-rewards/model/useCla
 import { StatCard } from '../entities/player/ui/StatCard';
 import { ReviewWidget } from '../features/spaced-repetition/ui/ReviewWidget';
 import { DailyChallengeWidget } from '../features/daily-challenge/ui/DailyChallengeWidget';
+import { EventBanner } from '../features/weekly-event/ui/EventBanner';
 
 export const DashboardPage = () => {
   const currentFocus = useGameStore(selectCurrentFocus);
@@ -100,6 +101,7 @@ export const DashboardPage = () => {
         </div>
       </div>
 
+      <EventBanner />
       <DailyChallengeWidget onStart={() => setCurrentView('daily-challenge')} />
       <ReviewWidget onStart={() => setCurrentView('review')} />
 

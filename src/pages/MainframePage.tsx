@@ -6,6 +6,7 @@ import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 import { WeaknessRadar } from '../features/weakness-radar/ui/WeaknessRadar';
+import { PortfolioModal } from '../features/portfolio-export/ui/PortfolioModal';
 
 const MAINFRAME_HELP: HelpSection[] = [
   {
@@ -37,6 +38,7 @@ const MAINFRAME_HELP: HelpSection[] = [
 
 export function MainframePage() {
   const [showHelp, setShowHelp] = useState(false);
+  const [showPortfolio, setShowPortfolio] = useState(false);
   // Subscribe to Zustand state
   const telemetry = useGameStore(state => state.telemetry);
   const skills = useGameStore(state => state.skills);
@@ -64,6 +66,15 @@ export function MainframePage() {
 
         {/* Interview Readiness Radar */}
         <WeaknessRadar />
+
+        {/* Portfolio Export */}
+        <button
+          onClick={() => setShowPortfolio(true)}
+          className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
+        >
+          📋 Export Developer Profile
+        </button>
+        <PortfolioModal show={showPortfolio} onClose={() => setShowPortfolio(false)} />
 
         {/* Tech Debt Registry */}
         <div className={`p-6 bg-white border rounded-2xl shadow-sm transition-all ${techDebt >= TECH_DEBT_THRESHOLD ? 'border-rose-250 bg-rose-50/10' : 'border-slate-200'}`}>

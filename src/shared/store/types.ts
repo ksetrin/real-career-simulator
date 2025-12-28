@@ -96,12 +96,14 @@ export interface SettingsSlice {
   providerKeys: Record<string, string>;
   activeProviders: string[];
   targetRole: string;
+  pressureModeEnabled: boolean;
   setActiveProviders: (providers: string[]) => void;
   setProviderKey: (providerId: string, key: string) => void;
   addProvider: (provider: LLMProvider) => void;
   updateProvider: (id: string, updatedFields: Partial<LLMProvider>) => void;
   deleteProvider: (id: string) => void;
   setTargetRole: (role: string) => void;
+  setPressureModeEnabled: (v: boolean) => void;
 }
 
 export interface ArchiveSlice {
@@ -190,6 +192,7 @@ export interface GameStoreActions {
   updateProvider: SettingsSlice['updateProvider'];
   deleteProvider: SettingsSlice['deleteProvider'];
   setTargetRole: SettingsSlice['setTargetRole'];
+  setPressureModeEnabled: SettingsSlice['setPressureModeEnabled'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];
   burnArchiveEntry: ArchiveSlice['burnArchiveEntry'];

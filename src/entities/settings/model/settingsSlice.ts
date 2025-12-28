@@ -15,6 +15,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   providerKeys: {},
   activeProviders: ['groq'],
   targetRole: '',
+  pressureModeEnabled: false,
 
   setActiveProviders: (providers) => set({ activeProviders: providers }),
 
@@ -40,5 +41,6 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
     })),
 
   setTargetRole: (role) => set({ targetRole: role }),
+  setPressureModeEnabled: (v) => set({ pressureModeEnabled: v }),
 });
 export type { SettingsSlice };

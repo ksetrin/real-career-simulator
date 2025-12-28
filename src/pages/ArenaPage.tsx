@@ -72,8 +72,10 @@ export const ArenaPage = () => {
   const mentorExplanation = useGameStore(state => state.mentorExplanation);
 
   const targetRole = useGameStore(state => state.targetRole);
+  const pressureModeEnabled = useGameStore(state => state.pressureModeEnabled);
 
   const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);
+  const setPressureModeEnabled = useGameStore(state => state.actions.setPressureModeEnabled);
   const startRaid = useGameStore(state => state.actions.startRaid);
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
   const skipCurrentQuestion = useGameStore(state => state.actions.skipCurrentQuestion);
@@ -88,6 +90,25 @@ export const ArenaPage = () => {
   });
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [timeLeft, setTimeLeft] = useState<number | null>(null);
+
+  // Pressure mode countdown — reset on new question or evaluation received
+  useEffect(() => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (!pressureModeEnabled || evaluation) { setTimeLeft(null); return; }
+    setTimeLeft(60);
+    timerRef.current = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev === null || prev <= 1) {
+          if (timerRef.current) clearInterval(timerRef.current);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+  }, [currentQuestionId, pressureModeEnabled, evaluation]);
 
   useEffect(() => {
     if (currentQuestionId === null) {
@@ -117,6 +138,18 @@ export const ArenaPage = () => {
 
       {currentFocus > 0 ? (
         <div className="w-full relative animate-in slide-in-from-bottom-4 duration-500">
+          {/* Pressure Mode toggle */}
+          <button
+            onClick={() => setPressureModeEnabled(!pressureModeEnabled)}
+            className={`w-full mb-2 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-xl border transition-all cursor-pointer ${
+              pressureModeEnabled
+                ? 'bg-rose-600 text-white border-rose-600'
+                : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200'
+            }`}
+          >
+            {pressureModeEnabled ? '🔥 Pressure Mode ON — 60s Timer Active' : '⚡ Enable Pressure Mode (+stress training)'}
+          </button>
+
           {/* Target Mode button */}
           {targetRole && (() => {
             const role = ROLES.find(r => r.id === targetRole);
@@ -197,6 +230,16 @@ export const ArenaPage = () => {
                     </button>
                   )}
                 </div>
+
+                {pressureModeEnabled && timeLeft !== null && (
+                  <div className={`text-center text-[10px] font-black uppercase tracking-widest py-1.5 rounded-lg transition-all ${
+                    timeLeft === 0 ? 'bg-rose-50 text-rose-600 animate-pulse border border-rose-200' :
+                    timeLeft <= 15 ? 'bg-amber-50 text-amber-600 animate-pulse border border-amber-200' :
+                    'bg-slate-50 text-slate-500 border border-slate-200'
+                  }`}>
+                    {timeLeft === 0 ? "⏰ Time's up! Submit your answer" : `⏱ ${timeLeft}s remaining`}
+                  </div>
+                )}
 
                 <button
                   onClick={handleEvaluate}

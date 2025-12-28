@@ -95,6 +95,7 @@ export const useGameStoreImpl = create<GameState>()(
           updateProvider: settings.updateProvider,
           deleteProvider: settings.deleteProvider,
           setTargetRole: settings.setTargetRole,
+          setPressureModeEnabled: settings.setPressureModeEnabled,
           setSelectedLog: archive.setSelectedLog,
           burnArchiveEntry: archive.burnArchiveEntry,
           refactorArchiveEntry: archive.refactorArchiveEntry,

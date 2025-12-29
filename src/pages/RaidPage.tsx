@@ -3,6 +3,7 @@ import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { COMPANIES } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSubmitRaid } from '../features/submit-raid/model/useSubmitRaid';
+import { CATEGORY_LABELS } from '../features/portfolio-export/lib/categoryLabels';
 
 export const RaidPage = () => {
   const raidState = useGameStore(state => state.raidState);
@@ -15,6 +16,8 @@ export const RaidPage = () => {
 
   const setRaidUserAnswer = useGameStore(state => state.actions.setRaidUserAnswer);
   const setRaidState = useGameStore(state => state.actions.setRaidState);
+  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const setSelectedCategories = useGameStore(state => state.actions.setSelectedCategories);
 
   const { submitRaidQuestion } = useSubmitRaid();
 
@@ -157,6 +160,37 @@ export const RaidPage = () => {
                   </div>
                 </div>
               )}
+
+              {raidResult.score < 80 && raidQuestions.length > 0 && (() => {
+                const weakCategories = [...new Set(raidQuestions.map(q => q.category))];
+                return (
+                  <div className="mb-6 p-5 bg-white/70 border border-rose-100 rounded-2xl text-left">
+                    <h3 className="text-[10px] font-black text-rose-600 uppercase tracking-widest mb-3">
+                      📋 Post-Mortem Analysis
+                    </h3>
+                    <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+                      You needed <span className="font-bold text-rose-600">80+ avg</span> to pass. Focus on these topics before your next attempt:
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {weakCategories.map(cat => (
+                        <span key={cat} className="text-[9px] font-bold bg-rose-50 border border-rose-200 text-rose-700 px-2.5 py-1 rounded-full">
+                          {CATEGORY_LABELS[cat] ?? cat}
+                        </span>
+                      ))}
+                    </div>
+                    <button
+                      onClick={() => {
+                        setSelectedCategories(weakCategories);
+                        setRaidState('inactive');
+                        setCurrentView('arena');
+                      }}
+                      className="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-xl transition-all cursor-pointer"
+                    >
+                      🎯 Practice These Topics on Arena
+                    </button>
+                  </div>
+                );
+              })()}
 
               <button
                 onClick={() => setRaidState('inactive')}

@@ -16,6 +16,7 @@ import { ArchivePage } from '../pages/ArchivePage';
 import { RaidPage } from '../pages/RaidPage';
 import { ReviewPage } from '../pages/ReviewPage';
 import { DailyChallengePage } from '../pages/DailyChallengePage';
+import { ProblemsPage } from '../pages/ProblemsPage';
 import { NetworkMonitor } from '../widgets/NetworkMonitor';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
 import { useCloudSync } from '../features/cloud-sync/hooks/useCloudSync';
@@ -57,6 +58,7 @@ export default function App() {
       case 'archive':   return <ErrorBoundary><ArchivePage /></ErrorBoundary>;
       case 'review':           return <ReviewPage />;
       case 'daily-challenge': return <DailyChallengePage />;
+      case 'problems':        return <ProblemsPage />;
       default:                return <DashboardPage />;
     }
   };

@@ -1,0 +1,89 @@
+import { useState, useCallback } from 'react';
+import { useGameStore } from '../../../shared/store/useGameStore';
+import { evaluateWithOracle } from '../../../shared/api/oracle';
+import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
+import type { Evaluation, Question } from '../../../shared/types';
+import problemsData from '../../../data/problems';
+import { getCurrentEvent } from '../../../entities/player/lib/weeklyEvent';
+
+const PROBLEMS = problemsData as Question[];
+
+const REWARD_PERFECT = 15;
+const REWARD_PASS = 5;
+
+const pickRandom = (exclude?: string): Question => {
+  const pool = exclude ? PROBLEMS.filter(p => p.id !== exclude) : PROBLEMS;
+  return pool[Math.floor(Math.random() * pool.length)] ?? PROBLEMS[0];
+};
+
+export const useSolveProblem = () => {
+  const [problem, setProblem] = useState<Question>(() => pickRandom());
+  const [userCode, setUserCode] = useState('');
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const currentFocus = useGameStore(selectCurrentFocus);
+  const activeProviders = useGameStore(s => s.activeProviders);
+  const providerKeys = useGameStore(s => s.providerKeys);
+  const providers = useGameStore(s => s.providers);
+  const unlockedSkills = useGameStore(s => s.unlockedSkills);
+
+  const consumeFocus = useGameStore(s => s.actions.consumeFocus);
+  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
+
+  const nextProblem = useCallback(() => {
+    setProblem(prev => pickRandom(String(prev.id)));
+    setUserCode('');
+    setEvaluation(null);
+    setError(null);
+  }, []);
+
+  const handleEvaluate = async () => {
+    if (!userCode.trim() || currentFocus === 0) return;
+    consumeFocus();
+    setIsAnalyzing(true);
+    setError(null);
+    try {
+      const result = await evaluateWithOracle(
+        problem.question,
+        problem.answer,
+        userCode,
+        activeProviders,
+        providerKeys,
+        providers,
+        unlockedSkills,
+      );
+      setEvaluation(result);
+      recordTelemetry(result.providerId, result.tokens, result.score);
+    } catch {
+      setError('All Oracle connections failed. Configure a provider in Settings.');
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const handleClaim = useCallback(() => {
+    if (!evaluation) return;
+    const baseReward = evaluation.score >= 90 ? REWARD_PERFECT : evaluation.score >= 75 ? REWARD_PASS : 0;
+    const eventMultiplier = getCurrentEvent().crystalMultiplier;
+    const finalReward = baseReward > 0 ? Math.round(baseReward * eventMultiplier) : 0;
+    if (finalReward > 0) addCrystals(finalReward);
+    nextProblem();
+  }, [evaluation, addCrystals, nextProblem]);
+
+  return {
+    problem,
+    userCode,
+    setUserCode,
+    isAnalyzing,
+    evaluation,
+    error,
+    currentFocus,
+    handleEvaluate,
+    handleClaim,
+    nextProblem,
+    totalProblems: PROBLEMS.length,
+  };
+};

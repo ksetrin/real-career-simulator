@@ -74,6 +74,7 @@ export const DashboardPage = () => {
     { view: 'tavern', label: 'Rest', title: 'The Tavern', desc: 'Buy energy, artifacts and raid tickets.', icon: '🍺', color: 'hover:border-amber-300 hover:shadow-md', textColor: 'text-amber-650' },
     { view: 'career', label: 'Corporate', title: 'Career Map', desc: 'Interview at companies for permanent multipliers.', icon: '💼', color: 'hover:border-indigo-300 hover:shadow-md', textColor: 'text-indigo-650' },
     { view: 'training', label: 'Grind', title: 'Training Grounds', desc: 'Fast-paced multiple choice tests without the Oracle.', icon: '📚', color: 'hover:border-rose-300 hover:shadow-md', textColor: 'text-rose-605' },
+    { view: 'problems', label: 'Code', title: 'Live Code Arena', desc: 'Write real implementations — debounce, curry, LRU cache and more.', icon: '💻', color: 'hover:border-emerald-300 hover:shadow-md', textColor: 'text-emerald-600' },
     { view: 'mainframe', label: 'Analytics', title: 'The Mainframe', desc: 'View your Neural Heat and corporate affinities.', icon: '📊', color: 'hover:border-sky-300 hover:shadow-md', textColor: 'text-sky-600' }
   ];
 

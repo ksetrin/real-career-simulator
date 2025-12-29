@@ -58,6 +58,7 @@ export interface PlayerSlice {
   dailyChallengeCompleted: boolean;
   dailyChallengeStreak: number;
   dailyChallengeLastDate: string;
+  prestige: number;
   setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
   applyEvaluationResult: (payload: EvaluationResultPayload) => void;
   applyTrainingResult: (payload: TrainingResultPayload) => void;
@@ -68,6 +69,7 @@ export interface PlayerSlice {
   rollNextQuestion: () => void;
   completeDailyChallenge: (crystalReward: number) => void;
   checkDailyChallengeReset: () => void;
+  performPrestige: () => void;
 }
 
 export interface EconomySlice {
@@ -172,6 +174,7 @@ export interface GameStoreActions {
   rollNextQuestion: PlayerSlice['rollNextQuestion'];
   completeDailyChallenge: PlayerSlice['completeDailyChallenge'];
   checkDailyChallengeReset: PlayerSlice['checkDailyChallengeReset'];
+  performPrestige: PlayerSlice['performPrestige'];
   // economy
   setCrystals: EconomySlice['setCrystals'];
   setRaidTickets: EconomySlice['setRaidTickets'];

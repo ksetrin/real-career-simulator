@@ -79,6 +79,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   selectedCategories: [],
   currentQuestionId: null,
   seenQuestionsToday: [],
+  prestige: 0,
   dailyChallengeDate: '',
   dailyChallengeCompleted: false,
   dailyChallengeStreak: 0,
@@ -228,6 +229,18 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       if (state.dailyChallengeDate === today) return {};
       return { dailyChallengeDate: today, dailyChallengeCompleted: false };
     }),
+
+  performPrestige: () =>
+    set((state: BaseGameState) => ({
+      prestige: state.prestige + 1,
+      level: 1,
+      exp: 0,
+      skills: DEFAULT_SKILLS,
+      clearedQuestions: [],
+      archiveLogs: [],
+      seenQuestionsToday: [],
+      currentQuestionId: null,
+    })),
 });
 
 export { selectTechDebt };

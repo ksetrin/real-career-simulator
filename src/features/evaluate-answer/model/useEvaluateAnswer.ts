@@ -42,6 +42,7 @@ export const useEvaluateAnswer = () => {
   const selectedCategories = useGameStore(s => s.selectedCategories);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
 
+  const prestige = useGameStore(s => s.prestige);
   const applyEvaluationResult = useGameStore(s => s.actions.applyEvaluationResult);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
@@ -78,7 +79,8 @@ export const useEvaluateAnswer = () => {
     const info = selectExpInfo({ evaluation, inventory, activeOffer, currentQuestionId, level, selectedCategories, unlockedSkills });
     if (!info) return;
 
-    const { finalExp } = info;
+    const { finalExp: baseExp } = info;
+    const finalExp = Math.round(baseExp * (1 + prestige * 0.1));
     const category = currentQuestion.category;
 
     const initialSM2 = evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD

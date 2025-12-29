@@ -6,7 +6,9 @@ import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 import { WeaknessRadar } from '../features/weakness-radar/ui/WeaknessRadar';
+import { SessionJournal } from '../features/interview-journal/ui/SessionJournal';
 import { PortfolioModal } from '../features/portfolio-export/ui/PortfolioModal';
+import { PrestigeSection } from '../features/prestige/ui/PrestigeSection';
 
 const MAINFRAME_HELP: HelpSection[] = [
   {
@@ -64,8 +66,14 @@ export function MainframePage() {
 
       <div className="mt-6 md:mt-8 space-y-6 animate-in slide-in-from-bottom-4 duration-500">
 
+        {/* Today's Session Journal */}
+        <SessionJournal />
+
         {/* Interview Readiness Radar */}
         <WeaknessRadar />
+
+        {/* Prestige System */}
+        <PrestigeSection />
 
         {/* Portfolio Export */}
         <button

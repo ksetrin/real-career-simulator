@@ -17,6 +17,7 @@ import { RaidPage } from '../pages/RaidPage';
 import { ReviewPage } from '../pages/ReviewPage';
 import { DailyChallengePage } from '../pages/DailyChallengePage';
 import { ProblemsPage } from '../pages/ProblemsPage';
+import { MockInterviewPage } from '../pages/MockInterviewPage';
 import { NetworkMonitor } from '../widgets/NetworkMonitor';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
 import { useCloudSync } from '../features/cloud-sync/hooks/useCloudSync';
@@ -59,6 +60,7 @@ export default function App() {
       case 'review':           return <ReviewPage />;
       case 'daily-challenge': return <DailyChallengePage />;
       case 'problems':        return <ProblemsPage />;
+      case 'mock-interview':  return <MockInterviewPage />;
       default:                return <DashboardPage />;
     }
   };

@@ -25,8 +25,9 @@ interface GameSaveState {
 
 const parseSaveString = (base64String: string): GameSaveState | null => {
   try {
-    const utf8String = atob(base64String);
-    const jsonString = decodeURIComponent(escape(utf8String));
+    const binary = atob(base64String);
+    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+    const jsonString = new TextDecoder().decode(bytes);
     return JSON.parse(jsonString) as GameSaveState;
   } catch (err) {
     console.error('[CloudSync] Error parsing save string:', err);
@@ -160,10 +161,9 @@ export const useCloudSync = () => {
   // Generate a random alphanumeric code of a given length
   const generateCode = useCallback(() => {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let code = '';
-    for (let i = 0; i < 6; i++) {
-      code += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
+    const randomBytes = new Uint8Array(10);
+    crypto.getRandomValues(randomBytes);
+    const code = Array.from(randomBytes).map(b => chars[b % chars.length]).join('');
     startSync(code);
     return code;
   }, [startSync]);

@@ -1,14 +1,21 @@
 import type { QuizQuestion } from '../../shared/types';
 
-import jsQuiz from './javascript.json';
-import tsQuiz from './typescript.json';
-import reactQuiz from './react.json';
-import rnQuiz from './react_native.json';
-import cssQuiz from './css.json';
-import webQuiz from './web_basics.json';
+// Root — newly generated
+import aiQuiz from './ai.json';
+import algoQuiz from './algorithms.json';
 import archQuiz from './architecture.json';
-import testQuiz from './testing.json';
-import perfQuiz from './performance.json';
+import cssQuiz from './css.json';
+import dbQuiz from './databases.json';
+import devopsQuiz from './devops.json';
+
+// Archive — previous versions used as fallback while regeneration is in progress
+import jsQuiz from './archive/javascript2.json';
+import tsQuiz from './archive/typescript.json';
+import reactQuiz from './archive/react.json';
+import rnQuiz from './archive/react_native.json';
+import webQuiz from './archive/web_basics.json';
+import testQuiz from './archive/testing.json';
+import perfQuiz from './archive/performance.json';
 
 const allQuizzes: QuizQuestion[] = [
   ...(jsQuiz as QuizQuestion[]),
@@ -20,6 +27,10 @@ const allQuizzes: QuizQuestion[] = [
   ...(archQuiz as QuizQuestion[]),
   ...(testQuiz as QuizQuestion[]),
   ...(perfQuiz as QuizQuestion[]),
+  ...(aiQuiz as QuizQuestion[]),
+  ...(algoQuiz as QuizQuestion[]),
+  ...(dbQuiz as QuizQuestion[]),
+  ...(devopsQuiz as QuizQuestion[]),
 ];
 
 export default allQuizzes;

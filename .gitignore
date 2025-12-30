@@ -34,3 +34,4 @@ omc
 
 # Data Utils
 src/data/utils
+src/data/questions/error_log.txt

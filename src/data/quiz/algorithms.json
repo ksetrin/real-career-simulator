@@ -1,0 +1,3222 @@
+[
+  {
+    "id": "algo_001_quiz_1",
+    "category": "algorithms",
+    "question": "Что именно описывает Big O нотация в контексте анализа алгоритмов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Точное время выполнения алгоритма в миллисекундах на конкретном оборудовании",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Верхнюю границу роста сложности алгоритма при увеличении объёма входных данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Среднее время выполнения алгоритма при случайном распределении входных данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Нижнюю границу минимально необходимого времени для решения задачи",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_001_quiz_2",
+    "category": "algorithms",
+    "question": "Как упрощается запись сложности O(5n + 10) согласно правилам Big O?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(5n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n + 10)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(n²)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_001_quiz_3",
+    "category": "algorithms",
+    "question": "Какой из перечисленных примеров алгоритма характерен для сложности O(log n)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Бинарный поиск в отсортированном массиве",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Последовательный перебор всех элементов массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вложенные циклы по одному массиву",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Рекурсивный перебор всех подмножеств набора данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_001_quiz_4",
+    "category": "algorithms",
+    "question": "Какая временная сложность характерна для сортировки слиянием (Merge Sort) и быстрой сортировки (Quick Sort) в среднем случае?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n²)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(2ⁿ)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n log n)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_001_quiz_5",
+    "category": "algorithms",
+    "question": "Что такое пространственная сложность (Space Complexity) алгоритма?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Количество шагов, необходимых алгоритму для завершения работы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Объём дополнительной памяти (стек, куча), используемой алгоритмом",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Верхняя граница времени выполнения при худшем сценарии",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Всегда равна O(1) для любых рекурсивных функций",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_002_quiz_1",
+    "category": "algorithms",
+    "question": "Какой принцип работы характерен для структуры данных Stack (Стек)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "FIFO (первым вошёл — первым вышел)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "LIFO (последним вошёл — первым вышел)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Произвольный доступ к элементам по индексу",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обработка элементов строго по приоритету",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_002_quiz_2",
+    "category": "algorithms",
+    "question": "Для какой из перечисленных задач использование Queue (Очереди) является наиболее типичным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Реализация функции отмены действий (undo) в редакторе",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Валидация корректности вложенных скобок в коде",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обход графа в ширину (BFS)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Вычисление математических выражений в обратном польской нотации",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_002_quiz_3",
+    "category": "algorithms",
+    "question": "Почему использование метода `Array.prototype.shift()` для реализации Queue в JavaScript считается неэффективным при больших объёмах данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он возвращает undefined вместо удалённого элемента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он имеет сложность O(n), так как требует пересчёта индексов всех остальных элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он создаёт глубокую копию массива перед удалением",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он работает только с числовыми ключами и ломается на строковых",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_002_quiz_4",
+    "category": "algorithms",
+    "question": "Какой из вариантов использования структуры данных Stack в JavaScript является верным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хранение истории навигации браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Очередь задач в Event Loop",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Кэш данных в Redux",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Call Stack (стек вызовов) для отслеживания выполнения функций",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_002_quiz_5",
+    "category": "algorithms",
+    "question": "Какую временную сложность имеют операции добавления (enqueue) и удаления (dequeue) в корректно реализованной Queue?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(1)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(log n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n²)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_003_quiz_1",
+    "category": "algorithms",
+    "question": "Какова средняя временная сложность операций get, set и delete в хеш-таблице при корректной реализации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(1)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "O(log n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n log n)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_003_quiz_2",
+    "category": "algorithms",
+    "question": "Что обычно происходит с хеш-таблицей, когда коэффициент заполнения (load factor) превышает 70-75%?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Начинает использовать алгоритм открытой адресации",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возвращает ошибку Out of Memory",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Выполняется автоматический resize (увеличение размера массива и пересчёт хешей)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Сложность операций снижается до O(log n)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_003_quiz_3",
+    "category": "algorithms",
+    "question": "В чём одно из ключевых преимуществ Map перед обычным объектом Object в JavaScript при частых операциях добавления и удаления ключей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Map сохраняет порядок вставки и поддерживает любые типы ключей",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Map быстрее работает только с числовыми ключами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Object автоматически хеширует строковые ключи быстрее",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Map использует алгоритм цепочек (chaining) для разрешения коллизий",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_004_quiz_1",
+    "category": "algorithms",
+    "question": "Какое обязательное условие должно выполняться над массивом перед применением бинарного поиска?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Массив не должен содержать дубликатов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Массив должен быть отсортирован",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Размер массива должен быть степенью двойки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Все элементы должны быть целыми числами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_004_quiz_2",
+    "category": "algorithms",
+    "question": "Какую формулу для вычисления индекса middle следует использовать, чтобы избежать целочисленного переполнения (integer overflow) при больших значениях left и right?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "middle = (left + right) / 2",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "middle = (left * right) / 2",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "middle = Math.floor((left + right) * 0.5)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "middle = left + (right - left) / 2",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_004_quiz_3",
+    "category": "algorithms",
+    "question": "Какова временная сложность бинарного поиска и сколько примерно итераций потребуется для поиска элемента в отсортированном массиве из 1 000 000 элементов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n), ~1 000 000 итераций",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n log n), ~1 000 000 итераций",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(log n), ~20 итераций",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(1), ~1 итерация",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_005_quiz_1",
+    "category": "algorithms",
+    "question": "Как обычно двигаются указатели в классическом Two Pointers для поиска пары с заданной суммой в отсортированном массиве?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оба указателя движутся только вправо",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Левый указывает на начало, правый — на конец, сходятся к центру",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Правый указатель всегда опережает левый на k шагов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Указатели меняются местами случайным образом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_005_quiz_2",
+    "category": "algorithms",
+    "question": "Какой алгоритмический паттерн чаще всего используется для обнаружения цикла в связном списке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Divide and Conquer",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Fast/Slow Pointers (Floyd's algorithm)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Binary Search",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Dynamic Programming",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_005_quiz_3",
+    "category": "algorithms",
+    "question": "Какова временная сложность алгоритма Two Pointers по сравнению с наивным подходом с вложенными циклами для задач на массивах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n²) против O(n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n log n) против O(n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(n) против O(n²)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(1) против O(n)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_005_quiz_4",
+    "category": "algorithms",
+    "question": "Какой из перечисленных подходов НЕ является типичным применением паттерна Two Pointers?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поиск пары элементов с заданной суммой в отсортированном массиве",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Обнаружение цикла в связном списке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Поиск медианы в несортированном массиве за O(n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Удаление дубликатов в отсортированном массиве на месте",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_006_quiz_1",
+    "category": "algorithms",
+    "question": "В чём ключевое различие между фиксированным и переменным окном в паттерне Sliding Window?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Фиксированное окно всегда больше переменного",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Фиксированное окно имеет постоянный размер, переменное динамически расширяется и сжимается",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Фиксированное окно используется только для строк, переменное — для массивов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Переменное окно всегда требует сортировки данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_006_quiz_2",
+    "category": "algorithms",
+    "question": "Когда при использовании переменного окна (Variable Window) необходимо сдвигать левую границу (left pointer)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда правый указатель достигает конца массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда нарушается заданное условие (например, появляется дубликат)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "После каждой итерации цикла",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только если сумма элементов превышает лимит",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_006_quiz_3",
+    "category": "algorithms",
+    "question": "Какая временная сложность достигается за счёт использования паттерна Sliding Window для задач поиска подстрок/подмассивов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n²)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n log n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(k × n), где k — размер окна",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_006_quiz_4",
+    "category": "algorithms",
+    "question": "В каких сценариях на практике чаще всего применяется паттерн Sliding Window?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Подсчёт максимального количества элементов в подмассиве заданного размера",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Поиск самой длинной подстроки без повторяющихся символов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Реализация rate limiting (ограничение частоты запросов)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Сортировка массива методом пузырька",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_007_quiz_1",
+    "category": "algorithms",
+    "question": "Какая структура данных используется для реализации обхода BFS (Breadth-First Search)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Стек (Stack)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Очередь (Queue)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хэш-таблица",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Связный список",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_007_quiz_2",
+    "category": "algorithms",
+    "question": "В каком случае обход BFS предпочтительнее DFS для поиска кратчайшего пути в невзвешенном графе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда нужно проверить все возможные пути до листьев",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда требуется минимизировать использование памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда цель находится на минимальном количестве ребер от старта",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Когда граф содержит циклы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_007_quiz_3",
+    "category": "algorithms",
+    "question": "Какое утверждение верно относительно использования памяти при обходе дерева?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "BFS хранит путь от корня до текущего узла, DFS — целый уровень",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "BFS хранит целый текущий уровень, DFS — путь от корня до листа",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Обе стратегии используют одинаковое количество памяти O(h)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "DFS всегда потребляет меньше памяти, чем BFS, независимо от структуры дерева",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_007_quiz_4",
+    "category": "algorithms",
+    "question": "Какой из вариантов обхода DFS на бинарном дереве поиска (BST) гарантирует получение отсортированной последовательности значений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Preorder (root → left → right)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Postorder (left → right → root)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Inorder (left → root → right)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Level-order",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_008_quiz_1",
+    "category": "algorithms",
+    "question": "Какие из перечисленных условий обязательно должны выполняться, чтобы задачу можно было эффективно решать методом динамического программирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Наличие оптимальной подструктуры",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Наличие жадного выбора",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Пересекающиеся подзадачи (overlapping subproblems)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Линейная зависимость от входных данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_008_quiz_2",
+    "category": "algorithms",
+    "question": "Какова временная сложность вычисления n-го числа Фибоначчи при использовании динамического программирования по сравнению с наивной рекурсией?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n) против O(2^n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(n^2) против O(n log n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(log n) против O(n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(2^n) против O(n^2)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_008_quiz_3",
+    "category": "algorithms",
+    "question": "Какой подход в динамическом программировании предполагает заполнение таблицы значений от базовых случаев (base cases) к целевой задаче?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Memoization (Top-down)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Greedy approach",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Bottom-up tabulation",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Divide and Conquer",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_008_quiz_4",
+    "category": "algorithms",
+    "question": "В задаче о минимальном количестве монет (Coin Change) какова корректная рекуррентная формула для dp[i]?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "dp[i] = dp[i-1] + 1",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "dp[i] = min(dp[i-coin] + 1) для всех допустимых coin",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "dp[i] = max(dp[i-coin]) + 1",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "dp[i] = dp[i] + coins[i]",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_009_quiz_1",
+    "category": "algorithms",
+    "question": "Почему связный список обычно демонстрирует худшую cache locality по сравнению с массивом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Данные хранятся в непрерывной области памяти, что нарушает принцип локальности.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Узлы распределяются по разным участкам памяти, и процессор не может эффективно предзагружать данные.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Связный список использует только кэш первого уровня, в то время как массивы используют все уровни.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Указатели в узлах требуют постоянного обновления кэша при каждом обращении.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_009_quiz_2",
+    "category": "algorithms",
+    "question": "В односвязном списке без дополнительного указателя на хвост (tail pointer) какая операция будет выполняться за O(n)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вставка нового узла в начало списка.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Удаление первого элемента списка.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Чтение значения текущего узла.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вставка нового узла в конец списка.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_009_quiz_3",
+    "category": "algorithms",
+    "question": "Какое ключевое преимущество двусвязного списка перед односвязным, если у нас уже есть указатель на удаляемый узел?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Удаление узла за O(1) без необходимости поиска предыдущего элемента.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Возможность обхода списка в обратном направлении за O(1).",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Экономия памяти за счёт отсутствия указателя prev.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическая балансировка высоты дерева.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_010_quiz_4",
+    "category": "algorithms",
+    "question": "Какое утверждение корректно сравнивает Merge Sort и Quick Sort?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Merge Sort нестабилен и требует O(log n) дополнительной памяти.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Quick Sort стабилен и всегда работает за O(n log n).",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Quick Sort требует O(n) дополнительной памяти, а Merge Sort — O(1).",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Merge Sort стабилен и гарантирует O(n log n) времени, а Quick Sort нестабилен и может деградировать до O(n²).",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_010_quiz_5",
+    "category": "algorithms",
+    "question": "Почему алгоритм Insertion Sort часто используется в гибридных сортировках (например, TimSort в V8) для малых массивов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он имеет лучшую асимптотическую сложность O(n log n) в худшем случае.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он не требует дополнительной памяти и работает стабильно на всех данных.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он работает за O(n) на почти отсортированных массивах и имеет малые накладные расходы.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Он автоматически балансирует дерево вызовов при рекурсии.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_011_quiz_1",
+    "category": "algorithms",
+    "question": "Какой способ представления графа наиболее эффективен по памяти для разреженных графов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Матрица смежности",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Список смежности",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хеш-таблица ключей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Массив индексов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_011_quiz_2",
+    "category": "algorithms",
+    "question": "Для какого типа графов применима топологическая сортировка?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Любой ориентированный граф",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Неориентированный граф без петель",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ориентированный ациклический граф (DAG)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Граф с отрицательными весами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_011_quiz_3",
+    "category": "algorithms",
+    "question": "На каком этапе алгоритма Каана для топологической сортировки вершина добавляется в очередь?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда её степень входа (in-degree) становится равной нулю",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "После обработки всех её соседей",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Если она является листом в дереве",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При инициализации графа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_012_quiz_1",
+    "category": "algorithms",
+    "question": "Какой структуры данных достаточно для проверки корректности скобочной последовательности за O(n) времени?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Очередь (Queue)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Стек (Stack)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Двоичное дерево поиска",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Хеш-таблица",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_012_quiz_2",
+    "category": "algorithms",
+    "question": "При использовании стека для проверки скобочных последовательностей, какой из вариантов гарантированно указывает на невалидную последовательность?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Пустой стек в конце обработки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Наличие одинаковых скобок подряд",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование Map для хранения пар скобок",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Попытка извлечения (pop) из пустого стека при встрече закрывающей скобки",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_013_quiz_1",
+    "category": "algorithms",
+    "question": "Какова пространственная сложность рекурсивного алгоритма разворота односвязного списка?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n) из-за глубины рекурсии и стека вызовов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(1), так как используется только несколько локальных переменных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(log n), так как рекурсия делит список пополам",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n^2), так как каждый вызов проходит весь список",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_013_quiz_2",
+    "category": "algorithms",
+    "question": "В каком порядке необходимо обновлять указатели при итеративном развороте односвязного списка?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сначала сдвигаем prev на curr, затем curr на next, потом сохраняем next",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сначала сохраняем next, затем меняем curr.next на prev, потом сдвигаем prev и curr",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Одновременно меняем все три указателя без временных переменных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сначала обнуляем curr.next, затем последовательно сдвигаем prev и curr",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_013_quiz_3",
+    "category": "algorithms",
+    "question": "Какое типичное применение алгоритма разворота списка связано с проверкой палиндромов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полный разворот списка перед запуском проверки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Разворот только чётных узлов списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Разворот второй половины списка для сравнения с первой",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Разворот списка в обратном порядке для сортировки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_014_quiz_1",
+    "category": "algorithms",
+    "question": "Какие скорости движения указателей используются в алгоритме Флойда для обнаружения цикла?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оба указателя делают по 1 шагу, но быстрый стартует позже",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Медленный делает 2 шага, быстрый делает 1 шаг",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Медленный делает 1 шаг, быстрый делает 2 шага за итерацию",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Быстрый делает 3 шага, медленный 1 шаг",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_014_quiz_2",
+    "category": "algorithms",
+    "question": "Как найти начало цикла после того, как указатели slow и fast встретились внутри него?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вернуть slow в head и двигать оба указателя по 1 шагу до новой встречи",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Продолжать движение fast на 2 шага, пока он не догонит slow в head",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Запомнить позицию slow и двигаться fast до тех пор, пока он не вернётся к ней",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Остановить быстрый указатель и двигаться медленный до тех пор, пока он не встретит null",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_014_quiz_3",
+    "category": "algorithms",
+    "question": "В чём заключается основное преимущество алгоритма Флойда (Tortoise and Hare) перед использованием Set для обнаружения цикла?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(1) дополнительной памяти против O(n) в худшем случае",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(n) времени против O(n log n) в Set",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Возможность обнаружения цикла в двусвязном списке",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отсутствие необходимости инициализации указателей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_015_quiz_1",
+    "category": "algorithms",
+    "question": "Какова временная и пространственная сложность оптимального алгоритма поиска максимальной прибыли от одной покупки и продажи акций?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n) время и O(n) память",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n) время и O(1) память",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "O(n log n) время и O(1) память",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n^2) время и O(n) память",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_015_quiz_2",
+    "category": "algorithms",
+    "question": "Какой алгоритмический подход лежит в основе решения задачи о максимальной прибыли от одной сделки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Динамическое программирование",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поиск в ширину",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Жадный алгоритм (Greedy)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Разделяй и властвуй",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_015_quiz_3",
+    "category": "algorithms",
+    "question": "В процессе обхода массива цен, при каком условии мы обновляем переменную minPrice?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда текущая цена меньше текущего minPrice",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Когда price - minPrice > maxProfit",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда текущая цена больше maxProfit",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда индекс элемента четный",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_015_quiz_4",
+    "category": "algorithms",
+    "question": "Что вернет алгоритм, если массив цен строго убывает (например, [5, 4, 3, 2, 1])?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Разность первого и последнего элемента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ошибку выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Минимальное значение массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "0",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_015_quiz_5",
+    "category": "algorithms",
+    "question": "Какие из перечисленных переменных необходимо поддерживать в процессе одного прохода для решения задачи?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "buyIndex",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "minPrice",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "maxProfit",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "sellIndex",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_016_quiz_1",
+    "category": "algorithms",
+    "question": "Какой шаг является обязательным первым действием перед объединением интервалов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поиск минимального начала",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сортировка интервалов по началу",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Удаление дубликатов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Поиск максимального конца",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_016_quiz_2",
+    "category": "algorithms",
+    "question": "Какое условие корректно определяет пересечение текущего интервала с последним добавленным в результат?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "current.start == last.end",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "current.end > last.start",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "current.start <= last.end",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "current.start < last.end",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_016_quiz_3",
+    "category": "algorithms",
+    "question": "При обнаружении пересечения интервалов, как обновляется конец объединенного интервала?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Берется максимум из концов обоих интервалов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Берется конец текущего интервала",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Берется конец предыдущего интервала",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Берется среднее арифметическое концов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_016_quiz_4",
+    "category": "algorithms",
+    "question": "Какова основная временная сложность алгоритма объединения интервалов и почему?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n), так как требуется один проход",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n log n), так как требуется сортировка",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "O(n^2), из-за вложенных циклов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(1), так как сортировка не учитывается",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_016_quiz_5",
+    "category": "algorithms",
+    "question": "Какие из перечисленных характеристик отличают алгоритм проверки наличия пересечений (Meeting Rooms I) от алгоритма объединения интервалов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Не требует создания нового массива результатов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Требует двух проходов по массиву",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использует сортировку по началу интервалов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Обязательно обновляет конец интервала через Math.max",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_017_quiz_1",
+    "category": "algorithms",
+    "question": "Каков индекс левого потомка узла с индексом `i` в бинарной куче, хранящейся в массиве с 0-based индексацией?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "2 * i",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "2 * i + 1",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "2 * i + 2",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Math.floor((i - 1) / 2)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_017_quiz_2",
+    "category": "algorithms",
+    "question": "Какова временная сложность операции извлечения минимального элемента (extractMin) из кучи размером N?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(1)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(log N)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "O(N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(N log N)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_017_quiz_3",
+    "category": "algorithms",
+    "question": "Какие из перечисленных алгоритмов используют приоритетную очередь (кучу) в качестве базовой структуры данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Алгоритм Дейкстры",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Слияние K отсортированных списков",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Бинарный поиск",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Быстрая сортировка",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_017_quiz_4",
+    "category": "algorithms",
+    "question": "В JavaScript отсутствует встроенная реализация кучи. Как обычно решают эту задачу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Используют встроенный метод Array.prototype.sort()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Реализуют вручную или подключают сторонние библиотеки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Применяют WeakMap для хранения узлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Используют встроенный Map с приоритетами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_018_quiz_1",
+    "category": "algorithms",
+    "question": "Какова временная сложность поиска K наибольших элементов в массиве из N элементов с использованием Min-Heap размером K?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(N log K)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(N log N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(K log N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(N + K)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_018_quiz_2",
+    "category": "algorithms",
+    "question": "Почему для задачи поиска K наибольших элементов используется именно Min-Heap, а не Max-Heap?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Min-Heap позволяет вставлять элементы за O(1)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Корень Min-Heap содержит наименьший элемент из текущих K, что упрощает его замену",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Max-Heap требует O(N²) памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Min-Heap автоматически сортирует массив",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_018_quiz_3",
+    "category": "algorithms",
+    "question": "Какова наихудшая (worst-case) временная сложность алгоритма Quickselect для поиска K-го наибольшего элемента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(N log N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(N²)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(K log N)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_018_quiz_4",
+    "category": "algorithms",
+    "question": "Какой подход оптимальнее всего подходит для поддержания топ-K элементов при обработке непрерывного потока данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сортировка всего массива после каждого нового элемента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поддержание Min-Heap фиксированного размера K",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Применение Quickselect ко всему потоку",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование бинарного поиска",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_018_quiz_5",
+    "category": "algorithms",
+    "question": "Какой из подходов к поиску топ-K элементов имеет среднюю сложность O(N)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сортировка массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование Min-Heap размера K",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Quickselect",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Радиальная сортировка",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_019_quiz_1",
+    "category": "algorithms",
+    "question": "Какой базовый случай и рекуррентное соотношение используются в рекурсивном алгоритме поиска максимальной глубины бинарного дерева?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Если узел null → 1; иначе depth(left) + depth(right)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Если узел null → 0; иначе 1 + max(depth(left), depth(right))",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Если узел null → -1; иначе 1 + min(depth(left), depth(right))",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Если узел null → 0; иначе depth(left) * depth(right)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_019_quiz_2",
+    "category": "algorithms",
+    "question": "В алгоритме обхода бинарного дерева по уровням (BFS) для корректного перебора всех узлов текущего уровня перед переходом к следующему необходимо:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Очистить очередь перед добавлением детей текущего узла",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать рекурсию вместо очереди для сохранения порядка",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Запомнить текущую длину очереди и обработать ровно это количество узлов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Сравнивать значения левого и правого потомка каждого узла",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_019_quiz_3",
+    "category": "algorithms",
+    "question": "Какое утверждение верно относительно пространственной сложности вычисления максимальной глубины бинарного дерева?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "DFS использует O(h) памяти (h — высота дерева), BFS — O(w) (w — максимальная ширина уровня)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "DFS всегда требует O(n) дополнительной памяти из-за стека вызовов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "BFS требует O(1) памяти, так как использует очередь фиксированного размера",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оба алгоритма имеют одинаковую пространственную сложность O(log n) для любых деревьев",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_020_quiz_1",
+    "category": "algorithms",
+    "question": "В чём заключается типичная ошибка при наивной проверке бинарного дерева на соответствие свойству BST?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Проверка баланса левого и правого поддеревьев",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование рекурсии вместо итеративного подхода",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Проверка только того, что left.val < root.val < right.val для каждого узла",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Сравнение значений узлов с их индексами в массиве",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_020_quiz_2",
+    "category": "algorithms",
+    "question": "Как правильно реализовать проверку BST с передачей допустимого диапазона значений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для левого потомка передаём (min, root.val), для правого — (root.val, max)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для левого потомка передаём (root.val, max), для правого — (min, root.val)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для обоих потомков передаём (min, max) без изменений",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для левого потомка передаём (min, root.val - 1), для правого — (root.val + 1, max)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_020_quiz_3",
+    "category": "algorithms",
+    "question": "Какое свойство последовательности значений узлов при inorder-обходе (левый корень правый) позволяет валидировать бинарное дерево поиска (BST)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Последовательность должна быть строго убывающей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Последовательность должна состоять только из чётных чисел",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Последовательность должна повторять значения корневого узла",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Последовательность должна быть строго возрастающей",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_021_quiz_1",
+    "category": "algorithms",
+    "question": "Какая комбинация структур данных является стандартным решением для реализации LRU Cache с операциями get и put за O(1)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Два массива (стек и очередь)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хеш-таблица + двусвязный список",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Бинарное дерево поиска + куча",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Односвязный список + массив",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_021_quiz_2",
+    "category": "algorithms",
+    "question": "Что происходит с узлом, соответствующим ключу, при успешном вызове метода get(key) в LRU Cache?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он перемещается в конец списка (tail)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он удаляется из хеш-таблицы для экономии памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он перемещается в начало списка (head)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Его приоритет в куче увеличивается на 1",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_021_quiz_3",
+    "category": "algorithms",
+    "question": "Какое действие выполняется в LRU Cache, если при вызове put(key, val) текущее количество элементов превышает заданную ёмкость (capacity)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызывается рекурсивное сжатие хеш-таблицы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Удаляется узел, находящийся в хвосте списка (tail)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Создаётся новый узел, а старый перемещается в начало",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Кэш сбрасывается и инициализируется заново",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_021_quiz_4",
+    "category": "algorithms",
+    "question": "Как в JavaScript можно эффективно эмулировать поведение LRU Cache без явного создания двусвязного списка?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать обычный Object и сортировать ключи",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применить WeakMap для хранения узлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать Set для хранения пар key-value",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать Map, удаляя и пересоздавая ключ для обновления порядка",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_021_quiz_5",
+    "category": "algorithms",
+    "question": "Какова асимптотическая сложность по времени для операций get и put в классической реализации LRU Cache?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(1)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(log n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n log n)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_022_quiz_1",
+    "category": "algorithms",
+    "question": "В чём заключается ключевое отличие подпоследовательности (subsequence) от подстроки (substring)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Подпоследовательность должна идти строго подряд, а подстрока — нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Подпоследовательность сохраняет относительный порядок символов, но не обязательно идёт подряд",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Подпоследовательность всегда короче подстроки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Подпоследовательность может содержать только уникальные символы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_022_quiz_2",
+    "category": "algorithms",
+    "question": "Какое значение записывается в ячейку dp[i][j] DP-таблицы LCS, если символы s1[i] и s2[j] совпадают?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "dp[i-1][j-1] + 1",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "max(dp[i-1][j], dp[i][j-1])",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "dp[i-1][j-1]",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "1",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_022_quiz_3",
+    "category": "algorithms",
+    "question": "Какова базовая граница (base case) для DP-таблицы при вычислении LCS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "dp[0][0] = 1",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Первая строка и первый столбец заполняются нулями",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Первая строка и первый столбец заполняются нулями",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Все ячейки инициализируются бесконечностью",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_022_quiz_4",
+    "category": "algorithms",
+    "question": "Как можно оптимизировать использование памяти при вычислении LCS, чтобы снизить сложность по пространству до O(min(m, n))?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать рекурсию с мемоизацией",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применить жадный алгоритм вместо динамического программирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Удалить из строк все повторяющиеся символы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Хранить только две строки DP-таблицы (текущую и предыдущую)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_022_quiz_5",
+    "category": "algorithms",
+    "question": "Какова временная сложность стандартного DP-алгоритма для нахождения LCS двух строк длин m и n?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(m + n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(m × n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "O(2^min(m, n))",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(max(m, n))",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_023_quiz_1",
+    "category": "algorithms",
+    "question": "Какова временная сложность алгоритма поиска количества островов в матрице размером m × n с использованием DFS или BFS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(m + n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(log(m × n))",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(m × n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(m² + n²)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_023_quiz_2",
+    "category": "algorithms",
+    "question": "При реализации подсчёта островов через DFS часто используют модификацию исходной матрицы вместо отдельной структуры visited. Какое основное преимущество этого подхода?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Уменьшение временной сложности до O(1)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Упрощение кода для обхода по диагоналям",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Возможность параллельного выполнения обхода",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Экономия дополнительной памяти O(m × n)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_023_quiz_3",
+    "category": "algorithms",
+    "question": "Какой альтернативный алгоритм позволяет решить задачу о количестве островов, динамически объединяя соседние единицы в компоненты связности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Union-Find",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Dijkstra",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Kruskal",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Bellman-Ford",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_024_quiz_1",
+    "category": "algorithms",
+    "question": "В чём заключается ключевое преимущество Trie перед хеш-таблицей при поиске всех слов, начинающихся с заданного префикса?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Trie всегда использует меньше памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поиск по префиксу в Trie имеет сложность O(m), где m — длина префикса",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Trie не требует хранения символов в узлах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Хеш-таблица быстрее обрабатывает вставку слов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_024_quiz_2",
+    "category": "algorithms",
+    "question": "Какое основное преимущество сжатого Trie (Radix Tree) перед классическим префиксным деревом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускорение поиска слов до O(1)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поддержка поиска по суффиксам без дополнительной структуры",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Уменьшение потребления памяти за счёт объединения цепочек узлов без ветвлений",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическая балансировка дерева при вставке",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_024_quiz_3",
+    "category": "algorithms",
+    "question": "Какова пространственная сложность классического Trie для хранения n слов максимальной длины m при использовании массива из 26 указателей в каждом узле?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n + m)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(m)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(n × 26)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n × m × 26)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_025_quiz_1",
+    "category": "algorithms",
+    "question": "Какие два свойства задачи гарантируют, что жадный (greedy) алгоритм найдёт глобальный оптимум?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Разделяй и властвуй и рекурсия",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Свойство жадного выбора и оптимальная подструктура",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Мемоизация и динамическое программирование",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обратный поиск и отсечение ветвей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_025_quiz_2",
+    "category": "algorithms",
+    "question": "Для какой из перечисленных задач классический жадный подход НЕ гарантирует оптимального решения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Кодирование Хаффмана",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Алгоритм Краскала для MST",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Задача о рюкзаке 0/1",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Задача о выборе максимального числа непересекающихся интервалов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_025_quiz_3",
+    "category": "algorithms",
+    "question": "Что такое «exchange argument» в контексте доказательства корректности жадных алгоритмов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Доказательство того, что замена жадного выбора на любой другой допустимый вариант не ухудшит итоговый результат",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Метод обмена соседних элементов для локальной сортировки массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Сравнение времени выполнения двух разных жадных стратегий на тестовых данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Проверка наличия циклов в графе перед запуском алгоритма",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_025_quiz_4",
+    "category": "algorithms",
+    "question": "Какова типичная асимптотическая сложность жадных алгоритмов по сравнению с динамическим программированием для схожих задач?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Всегда O(n), так как жадные алгоритмы не используют вложенные циклы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Всегда O(2^n), так как перебирает все комбинации",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(n!) из-за рекурсивного перебора вариантов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обычно O(n log n) из-за сортировки, тогда как DP часто O(n²) или O(n·W)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_026_quiz_1",
+    "category": "algorithms",
+    "question": "Какой ключевой приём позволяет преобразовать плоский массив папок в дерево за O(N) времени вместо O(N²)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Применение рекурсивного обхода DFS без хранения состояния",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование хеш-таблицы (мапы) для быстрого поиска родителя по ID",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сортировка массива по полю `parentId` перед обработкой",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование двух указателей для слияния узлов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_026_quiz_2",
+    "category": "algorithms",
+    "question": "Какова временная сложность наивного подхода к преобразованию плоского списка в дерево, если для поиска родителя используется линейный поиск по массиву?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(N²)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(N log N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(N·log N)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_026_quiz_3",
+    "category": "algorithms",
+    "question": "В чём главное практическое отличие однопроходного (1-pass) подхода от двухпроходного (2-pass) при построении дерева из плоского массива?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Однопроходный всегда работает медленнее из-за частых пересозданий массивов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Двухпроходный не требует выделения памяти под промежуточные структуры",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Однопроходный требует, чтобы элементы в исходном массиве шли в порядке, позволяющем найти родителя до его создания, или всё равно нуждается в мапе",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Однопроходный поддерживает только бинарные деревья, а двухпроходный — произвольные",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_026_quiz_4",
+    "category": "algorithms",
+    "question": "Как корректно определить корневые узлы при преобразовании плоского массива в дерево, если у них `parentId` равен `null` или `undefined`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Присвоить им `parentId = 0` и игнорировать в цикле",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отфильтровать их на этапе чтения файла и не добавлять в мапу",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать рекурсивный поиск снизу вверх до первого отсутствующего родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Собрать их в отдельный массив `roots` после маппинга всех связей",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_027_quiz_1",
+    "category": "algorithms",
+    "question": "Как корректно проверить, что `node` является примитивом, учитывая известный баг `typeof null === 'object'`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "typeof node === 'object'",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "node !== null && typeof node === 'object'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "typeof node !== 'object'",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Object.prototype.toString.call(node) === '[object Object]'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_027_quiz_2",
+    "category": "algorithms",
+    "question": "Какой метод лучше всего подходит для перебора значений вложенного объекта при его обходе в глубину?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "for...in",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Object.keys()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Object.values()",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Object.entries()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_027_quiz_3",
+    "category": "algorithms",
+    "question": "Что произойдет, если в рекурсивной функции обхода не проверить тип данных на `null` перед вызовом `Object.values()`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вернется пустой массив []",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Вылетит ошибка TypeError: Cannot convert undefined/null to object",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Функция вернет null",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сработает бесконечная рекурсия",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_027_quiz_4",
+    "category": "algorithms",
+    "question": "Какие из перечисленных подходов позволяют безопасно перебрать значения объекта или массива при реализации функции сплющивания (flattening)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Object.values(node)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Object.keys(node).forEach(key => traverse(node[key]))",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "node.forEach()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Object.getOwnPropertyNames(node).forEach(key => traverse(node[key]))",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_028_quiz_1",
+    "category": "algorithms",
+    "question": "В JavaScript `Map` отличается от обычного объекта (`Object`) тем, что:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Позволяет использовать любые типы данных в качестве ключей",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Всегда быстрее работает с числовыми ключами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически сортирует ключи по алфавиту",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Не поддерживает вложенные объекты в качестве значений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_028_quiz_2",
+    "category": "algorithms",
+    "question": "Какое свойство `Map` позволяет получить количество элементов за время O(1), в отличие от `Object`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "length",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "count",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "size",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "entries.length",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_028_quiz_3",
+    "category": "algorithms",
+    "question": "В терминологии Computer Science чем абстрактный тип данных «Map» отличается от «Hash Table»?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Map — это конкретная реализация, а Hash Table — абстракция",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Map описывает абстрактный тип данных (ассоциативный массив), а Hash Table — конкретную реализацию",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Map поддерживает только строковые ключи, а Hash Table — любые",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Разницы нет, это синонимы во всех языках программирования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_028_quiz_4",
+    "category": "algorithms",
+    "question": "Какие из перечисленных утверждений верно описывают особенности `Map` в JavaScript по сравнению с `Object`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сохраняет порядок вставки элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Позволяет использовать null и undefined в качестве ключей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Имеет встроенное свойство size для быстрого получения количества элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически преобразует все ключи в строки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_029_quiz_1",
+    "category": "algorithms",
+    "question": "Какой подход используется для создания уникального ключа для анаграмм при реализации через Map?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хеш-сумма строки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсортированный набор символов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Длина строки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Первое и последнее слово",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_029_quiz_2",
+    "category": "algorithms",
+    "question": "Какова временная сложность алгоритма группировки анаграмм при использовании сортировки символов для формирования ключа? (N — количество слов, K — максимальная длина слова)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(N * K)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(N * K log K)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(N * K log K)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(K log K)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_029_quiz_3",
+    "category": "algorithms",
+    "question": "Как можно оптимизировать формирование ключа, чтобы снизить временную сложность до O(N * K)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Применить быструю сортировку",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать подсчёт частоты символов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Заменить Map на Object",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать подсчёт частоты символов",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_029_quiz_4",
+    "category": "algorithms",
+    "question": "Что произойдёт при попытке вызвать `word.sort()` для строки в JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Строка отсортируется по возрастанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возникнет ошибка TypeError, так как у строк нет метода sort",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Порядок символов изменится случайным образом",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Метод вернет новую отсортированную строку",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_029_quiz_5",
+    "category": "algorithms",
+    "question": "Какие из перечисленных структур данных обеспечивают эффективный поиск и вставку по ключу при группировке анаграмм?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Map",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Array",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Object",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Set",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_030_quiz_1",
+    "category": "algorithms",
+    "question": "Что описывает нотация Big O в контексте алгоритмов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Точное время выполнения в миллисекундах",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Асимптотическую сложность роста времени или памяти от размера входных данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Количество строк кода в реализации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сложность компиляции кода в бинарный файл",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_030_quiz_2",
+    "category": "algorithms",
+    "question": "Какая из перечисленных сложностей алгоритма считается хорошей для обеспечения отзывчивости интерфейса при работе с большими данными?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(N^2)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(2^N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(log N)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(N!)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_030_quiz_3",
+    "category": "algorithms",
+    "question": "Почему алгоритм со сложностью O(N^2) часто считается неприемлемым во фронтенд-разработке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он потребляет слишком много оперативной памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он приводит к зависанию UI из-за блокировки основного потока на длительное время",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он не работает в современных браузерах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он увеличивает размер итогового бандла",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "algo_030_quiz_4",
+    "category": "algorithms",
+    "question": "Какие из перечисленных вариантов временной сложности считаются «хорошими» для обработки данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(1)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(N)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "O(N^2)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(log N)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "algo_030_quiz_5",
+    "category": "algorithms",
+    "question": "Что означает сложность O(N) для алгоритма, обрабатывающего массив из N элементов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Время выполнения всегда константно, независимо от N",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Время выполнения пропорционально размеру входных данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Время выполнения растёт экспоненциально",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Алгоритм требует O(N^2) дополнительной памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

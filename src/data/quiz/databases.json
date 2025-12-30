@@ -1,0 +1,3194 @@
+[
+  {
+    "id": "db_001_quiz_1",
+    "category": "databases",
+    "question": "Какое поведение характерно для LEFT JOIN, если в правой таблице нет совпадающих записей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Возвращает ошибку выполнения запроса",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возвращает все строки из левой таблицы, подставляя NULL для столбцов правой",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Возвращает только строки из левой таблицы, полностью игнорируя правую",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Возвращает пустой набор результатов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_001_quiz_2",
+    "category": "databases",
+    "question": "Что возвращает CROSS JOIN между таблицами A (10 строк) и B (5 строк)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "15 строк (объединение всех записей)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "5 строк (только из таблицы B)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "50 строк (декартово произведение)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "10 строк (только из таблицы A)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_001_quiz_3",
+    "category": "databases",
+    "question": "В чём ключевое отличие FULL OUTER JOIN от INNER JOIN?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "FULL OUTER JOIN возвращает только строки, не имеющие совпадений в обеих таблицах",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "FULL OUTER JOIN работает быстрее при большом объёме данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "FULL OUTER JOIN автоматически создаёт индексы для обеих таблиц",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "FULL OUTER JOIN возвращает все строки из обеих таблиц, заполняя отсутствующие данные NULL",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_001_quiz_4",
+    "category": "databases",
+    "question": "Для какой задачи чаще всего применяется SELF JOIN?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Объединение данных из разных баз данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Удаление дубликатов из таблицы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Построение иерархических структур внутри одной таблицы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Создание временных таблиц для кэширования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_002_quiz_1",
+    "category": "databases",
+    "question": "Какое утверждение верно относительно кластерного индекса (Clustered Index)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Данные в таблице физически сортируются по ключу индекса",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Его можно создать несколько на одну таблицу",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он хранится в отдельном файле и не влияет на порядок хранения данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он всегда быстрее некластерного индекса при выполнении INSERT",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_002_quiz_2",
+    "category": "databases",
+    "question": "В каком случае создание индекса может принести больше вреда, чем пользы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При чтении больших объёмов данных по одному столбцу",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При использовании сложных условий в WHERE",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "При частых операциях INSERT, UPDATE и DELETE",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "При работе с таблицами, содержащими миллионы строк",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_002_quiz_3",
+    "category": "databases",
+    "question": "Для таблицы с составным индексом по столбцам (status, created_at) какие из следующих запросов смогут эффективно использовать этот индекс? (Выберите все верные)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "WHERE status = 'active'",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "WHERE created_at > '2023-01-01'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "WHERE status = 'active' AND created_at > '2023-01-01'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "WHERE status IS NOT NULL",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_002_quiz_4",
+    "category": "databases",
+    "question": "Почему индекс по столбцу с низкой кардинальностью (например, boolean flag) часто неэффективен?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он занимает слишком мало места в памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оптимизатор запросов предпочитает full table scan вместо обхода такого индекса",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он автоматически преобразуется в хэш-индекс",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он блокирует таблицу на время чтения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_003_quiz_1",
+    "category": "databases",
+    "question": "Что означает свойство Atomicity в контексте ACID?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Параллельные транзакции не видят промежуточных состояний друг друга",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Транзакция выполняется полностью или откатывается целиком",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "База данных всегда находится в валидном состоянии согласно ограничениям",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Зафиксированные данные сохраняются даже после падения сервера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_003_quiz_2",
+    "category": "databases",
+    "question": "Какой уровень изоляции транзакций по умолчанию используется в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Serializable",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Repeatable Read",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Read Committed",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Read Uncommitted",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_003_quiz_3",
+    "category": "databases",
+    "question": "Какой механизм обычно обеспечивает свойство Durability в современных СУБД?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "MVCC (Multi-Version Concurrency Control)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Бинарная репликация",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Индексные деревья (B-tree)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "WAL (Write-Ahead Log)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_004_quiz_1",
+    "category": "databases",
+    "question": "Что именно представляет собой N+1 проблема в контексте работы с ORM?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "1 запрос для получения списка объектов и N дополнительных запросов для загрузки связанных данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Чрезмерное использование JOIN-запросов, приводящее к деградации производительности",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отсутствие индексов на внешних ключах, из-за чего запросы выполняются медленно",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выполнение N запросов для обновления записей и 1 запроса для создания индекса",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_004_quiz_2",
+    "category": "databases",
+    "question": "Какой из перечисленных подходов НЕ является эффективным решением N+1 проблемы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Eager Loading (жадная загрузка с помощью JOIN)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование паттерна DataLoader для группировки запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Написание сырых SQL-запросов с явными JOIN",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Увеличение размера connection pool базы данных",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_003_quiz_4",
+    "category": "databases",
+    "question": "Какие из перечисленных утверждений верно описывают свойство Consistency в ACID?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Транзакция переводит БД из одного валидного состояния в другое",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Нарушение ограничений (constraints) внутри транзакции невозможно",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Параллельные транзакции выполняются изолированно друг от друга",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Зафиксированные данные сохраняются даже при сбое питания",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_005_quiz_1",
+    "category": "databases",
+    "question": "В каком сценарии выбор PostgreSQL будет предпочтительнее MongoDB?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда требуется гибкая схема данных и горизонтальное масштабирование записи.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда критичны сложные транзакции ACID и частые JOIN-запросы между таблицами.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Когда нужно хранить неструктурированные логи и обеспечивать высокую скорость записи.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда требуется быстрая аналитика в реальном времени без строгих связей.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_005_quiz_2",
+    "category": "databases",
+    "question": "Какой ключевой фактор обычно склоняет чашу весов в пользу MongoDB при выборе между ней и PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Необходимость строгой консистентности данных на уровне отдельных записей.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Требуется поддержка сложных SQL-запросов с множеством подзапросов.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Схема данных часто меняется, а структура документов может быть неоднородной.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Критически важна поддержка стандарта ACID для финансовых операций.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_005_quiz_3",
+    "category": "databases",
+    "question": "Какое преимущество предоставляет PostgreSQL с типом данных JSONB в контексте сравнения с MongoDB?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью заменяет необходимость в индексах для текстовых полей.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Обеспечивает автоматическое горизонтальное шардирование на уровне полей.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Гарантирует высокую скорость записи, превосходящую MongoDB в любых сценариях.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Позволяет хранить JSON-документы с возможностью индексации и частичного использования SQL-запросов.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_006_quiz_1",
+    "category": "databases",
+    "question": "Какой тип данных Redis наиболее оптимален для реализации счётчиков и механизма rate limiting?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hash (Хеш)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Set (Множество)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "List (Список)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "String (Строка)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_006_quiz_2",
+    "category": "databases",
+    "question": "Какой тип данных Redis следует использовать для построения рейтингов и скользящих окон?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sorted Set (Упорядоченное множество)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Bitmap (Битовая карта)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Stream (Поток)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "HyperLogLog",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_006_quiz_3",
+    "category": "databases",
+    "question": "Какое утверждение корректно описывает риски и механизмы персистентности в Redis?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Redis работает исключительно с диском, поэтому данные никогда не теряются при перезагрузке.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Без настроенной персистентности (RDB или AOF) данные могут быть потеряны при сбое сервера.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Механизм RDB сохраняет изменения в реальном времени, а AOF делает только моментальные снимки.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Redis автоматически реплицирует данные в PostgreSQL для гарантии их сохранности.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_007_quiz_1",
+    "category": "databases",
+    "question": "Какое основное требование предъявляет Первая нормальная форма (1NF) к данным в таблице?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Все столбцы должны быть проиндексированы для ускорения поиска",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Значения в каждой ячейке должны быть атомарными (неделимыми)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Каждая таблица должна иметь внешний ключ, ссылающийся на другую таблицу",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Все неключевые атрибуты должны зависеть от всего первичного ключа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_007_quiz_2",
+    "category": "databases",
+    "question": "Какой из описанных случаев является нарушением Второй нормальной формы (2NF)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Неключевой атрибут зависит от другого неключевого атрибута",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В таблице отсутствует уникальный первичный ключ",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Неключевой атрибут зависит только от части составного первичного ключа",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "В ячейке хранится массив значений вместо одного атомарного значения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_007_quiz_3",
+    "category": "databases",
+    "question": "В каких сценариях целесообразно применять денормализацию базы данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При проектировании OLTP-систем для обеспечения строгой целостности данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При использовании транзакций с уровнем изоляции Serializable",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для минимизации занимаемого дискового пространства",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "В хранилищах данных (DWH) и аналитических системах для ускорения чтения",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_008_quiz_1",
+    "category": "databases",
+    "question": "Какая последовательность действий обеспечивает zero-downtime миграцию схемы в продакшене?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Expand → Migrate data → Contract (Расширение → Миграция данных → Сжатие)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Contract → Migrate data → Expand (Сжатие → Миграция данных → Расширение)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Migrate data → Expand → Contract (Миграция данных → Расширение → Сжатие)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Contract → Expand → Migrate data (Сжатие → Расширение → Миграция данных)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_008_quiz_2",
+    "category": "databases",
+    "question": "Какое правило гарантирует обратную совместимость (backward compatibility) при добавлении нового поля в работающую таблицу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сразу удалить старое поле в той же миграции, чтобы не засорять схему",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сделать новое поле nullable или задать ему значение по умолчанию (DEFAULT)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Установить новое поле как NOT NULL без указания значения по умолчанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Применить миграцию только на тестовом окружении до полной готовности приложения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_008_quiz_3",
+    "category": "databases",
+    "question": "Как инструменты миграции (например, Flyway или Prisma Migrate) обычно отслеживают, какие изменения схемы уже были применены к базе данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сравнивают хеш-суммы файлов миграций на диске с текущим состоянием схемы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Записывают логи применений в оперативную память приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Хранят историю применённых миграций в специальной таблице (например, _migrations) внутри самой БД",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Проверяют метку времени последнего изменения файлов миграции в системе контроля версий",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_009_quiz_1",
+    "category": "databases",
+    "question": "Почему использование connection pooling критически важно для производительности приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматически индексирует часто запрашиваемые таблицы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Избегает дорогого создания TCP-соединений, аутентификации и SSL-рукопожатий",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Заменяет необходимость в ORM-фреймворках",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Уменьшает физический размер базы данных на диске",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_009_quiz_2",
+    "category": "databases",
+    "question": "Какой режим работы PgBouncer является наименее совместимым с приложениями?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Session",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Transaction",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Statement",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Pool",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_009_quiz_3",
+    "category": "databases",
+    "question": "Какая формула рекомендуется для настройки pool_size в Prisma/pg?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Количество CPU-ядер + 1",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Количество CPU-ядер × 2",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Объем RAM в ГБ × 4",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Фиксированное значение 10 соединений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_009_quiz_4",
+    "category": "databases",
+    "question": "Какую проблему часто называют «N+1 соединений» в serverless-среде без пулинга?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Создание нового пула соединений на каждый вызов функции",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Утечка памяти в процессе выполнения Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Блокировка таблиц на время холодного старта",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ошибка таймаута DNS при каждом запросе",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_009_quiz_5",
+    "category": "databases",
+    "question": "Как типично работает connection pool при обработке запроса к БД?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Кэширует результаты запросов в оперативной памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Создает новое соединение на каждый запрос",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Берет готовое соединение из пула и возвращает его после выполнения",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Шифрует трафик между приложением и БД",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_010_quiz_1",
+    "category": "databases",
+    "question": "Какое ключевое отличие оконных функций от агрегатных функций с GROUP BY?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они требуют обязательного указания GROUP BY",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сохраняют все исходные строки, не агрегируя их в одну",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Работают только с числовыми типами данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ускоряют выполнение INSERT-запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_010_quiz_2",
+    "category": "databases",
+    "question": "Какой синтаксический элемент используется для разделения строк на группы в оконных функциях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ORDER BY",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "PARTITION BY",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "FILTER BY",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "GROUP BY",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_010_quiz_3",
+    "category": "databases",
+    "question": "Какая функция присваивает уникальный порядковый номер строке в окне без пропусков?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ROW_NUMBER()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "RANK()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "DENSE_RANK()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "NTILE()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_010_quiz_4",
+    "category": "databases",
+    "question": "Какую функцию используют для получения значения из предыдущей или следующей строки относительно текущей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "LAG() / LEAD()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "FIRST_VALUE() / LAST_VALUE()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "COALESCE()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "IFNULL()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_010_quiz_5",
+    "category": "databases",
+    "question": "Какие из перечисленных элементов входят в синтаксис оконной функции после OVER?",
+    "multiSelect": true,
+    "options": [
+      {
+        "id": "o1",
+        "text": "PARTITION BY",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "ORDER BY",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "GROUP BY",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "HAVING",
+        "isCorrect": false
+      }
+    ]
+  },
+  {
+    "id": "db_011_quiz_1",
+    "category": "databases",
+    "question": "Для какой задачи наиболее целесообразно использовать графовую NoSQL базу данных (например, Neo4j)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хранение сессий пользователей и кэширование часто запрашиваемых данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поиск связей между сущностями и построение рекомендательных систем",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Агрегация телеметрических данных с датчиков IoT в реальном времени",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Полнотекстовый поиск по миллионам документов с неструктурированным контентом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_011_quiz_2",
+    "category": "databases",
+    "question": "Какая категория NoSQL баз данных специализируется на эффективном хранении и обработке временных рядов (time-series)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Document (документные)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Key-Value (ключ-значение)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Time-Series (временных рядов)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Column-Family (колоночные)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_011_quiz_3",
+    "category": "databases",
+    "question": "Какое правило является общепринятым при выборе между реляционной (SQL) и NoSQL базой данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Реляционная БД — выбор по умолчанию; NoSQL применяется при специфических требованиях к масштабу или структуре данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Всегда использовать NoSQL для обеспечения горизонтального масштабирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "NoSQL всегда быстрее SQL в любых сценариях работы с данными",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SQL базы данных не поддерживают транзакции, поэтому NoSQL предпочтительнее для финансовых систем",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_012_quiz_1",
+    "category": "databases",
+    "question": "Что именно показывает команда `EXPLAIN ANALYZE` в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только статический план выполнения запроса без учета реальных данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Список всех индексов, которые могут быть применены к таблице",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Прогнозируемую нагрузку на CPU и память при выполнении запроса",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "План выполнения запроса и фактическое время работы каждой его стадии",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_012_quiz_2",
+    "category": "databases",
+    "question": "Почему запрос `SELECT * FROM users WHERE LOWER(email) = 'test@example.com'` часто не использует существующий индекс по полю `email`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Применение функции к индексированному столбцу в условии WHERE делает индекс неэффективным",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Индексы в PostgreSQL не работают с текстовыми полями",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Поле `email` должно быть первичным ключом для работы индексов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Индексы автоматически отключаются при использовании функции LOWER",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_012_quiz_3",
+    "category": "databases",
+    "question": "В каком случае оптимизатор баз данных с большей вероятностью выберет Hash Join вместо Nested Loop Join?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При соединении двух таблиц с небольшим количеством строк",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда в условии JOIN участвуют поля с уникальными индексами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "При обработке большого объема строк, где эффективнее построить хеш-таблицу",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Когда один из объединяемых столбцов содержит NULL-значения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_012_quiz_4",
+    "category": "databases",
+    "question": "Какой инструмент или расширение PostgreSQL позволяет собрать статистику по всем выполненным запросам и выявить самые медленные из них?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "EXPLAIN ANALYZE",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "VACUUM FULL",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "pg_stat_statements",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "pg_dump",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_013_quiz_1",
+    "category": "databases",
+    "question": "В каком порядке SQL-движок обрабатывает основные предложения запроса?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "WHERE → FROM → GROUP BY → SELECT → HAVING → ORDER BY",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "FROM → GROUP BY → WHERE → HAVING → SELECT → ORDER BY",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_013_quiz_2",
+    "category": "databases",
+    "question": "Какое из следующих утверждений о WHERE и HAVING верно?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "WHERE может использовать агрегатные функции, а HAVING — нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "HAVING фильтрует строки до группировки, а WHERE — после",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "WHERE фильтрует строки до группировки, а HAVING — после группировки",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Оба предложения выполняют идентичную функцию, разница только в синтаксисе",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_013_quiz_3",
+    "category": "databases",
+    "question": "Почему использование WHERE для фильтрации по результату агрегатной функции (например, WHERE COUNT(*) > 5) приводит к ошибке и как это влияет на производительность?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Это синтаксическая ошибка, так как WHERE не поддерживает агрегаты; использование HAVING эффективнее, так как фильтрует уже сгруппированные данные",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Это допустимо в современных СУБД, но замедляет запрос из-за полного сканирования таблицы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Это ошибка, потому что GROUP BY должен идти после SELECT, поэтому агрегаты недоступны в WHERE",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Это синтаксическая ошибка, но производительность не страдает, так как оптимизатор автоматически заменяет WHERE на HAVING",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_013_quiz_4",
+    "category": "databases",
+    "question": "В каких из следующих случаев корректно использовать предложение HAVING вместо WHERE? (Выберите все подходящие)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Условие фильтрации содержит агрегатную функцию (например, COUNT > 5)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Требуется отфильтровать результаты после применения GROUP BY",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Нужно отфильтровать строки до группировки для уменьшения объема данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требуется использовать индексы по столбцам для ускорения выборки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_014_quiz_1",
+    "category": "databases",
+    "question": "Какое из следующих утверждений наиболее точно описывает преимущество CTE перед обычным подзапросом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CTE всегда выполняется быстрее подзапроса из-за оптимизации на уровне ядра СУБД",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CTE позволяет именованный временный результат, который можно переиспользовать в рамках одного запроса и сделать код читабельнее",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "CTE поддерживает рекурсию, а подзапросы — нет, поэтому CTE всегда предпочтительнее",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CTE сохраняет данные в физической временной таблице, что ускоряет повторные обращения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_014_quiz_2",
+    "category": "databases",
+    "question": "Из каких обязательных частей состоит синтаксис рекурсивного CTE?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Anchor member (начальный запрос) и UNION ALL/UNION recursive member (рекурсивная часть, ссылающаяся на сам CTE)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Начальный запрос и два рекурсивных члена, объединенных через INTERSECT",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только рекурсивный член, который автоматически инициализируется пустым набором",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Anchor member и OUTER JOIN recursive member для обхода иерархии",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_014_quiz_3",
+    "category": "databases",
+    "question": "Для решения каких задач рекурсивные CTE применяются наиболее эффективно?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Быстрая агрегация больших объемов статических данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Обход иерархических структур (например, организационные деревья, категории товаров)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Замена триггеров для аудита изменений в таблицах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Параллельное выполнение независимых подзапросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_014_quiz_4",
+    "category": "databases",
+    "question": "Какие из следующих утверждений о CTE в SQL верны? (Выберите все подходящие)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CTE существует только на время выполнения запроса и не создает физических объектов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Рекурсивный CTE может вызвать бесконечный цикл, поэтому часто требуется ограничивать глубину (например, MAXRECURSION)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "CTE можно переиспользовать в отдельных, независимых SQL-запросах без повторного объявления",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CTE всегда выполняется медленнее подзапросов из-за накладных расходов на создание именованного набора",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_015_quiz_1",
+    "category": "databases",
+    "question": "Какое значение вернёт выражение `SELECT NULL = NULL` в стандартном SQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "TRUE",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "UNKNOWN",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "FALSE",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "NULL",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_015_quiz_2",
+    "category": "databases",
+    "question": "Какие из перечисленных агрегатных функций в SQL игнорируют значения NULL при вычислении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "COUNT(*)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "COUNT(column)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "SUM(column)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "AVG(column)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_015_quiz_3",
+    "category": "databases",
+    "question": "Что вернёт выражение `SELECT COALESCE(NULL, NULL, 'default', 123)`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "NULL",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "123",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "'default'",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Ошибка выполнения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_015_quiz_4",
+    "category": "databases",
+    "question": "Почему строки с NULL в колонке не попадают в результат запроса `WHERE column = NULL`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "NULL автоматически преобразуется в пустую строку",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Это баг, исправляемый SET NULL_EQUALS_TRUE",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "SQL использует трёхзначную логику, где сравнение с NULL даёт UNKNOWN",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "СУБД удаляет NULL-значения из индексов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_016_quiz_1",
+    "category": "databases",
+    "question": "Какая из проблем параллельных транзакций описывает ситуацию, когда одна транзакция читает данные, которые другая транзакция ещё не зафиксировала?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Phantom Read",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Dirty Read",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Non-repeatable Read",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Lost Update",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_016_quiz_2",
+    "category": "databases",
+    "question": "Какой уровень изоляции по умолчанию используется в PostgreSQL и предотвращает грязные чтения (Dirty Reads)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Read Uncommitted",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Serializable",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Read Committed",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Repeatable Read",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_016_quiz_3",
+    "category": "databases",
+    "question": "Как в PostgreSQL реализован контроль параллелизма, позволяющий читателям не блокировать писателей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полная сериализация всех запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "MVCC (Multiversion Concurrency Control)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Блокировка таблиц на время транзакции",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключение журналирования (WAL)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_016_quiz_4",
+    "category": "databases",
+    "question": "Какой уровень изоляции гарантирует отсутствие фантомных чтений (Phantom Reads), но при этом накладывает максимальные ограничения на параллельность?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Read Committed",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Serializable",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Read Uncommitted",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Repeatable Read",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_017_quiz_1",
+    "category": "databases",
+    "question": "Как СУБД обычно обнаруживает взаимную блокировку (deadlock)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Анализ бинарных логов транзакций",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Построение графа ожидания (wait-for graph)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Мониторинг использования буферного пула",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Проверка контрольных сумм страниц данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_017_quiz_2",
+    "category": "databases",
+    "question": "Какой из перечисленных подходов НЕ является методом предотвращения deadlock?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Захват блокировок в строго определённом порядке для всех транзакций",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование `SELECT FOR UPDATE NOWAIT`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Увеличение времени удержания блокировок для повышения безопасности",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Переход с табличных блокировок на построчные",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_017_quiz_3",
+    "category": "databases",
+    "question": "Что происходит с транзакциями при возникновении deadlock в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Обе транзакции блокируются навсегда до ручного вмешательства",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Первая начавшаяся транзакция завершается успешно",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вторая начавшаяся транзакция завершается успешно",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Одна из транзакций принудительно прерывается (выбирается \"жертва\")",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_017_quiz_4",
+    "category": "databases",
+    "question": "Какие из перечисленных стратегий помогают предотвратить или минимизировать риск deadlock?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Захват блокировок в едином порядке для всех транзакций",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Минимизация времени удержания блокировок",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использование `SELECT FOR UPDATE NOWAIT`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Частое выполнение полных сканиров таблиц (Seq Scan)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_018_quiz_1",
+    "category": "databases",
+    "question": "Как данные передаются от primary к replica при Streaming Replication в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через регулярные бинарные дампы баз данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через WAL-записи (Write-Ahead Log) в реальном времени",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Через CSV-экспорт и последующий импорт",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через пользовательские триггеры на изменение таблиц",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_018_quiz_2",
+    "category": "databases",
+    "question": "В чём ключевое отличие асинхронной репликации от синхронной в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Асинхронная гарантирует полное отсутствие потерь данных при сбое",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Синхронная работает значительно быстрее асинхронной",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Асинхронная не ждёт подтверждения записи от replica",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Синхронная использует WAL, а асинхронная — нет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_018_quiz_3",
+    "category": "databases",
+    "question": "Для каких задач НЕ рекомендуется использовать реплику (slave) в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Масштабирование нагрузки на чтение (Read Scaling)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Создание резервных копий без нагрузки на primary",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обеспечение высокой доступности (High Availability)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Исполнение операций записи (INSERT/UPDATE/DELETE)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_018_quiz_4",
+    "category": "databases",
+    "question": "Какие из перечисленных проблем или особенностей связаны с использованием репликации в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Replication Lag (задержка репликации)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Потенциальная потеря данных при сбое primary в асинхронном режиме",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Увеличение скорости записи на primary сервер",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Невозможность чтения устаревших данных с replica",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_019_quiz_1",
+    "category": "databases",
+    "question": "В чём заключается основная суть шардирования по сравнению с вертикальным масштабированием?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавление дополнительных CPU и RAM к существующему серверу БД",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Горизонтальное разбиение данных на независимые серверы (shards)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Создание нескольких реплик для чтения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Увеличение размера одной таблицы за счёт партиционирования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_019_quiz_2",
+    "category": "databases",
+    "question": "Какой основной недостаток характерен для стратегии Range sharding?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность выполнения точечных запросов по ключу",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Высокая нагрузка на lookup-таблицу",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Проблема «горячих точек» (hotspot) из-за неравномерного распределения данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Невозможность поддержки транзакций",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_019_quiz_3",
+    "category": "databases",
+    "question": "Какая стратегия шардирования делает неэффективными или невозможными range-запросы (например, `WHERE id BETWEEN ...`)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Directory sharding",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Range sharding",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Hash sharding",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Consistent hashing",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_019_quiz_4",
+    "category": "databases",
+    "question": "Какое фундаментальное ограничение накладывают архитектуры шардирования на работу с данными?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запрет на использование индексов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Необходимость использования только NoSQL",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Полная блокировка записи при любом чтении",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Невозможность выполнения JOIN и распределённых транзакций между шардами",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_020_quiz_1",
+    "category": "databases",
+    "question": "Почему использование `OFFSET` приводит к падению производительности на больших наборах данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "База данных сканирует и отбрасывает все строки до указанной позиции",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`OFFSET` всегда вызывает full table scan даже при наличии индексов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Возникает deadlocks между процессами чтения и записи",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Данные дублируются в оперативной памяти приложения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_020_quiz_2",
+    "category": "databases",
+    "question": "Какое влияние оказывают вставки новых записей на стабильность результатов при использовании `OFFSET` пагинации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Записи автоматически удаляются из предыдущих страниц",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возможны пропуски или дублирование записей при переходе между страницами",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Индекс полностью перестраивается, что блокирует чтение",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Смещение смещается в обратную сторону",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_020_quiz_3",
+    "category": "databases",
+    "question": "Как правильно реализовать cursor-based пагинацию в SQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`SELECT * FROM posts LIMIT 10 OFFSET last_id`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`SELECT * FROM posts WHERE id = :last_id ORDER BY id LIMIT 10`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`SELECT * FROM posts WHERE id > :last_id ORDER BY id LIMIT 10`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`SELECT * FROM posts FETCH NEXT 10 ROWS ONLY`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_020_quiz_4",
+    "category": "databases",
+    "question": "Какой главный компромисс (trade-off) cursor-based пагинации по сравнению с offset-based?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она требует больше оперативной памяти на сервере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Она не поддерживает сортировку по нескольким полям",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Невозможность перехода к произвольной странице, только последовательная навигация",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Снижение скорости выполнения первого запроса",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_020_quiz_5",
+    "category": "databases",
+    "question": "В каком случае целесообразно использовать compound cursor (составной курсор)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При пагинации по единственному уникальному полю",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При сортировке по нескольким полям (например, `created_at`, `id`)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Когда необходимо реализовать случайный доступ к данным",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для замены `OFFSET` в случаях с высокой нагрузкой на запись",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_021_quiz_1",
+    "category": "databases",
+    "question": "Как в PostgreSQL корректно реализовать UPSERT с обновлением существующей записи по уникальному полю `id`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "INSERT INTO users(id, name) VALUES(1, 'A') ON DUPLICATE KEY UPDATE name='A';",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "INSERT INTO users(id, name) VALUES(1, 'A') ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name;",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "INSERT INTO users(id, name) VALUES(1, 'A') IF NOT EXISTS UPDATE name='A';",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "MERGE INTO users USING VALUES(1, 'A') ON (users.id = 1) WHEN MATCHED THEN UPDATE SET name='A';",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_021_quiz_2",
+    "category": "databases",
+    "question": "Какое поведение будет у запроса `INSERT INTO users(id, name) VALUES(1, 'Alice') ON CONFLICT (id) DO NOTHING;` при повторном выполнении с теми же данными?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызовет ошибку нарушения уникального ограничения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Обновит существующую запись новыми данными",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Игнорирует конфликт и не изменит данные в таблице (идемпотентность)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Удалит существующую запись и вставит новую",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_021_quiz_3",
+    "category": "databases",
+    "question": "Что представляет собой псевдо-таблица `EXCLUDED` в контексте `ON CONFLICT DO UPDATE`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Таблица с историей изменений строк",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Системная таблица для логирования конфликтов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Таблица с заблокированными строками",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Виртуальная таблица, содержащая значения, которые пытались вставить",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_021_quiz_4",
+    "category": "databases",
+    "question": "Какой аналог `ON CONFLICT ... DO UPDATE` используется в MySQL для реализации UPSERT?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "INSERT ... ON DUPLICATE KEY UPDATE",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "INSERT ... IF EXISTS UPDATE",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "REPLACE INTO ...",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "MERGE ... ON CONFLICT",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_022_quiz_1",
+    "category": "databases",
+    "question": "В чем ключевое отличие обычного `VIEW` от `MATERIALIZED VIEW` в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`MATERIALIZED VIEW` хранит результат запроса физически на диске, а `VIEW` вычисляется при каждом обращении",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`VIEW` поддерживает индексы, а `MATERIALIZED VIEW` нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`VIEW` быстрее читается, а `MATERIALIZED VIEW` требует постоянного обновления через `REFRESH`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`MATERIALIZED VIEW` автоматически синхронизируется с исходными таблицами в реальном времени",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_022_quiz_2",
+    "category": "databases",
+    "question": "Как обновить `MATERIALIZED VIEW` в PostgreSQL без блокировки чтения другими сессиями?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "REFRESH MATERIALIZED VIEW my_view;",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "REFRESH MATERIALIZED VIEW CONCURRENTLY my_view;",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "UPDATE MATERIALIZED VIEW my_view SET data = ...;",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ALTER MATERIALIZED VIEW my_view REBUILD;",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_022_quiz_3",
+    "category": "databases",
+    "question": "Какой основной компромисс (trade-off) при использовании `MATERIALIZED VIEW`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Увеличение нагрузки на CPU при записи в исходные таблицы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полная потеря индексов на материализованных представлениях",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Невозможность создания триггеров на исходных таблицах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Быстрое чтение за счет устаревших данных до момента следующего `REFRESH`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_022_quiz_4",
+    "category": "databases",
+    "question": "Можно ли создавать индексы на `MATERIALIZED VIEW` в PostgreSQL и зачем это нужно?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Нет, индексы на материализованных представлениях запрещены",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Да, индексы ускоряют последующие запросы к материализованным данным",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Только если включена опция `CONCURRENTLY`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только для текстовых полей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_023_quiz_1",
+    "category": "databases",
+    "question": "Как PostgreSQL хранит данные в колонке типа JSONB по сравнению с JSON?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "JSONB хранит данные как текст, а JSON — в бинарном формате",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "JSONB хранит данные в бинарном формате, что ускоряет обработку, но не сохраняет порядок ключей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "JSONB автоматически преобразует все ключи в строки, а JSON оставляет их как есть",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "JSONB поддерживает дублирующиеся ключи, а JSON удаляет их",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_023_quiz_2",
+    "category": "databases",
+    "question": "Какой оператор извлекает значение из JSONB как текстовую строку?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "@>",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "->",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "->>",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "?",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_023_quiz_3",
+    "category": "databases",
+    "question": "Какие операторы поддерживаются GIN-индексом для JSONB?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "@>",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "->",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "->>",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "?",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_023_quiz_4",
+    "category": "databases",
+    "question": "Как JSONB обрабатывает дублирующиеся ключи и порядок их перечисления?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сохраняет порядок ключей, но удаляет дубликаты",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Удаляет дубликаты (оставляет последний), порядок ключей не гарантируется",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сохраняет все дубликаты и исходный порядок",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вызывает ошибку при наличии дублирующихся ключей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_023_quiz_5",
+    "category": "databases",
+    "question": "В каком сценарии предпочтительнее использовать JSONB в PostgreSQL вместо отдельной MongoDB?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда требуется сложная аналитика на неструктурированных данных без реляционной части",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда критична максимальная скорость записи в высоконагруженном кластере",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда необходимо использовать только документные запросы без JOIN",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда данные преимущественно реляционные, но нужна небольшая нереляционная часть",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_024_quiz_1",
+    "category": "databases",
+    "question": "Как правильно выбрать только \"неудалённые\" записи при использовании soft delete через deleted_at?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "WHERE deleted_at = 0",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "WHERE deleted_at IS NULL",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "WHERE deleted_at = FALSE",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "WHERE deleted_at != NOW()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_024_quiz_2",
+    "category": "databases",
+    "question": "Как обеспечить уникальность email только для активных пользователей при soft delete?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Создать обычный UNIQUE индекс на колонку email",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать GIN-индекс с оператором @>",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать partial unique индекс: CREATE UNIQUE INDEX ON users(email) WHERE deleted_at IS NULL",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Добавить триггер, который удаляет дубликаты перед вставкой",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_024_quiz_3",
+    "category": "databases",
+    "question": "Как Sequelize реализует soft delete \"из коробки\"?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через опцию paranoid: true в настройках модели",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Через middleware prisma-soft-delete",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически при удалении через DELETE FROM",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через отдельную таблицу deleted_records",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_024_quiz_4",
+    "category": "databases",
+    "question": "Какой основной недостаток soft delete влияет на производительность и размер БД со временем?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность восстановления удалённых записей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Увеличение размера таблиц и необходимость периодической архивации или hard delete",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Полная потеря FK-целостности",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Невозможность использования индексов на помеченные записи",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_024_quiz_5",
+    "category": "databases",
+    "question": "Как технически реализовать восстановление записи при soft delete?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выполнить DELETE FROM table WHERE id = ?",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Выполнить TRUNCATE table WHERE id = ?",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Выполнить INSERT INTO table SELECT * FROM deleted_table WHERE id = ?",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выполнить UPDATE table SET deleted_at = NULL WHERE id = ?",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_025_quiz_1",
+    "category": "databases",
+    "question": "В каком сценарии хранения метаданных файловой системы вы отдадите предпочтение PostgreSQL перед MongoDB?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда требуется высокая скорость записи неструктурированных данных без жёсткой схемы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда важны транзакции ACID, сложные запросы с джойнами и целостность данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Когда нужно хранить бинарное содержимое файлов напрямую в базе",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда требуется кэширование сессий в оперативной памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_025_quiz_2",
+    "category": "databases",
+    "question": "Какую роль в архитектуре хранения файловой системы лучше всего выполняет Redis?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Персистентное хранение метаданных файлов с поддержкой сложных запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хранение бинарных объектов файлов вместо Object Storage",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Полнотекстовый поиск по содержимому файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Кэширование, хранение сессий и аналитика в реальном времени",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_025_quiz_3",
+    "category": "databases",
+    "question": "Какие из утверждений о PostgreSQL и MongoDB верны при проектировании системы хранения метаданных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "PostgreSQL обеспечивает строгую целостность данных и поддержку транзакций ACID",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "MongoDB автоматически поддерживает сложные джойны на уровне ядра базы данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В PostgreSQL мощный SQL дополняется сильной поддержкой формата JSONB",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "В MongoDB обработка связей часто требует ручного управления (вложение или ссылки ID)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_026_quiz_1",
+    "category": "databases",
+    "question": "Какой подход к хранению рекурсивной иерархии папок и файлов является стандартным для реляционных БД?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Adjacency List с колонкой parent_id и рекурсивными CTE",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Flat table с колонкой hierarchy_level",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Хранение всей структуры в одном JSONB-поле",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование только расширения ltree без реляционных таблиц",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_026_quiz_2",
+    "category": "databases",
+    "question": "Как правильно реализовать функцию «Избранное», которая индивидуально для каждого пользователя?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавить булево поле is_favorite в основную таблицу элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хранить ID избранных элементов в массиве профиля пользователя",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Создать отдельную таблицу user_favorites с полями user_id и item_id",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использовать Redis Hash для хранения избранных элементов каждого пользователя",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_026_quiz_3",
+    "category": "databases",
+    "question": "В чем заключается основное преимущество расширения ltree в PostgreSQL для хранения иерархий?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оно полностью заменяет необходимость в реляционных таблицах",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Позволяет быстро запрашивать предков и потомков нативными операторами без рекурсивных CTE",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически шифрует пути к файлам для повышения безопасности",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ускоряет запись новых узлов за счет материализации путей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_026_quiz_4",
+    "category": "databases",
+    "question": "Какой главный недостаток подхода Materialized Path (материализованный путь) при хранении иерархий?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность хранения глубоких вложенностей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Медленная работа при чтении структуры дерева",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Требует использования MongoDB вместо PostgreSQL",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Дороговизна обновлений: изменение пути родителя требует обновления путей всех потомков",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_026_quiz_5",
+    "category": "databases",
+    "question": "Как выглядит типичный путь в расширении ltree PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Top.Child.Grandchild",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "/root/folder1/folder2",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "[\"Top\", \"Child\", \"Grandchild\"]",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "parent_id -> child_id -> grandchild_id",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_027_quiz_1",
+    "category": "databases",
+    "question": "В методе reduce для агрегации сумм по customerID какая конструкция корректно обрабатывает случай, когда ID встречается в массиве впервые?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "acc[item.customerID] += item.amount;",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "acc[item.customerID] = (acc[item.customerID] || 0) + item.amount;",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "acc[item.customerID] ??= item.amount;",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "acc[item.customerID] = item.amount;",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_027_quiz_2",
+    "category": "databases",
+    "question": "При сортировке агрегированных данных по убыванию суммы (b.sum - a.sum) что произойдет, если перепутать порядок аргументов на a.sum - b.sum?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Данные отсортируются по возрастанию",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Данные останутся в исходном порядке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вызовется ошибка TypeError",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сортировка проигнорируется",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_027_quiz_3",
+    "category": "databases",
+    "question": "Какой метод массива используется в примере для обрезки результата до первых N элементов после сортировки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": ".take(N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": ".splice(0, N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": ".slice(0, N)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": ".limit(N)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_028_quiz_1",
+    "category": "databases",
+    "question": "Какой механизм позволяет добавлять новые типы форм на бэкенде без необходимости деплоить обновления на фронтенде?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Жесткая привязка UI-компонентов к конкретным JSON-структурам",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование JSON Schema или кастомного DSL для описания структуры формы",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отказ от валидации на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование единого универсального компонента без маппинга типов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_028_quiz_2",
+    "category": "databases",
+    "question": "Какую роль выполняет Form Engine/Renderer в описанной архитектуре?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отправляет запросы к API напрямую",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Парсит метаданные формы и маппит типы полей на UI-компоненты",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Генерирует SQL-запросы для сохранения данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Хранит историю версий форм",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_028_quiz_3",
+    "category": "databases",
+    "question": "Где рекомендуется хранить состояние заполненной динамической формы для обеспечения масштабируемости?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только в локальных переменных функции рендера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В глобальном объекте window",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Локально или в централизованном стейт-менеджере",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "В cookies браузера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_028_quiz_4",
+    "category": "databases",
+    "question": "Какие из перечисленных компонентов являются обязательными элементами архитектуры для генерации форм на основе метаданных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "JSON Schema / DSL для описания структуры",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Универсальный Form Engine/Renderer",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Жестко заданные CSS-классы для каждого поля",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отказ от валидации на клиенте",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "db_029_quiz_1",
+    "category": "databases",
+    "question": "Какова временная и пространственная сложность оптимизированного решения задачи Two Sum с использованием Hash Map?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(N^2) времени, O(N) пространства",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(N log N) времени, O(1) пространства",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(N) времени, O(N) пространства",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(N) времени, O(1) пространства",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_029_quiz_2",
+    "category": "databases",
+    "question": "Почему в JavaScript для решения задачи Two Sum предпочтительнее использовать `Map`, а не обычный объект `{}`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ключи в `Map` сохраняют порядок вставки и не преобразуются в строки автоматически",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`Map` работает быстрее на всех версиях JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Объект `{}` не поддерживает числовые ключи в современных движках",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`Map` автоматически удаляет дубликаты ключей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_029_quiz_3",
+    "category": "databases",
+    "question": "Как алгоритм с Hash Map обрабатывает случай, когда в массиве есть дублирующиеся числа, и одна из пар уже найдена?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он продолжает поиск и возвращает все возможные пары",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он возвращает первую найденную пару и завершает работу",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он выбрасывает ошибку `RangeError`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он перезаписывает значение в Map для текущего числа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_029_quiz_4",
+    "category": "databases",
+    "question": "Если исходный массив уже отсортирован по возрастанию, какой подход позволит решить задачу Two Sum с пространственной сложностью O(1)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Бинарный поиск",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Жадный алгоритм",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Хеш-таблица",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Двух указателей (Two Pointers)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "db_029_quiz_5",
+    "category": "databases",
+    "question": "В коде `if (map.has(complement))` проверяется наличие дополнения. Что означает этот шаг с точки зрения оптимизации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Это заменяет необходимость вложенного цикла за O(1)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Это позволяет избежать сортировки массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Это гарантирует, что мы найдем пару с наименьшими индексами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Это предотвращает бесконечную рекурсию",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

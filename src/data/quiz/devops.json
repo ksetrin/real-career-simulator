@@ -1,0 +1,1934 @@
+[
+  {
+    "id": "ops_001_quiz_1",
+    "category": "devops",
+    "question": "Какое ключевое архитектурное отличие Docker-контейнеров от традиционных виртуальных машин?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Контейнеры используют собственное ядро ОС, а VM разделяют ядро хоста",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Контейнеры разделяют ядро хоста, а VM используют полную виртуализацию с отдельным ядром",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "VM работают быстрее контейнеров из-за аппаратной виртуализации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Контейнеры требуют установки полной гостевой ОС, а VM — только драйверы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_001_quiz_2",
+    "category": "devops",
+    "question": "Что представляет собой Docker-образ (Image) в контексте жизненного цикла контейнера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запущенный процесс с возможностью изменения файловой системы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Временный слой кэша, удаляемый после запуска контейнера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Неизменяемый шаблон, содержащий код, зависимости и настройки для создания контейнера",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Служба оркестрации для управления сетью между контейнерами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_001_quiz_3",
+    "category": "devops",
+    "question": "Как работает кэширование слоёв при изменении кода приложения в Dockerfile?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Docker автоматически удаляет все слои при любом изменении файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Слои пересобираются только если изменился последний слой",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Кэш не инвалидируется, если инструкции с зависимостями размещены выше инструкций с кодом",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Кэширование отключается по умолчанию для безопасности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_001_quiz_4",
+    "category": "devops",
+    "question": "Какая команда используется для создания Docker-образа из текущего контекста?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "docker build -t name .",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "docker create -t name .",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "docker pack -t name .",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "docker compile -t name .",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_001_quiz_5",
+    "category": "devops",
+    "question": "Что такое Registry в экосистеме Docker?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Локальный кэш слоёв на диске",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Драйвер управления контейнерами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Временное хранилище переменных окружения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Хранилище Docker-образов (например, Docker Hub или Gitlab Registry)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_002_quiz_1",
+    "category": "devops",
+    "question": "Какова основная цель использования multi-stage сборки в Dockerfile?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Создание финального образа только с production-артефактами без dev-зависимостей",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Увеличение размера итогового образа для лучшей совместимости",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Разделение сборки на несколько параллельных процессов для ускорения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическая генерация документации к образу",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_002_quiz_2",
+    "category": "devops",
+    "question": "В чём главное практическое различие между инструкциями COPY и ADD в Dockerfile?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ADD всегда быстрее COPY при копировании локальных файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ADD имеет «магическое» поведение с архивами и удалёнными URL, COPY выполняет только прямое копирование",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "COPY поддерживает автоматическую распаковку архивов, а ADD — нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "COPY работает только с абсолютными путями, а ADD — с относительными",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_002_quiz_3",
+    "category": "devops",
+    "question": "Какое утверждение корректно описывает разницу между ENV и ARG в Dockerfile?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ARG доступен в runtime контейнера, а ENV — только на этапе сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они полностью взаимозаменяемы, разница только в синтаксисе",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ENV устанавливает переменные среды, доступные при запуске контейнера, а ARG — только на этапе сборки",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "ARG автоматически сохраняется в метаданных образа, а ENV — нет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_002_quiz_4",
+    "category": "devops",
+    "question": "Какая из перечисленных практик является рекомендуемой для повышения безопасности Docker-контейнера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавление инструкции USER <non-root-user> в Dockerfile",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Запуск процессов от имени root для удобства настройки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование образа node:18 вместо node:18-alpine для полной совместимости",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Хранение секретов в ENV переменных образа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_003_quiz_1",
+    "category": "devops",
+    "question": "В файле docker-compose.yml для сервиса web указано depends_on: [db]. Что это гарантирует при запуске docker-compose up?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сервис db будет полностью готов принимать соединения до старта web",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сервис db запустится раньше web, но не гарантирует его готовность",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сервис web будет ждать завершения работы db перед запуском",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сервисы db и web запустятся одновременно в одной сети",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_003_quiz_2",
+    "category": "devops",
+    "question": "Какой параметр restart в docker-compose.yml следует использовать для production-сервиса, чтобы он автоматически перезапускался при падении, но не перезапускался после ручного останова?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "restart: always",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "restart: unless-stopped",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "restart: on-failure",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "restart: unless-stopped",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_004_quiz_1",
+    "category": "devops",
+    "question": "В чём ключевое отличие Continuous Delivery от Continuous Deployment в контексте доставки кода в production?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Continuous Delivery требует ручного подтверждения перед деплоем в production, а Continuous Deployment делает это автоматически",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Continuous Deployment пропускает интеграционное тестирование для ускорения процесса",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Continuous Delivery работает только с Docker-образами, а Deployment — с бинарниками",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Continuous Deployment не использует CI-пайплайны, в отличие от Delivery",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_004_quiz_2",
+    "category": "devops",
+    "question": "Какова основная цель практики Continuous Integration (CI) в разработке ПО?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматический деплой каждой фичи в production сразу после написания кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Быстрое выявление ошибок интеграции путём автоматической сборки и тестирования при каждом изменении",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Управление версиями Docker-образов и управление реестрами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Быстрое выявление ошибок интеграции путём автоматической сборки и тестирования при каждом изменении",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_005_quiz_1",
+    "category": "devops",
+    "question": "Какова правильная иерархия компонентов в файле workflow GitHub Actions?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "steps → jobs → workflow",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "workflow → jobs → steps",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "jobs → workflow → steps",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "workflow → steps → jobs",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_005_quiz_2",
+    "category": "devops",
+    "question": "Какой ключ в YAML-файле используется для указания триггеров запуска workflow в GitHub Actions?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "triggers:",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "events:",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "run:",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "on:",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_005_quiz_3",
+    "category": "devops",
+    "question": "Как обычно формируется ключ кэширования для node_modules с помощью actions/cache?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "По имени текущей ветки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "По версии Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "По хешу файла package-lock.json",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "По дате последнего коммита",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_005_quiz_4",
+    "category": "devops",
+    "question": "Что делает директива strategy.matrix в конфигурации GitHub Actions?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запускает jobs последовательно",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Тестирует код на нескольких версиях Node.js одновременно",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Кэширует зависимости между разными workflow",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Определяет порядок выполнения steps внутри job",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_005_quiz_5",
+    "category": "devops",
+    "question": "В чём основное отличие upload-artifact от actions/cache?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "upload-artifact шифрует секреты, а actions/cache хранит логи",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "upload-artifact сохраняет build output между jobs, а actions/cache ускоряет установку зависимостей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они полностью идентичны и используются взаимозаменяемо",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "upload-artifact сохраняет файлы между разными workflow, а actions/cache — только внутри одного",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_006_quiz_1",
+    "category": "devops",
+    "question": "Что такое Reverse Proxy в контексте использования Nginx?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Промежуточный сервер, перенаправляющий запросы от клиента к backend-приложениям",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Сервер, который напрямую обрабатывает запросы от базы данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Инструмент для генерации SSL-сертификатов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Система управления версиями кода",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_006_quiz_2",
+    "category": "devops",
+    "question": "Как работает SSL termination в Nginx?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Nginx шифрует HTTP-трафик перед отправкой на backend",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Backend самостоятельно обрабатывает все SSL-сертификаты",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Nginx декриптует HTTPS-трафик, а на backend запросы идут по HTTP",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Nginx полностью отключает шифрование для повышения производительности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_006_quiz_3",
+    "category": "devops",
+    "question": "Какой алгоритм балансировки нагрузки используется в Nginx по умолчанию при настройке upstream?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Least connections",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "IP hash",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Round-robin",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Random",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_006_quiz_4",
+    "category": "devops",
+    "question": "Почему статические файлы (CSS, JS, изображения) обычно выносят на Nginx, а не обслуживает их Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Nginx не поддерживает работу с файловой системой",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Это требование стандарта CORS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Node.js не умеет отдавать файлы по HTTP",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Nginx обрабатывает статические файлы быстрее и эффективнее, разгружая backend",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_007_quiz_1",
+    "category": "devops",
+    "question": "Что общего у контейнеров, запущенных внутри одного Pod в Kubernetes?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они получают разные IP-адреса и независимые сети",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они разделяют единый сетевой стек и общее хранилище",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они масштабируются независимо друг от друга",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они запускаются под разными UID пользователей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_007_quiz_2",
+    "category": "devops",
+    "question": "Какая команда Kubernetes позволяет откатить Deployment до предыдущей стабильной версии?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "kubectl rollout undo deployment/app",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "kubectl rollback deployment/app",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "kubectl revert deployment/app",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "kubectl history deployment/app",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_007_quiz_3",
+    "category": "devops",
+    "question": "Какой тип Service в Kubernetes обеспечивает доступ к приложению по внешнему IP-адресу через балансировщик нагрузки облачного провайдера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ClusterIP",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "NodePort",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ExternalName",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "LoadBalancer",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_007_quiz_4",
+    "category": "devops",
+    "question": "Для чего в Kubernetes используется ресурс Ingress?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Масштабирования подов по метрикам CPU и памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Внутреннего DNS-резолвинга между подами кластера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "HTTP/HTTPS маршрутизации трафика к Service по path или hostname",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Хранения зашифрованных паролей и токенов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_008_quiz_1",
+    "category": "devops",
+    "question": "Как Kubernetes по умолчанию хранит данные внутри объекта Secret?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Шифрует их с помощью AES-256 перед записью в etcd",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Кодирует в base64 без встроенного шифрования",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сжимает с помощью gzip для экономии места",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Хранит в открытом виде без какой-либо кодировки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_008_quiz_2",
+    "category": "devops",
+    "question": "Как правильно передавать секреты в пайплайн CI/CD (например, GitHub Actions или GitLab CI)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Прописать их в Dockerfile в виде аргументов сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавить в .env файл и закоммитить в репозиторий",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать встроенные переменные секретов (Secrets/Variables) платформы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Записать в git history для отслеживания изменений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_008_quiz_3",
+    "category": "devops",
+    "question": "Что такое динамические секреты (dynamic secrets) в HashiCorp Vault?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Временные учётные данные, генерируемые автоматически под конкретный запрос",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Секреты, которые никогда не истекают и хранятся вечно",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Секреты, зашифрованные на стороне клиента перед отправкой",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Синхронизированные с LDAP учётные записи пользователей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_008_quiz_4",
+    "category": "devops",
+    "question": "Зачем в репозитории проекта оставляют файл .env.example?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для хранения реальных production-паролей и токенов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы обойти правила .gitignore и отслеживать изменения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для автоматического деплоя на staging-окружение",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы зафиксировать структуру переменных окружения с placeholder-значениями",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_009_quiz_1",
+    "category": "devops",
+    "question": "Какой формат рекомендуется использовать для логов в production-среде Node.js приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Plain text для быстрой отладки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "JSON для структурированного парсинга",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "XML для совместимости с legacy-системами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CSV для удобного экспорта в таблицы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_009_quiz_2",
+    "category": "devops",
+    "question": "Для чего в логировании используется correlation ID?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для автоматического разделения логов по дням",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для шифрования чувствительных данных в логах",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для отслеживания конкретного запроса через всю систему",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для определения приоритета отправки метрик",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_009_quiz_3",
+    "category": "devops",
+    "question": "Какая из перечисленных библиотек для Node.js упоминается как наиболее быстрая для логирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "pino",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "winston",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "morgan",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "log4js",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_009_quiz_4",
+    "category": "devops",
+    "question": "Что обычно возвращает endpoint `/health` в production-приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полный стектрейс последней ошибки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "JSON-схему текущего API",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Токен авторизации для мониторинговых систем",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Статус доступности сервиса и его зависимостей (БД, Redis)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_010_quiz_1",
+    "category": "devops",
+    "question": "Какая ветка в GitFlow предназначена для интеграции изменений перед релизом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "main",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "develop",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "feature/*",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "hotfix/*",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_010_quiz_2",
+    "category": "devops",
+    "question": "В чём основное преимущество стратегии Trunk-based development?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Жёсткое разделение релизных циклов для больших команд",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическое создание changelog из истории коммитов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Минимизация merge-конфликтов и ускорение CI/CD",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Полная изоляция фич до момента их готовности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_010_quiz_3",
+    "category": "devops",
+    "question": "Для чего используется стандарт Conventional Commits?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для генерации semantic versioning и changelog",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для автоматического деплоя на продакшн",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для шифрования истории коммитов в Git",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для разделения кодовой базы по модулям",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_010_quiz_4",
+    "category": "devops",
+    "question": "Какое утверждение корректно описывает разницу между rebase и merge?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Rebase сохраняет контекст истории, а merge создаёт линейную историю",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оба метода полностью идентичны по результату",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Rebase используется только для hotfix-веток",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Rebase создаёт линейную историю, а merge сохраняет контекст слияния",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_011_quiz_1",
+    "category": "devops",
+    "question": "В чём заключается ключевое различие между инструкцией EXPOSE в Dockerfile и параметром -p (или ports в compose) при запуске контейнера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "EXPOSE автоматически добавляет правила в iptables хоста",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "EXPOSE является лишь документацией и не открывает порт, а -p пробрасывает порт на хост",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "-p работает только для внешних сервисов, а EXPOSE только для внутренней сети",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обе инструкции требуют перезапуска демонов Docker для применения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_011_quiz_2",
+    "category": "devops",
+    "question": "Как по умолчанию контейнеры, описанные в одном файле docker-compose.yml, получают доступ к другим сервисам по имени?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через явное указание IP-адреса в коде приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Docker автоматически создаёт bridge-сеть и настраивает встроенный DNS-резолвер",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сервисы доступны только по имени localhost, если они в одной compose-сети",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для доступа по имени необходимо вручную создать overlay-сеть",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_011_quiz_3",
+    "category": "devops",
+    "question": "Какой тип сети Docker обеспечивает максимальную производительность за счёт отсутствия сетевой изоляции между контейнером и хост-машиной?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "bridge (default)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "overlay",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "host",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "none",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_012_quiz_1",
+    "category": "devops",
+    "question": "В чём заключается главное практическое преимущество именованного volume перед анонимным при управлении данными в Docker?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Именованный volume работает быстрее на диске",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Именованный volume автоматически шифрует данные",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Именованный volume проще отслеживать, удалять и переносить между контейнерами",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Анонимный volume не сохраняется при перезапуске контейнера, а именованный — сохраняется",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_012_quiz_2",
+    "category": "devops",
+    "question": "Почему для разработки веб-приложения с поддержкой hot-reload чаще используют bind mount (./src:/app/src), а не volume?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Bind mount автоматически создаёт резервные копии кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Bind mount монтирует директорию напрямую с хоста, обеспечивая мгновенную синхронизацию файлов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Volume не поддерживает монтирование директорий, только файлы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Bind mount работает только в Windows, а volume — в Linux",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_012_quiz_3",
+    "category": "devops",
+    "question": "Как правильно выполнить резервное копирование данных из именованного volume postgres_data в текущую директорию хоста?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "docker volume backup postgres_data ./backup.tar",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Запустить временный контейнер с примонтированными volume и использовать утилиту tar",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Скопировать файлы напрямую из /var/lib/docker/volumes на рабочей машине",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать команду docker cp postgres_data ./backup.tar",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_013_quiz_1",
+    "category": "devops",
+    "question": "Какой параметр в директиве HEALTHCHECK Docker определяет максимальное время ожидания ответа от контейнера перед тем, как считать проверку неудачной?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "--interval",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "--timeout",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "--retries",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "--start-period",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_013_quiz_2",
+    "category": "devops",
+    "question": "В чём заключается ключевое различие между Liveness и Readiness probes в Kubernetes?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Liveness перезапускает контейнер при сбое, а Readiness управляет включением или исключением pod из Service",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Readiness перезапускает контейнер при сбое, а Liveness управляет балансировкой нагрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оба probe выполняют одинаковую функцию, но с разными таймаутами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Liveness проверяет готовность принимать трафик, а Readiness — жив ли процесс",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_013_quiz_3",
+    "category": "devops",
+    "question": "Какой HTTP-статус и тело ответа должен возвращать /health endpoint, если внешняя зависимость (например, база данных) недоступна?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "200 OK { status: 'ok' }",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "500 Internal Server Error { status: 'crashed' }",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "503 Service Unavailable { status: 'error', db: 'disconnected' }",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "404 Not Found { status: 'missing' }",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_013_quiz_4",
+    "category": "devops",
+    "question": "Для чего предназначен Startup probe в Kubernetes?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для постоянного мониторинга метрик производительности контейнера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для проверки готовности pod к приему трафика сразу после создания",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для автоматического масштабирования реплик при высокой нагрузке",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для отключения Liveness probe на время медленного старта приложения",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_013_quiz_5",
+    "category": "devops",
+    "question": "В конфигурации docker-compose.yml какой параметр healthcheck указывает начальное время, в течение которого контейнеру разрешено запускаться, прежде чем начнут учитываться неудачные проверки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "interval",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "timeout",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "retries",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "start_period",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_014_quiz_1",
+    "category": "devops",
+    "question": "Какое основное преимущество стратегии Blue-Green deployment перед другими подходами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Минимальное потребление ресурсов за счёт разделения нагрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Мгновенный откат путём простого переключения трафика обратно на старое окружение",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое масштабирование реплик при росте нагрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Возможность тестирования новой версии без переключения трафика",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_014_quiz_2",
+    "category": "devops",
+    "question": "Какие из перечисленных механизмов или подходов могут быть использованы для реализации Canary deployment?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Настройка весов upstream в Nginx",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использование Kubernetes Deployment с разным количеством реплик",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Полное переключение трафика между двумя идентичными окружениями",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Применение Rolling update стратегии по умолчанию",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "ops_014_quiz_3",
+    "category": "devops",
+    "question": "Какой главный недостаток стратегии Blue-Green deployment?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сложность настройки балансировщика нагрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие возможности отката к предыдущей версии",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Необходимость поддержки двух идентичных окружений, что удваивает затраты на ресурсы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Высокая вероятность downtime при переключении трафика",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_014_quiz_4",
+    "category": "devops",
+    "question": "Какая стратегия деплоя используется в Kubernetes по умолчанию, если явно не указана другая?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Blue-Green",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Canary",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Recreate",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Rolling update",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_014_quiz_5",
+    "category": "devops",
+    "question": "Как feature flags могут быть использованы в контексте Canary deployment?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для управления доступом к новым функциям на уровне приложения без изменения инфраструктуры",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для полного отключения новой версии приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для автоматического масштабирования базы данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для шифрования трафика между микросервисами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_015_quiz_1",
+    "category": "devops",
+    "question": "Как обновить конфигурацию в Pod, используя ConfigMap, без перезапуска контейнера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Изменить переменную окружения и выполнить kubectl rollout restart",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Монтировать ConfigMap как volume, Kubernetes автоматически обновит файл",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Перезаписать Docker-образ и обновить Deployment",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать kubectl exec для изменения файлов внутри контейнера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_015_quiz_2",
+    "category": "devops",
+    "question": "Как Kubernetes по умолчанию хранит данные в объекте Secret?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "AES-256 шифрование на стороне etcd",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Base64 кодирование, но не шифрование",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хранит в открытом виде в etcd",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Шифрует только при передаче по TLS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_015_quiz_3",
+    "category": "devops",
+    "question": "Какая из перечисленных практик считается лучшей для безопасного хранения секретов в Git-репозитории?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хардкодить пароли в Dockerfile",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать plain-text Secret манифесты",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Применять SealedSecrets или External Secrets Operator",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Коммитить .env файл в корень проекта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_015_quiz_4",
+    "category": "devops",
+    "question": "Какие из перечисленных способов корректно используют данные из ConfigMap в Pod?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Монтирование в виде файлов через volumes",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Передача в виде переменных окружения через envFrom",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое шифрование на лету",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Прямой доступ к etcd из контейнера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "ops_016_quiz_1",
+    "category": "devops",
+    "question": "Что из перечисленного является юридическим соглашением с клиентом о последствиях нарушения целевых показателей качества?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SLI",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "SLO",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "SLA",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Error Budget",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_016_quiz_2",
+    "category": "devops",
+    "question": "Если SLO доступности сервиса установлен на 99.9% за месяц, каков примерный объём Error Budget (допустимого времени простоя)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "~4.3 минуты",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "~43.8 минуты",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "~4.3 часа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "~43.8 часа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_016_quiz_3",
+    "category": "devops",
+    "question": "Что обычно происходит с процессом разработки при полном исчерпании Error Budget?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Увеличивается частота деплоев для быстрой фиксации багов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Замораживаются новые фичи, фокус смещается на reliability",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически увеличивается SLO до 100%",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Секреты шифруются более строгими алгоритмами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_016_quiz_4",
+    "category": "devops",
+    "question": "Что такое SLI (Service Level Indicator)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Целевое значение метрики качества",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Юридический договор с клиентом",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Измеримая метрика, отражающая качество сервиса",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Бюджет допустимых ошибок",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_016_quiz_5",
+    "category": "devops",
+    "question": "Какие из перечисленных утверждений корректно описывают роль Error Budget в методологии Google SRE?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Снимает напряжение между разработчиками (хотят деплоить) и ops (хотят стабильности)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Рассчитывается как 100% минус SLO",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Обязывает полностью остановить все релизы навсегда при исчерпании",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Позволяет балансировать скорость доставки фич и надёжность сервиса",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "ops_017_quiz_1",
+    "category": "devops",
+    "question": "Какое свойство CI/CD-пайплайна критически важно для предотвращения попадания нестабильного кода в прод?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отключение кэширования зависимостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование только ручного код-ревью",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Блокировка сборки при падении линтинга или тестов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Автоматический деплой на каждый коммит",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_017_quiz_2",
+    "category": "devops",
+    "question": "Какие из перечисленных техник используются для уменьшения размера бандла фронтенд-приложения в CI/CD?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hot Module Replacement (HMR)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Tree-shaking",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Code splitting",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Lazy loading",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "ops_017_quiz_3",
+    "category": "devops",
+    "question": "На какие типы инфраструктуры обычно настраивается деплой статического фронтенд-приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Статические хостинги и CDN (S3, Vercel, Netlify, Nginx)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Только облачные базы данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Исключительно Docker-контейнеры с Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только локальные сервера разработчиков",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_018_quiz_1",
+    "category": "devops",
+    "question": "Как часто рекомендуется выгружать фичи в staging-среду при использовании чистого Scrum с CI/CD?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только после завершения всех спринтов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Раз в квартал",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только по запросу продакт-менеджера",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На каждый спринт (обычно раз в 2 недели)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_018_quiz_2",
+    "category": "devops",
+    "question": "Какие практики являются ключевыми для обеспечения стабильности релизов фронтенда в CI/CD?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ручное тестирование в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Код-ревью и автотесты",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отключение линтинга для ускорения сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Деплой напрямую в прод без staging",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "ops_018_quiz_3",
+    "category": "devops",
+    "question": "Какой подход к релизам в продакшн описывается в контексте стабильного CI/CD для фронтенда?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ручной деплой только по пятницам",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полное отсутствие автоматизации для контроля качества",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Непрерывный или регулярный деплой по итогам спринта при стабильном коде",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Деплой только после получения одобрения от всех отделов компании",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

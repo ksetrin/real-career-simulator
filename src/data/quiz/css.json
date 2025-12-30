@@ -1,503 +1,3919 @@
 [
   {
-    "id": "css_q001",
+    "id": "css_001_quiz_1",
     "category": "css",
-    "question": "box-sizing: border-box означает что width включает:",
+    "question": "Как вычисляется итоговая ширина элемента при `box-sizing: content-box`?",
     "options": [
       {
         "id": "o1",
-        "text": "Только content",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "content + padding + border",
+        "text": "width + padding*2 + border*2",
         "isCorrect": true
       },
       {
+        "id": "o2",
+        "text": "width + margin*2",
+        "isCorrect": false
+      },
+      {
         "id": "o3",
-        "text": "content + padding + border + margin",
+        "text": "width + padding + border",
         "isCorrect": false
       },
       {
         "id": "o4",
-        "text": "Только padding",
+        "text": "width - padding*2 - border*2",
         "isCorrect": false
       }
     ],
     "multiSelect": false
   },
   {
-    "id": "css_q002",
+    "id": "css_001_quiz_2",
     "category": "css",
-    "question": "z-index работает только на элементах с:",
+    "question": "Что делает свойство `box-sizing: border-box`?",
     "options": [
       {
         "id": "o1",
-        "text": "display: flex",
+        "text": "Игнорирует padding и border при рендеринге",
         "isCorrect": false
       },
       {
         "id": "o2",
-        "text": "position != static (или flex/grid дочерних)",
+        "text": "Включает padding и border в указанную ширину/высоту",
         "isCorrect": true
       },
       {
         "id": "o3",
-        "text": "overflow: hidden",
+        "text": "Применяет padding только к контенту",
         "isCorrect": false
       },
       {
         "id": "o4",
-        "text": "display: block",
+        "text": "Устанавливает margin по умолчанию",
         "isCorrect": false
       }
     ],
     "multiSelect": false
   },
   {
-    "id": "css_q003",
+    "id": "css_001_quiz_3",
     "category": "css",
-    "question": "Что создаёт новый stacking context? (выберите все верные)",
+    "question": "Какие свойства входят в стандартную блочную модель CSS?",
     "options": [
       {
         "id": "o1",
-        "text": "position + z-index != auto",
+        "text": "content, padding, border, margin",
         "isCorrect": true
       },
       {
         "id": "o2",
-        "text": "opacity < 1",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "transform != none",
-        "isCorrect": true
-      },
-      {
-        "id": "o4",
-        "text": "display: block",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": true
-  },
-  {
-    "id": "css_q004",
-    "category": "css",
-    "question": "position: sticky — как работает элемент?",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Всегда фиксирован во viewport как fixed",
+        "text": "content, padding, outline, shadow",
         "isCorrect": false
       },
       {
-        "id": "o2",
-        "text": "Фиксируется при прокрутке пока не выйдет за пределы родительского контейнера",
-        "isCorrect": true
-      },
-      {
         "id": "o3",
-        "text": "Выпадает из потока документа полностью",
+        "text": "width, height, padding, border",
         "isCorrect": false
       },
       {
         "id": "o4",
-        "text": "Работает только в flex-контейнере",
+        "text": "content, spacing, frame, gap",
         "isCorrect": false
       }
     ],
     "multiSelect": false
   },
   {
-    "id": "css_q005",
+    "id": "css_001_quiz_4",
     "category": "css",
-    "question": "CSS specificity в порядке убывания приоритета:",
+    "question": "Какую практику рекомендуется использовать для глобального сброса `box-sizing`?",
     "options": [
       {
         "id": "o1",
-        "text": "Элементы > классы > ID > inline",
+        "text": "* { box-sizing: content-box; }",
         "isCorrect": false
       },
       {
         "id": "o2",
-        "text": "inline > ID > классы/атрибуты/псевдоклассы > элементы",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "ID > inline > классы > элементы",
+        "text": "html, body { box-sizing: border-box; }",
         "isCorrect": false
       },
       {
+        "id": "o3",
+        "text": "*, *::before, *::after { box-sizing: border-box; }",
+        "isCorrect": true
+      },
+      {
         "id": "o4",
-        "text": "Только порядок объявления в файле важен",
+        "text": "div, span { box-sizing: border-box; }",
         "isCorrect": false
       }
     ],
     "multiSelect": false
   },
   {
-    "id": "css_q006",
+    "id": "css_002_quiz_1",
     "category": "css",
-    "question": "Чем CSS Grid принципиально отличается от Flexbox?",
+    "question": "Какое свойство игнорируется для элемента с `display: inline`?",
     "options": [
       {
         "id": "o1",
-        "text": "Grid быстрее рендерится",
+        "text": "color",
         "isCorrect": false
       },
       {
         "id": "o2",
-        "text": "Grid — двумерная система (строки И столбцы), Flexbox — одномерная",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Flexbox поддерживают меньше браузеров",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Grid не поддерживает gap",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q007",
-    "category": "css",
-    "question": "Какие операции вызывают reflow (layout)? (выберите все)",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Изменение width или height",
-        "isCorrect": true
-      },
-      {
-        "id": "o2",
-        "text": "Изменение margin или padding",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Изменение opacity",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Изменение color или background-color",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": true
-  },
-  {
-    "id": "css_q008",
-    "category": "css",
-    "question": "Чем display: none отличается от visibility: hidden?",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Разницы нет, оба скрывают элемент",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "display: none удаляет из потока (не занимает место), visibility: hidden скрывает но место сохраняет",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "visibility: hidden работает только в Chrome",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "display: none применимо только к блочным элементам",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q009",
-    "category": "css",
-    "question": "Что делает CSS функция clamp(min, ideal, max)?",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Ограничивает значение в диапазоне [min, max]",
-        "isCorrect": true
-      },
-      {
-        "id": "o2",
-        "text": "Выбирает минимальное из трёх значений",
-        "isCorrect": false
-      },
-      {
-        "id": "o3",
-        "text": "Обрезает контент блока",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Зажимает позицию sticky элемента",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q010",
-    "category": "css",
-    "question": "CSS Custom Properties (переменные) наследуются по DOM?",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Нет, только в рамках одного компонента",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "Да, дочерние элементы наследуют переменные родителя",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Только если объявлены в :root",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Только в Shadow DOM",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q011",
-    "category": "css",
-    "question": "Что такое Container Queries (@container)?",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Стили зависящие от ширины viewport",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "Стили зависящие от размера контейнера элемента, а не viewport",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Запросы к CSS Custom Properties",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Условный рендер CSS блоков",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q012",
-    "category": "css",
-    "question": "isolation: isolate создаёт:",
-    "options": [
-      {
-        "id": "o1",
-        "text": "CSS изоляцию стилей как в Shadow DOM",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "Новый stacking context без побочных эффектов (opacity/transform)",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Изолированный CSS модуль",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Блок с изолированными z-index переменными",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q013",
-    "category": "css",
-    "question": "CSS @layer позволяет:",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Создавать CSS анимации по слоям",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "Управлять порядком каскада независимо от специфичности",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Группировать CSS переменные",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Подключать CSS файлы ленивым способом",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q014",
-    "category": "css",
-    "question": "Единица fr в CSS Grid означает:",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Фиксированный размер в пикселях",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "Долю доступного свободного пространства в grid-контейнере",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Размер шрифта относительно родителя",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Fractional: дробь от 100%",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q015",
-    "category": "css",
-    "question": "Чем align-items отличается от align-content в Flexbox?",
-    "options": [
-      {
-        "id": "o1",
-        "text": "align-items выравнивает строки при flex-wrap, align-content — элементы внутри строки",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "align-items выравнивает элементы внутри строки; align-content — строки при flex-wrap",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Они делают одно и то же",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "align-content работает только с Grid",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q016",
-    "category": "css",
-    "question": "Что делает CSS свойство will-change?",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Декларирует что свойство никогда не изменится",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "Подсказывает браузеру заранее создать compositor layer для плавных анимаций",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Предотвращает изменение свойства через JavaScript",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Указывает что стили применятся только после изменения DOM",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q017",
-    "category": "css",
-    "question": "Методология BEM: что означает элемент (E)?",
-    "options": [
-      {
-        "id": "o1",
-        "text": "Самостоятельный независимый компонент",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "Часть блока (через __), не используется вне своего блока",
-        "isCorrect": true
-      },
-      {
-        "id": "o3",
-        "text": "Модификатор состояния блока",
-        "isCorrect": false
-      },
-      {
-        "id": "o4",
-        "text": "Обёртка вокруг блока",
-        "isCorrect": false
-      }
-    ],
-    "multiSelect": false
-  },
-  {
-    "id": "css_q018",
-    "category": "css",
-    "question": "Какие CSS свойства НЕ вызывают reflow при анимации?",
-    "options": [
-      {
-        "id": "o1",
         "text": "width и height",
-        "isCorrect": false
-      },
-      {
-        "id": "o2",
-        "text": "transform и opacity",
         "isCorrect": true
       },
       {
         "id": "o3",
-        "text": "margin и padding",
+        "text": "margin-left",
         "isCorrect": false
       },
       {
         "id": "o4",
-        "text": "top и left",
+        "text": "font-size",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_002_quiz_2",
+    "category": "css",
+    "question": "В чём ключевое отличие `inline-block` от `inline`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "inline-block переносится на новую строку",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "inline-block поддерживает width и height",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "inline-block не участвует в потоке документа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "inline-block игнорирует padding",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_002_quiz_3",
+    "category": "css",
+    "question": "Какие из перечисленных элементов по умолчанию имеют `display: block`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "div",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "span",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "p",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "a",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_002_quiz_4",
+    "category": "css",
+    "question": "Как ведёт себя вертикальный margin у inline-элемента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Применяется полностью",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Игнорируется браузером",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Применяется только к левому краю",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Удваивается",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_002_quiz_5",
+    "category": "css",
+    "question": "Какой современный подход рекомендуется использовать вместо inline-block для горизонтального выравнивания элементов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "float",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "flex или grid",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "position: absolute",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "table-layout",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_003_quiz_1",
+    "category": "css",
+    "question": "К какому элементу привязывается позиционирование `position: absolute` по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "К ближайшему предку с `position: static`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "К ближайшему предку с `position`, отличным от `static`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "К `viewport`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "К ближайшему предку с `display: flex`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_003_quiz_2",
+    "category": "css",
+    "question": "Какое значение свойства `position` полностью игнорирует свойства `top`, `left` и `z-index`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`relative`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`absolute`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`static`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`fixed`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_003_quiz_3",
+    "category": "css",
+    "question": "Какие из перечисленных значений свойства `position` оставляют элемент в нормальном потоке документа? (Выберите все подходящие)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`static`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`relative`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`absolute`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`sticky`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_004_quiz_1",
+    "category": "css",
+    "question": "Какова специфичность псевдокласса `:where()` в CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "10 (как у классов и псевдоклассов)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "1 (как у элементов и псевдоэлементов)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "100 (как у ID-селекторов)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "0 (нулевая специфичность)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_004_quiz_2",
+    "category": "css",
+    "question": "Как псевдокласс `:not()` влияет на вес специфичности селектора?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Не добавляет специфичности, но аргумент внутри него учитывается",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Добавляет 10 к весу, так как является псевдоклассом",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Умножает вес аргумента на 2",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Полностью обнуляет специфичность всего селектора",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_004_quiz_3",
+    "category": "css",
+    "question": "Какой вес специфичности (a, b, c) у селектора `div.container #main:hover`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "(0, 2, 2)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "(0, 1, 1)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "(0, 1, 2)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "(0, 2, 1)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_004_quiz_4",
+    "category": "css",
+    "question": "Какое утверждение о `!important` верно?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Всегда переопределяет все стили, независимо от специфичности",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Работает только с inline-стилями",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Игнорируется браузером в каскадных таблицах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Переопределяет стили с меньшей специфичностью, но может быть перебит другим `!important` с большей специфичностью",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_005_quiz_1",
+    "category": "css",
+    "question": "Какое свойство Flexbox-контейнера отвечает за выравнивание дочерних элементов вдоль основной оси (main axis)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "align-items",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "justify-content",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "align-content",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "flex-direction",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_005_quiz_2",
+    "category": "css",
+    "question": "Что означает сокращённая запись flex: 1 для дочернего элемента в Flexbox?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "flex-grow: 0, flex-shrink: 1, flex-basis: 100%",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "flex-grow: 1, flex-shrink: 0, flex-basis: auto",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "flex-grow: 1, flex-shrink: 1, flex-basis: 0",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "flex-grow: 0, flex-shrink: 0, flex-basis: 100%",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_005_quiz_3",
+    "category": "css",
+    "question": "Когда свойство align-content начинает влиять на выравнивание элементов в Flexbox-контейнере?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только при переносе элементов на несколько строк (flex-wrap: wrap)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Всегда, независимо от количества строк",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только при flex-wrap: nowrap",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только при использовании flex-direction: column",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_006_quiz_1",
+    "category": "css",
+    "question": "В чём заключается ключевое архитектурное различие между CSS Grid и Flexbox при выборе технологии для вёрстки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Grid предназначен для одномерных макетов, а Flexbox — для двумерных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Grid поддерживает двумерные сетки (строки и столбцы одновременно), а Flexbox — для одномерных (строки или столбцы)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Flexbox поддерживает двумерные сетки, а Grid — только одномерные",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Различий нет, они полностью взаимозаменяемы во всех сценариях",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_006_quiz_2",
+    "category": "css",
+    "question": "Какое поведение характерно для grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) при уменьшении ширины контейнера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавляет пустые треки, если элементов недостаточно",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Фиксирует ширину колонок в 200px независимо от контента",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически создаёт скроллбар для переполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Схлопывает пустые треки, позволяя последнему элементу занять всё доступное пространство",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_006_quiz_3",
+    "category": "css",
+    "question": "Что означает запись grid-column: 1 / 3 для элемента в CSS Grid?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Элемент занимает 2 колонки (от линии 1 до линии 3, не включая 3)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Элемент занимает 3 колонки (от линии 1 до линии 3 включительно)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Элемент занимает 1 колонку, начиная с позиции 1",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Элемент смещается на 3 позиции вправо от начала строки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_007_quiz_1",
+    "category": "css",
+    "question": "Для какого типа элементов свойство z-index начинает корректно работать?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для любого блочного элемента (display: block)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только для элементов с position: static",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для элементов с position, отличным от static, а также для детей flex/grid контейнеров",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Только для абсолютно позиционированных элементов (position: absolute)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_007_quiz_2",
+    "category": "css",
+    "question": "Элемент с z-index: 999 находится внутри родительского div с z-index: 1 и position: relative. Элемент с z-index: 10 находится вне этого div. Какой из них окажется выше на странице?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Элемент с z-index: 999, так как 999 > 10",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Элемент с z-index: 999, так как z-index всегда приоритетнее",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Зависит от порядка элементов в HTML",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Элемент с z-index: 10, так как они находятся в разных контекстах наложения",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_007_quiz_3",
+    "category": "css",
+    "question": "Какое из перечисленных свойств НЕ создаёт новый контекст наложения (stacking context)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "overflow: hidden",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "opacity: 0.5",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "filter: blur(5px)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "isolation: isolate",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_008_quiz_1",
+    "category": "css",
+    "question": "В чём главное преимущество CSS Custom Properties перед переменными SCSS/LESS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они работают быстрее на этапе компиляции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они обновляются в runtime и могут меняться через JavaScript без перезагрузки страницы",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они поддерживают математические вычисления на этапе сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они автоматически преобразуются в CSS-переменные браузером",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_008_quiz_2",
+    "category": "css",
+    "question": "Каким образом CSS Custom Properties передают значение дочерним элементам?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только через явное указание inherit в каждом свойстве",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Наследуются только элементы с position: absolute",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Передаются через CSS-каскад только на один уровень вглубь",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически наследуются по DOM-дереву, если не переопределены",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_008_quiz_3",
+    "category": "css",
+    "question": "Как корректно получить значение CSS Custom Property --main-color из JavaScript для элемента el?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "getComputedStyle(el).getPropertyValue('--main-color')",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "el.style.getPropertyValue('--main-color')",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "el.dataset.mainColor",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "window.getComputedStyle(el).customProperties['--main-color']",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_009_quiz_1",
+    "category": "css",
+    "question": "Какое утверждение корректно описывает поведение псевдоэлементов `::before` и `::after`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они добавляются в DOM-дерево и доступны через `document.querySelectorAll`.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они требуют указания свойства `content`, даже если оно пустое, и ведут себя как inline-элементы.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они автоматически наследуют `display: block` и занимают всю ширину строки.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они могут выбирать элементы по их атрибутам, но не поддерживают `:hover`.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_009_quiz_2",
+    "category": "css",
+    "question": "Какой из перечисленных селекторов является псевдоэлементом, а не псевдоклассом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`:nth-child(2n)`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`:focus-within`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`:is(.active, .disabled)`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`::placeholder`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_009_quiz_3",
+    "category": "css",
+    "question": "Какое утверждение точно отражает фундаментальную разницу между псевдоклассами и псевдоэлементами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Псевдоклассы описывают состояния или позиции существующих элементов, а псевдоэлементы создают виртуальные.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Псевдоклассы создают виртуальные узлы в DOM, а псевдоэлементы описывают состояния.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оба типа селекторов требуют свойства `content` для отображения на экране.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Псевдоэлементы могут выбирать элементы по их атрибутам, а псевдоклассы — только по классу.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_010_quiz_1",
+    "category": "css",
+    "question": "В чём заключается ключевое отличие подхода Mobile-first от Desktop-first при использовании медиа-запросов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mobile-first использует `max-width`, а Desktop-first — `min-width`.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Desktop-first обеспечивает прогрессивное улучшение и меньший объём CSS на мобильных.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Mobile-first задаёт базовые стили для мобильных устройств и расширяет их через `min-width`.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Mobile-first требует обязательного использования `container queries` вместо `@media`.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_010_quiz_2",
+    "category": "css",
+    "question": "Какое основное преимущество `container queries` (`@container`) перед традиционными `media queries` (`@media`)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они автоматически отключают анимации при `prefers-reduced-motion`.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они позволяют применять стили на основе размера конкретного контейнера, а не всего viewport.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они заменяют необходимость в `content: ''` для псевдоэлементов.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они работают только в режиме Desktop-first и не поддерживают `min-width`.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_010_quiz_3",
+    "category": "css",
+    "question": "Какой из перечисленных вариантов корректно описывает возможности медиа-запросов согласно современным стандартам?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они могут реагировать только на ширину экрана, игнорируя ориентацию и цвет.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они автоматически преобразуют псевдоэлементы в псевдоклассы при изменении ширины.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они требуют обязательного указания `@container` вместо `@media` для работы на мобильных.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они поддерживают условия вроде `prefers-color-scheme` и `prefers-reduced-motion` для улучшения UX.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_011_quiz_1",
+    "category": "css",
+    "question": "Как правильно именуются элементы (Elements) в методологии BEM?",
+    "options": [
+      {
+        "id": "o1",
+        "text": ".block__element (двойное подчёркивание)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": ".block--element (двойное тире)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": ".block-element (одинарное тире)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": ".block.element (точка)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_011_quiz_2",
+    "category": "css",
+    "question": "Какой символ используется в BEM для обозначения модификаторов (Modifiers)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`__` (двойное подчёркивание)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`--` (двойное тире)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`:` (двоеточие)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`.` (точка)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_011_quiz_3",
+    "category": "css",
+    "question": "Какой подход в экосистеме React чаще всего заменяет BEM для решения проблемы длинных имён классов и обеспечения изоляции стилей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS Modules",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "SASS-миксины",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Inline-стили",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "LESS-переменные",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_012_quiz_1",
+    "category": "css",
+    "question": "Что является обязательным условием для срабатывания CSS `transition`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Наличие `@keyframes`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Изменение состояния элемента (например, hover или добавление класса)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Вызов `requestAnimationFrame`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Установка `animation-play-state: running`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_012_quiz_2",
+    "category": "css",
+    "question": "Какие CSS-свойства рекомендуется анимировать для обеспечения высокой производительности и избежания перерисовки макета (layout thrashing)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`width` и `height`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`margin` и `padding`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`transform` и `opacity`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`top` и `left`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_012_quiz_3",
+    "category": "css",
+    "question": "В чём заключается ключевое отличие `animation` от `transition` в плане запуска и управления?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`transition` может запускаться автоматически и повторяться",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`animation` требует обязательного триггера (hover/JS)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`animation` поддерживает последовательность ключевых кадров и автоматический запуск",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`transition` поддерживает `@keyframes`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_013_quiz_1",
+    "category": "css",
+    "question": "В чём ключевое архитектурное различие между Flexbox и CSS Grid при создании макетов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Flexbox работает только с колонками, а Grid только с строками",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Flexbox — одномерный layout (строка ИЛИ столбец), Grid — двумерный (строки И столбцы)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Flexbox определяет размер элементов через сетку, а Grid — через контент",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Grid поддерживает flex-wrap, а Flexbox — нет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_013_quiz_2",
+    "category": "css",
+    "question": "Какой подход к использованию Flexbox и Grid считается best practice для создания адаптивного макета страницы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать только Grid для всего, чтобы избежать конфликтов спецификаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать Flexbox для макроструктуры страницы, а Grid для выравнивания элементов внутри компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать Grid для макроструктуры страницы, а Flexbox для микровыравнивания и распределения пространства внутри компонентов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Полностью отказаться от Flexbox в пользу CSS Grid, так как он заменяет его функционал",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_013_quiz_3",
+    "category": "css",
+    "question": "Какое утверждение точно описывает разницу в определении размеров элементов в Flexbox и Grid?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В Flexbox размер элементов определяется заданной сеткой, а в Grid — размером контента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В Grid размер элементов определяется заданной сеткой, а в Flexbox — размером контента и распределением свободного пространства",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "В обоих случаях размер жёстко задаётся через width и height",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Flexbox игнорирует размер контента, всегда растягивая элементы на 100% ширины родителя",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_014_quiz_1",
+    "category": "css",
+    "question": "Какое из перечисленных условий обязательно для создания нового stacking context свойством z-index?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "z-index должен быть равен auto",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Элемент должен иметь position: relative, absolute, fixed или sticky",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Элемент должен быть потомком body",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "z-index должен быть отрицательным числом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_014_quiz_2",
+    "category": "css",
+    "question": "Какой способ создания stacking context считается наиболее чистым и безопасным для изоляции z-index модального окна без влияния на другие свойства?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "opacity: 0.99",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "transform: translateZ(0)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "isolation: isolate",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "filter: blur(0)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_014_quiz_3",
+    "category": "css",
+    "question": "Какие из перечисленных свойств создают новый stacking context? (Выберите все верные варианты)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "opacity: 0.5",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "transform: none",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "mix-blend-mode: multiply",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "contain: strict",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_014_quiz_4",
+    "category": "css",
+    "question": "Почему opacity: 1 и transform: none НЕ создают новый stacking context, в то время как opacity: 0.99 и transform: translateZ(0) создают?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Согласно спецификации, контекст создаётся только при opacity < 1 или transform, отличном от none. Значения по умолчанию не активируют это правило",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Это баг рендеринга в Chromium, который исправляется в новых версиях браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "opacity: 1 и transform: none требуют дополнительного указания z-index для активации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Браузеры отключают контекст наложения для производительности, если не задан will-change",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_015_quiz_1",
+    "category": "css",
+    "question": "Какой порядок приоритетов у правила !important в CSS каскаде?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Авторские > Пользовательские > Браузерные",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Пользовательские > Авторские > Браузерные",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Браузерные > Авторские > Пользовательские",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Все слои имеют одинаковый приоритет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_015_quiz_2",
+    "category": "css",
+    "question": "Какое значение CSS-свойства unset делает, если свойство изначально не наследуется?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Принудительно наследует значение от родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Откатывает стиль к предыдущему слою каскада",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Сбрасывает свойство к браузерному дефолту (initial)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Оставляет текущее вычисленное значение без изменений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_015_quiz_3",
+    "category": "css",
+    "question": "Для чего используется директива @layer в CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для управления порядком приоритетов между группами правил",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для создания адаптивных сеток на основе медиа-запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для автоматического преобразования CSS в JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для добавления анимаций к элементам слоя DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_016_quiz_1",
+    "category": "css",
+    "question": "Какое значение примет font-size: clamp(1rem, 2.5vw, 2rem), если вычисленное значение 2.5vw окажется равно 1.5rem?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "1rem",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "2rem",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "3.5rem",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "1.5rem",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_016_quiz_2",
+    "category": "css",
+    "question": "Какая функция CSS предпочтительнее для задания минимального размера блока, который должен растягиваться на больших экранах, но не сжиматься меньше 300px?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "min(300px, 50vw)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "max(300px, 50vw)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "calc(300px + 50vw)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "clamp(300px, 50vw, 100vw)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_016_quiz_3",
+    "category": "css",
+    "question": "Какое утверждение о функции calc() в CSS является верным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она поддерживает смешивание разных единиц измерения только при сложении и вычитании",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Она автоматически конвертирует все единицы в пиксели перед вычислением",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Она позволяет умножать или делить значения с разными единицами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Она работает только с относительными единицами (%, vw, vh)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_017_quiz_1",
+    "category": "css",
+    "question": "Какова основная цель использования свойства will-change в CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Установка приоритета загрузки шрифтов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Подсказка браузеру заранее перенести элемент на слой композитора (GPU)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отключение анимаций для слабых устройств",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Принудительное включение аппаратного ускорения для всех дочерних элементов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_017_quiz_2",
+    "category": "css",
+    "question": "Какие риски возникают при массовом применении will-change к элементам на странице?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Увеличение времени загрузки HTML-документа",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Конфликты с CSS-переменными и каскадом",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Повышенная нагрузка на GPU-память и падение производительности",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отключение JavaScript-событий для анимированных элементов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_017_quiz_3",
+    "category": "css",
+    "question": "Как правильно применять will-change в production-проектах согласно современным рекомендациям?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Статически в глобальном CSS-файле для всех потенциальных анимаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только через media queries для мобильных устройств",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В качестве замены для display: none",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Динамически через JS непосредственно перед запуском анимации и удалять после",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_018_quiz_1",
+    "category": "css",
+    "question": "В чём заключается ключевое преимущество CSS Modules перед обычным глобальным CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Локальная область видимости классов за счёт автоматического хэширования",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическая генерация критического CSS при рендеринге",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Возможность использовать препроцессоры вроде Sass внутри компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Полное отсутствие необходимости в сборщиках (Webpack/Vite)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_018_quiz_2",
+    "category": "css",
+    "question": "Какой основной недостаток характерен для runtime CSS-in-JS библиотек (например, styled-components)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность передачи динамических props в стили",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие поддержки TypeScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Накладные расходы на выполнение кода в браузере и увеличение размера бандла",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Конфликт с CSS Grid и Flexbox",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_018_quiz_3",
+    "category": "css",
+    "question": "Как библиотеки zero-runtime CSS-in-JS (например, Linaria или vanilla-extract) решают проблему производительности runtime-решений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отключают все стили на клиенте и загружают их только с сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Генерируют статические CSS-файлы на этапе сборки (build-time)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Используют WebAssembly для ускорения парсинга CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Полностью заменяют CSS на inline-стили",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_018_quiz_4",
+    "category": "css",
+    "question": "Какой механизм позволяет Tailwind CSS минимизировать итоговый размер CSS-файла в production?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование Shadow DOM для изоляции стилей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическое удаление неиспользуемых классов (purge) на этапе сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Встраивание стилей прямо в HTML-теги через JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическое удаление неиспользуемых классов (purge) на этапе сборки",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_019_quiz_1",
+    "category": "css",
+    "question": "Какое свойство необходимо применить к родительскому элементу, чтобы сделать его контейнером для Container Queries?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "display: grid",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "container-type",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "position: relative",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "aspect-ratio",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_019_quiz_2",
+    "category": "css",
+    "question": "В чём главное преимущество Container Queries перед Media Queries при разработке переиспользуемых компонентов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компонент адаптируется к ширине своего родительского контейнера, а не всего viewport",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Компонент автоматически получает анимации при изменении размера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Media Queries не поддерживаются в современных браузерах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Container Queries работают только с Flexbox",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_019_quiz_3",
+    "category": "css",
+    "question": "Какой синтаксис правильно задаёт имя контейнера для последующего запроса @container sidebar (min-width: 400px)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "id: sidebar;",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "container-name: sidebar;",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "data-container: sidebar;",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "@container-name: sidebar;",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_020_quiz_1",
+    "category": "css",
+    "question": "Что такое Critical CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полный CSS-файл, загруженный синхронно",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Стили для анимаций и переходов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Минимальный набор стилей для рендеринга видимой части страницы без скролла",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Стили, применяемые только к мобильным устройствам",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_020_quiz_2",
+    "category": "css",
+    "question": "Каким образом обычно загружается оставшийся (некритический) CSS после отрисовки первого экрана?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Синхронно в <head> вместе с Critical CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Асинхронно через media='print' и onload смену медиа-запроса",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Через JavaScript fetch() и document.createElement('link')",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через <style> тег в конце <body>",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_020_quiz_3",
+    "category": "css",
+    "question": "На какие показатели Core Web Vitals в первую очередь влияет внедрение Critical CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CLS и INP",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "TTFB и TTI",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "FCP и LCP",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "LCP и CLS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_021_quiz_1",
+    "category": "css",
+    "question": "Какое из перечисленных свойств при изменении вызовет только repaint, но не рефлоу (reflow)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "width",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "margin",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "color",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "position",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_021_quiz_2",
+    "category": "css",
+    "question": "Какие из перечисленных CSS-свойств обрабатываются исключительно на GPU (compositor-only) и не вызывают рефлоу или репэйнт?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "transform",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "opacity",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "background-color",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "display",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_021_quiz_3",
+    "category": "css",
+    "question": "Что такое layout thrashing и как он возникает?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Одновременное изменение множества свойств background-color",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чередование синхронного чтения и записи геометрических свойств, вызывающее принудительный рефлоу",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использование !important в CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Применение transform к абсолютно позиционированным элементам",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_021_quiz_4",
+    "category": "css",
+    "question": "Какой подход является правильным для предотвращения layout thrashing при изменении стилей через JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Считать offsetHeight, затем сразу записывать style.height",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применять !important ко всем изменяемым свойствам",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать requestAnimationFrame для батчинга чтений и записей",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использовать position: fixed для всех элементов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_022_quiz_1",
+    "category": "css",
+    "question": "В объявлении `@layer base, components, utilities;` какой слой имеет наивысший приоритет?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "base",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "components",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Приоритет зависит от порядка объявления в HTML",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "utilities",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_022_quiz_2",
+    "category": "css",
+    "question": "Какое утверждение о CSS Cascade Layers (`@layer`) верно?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`@layer` полностью отменяет правило специфичности для всех стилей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Стили внутри `@layer` всегда имеют меньший приоритет, чем неслоистые стили",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Порядок объявления в `@layer` не влияет на приоритет",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для переопределения стилей библиотеки в `@layer` обязательно использовать `!important`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_022_quiz_3",
+    "category": "css",
+    "question": "Как правильно подключить внешний CSS-файл `reset.css` в слой с низким приоритетом `reset`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "@import url('reset.css') layer(reset);",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "@layer reset { @import url('reset.css'); }",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "import 'reset.css' into layer reset;",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "<link rel=\"stylesheet\" href=\"reset.css\" layer=\"reset\">",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_023_quiz_1",
+    "category": "css",
+    "question": "Какое логическое свойство соответствует физическому `margin-right`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "margin-inline-start",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "margin-inline-end",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "margin-block-end",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "margin-block-start",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_023_quiz_2",
+    "category": "css",
+    "question": "Для чего в первую очередь предназначены CSS Logical Properties?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оптимизация рендеринга в GPU",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поддержка RTL-языков и разных writing modes",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Упрощение создания анимаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Совместимость с Internet Explorer 11",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_023_quiz_3",
+    "category": "css",
+    "question": "Какое сокращённое свойство задаёт отступы вдоль оси текста (слева и справа в LTR)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "margin-block",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "padding-inline",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "margin-inline",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "inset-inline",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_023_quiz_4",
+    "category": "css",
+    "question": "Чем `inline-size` отличается от `width` в контексте логических свойств?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "inline-size всегда равен block-size",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "inline-size зависит от направления текста (inline-ось)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "width поддерживает RTL, а inline-size нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "inline-size работает только для строчных элементов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_024_quiz_1",
+    "category": "css",
+    "question": "Что делает псевдокласс `:has()` в CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выбирает элемент, если он является родителем для указанного селектора",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Выбирает элемент, если он является потомком указанного селектора",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Выбирает элемент, если он находится перед указанным селектором",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выбирает элемент, если он находится после указанного селектора",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_024_quiz_2",
+    "category": "css",
+    "question": "Как рассчитывается специфичность селектора `:has()`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Всегда равна 0",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Зависит от порядка в CSS-файле",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Берётся от наиболее специфичного аргумента внутри `:has()`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Всегда равна 1",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_024_quiz_3",
+    "category": "css",
+    "question": "Какой результат даст селектор `li:has(+ li)`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выделит все элементы списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Выделит только первый элемент списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Выделит элементы списка, у которых есть дочерний элемент",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выделит все элементы списка, кроме последнего",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_024_quiz_4",
+    "category": "css",
+    "question": "Почему `:has()` часто называют «родительским селектором» (parent selector)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что он автоматически добавляет класс родителю",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Потому что он работает только с прямыми потомками",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потому что CSS ранее не позволял стилизовать родителя на основе его потомков",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Потому что он стилизует только родительские элементы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_025_quiz_1",
+    "category": "css",
+    "question": "Что представляет собой CSS Houdini?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Набор высокоуровневых CSS-фреймворков для ускорения рендеринга",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Набор низкоуровневых браузерных API, открывающих доступ к CSS-движку",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Стандарт для анимации SVG-элементов в вебе",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Плагин для препроцессоров Sass и Less",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_025_quiz_2",
+    "category": "css",
+    "question": "Какой API из набора CSS Houdini позволяет рисовать кастомные изображения с помощью Canvas-подобного интерфейса?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS Layout API",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CSS Animation Worklet",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CSS Paint API",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "CSS @property API",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_025_quiz_3",
+    "category": "css",
+    "question": "Для чего в первую очередь используется правило `@property` в CSS Houdini?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для объявления типизированных CSS-переменных и анимации числовых значений",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для создания кастомных алгоритмов раскладки макета",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для привязки CSS-стилей к конкретным DOM-элементам",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для загрузки внешних шрифтов и изображений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_025_quiz_4",
+    "category": "css",
+    "question": "Какой API из набора Houdini предназначен для создания высокопроизводительных анимаций в отдельном потоке (worklet)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS Paint API",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CSS Animation Worklet",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "CSS Layout API",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CSS @property API",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_026_quiz_1",
+    "category": "css",
+    "question": "Почему прямое применение `border-bottom` к контейнеру шириной 100% не позволит границе выходить за его пределы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что ширина границы привязана к ширине самого элемента",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Потому что `border` не поддерживает отрицательные значения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потому что `border-bottom` автоматически скрывается за пределами родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Потому что для этого требуется JavaScript",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_026_quiz_2",
+    "category": "css",
+    "question": "Какой подход является наиболее рекомендуемым для реализации нижней границы, выходящей за пределы ширины родителя на 10px?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование `box-shadow` с отрицательным смещением",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавление `padding-bottom` к родителю",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Применение псевдоэлемента `::after` с абсолютным позиционированием",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использование `outline` вместо `border`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_026_quiz_3",
+    "category": "css",
+    "question": "Как именно псевдоэлемент `::after` позволяет реализовать границу, выходящую за границы контента на 10px?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "За счёт установки `width: 120%` и `margin: 0 auto`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "За счёт использования `left: 10px` и `right: 10px` при абсолютном позиционировании",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "За счёт применения `transform: translateX(-10px)`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "За счёт использования `clip-path` для обрезки краёв",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_026_quiz_4",
+    "category": "css",
+    "question": "В чём заключается основной недостаток использования `box-shadow` для этой задачи по сравнению с псевдоэлементами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`box-shadow` не поддерживает тени в CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`box-shadow` автоматически добавляет отступы к контенту",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`box-shadow` работает только в Firefox",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Это менее семантично и сложнее контролировать точные отступы",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_027_quiz_1",
+    "category": "css",
+    "question": "Какой селектор наиболее эффективно и чисто применяет нижнюю границу ко всем элементам списка, кроме последнего?",
+    "options": [
+      {
+        "id": "o1",
+        "text": ".item:last-child { border-bottom: 1px solid gray; }",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": ".item:not(:last-child) { border-bottom: 1px solid gray; }",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": ".item:nth-child(1) { border-bottom: 1px solid gray; }",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": ".item:last-of-type { border-bottom: 1px solid gray; }",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_027_quiz_2",
+    "category": "css",
+    "question": "Если вы уже применили border-bottom ко всем элементам .item, как правильно убрать её только у последнего?",
+    "options": [
+      {
+        "id": "o1",
+        "text": ".item:last-child { border-bottom: none; }",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": ".item:last-child { border-bottom: hidden; }",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": ".item:not(:last-child) { border-bottom: 0; }",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": ".item:last-of-type { border-bottom: transparent; }",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_027_quiz_3",
+    "category": "css",
+    "question": "Почему подход .item:not(:last-child) { border-bottom: 1px solid gray; } часто считается чище, чем применение границы ко всем и её сброс у последнего?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он автоматически добавляет отступы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он уменьшает размер CSS-файла",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он не требует переопределения стилей для последнего элемента",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Он работает быстрее в старых браузерах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_028_quiz_1",
+    "category": "css",
+    "question": "Почему для плавного скрытия бокового меню за пределы экрана рекомендуется использовать transform: translateX(-100%), а не left: -100%?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "left не поддерживается в современных браузерах",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "transform вызывает только композитинг (compositing), не затрагивая пересчет макета (reflow)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "transform автоматически масштабирует элемент",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "left требует JavaScript для анимации",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_028_quiz_2",
+    "category": "css",
+    "question": "Какое CSS-свойство необходимо добавить для обеспечения плавной анимации перехода бокового меню при изменении его положения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "animation",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "transform-origin",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "will-change",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "transition",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_028_quiz_3",
+    "category": "css",
+    "question": "Какой медиа-запрос корректно скроет меню за левый край экрана на устройствах шириной менее 768 пикселей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "@media (max-width: 768px) { .sidebar { transform: translateX(-100%); } }",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "@media (width < 768px) { .sidebar { transform: translateX(-100%); } }",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "@media (min-width: 768px) { .sidebar { transform: translateX(-100%); } }",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "@media (max-width: 768px) { .sidebar { transform: translateX(100%); } }",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_029_quiz_1",
+    "category": "css",
+    "question": "Как CSS Modules решают проблему конфликтов имен по сравнению с обычным CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Требуют ручного добавления глобальных префиксов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полностью отключают кэширование стилей в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Генерируют уникальные хешированные имена классов на этапе сборки",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Используют Shadow DOM для инкапсуляции",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_029_quiz_2",
+    "category": "css",
+    "question": "Какой основной недостаток CSS-in-JS (например, Styled Components) по сравнению с CSS Modules?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Накладные расходы на рантайм и усложнение отладки в DevTools",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие поддержки динамических стилей на основе пропсов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Невозможность использовать препроцессоры (Sass/Less)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Полное отсутствие кэширования браузером",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_030_quiz_1",
+    "category": "css",
+    "question": "Что является ключевым отличием Shadow DOM от CSS Modules в контексте изоляции стилей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Shadow DOM работает на этапе сборки, а CSS Modules — на рантайме",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Shadow DOM требует использования препроцессоров, а CSS Modules — нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Shadow DOM не поддерживает медиа-запросы и анимации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Shadow DOM обеспечивает полную изоляцию на уровне DOM-дерева, а CSS Modules — на уровне имен классов",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_030_quiz_2",
+    "category": "css",
+    "question": "Как методология BEM помогает с изоляцией стилей, и в чем её главное ограничение?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматически генерирует хеши для классов на этапе сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Избегает конфликтов через префиксы, но не гарантирует изоляцию без дополнительных инструментов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Полностью предотвращает конфликты за счет уникальных префиксов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Работает только в React и Vue экосистемах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_031_quiz_1",
+    "category": "css",
+    "question": "Каким образом @use обрабатывает переменные и миксины из подключённого файла в отличие от @import?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Делает их глобально доступными во всём проекте",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Загружает модуль и требует обращения через namespace (имя модуля)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Копирует содержимое файла напрямую в место подключения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически переименовывает все переменные во избежание конфликтов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_031_quiz_2",
+    "category": "css",
+    "question": "Что происходит при повторном использовании одного и того же модуля через @use в разных файлах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Код модуля копируется в каждый файл, увеличивая итоговый размер",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возникает ошибка компиляции из-за конфликта имён",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Загруженный модуль кэшируется, дублирование кода предотвращается",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Требуется явное указание @once для предотвращения дублирования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_031_quiz_3",
+    "category": "css",
+    "question": "Как в модуле, подключённом через @use, объявить переменную или миксин, которые не должны экспортироваться наружу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать ключевое слово private перед объявлением",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Начать имя переменной или миксина с символа _",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Обернуть объявление в блок @if $is-private { ... }",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Это невозможно, @use экспортирует всё автоматически",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_032_quiz_1",
+    "category": "css",
+    "question": "Какой из перечисленных уровней специфичности CSS имеет наивысший приоритет?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Селекторы по ID (#id)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Inline-стили (style атрибут)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Классы и псевдоклассы (.class, :hover)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Псевдоэлементы (::before, ::after)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_032_quiz_2",
+    "category": "css",
+    "question": "Если два CSS-правила имеют абсолютно равную специфичность, какое из них применится к элементу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Правило, содержащее больше селекторов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Правило, записанное в отдельном файле стилей",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Правило, указанное в <style> внутри <head>",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Правило, указанное в коде позже (Source Order)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_032_quiz_3",
+    "category": "css",
+    "question": "Какое значение в CSS полностью переопределяет алгоритм специфичности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "!important",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "inherit",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "initial",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "unset",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_033_quiz_1",
+    "category": "css",
+    "question": "Какой родительский элемент влияет на позиционирование абсолютно позиционированного дочернего элемента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Любой родительский элемент в DOM-дереве",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ближайший родитель с `position`, отличным от `static`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Корневой элемент `<html>`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Родитель с `display: flex`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_033_quiz_2",
+    "category": "css",
+    "question": "В какой момент элемент со свойством `position: sticky` меняет поведение с относительного на фиксированное?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При достижении заданной точки прокрутки относительно viewport",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Когда родительский элемент становится видимым",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "При изменении `font-size` родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При загрузке DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_034_quiz_1",
+    "category": "css",
+    "question": "В чем заключается главная проблема использования `em` при глубокой вложенности элементов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полное игнорирование медиа-запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматический сброс к `px` при `zoom`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Конфликт с `z-index` у соседей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Каскадное накопление ошибок масштаба",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_034_quiz_2",
+    "category": "css",
+    "question": "Как влияет свойство `position: relative` на соседние элементы в потоке документа?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они перестают реагировать на `hover`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они сжимаются, освобождая место под смещенный элемент",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они ведут себя так, будто элемента там нет, но он смещается визуально",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Они автоматически получают `position: absolute`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_035_quiz_1",
+    "category": "css",
+    "question": "Какие два свойства Flexbox-контейнера необходимо использовать для центрирования дочернего элемента по вертикали и горизонтали?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "justify-items: center; align-content: center;",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "justify-content: center; align-items: center;",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "justify-self: center; align-self: center;",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "justify-content: middle; align-items: middle;",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_035_quiz_2",
+    "category": "css",
+    "question": "Какое одно свойство CSS Grid позволяет одновременно центрировать элемент по осям X и Y?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "place-content: center;",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "justify-items: center;",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "place-items: center;",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "align-items: center;",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_035_quiz_3",
+    "category": "css",
+    "question": "При центрировании элемента через position: absolute и transform: translate(), какие значения top и left необходимо задать?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "top: 0; left: 0;",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "top: 50px; left: 50px;",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "top: -50%; left: -50%;",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "top: 50%; left: 50%;",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_036_quiz_1",
+    "category": "css",
+    "question": "В чем заключается ключевое различие в производительности между CSS Modules и Styled Components на этапе выполнения (runtime)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Styled Components работают быстрее, так как используют нативные CSS переменные.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CSS Modules не имеют runtime-накладных расходов, тогда как Styled Components парсят стили на клиенте.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оба подхода имеют одинаковый runtime-оверхед из-за инкапсуляции.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CSS Modules требуют компиляции на клиенте, что замедляет рендеринг.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_036_quiz_2",
+    "category": "css",
+    "question": "Какое основное преимущество Styled Components перед CSS Modules при работе с динамическими темами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическая генерация уникальных имен классов без участия JS.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие необходимости подключать сторонние библиотеки.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Возможность генерации стилей на основе пропсов компонента в runtime.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Полная совместимость с серверным рендерингом (SSR) из коробки.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_036_quiz_3",
+    "category": "css",
+    "question": "Какие из перечисленных утверждений верно описывают проблемы Styled Components при внедрении в проект?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Увеличение размера бандла из-за необходимости подключения библиотеки.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Сложности с серверным рендерингом (SSR) без дополнительной настройки.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Полная несовместимость с препроцессорами вроде Sass.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отсутствие поддержки CSS-переменных.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_037_quiz_1",
+    "category": "css",
+    "question": "При равной специфичности двух конфликтующих правил CSS, какое из них будет применено к элементу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Правило с более коротким селектором",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Правило, указанное во внешнем CSS-файле",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Правило, написанное позже в коде",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Правило с селектором, содержащим больше слов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_037_quiz_2",
+    "category": "css",
+    "question": "В каком порядке возрастает приоритет стандартных селекторов в CSS (от наименьшего к наибольшему)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ID → Классы → Теги → Inline-стили",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Теги → Классы → ID → Inline-стили",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Классы → Теги → ID → Inline-стили",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Inline-стили → ID → Классы → Теги",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_037_quiz_3",
+    "category": "css",
+    "question": "Какое утверждение о значении `!important` в CSS является верным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оно автоматически повышает вес ID-селектора до максимума",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оно применяется только к свойствам, указанным во внешних таблицах стилей",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оно работает только в комбинации с псевдоклассами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оно переопределяет стандартный алгоритм специфичности, но его использование не рекомендуется",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_038_quiz_1",
+    "category": "css",
+    "question": "Какое значение по умолчанию имеет свойство `flex-grow` и как оно влияет на элемент?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "0 — элемент не будет расти, сохраняя свой базовый размер",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "1 — элемент будет расти пропорционально другим при наличии свободного пространства",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "auto — элемент займет всё доступное пространство первым",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "0.5 — элемент будет расти в половину быстрее соседей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_038_quiz_2",
+    "category": "css",
+    "question": "Что означает значение `flex-shrink: 0` для элемента во flex-контейнере?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Элемент будет сжиматься только если все остальные элементы уже достигли минимального размера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Элемент автоматически увеличит свой размер до заполнения контейнера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Элемент не будет сжиматься даже при нехватке места в контейнере",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Элемент будет игнорировать свойства `flex-basis` и `flex-grow`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_038_quiz_3",
+    "category": "css",
+    "question": "Как свойства `flex-grow` и `flex-shrink` взаимодействуют с `flex-basis` при расчете итогового размера элемента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они полностью игнорируют `flex-basis` и рассчитывают размер только от родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`flex-basis` задает базовый размер, а `grow`/`shrink` корректируют его при наличии свободного или недостаточного пространства",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`flex-basis` применяется только после того, как `grow` и `shrink` завершат свои вычисления",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`flex-basis` имеет приоритет над `grow` и `shrink` и никогда не изменяется",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_039_quiz_1",
+    "category": "css",
+    "question": "Когда происходит обработка значений CSS-переменных (`--var`) по сравнению с переменными SCSS (`$var`)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS: на этапе компиляции, SCSS: во время выполнения (runtime)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CSS: во время выполнения (runtime), SCSS: на этапе компиляции (build time)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Обе обрабатываются только во время выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обе обрабатываются только на этапе компиляции",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_039_quiz_2",
+    "category": "css",
+    "question": "Каким образом можно динамически изменить значение CSS-переменной в уже загруженной странице?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через `@import` директиву",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только перезагрузкой страницы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через JavaScript или изменение CSS-свойств в runtime",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Через компиляцию SCSS-файла",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_039_quiz_3",
+    "category": "css",
+    "question": "Как ведут себя CSS-переменные и SCSS-переменные в отношении каскада и наследования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS: наследуются по каскаду, SCSS: не имеют каскадного наследования",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "CSS: не наследуются, SCSS: наследуются по каскаду",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обе наследуются глобально без ограничений",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обе не поддерживают каскадное наследование",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_039_quiz_4",
+    "category": "css",
+    "question": "Какой из вариантов описывает ключевое преимущество CSS Custom Properties перед SCSS-переменными в контексте пользовательских тем?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SCSS позволяет менять тему на лету без перезагрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CSS-переменные позволяют менять тему на лету, SCSS — нет",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "CSS-переменные не могут использоваться в медиа-запросах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SCSS-переменные сохраняются в DevTools для отладки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_040_quiz_1",
+    "category": "css",
+    "question": "Как правильно создать локальную CSS-переменную, чтобы она не влияла на остальную часть DOM?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Объявить её в `:root` с префиксом `local-`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать `!important` для ограничения области видимости",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Объявить переменную внутри селектора конкретного элемента или класса",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "CSS не поддерживает локальные переменные, только глобальные",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_040_quiz_2",
+    "category": "css",
+    "question": "На какие элементы распространяется область видимости CSS-переменной, объявленной внутри конкретного селектора?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только на сам элемент, где она объявлена",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "На соседние элементы того же уровня",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "На весь документ, если не указана область",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На элемент и всех его потомков",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_040_quiz_3",
+    "category": "css",
+    "question": "Какие из перечисленных утверждений верно описывают поведение CSS-переменных при объявлении внутри конкретного селектора?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они становятся глобальными для всего документа",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они доступны внутри объявившего их элемента",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они наследуются потомками этого элемента",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Они полностью изолированы и не передаются дочерним элементам",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_041_quiz_1",
+    "category": "css",
+    "question": "Какой из перечисленных методов обеспечивает полную изоляцию стилей за счёт нативных возможностей браузера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSS Modules",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Shadow DOM",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "BEM",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Scoped CSS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_041_quiz_2",
+    "category": "css",
+    "question": "Какова основная характеристика методологии BEM в контексте изоляции классов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Гарантирует 100% предотвращение конфликтов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Генерирует уникальные хеши на этапе сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Снижает вероятность конфликтов, но не гарантирует их полное отсутствие",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Требует обязательного использования JavaScript для внедрения стилей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_041_quiz_3",
+    "category": "css",
+    "question": "Как CSS Modules обрабатывают имена классов для предотвращения конфликтов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Делают их глобально доступными с добавлением префикса",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Трансформируют в уникальные имена на этапе сборки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически минифицируют их в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требуют ручного переименования разработчиком",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_041_quiz_4",
+    "category": "css",
+    "question": "Какие из перечисленных подходов относятся к парадигме CSS-in-JS для изоляции стилей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Styled Components",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "SCSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Emotion",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "BEM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_042_quiz_1",
+    "category": "css",
+    "question": "Какова основная цель использования препроцессоров CSS (например, SCSS или LESS)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическое добавление вендорных префиксов после написания кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Расширение возможностей CSS на этапе разработки (переменные, вложенность, миксины)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Минификация и оптимизация стилей для продакшн-развёртывания",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Транспиляция будущих стандартов CSS в текущие аналоги",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_042_quiz_2",
+    "category": "css",
+    "question": "Какая из перечисленных функций обычно возлагается на постпроцессоры CSS (например, PostCSS)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Написание вложенных CSS-правил",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Определение переиспользуемых переменных и миксинов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое добавление вендорных префиксов и минификация кода",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Импорт внешних файлов стилей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_042_quiz_3",
+    "category": "css",
+    "question": "В чём заключается ключевое различие между препроцессорами и постпроцессорами в рабочем процессе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Препроцессоры запускаются в браузере, постпроцессоры — на сервере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Препроцессоры работают на этапе написания кода, постпроцессоры — после него, но до отправки в браузер",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Препроцессоры занимаются только минификацией, постпроцессоры — только линтингом",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Различий нет, это взаимозаменяемые термины",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_042_quiz_4",
+    "category": "css",
+    "question": "Какие из перечисленных возможностей характерны именно для CSS-препроцессоров?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Переменные",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Автопрефиксинг",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вложенность",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Миксины",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "css_043_quiz_1",
+    "category": "css",
+    "question": "Какова основная задача медиазапросов (`@media`) в CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для создания анимаций и переходов элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для применения стилей в зависимости от характеристик устройства или окружения",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для подключения внешних шрифтов и ресурсов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для оптимизации производительности рендеринга страницы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_043_quiz_2",
+    "category": "css",
+    "question": "Какой из перечисленных параметров НЕ является стандартным медиа-фичей, используемым в условиях `@media`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`prefers-color-scheme`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`orientation`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`font-weight`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`resolution`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_043_quiz_3",
+    "category": "css",
+    "question": "В каком порядке браузер применяет стили из нескольких `@media` правил, если их условия пересекаются?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Применяется первое найденное правило, так как оно имеет приоритет",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применяется правило с наибольшим значением `z-index`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Применяется последнее правило, условия которого совпадают",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Правила объединяются в одно, создавая конфликт специфичности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "css_043_quiz_4",
+    "category": "css",
+    "question": "Как правильно проверить поддержку пользователем темной темы с помощью медиазапроса?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`@media (dark-mode: true) { ... }`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`@media (prefers-color-scheme: dark) { ... }`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`@media (theme: dark) { ... }`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`@media (color-scheme: dark) { ... }`",
         "isCorrect": false
       }
     ],

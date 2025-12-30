@@ -1,0 +1,785 @@
+[
+  {
+    "id": "js_001_quiz_1",
+    "category": "javascript",
+    "question": "Что произойдёт при выполнении `console.log(a); let a = 10;` в одном блоке кода?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выведет `undefined` из-за поднятия переменной",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Выбросит `ReferenceError` из-за временной мёртвой зоны (TDZ)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Выведет `10`, так как `let` инициализируется сразу",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выбросит `TypeError`, так как переменная не определена",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_001_quiz_2",
+    "category": "javascript",
+    "question": "Какое утверждение верно относительно кода `const obj = {a: 1}; obj.a = 2;`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызовет ошибку, так как `const` делает объект полностью иммутабельным",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сработает, но только если объект был создан через `Object.create()`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вызовет ошибку, так как объекты в JavaScript всегда иммутабельны",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сработает, потому что `const` запрещает только повторное присваивание ссылки, а не изменение содержимого",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_001_quiz_3",
+    "category": "javascript",
+    "question": "Какие из перечисленных конструкций вызовут `SyntaxError` при повторном объявлении в одной области видимости?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`let x = 1; let x = 2;`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`const x = 1; const x = 2;`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`var x = 1; var x = 2;`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`let x = 1; const x = 2;`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_002_quiz_1",
+    "category": "javascript",
+    "question": "Сколько примитивных типов данных существует в современном JavaScript (ES6+)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "7",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "6",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "8",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_002_quiz_2",
+    "category": "javascript",
+    "question": "Что происходит при вызове метода на примитиве, например `'hello'.toUpperCase()`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Примитив преобразуется в строку, метод вызывается, результат возвращается как примитив",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Выбрасывается `TypeError`, так как примитивы не имеют методов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Примитив автоматически оборачивается во временный объект-обёртку на время вызова",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Происходит глубокое копирование примитива в новый объект",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_002_quiz_3",
+    "category": "javascript",
+    "question": "Какое утверждение корректно описывает механизм передачи примитивов и объектов в JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "И примитивы, и объекты всегда передаются по ссылке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Примитивы передаются по значению, объекты — по ссылке (копируется ссылка на область памяти)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Примитивы передаются по ссылке, объекты — по значению",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "И примитивы, и объекты всегда передаются по значению",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_003_quiz_1",
+    "category": "javascript",
+    "question": "Что вернёт выражение typeof null и почему?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'null', так как это тип значения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "'object', из-за исторического бага в реализации языка",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "'undefined', так как значение отсутствует",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "'boolean', так как null эквивалентен false",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_003_quiz_2",
+    "category": "javascript",
+    "question": "Какое значение получает аргумент функции, если он не передан при вызове?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "null",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "0",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "undefined",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "NaN",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_003_quiz_3",
+    "category": "javascript",
+    "question": "Результат строгого сравнения null === undefined равен:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "false",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "true",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "TypeError",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_004_quiz_1",
+    "category": "javascript",
+    "question": "Что вернёт выражение 0 == '' и почему?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "false, так как типы строго различаются",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "true, так как происходит приведение к числу",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "true, так как это исторический баг языка",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "TypeError, сравнение чисел и строк запрещено",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_004_quiz_2",
+    "category": "javascript",
+    "question": "Когда именно срабатывает алгоритм Abstract Equality Comparison (==)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При сравнении объектов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При сравнении разных типов (без приведения)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только при сравнении строк и чисел",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При сравнении разных типов (с выполнением приведения)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_004_quiz_3",
+    "category": "javascript",
+    "question": "Какова практическая цель записи if (x == null)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Проверка на пустую строку",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Проверка на отсутствие объекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Проверка на отсутствие значения (null или undefined)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Проверка на отсутствие числа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_003_quiz_4",
+    "category": "javascript",
+    "question": "Какие из утверждений о typeof верны?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "typeof null возвращает 'object' из-за исторического бага",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "typeof null возвращает 'null'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "typeof undefined возвращает 'undefined'",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "typeof всегда возвращает точный тип значения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_005_quiz_1",
+    "category": "javascript",
+    "question": "Какое значение возвращает оператор typeof при проверке значения null?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "\"null\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "\"object\"",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "\"undefined\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "\"boolean\"",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_005_quiz_2",
+    "category": "javascript",
+    "question": "Какой метод в JavaScript является рекомендуемым стандартом для проверки, является ли значение массивом, учитывая ограничения typeof?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "value.constructor === Array",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Object.prototype.toString.call(value) === '[object Array]'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Array.isArray(value)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "typeof value === 'array'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_005_quiz_3",
+    "category": "javascript",
+    "question": "Какие из перечисленных строк могут быть возвращены оператором typeof в современном JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "\"function\"",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "\"array\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "\"null\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "\"bigint\"",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "js_006_quiz_1",
+    "category": "javascript",
+    "question": "Почему в JavaScript выражение NaN !== NaN возвращает true?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Из-за бага в реализации движка V8",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "По спецификации IEEE 754 NaN не равен самому себе",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Потому что NaN имеет тип \"null\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Из-за неявного приведения типов при сравнении",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_006_quiz_2",
+    "category": "javascript",
+    "question": "Какой результат вернёт выражение typeof NaN?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "\"NaN\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "\"undefined\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "\"object\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "\"number\"",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_006_quiz_3",
+    "category": "javascript",
+    "question": "В чём ключевое отличие Number.isNaN() от глобальной функции isNaN() при проверке строки 'abc'?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Обе функции вернут true, так как 'abc' не является числом",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Number.isNaN('abc') вернёт false, а isNaN('abc') — true из-за приведения типов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Number.isNaN('abc') вернёт true, а isNaN('abc') — false",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обе функции вернут false, так как 'abc' можно привести к NaN",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_007_quiz_1",
+    "category": "javascript",
+    "question": "Что выведет в консоль следующий код?\nconsole.log(a);\nvar a = 10;",
+    "options": [
+      {
+        "id": "o1",
+        "text": "undefined",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "10",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ReferenceError",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "null",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_007_quiz_2",
+    "category": "javascript",
+    "question": "Чем принципиально отличается поднятие function declaration от поднятия var?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "function declaration не поднимается вообще",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "function declaration поднимается только в строгом режиме",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "function declaration поднимается целиком и доступна до строки объявления",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "function declaration поднимается и инициализируется undefined",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_007_quiz_3",
+    "category": "javascript",
+    "question": "Что произойдет при выполнении кода?\nconsole.log(b);\nlet b = 20;",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выведет undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Выведет 20",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вызовет TypeError",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вызовет ReferenceError",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_007_quiz_4",
+    "category": "javascript",
+    "question": "Какое утверждение о const и механизме поднятия верно?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "const не поднимается и недоступен до объявления",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "const поднимается и инициализируется undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "const поднимается, но находится в TDZ до строки объявления",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "const поднимается только в глобальной области видимости",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_008_quiz_1",
+    "category": "javascript",
+    "question": "Что представляет собой замыкание в JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Функция, которая вызывает сама себя",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Функция вместе с лексическим окружением, в котором она была создана",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Встроенный метод для работы с массивами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Объект, хранящий состояние приложения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_008_quiz_2",
+    "category": "javascript",
+    "question": "Что произойдет с переменной из внешней области видимости, если внешняя функция завершила выполнение, но возвращенная внутренняя функция продолжает жить?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она будет удалена сборщиком мусора",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Она станет undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Она останется доступна через замыкание",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Она превратится в глобальную переменную",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_008_quiz_3",
+    "category": "javascript",
+    "question": "Какое практическое применение замыканий описано в исходном ответе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускорение работы DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Инкапсуляция данных и частичное применение аргументов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отключение сборщика мусора",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Прямое управление памятью",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_008_quiz_4",
+    "category": "javascript",
+    "question": "В чем заключается классическая проблема при использовании замыканий внутри цикла for с переменной var?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Переменная var не поднимается",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Все замыкания будут ссылаться на одно и то же значение переменной цикла",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Цикл работает медленнее из-за накладных расходов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Возникает ошибка ReferenceError",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "js_008_quiz_5",
+    "category": "javascript",
+    "question": "Какой из примеров корректно демонстрирует создание замыкания?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "function outer() { let x = 1; return function() { return x; }; }",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "function outer() { let x = 1; }",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "const x = 1; function inner() { return x; }",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "let x = 1; function outer() { x = 2; }",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }

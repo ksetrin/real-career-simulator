@@ -22,15 +22,17 @@ export const exportSave = (): string => {
   };
   
   const jsonString = JSON.stringify(wrappedData);
-  // Using encodeURIComponent + unescape to handle Unicode safely with btoa
-  const utf8String = unescape(encodeURIComponent(jsonString));
-  return btoa(utf8String);
+  const bytes = new TextEncoder().encode(jsonString);
+  let binary = '';
+  bytes.forEach(b => { binary += String.fromCharCode(b); });
+  return btoa(binary);
 };
 
 export const importSave = (base64String: string): boolean => {
   try {
-    const utf8String = atob(base64String);
-    const jsonString = decodeURIComponent(escape(utf8String));
+    const binary = atob(base64String);
+    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+    const jsonString = new TextDecoder().decode(bytes);
     const parsedData: unknown = JSON.parse(jsonString);
     
     if (parsedData && typeof parsedData === 'object') {

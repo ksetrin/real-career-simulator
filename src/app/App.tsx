@@ -18,6 +18,9 @@ import { ReviewPage } from '../pages/ReviewPage';
 import { DailyChallengePage } from '../pages/DailyChallengePage';
 import { ProblemsPage } from '../pages/ProblemsPage';
 import { MockInterviewPage } from '../pages/MockInterviewPage';
+import { SystemDesignPage } from '../pages/SystemDesignPage';
+import { CodeReviewPage } from '../pages/CodeReviewPage';
+import { BehavioralPage } from '../pages/BehavioralPage';
 import { NetworkMonitor } from '../widgets/NetworkMonitor';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
 import { useCloudSync } from '../features/cloud-sync/hooks/useCloudSync';
@@ -61,6 +64,9 @@ export default function App() {
       case 'daily-challenge': return <DailyChallengePage />;
       case 'problems':        return <ProblemsPage />;
       case 'mock-interview':  return <MockInterviewPage />;
+      case 'system-design':   return <SystemDesignPage />;
+      case 'code-review':     return <CodeReviewPage />;
+      case 'behavioral':      return <BehavioralPage />;
       default:                return <DashboardPage />;
     }
   };

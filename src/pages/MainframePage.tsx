@@ -75,6 +75,22 @@ export function MainframePage() {
         {/* Prestige System */}
         <PrestigeSection />
 
+        {/* Practice Modes */}
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            onClick={() => setCurrentView('system-design')}
+            className="py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
+          >
+            🏗️ System Design Canvas
+          </button>
+          <button
+            onClick={() => setCurrentView('code-review')}
+            className="py-3 bg-violet-600 hover:bg-violet-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
+          >
+            🔍 Code Review Arena
+          </button>
+        </div>
+
         {/* Portfolio Export */}
         <button
           onClick={() => setShowPortfolio(true)}

@@ -83,7 +83,33 @@ export interface QuizQuestion {
 }
 
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
-export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe' | 'review' | 'daily-challenge' | 'problems' | 'mock-interview' | 'system-design' | 'code-review' | 'behavioral';
+export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe' | 'review' | 'daily-challenge' | 'problems' | 'mock-interview' | 'system-design' | 'code-review' | 'behavioral' | 'salary-negotiation' | 'factions' | 'learning-paths';
+
+export type FactionId = 'frontend' | 'backend' | 'devops' | 'fullstack';
+
+export interface FactionSeason {
+  month: string;
+  factionScores: Record<FactionId, number>;
+  playerContribution: number;
+}
+
+export interface LearningPath {
+  id: string;
+  title: string;
+  description: string;
+  duration: string;
+  icon: string;
+  milestones: LearningMilestone[];
+}
+
+export interface LearningMilestone {
+  id: string;
+  title: string;
+  description: string;
+  categories: string[];
+  requiredScore: number;
+  reward: number;
+}
 
 export interface TelemetryState {
   totalEffectiveTokens: number;

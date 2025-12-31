@@ -89,6 +89,14 @@ export const MockInterviewPage = () => {
           ))}
         </div>
 
+        {passed && (
+          <button
+            onClick={() => setCurrentView('salary-negotiation')}
+            className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-widest text-xs rounded-xl cursor-pointer mb-2 transition-all shadow-sm"
+          >
+            Negotiate Salary 💰
+          </button>
+        )}
         <button
           onClick={() => setCurrentView('dashboard')}
           className="w-full py-3 bg-slate-900 text-white font-bold uppercase tracking-widest text-xs rounded-xl cursor-pointer"

@@ -21,6 +21,9 @@ import { MockInterviewPage } from '../pages/MockInterviewPage';
 import { SystemDesignPage } from '../pages/SystemDesignPage';
 import { CodeReviewPage } from '../pages/CodeReviewPage';
 import { BehavioralPage } from '../pages/BehavioralPage';
+import { SalaryNegotiationPage } from '../pages/SalaryNegotiationPage';
+import { FactionsPage } from '../pages/FactionsPage';
+import { LearningPathsPage } from '../pages/LearningPathsPage';
 import { NetworkMonitor } from '../widgets/NetworkMonitor';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
 import { useCloudSync } from '../features/cloud-sync/hooks/useCloudSync';
@@ -66,8 +69,11 @@ export default function App() {
       case 'mock-interview':  return <MockInterviewPage />;
       case 'system-design':   return <SystemDesignPage />;
       case 'code-review':     return <CodeReviewPage />;
-      case 'behavioral':      return <BehavioralPage />;
-      default:                return <DashboardPage />;
+      case 'behavioral':          return <BehavioralPage />;
+      case 'salary-negotiation': return <SalaryNegotiationPage />;
+      case 'factions':           return <FactionsPage />;
+      case 'learning-paths':     return <LearningPathsPage />;
+      default:                   return <DashboardPage />;
     }
   };
 

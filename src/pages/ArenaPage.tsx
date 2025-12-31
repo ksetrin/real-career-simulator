@@ -127,6 +127,13 @@ export const ArenaPage = () => {
       <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="The Arena" sections={ARENA_HELP} />
       <ViewHeader title="The Arena" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
 
+      <button
+        onClick={() => setCurrentView('behavioral')}
+        className="w-full mb-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
+      >
+        🌟 Behavioral Interview Track (STAR)
+      </button>
+
       {raidTickets > 0 && (
         <button
           onClick={startRaid}

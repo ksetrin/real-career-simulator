@@ -7,7 +7,8 @@ import type {
   TelemetryState,
   RaidState,
   ViewType,
-  Offer
+  Offer,
+  FactionId
 } from '../types';
 
 export interface AppSlice {
@@ -59,6 +60,12 @@ export interface PlayerSlice {
   dailyChallengeStreak: number;
   dailyChallengeLastDate: string;
   prestige: number;
+  // Wave 48: Factions
+  faction: FactionId | null;
+  factionContribution: number;
+  // Wave 52: Learning Paths
+  activeLearningPathId: string | null;
+  learningPathProgress: Record<string, number>;
   setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
   applyEvaluationResult: (payload: EvaluationResultPayload) => void;
   applyTrainingResult: (payload: TrainingResultPayload) => void;
@@ -70,6 +77,10 @@ export interface PlayerSlice {
   completeDailyChallenge: (crystalReward: number) => void;
   checkDailyChallengeReset: () => void;
   performPrestige: () => void;
+  setFaction: (f: FactionId) => void;
+  addFactionContribution: (points: number) => void;
+  setActiveLearningPath: (id: string | null) => void;
+  advanceLearningPath: (pathId: string) => void;
 }
 
 export interface EconomySlice {
@@ -175,6 +186,10 @@ export interface GameStoreActions {
   completeDailyChallenge: PlayerSlice['completeDailyChallenge'];
   checkDailyChallengeReset: PlayerSlice['checkDailyChallengeReset'];
   performPrestige: PlayerSlice['performPrestige'];
+  setFaction: PlayerSlice['setFaction'];
+  addFactionContribution: PlayerSlice['addFactionContribution'];
+  setActiveLearningPath: PlayerSlice['setActiveLearningPath'];
+  advanceLearningPath: PlayerSlice['advanceLearningPath'];
   // economy
   setCrystals: EconomySlice['setCrystals'];
   setRaidTickets: EconomySlice['setRaidTickets'];

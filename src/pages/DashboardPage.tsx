@@ -76,7 +76,8 @@ export const DashboardPage = () => {
     { view: 'training', label: 'Grind', title: 'Training Grounds', desc: 'Fast-paced multiple choice tests without the Oracle.', icon: '📚', color: 'hover:border-rose-300 hover:shadow-md', textColor: 'text-rose-605' },
     { view: 'problems', label: 'Code', title: 'Live Code Arena', desc: 'Write real implementations — debounce, curry, LRU cache and more.', icon: '💻', color: 'hover:border-emerald-300 hover:shadow-md', textColor: 'text-emerald-600' },
     { view: 'mock-interview', label: 'Interview', title: 'Mock Interview', desc: '5 questions, 20 min timer — simulate a real tech interview.', icon: '🎯', color: 'hover:border-indigo-300 hover:shadow-md', textColor: 'text-indigo-600' },
-    { view: 'mainframe', label: 'Analytics', title: 'The Mainframe', desc: 'View your Neural Heat and corporate affinities.', icon: '📊', color: 'hover:border-sky-300 hover:shadow-md', textColor: 'text-sky-600' }
+    { view: 'mainframe', label: 'Analytics', title: 'The Mainframe', desc: 'View your Neural Heat and corporate affinities.', icon: '📊', color: 'hover:border-sky-300 hover:shadow-md', textColor: 'text-sky-600' },
+    { view: 'factions', label: 'Community', title: 'Factions', desc: 'Join a faction and compete in monthly season rankings.', icon: '⚔️', color: 'hover:border-violet-300 hover:shadow-md', textColor: 'text-violet-600' }
   ];
 
   return (

@@ -1,5 +1,5 @@
 import type { StateCreator } from 'zustand';
-import type { Question, Evaluation, Offer } from '../../../shared/types';
+import type { Question, Evaluation, Offer, FactionId } from '../../../shared/types';
 import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload } from '../../../shared/store/types';
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
 import questionsData from '../../../data/questions';
@@ -84,6 +84,12 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   dailyChallengeCompleted: false,
   dailyChallengeStreak: 0,
   dailyChallengeLastDate: '',
+  // Wave 48: Factions
+  faction: null,
+  factionContribution: 0,
+  // Wave 52: Learning Paths
+  activeLearningPathId: null,
+  learningPathProgress: {},
 
   setInventory: (val) =>
     set((state: BaseGameState) => ({
@@ -240,6 +246,21 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       archiveLogs: [],
       seenQuestionsToday: [],
       currentQuestionId: null,
+    })),
+
+  setFaction: (f: FactionId) => set({ faction: f }),
+
+  addFactionContribution: (points: number) =>
+    set((state: BaseGameState) => ({ factionContribution: state.factionContribution + points })),
+
+  setActiveLearningPath: (id: string | null) => set({ activeLearningPathId: id }),
+
+  advanceLearningPath: (pathId: string) =>
+    set((state: BaseGameState) => ({
+      learningPathProgress: {
+        ...state.learningPathProgress,
+        [pathId]: (state.learningPathProgress[pathId] ?? 0) + 1,
+      },
     })),
 });
 

@@ -89,6 +89,12 @@ export function MainframePage() {
           >
             🔍 Code Review Arena
           </button>
+          <button
+            onClick={() => setCurrentView('learning-paths')}
+            className="py-3 col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
+          >
+            🗺️ Learning Paths
+          </button>
         </div>
 
         {/* Portfolio Export */}

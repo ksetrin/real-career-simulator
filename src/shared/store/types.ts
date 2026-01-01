@@ -66,6 +66,9 @@ export interface PlayerSlice {
   // Wave 52: Learning Paths
   activeLearningPathId: string | null;
   learningPathProgress: Record<string, number>;
+  // Wave 60: Narrative Layer
+  seenNarrativeScenes: string[];
+  markNarrativeSeen: (id: string) => void;
   setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
   applyEvaluationResult: (payload: EvaluationResultPayload) => void;
   applyTrainingResult: (payload: TrainingResultPayload) => void;
@@ -190,6 +193,7 @@ export interface GameStoreActions {
   addFactionContribution: PlayerSlice['addFactionContribution'];
   setActiveLearningPath: PlayerSlice['setActiveLearningPath'];
   advanceLearningPath: PlayerSlice['advanceLearningPath'];
+  markNarrativeSeen: PlayerSlice['markNarrativeSeen'];
   // economy
   setCrystals: EconomySlice['setCrystals'];
   setRaidTickets: EconomySlice['setRaidTickets'];

@@ -42,6 +42,7 @@ export function MainframePage() {
   const [showHelp, setShowHelp] = useState(false);
   const [showPortfolio, setShowPortfolio] = useState(false);
   // Subscribe to Zustand state
+  const level = useGameStore(state => state.level);
   const telemetry = useGameStore(state => state.telemetry);
   const skills = useGameStore(state => state.skills);
   const providers = useGameStore(state => state.providers);
@@ -94,6 +95,14 @@ export function MainframePage() {
             className="py-3 col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
           >
             🗺️ Learning Paths
+          </button>
+          <button
+            onClick={() => level >= 10 ? setCurrentView('mentor') : undefined}
+            disabled={level < 10}
+            title={level < 10 ? 'Требуется уровень 10' : undefined}
+            className="py-3 col-span-2 bg-amber-600 hover:bg-amber-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
+          >
+            🎓 Mentor Mode {level < 10 ? `(Lvl 10)` : ''}
           </button>
         </div>
 

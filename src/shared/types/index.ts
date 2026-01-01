@@ -83,7 +83,18 @@ export interface QuizQuestion {
 }
 
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
-export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe' | 'review' | 'daily-challenge' | 'problems' | 'mock-interview' | 'system-design' | 'code-review' | 'behavioral' | 'salary-negotiation' | 'factions' | 'learning-paths';
+export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe' | 'review' | 'daily-challenge' | 'problems' | 'mock-interview' | 'system-design' | 'code-review' | 'behavioral' | 'salary-negotiation' | 'factions' | 'learning-paths' | 'mentor';
+
+export interface NarrativeMessage {
+  role: 'mentor' | 'player';
+  text: string; // может содержать {level}, {streak}, {crystals}
+}
+
+export interface NarrativeScene {
+  level: number; // триггер на уровне 5, 10, 15, 20, 25
+  id: string;
+  messages: NarrativeMessage[];
+}
 
 export type FactionId = 'frontend' | 'backend' | 'devops' | 'fullstack';
 

@@ -90,6 +90,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   // Wave 52: Learning Paths
   activeLearningPathId: null,
   learningPathProgress: {},
+  // Wave 60: Narrative Layer
+  seenNarrativeScenes: [],
 
   setInventory: (val) =>
     set((state: BaseGameState) => ({
@@ -246,6 +248,13 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       archiveLogs: [],
       seenQuestionsToday: [],
       currentQuestionId: null,
+    })),
+
+  markNarrativeSeen: (id: string) =>
+    set((state: BaseGameState) => ({
+      seenNarrativeScenes: state.seenNarrativeScenes.includes(id)
+        ? state.seenNarrativeScenes
+        : [...state.seenNarrativeScenes, id],
     })),
 
   setFaction: (f: FactionId) => set({ faction: f }),

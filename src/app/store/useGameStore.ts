@@ -83,6 +83,7 @@ export const useGameStoreImpl = create<GameState>()(
           addFactionContribution: player.addFactionContribution,
           setActiveLearningPath: player.setActiveLearningPath,
           advanceLearningPath: player.advanceLearningPath,
+          markNarrativeSeen: player.markNarrativeSeen,
           setCrystals: economy.setCrystals,
           setRaidTickets: economy.setRaidTickets,
           addCrystals: economy.addCrystals,
@@ -177,6 +178,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (merged.activeOffer === undefined) merged.activeOffer = null;
         if (merged.rolledOffer === undefined) merged.rolledOffer = null;
         if (!Array.isArray(merged.unlockedSkills)) merged.unlockedSkills = [];
+        if (!Array.isArray(merged.seenNarrativeScenes)) merged.seenNarrativeScenes = [];
 
         return merged;
       },

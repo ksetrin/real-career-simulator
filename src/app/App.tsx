@@ -24,6 +24,9 @@ import { BehavioralPage } from '../pages/BehavioralPage';
 import { SalaryNegotiationPage } from '../pages/SalaryNegotiationPage';
 import { FactionsPage } from '../pages/FactionsPage';
 import { LearningPathsPage } from '../pages/LearningPathsPage';
+import { MentorPage } from '../pages/MentorPage';
+import { useNarrative } from '../features/narrative/model/useNarrative';
+import { NarrativeModal } from '../features/narrative/ui/NarrativeModal';
 import { NetworkMonitor } from '../widgets/NetworkMonitor';
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary';
 import { useCloudSync } from '../features/cloud-sync/hooks/useCloudSync';
@@ -35,10 +38,14 @@ export default function App() {
   const currentView = useGameStore(state => state.currentView);
   const raidState = useGameStore(state => state.raidState);
   const level = useGameStore(state => state.level);
+  const crystals = useGameStore(state => state.crystals);
+  const streak = useGameStore(state => state.streak);
   const showLevelUp = useGameStore(state => state.showLevelUp);
   const setShowLevelUp = useGameStore(state => state.actions.setShowLevelUp);
   const checkDailyReset = useGameStore(state => state.actions.checkDailyReset);
   const checkDailyChallengeReset = useGameStore(state => state.actions.checkDailyChallengeReset);
+
+  const narrative = useNarrative(level, crystals, streak);
 
   useEffect(() => {
     checkDailyReset();
@@ -73,6 +80,7 @@ export default function App() {
       case 'salary-negotiation': return <SalaryNegotiationPage />;
       case 'factions':           return <FactionsPage />;
       case 'learning-paths':     return <LearningPathsPage />;
+      case 'mentor':             return <MentorPage />;
       default:                   return <DashboardPage />;
     }
   };
@@ -97,6 +105,16 @@ export default function App() {
           show={showLevelUp}
           onClose={() => setShowLevelUp(false)}
         />
+
+        {narrative.isOpen && narrative.pendingScene && (
+          <NarrativeModal
+            scene={narrative.pendingScene}
+            currentMsgIndex={narrative.currentMsgIndex}
+            advance={narrative.advance}
+            close={narrative.close}
+            interpolate={narrative.interpolate}
+          />
+        )}
       </div>
     </ErrorBoundary>
   );

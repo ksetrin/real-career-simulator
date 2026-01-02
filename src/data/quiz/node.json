@@ -1,0 +1,2522 @@
+[
+  {
+    "id": "node_001_quiz_1",
+    "category": "node",
+    "question": "В каком порядке фазы Event Loop в Node.js выполняются за один цикл?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "poll → timers → check → close → pending → idle",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "idle/prepare → timers → poll → check → close → pending callbacks",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "timers → pending callbacks → idle/prepare → poll → check → close callbacks",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "check → timers → poll → close → pending → idle/prepare",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_001_quiz_2",
+    "category": "node",
+    "question": "Когда выполняется очередь process.nextTick() относительно фаз Event Loop и микрозадач?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перед следующей фазой Event Loop и до выполнения микрозадач",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "После завершения текущей фазы, но до микрозадач",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Внутри фазы poll вместе с I/O колбэками",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "После фазы check, перед закрытием соединений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_001_quiz_3",
+    "category": "node",
+    "question": "Какое ключевое отличие Event Loop в браузере от Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В браузере нет очереди микрозадач",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В браузере setImmediate выполняется быстрее setTimeout",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В браузере poll-фаза блокирует поток при отсутствии I/O",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "В браузере отсутствует явное разделение на фазы, а рендеринг происходит между макрозадачами",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_001_quiz_4",
+    "category": "node",
+    "question": "Что обычно выполняется раньше: setTimeout(fn, 0) или setImmediate(fn)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "setImmediate всегда раньше",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Порядок зависит от системной нагрузки и количества pending I/O в poll-фазе",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "setTimeout всегда раньше",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они выполняются одновременно в одной фазе",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_002_quiz_1",
+    "category": "node",
+    "question": "В каком порядке выполнятся колбэки: process.nextTick(), Promise.then(), setTimeout(fn, 0)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "setTimeout → Promise.then → nextTick",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "nextTick → setTimeout → Promise.then",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "nextTick → Promise.then → setTimeout",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Promise.then → nextTick → setTimeout",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_002_quiz_2",
+    "category": "node",
+    "question": "В какой фазе Event Loop Node.js выполняется setImmediate()?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "check",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "poll",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "timers",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "close callbacks",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_002_quiz_3",
+    "category": "node",
+    "question": "Какое негативное последствие возникает при рекурсивном вызове process.nextTick() внутри его же колбэка?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Переполнение стека вызовов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическое завершение процесса Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Утечка памяти из-за дублирования колбэков",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Блокировка Event Loop и предотвращение выполнения I/O и других задач",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_003_quiz_1",
+    "category": "node",
+    "question": "Какой тип Stream в Node.js предназначен для одновременного чтения и записи данных, например, для реализации TCP-сокета?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Readable",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Duplex",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Writable",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Transform",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_003_quiz_2",
+    "category": "node",
+    "question": "Что возвращает метод write() у Writable Stream, когда возникает backpressure и внутренний буфер заполнен?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "true",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "null",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "false",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "undefined",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_003_quiz_3",
+    "category": "node",
+    "question": "Как pipe() автоматически справляется с backpressure между Readable и Writable Stream?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызывает pause() и resume() в зависимости от состояния буфера",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Игнорирует его, используя неблокирующий I/O",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Форкает новый процесс для обработки данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Увеличивает размер внутреннего буфера до бесконечности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_004_quiz_1",
+    "category": "node",
+    "question": "В чём ключевое различие в модели памяти между cluster и worker_threads в Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "cluster использует SharedArrayBuffer, а worker_threads — отдельную память",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "cluster создаёт отдельные процессы с независимой памятью, а worker_threads работают в одном процессе с возможностью разделения памяти",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оба используют общую память через IPC",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оба изолируют память друг от друга",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_004_quiz_2",
+    "category": "node",
+    "question": "Для какой задачи в Node.js целесообразнее использовать worker_threads, а не cluster?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Распределение входящих HTTP-запросов между ядрами CPU",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Создание нескольких экземпляров HTTP-сервера для балансировки нагрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Управление IPC-коммуникацией между микросервисами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выполнение CPU-интенсивных вычислений (например, шифрование) внутри одного запроса",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_004_quiz_3",
+    "category": "node",
+    "question": "Как процессы в кластере (cluster) обмениваются данными между собой?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через SharedArrayBuffer и Atomics",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через внешнюю базу данных Redis",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через IPC-каналы (Inter-Process Communication)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Через общую переменную в глобальной области видимости",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_005_quiz_1",
+    "category": "node",
+    "question": "Какой сигнатурой должен обладать middleware для обработки ошибок в Express?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "(req, res, next) => {}",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "(err, req, res) => {}",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "(err, req, res, next) => {}",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "(req, res, err) => {}",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_005_quiz_2",
+    "category": "node",
+    "question": "Что произойдёт, если middleware не вызовет next() и не отправит ответ через res?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запрос зависнет, пока не истечёт таймаут сервера",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Express автоматически завершит его с кодом 404 Not Found",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Следующий middleware выполнится в асинхронном режиме",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Запрос будет проигнорирован и не попадёт в логи",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_005_quiz_3",
+    "category": "node",
+    "question": "Как изменится порядок выполнения middleware, если вызвать next(err) внутри обычного обработчика?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Все middleware выполнятся в обратном порядке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ошибка будет проигнорирована, запрос продолжит выполнение",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Express выбросит исключение и остановит процесс",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выполнятся только следующие middleware с сигнатурой (err, req, res, next)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_005_quiz_4",
+    "category": "node",
+    "question": "Какое поведение будет у app.use(myMiddleware) без указания пути?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Middleware выполнится только для корневых маршрутов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Middleware будет применяться ко всем входящим запросам",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Middleware выполнится только при ошибке 500",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Middleware будет проигнорирован до вызова app.listen()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_006_quiz_1",
+    "category": "node",
+    "question": "Как NestJS автоматически определяет тип зависимости для внедрения в конструкторе контроллера или сервиса?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "По имени параметра в конструкторе",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "По декоратору @Inject() перед каждым параметром",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "По порядку объявления классов в файле",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "По типу TypeScript, указанному в сигнатуре параметра",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_006_quiz_2",
+    "category": "node",
+    "question": "Какой областью видимости (scope) по умолчанию обладают провайдеры в NestJS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Singleton (один экземпляр на весь модуль)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Request (новый экземпляр на каждый HTTP-запрос)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Transient (новый экземпляр при каждом внедрении)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Module (экземпляр создаётся при загрузке модуля)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_006_quiz_3",
+    "category": "node",
+    "question": "Для чего используется массив exports в декораторе @Module()?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для регистрации глобальных middleware приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для определения маршрутов, доступных публично",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для предоставления провайдеров текущего модуля другим модулям",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для настройки CORS и заголовков безопасности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_006_quiz_4",
+    "category": "node",
+    "question": "Что произойдёт, если для сервиса указать область видимости Request в NestJS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сервис будет кэшироваться на время работы приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Новый экземпляр сервиса будет создаваться при каждом входящем HTTP-запросе",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Экземпляр будет создаваться только при первом обращении к сервису",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сервис будет работать только в рамках одной транзакции базы данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_007_quiz_1",
+    "category": "node",
+    "question": "В чём ключевое различие между CommonJS и ES Modules в Node.js при работе с экспортируемыми значениями?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CJS создаёт живые биндинги, а ESM копирует значения при импорте",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CJS копирует значения при импорте, а ESM предоставляет живые биндинги (live bindings)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оба модуля работают синхронно и копируют значения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ESM работает синхронно, а CJS загружает модули асинхронно",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_007_quiz_2",
+    "category": "node",
+    "question": "Как корректно импортировать CommonJS-модуль из ES Module в Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "const mod = require('./module.cjs');",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "import mod from './module.cjs';",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "const mod = await import('./module.cjs');",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "import * as mod from './module.cjs';",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_007_quiz_3",
+    "category": "node",
+    "question": "Как в Node.js включить поддержку ES Modules для всех `.js` файлов в проекте?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавить \"module\": \"true\" в package.json",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавить \"type\": \"module\" в package.json",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Переименовать все файлы в .esm",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Установить флаг --experimental-modules при запуске",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_007_quiz_4",
+    "category": "node",
+    "question": "Какие из перечисленных конфигураций в package.json корректно поддерживают выпуск библиотеки в формате Dual Package (поддержка и CommonJS, и ES Modules)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поле \"exports\" с условиями для .cjs и .mjs файлов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Поле \"main\" для CJS и \"module\" для ESM",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Поле \"type\": \"commonjs\" для всех файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование \"default\" в поле \"exports\" без указания форматов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "node_008_quiz_1",
+    "category": "node",
+    "question": "В чём принципиальное различие между событиями unhandledRejection и uncaughtException в Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "unhandledRejection возникает при синхронных ошибках, а uncaughtException — при асинхронных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "unhandledRejection относится к необработанному отклонению Promise, а uncaughtException — к синхронной ошибке, не пойманной try/catch",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оба события гарантируют, что процесс продолжит работу без потерь данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "uncaughtException можно обработать через process.on('unhandledRejection', ...), а unhandledRejection через process.on('uncaughtException', ...)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_008_quiz_2",
+    "category": "node",
+    "question": "Какое поведение рекомендуется при обработке uncaughtException в продакшен-окружении Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Игнорировать событие, так как Node.js автоматически восстановит стабильное состояние",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Записать ошибку в лог и продолжить выполнение текущего запроса",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Зафиксировать ошибку в логах и немедленно завершить процесс, перезапустив его через PM2 или systemd",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использовать domain для перехвата всех ошибок и продолжить работу в том же процессе",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_008_quiz_3",
+    "category": "node",
+    "question": "Какие из перечисленных подходов являются стандартными паттернами обработки ошибок в асинхронном Node.js коде?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование async/await в связке с try/catch",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Callback-конвенция, где первый аргумент функции зарезервирован под объект ошибки (err-first)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использование Promise.then() исключительно для обработки ошибок",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование метода Promise.prototype.catch() для перехвата отклонений",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "node_009_quiz_1",
+    "category": "node",
+    "question": "Для чего рекомендуется использовать пакет `dotenv` в Node.js приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для загрузки переменных окружения в продакшен-среде (CI/CD)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только для локальной разработки, в продакшене переменные должны инжектиться средой",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для шифрования секретов перед сохранением в файл",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для автоматической генерации `.env.example` из текущего окружения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_009_quiz_2",
+    "category": "node",
+    "question": "Какой паттерн рекомендуется использовать при старте Node.js приложения для проверки обязательных переменных окружения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Применить валидацию при инициализации (fail-fast) с помощью библиотек вроде Zod или Joi",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использовать `try-catch` при каждом обращении к `process.env`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Заменить `process.env` на `globalThis.config` без проверки типов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оставить проверку на уровень базы данных, чтобы не замедлять запуск",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_009_quiz_3",
+    "category": "node",
+    "question": "Как правильно организовать работу с `.env` файлом в команде, чтобы избежать утечки секретов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Коммитить `.env` в репозиторий с правами `readonly`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать `.env.production` и передавать его через SSH",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Добавить `.env` в `.gitignore` и создать шаблон `.env.example`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использовать `.env` файл в корне проекта без добавления в `.gitignore`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_009_quiz_4",
+    "category": "node",
+    "question": "Почему рекомендуется создавать централизованный объект конфигурации (`config.ts`), а не обращаться к `process.env` напрямую в бизнес-логике?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Это ускоряет чтение переменных за счет кэширования в памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Это позволяет обойти ограничения Node.js на размер памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Прямой доступ к `process.env` автоматически блокирует event loop",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Это обеспечивает типизацию, централизованное управление и упрощает тестирование",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_010_quiz_1",
+    "category": "node",
+    "question": "Какой нативный модуль Node.js используется для создания базового HTTP-сервера без сторонних библиотек?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`net`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`http`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`fs`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`url`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_010_quiz_2",
+    "category": "node",
+    "question": "За счет чего Fastify демонстрирует более высокую производительность по сравнению с Express?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отказ от middleware-архитектуры в пользу синхронного выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Встроенное кэширование ответов на уровне ядра Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Схема-based валидация, компиляция роутов и оптимизированная сериализация JSON",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использование нативного C++ кода вместо JavaScript",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_010_quiz_3",
+    "category": "node",
+    "question": "Какой механизм используется во Fastify для маршрутизации запросов, обеспечивающий высокую скорость?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`find-my-way`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`path-to-regexp`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`express-route-compiler`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`wildcard-router`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_010_quiz_4",
+    "category": "node",
+    "question": "В каком сценарии выбор Express все еще может быть предпочтительнее Fastify?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда требуется максимальная производительность при высокой нагрузке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда важна огромная экосистема плагинов и обратная совместимость legacy-кода",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Когда нужно использовать JSON Schema для валидации запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда проект разрабатывается с нуля с использованием TypeScript",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_010_quiz_5",
+    "category": "node",
+    "question": "Как Fastify обрабатывает валидацию входящих данных (body, query, params)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через промежуточные middleware, написанные на чистом JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически через TypeScript компилятор во время выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Валидация во Fastify отключена по умолчанию и включается только вручную",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через схемы на основе JSON Schema, которые компилируются в функции валидации",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_011_quiz_1",
+    "category": "node",
+    "question": "Почему выполнение длительной синхронной CPU-интенсивной операции в Node.js приводит к блокировке Event Loop?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Node.js использует пул потоков libuv для синхронного кода, который исчерпывается при нагрузке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Основной поток V8 однопоточный и выполняет синхронный код последовательно, не отдавая контроль Event Loop",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Event Loop в Node.js работает только с асинхронными операциями ввода-вывода и игнорирует таймеры",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Node.js автоматически переключается в многопоточный режим при обнаружении CPU-нагрузки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_011_quiz_2",
+    "category": "node",
+    "question": "В чем ключевое архитектурное преимущество worker_threads перед child_process для CPU-intensive задач в Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "worker_threads не требуют установки дополнительных пакетов и работают из коробки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "child_process автоматически масштабируется на несколько ядер без настройки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "worker_threads позволяют обмениваться данными через разделяемую память (SharedArrayBuffer), что снижает накладные расходы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "worker_threads работают в отдельном процессе и полностью изолированы от памяти основного потока",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_011_quiz_3",
+    "category": "node",
+    "question": "Согласно общепринятой практике, если синхронная операция в Node.js занимает более 10 мс, что следует сделать?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вынести операцию в отдельный поток/процесс или разбить на чанки через setImmediate",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Увеличить размер пула потоков libuv через переменную окружения UV_THREADPOOL_SIZE",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать process.nextTick для ускорения выполнения текущего стека вызовов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Переключить Node.js в режим Cluster для автоматического распределения нагрузки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_012_quiz_1",
+    "category": "node",
+    "question": "Какое основное ограничение у in-memory кэширования (например, через Map или lru-cache) в распределенной системе на Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Низкая скорость чтения по сравнению с внешними системами",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Невозможность установки TTL для ключей без использования сторонних библиотек",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Данные не шарятся между инстансами приложения и теряются при перезапуске процесса",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Высокое потребление оперативной памяти на каждом сервере из-за дублирования данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_012_quiz_2",
+    "category": "node",
+    "question": "Какая стратегия кэширования подразумевает, что приложение самостоятельно проверяет наличие данных в кэше перед обращением к базе данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Write-Through (данные записываются одновременно в кэш и БД)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Read-Through (кэш сам загружает данные из БД при промахе)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Cache-Aside (приложение управляет логикой чтения/записи кэша)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Write-Behind (данные сначала пишутся в кэш, потом асинхронно в БД)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_012_quiz_3",
+    "category": "node",
+    "question": "Как эффективно инвалидировать кэш на всех инстансах приложения в распределенной системе на Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Периодически перезапускать все серверы приложения для очистки памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Настроить HTTP-заголовки Cache-Control: no-store для всех запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать localStorage браузера для синхронизации состояния между серверами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать механизм Pub/Sub в Redis для рассылки сообщений об обновлении данных",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_012_quiz_4",
+    "category": "node",
+    "question": "Какой механизм HTTP-кэширования использует хеш-сумму содержимого ресурса для проверки его актуальности без загрузки полного тела ответа?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ETag",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Last-Modified",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Cache-Control",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Expires",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_013_quiz_1",
+    "category": "node",
+    "question": "Когда использование fs.readFileSync является допустимым подходом в production-приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При чтении логов в реальном времени",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При загрузке конфигурационных файлов на старте",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "При обработке пользовательских загрузок",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При мониторинге изменений файлов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_013_quiz_2",
+    "category": "node",
+    "question": "Как получить значение __dirname в модуле с типом type: module (ESM)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать глобальную переменную __dirname",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать process.cwd()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Подключить пакет __dirname",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать import.meta.url и new URL()",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_013_quiz_3",
+    "category": "node",
+    "question": "Какой метод Node.js рекомендуется использовать для обработки файлов размером более 1 ГБ, чтобы не исчерпать память?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "fs.readFileSync()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "fs.promises.readFile()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "fs.createReadStream()",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "fs.readFile()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_013_quiz_4",
+    "category": "node",
+    "question": "В чём ключевое различие между path.join() и path.resolve()?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "path.resolve() делает путь абсолютным, path.join() просто объединяет сегменты",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "path.join() всегда возвращает абсолютный путь, path.resolve() — относительный",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "path.resolve() нормализует путь, но не делает его абсолютным",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они полностью идентичны в большинстве случаев",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_013_quiz_5",
+    "category": "node",
+    "question": "Какой путь импорта используется для получения Promise-версии модуля fs в ESM?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'fs'",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "'fs/promise'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "'fs/promised'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "'fs/promises'",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_014_quiz_1",
+    "category": "node",
+    "question": "В чём заключается главная опасность использования Buffer.allocUnsafe(size) вместо Buffer.alloc(size)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он работает медленнее из-за дополнительных проверок",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Содержимое буфера может содержать старые данные из памяти",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он автоматически преобразует данные в base64",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он блокирует Event Loop до выделения памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_014_quiz_2",
+    "category": "node",
+    "question": "Какое утверждение о классе Buffer в Node.js является верным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он динамически расширяется при добавлении данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он хранит данные в формате JSON",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он является подклассом Uint8Array",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Он автоматически очищает память после использования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_014_quiz_3",
+    "category": "node",
+    "question": "Как правильно преобразовать строку 'Hello' в base64-представление с помощью Buffer?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Buffer.from('Hello').toString('base64')",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Buffer.from('Hello', 'base64').toString()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Buffer.toBase64('Hello')",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Buffer.encode('Hello', 'utf8')",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_014_quiz_4",
+    "category": "node",
+    "question": "Какой механизм Node.js позволяет разделить данные между основным потоком и worker_threads без копирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Buffer.share()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "SharedArrayBuffer + Atomics",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Buffer.clone()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "process.send()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_014_quiz_5",
+    "category": "node",
+    "question": "Какое кодирование по умолчанию используется в Buffer.from(data) при передаче строки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'utf8'",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "'ascii'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "'hex'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "'binary'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_015_quiz_1",
+    "category": "node",
+    "question": "Что произойдет при повторном вызове `require('./utils')`, если этот модуль уже был загружен ранее в процессе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Файл выполнится заново, и вернется новый объект",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Вернется кэшированный объект экспорта из `require.cache`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Вызовет ошибку `MODULE_NOT_FOUND`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Загрузит модуль в отдельный контекст (VM)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_015_quiz_2",
+    "category": "node",
+    "question": "Как правильно удалить модуль из кэша `require.cache`, чтобы при следующем `require()` он загрузился заново?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`delete require.cache('./utils')`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`require.cache.clear()`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`delete require.cache[require.resolve('./utils')]`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`require.invalidate('./utils')`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_015_quiz_3",
+    "category": "node",
+    "question": "Как CommonJS обрабатывает циклические зависимости (модуль A требует B, а B требует A)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Возвращает частично выполненный экспорт того модуля, который уже находится в процессе выполнения",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Вызывает бесконечную рекурсию и падает с `RangeError`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Полностью блокирует загрузку обоих модулей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически перестраивает граф зависимостей в рантайме",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_016_quiz_1",
+    "category": "node",
+    "question": "Какой сигнал отправляет Kubernetes подопу по умолчанию перед принудительным завершением (SIGKILL)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SIGKILL",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "SIGTERM",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "SIGHUP",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SIGSTOP",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_016_quiz_2",
+    "category": "node",
+    "question": "Какое поведение эндпоинта `/readiness` корректно при инициации graceful shutdown?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Возвращать 200 OK до полного завершения процесса",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возвращать 503 Service Unavailable, чтобы снять под с балансировщика",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Блокировать все запросы и возвращать 403 Forbidden",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически перезапускать под через liveness probe",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_016_quiz_3",
+    "category": "node",
+    "question": "Какие из перечисленных практик являются обязательными при реализации graceful shutdown в Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отлов сигналов SIGTERM и SIGINT",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Немедленный вызов `process.exit(0)` при получении сигнала",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Закрытие активных соединений с БД и очередями сообщений",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Возврат статуса 503 из readiness-проба",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "node_017_quiz_1",
+    "category": "node",
+    "question": "Какие настройки module и target в tsconfig.json рекомендуется использовать для современного Node.js проекта?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "module: 'ESNext', target: 'ES5'",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "module: 'CommonJS' или 'NodeNext', target: 'ES2022'",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "module: 'AMD', target: 'ES2015'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "module: 'System', target: 'ESNext'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_017_quiz_2",
+    "category": "node",
+    "question": "В чём заключается основное преимущество tsx перед ts-node при разработке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "tsx компилирует код в JS перед запуском, что экономит место на диске",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "tsx позволяет запускать TypeScript только в production окружении",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "tsx работает быстрее благодаря использованию esbuild и поддерживает watch mode",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "tsx автоматически заменяет необходимость в @types/node",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_017_quiz_3",
+    "category": "node",
+    "question": "Как правильно настроить TypeScript для работы с ESM в Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать module: 'NodeNext', moduleResolution: 'NodeNext' и импортировать файлы с расширением .js",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Установить module: 'CommonJS' и импортировать файлы с расширением .ts",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключить strict: true и использовать глобальные типы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Настроить outDir: './src' для прямого запуска файлов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_017_quiz_4",
+    "category": "node",
+    "question": "Какое правило обязательно соблюдать при деплое TypeScript-приложения в production?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать ts-node для экономии оперативной памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отключать strict: true для ускорения сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Всегда предварительно компилировать код в JS и запускать файлы из dist/",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Запускать приложение напрямую из исходников (src/)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_018_quiz_1",
+    "category": "node",
+    "question": "Для чего в первую очередь предназначена библиотека supertest в экосистеме Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для написания unit-тестов бизнес-логики и сервисов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для мокинга внешних HTTP-запросов к сторонним API",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для управления миграциями базы данных в тестовом окружении",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для тестирования HTTP-запросов к Express/Fastify без необходимости запуска сервера",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_018_quiz_2",
+    "category": "node",
+    "question": "Какой подход к работе с базой данных считается наиболее надёжным для интеграционных тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование продакшн-базы данных с ручным сбросом данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полное мокирование драйвера базы данных без реальных запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Изоляция через отдельную тестовую БД или транзакции с откатом после каждого теста",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отказ от тестирования БД в пользу unit-тестов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_018_quiz_3",
+    "category": "node",
+    "question": "В чём ключевое преимущество Testcontainers перед простым мокингом драйверов БД в тестах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он ускоряет выполнение тестов за счёт использования in-memory баз",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он позволяет запускать реальную PostgreSQL/Redis в Docker, повышая достоверность тестов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он полностью заменяет необходимость в supertest для проверки API",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он автоматически генерирует тестовые данные с помощью @faker-js/faker",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_018_quiz_4",
+    "category": "node",
+    "question": "Какие из перечисленных инструментов упоминаются в контексте тестирования Node.js API?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jest / Vitest (unit-тесты)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "supertest (интеграционные тесты)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Testcontainers (эмуляция реальной БД)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Webpack (сборка и тестирование)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "node_019_quiz_1",
+    "category": "node",
+    "question": "Какая основная проблема возникает при использовании алгоритма Fixed Window для rate limiting?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Высокая нагрузка на CPU из-за постоянного хеширования ключей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Проблема \"thundering herd\" на границе окна, когда запросы накапливаются к концу интервала",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Невозможность работы с распределёнными системами и Redis",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Утечка памяти при длительной работе сервера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_019_quiz_2",
+    "category": "node",
+    "question": "В чём ключевое архитектурное отличие алгоритма Token Bucket от Leaky Bucket?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Leaky Bucket допускает кратковременные всплески (burst) запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Token Bucket работает только на уровне CDN, а Leaky Bucket — в коде",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Token Bucket позволяет накапливать токены и обрабатывать всплески трафика, а Leaky Bucket выдаёт запросы с постоянной скоростью",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Leaky Bucket требует обязательного использования базы данных Redis",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_019_quiz_3",
+    "category": "node",
+    "question": "Какие стандартные HTTP-заголовки должен возвращать сервер для информирования клиента о текущем статусе rate limiting?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "X-RateLimit-Count, X-RateLimit-Window, X-RateLimit-End",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "X-RateLimit-Status, X-RateLimit-Code, X-RateLimit-Message",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "X-RateLimit-IP, X-RateLimit-Key, X-RateLimit-User",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_019_quiz_4",
+    "category": "node",
+    "question": "Где наиболее эффективно и экономично реализовывать базовую защиту от DDoS и rate limiting для Node.js приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Внутри каждого обработчика маршрута Express",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "На уровне Node.js cluster-процессов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В базе данных Redis",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На уровне Nginx или CDN (например, Cloudflare)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_020_quiz_1",
+    "category": "node",
+    "question": "Чем библиотека `ws` принципиально отличается от Socket.io?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`ws` поддерживает только TCP, а не WebSocket",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`ws` — минималистичная библиотека, а Socket.io добавляет комнаты, неймспейсы, события и фоллбэки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`ws` работает только в браузере, а Socket.io — исключительно на сервере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`ws` автоматически масштабируется через Redis, а Socket.io — нет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_020_quiz_2",
+    "category": "node",
+    "question": "Как в `ws` правильно обнаруживать и закрывать \"мёртвые\" WebSocket-соединения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "С помощью `ws.ping()` и прослушивания события `pong`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Через событие `ws.on('error')` с последующим вызовом `ws.close()`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через периодический вызов `ws.close()` без причины для проверки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "С помощью таймера `setTimeout` внутри `ws.on('message')`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_020_quiz_3",
+    "category": "node",
+    "question": "Как правильно реализовать broadcast-рассылку сообщения всем подключённым клиентам в `ws`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`wss.clients.forEach(client => client.send(data))`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`wss.broadcast(data)`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`wss.clients.map(client => client.postMessage(data))`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`wss.clients.forEach(client => client.readyState === WebSocket.OPEN && client.send(data))`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_020_quiz_4",
+    "category": "node",
+    "question": "Как масштабировать WebSocket-сервер на несколько Node.js процессов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать `wss.clients` на каждом процессе и синхронизировать их через `localStorage`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать глобальные переменные Node.js для хранения клиентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Настроить Redis pub/sub: каждый процесс публикует сообщения в Redis, а все процессы подписываются и бродкастят своим клиентам",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Напрямую передавать данные между процессами через `child_process.fork`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_021_quiz_1",
+    "category": "node",
+    "question": "Какой флаг запуска Node.js необходимо использовать, чтобы приостановить выполнение скрипта на самой первой строке до подключения отладчика?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "--inspect",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "--inspect-brk",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "--debug",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "--dev",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_021_quiz_2",
+    "category": "node",
+    "question": "Как включить подробный вывод отладочной информации для всех маршрутов Express, используя пакет `debug`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "DEBUG=true node app.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "DEBUG=express node app.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "NODE_DEBUG=express node app.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "DEBUG=express:* node app.js",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_021_quiz_3",
+    "category": "node",
+    "question": "Какой подход наиболее подходит для локального обнаружения утечек памяти в Node.js без использования сторонних APM-систем?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запуск с флагом --expose-gc и мониторинг process.memoryUsage()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использование console.trace() для каждого запроса",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Включение --async-context-api и анализ стека вызовов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Настройка NODE_ENV=production для автоматического сбора дампов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_021_quiz_4",
+    "category": "node",
+    "question": "Какой параметр конфигурации в launch.json для VS Code обязательно указывает тип отладчика для Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "\"type\": \"nodejs\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "\"type\": \"debug-node\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "\"type\": \"node\"",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "\"type\": \"v8\"",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_022_quiz_1",
+    "category": "node",
+    "question": "Какой тип хранилища в multer следует использовать, если файлы нужно обрабатывать исключительно в оперативной памяти (буфере), не записывая их на диск?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "diskStorage",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "memoryStorage",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "cloudStorage",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "tempStorage",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_022_quiz_2",
+    "category": "node",
+    "question": "Почему при валидации загруженных файлов в multer рекомендуется использовать библиотеку file-type вместо проверки поля req.file.mimetype?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "req.file.mimetype всегда равен null при загрузке файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "file-type автоматически сканирует файлы на вирусы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "file-type проверяет magic bytes, а не доверяет заголовку Content-Type от клиента",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "req.file.mimetype поддерживает только изображения, а file-type — любые форматы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_022_quiz_3",
+    "category": "node",
+    "question": "Какой подход является наиболее эффективным для загрузки больших файлов напрямую в облачное хранилище (например, S3) через Express?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать memoryStorage и передать буфер в SDK S3",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Настроить multer на запись в временную папку, а затем загрузить файл",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключить multer и использовать нативный fs.createReadStream",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать потоковую передачу (streaming) напрямую из req в S3",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_022_quiz_4",
+    "category": "node",
+    "question": "Как правильно ограничить максимальный размер загружаемого файла в middleware multer?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "multer({ limits: { fileSize: 5 * 1024 * 1024 } })",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "multer({ limits: { fileSize: '5MB' } })",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "multer({ maxFileSize: 5000000 })",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "multer({ sizeLimit: '5MB' })",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_023_quiz_1",
+    "category": "node",
+    "question": "Какая основная задача PM2 в экосистеме Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компиляция TypeScript-кода в JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Управление процессами Node.js, включая автоперезапуск, логирование и кластеризацию",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Управление базами данных и выполнение миграций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сборка и оптимизация фронтенд-приложений через webpack",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_023_quiz_2",
+    "category": "node",
+    "question": "Какая команда PM2 запустит приложение в кластерном режиме, автоматически распределяя нагрузку между всеми доступными ядрами CPU?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "pm2 start app.js --cluster",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "pm2 start app.js --workers=all",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "pm2 start app.js -i 0",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "pm2 start app.js -i max",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_023_quiz_3",
+    "category": "node",
+    "question": "Какой метод PM2 обеспечивает перезагрузку приложения без остановки входящих запросов (zero-downtime reload)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "pm2 reload myapp",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "pm2 restart myapp",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "pm2 stop && pm2 start myapp",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "pm2 restart --graceful myapp",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_023_quiz_4",
+    "category": "node",
+    "question": "Какой файл обычно используется в PM2 для централизованного хранения конфигурации, переменных окружения и настроек для разных сред (dev/prod)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": ".env.production",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "pm2.config.json",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ecosystem.config.js",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "docker-compose.yml",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_023_quiz_5",
+    "category": "node",
+    "question": "Почему использование PM2 внутри Docker-контейнеров или Kubernetes-подов обычно не рекомендуется?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "PM2 не поддерживает современные версии Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Контейнерные платформы уже управляют жизненным циклом процессов и масштабированием, что делает PM2 избыточным и опасным для распределения ресурсов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "PM2 требует установки дополнительных драйверов ядра Linux",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "PM2 блокирует работу с портами в изолированных сетях",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "node_023_quiz_6",
+    "category": "node",
+    "question": "Какая команда PM2 генерирует и устанавливает системный скрипт для автоматического запуска приложения при перезагрузке сервера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "pm2 init",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "pm2 save",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "pm2 daemonize",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "pm2 startup",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  }
+]

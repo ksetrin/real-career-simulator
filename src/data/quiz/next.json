@@ -1,0 +1,1710 @@
+[
+  {
+    "id": "next_001_quiz_1",
+    "category": "next",
+    "question": "В какой директории размещаются файлы маршрутизации в App Router по сравнению с Pages Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "/src/app vs /src/pages",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "/routes vs /pages",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "/app vs /pages",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "/components vs /pages",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_001_quiz_2",
+    "category": "next",
+    "question": "Какое утверждение верно относительно обработки layout'ов и data fetching в Pages Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Layoutы задаются через rootLayout.tsx, data fetching через fetch",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Layoutы задаются через _app.tsx и _document.tsx, data fetching через getStaticProps/getServerSideProps",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Layoutы задаются через layout.tsx, data fetching через getServerSideProps",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Layoutы задаются через _app.tsx, data fetching через useSWR",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_001_quiz_3",
+    "category": "next",
+    "question": "Можно ли одновременно использовать App Router и Pages Router в одном проекте Next.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Нет, это вызовет конфликт роутинга",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только если переименовать папку pages в pages-old",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Да, они могут сосуществовать в одном проекте",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Да, они могут сосуществовать в одном проекте",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_002_quiz_1",
+    "category": "next",
+    "question": "Какой тип компонента используется по умолчанию в App Router и когда необходимо добавить директиву 'use client'?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Клиентский по умолчанию; добавляется при использовании useState или useEffect",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Серверный по умолчанию; добавляется при необходимости использовать браузерные API или event handlers",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Серверный по умолчанию; добавляется только для стилизации компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Клиентский по умолчанию; добавляется для доступа к базе данных напрямую",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_002_quiz_2",
+    "category": "next",
+    "question": "Какие из перечисленных возможностей НЕ поддерживаются в React Server Components по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Прямой async/await запрос к базе данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование хуков useState и useEffect",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Доступ к файловой системе сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обработка событий onClick и onChange",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "next_002_quiz_3",
+    "category": "next",
+    "question": "Что произойдет с деревом компонентов, если в файле добавить директиву 'use client'?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Всё дерево потомков этого компонента станет клиентским",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Только этот файл станет клиентским, остальные останутся серверными",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Компонент будет рендериться и на сервере, и на клиенте одновременно",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Файл автоматически конвертируется в Server Component",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_003_quiz_1",
+    "category": "next",
+    "question": "Какой тип кэширования используется по умолчанию для `fetch` в Server Components App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "no-store",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "force-cache",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "network-only",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "static",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_003_quiz_2",
+    "category": "next",
+    "question": "Что происходит с идентичными `fetch`-запросами в рамках одного render pass Server Components?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выполняются параллельно",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отменяются",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Дедуплицируются (выполняется только один)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Кэшируются на клиенте",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_003_quiz_3",
+    "category": "next",
+    "question": "Как правильно настроить ISR (Incremental Static Regeneration) для `fetch` с интервалом обновления 60 секунд?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "{ cache: 'no-store', revalidate: 60 }",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "{ next: { revalidate: 60 } }",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "{ cache: 'force-cache', interval: 60 }",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "{ revalidate: 60 }",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_003_quiz_4",
+    "category": "next",
+    "question": "Какой подход используется для параллельного выполнения нескольких `fetch`-запросов в Server Components?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Promise.all",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Promise.race",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "async/await последовательно",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "fetch.all",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_003_quiz_5",
+    "category": "next",
+    "question": "Какие функции используются для инвалидации кэша после выполнения Server Actions?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "revalidatePath",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "clearCache",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "revalidateTag",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "invalidateSession",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "next_004_quiz_1",
+    "category": "next",
+    "question": "На каком рантайме выполняется Middleware в Next.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Edge Runtime",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Browser",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "V8 Isolates",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_004_quiz_2",
+    "category": "next",
+    "question": "Какие из перечисленных Node.js API недоступны в Middleware Next.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "fs",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "path",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "http",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "crypto",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "next_004_quiz_3",
+    "category": "next",
+    "question": "Какая библиотека рекомендуется для работы с JWT в Middleware из-за ограничений Edge Runtime?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "jsonwebtoken",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "jose",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "passport",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "auth0",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_004_quiz_4",
+    "category": "next",
+    "question": "Какие из перечисленных компонентов/функций используются для работы с сессиями в NextAuth.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SessionProvider",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "getServerSession()",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "useAuth()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "withAuth",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "next_004_quiz_5",
+    "category": "next",
+    "question": "Как ограничить выполнение Middleware только определёнными путями в Next.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через middleware.config",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через next.config.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через config.matcher",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Через middleware.paths",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_005_quiz_1",
+    "category": "next",
+    "question": "Как `next/image` предотвращает сдвиг макета (CLS) при загрузке изображений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматически добавляет `loading=\"lazy\"` ко всем изображениям",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Требует указания `width` и `height` (или использования `fill`)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Конвертирует изображения в формат WebP/AVIF",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Устанавливает `font-display: optional` для контейнера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_005_quiz_2",
+    "category": "next",
+    "question": "Какие форматы изображений по умолчанию генерирует `next/image` для оптимизации загрузки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только PNG и JPEG",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только SVG и WebP",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "WebP и AVIF",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "JPEG и BMP",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_005_quiz_3",
+    "category": "next",
+    "question": "Какое значение `font-display` устанавливается по умолчанию в `next/font` и какую проблему это решает?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`optional` — предотвращает CLS и FOUT",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`block` — гарантирует загрузку шрифта перед рендером",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`swap` — показывает резервный шрифт до загрузки основного",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`fallback` — отключает шрифт при ошибке сети",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_005_quiz_4",
+    "category": "next",
+    "question": "Как `next/font` решает проблему внешних запросов к Google Fonts во время рендеринга?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Кэширует шрифты в IndexedDB браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использует `@import` в глобальном CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключает шрифты до выполнения клиентского JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Загружает шрифты локально во время сборки проекта",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_005_quiz_5",
+    "category": "next",
+    "question": "Какая стратегия `next/script` выполняет скрипт после того, как страница становится интерактивной?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`beforeInteractive`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`afterInteractive`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`lazyOnload`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`worker`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_006_quiz_1",
+    "category": "next",
+    "question": "Что означает поведение \"Stale-while-revalidate\" в контексте ISR?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Страница генерируется только при каждом запросе",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Данные обновляются только при перезагрузке сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Пользователь получает устаревшую страницу, пока в фоне генерируется новая",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Страница генерируется только при сборке и никогда не обновляется",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_006_quiz_2",
+    "category": "next",
+    "question": "Какое свойство объекта опций в `fetch` отвечает за периодическое обновление страницы при использовании ISR?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`revalidate`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`cache`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`tags`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`ttl`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_006_quiz_3",
+    "category": "next",
+    "question": "Какой метод Next.js позволяет немедленно инвалидировать кэш ISR для конкретного пути после мутации данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`clearCache()`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`revalidatePath()`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`revalidateTag()`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`refreshRoute()`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_006_quiz_4",
+    "category": "next",
+    "question": "В чем ключевое отличие SSG от SSR в Next.js с точки зрения времени генерации страницы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SSG генерируется при каждом запросе, SSR при сборке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оба генерируются только при сборке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "SSG генерируется при сборке, SSR генерируется при каждом запросе",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Оба генерируются только при запросе",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_006_quiz_5",
+    "category": "next",
+    "question": "Для какого типа контента наиболее целесообразно использовать ISR вместо SSR?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Личный кабинет пользователя с real-time данными",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Динамический дашборд аналитики",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Форма обратной связи",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Страница товара в интернет-магазине",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_007_quiz_1",
+    "category": "next",
+    "question": "Что происходит с layout-файлом при навигации между маршрутами в одной и той же директории в Next.js App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перемонтируется и инициализируется заново",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Не перемонтируется и сохраняет состояние",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Удаляется из DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Передаётся как prop в родительский layout",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_007_quiz_2",
+    "category": "next",
+    "question": "Чем файл template.tsx принципиально отличается от layout.tsx при навигации между маршрутами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Template не поддерживает вложенность",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Template требует директивы 'use client'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Template монтируется заново при каждой навигации",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Template автоматически обрабатывает ошибки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_007_quiz_3",
+    "category": "next",
+    "question": "Какова основная цель использования Route Groups (папки в круглых скобках, например (admin))?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Группировка маршрутов без влияния на URL-структуру",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Скрытие файлов от компилятора",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическая генерация sitemap",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Принудительный клиентский рендеринг группы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_007_quiz_4",
+    "category": "next",
+    "question": "Какие элементы обязательно должен содержать RootLayout (файл app/layout.tsx) в Next.js App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "<head> и <meta>",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "<main> и <footer>",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "<div> и <Suspense>",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "<html> и <body>",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_007_quiz_5",
+    "category": "next",
+    "question": "Какой prop передаётся в layout-файл для рендеринга вложенных страниц или компонентов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "props",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "children",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "params",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "router",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_008_quiz_1",
+    "category": "next",
+    "question": "Какой директивой обязательно должен начинаться файл error.tsx в Next.js App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'use server'",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "'use client'",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "'use strict'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "@ts-nocheck",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_008_quiz_2",
+    "category": "next",
+    "question": "Что делает файл global-error.tsx в структуре Next.js App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Обрабатывает ошибки только в клиентских компонентах",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Заменяет not-found.tsx для API-маршрутов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обёртывает RootLayout и ловит ошибки на уровне всего приложения",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отключает Error Boundaries для оптимизации",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_008_quiz_3",
+    "category": "next",
+    "question": "Как правильно вызвать отображение страницы not-found.tsx программно из Server Component?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выбросить new Error('404')",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать router.push('/404')",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вызвать функцию notFound() из next/navigation",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Вернуть res.status(404)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_008_quiz_4",
+    "category": "next",
+    "question": "Для чего предназначен файл loading.tsx в Next.js App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для отображения fallback-состояния внутри Suspense при асинхронной загрузке данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для обработки ошибок серверных запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для принудительной блокировки UI до монтирования layout",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для кэширования статических страниц",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_008_quiz_5",
+    "category": "next",
+    "question": "Как обрабатываются ошибки внутри Server Component с помощью try/catch?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они автоматически перехватываются error.tsx",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они вызывают global-error.tsx",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они возвращают fallback UI без вызова error.tsx",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Они останавливают сборку проекта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_009_quiz_1",
+    "category": "next",
+    "question": "Где выполняется код Server Action, помеченный директивой 'use server'?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "На клиенте в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "На сервере во время выполнения запроса",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "В edge runtime только при статической генерации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "В изолированном worker-процессе на стороне клиента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_009_quiz_2",
+    "category": "next",
+    "question": "Какой метод используется для инвалидации кэша данных после выполнения Server Action, если нужно обновить конкретный URL-путь?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "revalidatePath()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "revalidateTag()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "clearCache()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "refreshRoute()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_009_quiz_3",
+    "category": "next",
+    "question": "Какой хук React предоставляет информацию о статусе отправки формы (например, isPending) при использовании Server Actions?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useActionState",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "useFormState",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "useMutation",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useFormStatus",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_009_quiz_4",
+    "category": "next",
+    "question": "Как Next.js обеспечивает защиту Server Actions от CSRF-атак?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Требует ручной настройки токенов в заголовках",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически добавляет CSRF-токен и проверяет его при вызове",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отключает CSRF-защиту для всех серверных функций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использует только IP-адрес клиента для валидации",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_010_quiz_1",
+    "category": "next",
+    "question": "Что такое Request Memoization в Next.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Кэширование HTML-страниц на CDN",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сохранение данных формы в localStorage",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Дедупликация одинаковых fetch() вызовов в рамках одного render pass",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Повторный рендеринг компонента при изменении пропсов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_010_quiz_2",
+    "category": "next",
+    "question": "Какой кэш по умолчанию используется для результатов fetch() в Next.js и как его инвалидировать?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "force-cache, инвалидация через revalidatePath() или revalidateTag()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "no-store, инвалидация через clearCache()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "memory-cache, инвалидация через flushCache()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "disk-cache, инвалидация через purgeCache()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_010_quiz_3",
+    "category": "next",
+    "question": "Как долго Next.js хранит RSC payload в Router Cache (клиентском кэше) по умолчанию для динамических маршрутов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "5 минут",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "1 час",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "До перезагрузки страницы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "30 секунд",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_010_quiz_4",
+    "category": "next",
+    "question": "Какой способ отключает кэширование данных для конкретного компонента в Next.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование useEffect вместо useMemo",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Установка dynamic: 'force-static' в route segment config",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вызов unstable_noStore() внутри компонента",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Добавление cache: 'force-cache' в опции fetch",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_011_quiz_1",
+    "category": "next",
+    "question": "Как правильно организовать структуру папок для поддержки мультиязычности в Next.js App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "pages/[locale]",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "app/[locale]",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "src/i18n/locales",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "app/locales/[lang]",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_011_quiz_2",
+    "category": "next",
+    "question": "Какую роль играет файл middleware.ts при настройке i18n в App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компилирует переводы в итоговый бандл",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отвечает за серверный рендеринг компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Определяет язык из заголовков/куков и выполняет редирект",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Генерирует статические HTML-файлы для каждого языка",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_011_quiz_3",
+    "category": "next",
+    "question": "Какой хук или функция используется для получения переводов непосредственно в Server Components?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "getTranslations()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "useTranslations()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "createTranslator()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "i18n.translate()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_011_quiz_4",
+    "category": "next",
+    "question": "Каким образом Next.js генерирует статические страницы для всех поддерживаемых локалей при сборке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использует getStaticPaths() с массивом языков",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически клонирует layout.tsx для каждого языка",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Требует ручной настройки next.config.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использует generateStaticParams() с параметром locale",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_011_quiz_5",
+    "category": "next",
+    "question": "Какой атрибут HTML-тега <html> критически важен для правильной индексации мультиязычных страниц поисковыми системами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "data-locale",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "lang={locale}",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "dir={direction}",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "hreflang={locale}",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_012_quiz_1",
+    "category": "next",
+    "question": "На какой платформе основан Edge Runtime в Next.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полная реализация Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "V8-based (не полный Node.js)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Deno runtime",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Bun runtime",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_012_quiz_2",
+    "category": "next",
+    "question": "В чем ключевое преимущество Edge Runtime по сравнению с Node.js Runtime при первом запросе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поддержка нативных C++ модулей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие необходимости в сборке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Холодный старт менее 1 мс",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Встроенная поддержка баз данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_012_quiz_3",
+    "category": "next",
+    "question": "Какой из перечисленных модулей Node.js НЕ доступен в Edge Runtime?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "fetch",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "URL",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "TextEncoder",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "fs",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_012_quiz_4",
+    "category": "next",
+    "question": "Как явно указать, что API Route должен выполняться в Edge Runtime?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "export const runtime = 'edge'",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "process.env.NODE_ENV = 'edge'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "@edge директива в импорте",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "runtime: 'edge' в next.config.js",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_012_quiz_5",
+    "category": "next",
+    "question": "В каком случае использование Edge Runtime является обязательным, а не опциональным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При работе с MongoDB",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В файле middleware.ts",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "При генерации статических страниц",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При использовании getServerSideProps",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_013_quiz_1",
+    "category": "next",
+    "question": "Как правильно объявить статические SEO-метаданные для страницы в Next.js App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "export function metadata() { return { title: '...' } }",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "export const metadata = { title: '...', description: '...' }",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "const metadata = { title: '...' }",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "export default metadata = { title: '...' }",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_013_quiz_2",
+    "category": "next",
+    "question": "Какая функция используется для генерации динамических метаданных на основе параметров роута?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "export async function getMetadata({ params }) { ... }",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "export const metadata = async ({ params }) => { ... }",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "export function metadata({ params }) { ... }",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "export async function generateMetadata({ params }, { parent }) { ... }",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_013_quiz_3",
+    "category": "next",
+    "question": "Как работает titleTemplate при его объявлении в layout.tsx, а заголовка — в page.tsx?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Заголовок из page.tsx полностью перезаписывает titleTemplate",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Необходимо вручную вызывать mergeMetadata для объединения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Next.js автоматически объединяет их, подставляя title страницы в шаблон",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "titleTemplate работает только в отдельном metadata.ts файле",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_013_quiz_4",
+    "category": "next",
+    "question": "Какие из перечисленных свойств объекта metadata используются для настройки превью при шаринге ссылки в социальных сетях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "openGraph",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "canonical",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "twitter",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "description",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "next_013_quiz_5",
+    "category": "next",
+    "question": "Как правильно сгенерировать robots.txt в Next.js App Router?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Создать файл app/robots.txt и экспортировать его как статический",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Создать app/robots.ts и экспортировать функцию, возвращающую MetadataRoute.Robots",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Настроить robots.txt через next.config.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать middleware для перехвата запросов к /robots.txt",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_013_quiz_6",
+    "category": "next",
+    "question": "Для чего используется пакет @vercel/og в контексте SEO и метаданных Next.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для валидации sitemap.xml на сервере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для автоматического добавления Twitter Cards",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для кэширования метаданных в Redis",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для динамической генерации изображений og:image на основе JSX/TSX",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "next_013_quiz_7",
+    "category": "next",
+    "question": "Что должен экспортировать файл app/sitemap.ts для корректной работы карты сайта?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Объект MetadataRoute.Sitemap или массив объектов с полями url, lastModified и т.д.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Простой массив строк с URL-адресами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Функцию generateSitemap() без экспорта",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "JSON-объект с настройками robots.txt",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

@@ -1,0 +1,4341 @@
+[
+  {
+    "id": "react_001_quiz_1",
+    "category": "react",
+    "question": "Во что компилируется JSX-код на этапе сборки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В нативный HTML, который браузер исполняет напрямую",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В последовательность вызовов функции React.createElement()",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "В JSON-объекты, описывающие структуру DOM-дерева",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "В CSS-стили, внедряемые через атрибут style",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_001_quiz_2",
+    "category": "react",
+    "question": "Как изменилось требование к импорту React в файлах с JSX начиная с версии 17?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Теперь импорт React строго обязателен для работы JSX",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Требуется импортировать только React.createElement",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Импорт React заменяется на глобальную переменную window.React",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Импорт React больше не нужен, компилятор добавляет его автоматически",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_001_quiz_3",
+    "category": "react",
+    "question": "Можно ли написать React-компонент без использования JSX?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Да, используя прямые вызовы React.createElement()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Нет, JSX является обязательным синтаксисом для React",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Да, но только для функциональных компонентов, не для классов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Да, но только если использовать TypeScript вместо JavaScript",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_002_quiz_1",
+    "category": "react",
+    "question": "Какое утверждение корректно описывает природу props в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Внутренняя память компонента, доступная только для чтения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Состояние, которое автоматически синхронизируется с сервером",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Данные, передаваемые извне, которые компонент не должен мутировать",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Глобальные переменные приложения, доступные всем компонентам",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_002_quiz_2",
+    "category": "react",
+    "question": "Что происходит при изменении внутреннего state компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компонент полностью удаляется из DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Запускается процесс перерисовки (re-render) компонента",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сбрасываются все props, переданные от родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Инициируется перезагрузка всей страницы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_002_quiz_3",
+    "category": "react",
+    "question": "Какой паттерн используется для передачи данных от дочернего компонента к родительскому в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Передача callback-функции через props",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Изменение state родителя напрямую из дочернего",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование глобальных переменных window",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтение props дочернего компонента в родительском",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_003_quiz_1",
+    "category": "react",
+    "question": "Что именно возвращает хук useState(initialValue)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Объект { value: initialValue, setValue: function }",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Массив [value, setValue]",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Промис, разрешающийся после перерисовки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сигнал (signal) для реактивного обновления",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_003_quiz_2",
+    "category": "react",
+    "question": "Почему прямая мутация состояния (например, state.items.push(newItem)) не вызывает перерисовку компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что push возвращает новую длину массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Потому что React блокирует все мутации для безопасности",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потому что React отслеживает изменения только по ссылке на объект/массив, а не по его содержимому",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Потому что хук useState автоматически клонирует данные при каждом рендере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_003_quiz_3",
+    "category": "react",
+    "question": "В каком случае обязательно нужно использовать функциональный апдейтер setState(prev => ...)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При обновлении состояния в асинхронных колбэках или при нескольких обновлениях в одном событии",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Только при работе с объектами, а не с примитивами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда нужно принудительно пропустить перерисовку",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При использовании useEffect вместо useState",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_004_quiz_1",
+    "category": "react",
+    "question": "Какой процесс React использует для сравнения нового и старого дерева Virtual DOM перед обновлением реального DOM?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tree Shaking",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Garbage Collection",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Hydration",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Reconciliation (согласование)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_004_quiz_2",
+    "category": "react",
+    "question": "Какое утверждение наиболее точно описывает производительность Virtual DOM по сравнению с прямой работой с DOM?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Virtual DOM всегда медленнее из-за накладных расходов на создание деревьев",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Virtual DOM не всегда быстрее прямой работы с DOM; его главное преимущество — абстракция и предсказуемость",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Прямая работа с DOM никогда не требует оптимизации, поэтому VDOM избыточен",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Virtual DOM работает быстрее только в Chrome, но медленнее в Firefox",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_004_quiz_3",
+    "category": "react",
+    "question": "Как Virtual DOM помогает оптимизировать обновления UI при множественных изменениях состояния?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он группирует изменения и применяет их к реальному DOM единым пакетом (batching)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Он отменяет все предыдущие обновления и перерисовывает компонент с нуля",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он игнорирует изменения в дочерних компонентах для ускорения работы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он преобразует все изменения в CSS-анимации вместо манипуляций с DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_005_quiz_1",
+    "category": "react",
+    "question": "Каким образом в классовых компонентах React обычно реализуется привязка контекста `this` к методам?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через `useContext`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через `React.memo`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через `this.method = this.method.bind(this)` или стрелочные функции",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически через `useEffect`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_005_quiz_2",
+    "category": "react",
+    "question": "Какое ключевое преимущество функциональных компонентов с хуками перед классовыми позволяет эффективно переиспользовать логику?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Создание кастомных хуков для вынесения логики",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Возможность использовать `componentDidMount`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическая оптимизация рендера",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Поддержка только синтаксиса JSX",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_005_quiz_3",
+    "category": "react",
+    "question": "Каков текущий статус классовых компонентов в экосистеме React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они полностью устарели и удалены из React 18",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они работают быстрее функциональных компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они требуют обязательной установки отдельного пакета",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они поддерживаются, но не рекомендуются для нового кода",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_006_quiz_1",
+    "category": "react",
+    "question": "Какое поведение `useEffect` характерно при передаче пустого массива зависимостей `[]`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Эффект выполняется после каждого рендера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Эффект выполняется только один раз при монтировании компонента",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Эффект никогда не выполняется",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Эффект выполняется при каждом изменении props",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_006_quiz_2",
+    "category": "react",
+    "question": "Для чего предназначена функция очистки, возвращаемая из `useEffect`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для принудительного перерендера компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для проверки типов данных зависимостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для блокировки повторного выполнения эффекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для отмены подписок, очистки таймеров или отмены запросов перед следующим запуском эффекта или размонтированием",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_006_quiz_3",
+    "category": "react",
+    "question": "Какое правило нарушается, если внутри `useEffect` используется переменная из замыкания, но она не указана в массиве зависимостей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Правило `React.memo`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Правило `strictMode`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Правило `exhaustive-deps`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Правило `key` в списках",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_007_quiz_1",
+    "category": "react",
+    "question": "Какую роль играет prop key при рендеринге списков в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Указывает порядок элементов в DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Помогает алгоритму reconciliation идентифицировать изменения, добавления или удаления элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически генерирует уникальный ID для каждого компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Передаётся внутрь компонента как обычный prop для доступа к данным",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_007_quiz_2",
+    "category": "react",
+    "question": "Почему использование индекса массива в качестве key может привести к потере состояния компонентов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Индекс не является уникальным, что вызывает ошибку рендеринга",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "React игнорирует индексы и всегда перерисовывает весь список заново",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "React думает, что изменились данные внутри элемента, а не его позиция, что ведёт к лишним перерисовкам",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Индексы работают только с числовыми данными, поэтому вызывают типизационные ошибки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_007_quiz_3",
+    "category": "react",
+    "question": "Как React обрабатывает prop key внутри компонента, которому он передан?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Передаётся в props как обычное свойство",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Игнорируется React и не попадает в объект props компонента",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически преобразуется в id атрибут DOM-элемента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вызывает предупреждение в консоли, но продолжает работать как prop",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_007_quiz_4",
+    "category": "react",
+    "question": "Какой подход к выбору key считается наиболее надёжным в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать crypto.randomUUID() при каждом рендере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать стабильные уникальные идентификаторы из исходных данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Генерировать случайный индекс при каждом обновлении",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Полагаться на порядок элементов в массиве",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_008_quiz_1",
+    "category": "react",
+    "question": "Как работает управление значением в controlled-компоненте формы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Значение хранится в DOM, а React только читает его при отправке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Значение управляется React state, каждое изменение вызывает onChange и обновление state",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "React автоматически синхронизирует DOM и state без участия разработчика",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Используется ref для хранения значения, а state только для триггеров",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_008_quiz_2",
+    "category": "react",
+    "question": "Где фактически хранится текущее значение uncontrolled-компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В глобальном store Redux",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В React state через useState",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В DOM-дереве, доступ осуществляется через ref",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Во внутреннем кеше React Fiber",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_008_quiz_3",
+    "category": "react",
+    "question": "Какие из перечисленных сценариев требуют использования controlled-компонентов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Валидация ввода в реальном времени",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Работа с файловыми инпутами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Синхронизация зависимых полей формы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Интеграция с не-React библиотеками",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_008_quiz_4",
+    "category": "react",
+    "question": "Какой архитектурный подход использует библиотека React Hook Form для оптимизации производительности форм?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью controlled-компоненты с тяжёлым state management",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Uncontrolled-компоненты с прямым доступом к DOM через refs",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Server-side rendering всех полей формы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование context API для хранения состояния каждого инпута",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_009_quiz_1",
+    "category": "react",
+    "question": "Что произойдет с компонентом, если изменить свойство .current у объекта, возвращаемого useRef?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компонент автоматически перерисуется",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Компонент не перерисуется",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Возникнет ошибка Hydration mismatch",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Значение сбросится к исходному при следующем рендере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_009_quiz_2",
+    "category": "react",
+    "question": "Как useRef помогает избежать проблемы stale closure в useEffect или setTimeout?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он автоматически обновляет замыкание при каждом рендере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он преобразует замыкание в промис",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он хранит актуальное значение, доступное из любого места",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Он отменяет предыдущие вызовы асинхронных функций",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_009_quiz_3",
+    "category": "react",
+    "question": "Какой способ правильно получить доступ к DOM-элементу input через useRef?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "inputRef.current.focus()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "inputRef.focus()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "document.getElementById(inputRef.current)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "inputRef.value.focus()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_009_quiz_4",
+    "category": "react",
+    "question": "В каком случае использование useRef вместо useState является антипаттерном в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда нужно хранить ID интервала или таймера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда нужно сохранить значение между рендерами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда изменение значения должно вызывать перерисовку интерфейса",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Когда нужно обратиться к DOM-элементу после монтирования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_010_quiz_1",
+    "category": "react",
+    "question": "Что произойдет с компонентами, использующими контекст, при обновлении value в Provider?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перерисуется только Provider",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Все компоненты, подписанные на контекст, перерисуются",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Перерисуется только родительский компонент",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Компоненты не перерисуются, пока не вызовут useContext заново",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_010_quiz_2",
+    "category": "react",
+    "question": "В каком случае использование Context API может негативно сказаться на производительности приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При передаче темы оформления",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При передаче данных аутентификации",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "При передаче данных на разных уровнях дерева компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При частом обновлении значений, используемых множеством компонентов",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_010_quiz_3",
+    "category": "react",
+    "question": "Какой хук используется для чтения текущего значения контекста внутри компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useContextValue",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "useContextProvider",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "useContext",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "useContextState",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_010_quiz_4",
+    "category": "react",
+    "question": "Какой подход рекомендуется для оптимизации Context API при частых обновлениях данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Разбить контекст на несколько независимых (например, по слайсам данных)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использовать один глобальный контекст для всего приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Заменить контекст на localStorage",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отказаться от Provider и передавать данные через props",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_011_quiz_1",
+    "category": "react",
+    "question": "В каком случае в React рекомендуется применять паттерн «Lifting State Up»?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда нужно оптимизировать производительность рендеринга дочерних компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда два компонента должны синхронизировать состояние через своего ближайшего общего предка",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Когда состояние нужно хранить в localStorage для сохранения данных после перезагрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда используется Context API для передачи данных через всё дерево",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_011_quiz_2",
+    "category": "react",
+    "question": "Как дочерний компонент обычно сообщает родителю об изменении состояния при использовании Lifting State Up?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызывая setState напрямую у объекта родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через глобальный store (например, Redux или Zustand)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "С помощью useRef для прямого доступа к DOM-узлу",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через callback-функцию, переданную в props",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_012_quiz_1",
+    "category": "react",
+    "question": "Для чего в React используется компонент React.Fragment?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для группировки дочерних элементов без добавления лишнего узла в DOM",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для автоматической мемоизации компонентов и предотвращения лишних рендеров",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для обработки ошибок, возникающих в процессе рендеринга дерева компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для создания скрытых контейнеров, которые не влияют на CSS-стили",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_012_quiz_2",
+    "category": "react",
+    "question": "В чём заключается ключевое различие между синтаксисом <React.Fragment> и сокращённым <>?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "<> автоматически оборачивает содержимое в div с классом fragment",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "<> нельзя использовать внутри условного рендеринга или циклов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только <React.Fragment> поддерживает атрибут key при рендере списков",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "<> работает только в функциональных компонентах, а <React.Fragment> — только в классовых",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_013_quiz_1",
+    "category": "react",
+    "question": "Что представляет собой SyntheticEvent в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Нативный объект события браузера, переданный без изменений",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Обёртка над нативным событием с нормализованным кросс-браузерным API",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Внутренний механизм управления состоянием компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Прокси для перехвата всех DOM-событий на уровне window",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_013_quiz_2",
+    "category": "react",
+    "question": "В React 17+ обработчики событий привязываются к какому элементу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "К каждому отдельному DOM-узлу компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "К глобальному объекту document",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "К корневому DOM-элементу приложения",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "К window для оптимизации производительности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_013_quiz_3",
+    "category": "react",
+    "question": "Как правильно называть пропсы для обработки событий в JSX?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "camelCase, например onClick",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "lowercase с дефисами, например on-click",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "lowercase с underscore, например on_click",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "PascalCase, например OnClick",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_013_quiz_4",
+    "category": "react",
+    "question": "Что происходит с обработчиками событий SyntheticEvent при размонтировании компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Их необходимо удалять вручную в useEffect",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они остаются в памяти, вызывая утечки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они переназначаются на родительский компонент",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они автоматически очищаются самим React",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_014_quiz_1",
+    "category": "react",
+    "question": "Как React обрабатывает обновление, если тип элемента изменился (например, с <div> на <span>)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Обновляет только атрибуты старого элемента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полностью уничтожает старое поддерево и создаёт новое",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Игнорирует изменение типа и продолжает рендеринг",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Перемещает старый элемент в конец списка",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_014_quiz_2",
+    "category": "react",
+    "question": "Какую роль играют пропсы key при рендеринге списков в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускоряют CSS-анимации элементов списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически генерируют уникальные ID для каждого DOM-узла",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Позволяют React сопоставлять элементы при перестановке или удалении",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отключают проверку типов для элементов списка",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_014_quiz_3",
+    "category": "react",
+    "question": "Какова временная сложность алгоритма reconciliation в React и почему?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n), благодаря эвристикам сравнения по типам",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(n³), так как сравниваются все возможные комбинации",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(n log n), благодаря сортировке элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(1), так как используется кэширование VDOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_014_quiz_4",
+    "category": "react",
+    "question": "Какое ключевое изменение алгоритм reconciliation получил с появлением React Fiber?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полное удаление VDOM в пользу прямого DOM-манипулирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отказ от использования ключей (key) в списках",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Увеличение сложности алгоритма до O(n²) для точности",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Возможность приостанавливать и возобновлять работу между кадрами",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_015_quiz_1",
+    "category": "react",
+    "question": "В чём заключается ключевое архитектурное отличие React Fiber от старого стекового реконсилятора?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fiber выполняет рендеринг полностью синхронно, что ускоряет обновление DOM.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Fiber разбивает процесс обновления на прерываемые единицы работы, позволяя приостанавливать и возобновлять рендеринг.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Fiber заменяет VDOM на прямой доступ к DOM-элементам для повышения производительности.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Fiber использует Web Workers для параллельного вычисления diff-алгоритма.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_015_quiz_2",
+    "category": "react",
+    "question": "Что представляет собой узел (fiber node) в архитектуре React Fiber?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Бинарное дерево, хранящее только тип компонента и его props.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Стек вызовов функций, используемый для отслеживания глубины рекурсии.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Кэш-объект, хранящий результаты предыдущих рендеров для быстрого доступа.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Объект, содержащий указатели на родительский элемент, первого потомка и следующего брата.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_015_quiz_3",
+    "category": "react",
+    "question": "Какое утверждение корректно описывает фазы рендеринга в React Fiber?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Фаза render прерываема и строит новое дерево, а фаза commit синхронна и применяет изменения к DOM.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Фаза render синхронна и применяет изменения к DOM, а фаза commit прерываема.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обе фазы являются прерываемыми для обеспечения плавности интерфейса.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Фаза render отвечает за обработку событий, а фаза commit за вычисление diff.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_015_quiz_4",
+    "category": "react",
+    "question": "Какая возможность React стала возможной благодаря внедрению архитектуры Fiber?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поддержка серверного рендеринга (SSR) без дополнительных библиотек.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическое управление состоянием через Context API.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Поддержка Concurrent Mode, Suspense и Transitions за счёт прерываемости рендеринга.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Полное исключение необходимости в reconciliation-алгоритме.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_015_quiz_5",
+    "category": "react",
+    "question": "Какая была основная проблема старого стекового реконсилятора, решаемая переходом на Fiber?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность рекурсивного обхода VDOM-дерева.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Блокировка основного потока при длительных обновлениях из-за синхронного выполнения.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отсутствие поддержки классовых компонентов.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чрезмерное потребление памяти при работе с большими списками.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_016_quiz_6",
+    "category": "react",
+    "question": "Что именно возвращает хук `useCallback(fn, deps)` при неизменных зависимостях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Новую ссылку на функцию с каждым рендером для предотвращения утечек памяти.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Промис, который разрешается после завершения текущего рендера.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Мемоизированную версию функции, сохраняющую одинаковую ссылку при совпадении deps.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Копию функции с привязанным контекстом `this` к текущему компоненту.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_016_quiz_7",
+    "category": "react",
+    "question": "В каком случае использование `useCallback` критически важно для оптимизации производительности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда функция передаётся в дочерний компонент, обёрнутый в `React.memo`.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Когда функция объявлена внутри `useEffect` для подписки на события.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда компонент использует только функциональные хуки без дочерних элементов.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда нужно автоматически пересчитывать состояние при каждом изменении props.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_016_quiz_8",
+    "category": "react",
+    "question": "Почему `useCallback` не рекомендуется использовать без обёртки `React.memo` на дочернем компоненте?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Это приводит к бесконечному циклу ререндеров.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Мемоизация создаёт накладные расходы на сравнение deps и хранение ссылки, не давая выигрыша.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хук вызывает ошибку выполнения при отсутствии второго аргумента.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он блокирует основной поток браузера во время вычисления зависимостей.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_016_quiz_9",
+    "category": "react",
+    "question": "Какое утверждение верно относительно использования `useCallback` в массиве зависимостей `useEffect`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`useEffect` автоматически игнорирует функции в зависимостях.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`useCallback` отменяет необходимость указывать зависимости в `useEffect`.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Функции в зависимостях `useEffect` всегда должны быть мемоизированы через `useRef`.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Без `useCallback` ссылка на функцию будет меняться при каждом рендере, вызывая лишние срабатывания эффекта.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_017_quiz_1",
+    "category": "react",
+    "question": "Чем принципиально отличается useCallback от useMemo?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useMemo мемоизирует саму функцию, а useCallback — результат её вызова",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "useCallback мемоизирует саму функцию, а useMemo — результат вычисления",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "useCallback автоматически предотвращает ререндеры, а useMemo — нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useMemo работает только с асинхронными данными, а useCallback — с синхронными",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_017_quiz_2",
+    "category": "react",
+    "question": "В каком случае применение useMemo оправдано с точки зрения производительности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для дорогостоящих вычислений, например, фильтрации или сортировки больших массивов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для мемоизации обработчиков событий, передаваемых в React.memo",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для автоматического предотвращения всех последующих ререндеров компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для замены useState в случаях с независимыми примитивными значениями",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_017_quiz_3",
+    "category": "react",
+    "question": "Какой подход к использованию useMemo считается антипаттерном?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование хука только при наличии массива зависимостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применение хука исключительно для упрощения синтаксиса кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отказ от профилирования перед внедрением оптимизаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Мемоизация всех вычислений подряд, так как оверхед может превысить экономию",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_018_quiz_1",
+    "category": "react",
+    "question": "Когда useReducer предпочтительнее useState?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда состояние состоит из независимых примитивных значений",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда нужно избежать использования хуков в функциональных компонентах",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда следующий state зависит от предыдущего и типа действия",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для хранения статических данных, не меняющихся во времени",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_018_quiz_2",
+    "category": "react",
+    "question": "Какое свойство dispatch из useReducer важно учитывать при использовании в useEffect?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "dispatch меняется при каждом рендере, поэтому его нужно мемоизировать",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "dispatch стабилен между рендерами и не требует указания в зависимостях",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "dispatch автоматически запускает ререндер только при изменении state",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "dispatch работает только в классовых компонентах и не доступен в функциональных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_018_quiz_3",
+    "category": "react",
+    "question": "Какое преимущество даёт использование useReducer для сложной логики обновления состояния?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Логика вынесена в чистую reducer-функцию, что упрощает тестирование и предсказуемость",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полная замена useState во всех сценариях без исключения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическая синхронизация состояния с удалённым сервером",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Устранение необходимости в массиве зависимостей для всех хуков",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_018_quiz_4",
+    "category": "react",
+    "question": "Какую роль играет useReducer в экосистеме Redux?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью заменяет Redux и делает его ненужным",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Не имеет отношения к механизму обновления состояния в Redux",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Работает только с классовыми компонентами и несовместим с функциональными",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Является глобальным аналогом useReducer с дополнительными инструментами (middleware, DevTools)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_019_quiz_1",
+    "category": "react",
+    "question": "Какое требование обязательно выполняется для функции, чтобы React считал её хуком?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она должна возвращать JSX-элемент",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Её имя должно начинаться с `use`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Она должна принимать props в качестве аргумента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Она должна быть объявлена через class",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_019_quiz_2",
+    "category": "react",
+    "question": "Два разных компонента используют один и тот же кастомный хук `useCounter`. Какое состояние они получат?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Общее состояние, так как хук вызывается из одной функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Состояние будет утеряно при ре-рендеринге",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Состояние будет синхронизировано через Context API",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Независимое состояние для каждого компонента",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_019_quiz_3",
+    "category": "react",
+    "question": "Можно ли вызывать кастомный хук внутри условного оператора `if` или цикла `for`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Нет, это нарушает правила хуков и приведёт к рассинхронизации состояния",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Да, это позволяет оптимизировать рендеринг",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Да, но только в функциональных компонентах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Нет, хуки можно вызывать только в корневом компоненте",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_019_quiz_4",
+    "category": "react",
+    "question": "Что рекомендуется выносить в кастомный хук при его создании?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "JSX-разметку для переиспользования UI",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Стили CSS-in-JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только логику работы с состоянием и побочными эффектами",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Импорты внешних библиотек",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_019_quiz_5",
+    "category": "react",
+    "question": "Какие из перечисленных подходов к переиспользованию логики в React исторически заменяются кастомными хуками?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Higher-Order Components (HOC)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Статические методы классов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Render Props",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Прямой доступ к DOM через `document.querySelector`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_020_quiz_1",
+    "category": "react",
+    "question": "В какой момент браузера выполняется колбэк внутри `useLayoutEffect`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "После того, как браузер отрисовал изменения на экране",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Синхронно после мутаций DOM, но до отрисовки (paint)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Асинхронно в следующем тике event loop",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Во время вычисления стилей, но до применения классов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_020_quiz_2",
+    "category": "react",
+    "question": "Какое утверждение корректно описывает выполнение `useEffect`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он блокирует основной поток до завершения выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он выполняется синхронно перед рендерингом компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он гарантированно выполняется до `useLayoutEffect`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он запускается асинхронно после того, как браузер отрисовал изменения",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_020_quiz_3",
+    "category": "react",
+    "question": "При использовании `useLayoutEffect` для измерения размеров DOM-элемента, какое основное преимущество это даёт по сравнению с `useEffect`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Позволяет избежать визуального мерцания при синхронных мутациях DOM",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Уменьшает потребление памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически отменяет предыдущие запросы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ускоряет работу React-реконсилятора",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_020_quiz_4",
+    "category": "react",
+    "question": "В каких из перечисленных случаев целесообразно использовать `useLayoutEffect` вместо `useEffect`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Загрузка данных с сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Измерение размеров DOM-элемента перед рендерингом",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Подписка на внешние события (например, `window.resize`)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Синхронное позиционирование всплывающих подсказок (tooltip) для предотвращения мерцания",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_021_quiz_1",
+    "category": "react",
+    "question": "Как по умолчанию `React.memo` определяет, нужно ли перерисовывать компонент?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Глубокое сравнение всех вложенных свойств",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поверхностное (shallow) сравнение ссылок на props",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сравнение по внутреннему ID компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сравнение только примитивных типов (строки, числа)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_021_quiz_2",
+    "category": "react",
+    "question": "Почему `React.memo` часто не даёт прироста производительности, если компоненту передаются функции в props?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "React не поддерживает передачу функций в props",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Функции сравниваются по значению, а не по ссылке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "При каждом рендере родителя создаются новые ссылки на функции",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "React.memo игнорирует функциональные компоненты",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_021_quiz_3",
+    "category": "react",
+    "question": "Какой хук необходимо использовать вместе с `React.memo` для стабилизации ссылок на функции в props?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`useCallback`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`useRef`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`useMemo`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`useReducer`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_021_quiz_4",
+    "category": "react",
+    "question": "Что произойдёт, если передать в `React.memo` объект, который создаётся заново при каждом рендере родителя, без кастомной функции сравнения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компонент не перерисуется, так как объекты равны по значению",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Компонент будет перерисовываться при каждом рендере родителя",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "React вызовет ошибку `TypeError` при сравнении",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Компонент перерисуется только при изменении локального состояния",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_022_quiz_1",
+    "category": "react",
+    "question": "Какие компоненты могут выступать в роли Error Boundary в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только функциональные компоненты с хуками",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только классовые компоненты с методами `componentDidCatch` и `getDerivedStateFromError`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Любые компоненты, использующие `useEffect`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Компоненты, обернутые в `React.memo`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_022_quiz_2",
+    "category": "react",
+    "question": "Какие из перечисленных ошибок Error Boundary НЕ перехватывают?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ошибки в JSX-рендере дочерних компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ошибки в обработчиках событий (event handlers)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Ошибки в асинхронных функциях (setTimeout, Promise)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Ошибки при серверном рендеринге (SSR)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_022_quiz_3",
+    "category": "react",
+    "question": "Как правильно реализовать Error Boundary в современном функциональном компоненте?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать `try/catch` внутри `useEffect`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать `window.onerror` для глобального перехвата",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ошибка не может быть обработана в функциональных компонентах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать библиотеку `react-error-boundary` с хуком `useErrorBoundary`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_022_quiz_4",
+    "category": "react",
+    "question": "Что произойдёт с приложением, если в дочернем компоненте возникнет необработанная ошибка, а Error Boundary отсутствует?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ошибка будет залогирована в консоль, но приложение продолжит работу",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "React автоматически восстановит состояние предыдущего рендера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Всё дерево компонентов размонтируется",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Ошибка будет проигнорирована, пока не будет вызван `forceUpdate`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_023_quiz_1",
+    "category": "react",
+    "question": "Для чего в React предназначен `React.lazy`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для подписки на изменения контекста",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для реализации динамического импорта и разделения кода",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для управления локальным состоянием компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для оптимизации ререндеров через мемоизацию",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_023_quiz_2",
+    "category": "react",
+    "question": "Как ведут себя вложенные границы `Suspense` в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Игнорируют вложенные компоненты и рендерят их сразу",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Объединяют все fallback-компоненты в один",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Каждая граница отображает свой fallback независимо",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Показывают fallback только самой внешней границы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_023_quiz_3",
+    "category": "react",
+    "question": "В чём ключевое различие между использованием `Suspense` и `Error Boundary` в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`Error Boundary` обрабатывает ошибки рендеринга, а `Suspense` — состояния загрузки",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`Suspense` обрабатывает ошибки рендеринга, а `Error Boundary` — состояния загрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оба компонента работают только с асинхронными данными",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`Error Boundary` поддерживает code splitting, а `Suspense` — нет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_024_quiz_1",
+    "category": "react",
+    "question": "Как происходит всплытие событий (event bubbling) для компонентов, отрендеренных через `ReactDOM.createPortal`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "События не всплывают и обрабатываются только на узле портала",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Всплытие следует иерархии DOM-дерева портала",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Всплытие следует React-иерархии, а не DOM-дереву",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "События автоматически перехватываются window",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_024_quiz_2",
+    "category": "react",
+    "question": "Какое практическое преимущество даёт использование React Portals для модальных окон?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускоряет загрузку компонентов за счёт code splitting",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Упрощает управление состоянием модального окна",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически центрирует модальное окно на экране",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Позволяет избежать проблем с `overflow: hidden` и `z-index` родительских контейнеров",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_024_quiz_3",
+    "category": "react",
+    "question": "Что происходит с React Context и положением компонента в React-дереве при использовании `ReactDOM.createPortal`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компонент покидает React-дерево, контекст становится недоступным",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "React-дерево перестраивается под новый DOM-узел",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Компонент дублируется в DOM, но контекст теряется",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Компонент остаётся в React-дереве, контекст доступен как обычно",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_025_quiz_1",
+    "category": "react",
+    "question": "Куда передаётся ref при рендере функционального компонента без использования forwardRef?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В prop `ref` компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически пробрасывается в корневой DOM-элемент",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Игнорируется и не передаётся",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Преобразуется в prop `forwardedRef`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_025_quiz_2",
+    "category": "react",
+    "question": "Для чего предназначен хук useImperativeHandle?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для автоматического батчинга setState вызовов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для кастомизации значения, доступного через ref, вместо нативного DOM-элемента",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для отслеживания изменений props в реальном времени",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для замены forwardRef в функциональных компонентах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_025_quiz_3",
+    "category": "react",
+    "question": "Какое изменение в React 19 касается работы с ref в функциональных компонентах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "forwardRef становится обязательным для всех компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "useImperativeHandle заменяется на useRef",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ref передаётся как обычный prop, forwardRef больше не нужен",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Refs полностью удаляются из API",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_025_quiz_4",
+    "category": "react",
+    "question": "В каком сценарии наиболее оправдано использование useImperativeHandle?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При необходимости оптимизировать рендеринг при изменении props",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для экспозиции ограниченного императивного API (например, focus, scroll) из компонента",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для проброса ref в дочерние компоненты без forwardRef",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для автоматического обновления состояния при монтировании компонента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_026_quiz_1",
+    "category": "react",
+    "question": "В каких сценариях до React 18 вызовы setState батчингировались автоматически?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только в асинхронных колбэках (setTimeout, Promise)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только при использовании Redux или MobX",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только внутри обработчиков событий React",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Батчинг отсутствовал до React 18",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_026_quiz_2",
+    "category": "react",
+    "question": "Как изменилось поведение батчинга в React 18 (с createRoot)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Automatic batching применяется везде, включая setTimeout и Promise.then",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Батчинг отключён по умолчанию для повышения производительности",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Требуется явный вызов batchUpdates для работы батчинга",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Батчинг работает только в синхронном коде",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_026_quiz_3",
+    "category": "react",
+    "question": "Как принудительно выполнить немедленное обновление DOM без ожидания батчинга?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызвать setState дважды подряд с разными состояниями",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Обернуть setState в Promise.resolve()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Установить batching: false в конфиге приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать flushSync(() => setState(...))",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_026_quiz_4",
+    "category": "react",
+    "question": "Какое практическое преимущество даёт automatic batching в React 18?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Уменьшает количество избыточных перерисовок",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Позволяет использовать ref в функциональных компонентах",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отменяет необходимость в useState для простых сценариев",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ускоряет работу хуков за счёт оптимизации памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_027_quiz_1",
+    "category": "react",
+    "question": "Что происходит при гонке запросов (race condition) в `useEffect`, если не использовать механизмы отмены?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запросы отменяются автоматически при размонтировании",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возникает бесконечный цикл рендеров",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Устаревший запрос может обновить состояние после выполнения нового запроса",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "React автоматически блокирует повторные рендеры",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_027_quiz_2",
+    "category": "react",
+    "question": "Как правильно использовать `AbortController` для отмены fetch-запроса в `useEffect`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Передать `signal` в опции `fetch` и вызвать `controller.abort()` в cleanup-функцие",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Создать контроллер внутри `.then()`, чтобы отменить запрос после получения данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать `AbortController` только с `useLayoutEffect`, а не с `useEffect`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вызвать `controller.abort()` сразу после инициализации `useEffect`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_027_quiz_3",
+    "category": "react",
+    "question": "В паттерне с флагом актуальности (`let active = true`) зачем нужна проверка `if (active)` перед обновлением состояния?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы предотвратить утечку памяти в cleanup-функцие",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы включить строгий режим React для отладки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы ускорить выполнение асинхронных операций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы обновить состояние только если компонент всё ещё смонтирован и запрос актуален",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_028_quiz_1",
+    "category": "react",
+    "question": "Что такое stale closure в контексте React-хуков?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Состояние, которое не обновляется из-за ошибки в `useReducer`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Замычка, захватывающая устаревшее значение state/props из предыдущего рендера",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хук, который вызывает бесконечный цикл при изменении зависимостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Функция, возвращаемая из `useMemo`, которая не пересчитывается при новых props",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_028_quiz_2",
+    "category": "react",
+    "question": "Почему использование функционального обновления состояния (`setCount(prev => prev + 1)`) помогает избежать stale closure?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оно автоматически добавляет `prev` в массив зависимостей `useEffect`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оно отменяет предыдущие асинхронные запросы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оно не требует доступа к текущему значению state из замыкания, а получает актуальное значение от React",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Оно принудительно запускает ре-рендер компонента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_028_quiz_3",
+    "category": "react",
+    "question": "Как `useRef` помогает решить проблему stale closure при работе с асинхронными операциями или таймерами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он хранит актуальное значение между рендерами, к которому можно обратиться в замыкании без добавления в deps",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Он автоматически синхронизирует значение с state при каждом рендере",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он отменяет выполнение эффекта при изменении зависимостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он преобразует асинхронные функции в синхронные",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_027_quiz_4",
+    "category": "react",
+    "question": "Какие из перечисленных подходов позволяют избежать гонки запросов (race condition) в `useEffect`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование `AbortController` с отменой в cleanup-функцие",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Применение паттерна с флагом актуальности (`let active = true`)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использование сторонних библиотек вроде React Query или SWR",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Добавление асинхронной функции напрямую в массив зависимостей `useEffect`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_029_quiz_1",
+    "category": "react",
+    "question": "Что возвращает деструктуризация хука useTransition?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "isLoading и startLoading",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "isPending и startTransition",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "deferredValue и updateDeferredValue",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "state и setState",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_029_quiz_2",
+    "category": "react",
+    "question": "Какое влияние оказывает обёртывание setState в startTransition на основной поток?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Принудительно запускает Suspense fallback",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отменяет все предыдущие рендеры",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Помечает обновление как несрочное, сохраняя отзывчивость UI",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Блокирует рендеринг до завершения обновления",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_029_quiz_3",
+    "category": "react",
+    "question": "Как работает useDeferredValue(value) при изменении входящего значения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Мгновенно обновляет UI новым значением",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Вызывает ошибку если значение не примитивное",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отменяет текущий рендер и перерисовывает компонент заново",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Возвращает отложенную версию, пока React не освободит время для рендера",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_029_quiz_4",
+    "category": "react",
+    "question": "В чём ключевое различие между useTransition и useDeferredValue?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useTransition контролирует источник обновления (setter), а useDeferredValue — входящее значение",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "useTransition работает только на сервере, а useDeferredValue — только на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "useDeferredValue блокирует UI, а useTransition не блокирует",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useTransition поддерживает только строки, а useDeferredValue — только числа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_030_quiz_1",
+    "category": "react",
+    "question": "Какое уникальное свойство хука use() в React 19?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Его можно вызывать только в корневом компоненте",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он автоматически мемоизирует пропсы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он поддерживает вызовы в условиях и циклах",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Он заменяет useEffect для всех побочных эффектов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_030_quiz_2",
+    "category": "react",
+    "question": "Как use() взаимодействует с Promise в React 19?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Интегрируется с Suspense для отложенного рендера",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически отменяет Promise при размонтировании",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Преобразует Promise в синхронный результат без fallback",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вызывает ошибку если Promise не разрешён мгновенно",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_030_quiz_3",
+    "category": "react",
+    "question": "Что представляют собой Server Actions в React 19?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Синхронные функции для чтения БД",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Новый тип хука для оптимизации рендера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Механизм для управления глобальным состоянием",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Асинхронные функции серверного кода, вызываемые из клиентских компонентов",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_030_quiz_4",
+    "category": "react",
+    "question": "Как изменилась работа с ref в React 19?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Теперь ref работает только с DOM-элементами",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ref можно передавать как обычный prop без forwardRef",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "ref автоматически клонируется при каждом рендере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ref теперь доступен только в Server Components",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_030_quiz_5",
+    "category": "react",
+    "question": "Как в React 19 реализуется управление метаданными документа (<title>, <meta>)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только через react-helmet",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через глобальный объект document.head",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через нативные теги <title> и <meta> внутри компонентов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Через специальный хук useDocumentMetadata",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_031_quiz_1",
+    "category": "react",
+    "question": "Какое ключевое преимущество React Server Components (RSC) влияет на размер клиентского бандла?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полное исключение JavaScript из клиентского бандла для всех компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Нулевой JS для статичных частей UI, которые рендерятся только на сервере",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическая минификация и tree-shaking всех зависимостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отправка только HTML-разметки без загрузки React-клиента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_031_quiz_2",
+    "category": "react",
+    "question": "Какие из перечисленных возможностей строго недоступны в React Server Components?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Прямой доступ к базе данных и файловой системе",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтение секретных переменных окружения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование хуков состояния и эффектов (useState, useEffect)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Рендеринг на стороне сервера до отправки ответа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_031_quiz_3",
+    "category": "react",
+    "question": "Какое архитектурное паттерн реализуют современные фреймворки на базе RSC (например, Next.js App Router)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Архитектура \"Client Islands\" (острова интерактивности)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Монолитный серверный рендеринг без клиентского JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Pure stateless components без гидратации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Global state management на стороне сервера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_031_quiz_4",
+    "category": "react",
+    "question": "Что произойдёт, если попытаться использовать `useEffect` или обработчики событий (onClick) в компоненте, который не помечен директивой `'use client'`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компонент автоматически станет клиентским",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возникнет ошибка на этапе сборки или выполнения, так как RSC не поддерживает браузерные API и хуки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Код выполнится на сервере, а результат отправится на клиент",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Браузер проигнорирует эти вызовы и продолжит рендеринг",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_032_quiz_1",
+    "category": "react",
+    "question": "Что представляет собой Higher-Order Component (HOC) в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Класс-наследник React.Component для управления состоянием",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Функция, принимающая компонент и возвращающая новый компонент с расширенным поведением",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Директива для оптимизации повторных рендеров",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Механизм внедрения зависимостей в компонентное дерево",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_032_quiz_2",
+    "category": "react",
+    "question": "Какие проблемы чаще всего возникают при использовании множества вложенных HOC?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Утечки памяти из-за циклических ссылок",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Конфликты с React DevTools при отладке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Prop collision (коллизия пропсов) и wrapper hell (глубокая вложенность обёрток)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Снижение производительности из-за частых ре-рендеров",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_032_quiz_3",
+    "category": "react",
+    "question": "Какая современная альтернатива HOC рекомендуется для переиспользования логики между компонентами в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Class components с lifecycle methods",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Redux store с mapStateToProps",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Pure CSS и CSS-in-JS решения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Custom hooks (кастомные хуки)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_032_quiz_4",
+    "category": "react",
+    "question": "В каких случаях HOC всё ещё целесообразно использовать в современной разработке на React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для создания декларативных обёрток, таких как React.memo или connect из Redux",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для реализации сложной клиентской логики с состоянием",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для замены всех вызовов useEffect в приложении",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для прямого доступа к базе данных из компонента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_033_quiz_1",
+    "category": "react",
+    "question": "Какая основная проблема возникает при использовании паттерна Render Props в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность передать состояние из родителя в потомка",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Глубокая вложенность компонентов и усложнение читаемости кода (callback hell)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Утечка памяти из-за постоянного создания новых функций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Конфликт с React.memo и отключение оптимизации рендеринга",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_033_quiz_2",
+    "category": "react",
+    "question": "Какой современный подход в React рекомендуется использовать вместо паттерна Render Props для переиспользования логики с состоянием?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Higher-Order Components (HOC)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "React Context API",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Кастомные хуки (Custom Hooks)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Redux Toolkit",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_034_quiz_1",
+    "category": "react",
+    "question": "Каким образом компоненты в паттерне Compound Components обмениваются состоянием без явной передачи props?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через props drilling и расширенные интерфейсы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через глобальные переменные и window object",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через localStorage и event listeners",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через React Context, создаваемый родительским компонентом",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_034_quiz_2",
+    "category": "react",
+    "question": "Какое ключевое преимущество предоставляет паттерн Compound Components при проектировании UI-библиотек?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Пользователь получает полный контроль над структурой и семантикой разметки",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическая оптимизация производительности на уровне ядра React",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Полное исключение необходимости использовать React Hooks",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Упрощение тестирования за счёт отсутствия контекста",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_035_quiz_1",
+    "category": "react",
+    "question": "Какой инструмент из списка предназначен именно для логирования причин ненужных ре-рендеров?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "React DevTools Profiler",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "why-did-you-render",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Chrome Performance",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Redux DevTools",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_035_quiz_2",
+    "category": "react",
+    "question": "Какая стратегия оптимизации производительности React считается правильной?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сначала найти bottleneck профилированием, затем применять оптимизации",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Сразу обернуть все компоненты в React.memo",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать только code splitting без анализа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключить StrictMode для ускорения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_035_quiz_3",
+    "category": "react",
+    "question": "Какие метрики в Chrome DevTools Performance помогают оценить влияние ре-рендеров на пользовательский опыт?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Total Blocking Time (TBT)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Long Tasks",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "FPS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Memory Pressure",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_035_quiz_4",
+    "category": "react",
+    "question": "Что делает функция «Highlight updates» в React DevTools Profiler?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Записывает сетевые запросы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Выводит логи в консоль",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Подсвечивает перерисовки компонентов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Показывает стек вызовов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_036_quiz_1",
+    "category": "react",
+    "question": "Какой основной недостаток имеет Context + useReducer для часто обновляемых данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Требует установки сторонних библиотек",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Не поддерживает SSR",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Медленная работа с массивами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Любое изменение вызывает перерисовку всех подписчиков",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_036_quiz_2",
+    "category": "react",
+    "question": "В чём ключевое преимущество Zustand перед стандартным Context API в плане производительности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическая генерация DevTools",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Selector-based подписки (перерисовка только при изменении нужных данных)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Поддержка мутабельного API по умолчанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Встроенное кэширование запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_036_quiz_3",
+    "category": "react",
+    "question": "Какие из перечисленных подходов к управлению состоянием используют атомарную модель данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Context + useReducer",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Zustand",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Jotai",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Recoil",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_036_quiz_4",
+    "category": "react",
+    "question": "Какую особенность реализации имеет библиотека Valtio?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использует proxy-based state с мутабельным API",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Требует обязательного Provider",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Работает только с Redux-редьюсерами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Генерирует immutable-состояние автоматически",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_037_quiz_1",
+    "category": "react",
+    "question": "Почему все компоненты, использующие useContext, перерисовываются при изменении значения в Provider?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Из-за синхронной природы React и отсутствия оптимизации",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Потому что при каждом рендере создается новый объект-значение, и React видит изменение ссылки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Потому что контекст работает только с примитивными типами данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Из-за отсутствия ключей (key) у дочерних элементов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_037_quiz_2",
+    "category": "react",
+    "question": "Какой подход к архитектуре контекстов рекомендуется для минимизации лишних ре-рендеров?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать один глобальный контекст для хранения всех данных приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отказаться от контекстов в пользу localStorage",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Разбивать контексты на несколько по частоте изменений данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Хранить контекст в глобальной переменной window",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_037_quiz_3",
+    "category": "react",
+    "question": "Что необходимо сделать с объектом, передаваемым в value провайдера контекста, чтобы предотвратить ре-рендеры?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Мемоизировать его через useMemo",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Преобразовать в JSON-строку",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обернуть в useRef",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать useCallback для самого объекта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_037_quiz_4",
+    "category": "react",
+    "question": "Как работает библиотека use-context-selector для оптимизации контекста?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью заменяет React Context на Redux",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Кэширует результат рендера компонента в памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Позволяет подписаться только на конкретное поле контекста через селектор",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически мемоизирует все провайдеры в приложении",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_038_quiz_1",
+    "category": "react",
+    "question": "Что такое гидратация (hydration) в контексте SSR?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Процесс компиляции JSX в JavaScript на сервере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Процесс сопоставления серверного HTML с виртуальным DOM и навешивания обработчиков событий",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Процесс преобразования CSS-стилей в JS-объекты",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Процесс кэширования компонентов в браузере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_038_quiz_2",
+    "category": "react",
+    "question": "Какое из перечисленных действий чаще всего вызывает Hydration Mismatch?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызов Date.now() или Math.random() непосредственно в теле компонента",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использование useEffect для инициализации данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Передача пропсов через useContext",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование React.memo для оптимизации",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_038_quiz_3",
+    "category": "react",
+    "question": "Какой атрибут можно использовать для подавления предупреждений о несовпадении гидратации для конкретного DOM-элемента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "suppressWarning",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ignoreMismatch",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "suppressHydrationWarning",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "noHydration",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_038_quiz_4",
+    "category": "react",
+    "question": "Как правильно обработать браузерно-зависимые данные (например, размеры окна) при использовании SSR, чтобы избежать гидратных ошибок?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Инициализировать их сразу в state компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отключить SSR полностью",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать useMemo для вычисления",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать useEffect для установки значения после монтирования",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_039_quiz_1",
+    "category": "react",
+    "question": "Какое ключевое различие между серверным состоянием и UI-состоянием в контексте React Query/SWR?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "UI-состояние должно быть сериализуемым",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Серверное состояние имеет жизненный цикл кэша и не требует постоянного синхронного обновления",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "UI-состояние всегда хранится в Redux",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Серверное состояние не может быть кэшировано",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_039_quiz_2",
+    "category": "react",
+    "question": "Какой механизм кэширования используется в React Query и SWR по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Write-through",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Cache-aside",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Invalidation-only",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Stale-while-revalidate",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_039_quiz_3",
+    "category": "react",
+    "question": "Как React Query помогает избежать race-conditions при быстрых повторных запросах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отключает параллельные запросы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Принудительно сортирует данные на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использует отмену запросов и отслеживание queryKey",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Увеличивает таймауты на сервере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_039_quiz_4",
+    "category": "react",
+    "question": "В каком случае использование React Query или SWR будет избыточным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Управление состоянием формы регистрации",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Фоновое обновление профиля пользователя",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Кэширование результатов поиска",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Загрузка списка товаров с пагинацией",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_039_quiz_5",
+    "category": "react",
+    "question": "Какие из перечисленных проблем решают библиотеки React Query и SWR?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Дедупликация запросов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Управление локальным состоянием формы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Фоновое обновление данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Оптимистичные обновления",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_040_quiz_1",
+    "category": "react",
+    "question": "Какой стандартный способ реализации code splitting для отдельных компонентов в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ReactDOM.createPortal",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "React.lazy + Suspense",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "React.Profiler",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "React.memo + useCallback",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_040_quiz_2",
+    "category": "react",
+    "question": "В чём разница между preload и prefetch при загрузке чанков?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "preload загружает чанк немедленно, prefetch — когда браузер свободен",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "preload кэширует данные, prefetch загружает код",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "preload — когда браузер свободен, prefetch — немедленно",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оба механизма делают одно и то же",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_040_quiz_3",
+    "category": "react",
+    "question": "Как правильно подключить динамический модуль в React для code splitting?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "require('./module')",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "import('./module').then()",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "import * from './module'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "import('./module')",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_040_quiz_4",
+    "category": "react",
+    "question": "Какой инструмент чаще всего используют для визуального анализа размера бандла в React-проектах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "jest",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "eslint-plugin-react",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "webpack-bundle-analyzer",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "prettier",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_040_quiz_5",
+    "category": "react",
+    "question": "Какие из перечисленных стратегий загрузки чанков поддерживаются современными сборщиками для оптимизации производительности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Lazy loading",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Hot reloading",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Prefetching",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Preloading",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "react_041_quiz_1",
+    "category": "react",
+    "question": "В каком режиме работает React.StrictMode и какова его основная цель?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В production режиме для оптимизации производительности",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только в режиме разработки для обнаружения скрытых багов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "В тестовой среде для проверки юнит-тестов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Во всех режимах для обеспечения обратной совместимости",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_041_quiz_2",
+    "category": "react",
+    "question": "Что происходит с функцией useEffect при включенном StrictMode в разработке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она вызывается только один раз, как в production",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Она отключается автоматически для экономии ресурсов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Она вызывается на каждом последующем ререндере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Она вызывается дважды (mount → unmount → mount)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_041_quiz_3",
+    "category": "react",
+    "question": "Как правильно реагировать на баги, возникающие только из-за двойного вызова useEffect в StrictMode?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Написать корректную cleanup-функцию в useEffect",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Отключить StrictMode во всем приложении",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать setTimeout для обхода двойного вызова",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Заменить useEffect на useLayoutEffect",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_041_quiz_4",
+    "category": "react",
+    "question": "Какое из перечисленных явлений React.StrictMode помогает обнаружить?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ошибки компиляции TypeScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Медленные запросы к внешнему API",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Утечки памяти из-за отсутствия cleanup в эффектах",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Неправильную работу с глобальным CSS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_042_quiz_1",
+    "category": "react",
+    "question": "Что произойдет с компонентом, если его prop key изменится по сравнению с предыдущим рендером?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "React обновит компонент инлайн, сохранив state",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Компонент будет полностью пересоздан с чистым state",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "React удалит компонент из DOM навсегда",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сработает ошибка hydration mismatch",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_042_quiz_2",
+    "category": "react",
+    "question": "Как React обрабатывает перестановку элементов в списке при наличии корректных key?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перемещает существующие DOM-узлы на новые позиции",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Удаляет и пересоздает все DOM-узлы заново",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Сортирует массив state и ререндерит весь список",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Игнорирует порядок элементов в DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_042_quiz_3",
+    "category": "react",
+    "question": "Какое требование предъявляется к значениям key в списках React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они обязательно должны быть индексами массива",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они должны генерироваться через Math.random() каждый раз",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они не влияют на производительность reconciliation",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они должны быть стабильными и уникальными в рамках списка",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "react_042_quiz_4",
+    "category": "react",
+    "question": "Для чего иногда намеренно меняют key у компонента формы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для отключения всех useEffect внутри компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для изменения порядка рендеринга в DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для принудительного сброса внутреннего состояния формы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для ускорения работы виртуального DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }

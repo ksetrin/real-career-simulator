@@ -1,0 +1,3754 @@
+[
+  {
+    "id": "perf_001_quiz_1",
+    "category": "performance",
+    "question": "Каково пороговое значение LCP (Largest Contentful Paint) для оценки «хорошего» пользовательского опыта согласно рекомендациям Google?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "≤ 1.0 секунды",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "≤ 2.5 секунды",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "≤ 4.0 секунды",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "≤ 5.0 секунды",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_001_quiz_2",
+    "category": "performance",
+    "question": "Какая метрика Core Web Vitals заменила FID (First Input Delay) в 2024 году и измеряет задержку от действия пользователя до следующей отрисовки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "LCP",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CLS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "INP",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "FCP",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_001_quiz_3",
+    "category": "performance",
+    "question": "Какое пороговое значение CLS (Cumulative Layout Shift) считается «хорошим» согласно официальным рекомендациям?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "≤ 0.05",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "≤ 0.25",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "≤ 0.1",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "≤ 1.0",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_001_quiz_4",
+    "category": "performance",
+    "question": "Какая из перечисленных метрик НЕ входит в официальный набор Core Web Vitals, но всё равно критически важна для анализа производительности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "LCP",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "FCP",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "INP",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CLS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_002_quiz_1",
+    "category": "performance",
+    "question": "Какая стратегия code splitting наиболее эффективно разделяет бандл по маршрутам в React-приложениях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование `React.memo` для всех компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Динамический `import()` для каждого компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`React.lazy` в связке с React Router",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Разделение на vendor и app чанки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_002_quiz_2",
+    "category": "performance",
+    "question": "Какова основная цель стратегии vendor splitting при сборке приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Уменьшение размера CSS-файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическое удаление неиспользуемого кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ускорение выполнения JavaScript в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Улучшение кэширования библиотек за счёт выноса `node_modules` в отдельный чанк",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_002_quiz_3",
+    "category": "performance",
+    "question": "Какой механизм JavaScript позволяет реализовать feature-based code splitting для загрузки компонентов по требованию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Динамический `import()`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Статический `import` с условием `if`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`require()` из CommonJS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`webpack.IgnorePlugin`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_002_quiz_4",
+    "category": "performance",
+    "question": "Какой инструмент чаще всего используется для визуализации структуры бандла и выявления «тяжёлых» зависимостей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`rollup-plugin-visualizer`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`webpack-dev-server`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`babel-plugin-transform-runtime`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`eslint-plugin-perf`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_003_quiz_1",
+    "category": "performance",
+    "question": "Для чего действительно нужен хук useCallback в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы автоматически кэшировать результат вычислений внутри функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы передать стабильную ссылку на функцию в props для React.memo или useEffect",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы избежать ре-рендеринга родительского компонента при каждом изменении state",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы отключить перерисовку дочерних компонентов без использования React.memo",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_003_quiz_2",
+    "category": "performance",
+    "question": "Почему React.memo может не сработать для оптимизации дочернего компонента, даже если пропсы визуально не изменились?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что React.memo сравнивает объекты и функции по ссылке, а не по содержимому",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Потому что React.memo отключается при использовании React Context",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потому что shallow comparison не работает с примитивными типами данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Потому что React.memo требует обязательного использования useMemo для всех пропсов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_003_quiz_3",
+    "category": "performance",
+    "question": "Какое правило является основным при решении проблемы производительности в React-приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Применить React.memo ко всем компонентам для гарантии производительности",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать useMemo для всех вычислений, чтобы избежать лишних рендеров",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Сначала профилировать приложение, найти узкие места, и только затем точечно применять мемоизацию",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отказаться от useState в пользу useReducer для всех состояний",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_004_quiz_1",
+    "category": "performance",
+    "question": "В каком случае применение виртуализации списка (windowing) даст максимальный прирост производительности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При рендеринге списка из 10 элементов с лёгкими компонентами",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда список превышает 100 элементов, содержит тяжёлые компоненты или вызывает просадки FPS",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "При использовании useState внутри каждого элемента списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только в React Native, так как в браузере виртуализация не поддерживается",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_004_quiz_2",
+    "category": "performance",
+    "question": "Зачем в FlatList (React Native) необходимо указывать проп getItemLayout?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы включить автоматическую виртуализацию элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы задать фиксированную высоту для всех элементов списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы ускорить прокрутку и корректно реализовать метод scrollToIndex",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы отключить кэширование элементов при скролле",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_004_quiz_3",
+    "category": "performance",
+    "question": "В чём основное различие между библиотеками react-window и react-virtual для виртуализации списков в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "react-window поддерживает только динамическую высоту элементов, а react-virtual — только фиксированную",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "react-virtual является встроенным хуком React, а react-window — сторонней библиотекой",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "react-window работает только в React Native, а react-virtual — только в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "react-window оптимизирован для элементов с фиксированной высотой, а react-virtual — для динамической",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_005_quiz_1",
+    "category": "performance",
+    "question": "Какой современный формат изображений обеспечивает наибольшее сжатие при сохранении качества по сравнению с JPEG?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "WebP",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "AVIF",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "PNG",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SVG",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_005_quiz_2",
+    "category": "performance",
+    "question": "Какие из перечисленных подходов необходимо использовать для предотвращения сдвига макета (CLS) до загрузки изображения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Указать атрибуты width и height",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Добавить loading=\"lazy\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать CSS-свойство aspect-ratio",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Обернуть изображение в <div> с position: absolute",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "perf_005_quiz_3",
+    "category": "performance",
+    "question": "Какой HTML-тег следует использовать для принудительной предварительной загрузки критического изображения, влияющего на метрику LCP?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "<link rel=\"prefetch\" as=\"image\" href=\"...\">",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "<img src=\"...\" fetchpriority=\"high\">",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "<meta name=\"preload\" content=\"image\">",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "<link rel=\"preload\" as=\"image\" href=\"...\">",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_006_quiz_1",
+    "category": "performance",
+    "question": "Какой тип модулей обязателен для корректной работы tree shaking в современных бандлерах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CommonJS (require/exports)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ES Modules (import/export)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "AMD (define/require)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "UMD (Universal Module Definition)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_006_quiz_2",
+    "category": "performance",
+    "question": "Почему использование \"barrel files\" (например, index.ts, который реэкспортирует всё из папки) часто ломает tree shaking?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Бандлер не может статически проанализировать импорты и включает весь модуль",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Они требуют установки дополнительных плагинов для работы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они автоматически конвертируют ESM в CommonJS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они увеличивают размер бандла ровно на 50%",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_006_quiz_3",
+    "category": "performance",
+    "question": "Какое поле в package.json необходимо настроить, чтобы сообщить бандлеру, что модуль не имеет побочных эффектов и его можно безопасно удалить?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "\"deadCode\": \"remove\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "\"optimize\": \"tree\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "\"sideEffects\": false",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "\"sideEffects\": true",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_007_quiz_1",
+    "category": "performance",
+    "question": "Какое действие наиболее критично для оптимизации элемента LCP, чтобы он не откладывался и не замедлял отрисовку?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавить атрибут loading=\"lazy\" для отложенной загрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Установить fetchpriority=\"high\" и использовать <link rel=\"preload\">",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Заменить <img> на <picture> с WebP",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обернуть изображение в <noscript> для отложенной загрузки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_007_quiz_2",
+    "category": "performance",
+    "question": "Какой атрибут тега <script> позволяет загрузить и выполнить скрипт после парсинга HTML, не блокируя рендеринг?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "type=\"module\"",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "async",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "defer",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "crossorigin",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_007_quiz_3",
+    "category": "performance",
+    "question": "Что делает значение font-display: swap при загрузке кастомного шрифта?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью блокирует отображение текста до загрузки шрифта",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отключает рендеринг шрифта на мобильных устройствах",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Кэширует шрифт в IndexedDB для повторного использования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Заменяет кастомный шрифт на системный сразу, а затем обновляет его после загрузки",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_008_quiz_1",
+    "category": "performance",
+    "question": "Почему на мобильных устройствах парсинг и компиляция JavaScript занимают значительно больше времени, чем на десктопе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Процессоры мобильных устройств имеют меньшую пропускную способность памяти и тактовую частоту, что замедляет работу с AST и байт-кодом",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Мобильные браузеры отключают JIT-компиляцию для экономии памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Браузеры на мобильных устройствах используют интерпретатор вместо компилятора",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Мобильный интернет автоматически замедляет парсинг для экономии трафика",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_008_quiz_2",
+    "category": "performance",
+    "question": "Какое значение рекомендуется использовать в качестве верхнего предела для размера основного JavaScript-бандла (в сжатом виде)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "500 KB",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "1 MB",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "170 KB",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "50 KB",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_008_quiz_3",
+    "category": "performance",
+    "question": "Какой инструмент Chrome DevTools позволяет увидеть, какая часть загруженного JavaScript-кода фактически не используется на странице?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Performance Monitor",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Coverage",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Network Throttling",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Elements Panel",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_009_quiz_1",
+    "category": "performance",
+    "question": "Как правильно обработать подписку на событие или таймер внутри useEffect, чтобы избежать утечки памяти?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызвать removeEventListener или clearTimeout внутри самого useEffect сразу после подписки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Вернуть функцию очистки из useEffect, которая выполнится перед размонтированием или повторным запуском эффекта",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использовать useLayoutEffect вместо useEffect для гарантированного удаления подписки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Добавить флаг isMounted и проверять его перед вызовом setState",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_009_quiz_2",
+    "category": "performance",
+    "question": "Какой индикатор в Chrome DevTools Performance Monitor прямо указывает на возможную утечку памяти?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Периодические пики CPU usage",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Постоянный рост JS heap size без последующего снижения",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Увеличение времени First Contentful Paint",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Частые вызовы requestAnimationFrame",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_009_quiz_3",
+    "category": "performance",
+    "question": "Почему замыкания (closures) могут стать причиной утечки памяти в React-приложениях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они автоматически создают глобальные переменные в window",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они захватывают ссылки на внешние переменные, предотвращая их сборку мусорщиком",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они блокируют main thread и замедляют работу GC",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они требуют явного вызова Object.freeze() для освобождения памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_009_quiz_4",
+    "category": "performance",
+    "question": "Какие из перечисленных инструментов или методов Chrome DevTools подходят для обнаружения утечек памяти?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Heap Snapshot с последующим сравнением снимков",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Allocation Timeline для отслеживания создания объектов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Network tab для анализа загрузки ресурсов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Performance Monitor для наблюдения за JS heap size",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "perf_010_quiz_1",
+    "category": "performance",
+    "question": "Какова длительность задачи, которая классифицируется как Long Task?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Более 100 мс на main thread",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Более 50 мс на main thread",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Более 10 мс на Web Worker",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Любая задача, блокирующая рендеринг более 1 кадра",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_010_quiz_2",
+    "category": "performance",
+    "question": "Как выполнение Long Tasks влияет на пользовательский опыт и метрику INP?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускоряет обработку ввода за счет приоритизации",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Блокирует main thread, ухудшая INP и вызывая ощущение «замерзания»",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Увеличивает размер кучи, приводя к утечкам памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Не влияет на INP, так как INP измеряет только сетевые задержки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_010_quiz_3",
+    "category": "performance",
+    "question": "Какой хук React 18 позволяет пометить несрочное обновление состояния, чтобы оно не блокировало main thread для пользовательского ввода?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useDeferredValue",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "startTransition",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "useEffect",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useLayoutEffect",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_010_quiz_4",
+    "category": "performance",
+    "question": "Какие из перечисленных подходов помогают устранить или смягчить влияние Long Tasks?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перенос тяжелых вычислений в Web Worker",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использование scheduler.yield() или setTimeout(fn, 0) для разбивки на чанки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Увеличение приоритета рендеринга через ReactDOM.unstable_batchedUpdates",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Применение requestIdleCallback для некритичных задач",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "perf_010_quiz_5",
+    "category": "performance",
+    "question": "Какой API браузера позволяет программно отслеживать появление Long Tasks в реальном времени?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "PerformanceObserver с типом 'longtask'",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "IntersectionObserver с порогом 50ms",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "MutationObserver для отслеживания изменений DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "navigator.serviceWorker.register()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_011_quiz_1",
+    "category": "performance",
+    "question": "Какая стратегия кэширования в Service Worker отдаёт данные из кэша немедленно, а затем асинхронно обновляет кэш из сети?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Cache First",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Network First",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Stale-While-Revalidate",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Cache Only",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_011_quiz_2",
+    "category": "performance",
+    "question": "Для какого типа ресурсов наиболее целесообразно использовать стратегию Cache First?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Аналитические события",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Статические ресурсы (CSS, JS, шрифты)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "API-запросы с частым обновлением",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "HTML-документы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_011_quiz_3",
+    "category": "performance",
+    "question": "Какая стратегия Service Worker гарантирует, что запросы всегда будут отправляться в сеть, игнорируя кэш?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Cache Only",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Network First",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Stale-While-Revalidate",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Network Only",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_011_quiz_4",
+    "category": "performance",
+    "question": "Как библиотека Workbox упрощает работу со стратегиями кэширования в Service Worker?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Предоставляет готовые классы стратегий (например, workbox.strategies.StaleWhileRevalidate)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически очищает кэш по таймеру",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Заменяет нативный Service Worker API",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Включает серверный push для всех ресурсов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_012_quiz_1",
+    "category": "performance",
+    "question": "Какое ограничение HTTP/1.1 вынуждало разработчиков использовать domain sharding (разделение доменов)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отсутствие поддержки сжатия заголовков",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Лимит в 6 одновременных соединений на домен",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Запрет на передачу бинарных данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ограничение размера HTTP-запроса до 8 КБ",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_012_quiz_2",
+    "category": "performance",
+    "question": "Почему стратегия domain sharding стала вредной при переходе на HTTP/2?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она увеличивает размер заголовков",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Она запрещена спецификацией RFC 7540",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Она ломает механизм мультиплексирования",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Она требует дополнительных TLS-рукопожатий",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_012_quiz_3",
+    "category": "performance",
+    "question": "Какая стратегия code splitting рекомендуется в современной веб-разработке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Умеренное разделение с выносом vendor-кода в отдельный файл",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Агрессивное объединение всех файлов в один бандл",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Разделение на тысячи мелких чанков для каждого компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отказ от code splitting в пользу lazy loading",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_012_quiz_4",
+    "category": "performance",
+    "question": "Какое ключевое улучшение вносит HTTP/3 (на базе протокола QUIC) по сравнению с HTTP/2?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Увеличение лимита соединений до 100",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Поддержка server push без ограничений",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Устранение head-of-line blocking на уровне TCP",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическое сжатие изображений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_013_quiz_1",
+    "category": "performance",
+    "question": "Какой основной компромисс производительности характерен для SSR по сравнению с SSG?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SSR обеспечивает хороший FCP, но может ухудшать TTFB из-за времени генерации HTML на сервере.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "SSR всегда ускоряет TTFB за счёт CDN, но ухудшает FCP.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "SSR снижает нагрузку на сервер, но увеличивает размер бандла JS.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SSR устраняет проблему TTFB полностью, но требует обязательной установки Service Worker.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_013_quiz_2",
+    "category": "performance",
+    "question": "Какой подход лучше всего подходит для сайта с контентом, который обновляется каждые несколько часов, при сохранении высокой скорости загрузки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чистый SSG, так как HTML генерируется один раз при сборке.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CSR, чтобы всегда показывать актуальные данные без задержек.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ISR (Incremental Static Regeneration), позволяющий обновлять статические страницы по расписанию.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "SSR с полным отключением кэширования на каждом запросе.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_013_quiz_3",
+    "category": "performance",
+    "question": "Какое ключевое преимущество даёт Streaming SSR (React 18) по сравнению с классическим SSR?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полное устранение необходимости в JavaScript на клиенте.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическую генерацию статических файлов на CDN без участия сервера.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Уменьшение размера итогового JS-бандла за счёт tree-shaking на сервере.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Возможность стримить HTML-части по мере готовности, ускоряя TTFB и обеспечивая прогрессивный рендеринг.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_013_quiz_4",
+    "category": "performance",
+    "question": "В каком сценарии использование CSR (Client-Side Rendering) будет наиболее оправдано с точки зрения производительности и UX?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "На лендинге с акцентом на SEO и быструю первую отрисовку.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В личном кабинете или приложении с частыми обновлениями состояния и авторизацией.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "В новостном портале, где контент меняется несколько раз в день.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для статичного блога, размещённого на GitHub Pages.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_014_quiz_1",
+    "category": "performance",
+    "question": "Что именно делает виртуализация (например, через react-window) для оптимизации больших списков в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Кэширует все элементы списка в памяти для мгновенного доступа при скролле.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Рендерит в DOM только элементы в видимой области (с буфером), перераспределяя их при скролле.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отключает React-реконсиляцию для скрытых элементов, но оставляет их в DOM.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Заменяет React-компоненты на чистые DOM-узлы для обхода Virtual DOM.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_014_quiz_2",
+    "category": "performance",
+    "question": "Почему для элементов списка в React критически важно использовать стабильные и уникальные ключи (keys)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы React мог автоматически сортировать элементы списка без перезагрузки.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы ускорить вычисление хеша для кэширования элементов в памяти.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы разрешить использование нескольких React-версий одновременно в одном приложении.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы React корректно сопоставлял компоненты при перестановках и избегал лишних пересозданий DOM-узлов.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_014_quiz_3",
+    "category": "performance",
+    "question": "Для какой конкретной задачи в больших списках рекомендуется использовать хук useDeferredValue?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для отложенного обновления состояния при вводе в поле поиска, чтобы не блокировать основной поток UI.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для асинхронной загрузки изображений из API без блокировки рендеринга.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для параллельного выполнения нескольких запросов к серверу одновременно.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для принудительного пропуска рендеринга при изменении props.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_014_quiz_4",
+    "category": "performance",
+    "question": "Какое утверждение верно относительно использования React.memo и useCallback при рендеринге элементов большого списка?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "React.memo бесполезен для элементов списка, так как React всегда перерисовывает DOM при любом изменении.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "React.memo автоматически мемоизирует все дочерние хуки, включая useState и useEffect.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "useCallback предотвращает создание новых функций при каждом рендере родителя, что позволяет React.memo корректно сравнивать props.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использование useCallback всегда снижает производительность из-за накладных расходов на сравнение ссылок.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_015_quiz_1",
+    "category": "performance",
+    "question": "Какое значение font-display заставит браузер сразу показать системный шрифт, а затем заменить его на кастомный после загрузки, избегая FOIT?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "font-display: block",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "font-display: swap",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "font-display: fallback",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "font-display: optional",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_015_quiz_2",
+    "category": "performance",
+    "question": "Какое CSS-свойство помогает минимизировать сдвиг макета (layout shift) при замене системного шрифта на кастомный?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "font-weight-adjust",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "text-transform",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "font-size-adjust",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "line-height-adjust",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_015_quiz_3",
+    "category": "performance",
+    "question": "Какой подход наиболее эффективно уменьшает размер файла шрифта и ускоряет его доставку без потери читаемости?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Подмножество символов (subsetting)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использование font-display: optional",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Добавление font-weight: bold",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключение font-smooth",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_015_quiz_4",
+    "category": "performance",
+    "question": "Что описывает термин FOUT (Flash of Unstyled Text) при загрузке шрифтов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Текст полностью невидим до загрузки шрифта",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сначала показывается системный шрифт, который затем заменяется на кастомный",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Шрифт загружается, но текст остаётся в исходном состоянии",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Браузер игнорирует шрифт и использует только fallback",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_016_quiz_1",
+    "category": "performance",
+    "question": "В Chrome DevTools на вкладке Coverage красный цвет выделенного кода означает, что:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Код критически важен для производительности",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Код не используется на текущей странице",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Код содержит синтаксические ошибки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Код требует полифиллов для старых браузеров",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_016_quiz_2",
+    "category": "performance",
+    "question": "Какой инструмент позволяет визуализировать структуру JS-бандла в виде интерактивной treemap после сборки в Vite/Rollup?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "webpack-bundle-analyzer",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "bundlephobia.com",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "rollup-plugin-visualizer",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Lighthouse",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_016_quiz_3",
+    "category": "performance",
+    "question": "Какую библиотеку из перечисленных рекомендуется заменить на date-fns или dayjs для уменьшения размера бандла?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "moment",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "axios",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "lodash",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "react-router",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_016_quiz_4",
+    "category": "performance",
+    "question": "Что из перечисленного чаще всего является причиной неоправданно большого размера JS-бандла?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование font-display: swap",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применение preconnect к CDN",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование size-adjust для шрифтов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Импорт всей библиотеки lodash вместо отдельных функций",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_017_quiz_1",
+    "category": "performance",
+    "question": "Какой атрибут является обязательным для тега <link rel=\"preload\"> и какую роль он играет?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "crossorigin (для настройки CORS-политики)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "integrity (для проверки SRI-хэша)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "as (указывает тип ресурса для правильного MIME-типа и назначения приоритета)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "media (для применения медиа-запросов)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_017_quiz_2",
+    "category": "performance",
+    "question": "В чем ключевое архитектурное различие между <link rel=\"prefetch\"> и <link rel=\"preload\">?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "prefetch загружает ресурсы с низким приоритетом для следующей навигации, а preload — с высоким для текущей страницы",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "preload кэширует данные навсегда, а prefetch удаляет их после первого использования",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "prefetch блокирует основной поток парсинга HTML, а preload работает в Web Worker",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "preload требует обязательного указания crossorigin, а prefetch — нет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_017_quiz_3",
+    "category": "performance",
+    "question": "Что именно устанавливает <link rel=\"preconnect\">, чего не делает <link rel=\"dns-prefetch\">?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только DNS-запрос",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "TCP-рукопожатие",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "TLS-рукопожатие",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "DNS, TCP и TLS рукопожатия заранее",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_017_quiz_4",
+    "category": "performance",
+    "question": "Какое утверждение о <link rel=\"modulepreload\"> является верным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Это аналог prefetch, но только для CSS-модулей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он загружает ES-модули с высоким приоритетом и сразу выполняет их парсинг",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он работает только в Internet Explorer для обратной совместимости",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он автоматически заменяет async атрибут в script тегах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_017_quiz_5",
+    "category": "performance",
+    "question": "Какая типичная ошибка при использовании preload приводит к предупреждению в DevTools и бесполезной трате трафика?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Указание as=\"script\" для изображений",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие атрибута integrity",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Указание preload для ресурса, который не будет использован на текущей странице",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использование prefetch для критического шрифта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_018_quiz_1",
+    "category": "performance",
+    "question": "Какой параметр колбэка onRender в React.Profiler содержит время рендера компонента с учетом всех оптимизаций (например, React.memo)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "baseDuration",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "actualDuration",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "startTime",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "commitTime",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_018_quiz_2",
+    "category": "performance",
+    "question": "Какое значение принимает параметр phase в колбэке onRender при повторном рендере компонента (не при первом монтировании)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "render",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "mount",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "commit",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "update",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_018_quiz_3",
+    "category": "performance",
+    "question": "Почему React.Profiler по умолчанию отключен в production-сборке React и как это исправить?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он отключен для экономии ресурсов; нужно использовать сборку react-dom/profiling",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Он работает только в режиме разработки; нужно установить NODE_ENV=production",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он конфликтует с React StrictMode; нужно отключить StrictMode",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он требует установки отдельного npm-пакета react-profiler-extra",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_018_quiz_4",
+    "category": "performance",
+    "question": "В чем основное практическое отличие React.Profiler API от React DevTools Profiler?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "API работает только на сервере, а DevTools только на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "DevTools собирает метрики быстрее, чем API",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "API предназначен для систематического мониторинга производительности в production, а DevTools — для разовой отладки",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "DevTools не поддерживает колбэк onRender",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_018_quiz_5",
+    "category": "performance",
+    "question": "Какой из параметров onRender колбэка позволяет оценить время рендера компонента без учета мемоизации (как если бы все дочерние компоненты всегда перерисовывались)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "actualDuration",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "baseDuration",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "startTime",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "commitTime",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_019_quiz_1",
+    "category": "performance",
+    "question": "Как синхронизирован requestAnimationFrame с работой браузера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перед началом обработки событий",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Перед следующей отрисовкой кадра (~16мс при 60fps)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Во время выполнения фоновых задач",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "После завершения всех микрозадач",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_019_quiz_2",
+    "category": "performance",
+    "question": "Что возвращает метод deadline.timeRemaining() в колбэке requestIdleCallback?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Общее время, оставшееся до завершения страницы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Количество свободных потоков в воркере",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Время в миллисекундах, доступное для выполнения задачи до следующего рендеринга",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Процент загрузки CPU процессом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_019_quiz_3",
+    "category": "performance",
+    "question": "Какое из перечисленных действий наиболее эффективно выполнять через requestAnimationFrame для предотвращения layout thrashing?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Одновременное чтение и запись стилей DOM-элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Пакетное чтение размеров и последующая запись стилей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Непрерывный вызов document.getElementById в цикле",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Асинхронную загрузку внешних шрифтов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_020_quiz_1",
+    "category": "performance",
+    "question": "В каком случае использование WebAssembly (WASM) НЕ даст прироста производительности по сравнению с нативным JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тяжёлые криптографические вычисления",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Обработка больших массивов числовых данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Частые манипуляции с DOM-деревом",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Сжатие/распаковка бинарных файлов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_020_quiz_2",
+    "category": "performance",
+    "question": "Какое из утверждений корректно описывает ограничение WASM при работе с браузерным API?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "WASM не имеет прямого доступа к DOM и требует взаимодействия через JS-прослойку",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "WASM блокирует основной поток JavaScript до завершения вычислений",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "WASM автоматически кэширует результаты в IndexedDB",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "WASM не поддерживает работу с бинарными данными",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_020_quiz_3",
+    "category": "performance",
+    "question": "Что является основным источником накладных расходов (overhead) при передаче данных между JavaScript и WebAssembly?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запуск виртуальной машины WebAssembly",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Переключение контекста между потоками браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Загрузка WASM-модуля из CDN",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Маршалинг (копирование и конвертация) бинарных данных между средами выполнения",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_021_quiz_1",
+    "category": "performance",
+    "question": "Какой основной принцип работы технологии виртуализации (windowing) при рендеринге длинных списков?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Рендерит все элементы в DOM, но скрывает невидимые через CSS opacity: 0",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Рендерит только элементы, находящиеся в видимой области (viewport) + небольшой буфер сверху и снизу",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Загружает данные порциями через пагинацию, но рендерит их все сразу в памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использует Web Workers для параллельного рендеринга всех DOM-узлов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_021_quiz_2",
+    "category": "performance",
+    "question": "Какое из перечисленных преимуществ является ключевым для виртуализации списков?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Увеличение количества DOM-узлов для улучшения отзывчивости интерфейса",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полное исключение необходимости в кэшировании данных на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическая оптимизация CSS-анимаций для плавной прокрутки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Снижение нагрузки на браузер за счёт уменьшения количества DOM-элементов и минимизации reflow/repaint",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_021_quiz_3",
+    "category": "performance",
+    "question": "Какая из перечисленных библиотек НЕ предназначена для реализации виртуализации списков?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "zustand",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "react-window",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "tanstack-virtual",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "react-virtualized",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_022_quiz_1",
+    "category": "performance",
+    "question": "Какое условие необходимо для корректной работы Tree Shaking при оптимизации сборки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование CommonJS модулей (require/module.exports)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Включение строгого режима (\"use strict\") в каждом файле",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключение минификации на этапе production-сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование ES-модулей (import/export) и отсутствие побочных эффектов",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_022_quiz_2",
+    "category": "performance",
+    "question": "Зачем при настройке кэширования файлов в production-сборке используют хеширование их содержимого в именах файлов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для ускорения работы JavaScript-движка в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для шифрования кода и защиты от реверс-инжиниринга",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы браузер корректно обновлял кэш только при изменении содержимого файла",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы уменьшить размер исходного кода перед отправкой на сервер",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_022_quiz_3",
+    "category": "performance",
+    "question": "Какая из метрик Core Web Vitals измеряет время загрузки самого крупного элемента контента на экране?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Largest Contentful Paint (LCP)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Cumulative Layout Shift (CLS)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "First Input Delay (FID)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Time to First Byte (TTFB)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_023_quiz_1",
+    "category": "performance",
+    "question": "Для чего в React используется хук `React.memo`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Кэширует результаты тяжелых вычислений внутри компонента.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Предотвращает повторный рендер компонента, если его props не изменились.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Откладывает загрузку компонента до момента первого использования.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически оптимизирует работу с DOM для больших списков.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_023_quiz_2",
+    "category": "performance",
+    "question": "В каком случае применение `useCallback` наиболее целесообразно в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для кэширования результатов тяжелых математических вычислений.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для отложенной загрузки изображений и других ресурсов.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для предотвращения ре-рендеров дочерних компонентов при передаче функций в props.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для управления состоянием приложения в глобальном контексте.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_023_quiz_3",
+    "category": "performance",
+    "question": "Какой принцип лежит в основе виртуализации списков в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Рендеринг только тех элементов, которые находятся в видимой области экрана (viewport).",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Кэширование всех элементов списка в памяти браузера для быстрого доступа.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическая пагинация данных на стороне сервера.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключение рендеринга неактивных вкладок браузера.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_023_quiz_4",
+    "category": "performance",
+    "question": "Какое утверждение корректно описывает разницу между `throttling` и `debouncing` при обработке событий скролла?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`Throttling` гарантирует выполнение функции ровно один раз после серии вызовов, а `debouncing` — через фиксированные интервалы.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оба метода создают микрозадачи в Event Loop для отложенного выполнения.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`Throttling` используется только для ввода в полях, а `debouncing` — только для скролла.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`Throttling` ограничивает частоту вызовов функции, а `debouncing` откладывает выполнение до момента прекращения вызовов.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_024_quiz_1",
+    "category": "performance",
+    "question": "Как библиотеки виртуализации (например, `react-window`) обрабатывают элементы списка, вышедшие из видимой области?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они кэшируются в Redux-хранилище для последующего рендеринга.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они динамически удаляются из DOM или скрываются, а при скролле подгружаются заново.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они рендерятся, но с отключенными обработчиками событий.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они заменяются на статичные изображения-превью для экономии памяти.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_024_quiz_2",
+    "category": "performance",
+    "question": "При выборе стратегии отображения длинного списка из 10 000 элементов, когда виртуализация предпочтительнее пагинации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда пользователь активно скроллит список и ожидает плавной работы интерфейса.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Когда пользователю критично видеть точное количество элементов на странице.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда данные требуют обязательной загрузки всех элементов сразу для поиска.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда необходимо строго контролировать потребление памяти браузера на уровне < 10 МБ.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_023_quiz_5",
+    "category": "performance",
+    "question": "Какое негативное следствие возникает при частом обновлении значения в React Context без оптимизации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Возникает утечка памяти из-за создания новых объектов состояния.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Срабатывает бесконечный цикл ре-рендеров из-за нарушения правил хуков.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Все компоненты-потребители (consumers) перерисовываются, даже если их props не изменились.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Браузер блокирует основной поток до завершения обновления DOM.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_024_quiz_3",
+    "category": "performance",
+    "question": "Что является основной причиной лагов интерфейса при одновременном рендеринге 10 000 DOM-узлов в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Превышение лимита на количество вложенных компонентов в стеке вызовов.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Конфликт между `useEffect` и синхронными обновлениями состояния.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключение JavaScript-движка V8 при работе с массивами > 5000 элементов.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Высокое потребление памяти и нагрузка на браузер при расчете стилей и позиций.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_025_quiz_1",
+    "category": "performance",
+    "question": "Какой подход виртуализации списка в React радикально снижает нагрузку на браузер при рендеринге таблиц с тысячами строк?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Рендеринг всех строк в скрытом контейнере с последующим показом видимых",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование `requestAnimationFrame` для обновления DOM по кадрам",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключение `useEffect` для строк таблицы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Рендеринг только тех DOM-элементов, которые попадают во viewport, с фиксированным контейнером",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_025_quiz_2",
+    "category": "performance",
+    "question": "Когда применение `React.memo` к компоненту строки таблицы действительно предотвратит лишние ререндеры?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда props передаются через новые объекты или функции при каждом рендере родителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда props строки не меняются между рендерами родителя, и используется shallow comparison",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Когда таблица использует виртуализацию, так как memo обходит её ограничения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда строки содержат только примитивные значения, а родитель использует `useMemo`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_025_quiz_3",
+    "category": "performance",
+    "question": "Какие из перечисленных инструментов из ответа perf_025 используются для виртуализации или мемоизации строк таблицы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`react-window`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`React.memo`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`useReducer`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`useContext`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "perf_026_quiz_1",
+    "category": "performance",
+    "question": "Какой шаг необходимо выполнить в React Developer Tools для фиксации метрик рендеринга во время взаимодействия пользователя с интерфейсом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Включить режим \"Strict Mode\" и перезагрузить страницу",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавить атрибут `data-profiling=\"true\"` к корневому компоненту",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Нажать кнопку \"Record Changes\" и выполнить целевые действия в приложении",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использовать команду `profiler.start()` в консоли браузера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_026_quiz_2",
+    "category": "performance",
+    "question": "На какие показатели в React Profiler следует обратить внимание в первую очередь для выявления компонентов с избыточными рендерами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Количество DOM-узлов в дереве и размер бандла",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Скорость выполнения `useEffect` и количество подписок",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Значения `useState` и `useReducer` внутри компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Частоту рендеров, затраченное время и причину ререндера (например, changed props)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_026_quiz_3",
+    "category": "performance",
+    "question": "Как правильно интерпретировать результаты React Profiler после применения `React.memo` и `useCallback` для подтверждения успешности оптимизации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Если количество рендеров или время выполнения уменьшилось по сравнению с записью до оптимизации",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Если время рендеринга в Profiler стало равным 0мс, оптимизация гарантирована",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Если в колонке \"Why\" появилась надпись \"parent state changed\", значит memo сработал",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Если компоненты исчезли из дерева Profiler, значит они больше не существуют",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_027_quiz_1",
+    "category": "performance",
+    "question": "Какой подход позволяет разбить тяжелую синхронную задачу на части, чтобы браузер успевал обновлять UI между выполнениями?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование Web Workers для параллельных вычислений",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Разбиение задачи на чанки и выполнение их через setTimeout или requestIdleCallback",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Обернуть весь код в Promise.all для асинхронного выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать requestAnimationFrame для обработки данных в памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_027_quiz_2",
+    "category": "performance",
+    "question": "В чем главное преимущество использования Web Workers для тяжелых вычислений по сравнению с чанкингом через setTimeout?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Workers позволяют напрямую изменять DOM-элементы для ускорения рендеринга",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Workers автоматически компилируют JS в нативный C++ код",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Workers полностью изолированы от основного потока и не вызывают фризов UI",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Workers требуют меньше памяти, чем основной поток",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_027_quiz_3",
+    "category": "performance",
+    "question": "Для какой задачи наиболее целесообразно использовать requestAnimationFrame вместо setTimeout или Web Workers?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Математические вычисления массива из 100 000 чисел",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Загрузка и парсинг больших JSON-файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Синхронизация визуальных обновлений с частотой обновления экрана",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Выполнение фоновых сетевых запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_028_quiz_1",
+    "category": "performance",
+    "question": "Как V8 использует Hidden Classes (Shapes) для оптимизации доступа к свойствам объектов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Преобразует объекты в JSON-строки для быстрого сериализации",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Создает уникальный класс для каждого нового экземпляра объекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Группирует объекты с одинаковой структурой свойств и использует прямой доступ по смещению",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Заменяет объекты на WeakMap для экономии памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_028_quiz_2",
+    "category": "performance",
+    "question": "Что произойдет с производительностью JIT-компиляции V8, если в функцию постоянно передавать объекты с разным порядком добавления свойств?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Код останется мономорфным, так как V8 автоматически реорганизует свойства",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "V8 автоматически создаст Web Worker для этой функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Свойства будут автоматически преобразованы в массивы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Произошел downcast к полиморфному коду, что замедлит выполнение",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_028_quiz_3",
+    "category": "performance",
+    "question": "Какие из перечисленных практик помогают сохранить мономорфизм и ускорить работу V8?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Инициализировать все свойства объекта при его создании",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Избегать динамического изменения типов аргументов в функциях",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использовать Object.defineProperty для добавления свойств после создания объекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Хранить числовые индексы в объектах вместо массивов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "perf_029_quiz_1",
+    "category": "performance",
+    "question": "Что произойдет с setInterval, созданным внутри компонента Vue, если его не очистить в хуке onUnmounted?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он автоматически остановится при удалении компонента из DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он продолжит выполняться в фоне, потребляя ресурсы CPU и вызывая утечку памяти",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он перейдет в режим ожидания до повторного монтирования компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он вызовет ошибку синтаксиса в консоли браузера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_029_quiz_2",
+    "category": "performance",
+    "question": "К какому последствию чаще всего приводит отсутствие отписки от WebSocket-подписки в onUnmounted?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Утечка памяти и попытки обновить состояние несуществующего компонента",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическое закрытие соединения сервером через 30 секунд",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ускорение загрузки следующей страницы из-за освобождения памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Перехват всех последующих HTTP-запросов этим соединением",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_029_quiz_3",
+    "category": "performance",
+    "question": "В каком хуке жизненного цикла Vue 3 рекомендуется вызывать clearInterval, removeEventListener и unsubscribe?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "onMounted",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "onUnmounted",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "onUpdated",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "onBeforeMount",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_030_quiz_1",
+    "category": "performance",
+    "question": "Что именно измеряет метрика LCP (Largest Contentful Paint)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Время до появления первого символа на экране",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Время отрисовки самого крупного элемента контента (изображения или текстового блока)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Задержку до первого клика пользователя по странице",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Общее время загрузки всех внешних скриптов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_030_quiz_2",
+    "category": "performance",
+    "question": "Какую метрику характеризует время появления первого контента (текста, изображения или SVG) на экране?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "TTI (Time to Interactive)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CLS (Cumulative Layout Shift)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "FCP (First Contentful Paint)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "FID (First Input Delay)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_030_quiz_3",
+    "category": "performance",
+    "question": "Какая метрика Core Web Vitals оценивает визуальную стабильность страницы и измеряет непредвиденные сдвиги макета?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "LCP",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "TTI",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CLS",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "FCP",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_030_quiz_4",
+    "category": "performance",
+    "question": "Какова рекомендуемая целевая метрика (Goal) для LCP согласно стандартам Core Web Vitals?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Менее 1 секунды",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Менее 2.5 секунд",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Менее 5 секунд",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Менее 10 секунд",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_031_quiz_1",
+    "category": "performance",
+    "question": "Что является основной идеей виртуализации списков (Windowing) в фронтенд-разработке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полная загрузка всех элементов списка в память браузера для быстрого доступа.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Рендеринг в DOM только тех элементов, которые находятся в видимой области (viewport).",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использование Web Workers для параллельного рендеринга каждого элемента.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическое сжатие DOM-узлов для уменьшения размера HTML-документа.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_031_quiz_2",
+    "category": "performance",
+    "question": "Какое основное преимущество дает виртуализация при работе с большими списками (тысячи элементов)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Устранение необходимости в пагинации и ленивой загрузке.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полное отключение CSS-анимаций для ускорения отрисовки.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Снижение нагрузки на браузер за счет уменьшения времени Layout/Paint и потребления памяти.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическая конвертация DOM-элементов в Canvas для рендеринга.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_031_quiz_3",
+    "category": "performance",
+    "question": "Почему синхронные тяжелые вычисления на главном потоке (main thread) критически ухудшают производительность интерфейса?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они блокируют выполнение JavaScript, предотвращая рендеринг и обработку пользовательских событий.",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Они автоматически очищают кэш браузера, заставляя повторно загружать ресурсы.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они увеличивают размер DOM-дерева, что приводит к утечкам памяти.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они переключают браузер в режим совместимости, отключая GPU-ускорение.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_031_quiz_4",
+    "category": "performance",
+    "question": "Какая из перечисленных практик наиболее эффективно борется с проблемой неоптимизированных изображений в контексте производительности загрузки страницы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование SVG вместо растровых форматов для всех изображений.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применение lazy-loading и современных форматов (WebP/AVIF) с адаптивными размерами.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Размещение всех изображений в CSS-спрайтах для уменьшения HTTP-запросов.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключение кэширования изображений на стороне CDN для актуальности данных.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_031_quiz_5",
+    "category": "performance",
+    "question": "Частые неоптимизированные перерисовки (re-renders) в современных фреймворках чаще всего возникают из-за:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Избыточного использования глобальных переменных вместо локальных.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применения CSS-переменных для динамических стилей.",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Неправильного использования реактивности, например, создания новых объектов/массивов в props/state при каждом рендере.",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использования requestAnimationFrame вместо setTimeout.",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_031_quiz_6",
+    "category": "performance",
+    "question": "Для чего применяется мемоизация (computed/cached) в контексте оптимизации больших списков и тяжелых вычислений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для принудительного кэширования DOM-элементов в оперативной памяти.",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для автоматического разделения кода на чанки (code splitting).",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для отключения реактивности фреймворка на определенных участках.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для предотвращения повторных вычислений при неизменных входных данных.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_031_quiz_7",
+    "category": "performance",
+    "question": "Какие из перечисленных подходов являются стандартными методами оптимизации рендеринга больших списков?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Виртуализация (отображение только видимых элементов).",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Пагинация и бесконечный скролл.",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Рендеринг всех элементов списка в скрытом контейнере для предзагрузки.",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ленивая загрузка (lazy loading) данных и компонентов.",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "perf_033_quiz_1",
+    "category": "performance",
+    "question": "Какая основная цель использования React Profiler в приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускорение загрузки начального бандла приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическая оптимизация стилей CSS-in-JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Выявление компонентов с лишними ререндерами и анализ времени их работы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отладка ошибок серверного рендеринга (SSR)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_033_quiz_2",
+    "category": "performance",
+    "question": "На основании каких данных из React Profiler разработчик принимает решение о внедрении `useMemo` или `React.memo`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "На основе размера итогового бандла после tree-shaking",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "На основе количества рендеров и выявленных причин лишних обновлений",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "На основе частоты вызовов `useEffect` в консоли",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На основе метрик Core Web Vitals (LCP, FID)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_033_quiz_3",
+    "category": "performance",
+    "question": "Как правильно активировать сбор данных производительности через React Profiler?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Включить флаг `--profile` при сборке через webpack",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Вызвать метод `performance.mark()` в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Добавить атрибут `data-profiling=\"true\"` к корневому DOM-элементу",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обернуть узел дерева в `<Profiler>` и запустить приложение в режиме разработки",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_034_quiz_1",
+    "category": "performance",
+    "question": "В чём заключается основной принцип техники Optimistic UI?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Мгновенное обновление интерфейса с последующим откатом при ошибке",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Ожидание подтверждения от сервера перед обновлением интерфейса",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Параллельный запрос к нескольким серверам для ускорения ответа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Кэширование данных на стороне клиента с инвалидацией по таймеру",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_034_quiz_2",
+    "category": "performance",
+    "question": "В каком из перечисленных кейсов применение Optimistic UI будет наиболее уместным и безопасным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отправка конфиденциальных банковских платежей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Удаление критически важных записей из базы данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обновление статуса лайка или добавление комментария в соцсети",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Синхронизация пользовательских настроек с облачным хранилищем",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_034_quiz_3",
+    "category": "performance",
+    "question": "Как в React 19 рекомендуется реализовывать Optimistic UI, согласно официальным рекомендациям?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать библиотеку `react-optimistic` из npm",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать нативный хук `useOptimistic` или вручную управлять локальным состоянием",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Применять `useReducer` с режимом `lazy`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Включать флаг `optimistic: true` в `fetch` запросах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_035_quiz_1",
+    "category": "performance",
+    "question": "При реализации делегирования событий в React для списка `<li>`, какой атрибут объекта `event` следует использовать для определения кликнутого элемента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "event.currentTarget",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "event.target",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "event.currentTarget.target",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "event.targetElement",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_035_quiz_2",
+    "category": "performance",
+    "question": "Зачем использовать `useCallback` для функции-обработчика клика в React-компоненте?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы автоматически добавить очистку события",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы ускорить выполнение самой функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы предотвратить пересоздание функции при каждом ререндере, если зависимости не изменились",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы превратить синхронный вызов в асинхронный",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_035_quiz_3",
+    "category": "performance",
+    "question": "Как правильно реализовать очистку (`cleanup`) для `addEventListener` внутри `useEffect` в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вернуть функцию из `useEffect`, которая вызывает `removeEventListener`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использовать `useMemo` для хранения ссылки на обработчик",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Добавить `setTimeout` с нулевой задержкой",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вызвать `event.preventDefault()` в конце эффекта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_035_quiz_4",
+    "category": "performance",
+    "question": "Какой тип TypeScript наиболее точно описывает событие клика по элементу `<li>` в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Event",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "React.ChangeEvent<HTMLLIElement>",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "MouseEvent",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "React.MouseEvent<HTMLLIElement>",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_036_quiz_1",
+    "category": "performance",
+    "question": "Что измеряет метрика LCP (Largest Contentful Paint)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Время загрузки самого крупного видимого элемента контента",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Время до появления первого символа на экране",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Суммарный сдвиг макета страницы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Время выполнения JavaScript-кода",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_036_quiz_2",
+    "category": "performance",
+    "question": "Какую метрику Core Web Vitals отражает FCP (First Contentful Paint)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Время полной загрузки всех ресурсов страницы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Время до начала рендеринга первого кадра",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Время, когда на экране появляется первый контент",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Сумму всех сдвигов макета за время просмотра",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_036_quiz_3",
+    "category": "performance",
+    "question": "Какое из перечисленных действий наиболее эффективно снижает показатель CLS (Cumulative Layout Shift)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Задание явных атрибутов `width` и `height` для изображений и видео",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использование `font-display: swap` для шрифтов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Минимизация размера бандла JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Добавление `preload` для критических ресурсов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_036_quiz_4",
+    "category": "performance",
+    "question": "Какова основная роль инструмента Lighthouse в контексте оптимизации производительности фронтенда?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Аудит производительности, доступности, SEO и лучших практик",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Генерация production-бандлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отладка серверных ошибок",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Управление состоянием приложения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_037_quiz_1",
+    "category": "performance",
+    "question": "Как `requestAnimationFrame` синхронизирует выполнение кода с отрисовкой страницы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выполняет код ровно каждые 16.67 мс независимо от состояния браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Блокирует основной поток до завершения отрисовки текущего кадра",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Запускает коллбэк перед началом следующего кадра отрисовки, подстраиваясь под частоту обновления монитора",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Принудительно устанавливает частоту кадров на 30fps для экономии ресурсов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_037_quiz_2",
+    "category": "performance",
+    "question": "Что происходит с коллбэком `requestAnimationFrame`, если вкладка браузера сворачивается или переходит в фоновый режим?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он продолжает выполняться с той же частотой, расходуя ресурсы процессора",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он выполняется один раз, а затем выбрасывает ошибку",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он автоматически заменяется на `setInterval` с частотой 10fps",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он приостанавливается до тех пор, пока вкладка не станет активной",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_037_quiz_3",
+    "category": "performance",
+    "question": "Какое ключевое преимущество `requestAnimationFrame` перед `setTimeout` при создании плавных анимаций?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Гарантирует выполнение кода до начала отрисовки следующего кадра, предотвращая пропуски кадров",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полностью исключает необходимость в CSS-анимациях",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Работает быстрее на мобильных устройствах благодаря нативному GPU-ускорению",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически масштабирует скорость анимации под мощность процессора",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_037_quiz_4",
+    "category": "performance",
+    "question": "В каком сценарии использование `requestAnimationFrame` будет нецелесообразным по сравнению с `setInterval` или Web Workers?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При реализации drag-and-drop перетаскивания элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При анимации изменения свойств `transform` или `opacity`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда требуется логика с фиксированным временным шагом, независимым от частоты обновления экрана",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "При отслеживании событий скролла для подгрузки контента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "perf_037_quiz_5",
+    "category": "performance",
+    "question": "Какие из перечисленных утверждений верно описывают отличия `requestAnimationFrame` от `setTimeout` при анимации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "rAF приостанавливает выполнение, если вкладка неактивна, экономя ресурсы CPU",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "rAF выполняет коллбэк строго через заданный интервал миллисекунд",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "rAF синхронизирует выполнение с частотой обновления монитора для плавности",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "rAF гарантирует абсолютную точность тайминга, не зависящую от нагрузки на браузер",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  }
+]

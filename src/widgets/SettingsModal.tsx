@@ -3,6 +3,7 @@ import type { LLMProvider } from '../shared/types';
 import { exportSave, importSave } from '../shared/utils/saveManager';
 import { useGameStore } from '../shared/store/useGameStore';
 import { CloudSyncManager } from '../features/cloud-sync/ui/CloudSyncManager';
+import { VoiceSettingsSection } from '../features/voice-input/ui/VoiceSettingsSection';
 
 interface SettingsModalProps {
   show: boolean;
@@ -10,7 +11,7 @@ interface SettingsModalProps {
 }
 
 export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
-  const [activeTab, setActiveTab] = useState<'connection' | 'storage'>('connection');
+  const [activeTab, setActiveTab] = useState<'connection' | 'voice' | 'storage'>('connection');
   const [importString, setImportString] = useState('');
   const [copyStatus, setCopyStatus] = useState('Copy to Clipboard');
   const [providerToDelete, setProviderToDelete] = useState<LLMProvider | null>(null);
@@ -84,7 +85,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
         </div>
 
         {/* Tab Switcher */}
-        <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-55 border border-slate-200 rounded-2.5xl mb-6 flex-shrink-0 relative z-10">
+        <div className="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-55 border border-slate-200 rounded-2.5xl mb-6 flex-shrink-0 relative z-10">
           <button
             onClick={() => setActiveTab('connection')}
             className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all cursor-pointer ${
@@ -93,7 +94,17 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            📡 Oracle Networks
+            📡 Oracle
+          </button>
+          <button
+            onClick={() => setActiveTab('voice')}
+            className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all cursor-pointer ${
+              activeTab === 'voice'
+                ? 'bg-white border border-slate-200 text-blue-600 shadow-sm font-bold'
+                : 'text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            🎤 Voice
           </button>
           <button
             onClick={() => setActiveTab('storage')}
@@ -103,7 +114,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            💾 Nomad Storage
+            💾 Storage
           </button>
         </div>
 
@@ -265,6 +276,8 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
               </button>
             </div>
           )}
+
+          {activeTab === 'voice' && <VoiceSettingsSection />}
 
           {activeTab === 'storage' && (
             <div className="space-y-6">

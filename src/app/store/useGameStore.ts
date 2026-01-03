@@ -37,7 +37,7 @@ export const useGameStoreImpl = create<GameState>()(
               rarity: 'Common',
               multipliers: {
                 exp: company.offerMultiplier,
-                crystals: company.offerMultiplier,
+                gold: company.offerMultiplier,
               },
               techDebtPenalty: 0,
             });
@@ -84,11 +84,14 @@ export const useGameStoreImpl = create<GameState>()(
           setActiveLearningPath: player.setActiveLearningPath,
           advanceLearningPath: player.advanceLearningPath,
           markNarrativeSeen: player.markNarrativeSeen,
-          setCrystals: economy.setCrystals,
+          setGold: economy.setGold,
+          setCrypto: economy.setCrypto,
           setRaidTickets: economy.setRaidTickets,
-          addCrystals: economy.addCrystals,
-          deductCrystals: economy.deductCrystals,
-          claimIdleCrystals: economy.claimIdleCrystals,
+          addGold: economy.addGold,
+          deductGold: economy.deductGold,
+          addCrypto: economy.addCrypto,
+          deductCrypto: economy.deductCrypto,
+          claimIdleGold: economy.claimIdleGold,
           upgradeJuniors: economy.upgradeJuniors,
           consumeFocus: economy.consumeFocus,
           resetFocus: economy.resetFocus,
@@ -102,6 +105,11 @@ export const useGameStoreImpl = create<GameState>()(
           deleteProvider: settings.deleteProvider,
           setTargetRole: settings.setTargetRole,
           setPressureModeEnabled: settings.setPressureModeEnabled,
+          setVoiceEngine: settings.setVoiceEngine,
+          setVoiceApiConfig: settings.setVoiceApiConfig,
+          setVoiceLanguage: settings.setVoiceLanguage,
+          setTransformersModelSize: settings.setTransformersModelSize,
+          setTransformersModelDownloaded: settings.setTransformersModelDownloaded,
           setSelectedLog: archive.setSelectedLog,
           burnArchiveEntry: archive.burnArchiveEntry,
           refactorArchiveEntry: archive.refactorArchiveEntry,
@@ -143,7 +151,13 @@ export const useGameStoreImpl = create<GameState>()(
         // Keep core primitive numbers typed and bound strictly (runtime schema verification/migration fallback)
         if (typeof merged.level !== 'number' || isNaN(merged.level) || merged.level < 1) merged.level = 1;
         if (typeof merged.exp !== 'number' || isNaN(merged.exp) || merged.exp < 0) merged.exp = 0;
-        if (typeof merged.crystals !== 'number' || isNaN(merged.crystals) || merged.crystals < 0) merged.crystals = 0;
+        // Migrate legacy crystals → gold
+        const legacy = merged as unknown as Record<string, unknown>;
+        if (typeof legacy['crystals'] === 'number' && typeof merged.gold !== 'number') {
+          merged.gold = legacy['crystals'] as number;
+        }
+        if (typeof merged.gold !== 'number' || isNaN(merged.gold) || merged.gold < 0) merged.gold = 0;
+        if (typeof merged.crypto !== 'number' || isNaN(merged.crypto) || merged.crypto < 0) merged.crypto = 0;
         if (typeof merged.raidTickets !== 'number' || isNaN(merged.raidTickets) || merged.raidTickets < 0) merged.raidTickets = 0;
         if (!Array.isArray(merged.selectedCategories)) merged.selectedCategories = [];
         if (typeof merged.currentQuestionId !== 'string' && merged.currentQuestionId !== null) merged.currentQuestionId = null;
@@ -164,7 +178,7 @@ export const useGameStoreImpl = create<GameState>()(
                 rarity: 'Common',
                 multipliers: {
                   exp: company.offerMultiplier,
-                  crystals: company.offerMultiplier,
+                  gold: company.offerMultiplier,
                 },
                 techDebtPenalty: 0,
               });

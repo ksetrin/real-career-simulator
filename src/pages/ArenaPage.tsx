@@ -3,7 +3,8 @@ import ReactMarkdown from 'react-markdown';
 import { ViewHeader } from '../widgets/ViewHeader';
 import { HelpDrawer } from '../widgets/HelpDrawer';
 import type { HelpSection } from '../widgets/HelpDrawer';
-import { useSpeechToText } from '../shared/hooks/useSpeechToText';
+import { useVoiceInput } from '../features/voice-input/model/useVoiceInput';
+import { VoiceInputButton } from '../features/voice-input/ui/VoiceInputButton';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
 import { ROLES } from '../shared/constants/roles';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -82,7 +83,7 @@ export const ArenaPage = () => {
   const rollNextQuestion = useGameStore(state => state.actions.rollNextQuestion);
   const setSelectedCategories = useGameStore(state => state.actions.setSelectedCategories);
 
-  const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
+  const { voiceState, isProcessingChunk, error: voiceError, recordingSeconds, startRecording, stopRecording, voiceEngine } = useVoiceInput((transcript) => {
     setUserAnswer(prev => {
       const needsSpace = prev.length > 0 && !prev.endsWith(' ');
       return prev + (needsSpace ? ' ' : '') + transcript;
@@ -223,19 +224,15 @@ export const ArenaPage = () => {
                     disabled={isAnalyzing}
                     className="w-full h-32 md:h-40 bg-white border border-slate-300 rounded-xl p-4 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all resize-none"
                   />
-                  {isSupported && (
-                    <button
-                      onClick={isListening ? stopListening : startListening}
-                      className={`absolute bottom-4 right-4 p-3 rounded-full transition-all duration-350 cursor-pointer ${
-                        isListening
-                          ? 'bg-blue-600 text-white shadow-sm animate-pulse'
-                          : 'bg-slate-105 text-slate-500 hover:bg-slate-200 hover:text-slate-700'
-                      }`}
-                      title={isListening ? 'Stop Listening' : 'Voice Input'}
-                    >
-                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
-                    </button>
-                  )}
+                  <VoiceInputButton
+                    voiceState={voiceState}
+                    isProcessingChunk={isProcessingChunk}
+                    recordingSeconds={recordingSeconds}
+                    error={voiceError}
+                    onToggle={voiceState === 'recording' ? stopRecording : startRecording}
+                    voiceEngine={voiceEngine}
+                    className="absolute bottom-4 right-4"
+                  />
                 </div>
 
                 {pressureModeEnabled && timeLeft !== null && (
@@ -264,9 +261,9 @@ export const ArenaPage = () => {
                   Skip Question
                 </button>
 
-                {(sttError || oracleError) && (
+                {(voiceError || oracleError) && (
                   <div className="mt-4 p-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl animate-in fade-in">
-                    {sttError ? `STT Error: ${sttError}` : oracleError}
+                    {voiceError ? `Voice Error: ${voiceError}` : oracleError}
                   </div>
                 )}
               </div>

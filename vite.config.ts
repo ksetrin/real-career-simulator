@@ -10,6 +10,9 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
   ],
   base: command === 'build' ? '/idle-interview-defense/' : '/',
+  optimizeDeps: {
+    exclude: ['@huggingface/transformers'],
+  },
   test: {
     globals: true,
     environment: 'node',

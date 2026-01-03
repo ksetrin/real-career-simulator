@@ -4,6 +4,7 @@ import type {
   Skills,
   ArchiveEntry,
   LLMProvider,
+  VoiceApiConfig,
   TelemetryState,
   RaidState,
   ViewType,
@@ -31,7 +32,8 @@ export interface EvaluationResultPayload {
   levelAfter: number;
   showLevelUp: boolean;
   skills: Skills;
-  crystalReward: number;
+  goldReward: number;
+  cryptoReward: number;
   clearedQuestions: string[];
   focusHistory: number[];
 }
@@ -87,18 +89,22 @@ export interface PlayerSlice {
 }
 
 export interface EconomySlice {
-  crystals: number;
+  gold: number;
+  crypto: number;
   focusHistory: number[];
   juniorLevel: number;
   lastClaimTimestamp: number;
   raidTickets: number;
   offers: Offer[];
   activeOffer: Offer | null;
-  setCrystals: (val: number | ((prev: number) => number)) => void;
+  setGold: (val: number | ((prev: number) => number)) => void;
+  setCrypto: (val: number | ((prev: number) => number)) => void;
   setRaidTickets: (val: number | ((prev: number) => number)) => void;
-  addCrystals: (amount: number) => void;
-  deductCrystals: (amount: number) => void;
-  claimIdleCrystals: () => void;
+  addGold: (amount: number) => void;
+  deductGold: (amount: number) => void;
+  addCrypto: (amount: number) => void;
+  deductCrypto: (amount: number) => void;
+  claimIdleGold: () => void;
   upgradeJuniors: () => void;
   consumeFocus: () => void;
   resetFocus: (count: number) => void;
@@ -113,6 +119,11 @@ export interface SettingsSlice {
   activeProviders: string[];
   targetRole: string;
   pressureModeEnabled: boolean;
+  voiceEngine: 'browser' | 'api' | 'transformers';
+  voiceApiConfig: VoiceApiConfig | null;
+  voiceLanguage: 'auto' | 'ru' | 'en';
+  transformersModelSize: 'tiny' | 'small';
+  transformersModelDownloaded: boolean;
   setActiveProviders: (providers: string[]) => void;
   setProviderKey: (providerId: string, key: string) => void;
   addProvider: (provider: LLMProvider) => void;
@@ -120,6 +131,11 @@ export interface SettingsSlice {
   deleteProvider: (id: string) => void;
   setTargetRole: (role: string) => void;
   setPressureModeEnabled: (v: boolean) => void;
+  setVoiceEngine: (engine: 'browser' | 'api' | 'transformers') => void;
+  setVoiceApiConfig: (config: VoiceApiConfig | null) => void;
+  setVoiceLanguage: (lang: 'auto' | 'ru' | 'en') => void;
+  setTransformersModelSize: (size: 'tiny' | 'small') => void;
+  setTransformersModelDownloaded: (downloaded: boolean) => void;
 }
 
 export interface ArchiveSlice {
@@ -141,7 +157,7 @@ export interface RaidResultPayload {
   raidAnswers: string[];
   exp: number;
   level: number;
-  crystals: number;
+  gold: number;
   offers: Offer[];
   rolledOffer: Offer | null;
 }
@@ -195,11 +211,14 @@ export interface GameStoreActions {
   advanceLearningPath: PlayerSlice['advanceLearningPath'];
   markNarrativeSeen: PlayerSlice['markNarrativeSeen'];
   // economy
-  setCrystals: EconomySlice['setCrystals'];
+  setGold: EconomySlice['setGold'];
+  setCrypto: EconomySlice['setCrypto'];
   setRaidTickets: EconomySlice['setRaidTickets'];
-  addCrystals: EconomySlice['addCrystals'];
-  deductCrystals: EconomySlice['deductCrystals'];
-  claimIdleCrystals: EconomySlice['claimIdleCrystals'];
+  addGold: EconomySlice['addGold'];
+  deductGold: EconomySlice['deductGold'];
+  addCrypto: EconomySlice['addCrypto'];
+  deductCrypto: EconomySlice['deductCrypto'];
+  claimIdleGold: EconomySlice['claimIdleGold'];
   upgradeJuniors: EconomySlice['upgradeJuniors'];
   consumeFocus: EconomySlice['consumeFocus'];
   resetFocus: EconomySlice['resetFocus'];
@@ -215,6 +234,11 @@ export interface GameStoreActions {
   deleteProvider: SettingsSlice['deleteProvider'];
   setTargetRole: SettingsSlice['setTargetRole'];
   setPressureModeEnabled: SettingsSlice['setPressureModeEnabled'];
+  setVoiceEngine: SettingsSlice['setVoiceEngine'];
+  setVoiceApiConfig: SettingsSlice['setVoiceApiConfig'];
+  setVoiceLanguage: SettingsSlice['setVoiceLanguage'];
+  setTransformersModelSize: SettingsSlice['setTransformersModelSize'];
+  setTransformersModelDownloaded: SettingsSlice['setTransformersModelDownloaded'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];
   burnArchiveEntry: ArchiveSlice['burnArchiveEntry'];

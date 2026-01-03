@@ -7,8 +7,8 @@ import {
   isWithinBonusWindow,
 } from '../../../entities/player/lib/dailyChallenge';
 import {
-  DAILY_CHALLENGE_BONUS_CRYSTALS,
-  DAILY_CHALLENGE_STANDARD_CRYSTALS,
+  DAILY_CHALLENGE_BONUS_GOLD,
+  DAILY_CHALLENGE_STANDARD_GOLD,
 } from '../../../shared/constants/economy';
 import type { Evaluation } from '../../../shared/types';
 import questionsData from '../../../data/questions';
@@ -41,7 +41,7 @@ export const useDailyChallenge = () => {
   const question = getQuestionOfTheDay(today, allQuestions);
 
   const isBonus = isWithinBonusWindow() && !dailyChallengeCompleted;
-  const crystalReward = isBonus ? DAILY_CHALLENGE_BONUS_CRYSTALS : DAILY_CHALLENGE_STANDARD_CRYSTALS;
+  const goldReward = isBonus ? DAILY_CHALLENGE_BONUS_GOLD : DAILY_CHALLENGE_STANDARD_GOLD;
 
   const handleEvaluate = async () => {
     if (!userAnswer.trim() || !question) return;
@@ -68,7 +68,7 @@ export const useDailyChallenge = () => {
 
   const handleClaim = () => {
     if (!evaluation) return;
-    completeDailyChallenge(crystalReward);
+    completeDailyChallenge(goldReward);
     setEvaluation(null);
     setUserAnswer('');
   };
@@ -79,7 +79,7 @@ export const useDailyChallenge = () => {
     challengeDate: dailyChallengeDate,
     streak: dailyChallengeStreak,
     isBonus,
-    crystalReward,
+    goldReward,
     isAnalyzing,
     evaluation,
     error,

@@ -6,26 +6,27 @@ import {
   JUNIOR_UPGRADE_COST_MULTIPLIER,
   MAX_FOCUS_CAPACITY,
 } from '../../../shared/constants/economy';
-import { calcUnclaimedCrystals } from '../lib/idleCalc';
+import { calcUnclaimedGold } from '../lib/idleCalc';
 import { filterRecentFocus, calcCurrentFocus } from '../lib/focusCalc';
 import { selectSkillEffects } from '../../skills/model/skillsSlice';
 
 export const selectCurrentFocus = (state: { focusHistory: number[] }): number =>
   calcCurrentFocus(state.focusHistory);
 
-export const selectUnclaimedCrystals = (state: {
+export const selectUnclaimedGold = (state: {
   lastClaimTimestamp: number;
   juniorLevel: number;
   activeOffer: Offer | null;
   unlockedSkills: string[];
 }): number => {
   const skillEffects = selectSkillEffects(state.unlockedSkills);
-  const offerMult = state.activeOffer?.multipliers.crystals || 1.0;
-  return calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
+  const offerMult = state.activeOffer?.multipliers.gold || 1.0;
+  return calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
 };
 
 export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlice> = (set) => ({
-  crystals: 0,
+  gold: 0,
+  crypto: 0,
   focusHistory: [],
   juniorLevel: 1,
   lastClaimTimestamp: Date.now(),
@@ -33,9 +34,14 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
   offers: [],
   activeOffer: null,
 
-  setCrystals: (val) =>
+  setGold: (val) =>
     set((state: BaseGameState) => ({
-      crystals: typeof val === 'function' ? val(state.crystals) : val,
+      gold: typeof val === 'function' ? val(state.gold) : val,
+    })),
+
+  setCrypto: (val) =>
+    set((state: BaseGameState) => ({
+      crypto: typeof val === 'function' ? val(state.crypto) : val,
     })),
 
   setRaidTickets: (val) =>
@@ -43,19 +49,25 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
       raidTickets: typeof val === 'function' ? val(state.raidTickets) : val,
     })),
 
-  addCrystals: (amount) =>
-    set((state: BaseGameState) => ({ crystals: state.crystals + amount })),
+  addGold: (amount) =>
+    set((state: BaseGameState) => ({ gold: state.gold + amount })),
 
-  deductCrystals: (amount) =>
-    set((state: BaseGameState) => ({ crystals: Math.max(0, state.crystals - amount) })),
+  deductGold: (amount) =>
+    set((state: BaseGameState) => ({ gold: Math.max(0, state.gold - amount) })),
 
-  claimIdleCrystals: () =>
+  addCrypto: (amount) =>
+    set((state: BaseGameState) => ({ crypto: state.crypto + amount })),
+
+  deductCrypto: (amount) =>
+    set((state: BaseGameState) => ({ crypto: Math.max(0, state.crypto - amount) })),
+
+  claimIdleGold: () =>
     set((state: BaseGameState) => {
       const skillEffects = selectSkillEffects(state.unlockedSkills);
-      const offerMult = state.activeOffer?.multipliers.crystals || 1.0;
-      const unclaimed = calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
+      const offerMult = state.activeOffer?.multipliers.gold || 1.0;
+      const unclaimed = calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
       return {
-        crystals: state.crystals + unclaimed,
+        gold: state.gold + unclaimed,
         lastClaimTimestamp: Date.now(),
       };
     }),
@@ -65,12 +77,12 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
       const cost = Math.round(
         JUNIOR_UPGRADE_BASE_COST * Math.pow(JUNIOR_UPGRADE_COST_MULTIPLIER, state.juniorLevel),
       );
-      if (state.crystals < cost) return {};
+      if (state.gold < cost) return {};
       const skillEffects = selectSkillEffects(state.unlockedSkills);
-      const offerMult = state.activeOffer?.multipliers.crystals || 1.0;
-      const unclaimed = calcUnclaimedCrystals(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
+      const offerMult = state.activeOffer?.multipliers.gold || 1.0;
+      const unclaimed = calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
       return {
-        crystals: state.crystals - cost + unclaimed,
+        gold: state.gold - cost + unclaimed,
         lastClaimTimestamp: Date.now(),
         juniorLevel: state.juniorLevel + 1,
       };
@@ -108,4 +120,3 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
     }),
 });
 export type { EconomySlice };
-

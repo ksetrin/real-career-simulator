@@ -148,8 +148,8 @@ export const RaidPage = () => {
                       <span className="text-sm font-mono font-black text-rose-400">{rolledOffer.multipliers.exp}x</span>
                     </div>
                     <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-850">
-                      <span className="text-[8px] text-slate-500 uppercase block font-bold">Crystal Mult</span>
-                      <span className="text-sm font-mono font-black text-cyan-400">{rolledOffer.multipliers.crystals}x</span>
+                      <span className="text-[8px] text-slate-500 uppercase block font-bold">Gold Mult</span>
+                      <span className="text-sm font-mono font-black text-cyan-400">{rolledOffer.multipliers.gold}x</span>
                     </div>
                     <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-850">
                       <span className="text-[8px] text-slate-500 uppercase block font-bold">Tech Debt</span>

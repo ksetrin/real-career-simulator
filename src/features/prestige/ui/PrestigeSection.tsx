@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
+import { PRESTIGE_EXP_BONUS_PER_LEVEL } from '../../../shared/constants/economy';
 
 const PRESTIGE_THRESHOLD = 20;
 const MAX_PRESTIGE = 5;
@@ -13,8 +14,8 @@ export const PrestigeSection = () => {
   const [confirming, setConfirming] = useState(false);
 
   const canPrestige = level >= PRESTIGE_THRESHOLD && prestige < MAX_PRESTIGE;
-  const expBonus = Math.round(prestige * 10);
-  const nextBonus = Math.round((prestige + 1) * 10);
+  const expBonus = Math.round(prestige * PRESTIGE_EXP_BONUS_PER_LEVEL * 100);
+  const nextBonus = Math.round((prestige + 1) * PRESTIGE_EXP_BONUS_PER_LEVEL * 100);
 
   return (
     <div className={`p-6 border rounded-2xl shadow-sm ${

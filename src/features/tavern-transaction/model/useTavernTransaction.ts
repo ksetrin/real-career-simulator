@@ -3,12 +3,12 @@ import { ARTIFACTS } from '../../../shared/constants';
 import { calcFocusResetCost, calcTechDebtForgivenessCost, calcJuniorUpgradeCost } from '../../../entities/economy/lib/costCalc';
 
 export const useTavernTransaction = () => {
-  const crystals = useGameStore(s => s.crystals);
+  const gold = useGameStore(s => s.gold);
   const level = useGameStore(s => s.level);
   const juniorLevel = useGameStore(s => s.juniorLevel);
   const inventory = useGameStore(s => s.inventory);
 
-  const deductCrystals = useGameStore(s => s.actions.deductCrystals);
+  const deductGold = useGameStore(s => s.actions.deductGold);
   const resetFocus = useGameStore(s => s.actions.resetFocus);
   const forgiveTechDebt = useGameStore(s => s.actions.forgiveTechDebt);
   const setRaidTickets = useGameStore(s => s.actions.setRaidTickets);
@@ -23,20 +23,20 @@ export const useTavernTransaction = () => {
   const purchaseItem = (itemId: string) => {
     switch (itemId) {
       case 'focus_reset':
-        if (crystals >= focusResetCost) {
-          deductCrystals(focusResetCost);
+        if (gold >= focusResetCost) {
+          deductGold(focusResetCost);
           resetFocus(10);
         }
         break;
       case 'forgiveness':
-        if (crystals >= forgivenessCost) {
-          deductCrystals(forgivenessCost);
+        if (gold >= forgivenessCost) {
+          deductGold(forgivenessCost);
           forgiveTechDebt();
         }
         break;
       case 'raid_ticket':
-        if (crystals >= raidTicketCost) {
-          deductCrystals(raidTicketCost);
+        if (gold >= raidTicketCost) {
+          deductGold(raidTicketCost);
           setRaidTickets(t => t + 1);
         }
         break;
@@ -45,8 +45,8 @@ export const useTavernTransaction = () => {
         break;
       default: {
         const art = ARTIFACTS.find(a => a.id === itemId);
-        if (art && !inventory.includes(art.id) && crystals >= art.cost) {
-          deductCrystals(art.cost);
+        if (art && !inventory.includes(art.id) && gold >= art.cost) {
+          deductGold(art.cost);
           setInventory(i => [...i, art.id]);
         }
         break;
@@ -54,5 +54,5 @@ export const useTavernTransaction = () => {
     }
   };
 
-  return { crystals, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem };
+  return { gold, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem };
 };

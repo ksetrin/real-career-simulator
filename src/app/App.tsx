@@ -38,14 +38,14 @@ export default function App() {
   const currentView = useGameStore(state => state.currentView);
   const raidState = useGameStore(state => state.raidState);
   const level = useGameStore(state => state.level);
-  const crystals = useGameStore(state => state.crystals);
+  const gold = useGameStore(state => state.gold);
   const streak = useGameStore(state => state.streak);
   const showLevelUp = useGameStore(state => state.showLevelUp);
   const setShowLevelUp = useGameStore(state => state.actions.setShowLevelUp);
   const checkDailyReset = useGameStore(state => state.actions.checkDailyReset);
   const checkDailyChallengeReset = useGameStore(state => state.actions.checkDailyChallengeReset);
 
-  const narrative = useNarrative(level, crystals, streak);
+  const narrative = useNarrative(level, gold, streak);
 
   useEffect(() => {
     checkDailyReset();

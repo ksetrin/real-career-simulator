@@ -75,7 +75,7 @@ export const useSystemDesign = () => {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
-  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const addGold = useGameStore(s => s.actions.addGold);
 
   const toggleComponent = useCallback((id: string) => {
     setPlaced(prev =>
@@ -92,10 +92,10 @@ export const useSystemDesign = () => {
       const res = await callOracle(userContent, activeProviders, providerKeys, providers);
       setResult(res);
       if (res.score >= 85) {
-        addCrystals(30);
+        addGold(30);
         setArchitectureTokens(prev => prev + 20);
       } else if (res.score >= 70) {
-        addCrystals(15);
+        addGold(15);
         setArchitectureTokens(prev => prev + 10);
       }
       setPhase('result');
@@ -103,7 +103,7 @@ export const useSystemDesign = () => {
       setError('Oracle connection failed.');
       setPhase('designing');
     }
-  }, [placed, rationale, activeProviders, providerKeys, providers, addCrystals]);
+  }, [placed, rationale, activeProviders, providerKeys, providers, addGold]);
 
   const reset = useCallback(() => {
     setPlaced([]);

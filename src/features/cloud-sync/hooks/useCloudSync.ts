@@ -19,7 +19,7 @@ interface GameSaveState {
   state?: {
     level?: number;
     exp?: number;
-    crystals?: number;
+    gold?: number;
   };
 }
 
@@ -76,22 +76,22 @@ export const useCloudSync = () => {
 
     const cloudLevel = cloudState.state.level ?? 1;
     const cloudExp = cloudState.state.exp ?? 0;
-    const cloudCrystals = cloudState.state.crystals ?? 0;
+    const cloudGold = cloudState.state.gold ?? 0;
 
     const localLevel = localState.state.level ?? 1;
     const localExp = localState.state.exp ?? 0;
-    const localCrystals = localState.state.crystals ?? 0;
+    const localGold = localState.state.gold ?? 0;
 
     // Strict validation rules
     const isCloudAhead =
       cloudLevel > localLevel ||
       (cloudLevel === localLevel && cloudExp > localExp) ||
-      (cloudLevel === localLevel && cloudExp === localExp && cloudCrystals > localCrystals);
+      (cloudLevel === localLevel && cloudExp === localExp && cloudGold > localGold);
 
     const isLocalAhead =
       localLevel > cloudLevel ||
       (localLevel === cloudLevel && localExp > cloudExp) ||
-      (localLevel === cloudLevel && localExp === cloudExp && localCrystals > cloudCrystals);
+      (localLevel === cloudLevel && localExp === cloudExp && localGold > cloudGold);
 
     if (isCloudAhead) {
       console.log(`[CloudSync] Cloud state is ahead (Lvl ${cloudLevel}/${cloudExp}exp) vs local (Lvl ${localLevel}/${localExp}exp). Importing cloud progress.`);

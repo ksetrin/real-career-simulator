@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
-import { SCORE_PERFECT_THRESHOLD, REFACTOR_CRYSTAL_REWARD } from '../../../shared/constants/economy';
+import { SCORE_PERFECT_THRESHOLD, REFACTOR_GOLD_REWARD } from '../../../shared/constants/economy';
 import type { Evaluation, ArchiveEntry } from '../../../shared/types';
 
 export const useRefactorArchive = () => {
@@ -15,7 +15,7 @@ export const useRefactorArchive = () => {
   const providers = useGameStore(s => s.providers);
 
   const applyRefactorResult = useGameStore(s => s.actions.applyRefactorResult);
-  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const addGold = useGameStore(s => s.actions.addGold);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
   const refactorEvaluate = async (logId: string, newAnswer: string) => {
@@ -40,7 +40,7 @@ export const useRefactorArchive = () => {
 
       if (result.score >= SCORE_PERFECT_THRESHOLD) {
         applyRefactorResult(logId, result.score, newAnswer, result.feedback ?? '');
-        addCrystals(REFACTOR_CRYSTAL_REWARD);
+        addGold(REFACTOR_GOLD_REWARD);
       }
     } catch {
       setRefactorError('All Oracle connections failed. Configure a provider in Settings.');

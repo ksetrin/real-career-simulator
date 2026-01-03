@@ -1,14 +1,14 @@
 import { useGameStore } from '../../../shared/store/useGameStore';
-import { selectUnclaimedCrystals } from '../../../entities/economy/model/economySlice';
+import { selectUnclaimedGold } from '../../../entities/economy/model/economySlice';
 
 export const useClaimIdleRewards = () => {
-  const unclaimedCrystals = useGameStore(selectUnclaimedCrystals);
-  const claimIdleCrystals = useGameStore(s => s.actions.claimIdleCrystals);
+  const unclaimedGold = useGameStore(selectUnclaimedGold);
+  const claimIdleGold = useGameStore(s => s.actions.claimIdleGold);
 
   const claim = () => {
-    if (unclaimedCrystals === 0) return;
-    claimIdleCrystals();
+    if (unclaimedGold === 0) return;
+    claimIdleGold();
   };
 
-  return { unclaimedCrystals, claim };
+  return { unclaimedGold, claim };
 };

@@ -2,6 +2,14 @@ import type { StateCreator } from 'zustand';
 import type { Question, Evaluation, Offer, FactionId } from '../../../shared/types';
 import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload } from '../../../shared/store/types';
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
+import {
+  EXP_FROM_SCORE_DIVISOR,
+  TIER_UNLOCK_EVERY_N_LEVELS,
+  CRYPTO_REWARD_DAILY_LOGIN,
+  CRYPTO_STREAK_3_BONUS,
+  CRYPTO_STREAK_7_BONUS,
+  CRYPTO_DAILY_CHALLENGE_REWARD,
+} from '../../../shared/constants/economy';
 import questionsData from '../../../data/questions';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
 import { selectSkillEffects } from '../../skills/model/skillsSlice';
@@ -12,7 +20,7 @@ const allQuestions = questionsData as Question[];
 
 export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[] }): Question[] => {
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
-  const allowedTier = Math.floor((lvl - 1) / 5) + 1;
+  const allowedTier = Math.floor((lvl - 1) / TIER_UNLOCK_EVERY_N_LEVELS) + 1;
   const selectedCats = state.selectedCategories || [];
   
   const available = allQuestions.filter(q => {
@@ -44,7 +52,7 @@ export const selectExpInfo = (state: {
   unlockedSkills?: string[];
 }) => {
   if (!state.evaluation) return null;
-  const baseExp = Math.round(state.evaluation.score / 5);
+  const baseExp = Math.round(state.evaluation.score / EXP_FROM_SCORE_DIVISOR);
   let multiplier = 1;
   const curQ = selectCurrentQuestion(state);
 
@@ -110,7 +118,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         level: payload.levelAfter,
         showLevelUp: payload.showLevelUp,
         skills: payload.skills,
-        crystals: state.crystals + payload.crystalReward,
+        gold: state.gold + payload.goldReward,
+        crypto: state.crypto + payload.cryptoReward,
         clearedQuestions: payload.clearedQuestions,
         focusHistory: payload.focusHistory,
         userAnswer: '',
@@ -142,7 +151,10 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         if (diffDays === 1) newStreak += 1;
         else if (diffDays > 1) newStreak = 1;
       }
-      return { streak: newStreak, lastPlayedDate: today, seenQuestionsToday: [] };
+      let cryptoBonus = CRYPTO_REWARD_DAILY_LOGIN;
+      if (newStreak % 7 === 0) cryptoBonus += CRYPTO_STREAK_7_BONUS;
+      else if (newStreak % 3 === 0) cryptoBonus += CRYPTO_STREAK_3_BONUS;
+      return { streak: newStreak, lastPlayedDate: today, seenQuestionsToday: [], crypto: s.crypto + cryptoBonus };
     }),
 
   skipCurrentQuestion: () => {
@@ -227,7 +239,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         dailyChallengeCompleted: true,
         dailyChallengeStreak: newStreak,
         dailyChallengeLastDate: today,
-        crystals: state.crystals + crystalReward,
+        gold: state.gold + crystalReward,
+        crypto: state.crypto + CRYPTO_DAILY_CHALLENGE_REWARD,
       };
     }),
 

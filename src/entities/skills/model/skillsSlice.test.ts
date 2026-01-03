@@ -35,7 +35,7 @@ describe('Skills Tree model logic', () => {
   it('should enforce category level prerequisites during unlockSkill', () => {
     const mockState: Partial<BaseGameState> = {
       unlockedSkills: [],
-      crystals: 500,
+      gold: 500,
       level: 10,
       exp: 0,
       skills: {
@@ -61,7 +61,7 @@ describe('Skills Tree model logic', () => {
     // Setting category level to 2 satisfies the prereq
     const mockStatePassed: Partial<BaseGameState> = {
       unlockedSkills: [],
-      crystals: 500,
+      gold: 500,
       level: 10,
       exp: 0,
       skills: {

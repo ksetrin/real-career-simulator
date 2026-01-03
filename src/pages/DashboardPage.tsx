@@ -22,7 +22,7 @@ export const DashboardPage = () => {
 
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
 
-  const { unclaimedCrystals, claim } = useClaimIdleRewards();
+  const { unclaimedGold, claim } = useClaimIdleRewards();
 
   const [showSettings, setShowSettings] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
@@ -143,13 +143,13 @@ export const DashboardPage = () => {
             </div>
           </div>
           <div className="flex flex-col items-center justify-center shrink-0 min-w-[160px] p-4 bg-slate-50 border border-slate-200 rounded-2xl">
-            <span className="text-[8px] font-bold text-slate-450 uppercase tracking-widest mb-1">Unclaimed Crystals</span>
+            <span className="text-[8px] font-bold text-slate-450 uppercase tracking-widest mb-1">Unclaimed Gold</span>
             <span className="text-3xl font-black text-slate-900 mb-3 flex items-center gap-1.5 font-mono">
-              {unclaimedCrystals} <span className="text-xl">💎</span>
+              {unclaimedGold} <span className="text-xl">💎</span>
             </span>
             <button
               onClick={claim}
-              disabled={unclaimedCrystals === 0}
+              disabled={unclaimedGold === 0}
               className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-100 disabled:opacity-40 text-white disabled:text-slate-400 font-bold text-[9px] uppercase tracking-wider rounded-xl transition-all shadow-sm cursor-pointer"
             >
               Approve PRs (Claim)

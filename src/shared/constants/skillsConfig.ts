@@ -28,7 +28,7 @@ export interface SkillNode {
   description: string;
   branch: 'resume' | 'soft' | 'hard';
   tier: number;
-  cost: { crystals: number; exp: number };
+  cost: { gold: number; exp: number };
   dependencies: string[];
   effect: SkillEffect;
   requiredCategory: string;
@@ -44,7 +44,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Fine-tune your CV keywords to bypass automated corporate filters. Artificially bumps offer drop rarity probability index by +10%.',
     branch: 'resume',
     tier: 1,
-    cost: { crystals: 200, exp: 500 },
+    cost: { gold: 200, exp: 500 },
     dependencies: [],
     effect: { type: 'OFFER_RARITY_BOOST', value: 0.10 },
     requiredCategory: 'frontend',
@@ -72,7 +72,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Establish premium LinkedIn standing. Bumps offer drop rarity probability index by an additional +25%.',
     branch: 'resume',
     tier: 2,
-    cost: { crystals: 500, exp: 1200 },
+    cost: { gold: 500, exp: 1200 },
     dependencies: ['ats_optimization'],
     effect: { type: 'OFFER_RARITY_BOOST', value: 0.25 },
     requiredCategory: 'frontend',
@@ -102,7 +102,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Charm the interviewers and break the ice. Instructs LLM Oracle to be more lenient on technical formatting or overall scoring.',
     branch: 'soft',
     tier: 1,
-    cost: { crystals: 150, exp: 400 },
+    cost: { gold: 150, exp: 400 },
     dependencies: [],
     effect: { type: 'LLM_LENIENCY_BOOST', value: 0.05 },
     requiredCategory: 'system_design',
@@ -130,7 +130,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Keep your composure under intense cross-examination. Reduces all dynamic Tech Debt penalties from logs by a flat 5.',
     branch: 'soft',
     tier: 2,
-    cost: { crystals: 400, exp: 1000 },
+    cost: { gold: 400, exp: 1000 },
     dependencies: ['small_talk'],
     effect: { type: 'TECH_DEBT_REDUCTION', value: 5 },
     requiredCategory: 'system_design',
@@ -160,7 +160,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Decouple codebase layers properly. Permanent passive multiplier to all manual and automatic EXP payouts of +15%.',
     branch: 'hard',
     tier: 1,
-    cost: { crystals: 300, exp: 800 },
+    cost: { gold: 300, exp: 800 },
     dependencies: [],
     effect: { type: 'EXP_BOOST', value: 0.15 },
     requiredCategory: 'backend',
@@ -188,7 +188,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Design highly available distributed matrix architectures. Boosts all passive junior crystal production yields by +20%.',
     branch: 'hard',
     tier: 2,
-    cost: { crystals: 600, exp: 1500 },
+    cost: { gold: 600, exp: 1500 },
     dependencies: ['clean_architecture'],
     effect: { type: 'CRYSTAL_BOOST', value: 0.20 },
     requiredCategory: 'backend',

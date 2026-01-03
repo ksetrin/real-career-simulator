@@ -36,7 +36,7 @@ const CAREER_HELP: HelpSection[] = [
 export const CareerPage = () => {
   const [showHelp, setShowHelp] = useState(false);
   // Subscribe to Zustand state
-  const crystals = useGameStore(state => state.crystals);
+  const gold = useGameStore(state => state.gold);
   const offers = useGameStore(state => state.offers);
   const activeOffer = useGameStore(state => state.activeOffer);
 
@@ -65,7 +65,7 @@ export const CareerPage = () => {
         id: crypto.randomUUID(),
         companyName,
         rarity,
-        multipliers: { exp, crystals: cry },
+        multipliers: { exp, gold: cry },
         techDebtPenalty: penalty
       };
       
@@ -135,7 +135,7 @@ export const CareerPage = () => {
                 </div>
                 <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100 shadow-sm text-xs">
                   <span className="text-slate-400 font-bold uppercase tracking-wider text-[8px]">Crystal Bonus:</span>
-                  <span className="text-cyan-600 font-mono font-black">+{activeOffer.multipliers.crystals}x</span>
+                  <span className="text-cyan-600 font-mono font-black">+{activeOffer.multipliers.gold}x</span>
                 </div>
                 <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100 shadow-sm text-xs">
                   <span className="text-slate-400 font-bold uppercase tracking-wider text-[8px]">Tech Debt:</span>
@@ -161,7 +161,7 @@ export const CareerPage = () => {
         <h2 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Targeted Dungeons (Company Interviews)</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {COMPANIES.map(company => {
-            const canAfford = crystals >= company.cost;
+            const canAfford = gold >= company.cost;
 
             return (
               <div 
@@ -264,7 +264,7 @@ export const CareerPage = () => {
                       </div>
                       <div className="bg-slate-50 p-2 rounded-xl border border-slate-100 shadow-sm text-center">
                         <span className="text-[7px] text-slate-400 uppercase block font-bold">Crystal Mult</span>
-                        <span className="text-xs font-mono font-black text-cyan-600">+{offer.multipliers.crystals}x</span>
+                        <span className="text-xs font-mono font-black text-cyan-600">+{offer.multipliers.gold}x</span>
                       </div>
                       <div className="bg-slate-50 p-2 rounded-xl border border-slate-100 shadow-sm text-center">
                         <span className="text-[7px] text-slate-400 uppercase block font-bold">Tech Debt</span>

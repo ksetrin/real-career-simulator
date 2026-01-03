@@ -50,7 +50,7 @@ export const useMockInterview = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
-  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const addGold = useGameStore(s => s.actions.addGold);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
   useEffect(() => {
@@ -110,8 +110,8 @@ export const useMockInterview = () => {
           if (timerRef.current) clearInterval(timerRef.current);
           setPhase('complete');
           const avg = Math.round(next.reduce((s, r) => s + r.score, 0) / next.length);
-          if (avg >= 80) addCrystals(30);
-          else if (avg >= 60) addCrystals(10);
+          if (avg >= 80) addGold(30);
+          else if (avg >= 60) addGold(10);
         }
         return next;
       });

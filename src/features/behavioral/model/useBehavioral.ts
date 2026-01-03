@@ -113,7 +113,7 @@ export const useBehavioral = () => {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
-  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const addGold = useGameStore(s => s.actions.addGold);
   const unlockSkill = useGameStore(s => s.actions.unlockSkill);
 
   const currentQuestion = BEHAVIORAL_QUESTIONS[questionIdx];
@@ -149,17 +149,17 @@ export const useBehavioral = () => {
       );
       setEvalResult(res);
       if (res.score >= 85) {
-        addCrystals(20);
+        addGold(20);
         unlockSkill('behavioral_expert');
       } else if (res.score >= 70) {
-        addCrystals(10);
+        addGold(10);
       }
       setPhase('result');
     } catch {
       setError('Oracle connection failed.');
       setPhase('answering');
     }
-  }, [canSubmit, currentQuestion, situation, task, action, resultText, activeProviders, providerKeys, providers, addCrystals, unlockSkill]);
+  }, [canSubmit, currentQuestion, situation, task, action, resultText, activeProviders, providerKeys, providers, addGold, unlockSkill]);
 
   const reset = useCallback(() => {
     setSituation('');

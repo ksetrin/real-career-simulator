@@ -1,5 +1,5 @@
 import { useGameStore } from '../../../shared/store/useGameStore';
-import { DAILY_CHALLENGE_BONUS_CRYSTALS, DAILY_CHALLENGE_STANDARD_CRYSTALS } from '../../../shared/constants/economy';
+import { DAILY_CHALLENGE_BONUS_GOLD, DAILY_CHALLENGE_STANDARD_GOLD } from '../../../shared/constants/economy';
 import { isWithinBonusWindow } from '../../../entities/player/lib/dailyChallenge';
 
 interface Props {
@@ -41,8 +41,8 @@ export const DailyChallengeWidget = ({ onStart }: Props) => {
             {isCompleted
               ? 'Come back tomorrow for a new challenge.'
               : inBonus
-                ? <><span className="font-bold text-amber-600">⚡ Bonus active: +{DAILY_CHALLENGE_BONUS_CRYSTALS}💎</span> — first 2 hours of the day!</>
-                : <>Answer today's question for <span className="font-semibold text-violet-600">+{DAILY_CHALLENGE_STANDARD_CRYSTALS}💎</span>. No Focus cost.</>
+                ? <><span className="font-bold text-amber-600">⚡ Bonus active: +{DAILY_CHALLENGE_BONUS_GOLD}💎</span> — first 2 hours of the day!</>
+                : <>Answer today's question for <span className="font-semibold text-violet-600">+{DAILY_CHALLENGE_STANDARD_GOLD}💎</span>. No Focus cost.</>
             }
           </p>
         </div>

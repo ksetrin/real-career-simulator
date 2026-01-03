@@ -8,7 +8,7 @@ import { evaluateWithOracle } from '../shared/api/oracle';
 
 export const TalentsPage = () => {
   const unlockedSkills = useGameStore(state => state.unlockedSkills);
-  const crystals = useGameStore(state => state.crystals);
+  const gold = useGameStore(state => state.gold);
   const exp = useGameStore(state => state.exp);
   const level = useGameStore(state => state.level);
   const skills = useGameStore(state => state.skills);
@@ -66,8 +66,8 @@ export const TalentsPage = () => {
 
   // Dynamic QA Helper Action
   const addTestCurrencies = () => {
-    const addCrystals = useGameStore.getState().actions.addCrystals;
-    addCrystals(500);
+    const addGold = useGameStore.getState().actions.addGold;
+    addGold(500);
     useGameStore.setState(prev => ({
       level: prev.level + 5,
       exp: 0
@@ -101,7 +101,7 @@ export const TalentsPage = () => {
     // Check funds
     const totalExp = level * 100 + exp;
     const totalCostExp = skill.cost.exp;
-    const canAfford = crystals >= skill.cost.crystals && totalExp >= totalCostExp;
+    const canAfford = gold>= skill.cost.gold && totalExp >= totalCostExp;
     
     return canAfford ? 'available' : 'locked-funds';
   };
@@ -208,8 +208,8 @@ export const TalentsPage = () => {
             </div>
             <div className="flex justify-between text-[10px] font-mono">
               <span className="text-slate-500">Crystals Cost:</span>
-              <span className={crystals >= skill.cost.crystals ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
-                {skill.cost.crystals}💎
+              <span className={gold >= skill.cost.gold ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
+                {skill.cost.gold}💎
               </span>
             </div>
             <div className="flex justify-between text-[10px] font-mono">
@@ -275,7 +275,7 @@ export const TalentsPage = () => {
                 <span className="text-lg">💎</span>
                 <div className="text-right">
                   <span className="text-[9px] text-slate-500 block">Crystals</span>
-                  <span className="font-mono font-bold text-emerald-400">{crystals}</span>
+                  <span className="font-mono font-bold text-emerald-400">{gold}</span>
                 </div>
               </div>
               <div className="flex justify-between items-center bg-slate-900/60 border border-slate-850 p-3 rounded-2xl">
@@ -491,12 +491,12 @@ export const TalentsPage = () => {
                         </span>
                       </div>
 
-                      {/* crystals cost */}
+                      {/* goldcost */}
                       <div className="flex flex-col">
                         <span className="text-[9px] text-slate-500">Crystals Cost</span>
-                        <span className={crystals >= selectedSkill.cost.crystals ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
-                          {selectedSkill.cost.crystals}💎
-                          <span className="text-[10px] block text-slate-500 font-normal">(Current: {crystals}💎)</span>
+                        <span className={gold >= selectedSkill.cost.gold ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
+                          {selectedSkill.cost.gold}💎
+                          <span className="text-[10px] block text-slate-500 font-normal">(Current: {gold}💎)</span>
                         </span>
                       </div>
 

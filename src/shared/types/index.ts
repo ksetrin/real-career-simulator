@@ -137,6 +137,13 @@ export interface LLMProvider {
   requiresKey: boolean;
 }
 
+export interface VoiceApiConfig {
+  name: string;
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+}
+
 export type OfferRarity = 'Common' | 'Rare' | 'Epic' | 'Legendary';
 
 export interface Offer {
@@ -145,7 +152,7 @@ export interface Offer {
   rarity: OfferRarity;
   multipliers: {
     exp: number;
-    crystals: number;
+    gold: number;
   };
   techDebtPenalty: number;
 }

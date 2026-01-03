@@ -16,6 +16,11 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   activeProviders: ['groq'],
   targetRole: '',
   pressureModeEnabled: false,
+  voiceEngine: 'browser',
+  voiceApiConfig: null,
+  voiceLanguage: 'auto',
+  transformersModelSize: 'tiny',
+  transformersModelDownloaded: false,
 
   setActiveProviders: (providers) => set({ activeProviders: providers }),
 
@@ -42,5 +47,10 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
 
   setTargetRole: (role) => set({ targetRole: role }),
   setPressureModeEnabled: (v) => set({ pressureModeEnabled: v }),
+  setVoiceEngine: (engine) => set({ voiceEngine: engine }),
+  setVoiceApiConfig: (config) => set({ voiceApiConfig: config }),
+  setVoiceLanguage: (lang) => set({ voiceLanguage: lang }),
+  setTransformersModelSize: (size) => set({ transformersModelSize: size }),
+  setTransformersModelDownloaded: (downloaded) => set({ transformersModelDownloaded: downloaded }),
 });
 export type { SettingsSlice };

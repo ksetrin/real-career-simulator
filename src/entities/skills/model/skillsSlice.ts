@@ -1,6 +1,7 @@
 import type { StateCreator } from 'zustand';
 import type { BaseGameState, SkillsSlice } from '../../../shared/store/types';
 import { SKILLS_CONFIG } from '../../../shared/constants/skillsConfig';
+import { EXP_PER_LEVEL } from '../../../shared/constants/economy';
 
 export const selectSkillEffects = (unlockedSkills: string[]) => {
   let expBoost = 1.0;
@@ -48,20 +49,20 @@ export const createSkillsSlice: StateCreator<BaseGameState, [], [], SkillsSlice>
       if (userCategoryLevel < skill.requiredCategoryLevel) return {};
 
       // Check funds
-      if (state.crystals < skill.cost.crystals) return {};
+      if (state.gold < skill.cost.gold) return {};
 
       // Check player exp total vs cost exp total
-      const totalExp = state.level * 100 + state.exp;
+      const totalExp = state.level * EXP_PER_LEVEL + state.exp;
       const costExp = skill.cost.exp;
       if (totalExp < costExp) return {};
 
       // Deduct funds
       const remainingTotalExp = totalExp - costExp;
-      const newLevel = Math.max(1, Math.floor(remainingTotalExp / 100));
-      const newExp = remainingTotalExp % 100;
+      const newLevel = Math.max(1, Math.floor(remainingTotalExp / EXP_PER_LEVEL));
+      const newExp = remainingTotalExp % EXP_PER_LEVEL;
 
       return {
-        crystals: state.crystals - skill.cost.crystals,
+        gold: state.gold - skill.cost.gold,
         level: newLevel,
         exp: newExp,
         unlockedSkills: [...state.unlockedSkills, skillId],

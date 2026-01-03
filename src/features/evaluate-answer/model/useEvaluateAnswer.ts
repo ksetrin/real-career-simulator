@@ -8,11 +8,19 @@ import { filterRecentFocus } from '../../../entities/economy/lib/focusCalc';
 import {
   SCORE_PERFECT_THRESHOLD,
   SCORE_ACCEPTABLE_THRESHOLD,
-  CRYSTAL_REWARD_PERFECT,
-  CRYSTAL_REWARD_ACCEPTABLE,
   TECH_DEBT_THRESHOLD,
-  FIRST_CLEAR_CRYSTAL_BONUS,
+  FIRST_CLEAR_GOLD_BONUS,
+  GOLD_REWARD_PERFECT,
+  GOLD_REWARD_ACCEPTABLE,
   MAX_FOCUS_CAPACITY,
+  EXP_PER_LEVEL,
+  PRESTIGE_EXP_BONUS_PER_LEVEL,
+  CRYPTO_REWARD_PERFECT,
+  CRYPTO_REWARD_ACCEPTABLE,
+  CRYPTO_REWARD_FAILURE,
+  CRYPTO_REWARD_LEVEL_UP,
+  CRYPTO_BOOTCAMP_MULTIPLIER,
+  CRYPTO_BOOTCAMP_THRESHOLD,
 } from '../../../shared/constants/economy';
 import type { Evaluation, ArchiveEntry } from '../../../shared/types';
 import { getInitialSM2 } from '../../../entities/archive/lib/sm2';
@@ -41,8 +49,8 @@ export const useEvaluateAnswer = () => {
   const currentQuestion = useGameStore(selectCurrentQuestion);
   const selectedCategories = useGameStore(s => s.selectedCategories);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
-
   const prestige = useGameStore(s => s.prestige);
+
   const applyEvaluationResult = useGameStore(s => s.actions.applyEvaluationResult);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
@@ -80,7 +88,7 @@ export const useEvaluateAnswer = () => {
     if (!info) return;
 
     const { finalExp: baseExp } = info;
-    const finalExp = Math.round(baseExp * (1 + prestige * 0.1));
+    const finalExp = Math.round(baseExp * (1 + prestige * PRESTIGE_EXP_BONUS_PER_LEVEL));
     const category = currentQuestion.category;
 
     const initialSM2 = evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
@@ -114,36 +122,47 @@ export const useEvaluateAnswer = () => {
     let expAfter = exp + finalExp;
     let levelAfter = level;
     let levelUpState = showLevelUp;
-    if (expAfter >= 100) { expAfter -= 100; levelAfter += 1; levelUpState = true; }
+    if (expAfter >= EXP_PER_LEVEL) { expAfter -= EXP_PER_LEVEL; levelAfter += 1; levelUpState = true; }
 
     const newSkills = { ...skills };
     const sk = newSkills[category] || { level: 1, exp: 0 };
     let nExp = sk.exp + finalExp;
     let nLvl = sk.level;
-    if (nExp >= 100) { nLvl += 1; nExp -= 100; }
+    if (nExp >= EXP_PER_LEVEL) { nLvl += 1; nExp -= EXP_PER_LEVEL; }
     newSkills[category] = { level: nLvl, exp: nExp };
 
-    let crystalReward = 0;
+    // ─── Gold reward ──────────────────────────────────────────────────────────
+    let goldReward = 0;
     const newClearedQuestions = [...clearedQuestions];
 
     if (selectTechDebt({ archiveLogs: newArchiveLogs }) < TECH_DEBT_THRESHOLD) {
       if (evaluation.score >= SCORE_PERFECT_THRESHOLD) {
         const qIdStr = currentQuestion.id.toString();
         if (!newClearedQuestions.includes(qIdStr)) {
-          crystalReward = FIRST_CLEAR_CRYSTAL_BONUS;
+          goldReward = FIRST_CLEAR_GOLD_BONUS;
           newClearedQuestions.push(qIdStr);
         } else {
-          crystalReward = CRYSTAL_REWARD_PERFECT;
+          goldReward = GOLD_REWARD_PERFECT;
         }
       } else if (evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD) {
-        crystalReward = CRYSTAL_REWARD_ACCEPTABLE;
+        goldReward = GOLD_REWARD_ACCEPTABLE;
       }
     }
 
-    const newFocusHistory = [...filterRecentFocus(focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
-
     const eventMultiplier = getCurrentEvent().crystalMultiplier;
-    const finalCrystalReward = crystalReward > 0 ? Math.round(crystalReward * eventMultiplier) : 0;
+    const finalGoldReward = goldReward > 0 ? Math.round(goldReward * eventMultiplier) : 0;
+
+    // ─── Crypto reward ────────────────────────────────────────────────────────
+    let baseCrypto: number;
+    if (evaluation.score >= SCORE_PERFECT_THRESHOLD) baseCrypto = CRYPTO_REWARD_PERFECT;
+    else if (evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD) baseCrypto = CRYPTO_REWARD_ACCEPTABLE;
+    else baseCrypto = CRYPTO_REWARD_FAILURE;
+
+    const isBootcamp = archiveLogs.length < CRYPTO_BOOTCAMP_THRESHOLD;
+    let finalCryptoReward = isBootcamp ? baseCrypto * CRYPTO_BOOTCAMP_MULTIPLIER : baseCrypto;
+    if (levelUpState && !showLevelUp) finalCryptoReward += CRYPTO_REWARD_LEVEL_UP;
+
+    const newFocusHistory = [...filterRecentFocus(focusHistory), Date.now()].slice(-MAX_FOCUS_CAPACITY);
 
     applyEvaluationResult({
       entry,
@@ -151,7 +170,8 @@ export const useEvaluateAnswer = () => {
       levelAfter,
       showLevelUp: levelUpState,
       skills: newSkills,
-      crystalReward: finalCrystalReward,
+      goldReward: finalGoldReward,
+      cryptoReward: finalCryptoReward,
       clearedQuestions: newClearedQuestions,
       focusHistory: newFocusHistory,
     });

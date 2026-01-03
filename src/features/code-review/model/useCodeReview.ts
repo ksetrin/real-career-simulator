@@ -162,7 +162,7 @@ export const useCodeReview = () => {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
-  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const addGold = useGameStore(s => s.actions.addGold);
   const unlockSkill = useGameStore(s => s.actions.unlockSkill);
 
   const currentPR = PR_SNIPPETS[currentPRIdx];
@@ -184,17 +184,17 @@ export const useCodeReview = () => {
       const res = await callOracle(currentPR, userReview, activeProviders, providerKeys, providers);
       setResult(res);
       if (res.score >= 85) {
-        addCrystals(10);
+        addGold(10);
         unlockSkill('code_reviewer');
       } else if (res.score >= 70) {
-        addCrystals(10);
+        addGold(10);
       }
       setPhase('result');
     } catch {
       setError('Oracle connection failed.');
       setPhase('reviewing');
     }
-  }, [currentPR, userReview, activeProviders, providerKeys, providers, addCrystals, unlockSkill]);
+  }, [currentPR, userReview, activeProviders, providerKeys, providers, addGold, unlockSkill]);
 
   const reset = useCallback(() => {
     setUserReview('');

@@ -36,7 +36,7 @@ const TAVERN_HELP: HelpSection[] = [
 ];
 
 export const TavernPage = () => {
-  const { crystals, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem } = useTavernTransaction();
+  const { gold, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem } = useTavernTransaction();
   const setCurrentView = useGameStore(state => state.actions.setCurrentView);
   const [showHelp, setShowHelp] = useState(false);
 
@@ -63,7 +63,7 @@ export const TavernPage = () => {
                 </div>
                 <button
                   onClick={() => purchaseItem('focus_reset')}
-                  disabled={crystals < focusResetCost}
+                  disabled={gold < focusResetCost}
                   className="px-3 md:px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold text-[9px] md:text-[10px] rounded-lg uppercase cursor-pointer"
                 >
                   Buy ({focusResetCost} 💎)
@@ -80,7 +80,7 @@ export const TavernPage = () => {
                 </div>
                 <button
                   onClick={() => purchaseItem('forgiveness')}
-                  disabled={crystals < forgivenessCost}
+                  disabled={gold < forgivenessCost}
                   className="px-3 md:px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold text-[9px] md:text-[10px] rounded-lg uppercase cursor-pointer"
                 >
                   Buy ({forgivenessCost} 💎)
@@ -97,7 +97,7 @@ export const TavernPage = () => {
                 </div>
                 <button
                   onClick={() => purchaseItem('raid_ticket')}
-                  disabled={crystals < 5}
+                  disabled={gold < 5}
                   className="px-3 md:px-4 py-2 bg-rose-600 hover:bg-rose-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold text-[9px] md:text-[10px] rounded-lg uppercase cursor-pointer"
                 >
                   Buy (5 💎)
@@ -121,7 +121,7 @@ export const TavernPage = () => {
                 </div>
                 <button
                   onClick={() => purchaseItem('junior_upgrade')}
-                  disabled={crystals < juniorUpgradeCost}
+                  disabled={gold < juniorUpgradeCost}
                   className="px-3 md:px-4 py-2 bg-amber-600 hover:bg-amber-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold text-[9px] md:text-[10px] rounded-lg uppercase cursor-pointer"
                 >
                   Train ({juniorUpgradeCost} 💎)
@@ -146,7 +146,7 @@ export const TavernPage = () => {
                     </div>
                     <button
                       onClick={() => purchaseItem(art.id)}
-                      disabled={isOwned || crystals < art.cost}
+                      disabled={isOwned || gold < art.cost}
                       className={`px-3 md:px-4 py-2 font-bold text-[9px] md:text-[10px] rounded-lg uppercase shrink-0 cursor-pointer ${isOwned ? "bg-emerald-50 text-emerald-700 border border-emerald-250" : "bg-amber-600 hover:bg-amber-700 text-white disabled:bg-slate-200"}`}
                     >
                       {isOwned ? "Owned" : `${art.cost} 💎`}

@@ -28,7 +28,7 @@ export const useMentor = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
-  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const addGold = useGameStore(s => s.actions.addGold);
   const unlockSkill = useGameStore(s => s.actions.unlockSkill);
 
   const loadNext = useCallback(() => {
@@ -89,13 +89,13 @@ export const useMentor = () => {
       setTotalMentorXP(prev => prev + mentorXP);
 
       if (clampedScore >= 70) {
-        addCrystals(5);
+        addGold(5);
         if (!unlockedSkills.includes('mentor_level_1')) {
           unlockSkill('mentor_level_1');
         }
       }
       if (clampedScore >= 85) {
-        addCrystals(10);
+        addGold(10);
       }
 
       setPhase('result');
@@ -103,7 +103,7 @@ export const useMentor = () => {
       setError('Не удалось подключиться к Oracle. Проверь настройки провайдера.');
       setPhase('reviewing');
     }
-  }, [currentSubmission, mentorFeedback, phase, activeProviders, providerKeys, providers, unlockedSkills, addCrystals, unlockSkill]);
+  }, [currentSubmission, mentorFeedback, phase, activeProviders, providerKeys, providers, unlockedSkills, addGold, unlockSkill]);
 
   const reset = useCallback(() => {
     setPhase('idle');

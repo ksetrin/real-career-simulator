@@ -30,7 +30,7 @@ export const useSolveProblem = () => {
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
 
   const consumeFocus = useGameStore(s => s.actions.consumeFocus);
-  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const addGold = useGameStore(s => s.actions.addGold);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
   const nextProblem = useCallback(() => {
@@ -69,9 +69,9 @@ export const useSolveProblem = () => {
     const baseReward = evaluation.score >= 90 ? REWARD_PERFECT : evaluation.score >= 75 ? REWARD_PASS : 0;
     const eventMultiplier = getCurrentEvent().crystalMultiplier;
     const finalReward = baseReward > 0 ? Math.round(baseReward * eventMultiplier) : 0;
-    if (finalReward > 0) addCrystals(finalReward);
+    if (finalReward > 0) addGold(finalReward);
     nextProblem();
-  }, [evaluation, addCrystals, nextProblem]);
+  }, [evaluation, addGold, nextProblem]);
 
   return {
     problem,

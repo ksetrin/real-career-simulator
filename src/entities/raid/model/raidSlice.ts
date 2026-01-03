@@ -83,7 +83,7 @@ export const generateOffer = (
     rarity,
     multipliers: {
       exp: expMult,
-      crystals: cryMult,
+      gold: cryMult,
     },
     techDebtPenalty: penalty,
   };
@@ -128,7 +128,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
   startCompanyRaid: (companyId) =>
     set((state: BaseGameState) => {
       const company = COMPANIES.find(c => c.id === companyId);
-      if (!company || state.crystals < company.cost) return {};
+      if (!company || state.gold < company.cost) return {};
       const companyQs = allQuestions
         .filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1)
         .sort(() => 0.5 - Math.random())
@@ -140,7 +140,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
         raidUserAnswer: '',
         targetCompanyId: companyId,
         raidState: 'active',
-        crystals: state.crystals - company.cost,
+        gold: state.gold - company.cost,
         rolledOffer: null,
       };
     }),
@@ -163,7 +163,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
       archiveLogs: [payload.entry, ...state.archiveLogs],
       exp: payload.exp,
       level: payload.level,
-      crystals: payload.crystals,
+      gold: payload.gold,
       offers: payload.offers,
       rolledOffer: payload.rolledOffer,
     })),

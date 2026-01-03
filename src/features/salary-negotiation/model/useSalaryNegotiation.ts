@@ -28,7 +28,7 @@ export function useSalaryNegotiation() {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
-  const addCrystals = useGameStore(s => s.actions.addCrystals);
+  const addGold = useGameStore(s => s.actions.addGold);
 
   const [state, setState] = useState<NegotiationState>({
     phase: 'intro',
@@ -142,7 +142,7 @@ export function useSalaryNegotiation() {
 
         if (isLast) {
           const bonus = Math.min(50, Math.floor((newOffer - snap.initialOffer) / 10_000));
-          if (bonus > 0) addCrystals(bonus);
+          if (bonus > 0) addGold(bonus);
           setState(s => ({
             ...s,
             phase: 'result',
@@ -176,12 +176,12 @@ export function useSalaryNegotiation() {
       isLoading: false,
       error: 'Oracle connection failed. Try again.',
     }));
-  }, [state, activeProviders, providerKeys, providers, addCrystals]);
+  }, [state, activeProviders, providerKeys, providers, addGold]);
 
   const acceptOffer = useCallback(() => {
     setState(s => {
       const bonus = Math.min(50, Math.floor((s.currentOffer - s.initialOffer) / 10_000));
-      if (bonus > 0) addCrystals(bonus);
+      if (bonus > 0) addGold(bonus);
       return {
         ...s,
         phase: 'result',
@@ -189,7 +189,7 @@ export function useSalaryNegotiation() {
         history: [...s.history, { role: 'player', text: 'Принимаю оффер!' }],
       };
     });
-  }, [addCrystals]);
+  }, [addGold]);
 
   const resetNegotiation = useCallback(() => {
     setState({

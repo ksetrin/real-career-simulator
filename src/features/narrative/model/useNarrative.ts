@@ -3,7 +3,7 @@ import { useGameStore } from '../../../shared/store/useGameStore';
 import { NARRATIVE_SCENES } from '../data/scenes';
 import type { NarrativeScene } from '../../../shared/types';
 
-export const useNarrative = (level: number, crystals: number, streak: number) => {
+export const useNarrative = (level: number, gold: number, streak: number) => {
   const seenNarrativeScenes = useGameStore(s => s.seenNarrativeScenes);
   const markNarrativeSeen = useGameStore(s => s.actions.markNarrativeSeen);
 
@@ -47,9 +47,9 @@ export const useNarrative = (level: number, crystals: number, streak: number) =>
   const interpolate = useCallback((text: string): string => {
     return text
       .replace(/\{level\}/g, String(level))
-      .replace(/\{crystals\}/g, String(crystals))
+      .replace(/\{gold\}/g, String(gold))
       .replace(/\{streak\}/g, String(streak));
-  }, [level, crystals, streak]);
+  }, [level, gold, streak]);
 
   return {
     pendingScene,

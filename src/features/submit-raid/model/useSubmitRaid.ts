@@ -3,6 +3,13 @@ import { evaluateRaidWithOracle } from '../../../shared/api/oracle';
 import type { ArchiveEntry, Offer } from '../../../shared/types';
 import { generateOffer } from '../../../entities/raid/model/raidSlice';
 import { selectSkillEffects } from '../../../entities/skills/model/skillsSlice';
+import {
+  EXP_PER_LEVEL,
+  RAID_WIN_SCORE_THRESHOLD,
+  RAID_WIN_EXP_REWARD,
+  RAID_LOSS_EXP_REWARD,
+  RAID_WIN_GOLD_REWARD,
+} from '../../../shared/constants/economy';
 
 export const useSubmitRaid = () => {
   const raidCurrentIdx = useGameStore(s => s.raidCurrentIdx);
@@ -12,7 +19,7 @@ export const useSubmitRaid = () => {
   const targetCompanyId = useGameStore(s => s.targetCompanyId);
   const exp = useGameStore(s => s.exp);
   const level = useGameStore(s => s.level);
-  const crystals = useGameStore(s => s.crystals);
+  const gold = useGameStore(s => s.gold);
   const offers = useGameStore(s => s.offers);
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
@@ -56,11 +63,11 @@ export const useSubmitRaid = () => {
 
       let newExp = exp;
       let newLevel = level;
-      let newCrystals = crystals;
+      let newGold = gold;
       const newOffers = [...offers];
       let rolled: Offer | null = null;
 
-      if (result.score >= 80) {
+      if (result.score >= RAID_WIN_SCORE_THRESHOLD) {
         const diff = targetCompanyId
           ? (targetCompanyId === 'startup' ? 'junior' : targetCompanyId === 'fintech' ? 'senior' : 'architect')
           : (level < 5 ? 'junior' : level < 10 ? 'senior' : 'architect');
@@ -68,11 +75,11 @@ export const useSubmitRaid = () => {
         const skillEffects = selectSkillEffects(unlockedSkills);
         rolled = generateOffer(diff, targetCompanyId, skillEffects.rarityBoost);
         newOffers.push(rolled);
-        newExp += 100;
-        if (newExp >= 100) { newExp -= 100; newLevel += 1; }
-        newCrystals += 5;
+        newExp += RAID_WIN_EXP_REWARD;
+        if (newExp >= EXP_PER_LEVEL) { newExp -= EXP_PER_LEVEL; newLevel += 1; }
+        newGold += RAID_WIN_GOLD_REWARD;
       } else {
-        newExp = (newExp + 10) % 100;
+        newExp = (newExp + RAID_LOSS_EXP_REWARD) % EXP_PER_LEVEL;
       }
 
       applyRaidResult({
@@ -81,7 +88,7 @@ export const useSubmitRaid = () => {
         raidAnswers: newAnswers,
         exp: newExp,
         level: newLevel,
-        crystals: newCrystals,
+        gold: newGold,
         offers: newOffers,
         rolledOffer: rolled,
       });
@@ -93,4 +100,3 @@ export const useSubmitRaid = () => {
 
   return { submitRaidQuestion };
 };
-

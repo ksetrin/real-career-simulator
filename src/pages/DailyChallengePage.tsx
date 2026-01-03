@@ -11,7 +11,7 @@ export const DailyChallengePage = () => {
     isCompleted,
     streak,
     isBonus,
-    crystalReward,
+    goldReward,
     isAnalyzing,
     evaluation,
     error,
@@ -49,7 +49,7 @@ export const DailyChallengePage = () => {
       {isBonus && (
         <div className="w-full mb-4 p-3 bg-amber-50 border border-amber-200 rounded-2xl text-center">
           <span className="text-[10px] font-black text-amber-700 uppercase tracking-widest">
-            ⚡ Bonus Window Active — Answer now for +{crystalReward}💎!
+            ⚡ Bonus Window Active — Answer now for +{goldReward}💎!
           </span>
         </div>
       )}
@@ -107,7 +107,7 @@ export const DailyChallengePage = () => {
                   ? 'bg-amber-50 border-amber-200 text-amber-700'
                   : 'bg-violet-50 border-violet-200 text-violet-700'
               }`}>
-                {isBonus ? `⚡ Bonus: +${crystalReward}💎 Earned!` : `+${crystalReward}💎 Earned!`}
+                {isBonus ? `⚡ Bonus: +${goldReward}💎 Earned!` : `+${goldReward}💎 Earned!`}
               </div>
 
               {evaluation.mentorExplanation && (

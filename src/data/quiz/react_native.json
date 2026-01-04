@@ -1,0 +1,4427 @@
+[
+  {
+    "id": "rn_001_quiz_1",
+    "category": "react_native",
+    "question": "Какой нативный компонент платформы Android соответствует компоненту Text в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "UIView",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "android.view",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "TextView",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "UILabel",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_001_quiz_2",
+    "category": "react_native",
+    "question": "Какое значение по умолчанию у свойства flexDirection в React Native, в отличие от веб-версии?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "row",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "column",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "row-reverse",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "column-reverse",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_001_quiz_3",
+    "category": "react_native",
+    "question": "Как React Native рендерит интерфейс по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через WebView",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Транслируя JSX в HTML",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Используя нативные компоненты платформы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Применяя CSS-файлы к DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_001_quiz_4",
+    "category": "react_native",
+    "question": "Какие возможности CSS недоступны в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Каскадность и наследование (кроме Text)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Flexbox",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Inline-объекты стилей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "StyleSheet.create",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_001_quiz_5",
+    "category": "react_native",
+    "question": "Как реализуется бизнес-логика в React Native по сравнению с React для веба?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Требует написания на C++",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использует только нативные API",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отличается синтаксисом хуков",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Полностью идентична React для веба",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_002_quiz_1",
+    "category": "react_native",
+    "question": "Как StyleSheet.create оптимизирует передачу стилей через мост (Bridge)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отправляет стили в JSON-формате",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Передаёт ID-ссылку на стиль вместо объекта",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Кэширует стили в памяти устройства",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключает мост для стилей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_002_quiz_2",
+    "category": "react_native",
+    "question": "Какое преимущество даёт StyleSheet.create на этапе разработки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическую конвертацию в CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Быстрый рендеринг на iOS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Валидацию свойств и предупреждения об ошибках",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Поддержку CSS-переменных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_002_quiz_3",
+    "category": "react_native",
+    "question": "Как правильно применить динамический стиль в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "style={[styles.base, isActive && styles.active]}",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "style={styles.base, isActive && styles.active}",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "style={styles.base + styles.active}",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "style={{...styles.base, ...styles.active}}",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_002_quiz_4",
+    "category": "react_native",
+    "question": "Как новая архитектура React Native (JSI) влияет на необходимость использования StyleSheet.create?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью отменяет её необходимость",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Требует обязательного использования CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Заменяет мост на WebSocket",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Уменьшает разницу в производительности с inline-объектами",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_003_quiz_1",
+    "category": "react_native",
+    "question": "Какое значение свойства flexDirection используется по умолчанию в React Native и в стандартном CSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "row / row",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "column / row",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "row / column",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "column / column",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_003_quiz_2",
+    "category": "react_native",
+    "question": "Какое значение flexShrink установлено по умолчанию в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "auto",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "0",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "100",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_003_quiz_3",
+    "category": "react_native",
+    "question": "Что означает установка flex: 1 для компонента View в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Фиксирует размер компонента в 1pt",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Компонент занимает всё доступное пространство родителя",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Компонент игнорирует отступы и границы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Включает автоматическое масштабирование шрифта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_004_quiz_1",
+    "category": "react_native",
+    "question": "В чём ключевое различие между ScrollView и FlatList с точки зрения рендеринга дочерних элементов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "FlatList рендерит все элементы сразу, ScrollView — только видимые",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ScrollView рендерит все элементы сразу, FlatList — только видимые (виртуализация)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оба компонента используют виртуализацию по умолчанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ScrollView поддерживает секции, а FlatList — нет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_004_quiz_2",
+    "category": "react_native",
+    "question": "Какое строгое правило накладывается на использование компонента Text в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Текст можно рендерить напрямую внутри View",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Text поддерживает только моноширинные шрифты",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Весь текст должен быть обернут в компонент Text",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Text автоматически добавляет padding по краям",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_004_quiz_3",
+    "category": "react_native",
+    "question": "Для чего предназначен компонент SafeAreaView?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для отображения индикатора загрузки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для учёта отступов от notch, home indicator и других системных областей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для создания нативных модальных окон",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для виртуализации длинных списков",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_004_quiz_4",
+    "category": "react_native",
+    "question": "Какие способы загрузки изображений поддерживаются компонентом Image в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только через uri в объекте source",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только через require()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через CSS-свойство background-image",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через source={{ uri: '...' }} или source={require('./img.png')}",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_004_quiz_5",
+    "category": "react_native",
+    "question": "Какое значение alignContent используется по умолчанию в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "stretch",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "flex-start",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "center",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "space-between",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_005_quiz_1",
+    "category": "react_native",
+    "question": "Как Metro-бандлер обрабатывает файлы с платформозависимыми расширениями, например `Component.ios.tsx` и `Component.android.tsx`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Собирает оба файла и выбирает нужный на этапе рантайма",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Выдает ошибку компиляции при обнаружении конфликтующих имен",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически исключает ненужный файл на этапе сборки в зависимости от целевой платформы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Игнорирует расширения и всегда использует файл с расширением `.ios.tsx`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_005_quiz_2",
+    "category": "react_native",
+    "question": "Какой метод объекта `Platform` позволяет задать разные значения для iOS и Android в одном выражении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Platform.OS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Platform.Version",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Platform.select()",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Platform.match()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_005_quiz_3",
+    "category": "react_native",
+    "question": "В каком случае предпочтительнее использовать платформозависимые файлы (`.ios.tsx`/`.android.tsx`), а не `Platform.select`?",
+    "isCorrect": true,
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда логика или разметка компонентов существенно различаются",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для изменения отдельных значений стилей",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для проверки версии операционной системы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При использовании TypeScript для типизации пропсов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_005_quiz_4",
+    "category": "react_native",
+    "question": "Какое свойство `Platform` возвращает строку версии iOS (например, '17.0') или числовой API level Android?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Platform.isPad",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Platform.OS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Platform.Version",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Platform.match",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_006_quiz_1",
+    "category": "react_native",
+    "question": "Как правильно передать параметры при переходе на другой экран в React Navigation?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "navigation.push('Screen', { key: 'value' })",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "navigation.navigate('Screen', { userId: 123 })",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "navigation.go('Screen', params)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "navigation.setParams({ userId: 123 })",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_006_quiz_2",
+    "category": "react_native",
+    "question": "Для чего в React Navigation используется конфигурация `linkingConfig`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для кэширования экранов в памяти устройства",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для настройки анимаций переходов между экранами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для маппинга URL-адресов на экраны приложения (deep links)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для управления состоянием навигации в Redux",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_006_quiz_3",
+    "category": "react_native",
+    "question": "Как в React Navigation реализуется вложенная навигация?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только через глобальный стейт приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Требуется установка отдельной библиотеки для каждого уровня вложенности",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вложенность поддерживается только для Stack Navigator",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Любой экран может выступать контейнером для другого навигатора",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_006_quiz_4",
+    "category": "react_native",
+    "question": "Какой тип из React Navigation используется для строгой типизации параметров навигации в TypeScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "NavigatorScreenParams и ParamList",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "NavigationRoute",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ScreenProps",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "RouteConfig",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_007_quiz_1",
+    "category": "react_native",
+    "question": "Какие ограничения на типы данных накладывает стандартный AsyncStorage в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поддерживает только числа и булевы значения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хранит только строки, объекты требуют сериализации через JSON.stringify/parse",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически конвертирует все типы в JSON без участия разработчика",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ограничен только строками длиной до 1024 символов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_007_quiz_2",
+    "category": "react_native",
+    "question": "Какой приблизительный лимит размера данных установлен для AsyncStorage на Android по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Около 1 МБ",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Около 50 МБ",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Около 100 МБ",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Около 6 МБ",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_007_quiz_3",
+    "category": "react_native",
+    "question": "Для хранения чувствительных данных (например, токенов аутентификации) в React Native рекомендуется использовать:",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Стандартный AsyncStorage с шифрованием на уровне приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "localStorage через WebView",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "react-native-keychain или expo-secure-store",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "MMKV без дополнительной настройки безопасности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_007_quiz_4",
+    "category": "react_native",
+    "question": "Какой из перечисленных инструментов является синхронным key-value хранилищем и значительно быстрее AsyncStorage для больших объемов данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "MMKV",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "WatermelonDB",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "SQLite",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Realm",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_008_quiz_1",
+    "category": "react_native",
+    "question": "В чем ключевое архитектурное отличие ScrollView от FlatList в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ScrollView поддерживает только горизонтальный скролл, FlatList — только вертикальный",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "FlatList автоматически удаляет невидимые элементы из памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ScrollView рендерит все дочерние компоненты сразу, FlatList — только видимые и небольшой буфер",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "ScrollView виртуализует элементы, а FlatList рендерит все сразу",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_008_quiz_2",
+    "category": "react_native",
+    "question": "При каком количестве элементов в списке использование ScrollView становится нецелесообразным из-за падения производительности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Более 50 элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Более 10 элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Более 500 элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ScrollView всегда предпочтительнее независимо от количества",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_008_quiz_3",
+    "category": "react_native",
+    "question": "Какие из перечисленных props являются строго обязательными для инициализации FlatList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "data",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "renderItem",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "keyExtractor",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "getItemLayout",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_008_quiz_4",
+    "category": "react_native",
+    "question": "В чем основное преимущество FlashList от Shopify по сравнению со стандартным FlatList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полная совместимость с ScrollView API",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическое шифрование хранимых данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование алгоритма recycling для рендеринга элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Поддержка только горизонтального скролла",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_009_quiz_1",
+    "category": "react_native",
+    "question": "Какой компонент рекомендуется использовать для новых проектов в React Native вместо устаревающего TouchableOpacity?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "TouchableHighlight",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Pressable",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "TouchableWithoutFeedback",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ScrollView",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_009_quiz_2",
+    "category": "react_native",
+    "question": "Как в компоненте Pressable правильно передать функцию для стилизации элемента в зависимости от состояния нажатия?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "style={({ pressed }) => pressed ? '...' : '...'}",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "style={pressed ? '...' : '...'}",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "onPress={() => setState(true)}",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "style={pressed: true}",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_009_quiz_3",
+    "category": "react_native",
+    "question": "Для чего используется свойство hitSlop в компоненте Pressable?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Задает цвет ripple-эффекта на Android",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавляет тень под элементом",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Увеличивает область нажатия за пределами видимых границ",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Устанавливает задержку перед срабатыванием onPress",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_010_quiz_1",
+    "category": "react_native",
+    "question": "Какой параметр behavior в KeyboardAvoidingView рекомендуется использовать для iOS, чтобы добавить нижний отступ при появлении клавиатуры?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'height'",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "'position'",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "'flex'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "'padding'",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_010_quiz_2",
+    "category": "react_native",
+    "question": "Какое значение windowSoftInputMode в AndroidManifest.xml обычно используется для корректной работы KeyboardAvoidingView на Android?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "adjustPan",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "adjustResize",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "adjustNothing",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "stateHidden",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_010_quiz_3",
+    "category": "react_native",
+    "question": "Какое событие слушает API Keyboard для обработки момента, когда клавиатура полностью появилась на экране?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "keyboardDidShow",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "keyboardWillShow",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "keyboardShown",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "onKeyboardAppear",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_011_quiz_1",
+    "category": "react_native",
+    "question": "Как организован обмен данными между JS-потоком и нативным потоком в классической Bridge-архитектуре React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через прямой доступ к разделяемой памяти (shared memory)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через асинхронную очередь с сериализацией и десериализацией в JSON",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Через синхронные C++ вызовы без буферизации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через WebSockets между потоками приложения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_011_quiz_2",
+    "category": "react_native",
+    "question": "Какое ключевое архитектурное преимущество JSI (JavaScript Interface) перед старой Bridge-моделью?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Позволяет выполнять нативные вызовы синхронно без сериализации данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полностью заменяет JS-движок на нативный C++ интерпретатор",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключает потоковую изоляцию для ускорения рендеринга",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требует обязательной компиляции в JIT на устройстве",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_011_quiz_3",
+    "category": "react_native",
+    "question": "Какая из перечисленных технологий React Native НЕ является прямым следствием перехода на JSI?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "TurboModules",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Fabric (новый рендерер)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "React DevTools",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Codegen (автогенерация типобезопасного кода)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_012_quiz_1",
+    "category": "react_native",
+    "question": "В чём заключается главная оптимизация движка Hermes по сравнению с классическими JS-движками в контексте запуска приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование JIT-компиляции прямо во время выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "AOT-компиляция JS-кода в байт-код на этапе сборки приложения",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Полное отсутствие парсера для экономии памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Загрузка модулей только при первом обращении к ним",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_012_quiz_2",
+    "category": "react_native",
+    "question": "Какие из перечисленных характеристик являются преимуществами Hermes перед JavaScriptCore (JSC)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Меньший размер итогового бандла",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие пауз, связанных с JIT-компиляцией",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Полная замена парсера на C++ для ускорения типов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Снижение потребления оперативной памяти на мобильных устройствах",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_012_quiz_3",
+    "category": "react_native",
+    "question": "С какой версии React Native Hermes стал движком по умолчанию для обеих платформ?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "С RN 0.70",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "С RN 0.60",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "С RN 0.76",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "С RN 0.68",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_013_quiz_1",
+    "category": "react_native",
+    "question": "Что представляет собой Yoga в контексте React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Java-библиотека для рендеринга UI",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "C++ реализация Flexbox от Meta",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Нативная обёртка AutoLayout для iOS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "JavaScript-движок для симуляции DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_013_quiz_2",
+    "category": "react_native",
+    "question": "Как вычисление layout в архитектуре Fabric отличается от старой архитектуры?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Асинхронно в Shadow Thread",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Асинхронно в JS-потоке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Синхронно в JS-потоке через Bridge",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Синхронно в нативном потоке через JSI",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_013_quiz_3",
+    "category": "react_native",
+    "question": "Что происходит с координатами, вычисленными Yoga, перед финальным рендерингом на устройстве?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Прямой рендеринг в GPU без преобразований",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сериализация в JSON для отправки в JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Конвертация точек в пиксели через device pixel ratio",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Диспетчеризация в main thread для обновления DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_014_quiz_1",
+    "category": "react_native",
+    "question": "Какова основная цель установки `useNativeDriver: true` в Animated API?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перенести логику анимации в нативный поток, минуя JS",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Включить аппаратное ускорение для всех стилей",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ускорить интерполяцию цветов и градиентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Разрешить анимацию layout-свойств (width, height)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_014_quiz_2",
+    "category": "react_native",
+    "question": "Какие из перечисленных свойств можно анимировать с помощью `useNativeDriver: true`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "transform",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "width",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "opacity",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "margin",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_014_quiz_3",
+    "category": "react_native",
+    "question": "Что произойдёт с анимацией, если JS-поток перегружен, а `useNativeDriver` равен `false`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Анимация автоматически переключится на нативный драйвер",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Анимация дёргается из-за блокировки JS-потока",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Анимация работает плавно на нативном потоке",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выбрасывается runtime-ошибка несовместимости",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_014_quiz_4",
+    "category": "react_native",
+    "question": "Почему `useNativeDriver: true` не поддерживает анимацию свойств `width`, `height` или `margin`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они устарели в современных версиях React Native",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Нативные драйверы поддерживают только интерполяцию цветов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Платформы не экспортируют эти свойства в API анимаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они требуют пересчёта лейаута, который происходит в JS-потоке",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_015_quiz_1",
+    "category": "react_native",
+    "question": "В чем ключевое архитектурное отличие выполнения анимаций в Reanimated 2+ от стандартного Animated API в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Reanimated выполняет анимации исключительно на JS-потоке, но оптимизирует их через Web Workers",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Reanimated переносит выполнение анимаций на UI-поток с помощью worklets, что исключает блокировку JS-потока",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Animated API использует нативные мосты для каждого кадра, а Reanimated работает только в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Различий нет, Reanimated — это просто обертка над Animated API с новым синтаксисом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_015_quiz_2",
+    "category": "react_native",
+    "question": "Какой хук в Reanimated используется для создания общего значения (shared value), которое может безопасно читаться и записываться как на JS, так и на UI потоке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useAnimatedStyle",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "useDerivedValue",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "useAnimatedRef",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useSharedValue",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_015_quiz_3",
+    "category": "react_native",
+    "question": "Какие из перечисленных свойств layout-дерева поддерживаются для анимации непосредственно на UI-потоке в Reanimated?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "width, height, top, left, transform",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "backgroundColor, opacity, zIndex",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "margin, padding, flex",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "position, display, overflow",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_015_quiz_4",
+    "category": "react_native",
+    "question": "Как правильно пометить функцию как worklet в Reanimated, чтобы она выполнялась на UI-потоке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Добавить директиву 'use strict'; в начало функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать ключевое слово async перед объявлением функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Добавить строку 'worklet'; в конец тела функции",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Обернуть функцию в React.memo",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_016_quiz_1",
+    "category": "react_native",
+    "question": "Какое состояние AppState соответствует iOS-переходному режиму, например, при входящем звонке или всплывающем уведомлении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "'background'",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "'inactive'",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "'suspended'",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "'paused'",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_016_quiz_2",
+    "category": "react_native",
+    "question": "Почему при переходе приложения в фон JavaScript-таймеры (setTimeout/setInterval) могут работать некорректно, и как правильно реализовать паузу/возобновление таймера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ОС полностью останавливает JS-поток; нужно использовать setInterval с нулевой задержкой",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Таймеры игнорируются при блокировке экрана; нужно переключиться на Native Modules",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "JS-таймеры работают точно так же; достаточно просто вызвать AppState.removeEventListener",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ОС дросселирует выполнение JS; нужно сохранять Date.now() в фоне и вычислять дельту при возврате в foreground",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_016_quiz_3",
+    "category": "react_native",
+    "question": "Какой метод необходимо вызвать для корректной очистки слушателя AppState при размонтировании компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "AppState.removeEventListener('change', callback)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "subscription.remove()",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "AppState.clearListeners()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "clearTimeout(subscription)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_016_quiz_4",
+    "category": "react_native",
+    "question": "В чем заключается основное преимущество использования кастомного хука useAppState перед прямым вызовом AppState.addEventListener в функциональных компонентах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хук автоматически обрабатывает состояние 'inactive' на Android",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хук гарантирует выполнение анимаций на UI-потоке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Хук инкапсулирует логику подписки и её очистки, предотвращая утечки памяти",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Хук заменяет необходимость в AsyncStorage для сохранения времени",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_017_quiz_1",
+    "category": "react_native",
+    "question": "Как правильно обработать deep link, если приложение уже запущено в foreground?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Linking.getInitialURL()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Linking.addEventListener('url', callback)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Linking.openURL(url)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useFocusEffect()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_017_quiz_2",
+    "category": "react_native",
+    "question": "Какой раздел или файл в iOS необходимо настроить для поддержки Universal Links?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CFBundleURLTypes в Info.plist",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "IntentFilter в AndroidManifest.xml",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Associated Domains в Capabilities или entitlements проекта Xcode",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "react-native-config переменные",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_018_quiz_1",
+    "category": "react_native",
+    "question": "Какое требование обязательно выполняется на iOS для получения push-уведомлений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматический запрос при первом запуске",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Настройка только в Info.plist",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Явный запрос через requestUserPermission() или UNUserNotificationCenter",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Разрешение выдается автоматически через App Store",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_018_quiz_2",
+    "category": "react_native",
+    "question": "Для чего используется токен устройства (device token), полученный через getToken() в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для локального шифрования данных приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для авторизации пользователя в приложении",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для кэширования состояния навигации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для отправки push-уведомлений на конкретное устройство через FCM/APNs",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_017_quiz_3",
+    "category": "react_native",
+    "question": "Как в React Navigation сопоставляется URL-путь с конкретным экраном при реализации deep linking?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через объект linkingConfig с маппингом screens",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Через Linking.getInitialURL()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через IntentFilter в манифесте",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через react-native-linking библиотеку",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_018_quiz_3",
+    "category": "react_native",
+    "question": "Какой механизм используется в React Native для обработки push-уведомлений, когда приложение находится в foreground?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Linking.addEventListener",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "onMessage обработчик библиотеки уведомлений",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Linking.getInitialURL",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "UNUserNotificationCenterDelegate",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_019_quiz_1",
+    "category": "react_native",
+    "question": "Как iOS ограничивает выполнение фоновых задач в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "iOS разрешает выполнять задачи в фоне с точными интервалами до 15 минут",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "iOS приостанавливает JS-поток при сворачивании приложения и разрешает только короткие периодические задачи через BGTaskScheduler",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "iOS полностью запрещает любой фоновый код, разрешая только push-уведомления",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "iOS требует использования WorkManager для планирования любых фоновых задач",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_019_quiz_2",
+    "category": "react_native",
+    "question": "Какие системные механизмы или библиотеки рекомендованы для фоновых задач на Android и iOS в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Android: WorkManager, iOS: BGTaskScheduler",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Android: BGTaskScheduler, iOS: WorkManager",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Android: Headless JS, iOS: Background Modes",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Android: react-native-background-fetch, iOS: react-native-background-fetch",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_020_quiz_1",
+    "category": "react_native",
+    "question": "В чём ключевое отличие Turbo Modules от классических Native Modules на основе Bridge?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Turbo Modules требуют использования @ReactMethod и RCT_EXPORT_METHOD для экспорта методов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Turbo Modules используют JSI для прямого вызова нативного кода и поддерживают автогенерацию типов через Codegen",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Turbo Modules полностью отменяют необходимость в нативном коде, переносив всю логику в JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Turbo Modules работают только на iOS и требуют использования Expo Modules API",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_020_quiz_2",
+    "category": "react_native",
+    "question": "Когда разработчику стоит создавать кастомный Native Module и какой современный подход рекомендуется для этого?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При необходимости доступа к платформенным API или интеграции SDK; рекомендуется использовать Expo Modules API",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "При каждом использовании нативных компонентов UI; рекомендуется использовать React Navigation",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только при работе с Headless JS; рекомендуется использовать WorkManager",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для оптимизации рендеринга списков; рекомендуется использовать FlashList",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_021_quiz_1",
+    "category": "react_native",
+    "question": "Как JSI устраняет главный bottleneck старой архитектуры React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через асинхронную очередь сообщений",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "За счёт прямого доступа JS к C++ без сериализации",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Путем компиляции JS в нативный машинный код",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через использование Web Workers для изоляции потоков",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_021_quiz_2",
+    "category": "react_native",
+    "question": "Что представляет собой HostObject в контексте JSI?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Объект, хранящийся в куче JS-движка Hermes",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Виртуальный DOM-элемент для рендеринга UI",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Сериализованный объект для передачи через Bridge",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "C++ объект, зарегистрированный в JS runtime для вызова методов из JS",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_021_quiz_3",
+    "category": "react_native",
+    "question": "Как JSI обрабатывает передачу данных между JavaScript и нативным кодом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использует shared memory без копирования",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Копирует данные через JSON-сериализацию",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отправляет данные через очередь сообщений Bridge",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Создает новые объекты в куче каждого потока",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_021_quiz_4",
+    "category": "react_native",
+    "question": "Каким образом Turbo Modules используют JSI?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для синхронного рендеринга UI компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для автоматической компиляции C++ в JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для ленивой загрузки нативных модулей при первом обращении",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для управления жизненным циклом Activity/ViewController",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_022_quiz_1",
+    "category": "react_native",
+    "question": "Что изменилось с Shadow Tree в архитектуре Fabric по сравнению с Legacy?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она теперь работает в отдельном потоке на iOS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Она заменена на Virtual DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Она обрабатывается только на стороне Android",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Она перенесена в C++ и не требует отдельного потока",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_022_quiz_2",
+    "category": "react_native",
+    "question": "Как Fabric поддерживает приоритеты рендеринга в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через интеграцию с React 18 Concurrent Mode",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Используя многопоточную сериализацию",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключая все нативные модули",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Применяя очередь событий с фиксированным приоритетом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_022_quiz_3",
+    "category": "react_native",
+    "question": "Каким образом Fabric улучшает синхронизацию layout-измерений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через асинхронный Bridge",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Путем компиляции layout в машинный код",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через использование CSS-in-JS на нативном уровне",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "За счёт синхронных измерений через JSI без round-trip",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_022_quiz_4",
+    "category": "react_native",
+    "question": "В какой версии React Native архитектура New Architecture (включая Fabric) стала стабильной?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "0.60",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "0.68",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "0.76",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "0.82",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_023_quiz_1",
+    "category": "react_native",
+    "question": "Что именно генерирует Codegen в React Native на основе TypeScript/Flow типов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оптимизированный JS-бандл для продакшена",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Нативные заглушки и типы (C++, Java, Swift/ObjC)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хук-оптимизации для React-компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Маппинг CSS-стилей в нативные layout-параметры",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_023_quiz_2",
+    "category": "react_native",
+    "question": "На каком этапе жизненного цикла приложения выполняется генерация кода через Codegen?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Во время выполнения JS-потока на устройстве",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При первом запуске приложения (cold start)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "На этапе сборки (build time)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "В процессе отладки через Chrome DevTools",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_023_quiz_3",
+    "category": "react_native",
+    "question": "Какое ключевое преимущество Codegen по сравнению с ранними версиями React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полное исключение необходимости писать нативный код",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическая компиляция JS в машинный код без JIT",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ускорение работы Hermes-движка за счёт кэширования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Статическая проверка совместимости JS и нативного кода на этапе сборки",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_023_quiz_4",
+    "category": "react_native",
+    "question": "Как Expo интегрирует Codegen в свой рабочий процесс?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использует Codegen под капотом автоматически",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Требует ручной настройки в build.gradle и Podfile",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключает Codegen для ускорения разработки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Заменяет Codegen на Babel-плагины трансформации",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_024_quiz_1",
+    "category": "react_native",
+    "question": "Что измеряет метрика JS FPS в React Native Performance Monitor?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Частоту кадров нативной отрисовки (UI-поток)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Количество вычислений, выполняемых в потоке JavaScript",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Скорость загрузки изображений из сети",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Частоту обновления state в React-компонентах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_024_quiz_2",
+    "category": "react_native",
+    "question": "Какой инструмент наиболее подходит для глубокого анализа утечек памяти и профайлинга нативного потока на iOS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "React Native Performance Monitor",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Systrace",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Flipper Database Inspector",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Xcode Instruments (Time Profiler, Allocations)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_024_quiz_3",
+    "category": "react_native",
+    "question": "Какие из перечисленных факторов являются частыми причинами падения FPS в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тяжёлые синхронные операции в JS-потоке",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Применение `useNativeDriver: true` для анимаций",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Неоптимизированные списки (FlatList) с большим количеством элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Огромные деревья компонентов без мемоизации",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_024_quiz_4",
+    "category": "react_native",
+    "question": "Какая метрика отражает время до момента, когда пользователь может полноценно взаимодействовать с интерфейсом приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "JS FPS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "TTI (Time to Interactive)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "UI FPS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "TTFB (Time to First Byte)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_025_quiz_1",
+    "category": "react_native",
+    "question": "Какой из перечисленных методов в React Native требует обязательного вызова `remove` или `removeAllListeners` при размонтировании компонента для предотвращения утечек памяти?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "useRef.current",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "AppState.addEventListener",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "useEffect",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "useState",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_025_quiz_2",
+    "category": "react_native",
+    "question": "React 18 устранил предупреждение о вызове `setState` на размонтированном компоненте, но почему очистка асинхронных операций всё равно критически важна?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что это вызывает утечки памяти и нежелательные побочные эффекты при повторном монтировании",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Потому что React 18 отключает все асинхронные операции по умолчанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потому что это нарушает правила строгих режимов (Strict Mode) и блокирует рендеринг",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Потому что нативные модули не могут обрабатывать обновления состояния без очистки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_025_quiz_3",
+    "category": "react_native",
+    "question": "Какое утверждение корректно описывает типичную причину утечек памяти, связанную с `setInterval` или `setTimeout` в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Таймеры автоматически уничтожаются при размонтировании компонента, поэтому очистка не требуется",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Замыкания, захватывающие ссылки на большие объекты компонента, предотвращают сборку мусора, если таймер не остановлен через `clearInterval`/`clearTimeout`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Утечки возникают только при использовании `requestAnimationFrame`, а не при работе с таймерами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "React Native автоматически преобразует замыкания таймеров в слабые ссылки, исключая утечки памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_025_quiz_4",
+    "category": "react_native",
+    "question": "Какой инструмент из перечисленных рекомендуется использовать для анализа графа объектов и поиска утечек памяти на iOS в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Flipper Memory plugin",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Android Profiler Heap Dump",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Xcode Memory Debugger",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "React DevTools Profiler",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_025_quiz_5",
+    "category": "react_native",
+    "question": "Какой паттерн в React Native считается основным для предотвращения утечек памяти при работе с асинхронными задачами и подписками в функциональных компонентах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Инициализация всех ресурсов внутри `useLayoutEffect` без возврата функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возврат функции очистки (cleanup function) из `useEffect`, которая отменяет подписки и таймеры",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Использование `componentWillUnmount` в классах компонентов вместо хуков",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Размещение логики очистки в `useCallback` с пустым массивом зависимостей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_026_quiz_1",
+    "category": "react_native",
+    "question": "Почему в React Native возможно обновление приложения через механизм OTA (over-the-air) без прохождения рецензирования в App Store или Google Play?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что React Native компилирует весь код в нативные бинарники при каждом запуске",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Потому что приложение состоит из нативной оболочки и JS-бандла, и обновление только JS-части не считается изменением нативного кода",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Потому что магазины приложений автоматически одобряют все обновления JavaScript-кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Потому что OTA-обновления заменяют нативные модули на лету без ограничений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_026_quiz_2",
+    "category": "react_native",
+    "question": "В чём заключается ключевое архитектурное отличие CodePush от EAS Update в контексте доставки OTA-обновлений для React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CodePush работает только с нативным кодом, а EAS Update — только с JS-бандлом",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CodePush интегрируется с Expo SDK, а EAS Update требует отдельного сервера AppCenter",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CodePush — зрелое решение от Microsoft с сервером AppCenter, а EAS Update — современная альтернатива с глубокой интеграцией в Expo SDK и поддержкой веток (branches)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "EAS Update требует ручного управления сервером обновлений, а CodePush предоставляет managed-сервис",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_026_quiz_3",
+    "category": "react_native",
+    "question": "Какое из перечисленных ограничений характерно для OTA-обновлений в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность обновления JS-бандла без рекомпиляции нативного кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ограничение только исправлением критических ошибок безопасности",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Невозможность обновления нативного кода и добавления новых нативных модулей",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Требование обязательного реверс-инжиниринга нативных библиотек",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_026_quiz_4",
+    "category": "react_native",
+    "question": "Согласно политике Apple App Store, при каких условиях допускается использование OTA-обновлений в React Native приложениях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только при наличии разрешения от разработчиков нативных модулей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только для исправления багов, а не для изменения функционала или добавления новых фич",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Только при условии публикации обновления в App Store параллельно с OTA-патчем",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "OTA-обновления полностью запрещены Apple для всех фреймворков",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_026_quiz_5",
+    "category": "react_native",
+    "question": "Какие из перечисленных утверждений корректно описывают возможности и ограничения OTA-обновлений в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "OTA позволяет обновлять JS-бандл без рецензирования в магазинах приложений",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "OTA может применять изменения в нативных папках (android/ios) без пересборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "OTA не позволяет добавлять новые нативные модули",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "OTA требует обязательного обновления нативной оболочки для работы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_027_quiz_1",
+    "category": "react_native",
+    "question": "Как Metro обрабатывает файлы с суффиксами .ios.js и .android.js при сборке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Игнорирует их, так как Metro поддерживает только кроссплатформенные файлы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически выбирает файл в зависимости от целевой платформы во время резолвинга",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Объединяет оба файла в один бандл, создавая дублирование кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требует ручного указания в metro.config.js для каждого файла",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_027_quiz_2",
+    "category": "react_native",
+    "question": "В чем ключевое отличие Fast Refresh от классического Hot Module Replacement (HMR) в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Fast Refresh не требует перезагрузки приложения и сохраняет состояние компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Fast Refresh работает только с TypeScript, а HMR — только с JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Fast Refresh отключает кэширование зависимостей для ускорения сборки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Fast Refresh заменяет Hermes на JSC для быстрой компиляции",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_027_quiz_3",
+    "category": "react_native",
+    "question": "Какую специфическую оптимизацию поддерживает Metro для улучшения производительности на мобильных устройствах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компиляцию JavaScript в байткод для движка Hermes",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Нативную поддержку CSS-модулей и ESM-пакетов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическую генерацию нативных модулей на C++",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Встроенную поддержку GraphQL-запросов на этапе бандлинга",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_027_quiz_4",
+    "category": "react_native",
+    "question": "В каком файле и для каких целей настраиваются алиасы путей и кастомные расширения файлов в Metro?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "babel.config.js — для компиляции кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "tsconfig.json — только для TypeScript-компилятора",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "package.json — через поле metro",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "metro.config.js — для настройки resolver и transformer",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_028_quiz_1",
+    "category": "react_native",
+    "question": "Какая из перечисленных баз данных наиболее рекомендуется для реализации offline-first архитектуры в React Native благодаря реактивности и производительности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "AsyncStorage (из-за простоты API)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "WatermelonDB",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Realm (только для чтения)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Firebase Realtime Database (без локального кэша)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_028_quiz_2",
+    "category": "react_native",
+    "question": "Какие из перечисленных стратегий разрешения конфликтов данных подходят для offline-first приложения с сложной синхронизацией?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "last-write-wins для всех сущностей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Vector clocks",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "CRDT",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Блокировка записи на сервере до подключения клиента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_028_quiz_3",
+    "category": "react_native",
+    "question": "Какой подход к обновлению UI в offline-first приложении позволяет мгновенно отреагировать на действие пользователя, не дожидаясь ответа от сервера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Debounce-запросы к API",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Очередь pending-операций с блокировкой UI",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Синхронная загрузка данных из локальной БД",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оптимистичные обновления (Optimistic updates)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_028_quiz_4",
+    "category": "react_native",
+    "question": "Какой стандартный способ определения статуса сети рекомендуется использовать в React Native для реализации offline-first логики?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "navigator.onLine из браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "@react-native-community/netinfo",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Периодический ping к серверу каждые 5 секунд",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Проверка window.navigator.connection",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_029_quiz_1",
+    "category": "react_native",
+    "question": "С какой версии React Native новая архитектура считается стабильной и включена по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "0.70",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "0.72",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "0.76",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "0.78",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_029_quiz_2",
+    "category": "react_native",
+    "question": "Где и какой флаг необходимо установить для включения новой архитектуры в Android-сборке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "android/app/build.gradle → newArchEnabled=true",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "android/gradle.properties → newArchEnabled=true",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "android/local.properties → newArchEnabled=true",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "android/settings.gradle → newArchEnabled=true",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_029_quiz_3",
+    "category": "react_native",
+    "question": "Какой инструмент рекомендуется использовать для автоматической проверки совместимости сторонних пакетов с новой архитектурой React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "react-native-version-check",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "npx react-native-community/upgrade-support",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "metro-config-validator",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "npm audit react-native",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_029_quiz_4",
+    "category": "react_native",
+    "question": "Какие из перечисленных технологий используются для обновления собственных нативных модулей при переходе на новую архитектуру?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Turbo Modules",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "React Native Bridge",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Fabric Native Components",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "React Native Renderer",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_029_quiz_5",
+    "category": "react_native",
+    "question": "Что необходимо сделать с iOS-сборкой для активации новой архитектуры?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Установить флаг newArchEnabled=true в Info.plist",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Включить опцию New Architecture в Podfile",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Заменить React-Core на React-Fabric в package.json",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Добавить #define NEW_ARCH в AppDelegate.m",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_030_quiz_1",
+    "category": "react_native",
+    "question": "Какая библиотека предоставляет методы render, fireEvent и waitFor для тестирования компонентов React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "@testing-library/dom",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "@testing-library/react-native",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "react-test-renderer",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "detox",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_030_quiz_2",
+    "category": "react_native",
+    "question": "В чем ключевое отличие тестового раннера Detox от Maestro при E2E-тестировании React Native приложений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Detox требует нативной сборки и тестирует реальное поведение нативных элементов, а Maestro работает декларативно без сборки",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Detox использует YAML-декларации, а Maestro запускает реальный симулятор",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Detox работает только на iOS, а Maestro — только на Android",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Detox использует Jest, а Maestro — Mocha",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_030_quiz_3",
+    "category": "react_native",
+    "question": "Какая библиотека используется для создания snapshot-тестов в экосистеме React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "jest-snapshot",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "react-test-renderer",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "react-test-renderer",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "detox",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_030_quiz_4",
+    "category": "react_native",
+    "question": "Как React Native обрабатывает мокирование нативных модулей при запуске тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Требует ручной настройки в jest.config.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически предоставляет моки для всех нативных модулей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отключает все нативные вызовы и возвращает null",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требует установки пакета react-native-mock",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_030_quiz_5",
+    "category": "react_native",
+    "question": "Какие из перечисленных практик тестирования считаются наиболее эффективными для React Native приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Unit-тесты для бизнес-логики, не зависящей от RN",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Integration-тесты для компонентов с использованием RNTL",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "E2E-тесты для критических пользовательских сценариев",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Обязательное покрытие 100% UI-компонентов snapshot-тестами",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_031_quiz_1",
+    "category": "react_native",
+    "question": "Какова основная функция пропса getItemLayout в FlatList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Включает виртуализацию списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Заранее вычисляет размер и позицию элемента без его рендеринга",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Кэширует данные для повторного использования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Определяет порядок сортировки элементов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_031_quiz_2",
+    "category": "react_native",
+    "question": "Какое строгое требование предъявляется к элементам списка при использовании getItemLayout?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Все элементы должны быть React.memo компонентами",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Все элементы должны иметь одинаковую или заранее известную высоту",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Список должен использовать только функциональные компоненты",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Высота элементов должна вычисляться через useLayoutEffect",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_031_quiz_3",
+    "category": "react_native",
+    "question": "Как передача getItemLayout влияет на работу scrollToIndex в FlatList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Делает прокрутку мгновенной, избегая измерений макета",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Превращает её в микрозадачу в очереди событий",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключает анимацию прокрутки по умолчанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требует обязательной передачи callback-функции",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_031_quiz_4",
+    "category": "react_native",
+    "question": "При использовании getItemLayout с SectionList на что необходимо обратить особое внимание?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "На padding каждого элемента списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "На корректный учёт высот заголовков секций при расчёте offset",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "На обязательное использование keyExtractor для каждой секции",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На настройку contentContainerStyle для отступов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_032_quiz_1",
+    "category": "react_native",
+    "question": "В чём заключается ключевое архитектурное отличие FlashList от FlatList при прокрутке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "FlatList размонтирует элементы, выходящие из viewport, а FlashList переиспользует их",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "FlashList размонтирует элементы, а FlatList использует пул компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оба компонента используют одинаковый механизм mount/unmount",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "FlashList рендерит все элементы одновременно, а FlatList — построчно",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_032_quiz_2",
+    "category": "react_native",
+    "question": "Какой проп является обязательным для корректной работы FlashList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "getItemLayout",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "initialNumToRender",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "estimatedItemSize",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "windowSize",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_032_quiz_3",
+    "category": "react_native",
+    "question": "Почему FlashList обычно обеспечивает более плавную прокрутку по сравнению с FlatList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он отключает все анимации на уровне native-кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он использует рекурсивный алгоритм обхода дерева",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он уменьшает количество аллокаций и пауз сборщика мусу (GC) за счёт переиспользования компонентов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Он рендерит элементы в отдельном Web Worker",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_032_quiz_4",
+    "category": "react_native",
+    "question": "Какое ограничение FlashList следует учитывать при проектировании компонентов списка?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компоненты не должны хранить внутреннее состояние, зависящее от identity элемента",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Компоненты должны быть строго class-based",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Компоненты не могут использовать хуки React",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Компоненты должны всегда быть чистыми функциями без побочных эффектов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_032_quiz_5",
+    "category": "react_native",
+    "question": "Когда наиболее обоснована миграция с FlatList на FlashList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При использовании TypeScript в проекте",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При рендеринге элементов с сильно варьирующейся высотой",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "При падении FPS во время прокрутки или наличии списка из >200 однотипных элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "При необходимости поддержки pull-to-refresh",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_032_quiz_6",
+    "category": "react_native",
+    "question": "Какой низкоуровневый аналог FlashList упоминается в контексте альтернатив для React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "react-native-snap-carousel",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "react-native-gesture-handler",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "recyclerlistview",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "react-native-reanimated",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_034_quiz_1",
+    "category": "react_native",
+    "question": "В какой момент выполняется Notification Service Extension на iOS и каков её строгий лимит времени?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "После показа уведомления, лимит 60 секунд",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "До показа уведомления, лимит 30 секунд",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "При открытии приложения, лимит 10 секунд",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Во время работы приложения в фоне, лимит 5 минут",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_034_quiz_2",
+    "category": "react_native",
+    "question": "Какие из перечисленных задач можно выполнить внутри Notification Service Extension на iOS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Загрузить изображение или видео по URL из payload и прикрепить к уведомлению",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Расшифровать зашифрованный на уровне приложения payload",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Изменить текст, badge или звук уведомления перед показом",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Выполнить прямой синхронный доступ к UI-компонентам React Native",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_035_quiz_1",
+    "category": "react_native",
+    "question": "В чём заключается ключевое архитектурное ограничение AsyncStorage в React Native по сравнению с MMKV?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "AsyncStorage работает только в синхронном режиме",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "AsyncStorage поддерживает только строковые значения и требует ручного сериализации",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "AsyncStorage использует mmap-технологию для ускорения доступа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "AsyncStorage автоматически шифрует данные с помощью AES-256",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_035_quiz_2",
+    "category": "react_native",
+    "question": "Почему MMKV работает значительно быстрее AsyncStorage в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "MMKV использует мост (Bridge) для обхода ограничений JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "MMKV кэширует все данные в оперативной памяти iOS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "MMKV автоматически сжимает данные алгоритмом GZIP",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "MMKV работает через JSI и использует mmap-файлы напрямую в нативной памяти",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_035_quiz_3",
+    "category": "react_native",
+    "question": "Какое из утверждений верно относительно хранения токенов аутентификации в React Native?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "MMKV идеально подходит для токенов благодаря встроенному шифрованию",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "AsyncStorage автоматически шифрует чувствительные данные на Android",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для токенов следует использовать react-native-keychain или expo-secure-store",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "MMKV и AsyncStorage одинаково безопасны для sensitive данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_036_quiz_1",
+    "category": "react_native",
+    "question": "Что такое CNG (Continuous Native Generation) в контексте Expo?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ручная настройка Gradle и Podfile для каждого модуля",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Замена Expo SDK на стандартный React Native CLI",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическая генерация ios/ и android/ папок из app.config.js при сборке",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Компиляция нативного кода в облаке без доступа к исходникам",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_036_quiz_2",
+    "category": "react_native",
+    "question": "Какую функцию в экосистеме Expo выполняет EAS Update?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "OTA-обновления JS-кода без необходимости публикации в сторы",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Компиляция нативного кода для iOS и Android",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Публикация приложения в App Store и Google Play",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Управление доступом к устройствам через Expo Notifications",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_036_quiz_3",
+    "category": "react_native",
+    "question": "В чём ключевое отличие Managed workflow от Bare workflow в Expo?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Managed использует только Expo APIs и не требует кастомного нативного кода",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Bare workflow полностью исключает использование Expo SDK",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Managed workflow требует коммитить ios/ и android/ папки в git",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Bare workflow работает только на Android-устройствах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_036_quiz_4",
+    "category": "react_native",
+    "question": "Как Expo Modules API упрощает разработку нативных модулей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью заменяет необходимость в нативной разработке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически генерирует мостовой код через Codegen",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Позволяет писать нативный код исключительно на Swift",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требует ручной настройки Gradle и Podfile",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_036_quiz_5",
+    "category": "react_native",
+    "question": "Почему утверждение «Expo — это плохо» считается устаревшим стереотипом в 2025 году?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что Expo полностью отказался от поддержки нативных фреймворков",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Потому что Expo SDK теперь работает только в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потому что CNG и EAS позволяют использовать кастомный нативный код при необходимости",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Потому что все нативные модули теперь пишутся исключительно на TypeScript",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_037_quiz_1",
+    "category": "react_native",
+    "question": "Что произойдёт с refresh-токеном, если несколько параллельных запросов получат 401 без single-flight защиты?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Токен автоматически продлится для всех запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Первый запрос обновит токен, а последующие получат ошибку из-за одноразовости токена",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сервер проигнорирует все 401 ошибки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Приложения автоматически перезапустятся",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_037_quiz_2",
+    "category": "react_native",
+    "question": "Как работает механизм single-flight для обновления refresh-токена?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Каждый запрос инициирует отдельный refresh independently",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Токен обновляется только при первом 401, а остальные игнорируются",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Refresh происходит синхронно перед каждым запросом",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Если запрос на обновление уже запущен, новые запросы ждут его завершения",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_037_quiz_3",
+    "category": "react_native",
+    "question": "Зачем в реализации single-flight используется блок .finally() для обнуления refreshPromise?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы разрешить следующему запросу инициировать новый refresh после завершения текущего",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы предотвратить утечку памяти в React Native",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы гарантировать, что токен не будет использован повторно",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы отменить все ожидающие запросы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_037_quiz_4",
+    "category": "react_native",
+    "question": "Какая защита на стороне backend помогает избежать проблем с повторным использованием refresh-токена?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полное удаление refresh-токена после первого использования",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отключение HTTPS для ускорения обмена токенами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Окно ротации (старый токен остаётся валидным ещё N минут)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использование только access-токенов без refresh",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_037_quiz_5",
+    "category": "react_native",
+    "question": "В каком сценарии в React Native проблема множественных 401-запросов проявляется особенно остро?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При использовании TypeScript компиляции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При переходе приложения из background в foreground",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "При работе с Expo CNG",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При подключении к Wi-Fi сети",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_038_quiz_1",
+    "category": "react_native",
+    "question": "Какой тип runner обязателен для сборки iOS-части React Native приложения в CI/CD?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "linux-latest",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "macos-latest",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "windows-latest",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ubuntu-latest",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_038_quiz_2",
+    "category": "react_native",
+    "question": "Какой инструмент Fastlane используется для централизованного управления сертификатами и provisioning profiles через Git-репозиторий?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "deliver",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "pilot",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "match",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "sigh",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_038_quiz_3",
+    "category": "react_native",
+    "question": "Каким образом CI/CD пайплайн аутентифицируется для безопасной загрузки билда в Google Play Console?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "через основной пароль аккаунта Google",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "через Service Account JSON",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "через OAuth 2.0 токен в браузере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "через API Key в AndroidManifest.xml",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_038_quiz_4",
+    "category": "react_native",
+    "question": "Какой инструмент рекомендуется для OTA-обновлений React Native приложений с учетом закрытия CodePush в 2025 году?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Expo OTA",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Fastlane deliver",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CodePush",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "EAS Update",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_038_quiz_5",
+    "category": "react_native",
+    "question": "Какой формат Android-артефакта предпочтителен для публикации в Google Play Store в современных пайплайнах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "APK",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "AAB",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "IPA",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "WAR",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_039_quiz_1",
+    "category": "react_native",
+    "question": "Какой формат данных ожидает SectionList в пропсе data?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "[item1, item2, ...]",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "[{title: 'A', data: [...]}, {title: 'B', data: [...]}]",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "{sections: [...]}",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Map",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_039_quiz_2",
+    "category": "react_native",
+    "question": "Какой проп используется в SectionList для рендеринга заголовков секций?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "renderSectionHeader",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "renderHeader",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ListHeaderComponent",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SectionHeader",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_039_quiz_3",
+    "category": "react_native",
+    "question": "Почему настройка getItemLayout для SectionList сложнее, чем для FlatList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SectionList не поддерживает getItemLayout",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "getItemLayout работает только для FlatList",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "нужно учитывать высоты заголовков секций и их количество",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "это требует вычисления ширин колонок",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_039_quiz_4",
+    "category": "react_native",
+    "question": "В каком сценарии наиболее целесообразно использовать SectionList вместо FlatList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Бесконечная лента новостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Список контактов, отсортированных по алфавиту",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Простой список изображений для галереи",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Таблица с фиксированным количеством строк",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_040_quiz_1",
+    "category": "react_native",
+    "question": "Почему react-native-fast-image был признан устаревшим в 2024 году?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Из-за конфликта с последними версиями iOS и Android SDK",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Из-за проблем с безопасностью HTTPS-соединений",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Из-за отсутствия поддержки новой архитектуры React Native (JSI, Fabric)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Из-за перехода сообщества на нативные компоненты Image",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_040_quiz_2",
+    "category": "react_native",
+    "question": "Какие из перечисленных преимуществ есть у expo-image перед стандартным компонентом Image?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Встроенный кэш на диске и в памяти",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическая оптимизация размера файла на лету",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Поддержка placeholder в виде blurhash/thumbhash",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Поддержка анимированных GIF и WebP",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "rn_041_quiz_1",
+    "category": "react_native",
+    "question": "Для чего в первую очередь используется certificate pinning в мобильном приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для ускорения загрузки изображений и медиа-контента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для автоматической ротации TLS-сертификатов на сервере",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для кэширования ответов API на устройстве",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для защиты от MITM-атак через перехватчики трафика (Charles Proxy, mitmproxy)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_041_quiz_2",
+    "category": "react_native",
+    "question": "Какой тип certificate pinning предпочтительнее использовать и почему?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Public Key / SPKI, так как не зависит от ротации сертификатов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Certificate pinning, так как он проще в настройке",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Certificate pinning, так как он поддерживает больше браузеров",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Public Key / SPKI, так как позволяет обходить корпоративные прокси",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_041_quiz_3",
+    "category": "react_native",
+    "question": "Как правильно организовать резервное копирование (backup pins) при реализации certificate pinning?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хранить только один запасной пин в коде приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Всегда иметь 2-3 запасных пина на случай ротации ключей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Загружать пины из публичного реестра сертификатов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать OTA-обновление пингов при каждой смене ключа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_042_quiz_1",
+    "category": "react_native",
+    "question": "Какой инструмент рекомендуется использовать для отладки компонентов, состояния и профилирования в React Native 0.74+ вместо Flipper?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Flipper (установленный вручную)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "React DevTools standalone (`npx react-devtools`)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Chrome DevTools (стандартный)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "React Native Debugger (старый standalone клиент)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_042_quiz_2",
+    "category": "react_native",
+    "question": "Для перехвата и анализа сетевого трафика с помощью Proxyman или Charles Proxy на устройстве необходимо выполнить какое действие?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Включить SSL pinning для безопасности",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать только HTTP вместо HTTPS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключить certificate pinning на девайсе",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Установить root-доступ на iOS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_042_quiz_3",
+    "category": "react_native",
+    "question": "Как получить доступ к отладчику JavaScript-кода в движке Hermes в React Native 0.74+?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через Safari Web Inspector",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через встроенный отладчик Expo Go",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Используя Flipper с плагином Hermes Debugger",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через Chrome DevTools по адресу `about:inspect`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_042_quiz_4",
+    "category": "react_native",
+    "question": "Какие инструменты используются для профилирования нативной производительности (CPU, память, сеть) в React Native 0.74+?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Android Studio Profiler и Xcode Instruments",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "React DevTools и Proxyman",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Chrome DevTools и Safari Web Inspector",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Expo Atlas и react-native-bundle-visualizer",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "rn_042_quiz_5",
+    "category": "react_native",
+    "question": "Какой инструмент из перечисленных предназначен для анализа размера бандла в React Native проектах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Proxyman",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Expo Atlas или react-native-bundle-visualizer",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Android Studio Profiler",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Hermes Inspector",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

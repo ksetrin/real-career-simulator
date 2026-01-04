@@ -1,0 +1,1374 @@
+[
+  {
+    "id": "vue_002_quiz_1",
+    "category": "vue",
+    "question": "Что произойдет с реактивностью, если выполнить деструктуризацию объекта, созданного через reactive()?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Реактивность сохранится автоматически благодаря Proxy",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Реактивность будет потеряна",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Объект автоматически преобразуется в ref",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Возникнет ошибка выполнения на этапе компиляции",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_001_quiz_1",
+    "category": "vue",
+    "question": "Какой хук Composition API заменяет комбинацию beforeCreate и created из Options API?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "setup()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "onBeforeMount()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "onMounted()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "created()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_001_quiz_2",
+    "category": "vue",
+    "question": "Какие из перечисленных преимуществ предоставляет Composition API по сравнению с Options API?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматический CSS-scoping",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Лучшая поддержка TypeScript",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Переиспользование логики через composables",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Лучший code splitting по фичам",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "vue_002_quiz_2",
+    "category": "vue",
+    "question": "Для чего в Vue 3.2+ предназначен метод toValue()?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для преобразования ref обратно в reactive",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для создания глубокой копии реактивного объекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для отключения отслеживания изменений в объекте",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для единообразной работы с ref и обычными значениями, автоматически извлекая .value",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_002_quiz_3",
+    "category": "vue",
+    "question": "Какое правило выбора между ref() и reactive() является верным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ref() только для объектов, reactive() только для примитивов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ref() для примитивов и случаев переприсваивания, reactive() для сложных объектов без переприсваивания",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "reactive() всегда предпочтительнее из-за Proxy",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выбор зависит исключительно от версии Vue",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_003_quiz_1",
+    "category": "vue",
+    "question": "Для какой задачи в Vue 3 наиболее целесообразно использовать computed?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для выполнения побочных эффектов при изменении реактивных данных (API-запросы, логирование)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для вычисления производного состояния, которое кэшируется и пересчитывается только при изменении зависимостей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для немедленного запуска логики при монтировании компонента без явного указания зависимостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для замены mutations в Vuex при работе с глобальным состоянием",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_003_quiz_2",
+    "category": "vue",
+    "question": "В чем ключевое отличие watch от watchEffect по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "watch запускается немедленно, а watchEffect — лениво после первого рендера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "watchEffect автоматически отслеживает все реактивные зависимости внутри колбэка, а watch требует явного указания источника",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "watch по умолчанию ленив и предоставляет доступ к старым и новым значениям, а watchEffect запускается немедленно и не дает доступа к предыдущим значениям",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "watchEffect поддерживает только синхронные функции, тогда как watch работает только с асинхронными",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_003_quiz_3",
+    "category": "vue",
+    "question": "Какое утверждение о watchEffect является верным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он автоматически отслеживает реактивные зависимости внутри функции и запускается немедленно",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Он требует явного указания массива зависимостей в первом аргументе",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он предоставляет колбэку аргументы newValue и oldValue",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он рекомендуется использовать для вычисления производных состояний с высокой производительностью",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_003_quiz_4",
+    "category": "vue",
+    "question": "Какой порядок приоритета использования реактивных хуков Vue 3 рекомендуется для сохранения семантической чистоты кода?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "watch > watchEffect > computed",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "watchEffect > watch > computed",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "watch > computed > watchEffect",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "computed > watchEffect > watch",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_003_quiz_5",
+    "category": "vue",
+    "question": "Как работает кэширование в computed свойстве Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Пересчитывается при каждом рендере компонента для актуальности данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Пересчитывается только тогда, когда одна из его реактивных зависимостей изменилась",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Кэшируется на основе this контекста и не зависит от реактивных зависимостей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Кэшируется на уровне браузера и не сбрасывается при обновлении store",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_004_quiz_1",
+    "category": "vue",
+    "question": "Какое ключевое архитектурное отличие Pinia от Vuex 3/4?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Pinia требует обязательного использования mutations для всех изменений состояния",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Pinia использует только классы для определения store-ов, опциональное API недоступно",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В Pinia отсутствуют mutations, а actions могут быть как синхронными, так и асинхронными",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Pinia полностью отказался от поддержки TypeScript в пользу JavaScript",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_004_quiz_2",
+    "category": "vue",
+    "question": "Почему Pinia считается более удобным для TypeScript по сравнению с Vuex?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Pinia требует явного указания всех типов при объявлении store",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Pinia автоматически выводит типы из defineStore, минимизируя необходимость ручного аннотирования",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Pinia использует any для всех полей состояния для максимальной гибкости",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Pinia не поддерживает TypeScript, его используют только для JavaScript проектов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_004_quiz_3",
+    "category": "vue",
+    "question": "Как правильно получить доступ к store в компоненте Vue 3 с использованием Pinia?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через хелпер mapState из Vuex, так как Pinia совместим с ним по умолчанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через this.$store в опционном API, как в Vue 2",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через import { createStore } from 'vuex' и инициализацию в main.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вызовом useStore() и прямым обращением к свойствам, например store.count++",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_004_quiz_4",
+    "category": "vue",
+    "question": "Каков текущий статус Vuex 5 и Pinia в экосистеме Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Vuex 5 вышел как прямая замена Vuex 4, а Pinia считается экспериментальным пакетом",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Pinia официально признан стейт-менеджером для Vue 3, а Vuex 5 так и не был выпущен",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Pinia заменен на Vuex 5 в Vue 3.5, но сохраняет обратную совместимость",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Vuex и Pinia поддерживаются параллельно как официальные решения с одинаковым статусом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_004_quiz_5",
+    "category": "vue",
+    "question": "Как организованы store-ы в Pinia по сравнению с Vuex?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Pinia позволяет создавать несколько независимых store-ов, сгруппированных по фичам",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Pinia требует создания единого глобального store для всего приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Pinia полностью исключает возможность использования DevTools для отладки состояния",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Pinia использует только классы для определения store-ов, опциональное API недоступно",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_005_quiz_1",
+    "category": "vue",
+    "question": "Что представляет собой `useFetch` в Nuxt 3 по отношению к `useAsyncData`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Shorthand (сокращение) для `useAsyncData` + `$fetch` с автоматическим dedupe запросов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полностью независимый composables, не использующий `useAsyncData`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Аналог `useAsyncData`, но работающий только на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Заменитель `useAsyncData`, отключающий кэширование запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_005_quiz_2",
+    "category": "vue",
+    "question": "Как устроен процесс SSR в Nuxt 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Клиент запрашивает JSON, Vue на клиенте собирает DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сервер отдает только скрипты, а HTML генерируется через `document.createElement`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Компоненты рендерятся на сервере (Nitro), HTML отправляется клиенту, затем происходит hydration",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "SSR отключен по умолчанию, требуется ручная настройка Nitro",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_005_quiz_3",
+    "category": "vue",
+    "question": "Какое ключевое преимущество `useAsyncData` перед `useFetch`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическое dedupe запросов без дополнительной настройки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возможность задать `key` для кэширования, а также `transform` и `pick` для обработки данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Поддержка только серверного рендеринга, без работы на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическая генерация server routes в директории `server/api/`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_006_quiz_1",
+    "category": "vue",
+    "question": "Какой хук Composition API соответствует опции `created` в Options API?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`onMounted`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`onBeforeMount`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`onActivated`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`setup`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_006_quiz_2",
+    "category": "vue",
+    "question": "В каком случае наиболее целесообразно использовать хук `onMounted`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "До того, как DOM-элементы компонента будут смонтированы в документ",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда DOM уже доступен и нужно выполнить запросы данных или инициализировать сторонние библиотеки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для выполнения cleanup-логики перед удалением компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только для обновления состояния при каждом рендере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_006_quiz_3",
+    "category": "vue",
+    "question": "Какие хуки вызываются при использовании компонента внутри `<KeepAlive>`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`onActivated` и `onDeactivated`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`onMounted` и `onUnmounted`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`onBeforeUpdate` и `onUpdated`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`onServerPrefetch` и `onServerPrefetch`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_006_quiz_4",
+    "category": "vue",
+    "question": "Какие хуки жизненного цикла Vue 3 вызываются ТОЛЬКО на сервере при SSR?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`onMounted` и `onUnmounted`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`onBeforeMount` и `onBeforeUnmount`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`setup` и `onServerPrefetch`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`onActivated` и `onDeactivated`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_007_quiz_1",
+    "category": "vue",
+    "question": "Какое направление передачи данных характерно для scoped slots в Vue?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "От родителя к дочернему компоненту",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "От дочернего компонента к родителю",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Двусторонний обмен через props",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через глобальное состояние Vuex/Pinia",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_007_quiz_2",
+    "category": "vue",
+    "question": "В чём ключевое отличие рендеринга слотов в Vue от React children?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В Vue слоты рендерятся лениво, контролируя момент вставки дочерним компонентом",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "React рендерит children лениво, а Vue — синхронно при монтировании",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В Vue слоты всегда компилируются в микрозадачи",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Различий нет, оба фреймворка используют одинаковый подход",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_007_quiz_3",
+    "category": "vue",
+    "question": "Какой механизм в Vue рекомендуется использовать вместо передачи пропсов через всё дерево компонентов (prop drilling)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Vuex/Pinia",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "EventBus / $emit",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Provide / Inject",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Custom events",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_008_quiz_1",
+    "category": "vue",
+    "question": "Какие prop и event используются по умолчанию для реализации `v-model` в Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`:value` и `@input`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`:modelValue` и `@update:modelValue`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`:model` и `@change:model`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`:value` и `@update:value`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_008_quiz_2",
+    "category": "vue",
+    "question": "Как правильно реализовать несколько независимых `v-model` для одного компонента в Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать массив `v-model:prop1, prop2`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Объявить несколько `defineProps` и `emit`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать синтаксис `v-model:propName='value'`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Применить модификатор `.multiple`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_008_quiz_3",
+    "category": "vue",
+    "question": "Что делает макрос `defineModel()` (Vue 3.4+)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматически создаёт prop и emit для v-model",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Заменяет необходимость в `defineProps` и `defineEmits` полностью",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Включает автоматическую валидацию типов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Синхронизирует состояние только с Vuex/Pinia",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_008_quiz_4",
+    "category": "vue",
+    "question": "Как в Vue 3 получить доступ к модификаторам `v-model` (например, `.lazy`) внутри компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через `this.$modifiers`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через объект `modelValueModifiers` в props",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Через глобальный конфиг Vue.config.modifiers",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через `defineModifiers()`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_009_quiz_1",
+    "category": "vue",
+    "question": "Для чего в первую очередь используется компонент <Teleport> в Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для ускорения рендеринга компонентов на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для отключения реактивности в дочерних компонентах",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для рендеринга содержимого в другой DOM-узел, минуя иерархию родителя",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для автоматической кэширования результатов SSR",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_009_quiz_2",
+    "category": "vue",
+    "question": "Если использовать <Teleport to=\"#modal\">, что произойдет с доступом к provide из родительского дерева и реактивностью?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Реактивность теряется, компонент становится статичным",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Реактивность сохраняется, а provide/inject продолжают работать как в исходной иерархии",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Требуется явный вызов ref() для восстановления реактивности",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "provide/inject перестают работать, так как компонент физически перемещается",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_009_quiz_3",
+    "category": "vue",
+    "question": "Какое ограничение накладывается на использование <Teleport to=\"body\"> при серверном рендеринге (SSR)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SSR не поддерживает Teleport вообще, это ошибка компиляции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Teleport автоматически отключается на сервере, рендеря контент в <head>",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Требует подключения отдельного пакета @vue/ssr-teleport",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На сервере нет DOM-элемента body, что может вызвать рассинхронизацию гидратации",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_009_quiz_4",
+    "category": "vue",
+    "question": "Что делает атрибут :disabled=\"true\" у компонента <Teleport>?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Заставляет Teleport рендерить содержимое в исходном месте, игнорируя атрибут to",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полностью удаляет рендеренный контент из DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Блокирует все события внутри перемещенного контента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключает реактивность для всех дочерних компонентов внутри Teleport",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_010_quiz_1",
+    "category": "vue",
+    "question": "Как правильно задать значения по умолчанию для пропсов, объявленных через defineProps в <script setup>?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать синтаксис props: { count: { default: 0 } }",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавить свойство default прямо в интерфейс TypeScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать функцию withDefaults(defineProps<...>(), { count: 0 })",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использовать директиву v-bind с условием v-if",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_010_quiz_2",
+    "category": "vue",
+    "question": "Каково поведение по умолчанию для доступа к методам и свойствам компонента на <script setup> из родителя через ref?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Все свойства и методы автоматически доступны родителю",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Доступны только пропсы, но не методы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Требуется добавить атрибут public к каждому свойству",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Компонент полностью изолирован, и родитель не имеет доступа ни к чему без явного вызова defineExpose",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_010_quiz_3",
+    "category": "vue",
+    "question": "Что представляет собой defineModel (Vue 3.4+)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Альтернатива provide/inject для глобального состояния",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Компонент для создания модальных окон",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Макрос, заменяющий ручное объявление пары props + emits для двунаправленного связывания",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Утилита для валидации данных на сервере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_010_quiz_4",
+    "category": "vue",
+    "question": "Каким образом defineProps, defineEmits и defineExpose обрабатываются Vue при сборке проекта?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они преобразуются компилятором SFC в код на этапе сборки, не требуя импорта",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Они импортируются из vue и работают как обычные функции во время выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они работают только в браузере и отключаются при SSR",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они требуют подключения отдельного пакета @vue/macros",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_011_quiz_1",
+    "category": "vue",
+    "question": "В каком порядке выполняются навигационные гварды при переходе между маршрутами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "beforeEnter → beforeEach → beforeRouteEnter → afterEach",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "beforeRouteEnter → beforeEach → beforeEnter → afterEach",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "beforeEach → beforeEnter → beforeRouteEnter → afterEach",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "beforeEach → beforeRouteEnter → beforeEnter → afterEach",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_011_quiz_2",
+    "category": "vue",
+    "question": "Какой результат будет при вызове next(false) внутри beforeEach гварда?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Переход будет отменён, текущий URL останется прежним",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Переход будет отменён, браузер перезагрузит страницу",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Переход будет перенаправлен на корневой маршрут",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Переход будет отложен до разрешения всех асинхронных задач",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_011_quiz_3",
+    "category": "vue",
+    "question": "Для чего в Vue Router обычно используются поля объекта route.meta?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для определения пути к компоненту при ленивой загрузке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для передачи дополнительных метаданных, доступных в гвардах и шаблонах",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для настройки заголовков HTTP-ответа сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для автоматической генерации SEO-тегов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_012_quiz_1",
+    "category": "vue",
+    "question": "Как работает директива v-memo в Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью отключает реактивность для указанного блока шаблона",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Загружает компонент асинхронно при первом скролле до него",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Кэширует результат вычислений computed на уровне компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Перерендеривает блок только при изменении элементов массива зависимостей",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_012_quiz_2",
+    "category": "vue",
+    "question": "В чём ключевое отличие shallowRef от обычного ref в Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "shallowRef отслеживает только присваивание .value, игнорируя глубокие изменения вложенных объектов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "shallowRef не отслеживает изменения свойства .value, а ref отслеживает",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "shallowRef автоматически преобразует данные в reactive, а ref — в shallowReactive",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "shallowRef работает только с массивами, а ref — только с объектами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_012_quiz_3",
+    "category": "vue",
+    "question": "Почему для тяжёлых вычислений, зависящих от реактивных данных, предпочтительнее использовать computed, а не watchEffect?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "computed автоматически очищает память после первого вычисления",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "watchEffect не может отслеживать реактивные зависимости, а computed — может",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "computed кэширует результат и пересчитывается только при изменении зависимостей",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "computed выполняется асинхронно, что снижает нагрузку на основной поток",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_013_quiz_1",
+    "category": "vue",
+    "question": "Что такое Composable во Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Глобальный плагин для управления состоянием приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Функция, инкапсулирующая логику с состоянием через Composition API",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Синтаксический сахар для написания mixins",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Встроенный хук для обработки событий DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_013_quiz_2",
+    "category": "vue",
+    "question": "Какое соглашение по именованию используется для Composable во Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Имя должно начинаться с `composable`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Имя должно заканчиваться на `Composable`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Имя должно начинаться с `use`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Имя должно содержать `Vue`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_013_quiz_3",
+    "category": "vue",
+    "question": "Какое ключевое отличие Composable от Vuex или Mixins в плане управления состоянием?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Composable требует глобального store для работы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Состояние Composable автоматически синхронизируется между компонентами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Composable не может работать с реактивными данными",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Каждый вызов Composable создаёт изолированное состояние",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_013_quiz_4",
+    "category": "vue",
+    "question": "В чём главное преимущество Composable перед React Hooks при работе с асинхронным кодом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В Vue Composable нельзя использовать async/await",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Composable требует обязательной обёртки в Suspense",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Асинхронные Composable работают только на сервере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Внутри Composable можно напрямую использовать await",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_013_quiz_5",
+    "category": "vue",
+    "question": "Как правильно тестировать Composable во Vue 3?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отдельно от компонента с помощью @vue/test-utils",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Только в связке с полным рендерингом компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Composable нельзя тестировать автоматически",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только через Cypress для интеграционных тестов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "vue_013_quiz_6",
+    "category": "vue",
+    "question": "Почему Composable считаются более предпочтительными, чем Mixins?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Устраняют конфликты имён при объединении логики",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Обеспечивают явный источник данных и методов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Полностью заменяют необходимость в TypeScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически оптимизируют рендеринг компонентов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  }
+]

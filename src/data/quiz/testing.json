@@ -1,0 +1,3418 @@
+[
+  {
+    "id": "test_001_quiz_1",
+    "category": "testing",
+    "question": "Какие характеристики типичны для E2E-тестов в классической пирамиде тестирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Много, быстрые, дешевые и полностью изолированные",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Мало, дорогие, медленные, запускаются в реальном браузере",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Среднее количество, проверяют взаимодействие модулей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Фокусируются на чистых функциях с моками",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_001_quiz_2",
+    "category": "testing",
+    "question": "Согласно модели «Трофей» (Trophy) Кента Доддса, на каких тестах следует сделать основной акцент в современной разработке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "На E2E-тестах для максимального покрытия пользовательского пути",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "На Unit-тестах для изоляции бизнес-логики",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "На Integration-тестах, так как Unit могут проходить при сломанной интеграции",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "На Snapshot-тестах для проверки рендера компонентов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_001_quiz_3",
+    "category": "testing",
+    "question": "Какой подход к тестированию рекомендуется для критических пользовательских сценариев (critical paths) в React-приложениях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Unit-тесты для хуков с моками",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Integration-тесты с React Testing Library",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Тесты только с замаскированным API (MSW)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "E2E-тесты в реальном браузере",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_001_quiz_4",
+    "category": "testing",
+    "question": "В чем ключевое отличие Unit-тестов от Integration-тестов в контексте React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Unit-тесты используют реальный DOM, а Integration — моки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Unit-тесты проверяют чистые функции и хуки изолированно с моками",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Integration-тесты всегда быстрее и дешевле Unit-тестов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Integration-тесты не требуют настройки окружения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_002_quiz_1",
+    "category": "testing",
+    "question": "В чем разница между `toBe` и `toEqual` в Jest?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`toBe` использует глубокое сравнение, а `toEqual` — строгое равенство",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`toBe` проверяет существование свойства, а `toEqual` — его тип",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`toBe` использует строгое равенство (===), а `toEqual` — глубокое сравнение объектов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Разницы нет, это синонимы для всех типов данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_002_quiz_2",
+    "category": "testing",
+    "question": "Когда выполняется код, указанный в `beforeEach`, по сравнению с `beforeAll`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Один раз перед запуском всей группы тестов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Перед каждым отдельным тестом в группе",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "После завершения каждого теста в группе",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только при возникновении ошибки в тесте",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_002_quiz_3",
+    "category": "testing",
+    "question": "Какой параметр в `jest.config.ts` необходимо настроить для корректной работы тестов React-компонентов, использующих DOM?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`testEnvironment: \"node\"`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`testEnvironment: \"jsdom\"`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`moduleNameMapper: \"react\"`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`setupFiles: [\"jest-dom\"]`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_002_quiz_4",
+    "category": "testing",
+    "question": "Какие характеристики делают тест в Jest хорошим и надежным?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Быстрый, детерминированный, изолированный и читаемый",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Медленный, но покрывает максимальное количество строк кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Зависит от внешних API и реального времени выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требует ручной настройки окружения перед каждым запуском",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_002_quiz_5",
+    "category": "testing",
+    "question": "Какие из перечисленных методов `expect` используются для проверки факта вызова функции и выбрасывания ошибки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`toHaveBeenCalled`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`toThrow`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`toBeCalled`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`assertThrows`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "test_003_quiz_1",
+    "category": "testing",
+    "question": "Какой метод запроса элементов в React Testing Library считается предпочтительным по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "getByTestId — позволяет точно указать элемент через data-testid",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "getByRole — использует семантику HTML и имитирует доступность для пользователя",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "getByClassName — обращается к стилям компонента напрямую",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "container.querySelector — стандартный DOM API без учета ролей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_003_quiz_2",
+    "category": "testing",
+    "question": "Почему в RTL рекомендуется использовать userEvent вместо fireEvent?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "userEvent работает быстрее, так как пропускает этап обработки событий браузером",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "fireEvent устарел и полностью удален из современных версий Jest",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "userEvent требует обязательной установки дополнительных пакетов для работы с TypeScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "userEvent симулирует реальное взаимодействие пользователя с DOM, включая фокус и клавиатуру",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_003_quiz_3",
+    "category": "testing",
+    "question": "Согласно философии RTL, если тест перестает проходить после рефакторинга компонента, но его поведение для пользователя не изменилось, что это означает?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тест проверяет детали реализации, а не публичный интерфейс, и его нужно переписать",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "В компоненте появилась новая логическая ошибка, которую нужно исправить",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Необходимо обновить версию Jest до последней стабильной",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Компонент потерял связь с базой данных, и нужно добавить моки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_004_quiz_1",
+    "category": "testing",
+    "question": "Какое поведение по умолчанию у jest.spyOn(obj, 'method') при вызове этого метода в тесте?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Метод игнорируется и всегда возвращает undefined",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Метод заменяется на jest.fn() и требует явного указания mockReturnValue",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оригинальная реализация сохраняется и вызывается автоматически",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Вызывается ошибка TypeError, так как метод нужно явно разрешить",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_004_quiz_2",
+    "category": "testing",
+    "question": "Как jest.mock() обрабатывает порядок выполнения относительно импортов модулей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выполняется строго после всех import инструкций в файле",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически поднимается (hoisting) в начало файла перед выполнением кода",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Запускается только в момент первого вызова мокируемой функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требует явного указания позиции через массив параметров",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_004_quiz_3",
+    "category": "testing",
+    "question": "Какой метод Jest корректно восстанавливает оригинальную реализацию методов, на которые был применён jest.spyOn?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "jest.restoreAllMocks()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "jest.clearAllMocks()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "jest.resetAllMocks()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "jest.cleanMocks()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_005_quiz_1",
+    "category": "testing",
+    "question": "Как работает функция `waitFor` в React Testing Library?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выполняет коллбек один раз и ждёт завершения промиса",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Периодически (polling) выполняет коллбек до тех пор, пока assertion не перестанет выбрасывать ошибку",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Ждёт ровно заданное время, затем проверяет DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически отменяет предыдущие рендеры компонента",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_005_quiz_2",
+    "category": "testing",
+    "question": "В чём ключевое отличие `findByText` от `getByText` в React Testing Library?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`findByText` работает только с асинхронными компонентами, `getByText` — только с синхронными",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`findByText` не выбрасывает ошибку, если элемент не найден, а `getByText` выбрасывает",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`findByText` возвращает Promise, `getByText` возвращает элемент синхронно",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`findByText` требует явного ожидания через `act()`, `getByText` — нет",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_005_quiz_3",
+    "category": "testing",
+    "question": "При запуске теста в RTL появляется предупреждение \"Warning: An update to Component inside a test was not wrapped in act(...)\". Что это означает?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Компонент использует несовместимую версию React",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Асинхронное обновление состояния произошло вне контекста `act()`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Тест превысил лимит памяти при рендере",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использован устаревший синтаксис `fireEvent` вместо `userEvent`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_005_quiz_4",
+    "category": "testing",
+    "question": "Как изменить время ожидания по умолчанию для функции `waitFor` в конкретном тесте?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Установить глобальную переменную `process.env.WAIT_FOR_TIMEOUT`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Обернуть `waitFor` в `jest.setTimeout(5000)`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать `waitFor({ delay: 5000 })`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Передать опцию `{ timeout: 5000 }` вторым аргументом в `waitFor`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_005_quiz_5",
+    "category": "testing",
+    "question": "Какие методы React Testing Library автоматически оборачивают обновления состояния в `act()`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`render()`, `fireEvent`, `userEvent`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Только `render()`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только `fireEvent`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только `waitFor()`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_006_quiz_1",
+    "category": "testing",
+    "question": "На каком уровне MSW перехватывает сетевые запросы в тестах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "На уровне Service Worker или Node.js request interceptor",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "На уровне JavaScript-объекта `window.fetch`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "На уровне DNS-разрешения домена",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На уровне компиляции TypeScript",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_006_quiz_2",
+    "category": "testing",
+    "question": "Почему использование MSW предпочтительнее `jest.mock` для мокинга API-запросов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "MSW позволяет писать код на TypeScript, а `jest.mock` — только на JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`jest.mock` работает только в браузере, а MSW — только в Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "MSW автоматически генерирует типы для всех API-ответов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "MSW перехватывает реальный `fetch` и не привязан к конкретной библиотеке запросов",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_006_quiz_3",
+    "category": "testing",
+    "question": "Какой API используется для определения обработчиков запросов в MSW версии 2?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`mockServer.on('request', (req) => req.respondWith(json(data)))`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`server.use(http.get('/api', () => HttpResponse.json(data)))`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`handlers.add(get('/api', () => Response.json(data)))`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`http.intercept('/api', () => ({ status: 200, body: data }))`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_006_quiz_4",
+    "category": "testing",
+    "question": "Как правильно активировать MSW-сервер перед запуском тестов в Jest?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать `beforeAll(() => server.listen())`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Вызвать `server.start()` внутри каждого теста",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Добавить `msw: true` в конфиг `jest.config.js`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Импортировать `msw` в `setupTests.js` без вызова методов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_006_quiz_5",
+    "category": "testing",
+    "question": "Какое преимущество даёт использование одних и тех же handlers MSW для разработки и тестирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускоряет сборку бандла в production",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматически валидирует схему ответа по OpenAPI",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Позволяет тестировать реальный API-слой без мокинга вызовов внутри компонентов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отключает кэш браузера во время тестов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_007_quiz_1",
+    "category": "testing",
+    "question": "Зачем в тестах кастомных React-хуков используется функция `act()`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для асинхронного ожидания завершения рендера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для обёртки действий, вызывающих обновления состояния или побочные эффекты",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для изоляции тестов от глобального окружения Jest",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для автоматического обновления snapshot-файлов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_007_quiz_2",
+    "category": "testing",
+    "question": "Как правильно протестировать кастомный хук, который зависит от React Context?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызвать хук напрямую без обёрток, Jest сам подставит контекст",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Заменить Context на глобальные переменные для упрощения теста",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Тестировать хук только через DOM-компоненты, `renderHook` не подходит",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать опцию `wrapper` в `renderHook` для оборачивания в Provider",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_007_quiz_3",
+    "category": "testing",
+    "question": "Какой подход рекомендуется для тестирования кастомного хука, выполняющего асинхронный запрос данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать `act()` без ожидания, так как React автоматически обрабатывает асинхронность",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отключать асинхронность через `jest.useFakeTimers()` для синхронных тестов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Применять `waitFor` для проверки асинхронного состояния после выполнения запроса",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использовать `renderHook` только для синхронных хуков, для асинхронных нужен `mount`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_007_quiz_4",
+    "category": "testing",
+    "question": "В каком случае рекомендуется тестировать кастомный хук напрямую через `renderHook`, а не через рендеринг компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда необходимо проверить рендеринг DOM-узлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда хук тесно связан с UI-элементами и событиями пользователя",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда логика хука сложная, независимая и переиспользуемая",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Когда хук использует только синхронные состояния",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_007_quiz_5",
+    "category": "testing",
+    "question": "Какой основной принцип тестирования кастомных хуков предлагает библиотека `@testing-library/react`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тестировать внутренние детали реализации хука и его зависимости",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Тестировать поведение и результаты работы хука, а не его внутреннюю логику",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Всегда заменять `renderHook` на `render` для проверки интеграции",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать snapshot-тестирование для проверки всех возвращаемых значений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_008_quiz_1",
+    "category": "testing",
+    "question": "Что представляет собой snapshot-тестирование в Jest?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тест, который проверяет типизацию всех props компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Тест, сохраняющий сериализованный вывод компонента в файл и сравнивающий его при следующем запуске",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Тест, эмулирующий действия пользователя на DOM-узлах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Тест, проверяющий производительность рендеринга через React Profiler",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_008_quiz_2",
+    "category": "testing",
+    "question": "Как правильно обновить snapshot-файлы после намеренного изменения UI компонента?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Удалить файл `.snap` и запустить тесты заново",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Изменить код компонента обратно к предыдущей версии",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Добавить флаг `--no-snapshots` в конфигурацию Jest",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Выполнить команду `jest --updateSnapshot`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_008_quiz_3",
+    "category": "testing",
+    "question": "Какое из перечисленных преимуществ характерно для snapshot-тестирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Быстрая защита от регрессий в UI и лёгкость добавления новых тестов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полное покрытие бизнес-логики и пользовательских сценариев",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое исправление багов в компонентах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Гарантия отсутствия ошибок в асинхронных запросах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_008_quiz_4",
+    "category": "testing",
+    "question": "Какой из перечисленных недостатков часто встречается при использовании snapshot-тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность тестирования синхронных компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Слишком медленное выполнение тестового сьюта",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Слепое обновление снапшотов через `--updateSnapshot` без анализа изменений",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Полная несовместимость с React Testing Library",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_008_quiz_5",
+    "category": "testing",
+    "question": "Для каких компонентов рекомендуется использовать snapshot-тестирование, согласно лучшим практикам?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для сложных интерактивных компонентов с множеством состояний",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для маленьких чистых компонентов (иконки, типографика, справочники)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для компонентов, тесно связанных с событиями пользователя",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для всех компонентов проекта для максимальной автоматизации",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_009_quiz_1",
+    "category": "testing",
+    "question": "Какой правильный порядок действий в цикле TDD (Test-Driven Development)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Написать код → Написать тест → Проверить прохождение",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Написать падающий тест → Написать минимальный код → Провести рефакторинг",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Спроектировать архитектуру → Написать тесты → Реализовать логику",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Провести код-ревью → Написать тесты → Задеплоить",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_009_quiz_2",
+    "category": "testing",
+    "question": "Для каких задач на фронтенде применение TDD наиболее эффективно и обосновано?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для верстки сложных UI-компонентов с анимациями",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для прототипирования и exploratory-разработки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для чистой бизнес-логики, валидации и утилит",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для интеграции с внешними UI-библиотеками",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_009_quiz_3",
+    "category": "testing",
+    "question": "Какое утверждение наиболее точно отражает практику применения TDD в крупных компаниях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "TDD полезен для критических путей (оплата, авторизация), но не всегда оправдан для UI",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "TDD следует применять строго ко всему коду для достижения 100% покрытия",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "TDD заменяет необходимость в интеграционных и E2E тестах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "TDD замедляет разработку и используется только в legacy-проектах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_010_quiz_1",
+    "category": "testing",
+    "question": "Какие метрики обычно измеряет Jest Coverage?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только количество строк кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Statements, Branches, Functions, Lines",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сложность цикломатическую и время выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Количество импортов и экспортов модулей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_010_quiz_2",
+    "category": "testing",
+    "question": "Почему 100% code coverage не гарантирует отсутствие багов в коде?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что Jest не умеет измерять покрытие веток",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Потому что покрытие считается только для production-кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потому что 100% покрытие всегда приводит к ложноположительным результатам",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Потому что тест может выполнять строку без meaningful assertion или проверять не те сценарии",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_010_quiz_3",
+    "category": "testing",
+    "question": "Как в Jest настроить автоматический падение CI-пайплайна, если покрытие кода ниже заданного порога?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через параметр `testThreshold` в package.json",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через переменную окружения `JEST_COVERAGE_LIMIT`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Через свойство `coverageThreshold` в конфигурации Jest",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Jest не поддерживает автоматическую проверку порога покрытия",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_010_quiz_4",
+    "category": "testing",
+    "question": "Какой подход считается более качественной альтернативой или дополнением к стандартному code coverage для проверки надежности тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Mutation testing (мутационное тестирование)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Увеличение количества unit-тестов до бесконечности",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование только snapshot-тестов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отказ от тестирования UI в пользу E2E",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_011_quiz_1",
+    "category": "testing",
+    "question": "В чём заключается ключевое архитектурное различие между запуском Cypress и Playwright?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Cypress запускается снаружи через DevTools Protocol, а Playwright внутри iframe",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Cypress запускается внутри браузера (iframe), а Playwright — снаружи через DevTools Protocol",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оба фреймворка запускаются исключительно в Node.js среде",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Playwright использует собственный движок рендеринга, а Cypress — Puppeteer",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_011_quiz_2",
+    "category": "testing",
+    "question": "Какой из фреймворков из коробки поддерживает тестирование в Chromium, Firefox и WebKit (Safari)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Playwright",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Cypress",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Jest",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Puppeteer",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_011_quiz_3",
+    "category": "testing",
+    "question": "Какая из перечисленных возможностей является характерным преимуществом Cypress для разработчика (DX)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Встроенная поддержка multi-tab и multi-browser",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Запуск через DevTools Protocol для максимальной скорости",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Time-travel debugging и automatic waiting",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Нативная поддержка мобильных viewport",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_011_quiz_4",
+    "category": "testing",
+    "question": "Какое ограничение Cypress часто становится причиной выбора Playwright для крупных проектов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отсутствие поддержки TypeScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Невозможность тестирования API",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отсутствие automatic waiting",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ограниченная работа с multi-tab и multi-browser",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_012_quiz_1",
+    "category": "testing",
+    "question": "Зачем в конфигурации `QueryClient` для тестов обычно устанавливают `retry: false`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы ускорить загрузку компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы отключить повторные попытки запроса и избежать зависаний тестов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы разрешить мокирование всех API-вызовов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы включить automatic waiting в React Testing Library",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_012_quiz_2",
+    "category": "testing",
+    "question": "Какой подход к мокированию сетевых запросов рекомендуется для компонентов с React Query?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перехват запросов через MSW (Mock Service Worker)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использование `jest.mock('fetch')` для каждого запроса",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Полное отключение `useQuery` через `jest.doMock`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Замена `fetch` на `XMLHttpRequest` в глобальном контексте",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_012_quiz_3",
+    "category": "testing",
+    "question": "Как правильно проверить состояние загрузки (loading state) в компоненте с React Query?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`expect(result.isLoading).toBe(true)`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`await screen.findByText('Loading')`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`waitForElementToBeRemoved(() => screen.getByText('Loading'))`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`jest.advanceTimersByTime(1000)`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_012_quiz_4",
+    "category": "testing",
+    "question": "Что изменилось в `@testing-library/react` версии 14+ относительно автоматической обёртки тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Требуется явное использование `act()` для каждого рендера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отключает automatic waiting по умолчанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Требует установки `react-test-renderer`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически оборачивает рендер и обновления в `act`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_012_quiz_5",
+    "category": "testing",
+    "question": "Какой обёрточный компонент обязательно необходим для тестирования компонентов, использующих `useQuery`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`React.StrictMode`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`QueryClientProvider`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`MemoryRouter`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`Suspense`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_013_quiz_1",
+    "category": "testing",
+    "question": "Какой инструмент позволяет запускать `axe-core` прямо в Jest для проверки доступности?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "jest-axe",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "react-testing-library",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "axe-playwright",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "lighthouse-ci",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_013_quiz_2",
+    "category": "testing",
+    "question": "Что по умолчанию проверяет метод `getByRole` из React Testing Library?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Визуальный контраст элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ARIA-роли и доступность",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "CSS-стили и отступы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Производительность рендеринга",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_013_quiz_3",
+    "category": "testing",
+    "question": "Какой процент проблем доступности обычно покрывают автоматические тесты?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "~90%",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "~50%",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "~30%",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "~10%",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_013_quiz_4",
+    "category": "testing",
+    "question": "Какие из перечисленных аспектов доступности проверяет `axe-core`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ARIA-атрибуты",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Контрастность цветов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Семантическая разметка",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Производительность рендеринга",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "test_014_quiz_1",
+    "category": "testing",
+    "question": "Что всегда равно `0` в `jsdom` при запросе свойств layout?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`offsetWidth` и `offsetHeight`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`clientWidth` и `clientHeight`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`scrollWidth` и `scrollHeight`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`innerWidth` и `innerHeight`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_014_quiz_2",
+    "category": "testing",
+    "question": "В каком случае предпочтительнее использовать реальный браузер (Playwright/Cypress) вместо `jsdom`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Юнит-тестирование чистых функций",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Тестирование анимаций и `IntersectionObserver`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Интеграционное тестирование API",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Проверка типизации компонентов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_014_quiz_3",
+    "category": "testing",
+    "question": "Какой инструмент является более быстрой альтернативой `jsdom` с улучшенным покрытием API?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`puppeteer`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`happy-dom`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`cypress`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`vitest`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_014_quiz_4",
+    "category": "testing",
+    "question": "Какие из перечисленных возможностей отсутствуют в `jsdom` по умолчанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поддержка `IntersectionObserver`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Поддержка `ResizeObserver`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Реальная поддержка CSS",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Поддержка `addEventListener`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "test_015_quiz_1",
+    "category": "testing",
+    "question": "Чем принципиально отличается mutation testing от обычного code coverage?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Code coverage проверяет выполнение строк, а mutation testing — корректность утверждений и бизнес-логики",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Mutation testing проверяет корректность утверждений и логики, а coverage лишь факт выполнения кода",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Code coverage выявляет логические ошибки, а mutation testing только синтаксические",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они абсолютно идентичны, просто используют разные алгоритмы обхода AST",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_015_quiz_2",
+    "category": "testing",
+    "question": "Как рассчитывается Mutation Score?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Всего мутантов / убитые мутанты",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Убитые мутанты / всего строк в коде",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Убитые мутанты / всего мутантов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "(Всего мутантов - убитые) / всего мутантов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_015_quiz_3",
+    "category": "testing",
+    "question": "Что означает статус \"выживший мутант\" (surviving mutant) в результатах проверки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тест не обнаружил изменения в коде, что указывает на слабость или недостаточную строгость теста",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Мутация привела к эквивалентному поведению, и тест намеренно её пропустил",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Код был успешно оптимизирован, и тесты прошли быстрее",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Инструмент не смог сгенерировать мутацию из-за синтаксических ограничений",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_015_quiz_4",
+    "category": "testing",
+    "question": "Какой из перечисленных недостатков характерен для mutation testing?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность работы с динамической типизацией JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полная несовместимость с фреймворками вроде Jest или Vitest",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Требует обязательного запуска всех E2E тестов для каждой проверки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Высокая вычислительная стоимость и возможность ложных срабатываний на эквивалентных мутантах",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_015_quiz_5",
+    "category": "testing",
+    "question": "В каких случаях применение mutation testing наиболее оправдано?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для всех тестов в проекте, включая UI и интеграционные",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для критически важных модулей с высокой стоимостью ошибки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Только для проверки покрытия сторонних библиотек",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На этапе первичной настройки CI/CD вместо unit-тестов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_015_quiz_6",
+    "category": "testing",
+    "question": "Какой популярный инструмент используется для mutation testing в экосистеме JavaScript?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Stryker Mutator",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Cypress",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ESLint",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Istanbul",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_016_quiz_1",
+    "category": "testing",
+    "question": "Какую главную проблему традиционных E2E-тестов решает contract testing?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность проверки бизнес-логики на уровне отдельных модулей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие поддержки асинхронных вызовов в современных фреймворках",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Зависимость от одновременного запуска и стабильности всех сервисов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Чрезмерная скорость выполнения, приводящая к перегрузке CI-пайплайна",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_016_quiz_2",
+    "category": "testing",
+    "question": "В каком порядке происходит процесс верификации в Pact (Consumer-Driven Contract)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потребитель описывает взаимодействия → генерируется pact-файл → провайдер верифицирует соответствие",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Провайдер публикует OpenAPI-спецификацию → потребитель генерирует mock → запускаются E2E тесты",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CI/CD автоматически деплоит изменения → проверяется обратная совместимость → фиксируется результат",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Тестировщик вручную меняет API → фронтенд адаптирует запросы → фиксируется регрессия",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_016_quiz_3",
+    "category": "testing",
+    "question": "Что произойдет, если бэкенд (провайдер) изменит API несовместимым образом, а pact-тесты настроены?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "E2E-тесты автоматически адаптируются под новый формат ответа",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Pact-тест упадет, предупредив о breaking change до запуска E2E",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "CI/CD проигнорирует изменения, так как pact не проверяет runtime",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Фронтенд автоматически сгенерирует новый pact-файл без участия разработчиков",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_016_quiz_4",
+    "category": "testing",
+    "question": "В чем ключевое отличие contract testing на базе Pact от валидации по OpenAPI-схеме?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "OpenAPI-валидация работает только для синхронных REST-запросов, а Pact — только для GraphQL",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Pact требует обязательного запуска всех микросервисов в кластере, а OpenAPI — нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "OpenAPI-валидация медленнее, но точнее определяет логические ошибки в бизнес-правилах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Pact проверяет фактическое поведение и совместимость на уровне взаимодействий, а не только структуру данных",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_016_quiz_5",
+    "category": "testing",
+    "question": "Какое основное преимущество дает использование contract testing при независимом деплое команд?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Возможность быстро получать фидбек о breaking changes без полной интеграции сервисов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полное исключение необходимости в unit-тестах на стороне потребителя",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическая генерация документации для внешних клиентов API",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ускорение компиляции TypeScript-кода в CI/CD пайплайне",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_016_quiz_6",
+    "category": "testing",
+    "question": "Кто иницирует создание pact-файла в парадигме Consumer-Driven Contract?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Провайдер (provider), публикующий спецификацию интерфейса",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Инфраструктурная команда, настраивающая CI/CD пайплайн",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потребитель (consumer), описывающий свои ожидания от API",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Тестировщик, запускающий E2E-сценарии в staging-окружении",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_017_quiz_1",
+    "category": "testing",
+    "question": "Как работает визуальное регрессионное тестирование?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сравнение DOM-дерева компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Пиксельное сравнение скриншота с эталоном",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Проверка HTTP-статусов API",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Анализ логов консоли браузера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_017_quiz_2",
+    "category": "testing",
+    "question": "Какую проблему чаще всего решают с помощью стабилизации (фиксации) в визуальном тестировании?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Медленное выполнение unit-тестов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Flaky-тесты из-за анимаций и шрифтов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Ошибки TypeScript-компиляции",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Утечки памяти в React-компонентах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_017_quiz_3",
+    "category": "testing",
+    "question": "Какой инструмент из перечисленных специализируется на интеграции со Storybook и работает по облачному принципу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Percy",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "BackstopJS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Chromatic",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Jest",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_017_quiz_4",
+    "category": "testing",
+    "question": "Какой метод Playwright используется для встроенного визуального тестирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "page.screenshot()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "expect(page).toHaveScreenshot()",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "expect(component).toMatchVisual()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "cy.compareScreen()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_018_quiz_1",
+    "category": "testing",
+    "question": "Какой этап CI/CD пайплайна должен выполняться на pre-commit и занимать менее 30 секунд?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полный E2E suite",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сборка продакшн-бандла",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Linting, type check и unit-тесты для изменённых файлов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отправка уведомлений в Slack",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_018_quiz_2",
+    "category": "testing",
+    "question": "Как правильно обрабатывать flaky-тесты в CI/CD, чтобы они не блокировали слияние кода?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Удаление из репозитория",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Запуск только на Windows",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Quarantine (отдельный job, не блокирующий merge)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отключение coverage check",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_018_quiz_3",
+    "category": "testing",
+    "question": "Что такое test sharding в контексте E2E тестирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Разбиение E2E тестов на параллельные раннеры",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Удаление дублирующихся тестов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Запуск тестов только на staging",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Кэширование зависимостей Node_modules",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_018_quiz_4",
+    "category": "testing",
+    "question": "Какую проблему решает \"affected testing\" (Nx/Turborepo) в пайплайне?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическое исправление lint-ошибок",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Запуск тестов только для изменённых пакетов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сжатие изображений в CI",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ускорение сборки через Webpack",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_019_quiz_1",
+    "category": "testing",
+    "question": "Как Detox обеспечивает синхронизацию с приложением во время выполнения E2E-тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использует произвольные задержки (arbitrary waits) между действиями",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Синхронизируется с JS-потоком и ждёт «успокоения» приложения",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Ожидает завершения всех сетевых запросов через прокси",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Запускает тесты в отдельном потоке без взаимодействия с JS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_019_quiz_2",
+    "category": "testing",
+    "question": "Какой из перечисленных матчеров используется в Detox для поиска элемента по тексту?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "by.id()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "by.xpath()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "by.css()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "by.text()",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_019_quiz_3",
+    "category": "testing",
+    "question": "В чём заключается основное преимущество Maestro перед Detox согласно описанию?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "YAML-формат конфигурации и кросс-платформенность",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полная поддержка только iOS-устройств",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Более быстрая работа с тяжёлыми анимациями",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Встроенная поддержка TypeScript без дополнительных настроек",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_019_quiz_4",
+    "category": "testing",
+    "question": "Для каких сценариев использование E2E-тестирования через Detox наиболее оправдано?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Проверка работы отдельных хуков и утилит",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Замена модульных тестов на 100% покрытие",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Тестирование критических пользовательских флоу (онбординг, оплата)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Валидация JSON-ответов от бэкенда",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_020_quiz_1",
+    "category": "testing",
+    "question": "В чём ключевое отличие property-based тестирования от классического тестирования на конкретных примерах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Фреймворк проверяет функцию только на заранее заданных входных данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Описываются инварианты (свойства), а фреймворк генерирует сотни случайных входных данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Тесты выполняются только в среде production для проверки реальных данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Исключается использование моков и стабов для ускорения выполнения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_020_quiz_2",
+    "category": "testing",
+    "question": "Что означает процесс «shrinking» в контексте property-based тестирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическое сжатие тестового бандла для ускорения CI/CD",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Уменьшение количества генерируемых случайных данных при успешном тесте",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оптимизация памяти при работе с большими массивами входных параметров",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Поиск минимального примера, который воспроизводит найденный сбой",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_020_quiz_3",
+    "category": "testing",
+    "question": "Какая из перечисленных библиотек упоминается как TypeScript-friendly для property-based тестирования в JS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "fast-check",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "jsverify",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "jest-property",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "test-check",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_021_quiz_1",
+    "category": "testing",
+    "question": "На что в первую очередь следует ориентироваться при написании unit-тестов для UI-компонентов с использованием Testing Library?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "На точное соответствие внутренней DOM-структуре",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "На поведение компонента с точки зрения пользователя",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "На покрытие всех строк кода и ветвлений",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На проверку внутренних состояний React (useState, useEffect)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_021_quiz_2",
+    "category": "testing",
+    "question": "Какой инструмент наиболее эффективно подходит для мокинга сетевых запросов в интеграционных тестах React-приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jest Mock Functions",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Cypress Intercepts",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "MSW (Mock Service Worker)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Sinon.js",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_021_quiz_3",
+    "category": "testing",
+    "question": "Какие из перечисленных инструментов относятся к категории E2E-тестирования для браузерных приложений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Vitest",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Playwright",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Storybook",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Cypress",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "test_021_quiz_4",
+    "category": "testing",
+    "question": "При организации E2E-тестирования на что следует обратить внимание в первую очередь для обеспечения максимальной пользы от тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "На критические пользовательские сценарии (логин, оплата)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "На покрытие 100% кодовой базы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "На проверку всех возможных CSS-селекторов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "На тестирование всех внутренних API-методов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_022_quiz_1",
+    "category": "testing",
+    "question": "Какой метод Yup позволяет реализовать кастомную логику валидации, например, проверку что startDate <= endDate?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "yup.date().custom()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "yup.date().validate()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "yup.date().test()",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "yup.date().check()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_022_quiz_2",
+    "category": "testing",
+    "question": "Как в Yup получить доступ к значениям других полей формы внутри кастомного валидатора test()?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Через this.value",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Через this.resolve() или this.parent",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Через this.context",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через this.schema",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_022_quiz_3",
+    "category": "testing",
+    "question": "Какой метод Yup рекомендуется использовать для валидации зависимых полей, например, когда дата окончания не может быть раньше даты начала?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "yup.concat()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "yup.refine()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "yup.merge()",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "yup.when()",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_022_quiz_4",
+    "category": "testing",
+    "question": "Как в Yup разрешить пользователю оставить поле с датой пустым (null), не вызывая ошибку валидации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "yup.date().nullable()",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "yup.date().optional()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "yup.date().default(null)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "yup.date().empty()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_023_quiz_1",
+    "category": "testing",
+    "question": "В чём основное отличие юнит-тестов от интеграционных тестов в React?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Юнит-тесты проверяют взаимодействие нескольких компонентов, а интеграционные — изолированные функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Юнит-тесты тестируют изолированные единицы кода без глубокого рендеринга DOM, а интеграционные проверяют взаимодействие компонентов и UI-поведение",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Интеграционные тесты всегда быстрее юнит-тестов, так как не требуют настройки окружения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Юнит-тесты в React требуют обязательного рендеринга полного дерева компонентов для проверки бизнес-логики",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_023_quiz_2",
+    "category": "testing",
+    "question": "Зачем в Testing Library используется функция `act()`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы гарантировать завершение всех обновлений состояния, эффектов и рендеров перед проверкой ассерций",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для ускорения выполнения тестов за счёт параллельного рендеринга",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для принудительного отключения автоматического батчинга в React 18",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для эмуляции реальных пользовательских событий ввода без использования DOM",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_023_quiz_3",
+    "category": "testing",
+    "question": "Как автоматический батчинг (Automatic Batching) в React 18 влияет на написание тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он полностью отменяет необходимость использования `act()` во всех случаях",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он делает обновления состояния синхронными, что упрощает проверку DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он запрещает использование Testing Library и требует перехода на Enzyme",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он позволяет тестам работать быстрее, но требует явного вызова `act()` для проверки невидимых изменений состояния",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_023_quiz_4",
+    "category": "testing",
+    "question": "В каких случаях в современных версиях Testing Library `act()` нужно вызывать явно?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для проверки невидимых изменений состояния или эффектов, которые не сразу отражаются в DOM",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "При каждом рендеринге компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Только при работе с синхронными обновлениями состояния",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При использовании Jest вместо Testing Library",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_024_quiz_1",
+    "category": "testing",
+    "question": "Что происходит в проекте «Свои Финансы», если процент покрытия тестов в CI/CD падает ниже установленного порога?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сборка завершается с предупреждением, но деплой продолжается",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Деплой блокируется, и код не попадает в тестовое или продакшен-окружение",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически генерируются недостающие тесты с помощью AI",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Переключается режим тестирования с интеграционных на юнит-тесты",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_024_quiz_2",
+    "category": "testing",
+    "question": "Какие из перечисленных требований к тестированию реализованы в проекте «Свои Финансы»?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тесты являются обязательными и не могут быть проигнорированы",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Покрытие проверяется в CI/CD, а при падении ниже порога деплой блокируется",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для юнит-тестирования используется Jest",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Интеграционные тесты заменяют юнит-тесты для ускорения сборки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "test_025_quiz_1",
+    "category": "testing",
+    "question": "Что именно отображает панель \"Call Stack\" в Chrome DevTools во время отладки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Список всех загруженных на странице скриптов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Иерархию вызовов функций, приведших к текущей точке останова",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Текущее значение всех реактивных переменных Vue",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Статистику производительности рендеринга компонентов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_025_quiz_2",
+    "category": "testing",
+    "question": "В чём основное отличие Vue DevTools от стандартных браузерных DevTools?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Позволяет отлаживать только серверный код на Node.js",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Специализируется на инспекции компонентов, реактивных данных и хуков жизненного цикла Vue",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Полностью заменяет необходимость использования точек останова (breakpoints)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически исправляет синтаксические ошибки в исходном коде",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_025_quiz_3",
+    "category": "testing",
+    "question": "Для анализа каких типов проблем в первую очередь используется вкладка Performance в DevTools?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для отладки логических ошибок в бизнес-логике",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для поиска утечек памяти и профилирования узких мест производительности",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для проверки корректности HTTP-заголовков и статус-кодов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для инспекции состояния Vuex/Pinia хранилищ в реальном времени",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_026_quiz_1",
+    "category": "testing",
+    "question": "Какие типы кода рекомендуется покрывать юнит-тестами согласно описанной стратегии?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Визуальные компоненты и их CSS-стили",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чистую логику, утилиты и бизнес-правила, не зависящие от DOM",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сетевые запросы к внешним API в реальном времени",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Состояние рендеринга в конкретном браузере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_026_quiz_2",
+    "category": "testing",
+    "question": "Какой стек инструментов обычно используется для визуального регрессионного тестирования UI-компонентов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jest + Enzyme + Lighthouse",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Storybook + Chromatic (или Percy)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Cypress + Mocha + Chai",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Vue DevTools + ESLint + Prettier",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_026_quiz_3",
+    "category": "testing",
+    "question": "Почему для UI-компонентов часто отдают предпочтение визуальным и интеграционным тестам вместо глубокого покрытия юнит-тестами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что юнит-тесты не поддерживают TypeScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Из-за сложности тестирования зависимостей от DOM, стилей и рендеринга",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Потому что визуальные тесты выполняются в 10 раз быстрее",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Потому что юнит-тесты не могут проверять бизнес-логику",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_027_quiz_1",
+    "category": "testing",
+    "question": "Какой тип тестов наиболее эффективно проверяет взаимодействие между отдельными модулями или сервисами приложения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Unit-тесты",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Integration-тесты",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "E2E-тесты",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Snapshot-тесты",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_027_quiz_2",
+    "category": "testing",
+    "question": "Что из перечисленного НЕ является основной функцией SonarQube при анализе кодовой базы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Выявление уязвимостей безопасности",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Подсчет покрытия кода тестами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое исправление синтаксических ошибок",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Анализ технического долга",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_027_quiz_3",
+    "category": "testing",
+    "question": "В какой момент выполнения Git-операций срабатывают pre-commit хуки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перед созданием коммита на локальной машине",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "После успешного push на удаленный репозиторий",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Во время запуска CI/CD пайплайна",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "После слияния ветки в main",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_027_quiz_4",
+    "category": "testing",
+    "question": "Какую основную задачу решают API-контракты (например, Swagger/OpenAPI) в контексте обеспечения качества?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическую генерацию UI-компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оптимизацию SQL-запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Управление состоянием приложения на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Валидацию структуры запросов и ответов между клиентом и сервером",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_028_quiz_1",
+    "category": "testing",
+    "question": "Почему при код-ревью рекомендуется избегать имен переменных вида x, data или abc?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они занимают больше памяти в бандле",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они снижают читаемость и затрудняют понимание бизнес-логики",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они конфликтуют с зарезервированными словами JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они не поддерживаются современными линтерами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_028_quiz_2",
+    "category": "testing",
+    "question": "Какой принцип чистоты кода нарушается, если одинаковая логика валидации дублируется в пяти разных компонентах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SOLID",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "KISS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "DRY (Don't Repeat Yourself)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "YAGNI",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_028_quiz_3",
+    "category": "testing",
+    "question": "Какое утверждение верно относительно избыточного использования useMemo и useCallback в React-компонентах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они могут ухудшить читаемость и добавить накладные расходы на вычисление",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Они всегда гарантируют значительный прирост производительности",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они обязательны для всех props, передаваемых в дочерние компоненты",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они автоматически оптимизируют рендеринг всех дочерних компонентов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_028_quiz_4",
+    "category": "testing",
+    "question": "Какой признак чаще всего указывает на низкую тестируемость кода при код-ревью?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование строгих типов TypeScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Наличие длинных цепочек вызовов методов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Применение функционального стиля программирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Жесткая привязка к внешним зависимостям и глобальному состоянию",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_029_quiz_1",
+    "category": "testing",
+    "question": "Когда следует писать тесты относительно рефакторинга?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Только после завершения всех изменений в коде",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "До начала рефакторинга (или когда код уже покрыт тестами)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Только для критических пользовательских сценариев",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "В процессе рефакторинга для каждой изменённой функции",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_029_quiz_2",
+    "category": "testing",
+    "question": "Какой основной риск возникает при написании тестов ПОСЛЕ рефакторинга?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тесты начнут выполняться значительно медленнее",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Увеличится размер итогового бандла приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Можно не заметить регрессию или принять новое поведение за правильное",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Фреймворк перестанет поддерживать старый синтаксис",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_029_quiz_3",
+    "category": "testing",
+    "question": "Как тесты обеспечивают «защитную сетку» при рефакторинге?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматически исправляют найденные ошибки в исходном коде",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Заменяют необходимость в ручном QA-тестировании",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ускоряют процесс написания нового функционала",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Позволяют убедиться, что существующее поведение не изменилось после правок",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_030_quiz_1",
+    "category": "testing",
+    "question": "Согласно «золотой пирамиде» тестирования, какой слой должен содержать наибольшее количество тестов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Unit-тесты",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "E2E-тесты",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Component-тесты",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Интеграционные тесты",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_030_quiz_2",
+    "category": "testing",
+    "question": "Какое из перечисленных преимуществ характерно именно для Cypress?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поддержка Chromium, Firefox и WebKit из коробки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Более высокая скорость выполнения за счёт протокола DevTools",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое ожидание элементов (auto-waiting)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Встроенная отладка Time Travel и хорошая поддержка DOM-событий",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_030_quiz_3",
+    "category": "testing",
+    "question": "Для чего в первую очередь предназначены Unit-тесты в описанном стеке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тестирование изолированных React-компонентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Проверка критических пользовательских сценариев (логин, оплата)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Визуальное сравнение состояний интерфейса",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Проверка чистых функций, хуков и утилит с высокой скоростью и изоляцией",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "test_030_quiz_4",
+    "category": "testing",
+    "question": "Какие из перечисленных факторов обычно являются причиной выбора Playwright вместо Cypress?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Поддержка нескольких браузеров из коробки",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Встроенный инструмент Time Travel",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Более быстрая работа благодаря протоколу DevTools",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическое ожидание элементов (auto-waiting)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "test_030_quiz_5",
+    "category": "testing",
+    "question": "Какой тип тестов рекомендуется использовать для покрытия изолированных React-компонентов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "E2E-тесты",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Load-тесты",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Component-тесты",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Unit-тесты",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

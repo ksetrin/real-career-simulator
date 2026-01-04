@@ -1,0 +1,1738 @@
+[
+  {
+    "id": "sec_001_quiz_1",
+    "category": "security",
+    "question": "Какой тип XSS-атаки характеризуется тем, что вредоносный скрипт сохраняется на сервере (например, в базе данных) и выполняется у каждого пользователя, открывшего заражённую страницу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Reflected XSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Stored XSS",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "DOM-based XSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Server-side XSS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_001_quiz_2",
+    "category": "security",
+    "question": "В React-приложении разработчик хочет вывести пользовательский текст, содержащий HTML-теги, без риска XSS. Какой подход является безопасным и рекомендуемым?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать `dangerouslySetInnerHTML` с пользовательскими данными",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать `innerHTML` напрямую в DOM-элементах",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отключить экранирование JSX для этого компонента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать `textContent` или библиотеку вроде DOMPurify перед вставкой",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_001_quiz_3",
+    "category": "security",
+    "question": "Как заголовок Content Security Policy (CSP) помогает защититься от XSS-атак?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он шифрует данные в cookies, делая их недоступными для JS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Он запрещает выполнение inline-скриптов и загрузку ресурсов с непроверенных источников",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Он автоматически экранирует HTML-сущности на стороне сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он блокирует все cross-origin запросы к API",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_002_quiz_1",
+    "category": "security",
+    "question": "В чём заключается основная уязвимость, позволяющая CSRF-атаке успешно выполнить действие от имени авторизованного пользователя?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Злоумышленник крадёт session ID через DOM-манипуляции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Браузер автоматически отправляет cookies в cross-origin запросах",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сервер не проверяет заголовок Origin при выполнении POST-запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CSRF-токены не генерируются для GET-запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_002_quiz_2",
+    "category": "security",
+    "question": "Какое значение атрибута `SameSite` в cookie наиболее эффективно предотвращает CSRF-атаки в современных браузерах, не блокируя при этом обычные cross-site переходы по ссылкам?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`SameSite=None`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`SameSite=Strict`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`SameSite=Lax`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "`SameSite=Permissive`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_002_quiz_3",
+    "category": "security",
+    "question": "Какие из перечисленных механизмов являются современными и эффективными методами защиты от CSRF-атак? (Выберите несколько)",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Установка атрибута `SameSite=Lax` или `Strict` для cookies",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Использование CSRF-токенов, которые сервер верифицирует при запросе",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хранение session ID в `localStorage` вместо cookies",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключение заголовка `Referer` в браузере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sec_002_quiz_4",
+    "category": "security",
+    "question": "Почему отправка кастомного заголовка (например, `X-Requested-With`) считается методом защиты от CSRF, и в чём его ограничение?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Браузеры автоматически удаляют кастомные заголовки в cross-origin запросах без CORS preflight",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Кастомные заголовки шифруются браузером, поэтому злоумышленник не может их подделать",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Сервер игнорирует все cross-origin запросы, если не найден кастомный заголовок",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Кастомные заголовки автоматически заменяются на `SameSite=Lax`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_003_quiz_1",
+    "category": "security",
+    "question": "Какой метод защиты от SQL-инъекций является наиболее надёжным и рекомендуемым стандартом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Экранирование спецсимволов в пользовательском вводе",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Параметризованные запросы (Prepared Statements)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Валидация типов данных на стороне клиента",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование хранимых процедур для всех запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_003_quiz_2",
+    "category": "security",
+    "question": "Почему использование хранимых процедур не гарантирует защиту от SQL-инъекций?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они работают медленнее обычных запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они не поддерживают параметризацию в большинстве СУБД",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они автоматически отключают права доступа к базе данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Если внутри хранимой процедуры используется динамическая конкатенация SQL, уязвимость сохраняется",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_003_quiz_3",
+    "category": "security",
+    "question": "Как принцип наименьших привилегий (Principle of Least Privilege) помогает снизить риски при успешной SQL-инъекции?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ограничивает права учётной записи БД только необходимыми операциями, минимизируя ущерб",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полностью предотвращает выполнение вредоносного кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически шифрует все данные в таблице",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Заменяет SQL-запросы на NoSQL-аналоги",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_003_quiz_4",
+    "category": "security",
+    "question": "В чём ключевое отличие параметризованных запросов от экранирования (escaping) символов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Экранирование быстрее выполняется на стороне сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Параметризованные запросы работают только с MySQL, а экранирование — с PostgreSQL",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Параметризованные запросы разделяют структуру запроса и данные, исключая возможность интерпретации ввода как SQL-кода",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Экранирование полностью заменяет необходимость валидации ввода",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_004_quiz_1",
+    "category": "security",
+    "question": "Для чего в OAuth 2.0 Authorization Code Flow используется механизм PKCE?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для шифрования Access Token на стороне клиента",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для автоматического обновления Refresh Token без участия пользователя",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для предотвращения перехвата authorization code в публичных клиентах (например, SPA)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для замены ID Token на JWT в старых реализациях",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_004_quiz_2",
+    "category": "security",
+    "question": "Чем OpenID Connect (OIDC) принципиально дополняет OAuth 2.0?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Заменяет OAuth 2.0 и убирает необходимость в Access Token",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавляет механизм аутентификации (ID Token, UserInfo endpoint) поверх протокола авторизации",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Убирает необходимость в code_verifier для публичных клиентов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически шифрует данные в cookie браузера",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_004_quiz_3",
+    "category": "security",
+    "question": "Какое назначение ID Token в OIDC?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Доступ к защищённым API от имени пользователя",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хранение сессии на сервере",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое продление срока действия Access Token",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Подтверждение личности пользователя (аутентификация) для клиентского приложения",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_004_quiz_4",
+    "category": "security",
+    "question": "Какой поток авторизации рекомендуется использовать для Single Page Applications (SPA) в современной практике?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Authorization Code Flow с PKCE",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Implicit Flow (не рекомендуется из-за уязвимостей)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Resource Owner Password Credentials Flow",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Client Credentials Flow",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_005_quiz_1",
+    "category": "security",
+    "question": "Какой метод обмена ключами используется в современном TLS handshake для обеспечения forward secrecy?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "RSA key exchange",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ECDHE",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Static Diffie-Hellman",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "DSA",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_005_quiz_2",
+    "category": "security",
+    "question": "Для чего используется заголовок HTTP Strict Transport Security (HSTS)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сжимает данные перед отправкой",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Блокирует XSS-атаки на уровне браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Шифрует тело HTTP-запроса",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Заставляет браузер использовать только HTTPS для домена",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_005_quiz_3",
+    "category": "security",
+    "question": "Как именно работает Certificate Pinning на уровне проверки сертификата?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сравнивает SPKI-хэш публичного ключа с заранее известным значением",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Проверяет подпись только через цепочку CA",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Проверяет срок действия сертификата в системе",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использует OCSP stapling для проверки статуса отзыва",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_005_quiz_4",
+    "category": "security",
+    "question": "Какой основной риск возникает при использовании Certificate Pinning и как его минимизировать?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Утекает память при парсинге PEM → нужно использовать бинарный формат",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Браузер блокирует запросы → нужно добавить заголовок X-Frame-Options",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Сертификат истекает и приложение ломается → нужно использовать backup pins",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Приложение замедляется при проверке DNS → нужно кэшировать DNS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_006_quiz_1",
+    "category": "security",
+    "question": "Почему хеш-функции семейства SHA (например, SHA256) не подходят для хранения паролей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они не поддерживают добавление соли",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они работают слишком быстро и уязвимы к brute-force и rainbow tables",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Они генерируют слишком длинные строки для БД",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они несовместимы с современными стандартами шифрования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_006_quiz_2",
+    "category": "security",
+    "question": "Какие из перечисленных практик являются обязательными для безопасного хеширования паролей согласно современным стандартам (OWASP)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование быстрых криптографических хешей (SHA256/SHA512)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Добавление уникальной случайной соли (salt) для каждого пароля",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Настройка work factor / cost factor для замедления перебора",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использование Pepper (дополнительного секрета) из переменных окружения",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sec_006_quiz_3",
+    "category": "security",
+    "question": "В чём главное архитектурное преимущество Argon2id перед bcrypt при хешировании паролей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Argon2id является memory-hard функцией, устойчивой к GPU/ASIC атакам",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Argon2id использует значительно меньше оперативной памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Argon2id не требует настройки work factor",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Argon2id автоматически обновляет соль при каждом входе пользователя",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_006_quiz_4",
+    "category": "security",
+    "question": "Что такое \"pepper\" в контексте безопасного хранения паролей и где его следует хранить?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Соль для конкретного пользователя → в таблице пользователей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Идентификатор сессии → в cookie браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Дополнительный секретный ключ → в переменных окружения (env)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Алгоритм шифрования → в исходном коде приложения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_006_quiz_5",
+    "category": "security",
+    "question": "Как правильно сравнивать введённый пароль с сохранённым хешем в bcrypt?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Преобразовать оба в нижний регистр и сравнить строки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Извлечь соль из хеша и применить её к введённому паролю",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Зашифровать введённый пароль тем же алгоритмом и сравнить хеши",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать `bcrypt.compare(plaintext, hash)`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_007_quiz_1",
+    "category": "security",
+    "question": "Какая атака возможна, если сервер не проверяет поле `alg` в заголовке JWT и принимает токен с алгоритмом `none`?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сервер автоматически перевыпустит токен с алгоритмом HS256",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сервер проигнорирует подпись и примет токен как валидный",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Токен будет автоматически отозван через 15 минут",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сервер потребует повторную аутентификацию через OAuth2",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_007_quiz_2",
+    "category": "security",
+    "question": "Где безопаснее всего хранить Access Token и Refresh Token в веб-приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Access Token в localStorage, Refresh Token в cookie",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оба токена в sessionStorage",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Оба токена в IndexedDB",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Access Token в памяти (State/переменная), Refresh Token в httpOnly cookie",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_007_quiz_3",
+    "category": "security",
+    "question": "В чем заключается основная проблема отзыва (revocation) JWT-токенов и как её обычно решают?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "JWT нельзя отозвать из-за stateless-архитектуры; решается через blacklist или Redis",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "JWT автоматически истекает через 1 секунду; решается продлением срока",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "JWT хранит данные в базе данных; решается удалением записи",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "JWT невозможно отозвать; решается полной заменой на Basic Auth",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_007_quiz_4",
+    "category": "security",
+    "question": "Почему не рекомендуется хранить пароли или конфиденциальные данные в полезной нагрузке (payload) JWT?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "JWT автоматически шифрует payload, что замедляет работу",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Payload автоматически удаляется после первого запроса",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Payload кодируется в Base64, и любой может его прочитать без ключа",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Размер payload ограничен 512 байтами, что вызывает ошибки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_007_quiz_5",
+    "category": "security",
+    "question": "Какая уязвимость возникает, если сервер настроен на проверку HS256, но клиент отправляет токен с алгоритмом RS256, используя публичный ключ в качестве секрета?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Атака на основе перебора (brute-force) секретного ключа",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Атака на основе времени выполнения (timing attack)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Уязвимость к переполнению буфера при декодировании",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Атака подмены публичного ключа как HMAC-секрета (key confusion)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_008_quiz_1",
+    "category": "security",
+    "question": "Какое утверждение наиболее точно описывает уязвимость Broken Access Control (IDOR) и способ её предотвращения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование слабых паролей; защита — bcrypt и rate limiting",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие HTTPS; защита — включение HSTS заголовков",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Проверка прав доступа только на клиенте; защита — валидация на сервере для каждого запроса",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Устаревшие npm-пакеты; защита — регулярный npm audit",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_008_quiz_2",
+    "category": "security",
+    "question": "Какие меры защиты наиболее эффективны против уязвимости Cryptographic Failures из OWASP Top 10?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Применение HTTPS, bcrypt для паролей и AES-256 для шифрования данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Хранение ключей шифрования в localStorage браузера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование MD5 для хеширования паролей и хранение данных в plain text",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отключение CORS и использование только GET-запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_008_quiz_3",
+    "category": "security",
+    "question": "Какие из перечисленных практик помогают предотвратить уязвимости типа Injection (SQL, XSS, Command)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование параметризованных запросов (parameterized queries)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Полное отключение валидации пользовательского ввода",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Применение экранирования (escaping) и заголовков CSP",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Хранение SQL-запросов в статических JS-файлах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sec_008_quiz_4",
+    "category": "security",
+    "question": "Что из перечисленного является типичным примером Security Misconfiguration в production-среде?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование параметризованных запросов в базе данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Применение rate limiting для API-эндпоинтов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Включение режима отладки (debug mode) и оставление стандартных паролей",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Шифрование чувствительных данных с помощью AES-256",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_008_quiz_5",
+    "category": "security",
+    "question": "Как эффективно управлять уязвимостями в сторонних зависимостях (Vulnerable Components)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Игнорировать обновления, так как они часто ломают функционал",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хранить все зависимости в git-репозитории без версионирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Заменять все зависимости на самописные аналоги без тестирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использовать npm audit, Dependabot и поддерживать SBOM",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_009_quiz_1",
+    "category": "security",
+    "question": "Какова основная задача middleware Helmet.js в Express-приложениях?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматическая валидация входящих JSON-данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическая установка HTTP-заголовков безопасности",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Шифрование паролей пользователей в базе данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ускорение обработки запросов за счёт кэширования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_009_quiz_2",
+    "category": "security",
+    "question": "Какой заголовок Helmet.js удаляет по умолчанию, чтобы предотвратить раскрытие информации о стеке технологий?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "X-Content-Type-Options",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Strict-Transport-Security",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "X-Powered-By",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Referrer-Policy",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_009_quiz_3",
+    "category": "security",
+    "question": "Как в Helmet.js правильно настроить директивы Content-Security-Policy для разрешения загрузки скриптов только с доверенного CDN?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "helmet({ contentSecurityPolicy: { directives: { scriptSrc: [\"'self'\", \"https://cdn.example.com\"] } } })",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "helmet({ csp: { allowScripts: [\"https://cdn.example.com\"] } })",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "app.use(helmet.csp({ trustedSources: [\"https://cdn.example.com\"] }))",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "helmet({ securityHeaders: { scriptSrc: [\"https://cdn.example.com\"] } })",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_010_quiz_1",
+    "category": "security",
+    "question": "В чём ключевое отличие валидации данных от санитизации в контексте безопасности API?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Валидация очищает данные от вредоносных символов, а санитизация проверяет их формат",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Валидация проверяет соответствие формата и диапазонам, а санитизация очищает или нормализует данные",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Валидация применяется только к query-параметрам, а санитизация — к body",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Валидация и санитизация выполняют абсолютно одинаковые функции, различие лишь в названии библиотеки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_010_quiz_2",
+    "category": "security",
+    "question": "Какой метод Zod-схемы следует использовать, если необходимо обработать результат валидации без выброса исключения при ошибке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "schema.validate(req.body)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "schema.check(req.body)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "schema.parse(req.body)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "schema.safeParse(req.body)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_010_quiz_3",
+    "category": "security",
+    "question": "Какой подход является правильным для предотвращения SQL-инъекций при работе с базой данных в Node.js?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Экранирование всех символов кавычек в строковых переменных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Фильтрация входящих данных через регулярные выражения перед запросом",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование параметризованных запросов (parameterized queries)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отключение всех пользовательских параметров в SQL-запросах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_011_quiz_1",
+    "category": "security",
+    "question": "Какой подход к проверке прав доступа (RBAC) в Express-маршрутах описан в ответе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Проверка прав внутри каждого контроллера вручную",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использование middleware-функции, возвращающей асинхронную функцию проверки",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хранение прав в заголовках запроса и их валидация на уровне Nginx",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование глобального объекта req.permissions без middleware",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_011_quiz_2",
+    "category": "security",
+    "question": "Какое основное ограничение подхода с хранением ролей в JWT payload упоминается в ответе?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Невозможность шифрования данных в токене",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие механизма отмены (revocation) прав без дополнительных систем",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Высокая нагрузка на базу данных при каждом запросе",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ограничение на количество ролей в одном токене",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_011_quiz_3",
+    "category": "security",
+    "question": "В чем заключается ключевое отличие ABAC от RBAC согласно ответу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ABAC использует только статические роли, а RBAC — динамические атрибуты",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ABAC принимает решения на основе атрибутов пользователя и ресурса, а не только ролей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "RBAC поддерживает иерархию ролей, а ABAC — нет",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "ABAC требует обязательного использования библиотеки casl.js",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_012_quiz_1",
+    "category": "security",
+    "question": "Почему в CI/CD пайплайнах рекомендуется использовать npm ci вместо npm install?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "npm ci устанавливает пакеты быстрее, игнорируя lock-файл",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "npm ci удаляет все пакеты перед установкой для экономии места",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "npm ci устанавливает зависимости строго в соответствии с lock-файлом, обеспечивая воспроизводимость",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "npm ci автоматически запускает npm audit перед установкой",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_012_quiz_2",
+    "category": "security",
+    "question": "Как называется атака, при которой злоумышленники регистрируют пакеты с названиями, похожими на популярные, для кражи данных или внедрения вредоносного кода?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Dependency confusion",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Typosquatting",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Prototype pollution",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Supply chain injection",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_012_quiz_3",
+    "category": "security",
+    "question": "Каков основной риск использования флага --force в команде npm audit fix --force?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Удаление всех зависимостей из проекта",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Принудительное обновление major-версий, что может нарушить обратную совместимость",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отключение проверки integrity хешей пакетов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическая отправка уязвимых пакетов в npm registry",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_013_quiz_1",
+    "category": "security",
+    "question": "Почему для хранения хэшей API-ключей рекомендуется использовать SHA-256, а не bcrypt?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "bcrypt слишком медленный и не обеспечивает дополнительной безопасности, так как ключи не нужно восстанавливать",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "SHA-256 автоматически добавляет соль, а bcrypt требует ручной настройки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "bcrypt не поддерживает 256-битные ключи и вызывает ошибки переполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SHA-256 поддерживает аутентификацию по умолчанию, а bcrypt требует сторонних библиотек",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_013_quiz_2",
+    "category": "security",
+    "question": "Зачем рекомендуется использовать префиксы pk_ и sk_ при генерации API-ключей?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для автоматической маршрутизации запросов на разные серверы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы визуально и программно отличать публичные ключи от секретных и предотвратить утечку последних",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для совместимости с устаревшими протоколами аутентификации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы увеличить энтропию ключа и сделать его устойчивым к перебору",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_013_quiz_3",
+    "category": "security",
+    "question": "Какой подход к генерации API-ключа считается безопасным согласно современным стандартам?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование Math.random() с последующим хешированием для предсказуемости",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Генерация на основе текущего времени и IP-адреса сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Формирование ключа из констант и имени приложения для удобства отладки",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование криптографически стойкого генератора, например crypto.randomBytes(32)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_014_quiz_1",
+    "category": "security",
+    "question": "В чем заключается суть атаки clickjacking?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Перехват сетевых пакетов через поддельный DNS-сервер",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Внедрение вредоносного скрипта в легитимный сайт для кражи cookie",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Встраивание целевого сайта в прозрачный iframe для обмана пользователя при клике",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Перегрузка сервера большим количеством запросов из разных IP",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_014_quiz_2",
+    "category": "security",
+    "question": "Какой заголовок считается более современным и гибким способом защиты от clickjacking по сравнению с X-Frame-Options?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Strict-Transport-Security: max-age=31536000",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Cache-Control: no-store",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Access-Control-Allow-Origin: *",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Content-Security-Policy: frame-ancestors 'none' (или с whitelist)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_014_quiz_3",
+    "category": "security",
+    "question": "Почему метод защиты от clickjacking через JavaScript (if (window.top !== window.self) ...) не рекомендуется использовать как основное средство?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Он может быть обойден злоумышленником с помощью sandboxed iframe или других техник",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Он вызывает утечку памяти в браузерах на движке V8",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Он конфликтует с политикой CORS и блокирует загрузку ресурсов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Он работает только в старых версиях Internet Explorer",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_015_quiz_1",
+    "category": "security",
+    "question": "Почему строковое сравнение через `===` небезопасно для проверки секретов (например, токенов или паролей)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оно автоматически хеширует данные перед сравнением",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оно прерывается на первом несовпадающем символе, что позволяет измерить время выполнения",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оно не поддерживает бинарные буферы",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оно слишком медленное для длинных строк",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_015_quiz_2",
+    "category": "security",
+    "question": "Какой метод в Node.js следует использовать для безопасного сравнения криптографических секретов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`Buffer.compare()`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`crypto.timingSafeEqual()`",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`Object.is()`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`JSON.stringify()`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_015_quiz_3",
+    "category": "security",
+    "question": "Что произойдет, если заменить `crypto.timingSafeEqual(a, b)` на `a !== b` при проверке HMAC-подписи?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Код перестанет компилироваться",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Скорость проверки увеличится в разы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Уязвимость к timing-атаке сохранится, так как сравнение не будет константным по времени",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Node.js автоматически переключится на безопасный алгоритм",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_015_quiz_4",
+    "category": "security",
+    "question": "В каких из перечисленных случаев обязательно требуется константное по времени сравнение?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Проверка CSRF-токенов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Сравнение двух обычных строк для логирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Верификация webhook-подписей",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Проверка API-ключей",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sec_015_quiz_5",
+    "category": "security",
+    "question": "Как именно timing-атака позволяет злоумышленнику получить секрет?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Путем измерения времени выполнения операции сравнения",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Через перехват сетевого трафика",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "С помощью подмены DNS-записей",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Через эксплуатацию уязвимостей в браузере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_016_quiz_1",
+    "category": "security",
+    "question": "Почему в production-среде рекомендуется терминировать TLS на уровне Nginx или Load Balancer, а не в самом Node.js приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Node.js не поддерживает HTTPS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Это снижает нагрузку на приложение и упрощает управление сертификатами",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Nginx быстрее компилирует JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Это требуется для работы модуля `crypto`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_016_quiz_2",
+    "category": "security",
+    "question": "Какой инструмент и подход используются для автоматического получения и обновления бесплатных SSL-сертификатов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "OpenSSL + manual cron",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Certbot + Let's Encrypt + cron",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Node.js `https` module + AWS ACM",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Nginx `ssl_certificate_key` directive",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_016_quiz_3",
+    "category": "security",
+    "question": "Что делает заголовок `Strict-Transport-Security` (HSTS)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запрещает использование HTTP в браузере пользователя на указанный срок",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Ускоряет DNS-резолвинг для HTTPS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Включает сжатие gzip для всех ответов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Блокирует доступ к поддоменам без сертификата",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_016_quiz_4",
+    "category": "security",
+    "question": "Какая минимальная версия TLS рекомендуется для современных production-приложений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "TLS 1.0",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "TLS 1.1",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "SSL 3.0",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "TLS 1.2",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sec_016_quiz_5",
+    "category": "security",
+    "question": "Какой HTTP-код статуса следует использовать для постоянного редиректа с HTTP на HTTPS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "302 Found",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "307 Temporary Redirect",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "200 OK",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "301 Moved Permanently",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  }
+]

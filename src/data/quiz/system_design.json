@@ -1,0 +1,2774 @@
+[
+  {
+    "id": "sd_001_quiz_1",
+    "category": "system_design",
+    "question": "В фреймворке RADIO для System Design какой этап следует непосредственно за архитектурой (Architecture)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оптимизации (Optimizations)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Модель данных (Data Model)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Интерфейсы/API (Interfaces)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Требования (Requirements)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_001_quiz_2",
+    "category": "system_design",
+    "question": "Какой из перечисленных аспектов НЕ является обязательным для ответа уровня Senior в рамках фреймворка RADIO?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Обсуждение trade-offs на каждом решении",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Уточняющие вопросы до начала проектирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Написание полного кода реализации на доске",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Обсуждение мониторинга и edge cases",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_001_quiz_3",
+    "category": "system_design",
+    "question": "На каком этапе RADIO определяется контракт взаимодействия между компонентами системы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Data Model",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Interfaces/API",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Requirements",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Optimizations",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_003_quiz_1",
+    "category": "system_design",
+    "question": "Почему для ленты маркетплейса рекомендуется использовать cursor-based пагинацию вместо offset+limit?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она быстрее обрабатывается на стороне сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Она обеспечивает стабильность при вставке или удалении элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Она позволяет легко реализовать pull-to-refresh",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Она не требует передачи параметров на клиент",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_003_quiz_2",
+    "category": "system_design",
+    "question": "Какой ключевой компромисс (trade-off) возникает при использовании FlashList вместо FlatList?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Требуется указание estimatedItemSize и отсутствует unmount элементов",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Увеличивается потребление памяти на 30%",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отсутствует поддержка виртуализации",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Невозможно реализовать pull-to-refresh",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_003_quiz_3",
+    "category": "system_design",
+    "question": "При каком пороге прокрутки рекомендуется инициировать предзагрузку (prefetch) следующей страницы ленты?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "30%",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "50%",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "70%",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "90%",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_003_quiz_4",
+    "category": "system_design",
+    "question": "Как следует отображать контент в оффлайн-режиме при проектировании ленты маркетплейса?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Показывать пустой экран с кнопкой повтора",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Блокировать интерфейс до восстановления соединения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Показывать кэшированные данные с индикатором их давности",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Автоматически подгружать данные из CDN в фоне без UI-обратной связи",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_004_quiz_1",
+    "category": "system_design",
+    "question": "Какое время debounce рекомендуется для запросов автодополнения, чтобы избежать лишних сетевых вызовов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "50-100 мс",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "200-300 мс",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "500-1000 мс",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "1000-2000 мс",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_004_quiz_2",
+    "category": "system_design",
+    "question": "Зачем использовать AbortController при реализации автодополнения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для шифрования запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для кэширования ответов на клиенте",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для отмены устаревших запросов при быстром вводе",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для определения типа устройства",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_004_quiz_3",
+    "category": "system_design",
+    "question": "Какая структура данных оптимальна для реализации локального offline-поиска по префиксу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hash Map",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Бинарное дерево поиска",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Trie (дерево префиксов)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Связный список",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_004_quiz_4",
+    "category": "system_design",
+    "question": "Где целесообразно хранить историю последних поисковых запросов на мобильном устройстве?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В MMKV или AsyncStorage",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "В localStorage",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В IndexedDB",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "В cookies",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_004_quiz_5",
+    "category": "system_design",
+    "question": "Какой подход к персонализации результатов автодополнения рекомендуется в описанной архитектуре?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Полностью на сервере с ML-моделью",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Исключительно на клиенте на основе недавних кликов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Через глобальный CDN кэш",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "С помощью Web Workers на бэкенде",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_004_quiz_6",
+    "category": "system_design",
+    "question": "Какую оптимизацию следует применить для плавного рендера выпадающего списка при быстром вводе текста?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "requestAnimationFrame",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "setInterval",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CSS animations",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "WebSockets",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_006_quiz_1",
+    "category": "system_design",
+    "question": "Зачем использовать Topic subscriptions при массовой рассылке push-уведомлений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для шифрования payload",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы не хранить миллионы токенов устройств в БД",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для обхода rate limiting Apple",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для автоматической генерации deeplinks",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_006_quiz_2",
+    "category": "system_design",
+    "question": "Как сервер должен реагировать на получение статуса NotRegistered от FCM/APNs?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Повторять отправку с увеличенным интервалом",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Игнорировать и продолжать рассылку",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Инвалидировать токен устройства в БД",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Переключиться на SMS",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_006_quiz_3",
+    "category": "system_design",
+    "question": "Что такое deferred deep link в контексте push-уведомлений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ссылка, открывающая приложение в фоне",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ссылка, ведущая на конкретный экран после установки приложения",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Ссылка для отписки от уведомлений",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ссылка, работающая только при наличии интернета",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_006_quiz_4",
+    "category": "system_design",
+    "question": "Какое iOS-решение позволяет расшифровать payload, добавить медиа и сохранить данные в App Group до показа уведомления?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "FirebaseMessagingService",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "BGTaskScheduler",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CoreLocation",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Notification Service Extension",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_006_quiz_5",
+    "category": "system_design",
+    "question": "Какой компонент архитектуры рекомендуется использовать для масштабирования отправки миллионов push-уведомлений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Message broker (например, Kafka) → worker pool → API",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Монолитный worker-процесс",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Прямое подключение к FCM из клиентского приложения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Cron-задачи раз в час",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_006_quiz_6",
+    "category": "system_design",
+    "question": "Для чего используется silent push на iOS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для показа пользователю скрытого уведомления",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для фоновой синхронизации данных (BGProcessingTask)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для обхода ограничений батареи",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для отправки push на Android-устройства",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_007_quiz_1",
+    "category": "system_design",
+    "question": "Как должна вести себя система при повторной отправке платежа с тем же idempotency key?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Создать новую транзакцию и вернуть её ID",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Вернуть предыдущий результат обработки этого ключа",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Вернуть ошибку дубликата платежа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отменить предыдущий платёж и создать новый",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_007_quiz_2",
+    "category": "system_design",
+    "question": "Какая стратегия retry является корректной для платёжного флоу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Повторять запрос при любых ошибках сервера (5xx)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Повторять запрос только при бизнес-ошибках (например, insufficient funds)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Повторять запрос при сетевых ошибках, но не при бизнес-ошибках",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Повторять запрос бесконечно до успешного ответа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_007_quiz_3",
+    "category": "system_design",
+    "question": "Как правильно хранить карточные данные в мобильном приложении в соответствии с PCI DSS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использовать payment token и хранить его в Keychain/Keystore",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Шифровать CVV и номер карты в SQLite перед сохранением",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Хранить данные в localStorage для быстрого доступа",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Передавать данные напрямую в браузер через WebView",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_007_quiz_4",
+    "category": "system_design",
+    "question": "Что представляет собой корректная реализация certificate pinning в мобильном приложении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Доверие всем самоподписанным сертификатам для тестов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отключение проверки сертификатов для ускорения соединения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использование SPKI-хеша публичного ключа сервера",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Хранение списка доверенных сертификатов в открытом виде",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_008_quiz_1",
+    "category": "system_design",
+    "question": "В чём ключевое архитектурное отличие OT от CRDT при совместном редактировании?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "OT работает офлайн, CRDT требует центрального сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "OT требует центрального сервера и гарантирует порядок, CRDT работает офлайн без единой точки отказа",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оба подхода одинаково масштабируются без сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CRDT трансформирует операции централизованно, OT применяет их локально",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_008_quiz_2",
+    "category": "system_design",
+    "question": "Какой основной trade-off при использовании CRDT для офлайн-режима?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CRDT автоматически сжимает данные при каждом изменении",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "CRDT не поддерживает офлайн-режим",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CRDT хранит только последнее состояние без истории",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Размер данных растёт со временем, требуется компактизация",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_008_quiz_3",
+    "category": "system_design",
+    "question": "Какая стратегия persistence является оптимальной для совместного редактора?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Комбинировать snapshot и log операций",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Хранить полную историю всех операций вечно",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Использовать только snapshot без логов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отказаться от persistence в пользу только оперативной памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_008_quiz_4",
+    "category": "system_design",
+    "question": "Для чего в архитектуре совместного редактора выделяется отдельный канал presence?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для передачи основного контента документа",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для хранения presence и курсоров пользователей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Для HTTP polling обновления позиций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для аутентификации пользователей в реальном времени",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_011_quiz_1",
+    "category": "system_design",
+    "question": "Какая структура данных наиболее характерна для реализации ACL (Access Control Lists)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Таблица связей между ролями и пользователями",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Таблица с колонками item_id, user_id/group_id, permission",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хеш-таблица, где ключом является хеш содержимого файла",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Дерево B+ для индексации прав доступа",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_011_quiz_2",
+    "category": "system_design",
+    "question": "В подходе RBAC с наследованием прав, как правильно проверить доступ к файлу, если на него не заданы явные права?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сразу выдать доступ на основе значения по умолчанию",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Проверить права только на уровне родительской папки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Подняться вверх по дереву к корню, проверяя явные права на каждом уровне",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Запросить права у администратора системы через API",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_011_quiz_3",
+    "category": "system_design",
+    "question": "Какой подход критически необходим для обеспечения производительности при частой проверке прав доступа в системе с глубокой иерархией файлов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование только Set для хранения ID элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Кэширование вычисленных прав доступа",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отказ от наследования прав для всех вложенных объектов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Удаление всех прав по умолчанию для безопасности",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_011_quiz_4",
+    "category": "system_design",
+    "question": "В каком случае подход ACL (Access Control Lists) будет предпочтительнее RBAC?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда нужно управлять правами для миллионов пользователей с одинаковыми ролями",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда права должны автоматически наследоваться от корневой папки",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда система работает в условиях строгого ограничения памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда требуется гранулярный контроль доступа для отдельных пользователей или групп к конкретным элементам",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_014_quiz_1",
+    "category": "system_design",
+    "question": "Какова временная сложность алгоритма удаления дубликатов из массива объектов по ключу ID с использованием Map или Set?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(N log N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(N^2)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(N)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(1)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_014_quiz_2",
+    "category": "system_design",
+    "question": "Если задача состоит в получении списка уникальных объектов по ID, почему Map часто удобнее Set?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Map работает значительно быстрее на больших массивах",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Map позволяет хранить сами объекты в качестве значений, избегая повторного поиска по исходному массиву",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Set не поддерживает объекты в качестве элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Map автоматически сортирует элементы по ID",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_014_quiz_3",
+    "category": "system_design",
+    "question": "В каком случае использование Set для хранения ID будет более эффективным по памяти, чем Map?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда требуется только отфильтровать или проверить наличие ID, не сохраняя сами объекты",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Когда нужно сразу получить массив уникальных объектов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда массив объектов содержит вложенные структуры",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда порядок элементов в массиве критически важен",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_014_quiz_4",
+    "category": "system_design",
+    "question": "Какие из утверждений о Map и Set при удалении дубликатов по ID верны?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Оба подхода обеспечивают временную сложность O(N)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Set хранит пары ключ-значение, а Map — только уникальные значения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Map удобнее, если нужно сохранить сами объекты",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Set экономит память, если нужны только уникальные идентификаторы",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sd_021_quiz_1",
+    "category": "system_design",
+    "question": "Какой принцип работы характерен для структуры данных «Очередь» (Queue)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "LIFO (Last In, First Out)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Произвольный доступ к элементам",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "FIFO (First In, First Out)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Приоритетная сортировка по значению",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_021_quiz_2",
+    "category": "system_design",
+    "question": "Какая временная сложность доступа к элементу в хэш-таблице считается средней, и с какой проблемой она может столкнуться?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n), утечки памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(log n), фрагментация",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(1), сегфолты",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(1), коллизии",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_021_quiz_3",
+    "category": "system_design",
+    "question": "Какую временную сложность для операций поиска, вставки и удаления обеспечивают сбалансированные деревья (например, AVL или Red-Black)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(log n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(1)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n log n)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_023_quiz_1",
+    "category": "system_design",
+    "question": "Какие из перечисленных принципов являются фундаментальными для функционального программирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чистые функции",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Мутация общего состояния",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Иммутабельность данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Активное использование циклов for",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sd_023_quiz_2",
+    "category": "system_design",
+    "question": "Какое из перечисленных преимуществ характерно для функционального программирования?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Упрощение работы с I/O (ввод/вывод)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие необходимости в функциях первого класса",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Ускорение выполнения за счет мутации объектов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Предсказуемость и легкость тестирования",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_023_quiz_3",
+    "category": "system_design",
+    "question": "С какой основной сложностью часто сталкиваются разработчики при переходе на функциональное программирование?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сложность работы с побочными эффектами (I/O)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Невозможность использования замыканий",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отсутствие поддержки каррирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Высокая скорость компиляции",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_026_quiz_1",
+    "category": "system_design",
+    "question": "Как замыкание сохраняет доступ к переменным внешней функции после её завершения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Копирует значения всех переменных в момент создания функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ищет переменные в глобальном объекте window или global",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Хранит ссылку на лексическое окружение, в котором была создана функция",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Создает новую копию стека вызовов для каждой вложенной функции",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_026_quiz_2",
+    "category": "system_design",
+    "question": "Какое из перечисленных утверждений верно описывает основной риск использования замыканий с большими объектами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сборщик мусора не может удалить объекты, на которые удерживаются ссылки из замыкания",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Замыкания автоматически очищают память при выходе из области видимости",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они приводят к бесконечной рекурсии при обращении к внешним переменным",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Замыкания увеличивают потребление CPU из-за постоянного поиска переменных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_026_quiz_3",
+    "category": "system_design",
+    "question": "Какой из перечисленных паттернов чаще всего реализуется с помощью замыканий для создания приватных переменных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Observer Pattern",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Decorator Pattern",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Strategy Pattern",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Module Pattern",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_027_quiz_1",
+    "category": "system_design",
+    "question": "Какова основная цель применения мемоизации?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускорение работы DOM-дерева за счёт оптимизации рендеринга",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автоматическое преобразование синхронного кода в асинхронный",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Кэширование результатов дорогостоящих вызовов функции для одинаковых аргументов",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Уменьшение размера исходного кода приложения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_027_quiz_2",
+    "category": "system_design",
+    "question": "Почему кэш мемоизации может привести к Out of Memory при обработке миллионов уникальных элементов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Память выделяется только при первом вызове функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Кэш продолжает расти бесконечно, так как не удаляет записи для новых уникальных аргументов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сборщик мусора блокируется при работе с массивами объектов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Функции в JavaScript не могут обрабатывать более 1000 аргументов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_027_quiz_3",
+    "category": "system_design",
+    "question": "В каком случае предпочтительнее использовать WeakMap вместо обычного Map для хранения кэшированных данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда ключами кэша являются примитивные типы (строки или числа)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Когда необходимо хранить кэш в IndexedDB для долгосрочного сохранения",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Когда требуется гарантировать, что данные в кэше никогда не будут удалены",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда ключами кэша являются объекты, и нужно позволить сборщику мусора удалять записи при отсутствии внешних ссылок на эти объекты",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_027_quiz_4",
+    "category": "system_design",
+    "question": "Какие из перечисленных подходов помогают предотвратить утечку памяти при использовании кэширования функций?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Использование LRU-кэша с ограниченным размером",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Применение TTL (Time-To-Live) для автоматического удаления записей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отказ от кэширования и использование debounce/throttle",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Использование var вместо let для переменных кэша",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sd_028_quiz_1",
+    "category": "system_design",
+    "question": "Какой метод File API позволяет читать огромный CSV-файл чанками, не вызывая Out of Memory?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "FileReader.readAsText()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Blob.arrayBuffer()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "File.slice(start, end)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "File.stream()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_028_quiz_2",
+    "category": "system_design",
+    "question": "Какое структурное решение наиболее эффективно для реализации курсорной пагинации по огромному CSV-файлу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хеш-таблица с ключами строк",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Префиксное дерево (Trie) или сбалансированное дерево со смещениями (offsets)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Обычный массив JavaScript",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Бинарное дерево поиска",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_028_quiz_3",
+    "category": "system_design",
+    "question": "В чём заключается главное ограничение DOM-виртуализации при работе с огромными файлами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Она не поддерживает виртуальные скроллбары",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Она ускоряет рендеринг, но не уменьшает объём загруженных данных в памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Она требует обязательного использования Web Workers",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Она оптимизирует только видимые DOM-узлы, но не помогает с хранением и поиском данных",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_028_quiz_4",
+    "category": "system_design",
+    "question": "Зачем парсинг CSV-файла рекомендуется выносить в Web Worker?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Чтобы избежать блокировки основного потока UI и повысить отзывчивость интерфейса",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Чтобы обойти ограничения CORS для локальных файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Чтобы автоматически сжимать данные перед сохранением",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Чтобы разрешить доступ к IndexedDB из другого контекста",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_028_quiz_5",
+    "category": "system_design",
+    "question": "В каком сценарии целесообразно использовать IndexedDB при обработке огромного CSV в браузере?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для мгновенного рендеринга первой страницы таблицы",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Для замены File API при чтении локальных файлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для сохранения распарсенных данных и индексов между перезагрузками страницы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для ускорения работы CSS-анимаций",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_030_quiz_1",
+    "category": "system_design",
+    "question": "Какова временная и пространственная сложность оптимального алгоритма для задачи о максимальной прибыли от одной покупки и продажи акции?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(n log n) времени, O(1) памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n) времени, O(1) памяти",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "O(n) времени, O(n) памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(n^2) времени, O(n) памяти",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_030_quiz_2",
+    "category": "system_design",
+    "question": "Что означает переменная `minPrice` в процессе обхода массива цен?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Максимальную цену акции за всё время",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Среднюю цену акции",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Минимальную возможную цену акции в будущем",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Минимальную цену, с которой можно было бы купить акцию до текущего момента",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_030_quiz_3",
+    "category": "system_design",
+    "question": "Почему в условии `if (prices.length < 2) return 0;` возвращаемое значение равно нулю?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Потому что при одной акции или пустом массиве совершить сделку «купить и продать позже» невозможно",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Потому что алгоритм не поддерживает отрицательную прибыль",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Потому что это ограничение браузера для массивов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Потому что цена акции всегда положительна",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_030_quiz_4",
+    "category": "system_design",
+    "question": "Какой подход к обновлению `maxProfit` является корректным в рамках алгоритма O(n)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сравнивать текущую цену с предыдущей и накапливать разницу",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Использовать рекурсивный поиск минимума и максимума",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вычислять `price - minPrice` и обновлять максимум, если разница больше текущего `maxProfit`",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Отсортировать массив и взять разницу крайних элементов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_030_quiz_5",
+    "category": "system_design",
+    "question": "Что произойдёт, если в массиве `prices` все цены идут в убывающем порядке?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Алгоритм вернёт максимальную прибыль",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Алгоритм вернёт 0",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Алгоритм выбросит ошибку",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Алгоритм вернёт отрицательное число",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_031_quiz_1",
+    "category": "system_design",
+    "question": "Почему удаление элемента из DOM с помощью `element.remove()` не всегда приводит к сборке мусора (GC), если на него были повешены обработчики событий?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Браузеры не поддерживают автоматическую сборку мусора для DOM-элементов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ссылки на элемент остаются в памяти внутри замыканий слушателей событий",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "`remove()` только скрывает элемент, но не удаляет его из памяти",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "GC запускается только при перезагрузке страницы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_031_quiz_2",
+    "category": "system_design",
+    "question": "Какой параметр в `addEventListener` позволяет автоматически удалить обработчик после первого срабатывания?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`remove: true`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`autoClean: true`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`detach: true`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`once: true`",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_031_quiz_3",
+    "category": "system_design",
+    "question": "Какое свойство JavaScript-объекта следует использовать для хранения дополнительных данных, привязанных к DOM-элементам, чтобы избежать утечек памяти при их удалении?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`WeakMap`",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "`Map`",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`Set`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`WeakSet`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_031_quiz_4",
+    "category": "system_design",
+    "question": "При вызове `element.removeEventListener('click', handler)` обработчик не удаляется. Какая самая частая причина этой ошибки?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Обработчик был добавлен с опцией `once`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Элемент уже удалён из DOM",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Переданная ссылка на функцию не совпадает с оригинальной ссылкой (например, из-за создания новой функции или стрелочной функции)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Браузер требует явного вызова `element.detach()`",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_032_quiz_1",
+    "category": "system_design",
+    "question": "Какие два основных условия должна выполнять функция, чтобы считаться «чистой» (pure)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Быть асинхронной и использовать `async/await`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Всегда возвращать одинаковый результат при одинаковых аргументах и не иметь побочных эффектов",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Не использовать глобальные переменные и работать только с примитивами",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Иметь строго определённый тип возвращаемого значения и не принимать аргументы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_032_quiz_2",
+    "category": "system_design",
+    "question": "Какой из перечисленных примеров является побочным эффектом (side effect), нарушающим чистоту функции?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Возврат нового объекта на основе входных данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Преобразование строки в верхний регистр",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вызов другой чистой функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вызов `console.log()` или запись в глобальную переменную",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_032_quiz_3",
+    "category": "system_design",
+    "question": "Почему чистые функции удобно кешировать (мемоизировать)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Результат зависит только от входных аргументов, поэтому одинаковые аргументы гарантируют одинаковый результат",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Они всегда работают быстрее, чем нечистые функции",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они не используют стек вызовов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Браузер автоматически кэширует все функции",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_032_quiz_4",
+    "category": "system_design",
+    "question": "Может ли чистая функция изменять переданные ей объекты или массивы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Да, если это улучшает производительность",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Да, но только если они переданы по значению",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Да, если функция возвращает `undefined`",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Нет, это считается мутацией внешнего состояния и нарушает принцип чистоты",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_038_quiz_1",
+    "category": "system_design",
+    "question": "Какова основная цель использования Poker Planning (Planning Poker) на этапе планирования спринта?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Автоматизировать оценку задач с помощью ИИ-инструментов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Синхронизировать понимание задачи командой и выявить расхождения в оценках",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Заменить ретроспективу спринта для анализа результатов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Определить точный бюджет проекта в долларах",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_038_quiz_2",
+    "category": "system_design",
+    "question": "Как обычно обрабатываются критические баги, блокирующие работу, возникшие во время тестирования текущего спринта?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Игнорируются до релиза для сохранения темпа разработки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Переносятся в следующий спринт без изменений",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Берутся в текущий спринт с компенсацией объема менее важными фичами",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Оцениваются отдельно и добавляются в бэклог следующего спринта",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_038_quiz_3",
+    "category": "system_design",
+    "question": "Что обычно происходит с некритичными багами, обнаруженными во время тестирования текущего спринта?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Переносятся в следующий спринт",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Немедленно исправляются в текущем спринте",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Исключаются из бэклога до завершения релиза",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Оцениваются в Story Points и добавляются в текущий спринт",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_040_quiz_1",
+    "category": "system_design",
+    "question": "Какой подход к вопросам на собеседовании наиболее эффективно выявляет кандидатов с накрученным опытом?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вопросы о теории и стандартах разработки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Детализация процессов: «как именно», «кто принимал решения», «какие были компромиссы»",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оценка знания синтаксиса языка программирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вопросы о зарплате и условиях работы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_040_quiz_2",
+    "category": "system_design",
+    "question": "Почему практические задачи на собеседовании помогают отсеять кандидатов, использующих слитые вопросы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они позволяют проверить знание теории",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они заменяют проверку резюме",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они показывают умение декомпозировать задачу и адаптировать решения, а не просто заучивать ответы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Они оценивают скорость печати и работу с IDE",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_040_quiz_3",
+    "category": "system_design",
+    "question": "Какие из перечисленных методов помогают верифицировать указанный в резюме опыт работы кандидата?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Детализация процессов принятия решений",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Запрос на показ реального кода или архитектуры проекта",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Оценка знания синтаксиса языка программирования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Проверка наличия кандидата в LinkedIn компании из резюме",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sd_041_quiz_1",
+    "category": "system_design",
+    "question": "Какое максимальное количество дочерних узлов может иметь узел в бинарном дереве?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Неограниченно",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "2",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "3",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_041_quiz_2",
+    "category": "system_design",
+    "question": "Какое из утверждений корректно описывает свойство бинарного дерева поиска (BST)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Левый потомок всегда меньше родителя, а правый всегда больше",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Все узлы имеют ровно двух потомков",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Порядок узлов не имеет значения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Это линейная структура данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_041_quiz_3",
+    "category": "system_design",
+    "question": "В каком случае бинарное дерево поиска теряет свойство эффективного поиска и превращается в структуру со сложностью O(n)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "При использовании алгоритма бинарного поиска",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При вставке элементов в уже отсортированном порядке",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "При удалении всех узлов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "При вставке элементов в случайном порядке",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_041_quiz_4",
+    "category": "system_design",
+    "question": "Какая вариация бинарного дерева чаще всего используется для реализации приоритетной очереди?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Бинарное дерево поиска (BST)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "B-дерево",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Синтаксическое дерево (AST)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Бинарная куча (Heap)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_042_quiz_1",
+    "category": "system_design",
+    "question": "При каком условии алгоритм бинарного поиска гарантирует корректную работу?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Исходный массив строго отсортирован",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Массив должен содержать только уникальные элементы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Массив должен быть представлен в виде связного списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Данные должны быть отсортированы по убыванию",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_042_quiz_2",
+    "category": "system_design",
+    "question": "Какова временная сложность алгоритма бинарного поиска в худшем случае?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(1)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "O(n log n)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(log n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "O(n)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_042_quiz_3",
+    "category": "system_design",
+    "question": "Можно ли эффективно применять бинарный поиск к связному списку (linked list)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Нет, потому что доступ к среднему элементу занимает O(n)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Да, так как это та же структура данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Да, если список отсортирован",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Только если список двусвязный",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_042_quiz_4",
+    "category": "system_design",
+    "question": "Какой подход лежит в основе работы алгоритма бинарного поиска?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Жадный алгоритм",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Динамическое программирование",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Обратный перебор",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Разделяй и властвуй (Divide and Conquer)",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_043_quiz_1",
+    "category": "system_design",
+    "question": "Как хэш-таблица обеспечивает доступ к данным за среднее время O(1)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "За счёт использования бинарных деревьев для сортировки ключей",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Путём прямого вычисления индекса массива с помощью хэш-функции",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Через последовательный перебор всех элементов до нахождения совпадения",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Используя двойные указатели для быстрого перемещения между узлами",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_043_quiz_2",
+    "category": "system_design",
+    "question": "Какие из перечисленных методов используются для разрешения коллизий в хэш-таблицах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Открытая адресация (Open Addressing)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Бинарное дерево поиска",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Метод цепочек (Chaining)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Алгоритм сортировки слиянием",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": true
+  },
+  {
+    "id": "sd_043_quiz_3",
+    "category": "system_design",
+    "question": "В чём ключевое преимущество `Map` перед обычным объектом (`Object`) в JavaScript с точки зрения работы с ключами?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "`Map` автоматически обрабатывает коллизии лучше, чем `Object`",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "`Map` не использует хэширование и работает медленнее",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "`Object` может хранить больше элементов без деградации производительности",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "`Map` поддерживает ключи любых типов данных, а `Object` преобразует нестроковые ключи в строки",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_044_quiz_1",
+    "category": "system_design",
+    "question": "Какое свойство хэш-функции гарантирует, что одни и те же входные данные всегда будут генерировать одинаковую хэш-сумму?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Односторонность (One-way)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Устойчивость к коллизиям (Collision resistance)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Детерминированность (Deterministic)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Фиксированная длина вывода (Fixed output length)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_044_quiz_2",
+    "category": "system_design",
+    "question": "Для какой из перечисленных задач использование сырой хэш-суммы (например, SHA-256) без дополнительных механизмов (соли, итераций) является критической ошибкой?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хранение паролей пользователей в базе данных",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Проверка целостности загружаемого файла",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Генерация уникальных идентификаторов для кэширования",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Цифровая подпись документов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_047_quiz_1",
+    "category": "system_design",
+    "question": "Какова основная цель внедрения паттерна CQRS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Унификация моделей данных для упрощения кода",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Разделение операций чтения и записи на разные модели",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое кэширование всех запросов на уровне сети",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Замена реляционных баз данных на графовые",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_047_quiz_2",
+    "category": "system_design",
+    "question": "Какой основной компромисс (trade-off) возникает при использовании CQRS?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Увеличение задержки (latency) при записи данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Полная потеря возможности транзакций на стороне записи",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Сложность обеспечения консистентности данных между моделями",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Невозможность масштабирования системы горизонтально",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_047_quiz_3",
+    "category": "system_design",
+    "question": "В каких случаях применение CQRS наиболее оправдано?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "В простых CRUD-приложениях с низкой нагрузкой",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "При работе исключительно с локальными файлами",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для замены протокола HTTP на gRPC",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Когда требуется независимое масштабирование операций чтения и записи",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_048_quiz_1",
+    "category": "system_design",
+    "question": "Что означает принцип SRP (Single Responsibility Principle) в SOLID?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Класс должен реализовывать только один интерфейс",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Класс должен содержать ровно одну публичную переменную",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "У класса должна быть только одна причина для изменения",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Методы класса не должны вызывать другие методы того же класса",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_048_quiz_2",
+    "category": "system_design",
+    "question": "Какой принцип SOLID утверждает, что программные сущности должны быть открыты для расширения, но закрыты для изменения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Принцип открытости/закрытости (OCP)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Принцип инверсии зависимостей (DIP)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Принцип подстановки Лисков (LSP)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Принцип разделения интерфейсов (ISP)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_048_quiz_3",
+    "category": "system_design",
+    "question": "Согласно принципу подстановки Лисков (LSP), какие объекты должны быть взаимозаменяемы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Объекты любых классов в иерархии наследования",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Только объекты, реализующие один и тот же интерфейс",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Объекты, созданные через один и тот же конструктор",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Объекты дочерних классов вместо объектов родительских без нарушения корректности",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_048_quiz_4",
+    "category": "system_design",
+    "question": "Как принцип инверсии зависимостей (DIP) рекомендует организовать связь между высокоуровневыми и низкоуровневыми модулями?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Высокоуровневые модули должны напрямую импортировать низкоуровневые",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Оба типа модулей должны зависеть от абстракций (интерфейсов), а не от деталей",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Низкоуровневые модули должны зависеть от высокоуровневых абстракций",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Зависимости должны решаться через статические методы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_049_quiz_1",
+    "category": "system_design",
+    "question": "При обращении пользователя к проблеме «белого экрана» и долгой загрузки (5 секунд), какой шаг должен быть выполнен в первую очередь?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сразу запустить Lighthouse для аудита производительности",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Открыть вкладку Network в DevTools и проверить размер бандла",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Запросить у пользователя URL, скриншоты, данные об устройстве и браузере для воспроизведения проблемы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Проверить серверные логи на наличие ошибок 5xx",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_049_quiz_2",
+    "category": "system_design",
+    "question": "Какая метрика во вкладке Network DevTools напрямую указывает на медленную обработку запроса на стороне сервера?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Time to First Byte (TTFB)",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Total Blocking Time (TBT)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Largest Contentful Paint (LCP)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Resource Load Time",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_049_quiz_3",
+    "category": "system_design",
+    "question": "Какая причина из перечисленных чаще всего приводит к зависанию основного потока и появлению белого экрана во время загрузки страницы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Блокирующий CSS-файл",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Большой размер шрифтов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Отсутствие кэширования изображений",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Синхронные тяжелые вычисления в главном потоке",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_049_quiz_4",
+    "category": "system_design",
+    "question": "Как именно большой размер JS-бандла влияет на начальную загрузку страницы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Увеличивает время парсинга и компиляции JavaScript",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Увеличивает время отрисовки макета (Layout)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Вызывает ошибки 4xx на стороне сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Блокирует загрузку критических CSS-ресурсов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_049_quiz_5",
+    "category": "system_design",
+    "question": "Что происходит при наличии блокирующего CSS-ресурса в <head> страницы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Браузер откладывает выполнение всех скриптов до загрузки CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Увеличивается время TTFB из-за синхронных запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Браузер приостанавливает отрисовку DOM до получения и разбора CSSOM",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Браузер автоматически загружает CSS асинхронно",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_049_quiz_6",
+    "category": "system_design",
+    "question": "Как ошибки JavaScript во вкладке Console могут повлиять на процесс загрузки страницы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Они автоматически увеличивают размер бандла",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Они блокируют загрузку сетевых запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Они изменяют метрику TTFB",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они могут остановить выполнение последующих скриптов, вызывая белый экран",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false
+  },
+  {
+    "id": "sd_049_quiz_7",
+    "category": "system_design",
+    "question": "Для чего в контексте диагностики производительности используется Lighthouse?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для автоматического аудита производительности, доступности и SEO",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Для отладки синхронных вызовов API",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для проверки безопасности CORS-политик",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Для мониторинга серверных логов в реальном времени",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false
+  }
+]

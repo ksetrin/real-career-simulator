@@ -34,7 +34,7 @@ describe('calcSM2', () => {
   });
 
   it(`streak ${LONG_TERM_STREAK} marks entry as long-term memory`, () => {
-    let state = { interval: 1, easeFactor: 2.5, reviewStreak: LONG_TERM_STREAK - 1 };
+    const state = { interval: 1, easeFactor: 2.5, reviewStreak: LONG_TERM_STREAK - 1 };
     const r = calcSM2(90, state);
     expect(r.isLongTermMemory).toBe(true);
     expect(r.interval).toBe(30);

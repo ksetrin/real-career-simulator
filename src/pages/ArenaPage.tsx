@@ -92,13 +92,37 @@ export const ArenaPage = () => {
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const [timeLeft, setTimeLeft] = useState<number | null>(null);
+  const [timeLeft, setTimeLeft] = useState<number | null>(() => {
+    return !pressureModeEnabled || evaluation ? null : 60;
+  });
+
+  const [prevCountdownTrigger, setPrevCountdownTrigger] = useState(() => ({
+    currentQuestionId,
+    pressureModeEnabled,
+    hasEvaluation: !!evaluation,
+  }));
+
+  const currentTrigger = {
+    currentQuestionId,
+    pressureModeEnabled,
+    hasEvaluation: !!evaluation,
+  };
+
+  if (
+    currentTrigger.currentQuestionId !== prevCountdownTrigger.currentQuestionId ||
+    currentTrigger.pressureModeEnabled !== prevCountdownTrigger.pressureModeEnabled ||
+    currentTrigger.hasEvaluation !== prevCountdownTrigger.hasEvaluation
+  ) {
+    setPrevCountdownTrigger(currentTrigger);
+    setTimeLeft(!currentTrigger.pressureModeEnabled || currentTrigger.hasEvaluation ? null : 60);
+  }
 
   // Pressure mode countdown — reset on new question or evaluation received
   useEffect(() => {
     if (timerRef.current) clearInterval(timerRef.current);
-    if (!pressureModeEnabled || evaluation) { setTimeLeft(null); return; }
-    setTimeLeft(60);
+    if (!pressureModeEnabled || evaluation) {
+      return;
+    }
     timerRef.current = setInterval(() => {
       setTimeLeft(prev => {
         if (prev === null || prev <= 1) {

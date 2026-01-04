@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { NARRATIVE_SCENES } from '../data/scenes';
 import type { NarrativeScene } from '../../../shared/types';
@@ -11,7 +11,10 @@ export const useNarrative = (level: number, gold: number, streak: number) => {
   const [isOpen, setIsOpen] = useState(false);
   const [currentMsgIndex, setCurrentMsgIndex] = useState(0);
 
-  useEffect(() => {
+  const [prevLevel, setPrevLevel] = useState<number | null>(null);
+
+  if (level !== prevLevel) {
+    setPrevLevel(level);
     const scene = NARRATIVE_SCENES.find(
       s => s.level === level && !seenNarrativeScenes.includes(s.id),
     );
@@ -20,9 +23,7 @@ export const useNarrative = (level: number, gold: number, streak: number) => {
       setCurrentMsgIndex(0);
       setIsOpen(true);
     }
-  // We intentionally only re-run when level changes to avoid re-opening on every render
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [level]);
+  }
 
   const advance = useCallback(() => {
     if (!pendingScene) return;

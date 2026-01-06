@@ -1,183 +1,801 @@
-import { useState } from 'react';
-import { SettingsModal } from '../widgets/SettingsModal';
-import { HelpDrawer } from '../widgets/HelpDrawer';
-import type { HelpSection } from '../widgets/HelpDrawer';
-import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
+import { useState, type ReactNode, type CSSProperties } from 'react';
+import { PanelLayout } from '../shared/ui/vault';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
-import type { ViewType } from '../shared/types';
-import { useClaimIdleRewards } from '../features/claim-idle-rewards/model/useClaimIdleRewards';
-import { StatCard } from '../entities/player/ui/StatCard';
-import { ReviewWidget } from '../features/spaced-repetition/ui/ReviewWidget';
-import { DailyChallengeWidget } from '../features/daily-challenge/ui/DailyChallengeWidget';
-import { EventBanner } from '../features/weekly-event/ui/EventBanner';
+import { selectTechDebt } from '../entities/archive/model/archiveSlice';
+import { computeReadiness, getTopWeaknesses } from '../entities/archive/lib/weaknessCalc';
+import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
+import { getCurrentEvent, getDaysUntilNextEvent } from '../entities/player/lib/weeklyEvent';
+import { LEARNING_PATHS } from '../features/learning-paths/data/paths';
+import type { ViewType, ArchiveEntry } from '../shared/types';
+import { isFeatureUnlocked } from '../entities/player/lib/onboarding';
 
-export const DashboardPage = () => {
+// ─────────────────────────────────────────────
+// Directive logic — smart "what to do now"
+// ─────────────────────────────────────────────
+interface Directive {
+  text:   ReactNode;
+  view:   ViewType;
+  reward: string;
+}
+
+const useDirective = (): Directive => {
+  const archiveLogs  = useGameStore(s => s.archiveLogs);
   const currentFocus = useGameStore(selectCurrentFocus);
-  const streak = useGameStore(state => state.streak);
-  const raidTickets = useGameStore(state => state.raidTickets);
-  const inventory = useGameStore(state => state.inventory);
-  const juniorLevel = useGameStore(state => state.juniorLevel);
-  const lastClaimTimestamp = useGameStore(state => state.lastClaimTimestamp);
+  const techDebt     = useGameStore(selectTechDebt);
 
-  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+  const now = new Date();
+  const overdue = archiveLogs.filter(
+    (e: ArchiveEntry) => e.nextReviewDate && new Date(e.nextReviewDate) <= now,
+  );
 
-  const { unclaimedGold, claim } = useClaimIdleRewards();
+  if (overdue.length >= 3) {
+    const cat = overdue[0].category ?? 'материал';
+    return {
+      text:   <><em>{cat}</em> — {overdue.length} SRS-ноды overdue. Закрепить знания.</>,
+      view:   'review',
+      reward: `~${overdue.length * 40} ◈ xp`,
+    };
+  }
+  if (techDebt >= TECH_DEBT_THRESHOLD * 0.8) {
+    return {
+      text:   <>Устранить <em>Технический Долг</em> — {techDebt}/{TECH_DEBT_THRESHOLD}. Арена заблокирована.</>,
+      view:   'archive',
+      reward: 'Разблокировать Арену',
+    };
+  }
+  if (currentFocus > 0) {
+    return {
+      text:   <>Deploy сессию в <em>Арене</em> — получи опыт и кристаллы.</>,
+      view:   'arena',
+      reward: '~300 ₿ · 30 ◈',
+    };
+  }
+  return {
+    text:   <>Фокус истощён. Восстанови в <em>Таверне</em>.</>,
+    view:   'tavern',
+    reward: 'Восстановить Фокус',
+  };
+};
 
-  const [showSettings, setShowSettings] = useState(false);
-  const [showHelp, setShowHelp] = useState(false);
+// ─────────────────────────────────────────────
+// Icons
+// ─────────────────────────────────────────────
+const s: CSSProperties = { display: 'block' };
 
-  const DASHBOARD_HELP: HelpSection[] = [
-    {
-      icon: '🏠',
-      title: 'Главная — твой Офис',
-      content: 'Здесь живёт твоя команда стажёров. Пока тебя нет, они работают и приносят кристаллы каждый час. Максимальный буфер — 12 часов работы.',
-    },
-    {
-      icon: '💎',
-      title: 'Пассивный доход',
-      content: 'Стажёры зарабатывают 0.5 кристалла в час за каждый уровень. Навыки ветки Hard Engineering и активный оффер дополнительно множат доход.',
-    },
-    {
-      icon: '⚡',
-      title: 'Фокус',
-      content: 'Отображается в панели навигации. С максимумом 40 зарядов. Каждые 4 часа — +1 заряд восстанавливается. Управляй через Таверну.',
-    },
-    {
-      icon: '🔥',
-      title: 'Стрик',
-      content: 'Ежедневный заход поддерживает стрик. Стрик имеет влияние на будущие механики (в разработке).',
-    },
-    {
-      icon: '🚦',
-      title: 'Навигация',
-      content: 'Используй карточки в половине экрана для перехода в разделы. Arena — главное место прокачки.',
-    },
-  ];
+const Icons = {
+  Arena: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={s}>
+      <path d="M3 17L8 12L12 16L21 7"/><path d="M15 7H21V13"/>
+    </svg>
+  ),
+  Studio: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" style={s}>
+      <circle cx="12" cy="12" r="3"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5"/>
+    </svg>
+  ),
+  Career: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" style={s}>
+      <rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4H16V7"/><path d="M3 13H21"/>
+    </svg>
+  ),
+  Mainframe: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" style={s}>
+      <rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9H21M7 13H11M7 16H9"/>
+    </svg>
+  ),
+  Factions: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" style={s}>
+      <path d="M4 5L12 3L20 5V13Q20 18 12 21Q4 18 4 13Z"/><path d="M9 12L11 14L15 10"/>
+    </svg>
+  ),
+  Mentor: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={s}>
+      <circle cx="12" cy="8" r="3"/><path d="M5 21C5 16 8 14 12 14C16 14 19 16 19 21"/><path d="M3 6L5 8M21 6L19 8"/>
+    </svg>
+  ),
+  Archive: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" style={s}>
+      <rect x="3" y="4" width="18" height="5" rx="1"/><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M10 13H14"/>
+    </svg>
+  ),
+  Paths: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={s}>
+      <path d="M4 20L4 12L9 8L9 4L20 4L20 20"/><path d="M4 12L9 12M9 8L20 8M9 16L20 16"/>
+    </svg>
+  ),
+  Matrix: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" style={s}>
+      <circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/>
+      <circle cx="18" cy="18" r="2"/><circle cx="12" cy="12" r="2"/>
+      <path d="M8 6H10M14 6H16M12 8V10M6 8V10M6 14V16M12 14V16M18 8V10M14 12H16M8 12H10"/>
+    </svg>
+  ),
+  Review: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={s}>
+      <path d="M9 8V16M12 5V19M15 9V15"/>
+    </svg>
+  ),
+  Training: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={s}>
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M9 9L15 12L9 15V9Z" fill="currentColor" stroke="none"/>
+    </svg>
+  ),
+  Tavern: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={s}>
+      <path d="M5 8H19L17 20H7L5 8Z"/><path d="M5 8L4 4H20L19 8"/><path d="M10 12V16M14 12V16"/>
+    </svg>
+  ),
+  Flame: () => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={s}>
+      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 17h2a2.5 2.5 0 0 0 2.5-2.5c0-1.5-.5-4-2.5-6C12.5 10 12 11 11 11c-1 0-1.5-1-1.5-1S8.5 13 8.5 14.5z"/>
+      <path d="M12 2C8.5 8 8 10 8 14a4 4 0 0 0 8 0c0-4-.5-6-4-12z"/>
+    </svg>
+  ),
+};
 
-  const [now] = useState(() => Date.now());
+// ─────────────────────────────────────────────
+// Module node
+// ─────────────────────────────────────────────
+const COLOR_MAP: Record<string, { disc: string; border: string; glow: string; text: string }> = {
+  amber:  { disc: 'radial-gradient(circle at 30% 30%, oklch(0.42 0.08 75), oklch(0.22 0.04 65))',  border: 'var(--amber-dim)', glow: 'var(--amber-glow)', text: 'var(--amber)' },
+  teal:   { disc: 'radial-gradient(circle at 30% 30%, oklch(0.34 0.05 192), oklch(0.20 0.03 192))', border: 'var(--teal-dim)',  glow: 'oklch(0.75 0.10 192 / 0.4)', text: 'var(--teal)' },
+  rust:   { disc: 'radial-gradient(circle at 30% 30%, oklch(0.32 0.07 28), oklch(0.20 0.04 28))',   border: 'var(--rust-dim)',  glow: 'oklch(0.65 0.16 28 / 0.4)', text: 'var(--rust)' },
+  orchid: { disc: 'radial-gradient(circle at 30% 30%, oklch(0.34 0.07 320), oklch(0.20 0.04 320))', border: 'var(--orchid-dim)',glow: 'oklch(0.68 0.13 320 / 0.4)', text: 'var(--orchid)' },
+  '':     { disc: 'radial-gradient(circle at 30% 30%, oklch(0.34 0.04 60), oklch(0.20 0.025 55))',  border: 'var(--line-strong)', glow: 'transparent', text: 'var(--ink-02)' },
+};
 
-  const hoursPassed = Math.min(12, (now - lastClaimTimestamp) / 3600000);
-  const bufferPercent = Math.min(100, (hoursPassed / 12) * 100);
+interface ModNodeProps {
+  label:    string;
+  sub:      string;
+  color:    string;
+  icon:     ReactNode;
+  badge?:   string | number;
+  top:      string;
+  left:     string;
+  size?:    number;
+  onClick:       () => void;
+  onHoverStart?: () => void;
+  onHoverEnd?:   () => void;
+}
 
-  const stats = [
-    { label: 'Focus', value: `${currentFocus}/${MAX_FOCUS_CAPACITY}`, icon: '🧠', color: 'text-blue-600' },
-    { label: 'Streak', value: `${streak} Days`, icon: '🔥', color: 'text-orange-600' },
-    { label: 'Tickets', value: raidTickets, icon: '🎟️', color: 'text-rose-600' },
-    { label: 'Artifacts', value: inventory.length, icon: '💍', color: 'text-amber-600' }
-  ];
-
-  const navItems: Array<{ view: ViewType; label: string; title: string; desc: string; icon: string; color: string; textColor: string }> = [
-    { view: 'arena', label: 'Training', title: 'Enter Arena', desc: 'Practise single questions and earn EXP.', icon: '⚔️', color: 'hover:border-blue-300 hover:shadow-md', textColor: 'text-blue-600' },
-    { view: 'archive', label: 'Knowledge', title: 'Archive', desc: 'Review your legendary answers and raids.', icon: '📜', color: 'hover:border-emerald-300 hover:shadow-md', textColor: 'text-emerald-600' },
-    { view: 'talents', label: 'Mastery', title: 'Talent Tree', desc: 'Check your skills progression.', icon: '🔮', color: 'hover:border-indigo-300 hover:shadow-md', textColor: 'text-indigo-650' },
-    { view: 'tavern', label: 'Rest', title: 'The Tavern', desc: 'Buy energy, artifacts and raid tickets.', icon: '🍺', color: 'hover:border-amber-300 hover:shadow-md', textColor: 'text-amber-650' },
-    { view: 'career', label: 'Corporate', title: 'Career Map', desc: 'Interview at companies for permanent multipliers.', icon: '💼', color: 'hover:border-indigo-300 hover:shadow-md', textColor: 'text-indigo-650' },
-    { view: 'training', label: 'Grind', title: 'Training Grounds', desc: 'Fast-paced multiple choice tests without the Oracle.', icon: '📚', color: 'hover:border-rose-300 hover:shadow-md', textColor: 'text-rose-605' },
-    { view: 'problems', label: 'Code', title: 'Live Code Arena', desc: 'Write real implementations — debounce, curry, LRU cache and more.', icon: '💻', color: 'hover:border-emerald-300 hover:shadow-md', textColor: 'text-emerald-600' },
-    { view: 'mock-interview', label: 'Interview', title: 'Mock Interview', desc: '5 questions, 20 min timer — simulate a real tech interview.', icon: '🎯', color: 'hover:border-indigo-300 hover:shadow-md', textColor: 'text-indigo-600' },
-    { view: 'mainframe', label: 'Analytics', title: 'The Mainframe', desc: 'View your Neural Heat and corporate affinities.', icon: '📊', color: 'hover:border-sky-300 hover:shadow-md', textColor: 'text-sky-600' },
-    { view: 'factions', label: 'Community', title: 'Factions', desc: 'Join a faction and compete in monthly season rankings.', icon: '⚔️', color: 'hover:border-violet-300 hover:shadow-md', textColor: 'text-violet-600' }
-  ];
+const ModNode = ({ label, sub, color, icon, badge, top, left, size = 56, onClick, onHoverStart, onHoverEnd }: ModNodeProps) => {
+  const c = COLOR_MAP[color] ?? COLOR_MAP[''];
+  const isSmall = size < 50;
 
   return (
-    <div className="w-full max-w-2xl mt-4 md:mt-12 animate-in fade-in duration-700 px-2 md:px-0">
-      <div className="flex justify-between items-center mb-8">
-        <div className="flex flex-col">
-          <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Active Node</span>
-          <span className="text-xs font-mono font-bold text-blue-600">IDD_USER_01</span>
+    <button
+      onClick={onClick}
+      style={{
+        position: 'absolute', top, left,
+        transform: 'translate(-50%, -50%)',
+        appearance: 'none', background: 'none', border: 'none', cursor: 'pointer',
+        display: 'flex', flexDirection: 'column', alignItems: 'center',
+        width: isSmall ? 70 : 88, padding: 0,
+        transition: 'filter 140ms ease, transform 140ms ease',
+      }}
+      onMouseEnter={e => {
+        const el = e.currentTarget as HTMLElement;
+        el.style.filter = 'brightness(1.18)';
+        el.style.transform = `translate(-50%, -50%) scale(${isSmall ? 1.08 : 1.06})`;
+        onHoverStart?.();
+      }}
+      onMouseLeave={e => {
+        const el = e.currentTarget as HTMLElement;
+        el.style.filter = 'none';
+        el.style.transform = 'translate(-50%, -50%) scale(1)';
+        onHoverEnd?.();
+      }}
+    >
+      <div style={{
+        width: size, height: size,
+        background: c.disc,
+        border: `1px solid ${c.border}`,
+        borderRadius: '50%',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        color: c.text, position: 'relative',
+        boxShadow: `inset 0 1px 0 oklch(0.40 0.025 60), 0 0 ${color ? '16px' : '6px'} ${c.glow}, 0 2px 6px rgba(0,0,0,0.5)`,
+      }}>
+        <div style={{ position: 'absolute', inset: -5, borderRadius: '50%', border: '1px solid var(--line)', opacity: 0.6, pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: -2, left: '50%', width: 4, height: 4, background: 'var(--rivet)', borderRadius: '50%', transform: 'translateX(-50%)' }} />
+        {icon}
+        {badge !== undefined && (
+          <div style={{
+            position: 'absolute', top: -2, right: 6,
+            minWidth: 15, height: 15, padding: '0 3px',
+            background: badge === '!' ? 'var(--amber)' : 'var(--rust)',
+            color: badge === '!' ? 'oklch(0.16 0.04 55)' : 'var(--ink-00)',
+            border: '1.5px solid var(--bg-deepwell)', borderRadius: 99,
+            fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2,
+          }}>
+            {badge}
+          </div>
+        )}
+      </div>
+      <div style={{
+        marginTop: isSmall ? 5 : 8,
+        fontFamily: 'var(--font-mono)', fontSize: isSmall ? 8.5 : 9.5, fontWeight: 700,
+        letterSpacing: '0.16em', textTransform: 'uppercase' as const,
+        color: c.text, textAlign: 'center' as const, lineHeight: 1.2,
+        textShadow: color ? `0 0 4px ${c.glow}` : 'none',
+      }}>
+        {label}
+      </div>
+      <div style={{
+        marginTop: 2,
+        fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.08em',
+        color: 'var(--ink-05)', textAlign: 'center' as const,
+      }}>
+        {sub}
+      </div>
+    </button>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Left panel
+// ─────────────────────────────────────────────
+const DashboardLeft = () => {
+  const directive         = useDirective();
+  const streak            = useGameStore(s => s.streak);
+  const lastClaimTimestamp = useGameStore(s => s.lastClaimTimestamp);
+  const juniorLevel       = useGameStore(s => s.juniorLevel);
+  const raidTickets       = useGameStore(s => s.raidTickets);
+  const setView           = useGameStore(s => s.actions.setCurrentView);
+  const event             = getCurrentEvent();
+  const daysLeft          = getDaysUntilNextEvent();
+
+  const hoursPassed       = Math.min(12, (Date.now() - lastClaimTimestamp) / 3_600_000);
+  const idleAccumulated   = Math.floor(hoursPassed * juniorLevel * 0.5);
+  const bufferPct         = (hoursPassed / 12) * 100;
+
+  return (
+    <div className="scroll">
+
+      {/* Directive */}
+      <div className="rail-card" style={{ borderLeft: '3px solid var(--amber)' }}>
+        <div className="rt">
+          <span style={{ color: 'var(--amber)' }}>▸ Directive · today</span>
+          <span className="grow" />
+          <span className="pill amber">P 1</span>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowHelp(true)}
-            title="Справка"
-            className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm text-slate-500 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 transition-all text-sm font-black"
-          >
-            ?
-          </button>
-          <button
-            onClick={() => setShowSettings(true)}
-            className="p-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-all text-lg shadow-sm cursor-pointer"
-          >
-            ⚙️
-          </button>
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12.5, color: 'var(--ink-00)', lineHeight: 1.45, marginBottom: 10 }}>
+          {directive.text}
         </div>
+        <button className="btn btn-amber btn-sm" style={{ width: '100%', justifyContent: 'center' }} onClick={() => setView(directive.view)}>
+          deploy ›
+        </button>
       </div>
 
-      <EventBanner />
-      <DailyChallengeWidget onStart={() => setCurrentView('daily-challenge')} />
-      <ReviewWidget onStart={() => setCurrentView('review')} />
-
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-12">
-        {stats.map(stat => (
-          <StatCard key={stat.label} {...stat} />
-        ))}
-      </div>
-
-      <div className="bg-white border border-slate-200 p-6 rounded-[2rem] mb-8 md:mb-12 relative overflow-hidden shadow-sm">
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-50 to-transparent pointer-events-none" />
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div className="flex-1">
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-xl animate-bounce">👨‍💻</span>
-              <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">Junior Dev Team</span>
-              <span className="px-2 py-0.5 bg-blue-50 border border-blue-200 rounded-full text-[8px] font-bold text-blue-700 uppercase">
-                Level {juniorLevel}
-              </span>
+      {/* Streak */}
+      <div className="rail-card">
+        <div className="rt">
+          <span>STREAK · DAILY LOGIN</span>
+          <span className="grow" />
+          <span className="pill">D {streak}</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{
+            width: 46, height: 46, borderRadius: '50%', flexShrink: 0,
+            background: 'radial-gradient(circle at 50% 65%, oklch(0.75 0.17 45 / 0.4), transparent 70%), oklch(0.18 0.03 50)',
+            border: '1px solid oklch(0.50 0.12 45)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            color: 'oklch(0.85 0.17 45)',
+          }}>
+            <Icons.Flame />
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.02em', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+              {streak}
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', fontWeight: 400, marginLeft: 4, letterSpacing: '0.1em' }}>дней</span>
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5 font-sans">Passive Code Production</h3>
-            <p className="text-[11px] text-slate-500 mb-4 leading-normal font-sans">
-              Ваши стажёры пишут автотесты и фиксят баги. Каждые 12 часов необходимо утверждать их PR, иначе буфер переполнится!
-            </p>
-            <div className="space-y-1">
-              <div className="flex justify-between text-[9px] font-bold text-slate-450 uppercase tracking-wider">
-                <span>PR Buffer Capacity</span>
-                <span>{hoursPassed.toFixed(1)}h / 12.0h</span>
-              </div>
-              <div className="w-full h-2.5 bg-slate-100 border border-slate-200 rounded-full overflow-hidden p-0.5">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500"
-                  style={{ width: `${bufferPercent}%` }}
-                />
-              </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const, marginTop: 4 }}>
+              {streak > 0 ? 'keep deploying!' : 'start today!'}
             </div>
           </div>
-          <div className="flex flex-col items-center justify-center shrink-0 min-w-[160px] p-4 bg-slate-50 border border-slate-200 rounded-2xl">
-            <span className="text-[8px] font-bold text-slate-450 uppercase tracking-widest mb-1">Unclaimed Gold</span>
-            <span className="text-3xl font-black text-slate-900 mb-3 flex items-center gap-1.5 font-mono">
-              {unclaimedGold} <span className="text-xl">💎</span>
-            </span>
-            <button
-              onClick={claim}
-              disabled={unclaimedGold === 0}
-              className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-100 disabled:opacity-40 text-white disabled:text-slate-400 font-bold text-[9px] uppercase tracking-wider rounded-xl transition-all shadow-sm cursor-pointer"
-            >
-              Approve PRs (Claim)
-            </button>
-            <span className="text-[8px] text-blue-600 font-black uppercase tracking-wider mt-2.5">
-              +{juniorLevel * 0.5} 💎 / Hour Passive
-            </span>
-          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-        {navItems.map(item => (
-          <button
-            key={item.view}
-            onClick={() => setCurrentView(item.view)}
-            className={`group relative bg-white border border-slate-200 p-6 md:p-8 rounded-3xl text-left ${item.color} transition-all overflow-hidden cursor-pointer shadow-sm`}
-          >
-            <div className="absolute top-0 right-0 p-4 text-4xl opacity-10 group-hover:opacity-30 group-hover:scale-110 transition-all">{item.icon}</div>
-            <span className={`text-[10px] font-black ${item.textColor} uppercase tracking-widest block mb-2`}>{item.label}</span>
-            <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-2">{item.title}</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">{item.desc}</p>
-          </button>
-        ))}
+      {/* Idle income */}
+      <div className="rail-card">
+        <div className="rt">
+          <span>IDLE INCOME</span>
+          <span className="grow" />
+          <span className="pill">{hoursPassed.toFixed(1)}h</span>
+        </div>
+        <div className="kv-grid" style={{ marginBottom: 8 }}>
+          <span className="k">Накоплено</span>
+          <span className="v amber">+{idleAccumulated} ◈</span>
+          <span className="k">Стажёров</span>
+          <span className="v">{juniorLevel} ур.</span>
+          <span className="k">Рейд-билеты</span>
+          <span className="v">{raidTickets} tkt</span>
+        </div>
+        <div className="track teal" style={{ marginTop: 4 }}>
+          <div className="fill" style={{ width: `${bufferPct}%` }} />
+        </div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4, letterSpacing: '0.08em' }}>
+          буфер {hoursPassed.toFixed(1)} / 12 ч
+        </div>
       </div>
 
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Dashboard" sections={DASHBOARD_HELP} />
-      <SettingsModal show={showSettings} onClose={() => setShowSettings(false)} />
+      {/* Weekly event */}
+      <div className="rail-card" style={{
+        paddingLeft: 22, position: 'relative', overflow: 'hidden',
+        background: 'linear-gradient(180deg, oklch(0.20 0.05 60) 0%, var(--bg-02) 100%)',
+        border: '1px solid oklch(0.42 0.10 60)',
+      }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 8, backgroundImage: 'repeating-linear-gradient(-45deg, var(--hazard) 0 4px, oklch(0.16 0.02 55) 4px 8px)', opacity: 0.6 }} />
+        <div className="rt">
+          <span style={{ color: 'var(--hazard)' }}>EVENT · WEEKLY</span><span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', marginLeft: 8, letterSpacing: '0.1em' }}>auto-rotate каждый пн</span>
+          <span className="grow" />
+          <span className="pill" style={{ color: 'var(--hazard)', borderColor: 'oklch(0.45 0.10 90)', background: 'var(--hazard-bed)' }}>LIVE</span>
+        </div>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: 15, color: 'var(--hazard)', letterSpacing: '0.04em', marginBottom: 4, textShadow: '0 0 6px oklch(0.78 0.17 90 / 0.4)' }}>
+          {event.name}
+        </div>
+        <div style={{ fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 6, lineHeight: 1.4 }}>{event.effect}</div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.12em', color: 'var(--ink-04)', textTransform: 'uppercase' as const, display: 'flex', alignItems: 'center', gap: 6 }}>
+          ENDS <span style={{ color: 'var(--hazard)', fontWeight: 600 }}>{daysLeft} d</span> · x{event.crystalMultiplier.toFixed(1)} ₿
+        </div>
+      </div>
+
     </div>
   );
 };
+
+// ─────────────────────────────────────────────
+// Constellation (center)
+// ─────────────────────────────────────────────
+const Constellation = () => {
+  const setView      = useGameStore(s => s.actions.setCurrentView);
+  const techDebt     = useGameStore(selectTechDebt);
+  const archiveLogs  = useGameStore(s => s.archiveLogs);
+  const onboardingStep = useGameStore(s => s.onboardingStep);
+  const now          = new Date();
+  const overdueCount = archiveLogs.filter(
+    (e: ArchiveEntry) => e.nextReviewDate && new Date(e.nextReviewDate) <= now,
+  ).length;
+
+  const [hoveredView, setHoveredView] = useState<string | null>(null);
+
+  const primaryNodes: (Omit<ModNodeProps, 'onClick'> & { view: ViewType })[] = [
+    { view: 'arena',          label: 'Arena',     sub: 'live · adaptive', color: 'amber',  icon: <Icons.Arena />,    badge: '!', top: '21%', left: '50%' },
+    { view: 'studio',         label: 'Sim Lab',   sub: '5 sim modes',     color: '',       icon: <Icons.Studio />,              top: '28%', left: '68%' },
+    { view: 'career',         label: 'Career',    sub: '4 tracks',        color: '',       icon: <Icons.Career />,              top: '48%', left: '80%' },
+    { view: 'mainframe',      label: 'Mainframe', sub: 'telemetry',       color: '',       icon: <Icons.Mainframe />,           top: '72%', left: '78%' },
+    { view: 'factions',       label: 'Factions',  sub: 'season 03',       color: 'amber',  icon: <Icons.Factions />,            top: '83%', left: '62%' },
+    { view: 'mentor',         label: 'Mentor',    sub: 'learning',        color: 'teal',   icon: <Icons.Mentor />,              top: '83%', left: '38%' },
+    { view: 'archive',        label: 'Archive',   sub: 'debt · SRS',      color: 'rust',   icon: <Icons.Archive />, badge: overdueCount > 0 ? overdueCount : undefined, top: '72%', left: '22%' },
+    { view: 'learning-paths', label: 'Paths',     sub: 'day tracker',     color: 'teal',   icon: <Icons.Paths />,               top: '48%', left: '20%' },
+    { view: 'matrix',         label: 'Matrix',    sub: '19 skills',       color: 'orchid', icon: <Icons.Matrix />,              top: '28%', left: '32%' },
+  ];
+
+  // Secondary small nodes — Tavern, Review, Training
+  const secondaryNodes: (Omit<ModNodeProps, 'onClick'> & { view: ViewType })[] = [
+    { view: 'review',   label: 'Review',   sub: `${overdueCount} due`, color: 'orchid', icon: <Icons.Review />,   size: 40, top: '10%', left: '34%' },
+    { view: 'training', label: 'Training', sub: 'quiz · fast',         color: '',       icon: <Icons.Training />, size: 40, top: '10%', left: '66%' },
+    { view: 'tavern',   label: 'Tavern',   sub: 'shop · items',        color: 'amber',  icon: <Icons.Tavern />,   size: 40, top: '94%', left: '50%' },
+  ];
+
+  return (
+    <div
+      className="corner-ticks"
+      style={{
+        flex: 1, position: 'relative', overflow: 'hidden', minHeight: 0,
+        background: [
+          'radial-gradient(55% 50% at 50% 50%, oklch(0.22 0.055 72) 0%, oklch(0.16 0.030 65) 35%, var(--bg-deepwell) 65%)',
+          'radial-gradient(30% 25% at 75% 15%, oklch(0.30 0.08 75 / 0.18), transparent)',
+          'radial-gradient(25% 20% at 20% 80%, oklch(0.22 0.04 240 / 0.12), transparent)',
+        ].join(', '),
+      }}
+    >
+      {/* Scanlines */}
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1, backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 2px, oklch(1 0 0 / 0.012) 2px 3px)' }} />
+      {/* Grid */}
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.35, backgroundImage: 'linear-gradient(0deg, transparent 0 39px, oklch(0.20 0.015 55) 39px 40px), linear-gradient(90deg, transparent 0 39px, oklch(0.20 0.015 55) 39px 40px)' }} />
+
+      {/* SVG — preserveAspectRatio="none" ensures spokes align with node positions */}
+      <svg
+        viewBox="0 0 1000 720"
+        preserveAspectRatio="none"
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 2 }}
+      >
+        <defs>
+          <radialGradient id="dash-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stopColor="oklch(0.82 0.15 76)" stopOpacity="0.22"/>
+            <stop offset="60%"  stopColor="oklch(0.55 0.12 76)" stopOpacity="0.04"/>
+            <stop offset="100%" stopColor="oklch(0.55 0.12 76)" stopOpacity="0"/>
+          </radialGradient>
+          <pattern id="hatch-rust" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="oklch(0.55 0.14 28)" strokeWidth="0.5" opacity="0.45"/>
+          </pattern>
+        </defs>
+
+        <circle cx="500" cy="360" r="340" fill="url(#dash-halo)"/>
+
+        {/* Concentric rings */}
+        <g stroke="oklch(0.28 0.020 55)" strokeWidth="0.6" fill="none" strokeDasharray="2 6">
+          <circle cx="500" cy="360" r="140"/>
+          <circle cx="500" cy="360" r="240"/>
+          <circle cx="500" cy="360" r="320"/>
+        </g>
+
+        {/* Meridians */}
+        <g stroke="oklch(0.30 0.020 55)" strokeWidth="0.5" opacity="0.55">
+          <line x1="500" y1="40"  x2="500" y2="680"/>
+          <line x1="160" y1="360" x2="840" y2="360"/>
+        </g>
+
+        {/* Primary spokes — core (500,360) to each node (matching % positions × 1000,720) */}
+        <g fill="none" opacity="0.6">
+          {/* Arena  50%×1000=500, 21%×720=151 */}
+          {isFeatureUnlocked('arena', onboardingStep) && <line x1="500" y1="360" x2="500" y2="151" stroke="oklch(0.75 0.14 76)" strokeWidth="1.5" strokeDasharray="3 5" className={hoveredView === 'arena' ? 'flow' : 'flow-slow'}/>}
+          {/* Studio 68%×1000=680, 28%×720=202 */}
+          {isFeatureUnlocked('studio', onboardingStep) && <line x1="500" y1="360" x2="680" y2="202" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'studio' ? 'flow' : 'flow-slow'}/>}
+          {/* Career 80%×1000=800, 48%×720=346 */}
+          {isFeatureUnlocked('career', onboardingStep) && <line x1="500" y1="360" x2="800" y2="346" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'career' ? 'flow' : 'flow-slow'}/>}
+          {/* Mainframe 78%×1000=780, 72%×720=518 */}
+          <line x1="500" y1="360" x2="780" y2="518" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mainframe' ? 'flow' : 'flow-slow'}/>
+          {/* Factions 62%×1000=620, 83%×720=598 */}
+          <line x1="500" y1="360" x2="620" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'factions' ? 'flow' : 'flow-slow'}/>
+          {/* Mentor 38%×1000=380, 83%×720=598 */}
+          {isFeatureUnlocked('mentor', onboardingStep) && <line x1="500" y1="360" x2="380" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mentor' ? 'flow' : 'flow-slow'}/>}
+          {/* Archive 22%×1000=220, 72%×720=518 */}
+          {isFeatureUnlocked('archive', onboardingStep) && <line x1="500" y1="360" x2="220" y2="518" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'archive' ? 'flow' : 'flow-slow'}/>}
+          {/* Paths 20%×1000=200, 48%×720=346 */}
+          {isFeatureUnlocked('learning-paths', onboardingStep) && <line x1="500" y1="360" x2="200" y2="346" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'learning-paths' ? 'flow' : 'flow-slow'}/>}
+          {/* Matrix 32%×1000=320, 28%×720=202 */}
+          {isFeatureUnlocked('matrix', onboardingStep) && <line x1="500" y1="360" x2="320" y2="202" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'matrix' ? 'flow' : 'flow-slow'}/>}
+        </g>
+
+        {/* Secondary spokes (faint, to small nodes) */}
+        <g fill="none" opacity="0.3" strokeDasharray="1 6">
+          {/* Review 34%×1000=340, 10%×720=72 */}
+          {isFeatureUnlocked('review', onboardingStep) && <line x1="500" y1="360" x2="340" y2="72" stroke="oklch(0.68 0.13 320)" strokeWidth="0.8"/>}
+          {/* Training 66%×1000=660, 10%×720=72 */}
+          {isFeatureUnlocked('training', onboardingStep) && <line x1="500" y1="360" x2="660" y2="72" stroke="oklch(0.50 0.05 70)" strokeWidth="0.8"/>}
+          {/* Tavern 50%×1000=500, 94%×720=677 */}
+          {isFeatureUnlocked('tavern', onboardingStep) && <line x1="500" y1="360" x2="500" y2="677" stroke="oklch(0.75 0.14 76)" strokeWidth="0.8"/>}
+        </g>
+
+        {/* Outer mesh */}
+        <g stroke="oklch(0.28 0.020 55)" strokeWidth="0.6" fill="none" opacity="0.6">
+          <path d="M 320 202 Q 250 280 200 346"/>
+          <path d="M 200 346 Q 200 440 220 518"/>
+          <path d="M 220 518 Q 290 570 380 598"/>
+          <path d="M 380 598 Q 500 640 620 598"/>
+          <path d="M 620 598 Q 700 560 780 518"/>
+          <path d="M 780 518 Q 820 430 800 346"/>
+          <path d="M 800 346 Q 740 280 680 202"/>
+          <path d="M 680 202 Q 590 170 500 151"/>
+          <path d="M 500 151 Q 410 175 320 202"/>
+        </g>
+
+        {/* Weak zone (tech debt) */}
+        {techDebt > 5 && (
+          <>
+            <path d="M 500 360 L 120 510 A 320 320 0 0 1 160 200 Z" fill="url(#hatch-rust)" opacity={Math.min(0.65, techDebt / TECH_DEBT_THRESHOLD)}/>
+            <text x="195" y="450" fill="oklch(0.55 0.13 28)" fontFamily="JetBrains Mono" fontSize="9" letterSpacing="2" opacity="0.6">
+              DEBT {techDebt}/{TECH_DEBT_THRESHOLD}
+            </text>
+          </>
+        )}
+
+        {/* Distant micro-stars — layer 1 (brighter) */}
+        <g fill="oklch(0.58 0.04 72)">
+          <circle cx="80"  cy="80"  r="1"/>
+          <circle cx="160" cy="120" r="0.8"/>
+          <circle cx="120" cy="240" r="1"/>
+          <circle cx="60"  cy="380" r="0.7"/>
+          <circle cx="90"  cy="610" r="1"/>
+          <circle cx="180" cy="660" r="0.7"/>
+          <circle cx="900" cy="100" r="1"/>
+          <circle cx="930" cy="220" r="0.8"/>
+          <circle cx="950" cy="430" r="0.7"/>
+          <circle cx="890" cy="600" r="1"/>
+          <circle cx="820" cy="660" r="0.7"/>
+          <circle cx="500" cy="50"  r="1"/>
+          <circle cx="500" cy="690" r="0.8"/>
+        </g>
+        {/* Layer 2 (dimmer, denser) */}
+        <g fill="oklch(0.38 0.02 65)">
+          <circle cx="40"  cy="150" r="0.8"/>
+          <circle cx="200" cy="50"  r="0.7"/>
+          <circle cx="140" cy="500" r="1"/>
+          <circle cx="30"  cy="600" r="0.7"/>
+          <circle cx="250" cy="690" r="0.8"/>
+          <circle cx="750" cy="50"  r="1"/>
+          <circle cx="970" cy="320" r="0.7"/>
+          <circle cx="980" cy="560" r="0.8"/>
+          <circle cx="850" cy="700" r="0.7"/>
+          <circle cx="650" cy="700" r="0.8"/>
+          <circle cx="350" cy="700" r="0.7"/>
+          <circle cx="200" cy="180" r="0.6"/>
+          <circle cx="800" cy="180" r="0.6"/>
+          <circle cx="70"  cy="260" r="0.6"/>
+          <circle cx="960" cy="140" r="0.6"/>
+        </g>
+        {/* Twinkle stars (brightest, single pixels) */}
+        <g fill="oklch(0.75 0.06 80)" opacity="0.7">
+          <circle cx="108" cy="44"  r="1.2"/>
+          <circle cx="870" cy="62"  r="1.1"/>
+          <circle cx="52"  cy="460" r="1.2"/>
+          <circle cx="955" cy="510" r="1.1"/>
+          <circle cx="300" cy="30"  r="1"/>
+          <circle cx="700" cy="710" r="1"/>
+        </g>
+
+        {/* Coordinate labels */}
+        <text x="14"  y="20"  fill="oklch(0.30 0.02 65)" fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">000 / 000</text>
+        <text x="986" y="20"  textAnchor="end" fill="oklch(0.30 0.02 65)" fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">1000 / 000</text>
+        <text x="14"  y="710" fill="oklch(0.30 0.02 65)" fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">000 / 720</text>
+        <text x="986" y="710" textAnchor="end" fill="oklch(0.30 0.02 65)" fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">1000 / 720</text>
+      </svg>
+
+      {/* HTML overlay */}
+      <div style={{ position: 'absolute', inset: 0, zIndex: 3 }}>
+
+        {/* Frame annotations */}
+        {[
+          { style: { top: 14, left: 22 },   text: '↑ N · CORE LOOPS',    color: 'var(--ink-05)' },
+          { style: { top: 14, right: 22 },   text: `SRS QUEUE · ${overdueCount} due →`, color: overdueCount > 0 ? 'var(--rust)' : 'var(--ink-05)' },
+          { style: { bottom: 14, left: 22 }, text: '↗ PASSIVE INCOME',    color: 'var(--teal)' },
+          { style: { bottom: 14, right: 22 },text: `⚠ DEBT · ${techDebt}/${TECH_DEBT_THRESHOLD}`, color: techDebt > 15 ? 'var(--rust)' : 'var(--ink-05)' },
+        ].map((ann, i) => (
+          <div key={i} style={{ position: 'absolute', ...ann.style, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: ann.color }}>
+            {ann.text}
+          </div>
+        ))}
+
+        {/* Brain center — Oracle Core */}
+        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 200, height: 200, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' as const, pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', inset: 30, background: 'radial-gradient(circle at 35% 30%, oklch(0.32 0.10 70), oklch(0.18 0.04 55) 70%)', border: '1.5px solid var(--amber-dim)', borderRadius: '50%', boxShadow: 'inset 0 0 40px var(--amber-glow), 0 0 30px var(--amber-glow), 0 0 0 12px oklch(0.10 0.015 55 / 0.4)' }}>
+            <div style={{ position: 'absolute', inset: -8, border: '1px dashed var(--amber-faint)', borderRadius: '50%', opacity: 0.5, animation: 'spin 60s linear infinite' }} />
+            <div style={{ position: 'absolute', inset: '30%', background: 'radial-gradient(circle, var(--amber) 0%, transparent 70%)', opacity: 0.5, animation: 'pulse-bright 2.6s ease-in-out infinite' }} />
+          </div>
+          <div style={{ position: 'relative', zIndex: 2, fontFamily: 'var(--font-display)', fontSize: 28, color: 'var(--amber)', textShadow: '0 0 16px var(--amber-glow)', letterSpacing: '0.05em' }}>⌬</div>
+          <div style={{ position: 'relative', zIndex: 2, marginTop: 4, fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, letterSpacing: '0.24em', color: 'var(--amber)', textShadow: '0 0 6px var(--amber-glow)' }}>ORACLE · CORE</div>
+        </div>
+
+        {/* Primary nodes */}
+        {primaryNodes.map(node => {
+          if (!isFeatureUnlocked(node.view, onboardingStep)) return null;
+          return (
+            <ModNode
+              key={node.view}
+              {...node}
+              onClick={() => setView(node.view)}
+              onHoverStart={() => setHoveredView(node.view)}
+              onHoverEnd={() => setHoveredView(null)}
+            />
+          );
+        })}
+
+        {/* Secondary nodes */}
+        {secondaryNodes.map(node => {
+          if (!isFeatureUnlocked(node.view, onboardingStep)) return null;
+          return (
+            <ModNode
+              key={node.view}
+              {...node}
+              onClick={() => setView(node.view)}
+              onHoverStart={() => setHoveredView(node.view)}
+              onHoverEnd={() => setHoveredView(null)}
+            />
+          );
+        })}
+
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Center panel
+// ─────────────────────────────────────────────
+const DashboardCenter = () => {
+  const directive = useDirective();
+  const setView   = useGameStore(s => s.actions.setCurrentView);
+
+  return (
+    <>
+      <div className="panel-head">
+        <span className="label">Vault · Constellation</span>
+        <span className="sub">· все модули · клик для входа</span>
+        <span className="grow" />
+        <span className="pill-tag amber">Oracle · Groq</span>
+        <span className="pill-tag teal">12 modules</span>
+      </div>
+
+      <Constellation />
+
+      {/* Directive strip */}
+      <div style={{ padding: '14px 22px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 20, alignItems: 'center', background: 'var(--bg-01)', borderTop: '1px solid oklch(0.08 0.015 50)', boxShadow: 'inset 0 1px 0 var(--line-soft)', flexShrink: 0 }}>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', fontWeight: 700, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ display: 'inline-block', width: 6, height: 6, borderRadius: '50%', background: 'var(--amber)', boxShadow: '0 0 6px var(--amber-glow)', animation: 'pulse-soft 1.6s ease-in-out infinite' }} />
+            Directive · Priority 1
+          </div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, color: 'var(--ink-00)', fontWeight: 500, lineHeight: 1.35 }}>
+            {directive.text}{' '}
+            <span style={{ color: 'var(--ink-04)', fontWeight: 400 }}>· награда {directive.reward}</span>
+          </div>
+        </div>
+        <button className="cta-jumbo" onClick={() => setView(directive.view)}>
+          Deploy session <span className="arrow">›</span>
+        </button>
+      </div>
+    </>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Right panel — real telemetry data
+// ─────────────────────────────────────────────
+const DashboardRight = () => {
+  const skills               = useGameStore(s => s.skills);
+  const activeOffer          = useGameStore(s => s.activeOffer);
+  const raidTickets          = useGameStore(s => s.raidTickets);
+  const inventory            = useGameStore(s => s.inventory);
+  const activeLearningPathId = useGameStore(s => s.activeLearningPathId);
+  const learningPathProgress = useGameStore(s => s.learningPathProgress);
+  const currentFocus         = useGameStore(selectCurrentFocus);
+  const techDebt             = useGameStore(selectTechDebt);
+
+  const readiness  = computeReadiness(skills);
+  const weaknesses = getTopWeaknesses(readiness, 3);
+  const n          = readiness.length;
+
+  const activePath = activeLearningPathId
+    ? LEARNING_PATHS.find(p => p.id === activeLearningPathId)
+    : null;
+  const pathProgress = activeLearningPathId
+    ? (learningPathProgress[activeLearningPathId] ?? 0)
+    : 0;
+
+  // Radar polygon
+  const cx = 50, cy = 55, r = 40;
+  const angleStep = n > 0 ? (2 * Math.PI) / n : 0;
+  const toXY = (i: number, val: number) => {
+    const a = i * angleStep - Math.PI / 2;
+    return [cx + (val / 100) * r * Math.cos(a), cy + (val / 100) * r * Math.sin(a)];
+  };
+  const dataPath = readiness.map(({ readiness: v }, i) => {
+    const [x, y] = toXY(i, v);
+    return `${x},${y}`;
+  }).join(' ');
+  const worstIdx = weaknesses.length > 0
+    ? readiness.findIndex(p => p.category === weaknesses[0].category)
+    : -1;
+  const [wx, wy] = worstIdx >= 0 ? toXY(worstIdx, weaknesses[0].readiness) : [0, 0];
+
+  return (
+    <div className="scroll">
+
+      {/* Weakness Radar */}
+      <div className="rail-card">
+        <div className="rt">
+          <span>WEAKNESS RADAR</span>
+          <span className="grow" />
+          <span className="pill amber">live</span>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '90px 1fr', gap: 12, alignItems: 'center', marginTop: 2 }}>
+          <svg viewBox="0 0 100 100" style={{ width: 90, height: 90, display: 'block' }}>
+            <g stroke="oklch(0.28 0.020 55)" fill="none" strokeWidth="0.6">
+              {n > 0 && [0.33, 0.67, 1].map(f => (
+                <polygon key={f} points={Array.from({ length: n }, (_, i) => {
+                  const a = i * angleStep - Math.PI / 2;
+                  return `${cx + r * f * Math.cos(a)},${cy + r * f * Math.sin(a)}`;
+                }).join(' ')} />
+              ))}
+              {Array.from({ length: n }, (_, i) => {
+                const a = i * angleStep - Math.PI / 2;
+                return <line key={i} x1={cx} y1={cy} x2={cx + r * Math.cos(a)} y2={cy + r * Math.sin(a)} stroke="oklch(0.35 0.020 55)" strokeWidth="0.5" />;
+              })}
+            </g>
+            {n > 0 && <polygon points={dataPath} fill="oklch(0.78 0.14 76 / 0.25)" stroke="oklch(0.78 0.14 76)" strokeWidth="1"/>}
+            {worstIdx >= 0 && <circle cx={wx} cy={wy} r="2.5" fill="var(--rust)" stroke="oklch(0.16 0.02 30)" strokeWidth="0.6"/>}
+          </svg>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontFamily: 'var(--font-mono)', fontSize: 9.5 }}>
+            {readiness.slice(0, 5).map(p => (
+              <div key={p.category} style={{ display: 'grid', gridTemplateColumns: '8px 1fr auto', gap: 6, alignItems: 'center' }}>
+                <div style={{ width: 8, height: 8, borderRadius: 2, background: weaknesses.some(w => w.category === p.category) ? 'var(--rust)' : 'var(--amber)' }} />
+                <span style={{ color: 'var(--ink-03)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const }}>{p.label}</span>
+                <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{p.readiness}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Active offer */}
+      {activeOffer ? (
+        <div className="rail-card" style={{ borderLeft: '3px solid var(--amber)' }}>
+          <div className="rt">
+            <span style={{ color: 'var(--amber)' }}>OFFER · ACTIVE</span>
+            <span className="grow" />
+            <span className="pill amber">{activeOffer.companyName}</span>
+          </div>
+          <div className="kv-grid">
+            <span className="k">XP mult</span>    <span className="v amber">×{activeOffer.multipliers.exp.toFixed(2)}</span>
+            <span className="k">Gold mult</span>   <span className="v amber">×{activeOffer.multipliers.gold.toFixed(2)}</span>
+            <span className="k">Debt /wk</span>    <span className="v rust">+{activeOffer.techDebtPenalty}</span>
+          </div>
+        </div>
+      ) : (
+        <div className="rail-card">
+          <div className="rt"><span>OFFER · NONE</span></div>
+          <div style={{ fontSize: 11.5, color: 'var(--ink-04)', lineHeight: 1.5 }}>
+            Нет активного оффера. Зайди в <span style={{ color: 'var(--ink-02)' }}>Career</span> чтобы пройти собеседование.
+          </div>
+        </div>
+      )}
+
+      {/* Active learning path */}
+      {activePath ? (
+        <div className="rail-card">
+          <div className="rt">
+            <span>PATH · IN PROGRESS</span>
+            <span className="grow" />
+            <span className="pill teal" style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}>
+              DAY {pathProgress}
+            </span>
+          </div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>{activePath.title ?? activePath.id}</div>
+          <div className="track teal" style={{ marginBottom: 4 }}>
+            <div className="fill" style={{ width: `${Math.min(100, (pathProgress / ((activePath as { durationDays?: number }).durationDays ?? 90)) * 100)}%` }} />
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)' }}>
+            {pathProgress} / {(activePath as { durationDays?: number }).durationDays ?? 90} дней
+          </div>
+        </div>
+      ) : null}
+
+      {/* Inventory + Raid tickets */}
+      <div className="rail-card">
+        <div className="rt"><span>ASSETS</span></div>
+        <div className="kv-grid">
+          <span className="k">Рейд-билеты</span> <span className="v">{raidTickets} tkt</span>
+          <span className="k">Артефакты</span>    <span className="v">{inventory.length} items</span>
+          <span className="k">Фокус</span>        <span className={`v${currentFocus < 5 ? ' rust' : ' amber'}`}>{currentFocus}/{MAX_FOCUS_CAPACITY} ep</span>
+          <span className="k">Tech Debt</span>    <span className={`v${techDebt >= TECH_DEBT_THRESHOLD * 0.8 ? ' rust' : ''}`}>{techDebt}/{TECH_DEBT_THRESHOLD}</span>
+        </div>
+      </div>
+
+      {/* Top weaknesses */}
+      {weaknesses.length > 0 && (
+        <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)' }}>
+          <div className="rt"><span style={{ color: 'var(--rust)' }}>⚠ WEAK ZONES</span></div>
+          {weaknesses.map(w => (
+            <div key={w.category} style={{ marginBottom: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4, fontFamily: 'var(--font-mono)', fontSize: 9.5 }}>
+                <span style={{ color: 'var(--ink-03)' }}>{w.label}</span>
+                <span style={{ color: 'var(--rust)', fontWeight: 700 }}>{w.readiness}%</span>
+              </div>
+              <div className="track rust"><div className="fill" style={{ width: `${w.readiness}%` }} /></div>
+            </div>
+          ))}
+        </div>
+      )}
+
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Export
+// ─────────────────────────────────────────────
+export const DashboardPage = () => (
+  <PanelLayout
+    leftLabel="Operator · Briefing"
+    rightLabel="Telemetry"
+    rightSub="live"
+    left={<DashboardLeft />}
+    right={<DashboardRight />}
+  >
+    <DashboardCenter />
+  </PanelLayout>
+);

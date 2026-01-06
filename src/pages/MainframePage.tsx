@@ -1,274 +1,579 @@
 import { useState } from 'react';
-import { ViewHeader } from '../widgets/ViewHeader';
-import { HelpDrawer } from '../widgets/HelpDrawer';
-import type { HelpSection } from '../widgets/HelpDrawer';
+import { PanelLayout } from '../shared/ui/vault';
 import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
+import { CATEGORY_LABELS } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
-import { WeaknessRadar } from '../features/weakness-radar/ui/WeaknessRadar';
-import { SessionJournal } from '../features/interview-journal/ui/SessionJournal';
-import { PortfolioModal } from '../features/portfolio-export/ui/PortfolioModal';
+import { computeReadiness, getTopWeaknesses } from '../entities/archive/lib/weaknessCalc';
 import { PrestigeSection } from '../features/prestige/ui/PrestigeSection';
+import { NARRATIVE_SCENES } from '../data/narrative/scenes';
+import { ACHIEVEMENTS } from '../data/achievements';
+import type { AchievementState } from '../data/achievements';
+import { formatPortfolio } from '../features/portfolio-export/lib/formatPortfolio';
 
-const MAINFRAME_HELP: HelpSection[] = [
-  {
-    icon: '📊',
-    title: 'Техдолг Registry',
-    content: 'Показывает текущее количество техдолга. При достижении 20 — кристаллы на Арене замораживаются. Управляй через Archive.',
-  },
-  {
-    icon: '🧠',
-    title: 'Neural Heat (Токены)',
-    content: 'Счётчик эффективных токенов Оракула. Чем выше балл оценки — тем больше токенов засчитывается. Мильстоны: 10K, 50K, 250K токенов.',
-    tips: [
-      'Neophyte Node — 10 000 токенов',
-      'Data Weaver — 50 000 токенов',
-      'Oracle Incarnate — 250 000 токенов',
-    ],
-  },
-  {
-    icon: '🔗',
-    title: 'Провайдер Affinities',
-    content: 'Статистика по каждому ЛЛМ-провайдеру. Corporate Loyalties — звания за активное использование определённых провайдеров.',
-  },
-  {
-    icon: '💻',
-    title: 'Матрица навыков',
-    content: 'Уровни в каждой категории (Frontend, Backend, DevOps...). Прокачивается через ответы на Арене. Важно для разблокировки навыков в IT Competency Matrix.',
-  },
+const TOKEN_MILESTONES = [
+  { threshold: 10_000,  label: 'Neophyte Node',    icon: 'M12 3L14 9L21 9L15 13L17 21L12 17L7 21L9 13L3 9L10 9Z' },
+  { threshold: 50_000,  label: 'Data Weaver',       icon: 'M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z' },
+  { threshold: 250_000, label: 'Oracle Incarnate',  icon: 'M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 17L7 12L8.41 10.59L12 14.17L15.59 10.58L17 12L12 17Z' },
 ];
 
-export function MainframePage() {
-  const [showHelp, setShowHelp] = useState(false);
-  const [showPortfolio, setShowPortfolio] = useState(false);
-  // Subscribe to Zustand state
-  const level = useGameStore(state => state.level);
-  const telemetry = useGameStore(state => state.telemetry);
-  const skills = useGameStore(state => state.skills);
-  const providers = useGameStore(state => state.providers);
-  const techDebt = useGameStore(selectTechDebt);
+const getProviderDotColor = (id: string) => {
+  if (id.includes('groq'))       return { color: 'var(--amber)',        shadow: 'var(--amber-glow)',            cls: 'groq' };
+  if (id.includes('openai'))     return { color: 'var(--teal)',         shadow: 'var(--teal)',                 cls: 'openai' };
+  if (id.includes('anthropic'))  return { color: 'oklch(0.65 0.13 30)', shadow: 'oklch(0.65 0.13 30)',         cls: 'anthropic' };
+  if (id.includes('openrouter')) return { color: 'var(--orchid)',       shadow: 'oklch(0.68 0.13 320 / 0.5)', cls: 'openrouter' };
+  return { color: 'var(--ink-04)', shadow: 'none', cls: '' };
+};
 
-  // Store actions
-  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
+// ─────────────────────────────────────────────
+// Left — Prestige + Titles + Lifetime Core
+// ─────────────────────────────────────────────
+const MainframeLeft = () => {
+  const tokens         = useGameStore(s => s.telemetry.totalEffectiveTokens);
+  const archiveLogs    = useGameStore(s => s.archiveLogs);
+  const offers         = useGameStore(s => s.offers);
+  const activeOffer    = useGameStore(s => s.activeOffer);
+  const clearedQs      = useGameStore(s => s.clearedQuestions);
 
-  const getMilestoneProgress = () => {
-    if (telemetry.totalEffectiveTokens < 10000) return { next: 10000, label: 'Neophyte Node', progress: telemetry.totalEffectiveTokens / 10000 };
-    if (telemetry.totalEffectiveTokens < 50000) return { next: 50000, label: 'Data Weaver', progress: telemetry.totalEffectiveTokens / 50000 };
-    if (telemetry.totalEffectiveTokens < 250000) return { next: 250000, label: 'Oracle Incarnate', progress: telemetry.totalEffectiveTokens / 250000 };
-    return { next: 250000, label: 'MAX', progress: 1 };
-  };
+  const allScores = archiveLogs.filter(l => l.score > 0).map(l => l.score);
+  const avgScore  = allScores.length ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length) : 0;
 
-  const currentProg = getMilestoneProgress();
+  const sortedLogs = [...archiveLogs].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  let bestStreak = 0, cur = 0;
+  for (const log of sortedLogs) {
+    if (log.score >= 90) { cur++; bestStreak = Math.max(bestStreak, cur); }
+    else cur = 0;
+  }
 
   return (
-    <div className="w-full max-w-xl px-1 md:px-0">
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="The Mainframe" sections={MAINFRAME_HELP} />
-      <ViewHeader title="The Neural Matrix" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
+    <div className="scroll">
 
-      <div className="mt-6 md:mt-8 space-y-6 animate-in slide-in-from-bottom-4 duration-500">
+      {/* Prestige */}
+      <PrestigeSection />
 
-        {/* Today's Session Journal */}
-        <SessionJournal />
+      {/* Titles */}
+      <div className="rail-card" style={{ marginTop: 14 }}>
+        <div className="rt">
+          <span>TITLES</span>
+          <span className="grow" />
+          <span className="pill">{TOKEN_MILESTONES.filter(m => tokens >= m.threshold).length} / {TOKEN_MILESTONES.length}</span>
+        </div>
+        {TOKEN_MILESTONES.map(m => {
+          const earned = tokens >= m.threshold;
+          const inProgress = !earned && tokens > 0;
+          const pct = Math.min(100, (tokens / m.threshold) * 100);
+          return (
+            <div key={m.threshold} style={{
+              display: 'grid', gridTemplateColumns: '26px 1fr auto', gap: 8, alignItems: 'center',
+              padding: '8px 10px',
+              background: earned ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+              border: `1px solid ${earned ? 'var(--amber-dim)' : 'var(--line)'}`,
+              borderLeft: `3px solid ${earned ? 'var(--amber)' : 'var(--line)'}`,
+              borderRadius: 'var(--r-sm)', marginBottom: 4,
+            }}>
+              <div style={{ width: 26, height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', color: earned ? 'var(--amber)' : 'var(--ink-05)' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d={m.icon} /></svg>
+              </div>
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 600, letterSpacing: '0.06em', color: earned ? 'var(--amber)' : 'var(--ink-03)', textTransform: 'uppercase' as const }}>{m.label}</div>
+                {inProgress && (
+                  <div className="track" style={{ height: 3, marginTop: 3 }}>
+                    <div className="fill" style={{ width: `${pct}%` }} />
+                  </div>
+                )}
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: earned ? 'var(--amber)' : 'var(--ink-05)', letterSpacing: '0.06em' }}>
+                {earned ? '✓' : `${(m.threshold / 1000).toFixed(0)}k`}
+              </div>
+            </div>
+          );
+        })}
+      </div>
 
-        {/* Interview Readiness Radar */}
-        <WeaknessRadar />
+      {/* Lifetime Core */}
+      <div className="rail-card" style={{ marginTop: 14 }}>
+        <div className="rt"><span>LIFETIME · CORE</span></div>
+        {[
+          { k: 'Answers',       v: archiveLogs.length.toString(),               color: 'var(--ink-01)' },
+          { k: 'Avg score',     v: avgScore > 0 ? avgScore.toString() : '—',    color: 'var(--teal)' },
+          { k: '≥ 90 streak',  v: bestStreak.toString(),                        color: 'var(--amber)' },
+          { k: 'Offers earned', v: offers.length.toString(),                    color: 'var(--orchid)' },
+          { k: 'Cleared Qs',   v: (clearedQs ?? []).length.toString(),          color: 'var(--amber)' },
+        ].map(row => (
+          <div key={row.k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '5px 0', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)' }}>
+            <span style={{ fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--ink-04)' }}>{row.k}</span>
+            <span style={{ fontSize: 14, fontWeight: 700, color: row.color, fontVariantNumeric: 'tabular-nums' }}>{row.v}</span>
+          </div>
+        ))}
+        {activeOffer && (
+          <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--orchid)', letterSpacing: '0.08em' }}>
+            ACTIVE: {activeOffer.companyName}
+          </div>
+        )}
+      </div>
 
-        {/* Prestige System */}
-        <PrestigeSection />
+    </div>
+  );
+};
 
-        {/* Practice Modes */}
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            onClick={() => setCurrentView('system-design')}
-            className="py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
-          >
-            🏗️ System Design Canvas
-          </button>
-          <button
-            onClick={() => setCurrentView('code-review')}
-            className="py-3 bg-violet-600 hover:bg-violet-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
-          >
-            🔍 Code Review Arena
-          </button>
-          <button
-            onClick={() => setCurrentView('learning-paths')}
-            className="py-3 col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
-          >
-            🗺️ Learning Paths
-          </button>
-          <button
-            onClick={() => level >= 10 ? setCurrentView('mentor') : undefined}
-            disabled={level < 10}
-            title={level < 10 ? 'Требуется уровень 10' : undefined}
-            className="py-3 col-span-2 bg-amber-600 hover:bg-amber-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
-          >
-            🎓 Mentor Mode {level < 10 ? `(Lvl 10)` : ''}
-          </button>
+// ─────────────────────────────────────────────
+// Section header helper
+// ─────────────────────────────────────────────
+const SectionHead = ({ color, label, sub }: { color: string; label: string; sub?: string }) => (
+  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color, marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+    <span>● {label}</span>
+    <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg, ${color}40, transparent)` }} />
+    {sub && <span style={{ color: 'var(--ink-05)', fontSize: 9 }}>{sub}</span>}
+  </div>
+);
+
+// ─────────────────────────────────────────────
+// Center — Telemetry + Radar + Providers + Narrative + Journal + Achievements
+// ─────────────────────────────────────────────
+const MainframeCenter = () => {
+  const skills             = useGameStore(s => s.skills);
+  const level              = useGameStore(s => s.level);
+  const seenNarrative      = useGameStore(s => s.seenNarrativeScenes);
+  const archiveLogs        = useGameStore(s => s.archiveLogs);
+  const streak             = useGameStore(s => s.streak);
+  const prestige           = useGameStore(s => s.prestige);
+  const telemetry          = useGameStore(s => s.telemetry);
+  const providers          = useGameStore(s => s.providers);
+  const clearedQuestions   = useGameStore(s => s.clearedQuestions);
+  const offers             = useGameStore(s => s.offers);
+  const activeOffer        = useGameStore(s => s.activeOffer);
+  const unlockedSkills     = useGameStore(s => s.unlockedSkills);
+  const selectedCategories = useGameStore(s => s.selectedCategories);
+  const techDebt           = useGameStore(selectTechDebt);
+
+  const tokens = telemetry.totalEffectiveTokens;
+
+  // ── Weakness Radar ─────────────────────────
+  const readiness  = computeReadiness(skills);
+  const weaknesses = getTopWeaknesses(readiness, 3);
+  const n          = readiness.length;
+  const cx = 50, cy = 55, r = 40;
+  const angleStep = n > 0 ? (2 * Math.PI) / n : 0;
+  const toXY = (i: number, val: number): [number, number] => {
+    const a = i * angleStep - Math.PI / 2;
+    return [cx + (val / 100) * r * Math.cos(a), cy + (val / 100) * r * Math.sin(a)];
+  };
+  const dataPath = readiness.map(({ readiness: v }, i) => {
+    const [x, y] = toXY(i, v);
+    return `${x},${y}`;
+  }).join(' ');
+  const worstIdx = weaknesses.length > 0 ? readiness.findIndex(p => p.category === weaknesses[0].category) : -1;
+  const [wx, wy] = worstIdx >= 0 ? toXY(worstIdx, weaknesses[0].readiness) : [0, 0];
+
+  // ── Provider Mix ───────────────────────────
+  const totalProviderTokens = Object.values(telemetry.providerTokens).reduce((a, b) => a + b, 0);
+  const maxProviderCount    = Math.max(...Object.values(telemetry.providerTokens), 1);
+  const hasProviders = Object.keys(telemetry.providerTokens).length > 0;
+
+  // ── Narrative ──────────────────────────────
+  const seenCount = NARRATIVE_SCENES.filter(s => seenNarrative.includes(s.id) || level >= s.level).length;
+
+  // ── Session Journal ─────────────────────────
+  const sevenDaysAgo = Date.now() - 7 * 86_400_000;
+  const recentLogs   = archiveLogs.filter(l => new Date(l.date).getTime() >= sevenDaysAgo);
+  const byDate       = recentLogs.reduce<Record<string, typeof recentLogs>>((acc, log) => {
+    const d = log.date.slice(0, 10);
+    if (!acc[d]) acc[d] = [];
+    acc[d].push(log);
+    return acc;
+  }, {});
+  const journalDays = Object.entries(byDate)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .slice(0, 5);
+
+  const formatJournalEntry = (_date: string, logs: typeof recentLogs): string => {
+    const count    = logs.length;
+    const avgScore = count > 0 ? Math.round(logs.reduce((s, l) => s + l.score, 0) / count) : 0;
+    const cats     = [...new Set(logs.map(l => l.category).filter(Boolean))].slice(0, 3).join(' · ');
+    const refactors = logs.filter(l => l.refactored).length;
+    const raids    = logs.filter(l => l.type === 'raid').length;
+    let text = `${count} answer${count !== 1 ? 's' : ''}`;
+    if (cats) text += ` · ${cats}`;
+    text += ` · avg score ${avgScore}`;
+    if (refactors > 0) text += `. Refactored: ${refactors}.`;
+    if (raids > 0) text += ` Boss raid completed.`;
+    return text;
+  };
+
+  const formatDateLabel = (iso: string): string => {
+    const d = new Date(iso);
+    const today = new Date();
+    const diffDays = Math.floor((today.getTime() - d.getTime()) / 86_400_000);
+    const months   = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const base     = `${d.getDate()} ${months[d.getMonth()]}`;
+    if (diffDays === 0) return `${base} · TODAY`;
+    if (diffDays === 1) return `${base} · YESTERDAY`;
+    return base;
+  };
+
+  // ── Achievements ────────────────────────────
+  const achState: AchievementState = {
+    level, streak, prestige,
+    totalEffectiveTokens: tokens,
+    clearedQuestions, archiveLogs, offers, activeOffer,
+    unlockedSkills, selectedCategories,
+  };
+  const earnedCount = ACHIEVEMENTS.filter(a => {
+    const s = a.check(achState);
+    return s === 'earned' || s === 'earned-rare';
+  }).length;
+
+  // ── Core Telemetry ─────────────────────────
+  const totalAnswers = archiveLogs.length;
+  const allScores    = archiveLogs.filter(l => l.score > 0).map(l => l.score);
+  const avgScore     = allScores.length ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length) : 0;
+  const refactored   = archiveLogs.filter(l => l.refactored).length;
+  const sortedLogs   = [...archiveLogs].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  let bestStreak = 0, curStreak = 0;
+  for (const log of sortedLogs) {
+    if (log.score >= 90) { curStreak++; bestStreak = Math.max(bestStreak, curStreak); }
+    else curStreak = 0;
+  }
+
+  const TELEMETRY_TILES = [
+    { k: 'Total tokens', v: tokens.toLocaleString(),                            sub: 'score-weighted',   color: 'var(--amber)' },
+    { k: 'Answers',      v: totalAnswers.toString(),                            sub: `${archiveLogs.filter(l => l.type === 'raid').length} raids`, color: 'var(--ink-01)' },
+    { k: 'Avg score',    v: avgScore > 0 ? avgScore.toString() : '—',          sub: 'all time',         color: 'var(--teal)' },
+    { k: '≥ 90 streak',  v: bestStreak.toString(),                              sub: 'consecutive',      color: 'var(--amber)' },
+    { k: 'Refactors',    v: refactored.toString(),                              sub: '+10 ◈ each',       color: 'var(--teal)' },
+    { k: 'Offers earned',v: offers.length.toString(),                           sub: activeOffer ? `active: ${activeOffer.companyName}` : 'none active', color: 'var(--orchid)' },
+  ];
+
+  return (
+    <div style={{ flex: 1, overflowY: 'auto', padding: 22, background: 'var(--bg-deepwell)', minHeight: 0 }}>
+
+      {/* ── Core Telemetry ── */}
+      <div style={{ marginBottom: 28 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14, fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)' }}>
+          <span>● CORE TELEMETRY · LIFETIME</span>
+          <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, var(--amber)40, transparent)' }} />
+          <span style={{ color: 'var(--ink-05)', fontSize: 9 }}>UPDATED NOW</span>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
+          {TELEMETRY_TILES.map(tile => (
+            <div key={tile.k} style={{ background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-05)', marginBottom: 4 }}>{tile.k}</div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 24, fontWeight: 700, color: tile.color, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.015em', lineHeight: 1.1 }}>{tile.v}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-05)', marginTop: 2, textTransform: 'uppercase' as const }}>{tile.sub}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Weakness Radar + Provider Mix (2-col) ── */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 18, marginBottom: 28 }}>
+
+        {/* Radar */}
+        <div style={{ background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '18px 20px', boxShadow: 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 6px rgba(0,0,0,0.35)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span>● WEAKNESS · RADAR</span>
+            <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, var(--line))' }} />
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10 }}>
+            <svg viewBox="0 0 100 110" style={{ width: '100%', maxWidth: 220, height: 220, display: 'block', margin: '0 auto' }}>
+              <g stroke="oklch(0.28 0.020 55)" fill="none" strokeWidth="0.6">
+                {n > 0 && [0.33, 0.67, 1].map(f => (
+                  <polygon key={f} points={Array.from({ length: n }, (_, i) => {
+                    const a = i * angleStep - Math.PI / 2;
+                    return `${cx + r * f * Math.cos(a)},${cy + r * f * Math.sin(a)}`;
+                  }).join(' ')} />
+                ))}
+                {Array.from({ length: n }, (_, i) => {
+                  const a = i * angleStep - Math.PI / 2;
+                  return <line key={i} x1={cx} y1={cy} x2={cx + r * Math.cos(a)} y2={cy + r * Math.sin(a)} strokeWidth="0.4" stroke="oklch(0.35 0.020 55)" />;
+                })}
+              </g>
+              {n > 0 && <polygon points={dataPath} fill="oklch(0.78 0.14 76 / 0.25)" stroke="oklch(0.78 0.14 76)" strokeWidth="1" />}
+              {worstIdx >= 0 && <circle cx={wx} cy={wy} r="2.5" fill="var(--rust)" />}
+            </svg>
+          </div>
+          {weaknesses.map(w => (
+            <div key={w.category} style={{ marginBottom: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 3, fontFamily: 'var(--font-mono)', fontSize: 9.5 }}>
+                <span style={{ color: 'var(--ink-03)' }}>{w.label}</span>
+                <span style={{ color: 'var(--rust)', fontWeight: 700 }}>{w.readiness}%</span>
+              </div>
+              <div className="track rust"><div className="fill" style={{ width: `${w.readiness}%` }} /></div>
+            </div>
+          ))}
         </div>
 
-        {/* Portfolio Export */}
-        <button
-          onClick={() => setShowPortfolio(true)}
-          className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
-        >
-          📋 Export Developer Profile
-        </button>
-        <PortfolioModal show={showPortfolio} onClose={() => setShowPortfolio(false)} />
-
-        {/* Tech Debt Registry */}
-        <div className={`p-6 bg-white border rounded-2xl shadow-sm transition-all ${techDebt >= TECH_DEBT_THRESHOLD ? 'border-rose-250 bg-rose-50/10' : 'border-slate-200'}`}>
-          <h2 className={`text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100 flex items-center gap-2 ${techDebt >= TECH_DEBT_THRESHOLD ? 'text-rose-700' : 'text-slate-800'}`}>
-            💾 Tech Debt Registry
-          </h2>
-          <div className="my-4">
-            <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider mb-2 text-slate-500">
-              <span>Accumulated Rotting Answers</span>
-              <span className={`font-black ${techDebt >= TECH_DEBT_THRESHOLD ? 'text-rose-600' : 'text-slate-700'}`}>
-                {techDebt} / {TECH_DEBT_THRESHOLD} Max
-              </span>
-            </div>
-            
-            <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200/60 shadow-inner">
-              <div 
-                className={`h-full transition-all duration-500 ${
-                  techDebt >= TECH_DEBT_THRESHOLD 
-                    ? 'bg-rose-600' 
-                    : 'bg-gradient-to-r from-amber-500 to-rose-500'
-                }`}
-                style={{ width: `${Math.min((techDebt / TECH_DEBT_THRESHOLD) * 100, 100)}%` }}
-              />
-            </div>
+        {/* Provider Mix */}
+        <div style={{ background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '18px 20px', boxShadow: 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 6px rgba(0,0,0,0.35)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span>● PROVIDER MIX</span>
+            <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, var(--line))' }} />
           </div>
 
-          {techDebt >= TECH_DEBT_THRESHOLD ? (
-            <div className="p-4 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-center font-bold text-xs animate-pulse">
-              ⚠️ CRITICAL TECH DEBT ACCUMULATED!
-              <div className="text-[10px] font-medium mt-1 text-rose-600 uppercase tracking-wide">
-                Crystal generation halted. Refactor or Burn old code in the Archive to recover your economy.
-              </div>
+          {!hasProviders ? (
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em', textAlign: 'center' as const, padding: '20px 0' }}>
+              NO ORACLE SESSIONS YET
             </div>
           ) : (
-            <p className="m-0 text-[10px] md:text-xs text-slate-450 uppercase tracking-widest font-bold">
-              Keep un-reviewed answer logs with low scores under control. Accumulating more than {TECH_DEBT_THRESHOLD} points halts crystal rewards.
-            </p>
-          )}
-        </div>
-        
-        {/* Section 1: Neural Heat */}
-        <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-          <h2 className="text-slate-800 text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100">
-            Neural Heat (Global Milestones)
-          </h2>
-          <div className="my-4 space-y-3">
-            <p className="m-0 text-xs md:text-sm text-slate-650 font-bold uppercase tracking-wider">
-              Total Quality-Adjusted Tokens: <strong className="text-blue-600 font-black">{telemetry.totalEffectiveTokens.toLocaleString()}</strong>
-            </p>
-            <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider text-slate-455">
-              <span>Progress to {currentProg.label}</span>
-              <span className="text-slate-700">{Math.round(currentProg.progress * 100)}%</span>
-            </div>
-            <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200/60 shadow-inner">
-              <div 
-                className="bg-blue-600 h-full transition-all duration-500" 
-                style={{ width: `${currentProg.progress * 100}%` }} 
-              />
-            </div>
-          </div>
-          <div>
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Unlocked Badges:</h3>
-            <div className="flex gap-2 flex-wrap">
-              {telemetry.milestones.length === 0 && (
-                <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider opacity-60">
-                  No milestones unlocked yet.
-                </span>
-              )}
-              {telemetry.milestones.map(m => (
-                <span key={m} className="bg-emerald-50 text-emerald-700 border border-emerald-250 px-3 py-1.5 rounded-lg text-[9px] md:text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                  🏅 {m}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Section 2: Provider Affinities */}
-        <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-          <h2 className="text-slate-800 text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100">
-            Provider Affinities
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-            <div>
-              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Data Usage</h3>
-              <ul className="list-none p-0 m-0 space-y-1">
-                {Object.keys(telemetry.providerTokens).length === 0 && (
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider opacity-60">
-                    No connections routed yet.
-                  </span>
-                )}
-                {Object.entries(telemetry.providerTokens).map(([pid, tokens]) => {
-                  const name = providers.find(p => p.id === pid)?.name || pid;
-                  return (
-                    <li key={pid} className="py-2 border-b border-slate-100 flex justify-between items-center text-[10px] md:text-xs uppercase tracking-wider font-bold">
-                      <span className="text-slate-700">{name}</span>
-                      <span className="text-blue-600 font-black">{tokens.toLocaleString()} ET</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Corporate Loyalties</h3>
-              <div className="flex flex-col gap-2">
-                {telemetry.affinities.length === 0 && (
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider opacity-60">
-                    No affinities forged.
-                  </span>
-                )}
-                {telemetry.affinities.map(a => (
-                  <span key={a} className="bg-indigo-50 border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded-lg text-[9px] md:text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm">
-                    🔗 {a}
-                  </span>
-                ))}
+            <>
+              {Object.entries(telemetry.providerTokens).map(([id, count]) => {
+                const provider = providers.find(p => p.id === id);
+                const dot      = getProviderDotColor(id);
+                const pct      = totalProviderTokens > 0 ? Math.round((count / totalProviderTokens) * 100) : 0;
+                return (
+                  <div key={id} style={{ marginBottom: 10 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '2px 12px', alignItems: 'center', marginBottom: 4, fontFamily: 'var(--font-mono)', fontSize: 11 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--ink-02)' }}>
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: dot.color, boxShadow: `0 0 6px ${dot.shadow}`, flexShrink: 0, display: 'inline-block' }} />
+                        {provider?.name ?? id}
+                      </div>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', textAlign: 'right' as const }}>
+                        <b style={{ color: 'var(--ink-01)' }}>{(count / 1000).toFixed(1)}k</b> · {pct}%
+                      </div>
+                    </div>
+                    <div style={{ height: 4, background: 'oklch(0.10 0.015 55)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--line-soft)' }}>
+                      <div style={{ height: '100%', width: `${maxProviderCount > 0 ? (count / maxProviderCount) * 100 : 0}%`, background: dot.color, boxShadow: `0 0 4px ${dot.shadow}` }} />
+                    </div>
+                  </div>
+                );
+              })}
+              <div style={{ borderTop: '1px dashed var(--line)', paddingTop: 10, marginTop: 6, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
+                ▣ FALLBACK CHAIN · {Object.keys(telemetry.providerTokens).length} PROVIDERS
               </div>
-            </div>
-          </div>
-        </div>
+            </>
+          )}
 
-        {/* Section 3: Competency Matrix */}
-        <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-          <h2 className="text-slate-800 text-sm md:text-base font-black uppercase tracking-wider pb-3 border-b border-slate-100">
-            Competency Matrix
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            {Object.keys(skills).length === 0 && (
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider opacity-60 col-span-2 text-center py-4">
-                No skills trained yet.
-              </span>
+          {/* Tech Debt mini */}
+          <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--line)' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' as const, color: techDebt >= TECH_DEBT_THRESHOLD * 0.8 ? 'var(--rust)' : 'var(--ink-04)', marginBottom: 6 }}>
+              TECH DEBT · {techDebt} / {TECH_DEBT_THRESHOLD}
+            </div>
+            <div className={`track ${techDebt >= TECH_DEBT_THRESHOLD * 0.8 ? 'rust' : ''}`}>
+              <div className="fill" style={{ width: `${Math.min(100, (techDebt / TECH_DEBT_THRESHOLD) * 100)}%` }} />
+            </div>
+            {techDebt >= TECH_DEBT_THRESHOLD * 0.8 && (
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', letterSpacing: '0.08em', marginTop: 4, animation: 'blink 1.4s steps(2) infinite' }}>
+                Arena rewards frozen
+              </div>
             )}
-            {Object.entries(skills).map(([category, data]) => {
-              const maxLvl = 10;
-              const progress = Math.min(data.level / maxLvl, 1);
-              return (
-                <div key={category} className="bg-slate-55 border border-slate-200 p-4 rounded-xl shadow-sm">
-                  <div className="flex justify-between items-center text-[10px] md:text-xs font-bold uppercase tracking-wider mb-2">
-                    <strong className="text-slate-850 capitalize">{category}</strong>
-                    <span className="text-blue-655">Lvl {data.level}</span>
-                  </div>
-                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden border border-slate-250/30">
-                    <div 
-                      className="bg-blue-600 h-full" 
-                      style={{ width: `${progress * 100}%` }} 
-                    />
-                  </div>
-                  <div className="text-[8px] md:text-[9px] text-slate-450 uppercase tracking-widest font-bold mt-1.5 text-right">
-                    {data.exp}/100 EXP
-                  </div>
-                </div>
-              );
-            })}
           </div>
         </div>
       </div>
+
+      {/* ── Narrative Scenes ── */}
+      <div style={{ marginBottom: 36 }}>
+        <SectionHead color="var(--orchid)" label="NARRATIVE · «THE DEV STORY»" sub={`${seenCount} / ${NARRATIVE_SCENES.length} SEEN`} />
+        {NARRATIVE_SCENES.map(scene => {
+          const unlocked = level >= scene.level;
+          return (
+            <div
+              key={scene.id}
+              style={{
+                background: unlocked
+                  ? 'linear-gradient(180deg, oklch(0.20 0.04 320 / 0.5), var(--bg-01))'
+                  : 'linear-gradient(180deg, var(--bg-02), var(--bg-01))',
+                border: `1px solid ${unlocked ? 'var(--orchid-dim)' : 'var(--line)'}`,
+                borderRadius: 'var(--r-md)',
+                padding: 16, marginBottom: 10,
+                position: 'relative' as const,
+                opacity: unlocked ? 1 : 0.55,
+                filter: unlocked ? 'none' : 'grayscale(0.4)',
+              }}
+            >
+              <div style={{ position: 'absolute' as const, top: -8, right: 14, fontFamily: 'var(--font-display)', fontSize: 13, letterSpacing: '0.08em', background: unlocked ? 'var(--orchid-bed)' : 'oklch(0.13 0.018 55)', border: `1px solid ${unlocked ? 'var(--orchid-dim)' : 'var(--line)'}`, color: unlocked ? 'var(--orchid)' : 'var(--ink-05)', padding: '2px 10px', borderRadius: 99 }}>
+                L {scene.level}{unlocked && level >= scene.level + 5 ? ' ★' : ''}
+              </div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 600, color: 'var(--ink-00)', lineHeight: 1.2, marginBottom: 4 }}>
+                {unlocked ? scene.messages[0]?.text.slice(0, 40) + '…' : scene.id.replace(/-/g, ' ')}
+              </div>
+              <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.5 }}>
+                {unlocked ? scene.messages[0]?.text : `Locked · нужен L ${scene.level}`}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* ── Session Journal ── */}
+      <div style={{ marginBottom: 36 }}>
+        <SectionHead color="var(--teal)" label="SESSION JOURNAL · LAST 7 DAYS" sub="APPEND-ONLY" />
+        {journalDays.length === 0 ? (
+          <div style={{ padding: '20px 14px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-05)', letterSpacing: '0.08em', textAlign: 'center' as const }}>
+            No sessions recorded yet — play in Arena to generate journal entries.
+          </div>
+        ) : (
+          journalDays.map(([date, logs]) => (
+            <div key={date} style={{ padding: '12px 14px 12px 22px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 8, position: 'relative' as const }}>
+              <div style={{ position: 'absolute' as const, left: 10, top: 16, bottom: 16, width: 2, background: 'var(--amber-faint)' }} />
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>
+                {formatDateLabel(date)}
+              </div>
+              <div style={{ fontSize: 11.5, color: 'var(--ink-02)', lineHeight: 1.5 }}>
+                {formatJournalEntry(date, logs)}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* ── Achievements ── */}
+      <div style={{ marginBottom: 22 }}>
+        <SectionHead color="var(--ink-04)" label={`ACHIEVEMENTS · ${earnedCount} / ${ACHIEVEMENTS.length}`} sub="CLICK = DETAILS" />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 8 }}>
+          {ACHIEVEMENTS.map(ach => {
+            const status  = ach.check(achState);
+            const isEarned = status === 'earned' || status === 'earned-rare';
+            const isRare   = status === 'earned-rare';
+            const isLocked = status === 'locked';
+            return (
+              <div
+                key={ach.id}
+                style={{
+                  display: 'grid', gridTemplateColumns: '36px 1fr', gap: 10, alignItems: 'center',
+                  padding: 10,
+                  background: isRare ? 'var(--orchid-bed)' : isEarned ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+                  border: `1px solid ${isRare ? 'var(--orchid-dim)' : isEarned ? 'var(--amber-dim)' : 'var(--line)'}`,
+                  borderRadius: 'var(--r-sm)',
+                  opacity: isLocked ? 0.4 : 1,
+                }}
+              >
+                <div style={{ width: 36, height: 36, background: isRare ? 'oklch(0.30 0.06 320)' : isEarned ? 'oklch(0.30 0.06 75)' : 'oklch(0.20 0.025 55)', border: `1px solid ${isRare ? 'var(--orchid-dim)' : isEarned ? 'var(--amber-dim)' : 'var(--line-strong)'}`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: isRare ? 'var(--orchid)' : isEarned ? 'var(--amber)' : 'var(--ink-04)', flexShrink: 0 }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={ach.iconPath} /></svg>
+                </div>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, fontWeight: 600, color: isEarned ? 'var(--ink-00)' : 'var(--ink-01)', lineHeight: 1.2 }}>{ach.name}</div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: '0.1em', color: isRare ? 'var(--orchid)' : isEarned ? 'var(--amber)' : 'var(--ink-04)', textTransform: 'uppercase' as const, marginTop: 2 }}>{ach.progress(achState)}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
     </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Right — Portfolio Export
+// ─────────────────────────────────────────────
+const MainframeRight = () => {
+  const [copied, setCopied] = useState(false);
+
+  const level              = useGameStore(s => s.level);
+  const exp                = useGameStore(s => s.exp);
+  const streak             = useGameStore(s => s.streak);
+  const dailyChallengeStreak = useGameStore(s => s.dailyChallengeStreak);
+  const skills             = useGameStore(s => s.skills);
+  const archiveLogs        = useGameStore(s => s.archiveLogs);
+  const clearedQuestions   = useGameStore(s => s.clearedQuestions);
+  const unlockedSkills     = useGameStore(s => s.unlockedSkills);
+  const prestige           = useGameStore(s => s.prestige);
+  const faction            = useGameStore(s => s.faction);
+  const offers             = useGameStore(s => s.offers);
+
+  const allScores = archiveLogs.filter(l => l.score > 0).map(l => l.score);
+  const avgScore  = allScores.length ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length) : 0;
+
+  const handleCopy = async () => {
+    const text = formatPortfolio({ level, exp, streak, dailyChallengeStreak, skills, archiveLogs, clearedQuestions, unlockedSkills });
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch { /* ignore */ }
+  };
+
+  const FACTION_COLOR: Record<string, string> = {
+    frontend: 'var(--amber)', backend: 'var(--teal)', devops: 'var(--rust)', fullstack: 'var(--orchid)',
+  };
+  const factionColor = faction ? (FACTION_COLOR[faction] ?? 'var(--ink-04)') : 'var(--ink-05)';
+  const factionLabel = faction ? faction.toUpperCase() : 'NO FACTION';
+
+  return (
+    <div className="scroll">
+
+      {/* Portfolio preview card */}
+      <div style={{
+        background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))',
+        border: '1.5px solid var(--amber-faint)',
+        borderRadius: 'var(--r-md)',
+        padding: '16px 14px',
+        marginBottom: 14,
+      }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: 12, letterSpacing: '0.14em', color: 'var(--amber)', textAlign: 'center' as const, marginBottom: 8, textShadow: '0 0 6px var(--amber-glow)' }}>
+          VAULT · OS · PROFILE
+        </div>
+        <div style={{ textAlign: 'center' as const, fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.01em', marginBottom: 2 }}>
+          L {level}{prestige > 0 ? ` · ★ ${prestige}` : ''}
+        </div>
+        <div style={{ textAlign: 'center' as const, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: factionColor, letterSpacing: '0.18em', textTransform: 'uppercase' as const, marginBottom: 14 }}>
+          {factionLabel}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, textAlign: 'center' as const, fontFamily: 'var(--font-mono)', paddingTop: 10, borderTop: '1px dashed var(--amber-faint)' }}>
+          <div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--amber)', textShadow: '0 0 4px var(--amber-glow)' }}>{archiveLogs.length}</div>
+            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>ANSWERS</div>
+          </div>
+          <div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink-01)' }}>{avgScore > 0 ? avgScore : '—'}</div>
+            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>AVG SCORE</div>
+          </div>
+          <div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--teal)' }}>{streak}d</div>
+            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>STREAK</div>
+          </div>
+        </div>
+        {offers.length > 0 && (
+          <div style={{ textAlign: 'center' as const, marginTop: 10, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--orchid)', letterSpacing: '0.1em' }}>
+            {offers.length} offer{offers.length !== 1 ? 's' : ''} earned
+          </div>
+        )}
+      </div>
+
+      {/* Copy button */}
+      <button
+        className={`cta-jumbo ${copied ? '' : ''}`}
+        style={{ width: '100%', justifyContent: 'center', background: copied ? 'var(--teal-bed)' : undefined, color: copied ? 'var(--teal)' : undefined, borderColor: copied ? 'var(--teal-dim)' : undefined }}
+        onClick={handleCopy}
+      >
+        {copied ? '✓ Copied!' : '▼ Copy Profile Text ›'}
+      </button>
+
+      {/* How it works */}
+      <div className="instruction" style={{ marginTop: 14 }}>
+        <div className="lbl">▸ HOW EXPORT WORKS</div>
+        <div className="body">
+          Копирует <em>текстовый профиль</em> — скиллы, очки, streak, разблокированные умения. Вставь в LinkedIn/README или поделись с рекрутером.
+        </div>
+      </div>
+
+      {/* PNG Export note */}
+      <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--ink-05)', opacity: 0.6 }}>
+        <div className="rt"><span>PNG · DOWNLOAD</span><span className="grow" /><span className="pill">Roadmap</span></div>
+        <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45 }}>
+          Генерация PNG-визитки 1920×1080 — запланировано в Roadmap v3.
+        </div>
+      </div>
+
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Export
+// ─────────────────────────────────────────────
+export function MainframePage() {
+  return (
+    <PanelLayout
+      leftLabel="Meta · Progression"
+      leftSub="prestige + titles"
+      rightLabel="Portfolio · Export"
+      rightSub="profile"
+      left={<MainframeLeft />}
+      right={<MainframeRight />}
+    >
+      <MainframeCenter />
+    </PanelLayout>
   );
 }

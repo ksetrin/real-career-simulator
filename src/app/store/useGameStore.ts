@@ -9,6 +9,7 @@ import { createSettingsSlice } from '../../entities/settings/model/settingsSlice
 import { createArchiveSlice } from '../../entities/archive/model/archiveSlice';
 import { createRaidSlice } from '../../entities/raid/model/raidSlice';
 import { createSkillsSlice } from '../../entities/skills/model/skillsSlice';
+import { createOnboardingSlice } from '../../entities/player/model/onboardingSlice';
 import { getInitialStateFromOldKeys } from '../../shared/utils/storageMigration';
 import { COMPANIES } from '../../shared/constants';
 import type { Offer } from '../../shared/types';
@@ -24,6 +25,7 @@ export const useGameStoreImpl = create<GameState>()(
       const archive = createArchiveSlice(set, get, store);
       const raid = createRaidSlice(set, get, store);
       const skills = createSkillsSlice(set, get, store);
+      const onboarding = createOnboardingSlice(set, get, store);
       const legacy = getInitialStateFromOldKeys();
 
       const migratedOffers: Offer[] = [];
@@ -61,6 +63,7 @@ export const useGameStoreImpl = create<GameState>()(
         ...archive,
         ...raid,
         ...skills,
+        ...onboarding,
         ...typedLegacy,
         actions: {
           setCurrentView: app.setCurrentView,
@@ -124,6 +127,7 @@ export const useGameStoreImpl = create<GameState>()(
           advanceRaid: raid.advanceRaid,
           beginRaidEvaluation: raid.beginRaidEvaluation,
           applyRaidResult: raid.applyRaidResult,
+          setOnboardingStep: onboarding.setOnboardingStep,
         },
       } as GameState;
     },
@@ -193,6 +197,13 @@ export const useGameStoreImpl = create<GameState>()(
         if (merged.rolledOffer === undefined) merged.rolledOffer = null;
         if (!Array.isArray(merged.unlockedSkills)) merged.unlockedSkills = [];
         if (!Array.isArray(merged.seenNarrativeScenes)) merged.seenNarrativeScenes = [];
+
+        // Backward compat: existing players who already chose a faction graduate onboarding
+        if (merged.faction && !merged.onboardingStep) {
+          merged.onboardingStep = 'graduated';
+        } else if (!merged.onboardingStep) {
+          merged.onboardingStep = 'faction-select';
+        }
 
         return merged;
       },

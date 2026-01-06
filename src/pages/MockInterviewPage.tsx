@@ -1,12 +1,11 @@
-import { ViewHeader } from '../widgets/ViewHeader';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useMockInterview } from '../features/mock-interview/model/useMockInterview';
 import type { SessionLevel } from '../features/mock-interview/model/useMockInterview';
 
-const LEVELS: { value: SessionLevel; label: string; desc: string; icon: string }[] = [
-  { value: 'junior', label: 'Junior', desc: 'Tier 1 — fundamentals & basics', icon: '🌱' },
-  { value: 'middle', label: 'Middle', desc: 'Tier 2 — applied knowledge', icon: '🔧' },
-  { value: 'senior', label: 'Senior', desc: 'Tier 3 — deep expertise', icon: '🏆' },
+const LEVELS: { value: SessionLevel; label: string; desc: string; color: string }[] = [
+  { value: 'junior', label: 'Junior',  desc: 'Tier 1 — fundamentals', color: 'var(--teal)' },
+  { value: 'middle', label: 'Middle',  desc: 'Tier 2 — applied',       color: 'var(--amber)' },
+  { value: 'senior', label: 'Senior',  desc: 'Tier 3 — expert',        color: 'var(--orchid)' },
 ];
 
 export const MockInterviewPage = () => {
@@ -20,141 +19,126 @@ export const MockInterviewPage = () => {
     timeLeft, timeStr, handleSubmit,
   } = useMockInterview();
 
-  const timerColor = timeLeft < 300 ? 'text-rose-600 animate-pulse' : timeLeft < 600 ? 'text-amber-600' : 'text-slate-500';
-
-  if (phase === 'setup') {
-    return (
-      <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
-        <ViewHeader title="Mock Interview" onBack={() => setCurrentView('dashboard')} />
-        <div className="w-full space-y-4">
-          <p className="text-xs text-slate-500 text-center">
-            5 questions · 20 minute timer · Oracle evaluates each answer
-          </p>
-          <div className="grid grid-cols-3 gap-3">
-            {LEVELS.map(l => (
-              <button
-                key={l.value}
-                onClick={() => setLevel(l.value)}
-                className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
-                  level === l.value ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white hover:border-indigo-200'
-                }`}
-              >
-                <div className="text-2xl mb-2">{l.icon}</div>
-                <div className="text-sm font-black text-slate-900">{l.label}</div>
-                <div className="text-[9px] text-slate-500 mt-0.5">{l.desc}</div>
-              </button>
-            ))}
-          </div>
-          <button
-            onClick={startSession}
-            className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm uppercase tracking-widest rounded-2xl transition-all cursor-pointer shadow-sm"
-          >
-            Start Mock Interview →
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (phase === 'complete') {
-    const passed = avgScore >= 75;
-    return (
-      <div className="w-full max-w-xl px-1 md:px-0">
-        <ViewHeader title="Interview Complete" onBack={() => setCurrentView('dashboard')} />
-        <div className={`p-6 rounded-2xl border-2 text-center mb-6 ${passed ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}`}>
-          <div className="text-5xl mb-3">{passed ? '🎉' : '📋'}</div>
-          <h2 className={`text-2xl font-black uppercase tracking-tight mb-1 ${passed ? 'text-emerald-700' : 'text-rose-700'}`}>
-            {passed ? 'PASSED' : 'NEEDS WORK'}
-          </h2>
-          <div className="text-4xl font-black text-slate-800 mb-1">{avgScore}%</div>
-          <p className="text-xs text-slate-500">
-            {passed ? `+${avgScore >= 80 ? 30 : 10}💎 Crystals earned!` : 'Study weak areas and retry.'}
-          </p>
-        </div>
-
-        <div className="space-y-3 mb-6">
-          {results.map((r, i) => (
-            <div key={i} className="bg-white border border-slate-200 rounded-xl p-4">
-              <div className="flex justify-between items-start mb-1">
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                  Q{i + 1} · {r.category}
-                </span>
-                <span className={`text-sm font-black ${r.score >= 90 ? 'text-emerald-600' : r.score >= 75 ? 'text-blue-600' : 'text-rose-500'}`}>
-                  {r.score}%
-                </span>
-              </div>
-              <p className="text-xs font-semibold text-slate-700 mb-1">{r.topic}</p>
-              <p className="text-[10px] text-slate-500 italic">{r.feedback}</p>
-            </div>
-          ))}
-        </div>
-
-        {passed && (
-          <button
-            onClick={() => setCurrentView('salary-negotiation')}
-            className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-widest text-xs rounded-xl cursor-pointer mb-2 transition-all shadow-sm"
-          >
-            Negotiate Salary 💰
-          </button>
-        )}
-        <button
-          onClick={() => setCurrentView('dashboard')}
-          className="w-full py-3 bg-slate-900 text-white font-bold uppercase tracking-widest text-xs rounded-xl cursor-pointer"
-        >
-          Back to Dashboard
-        </button>
-      </div>
-    );
-  }
+  const timerColor = timeLeft < 300 ? 'var(--rust)' : timeLeft < 600 ? 'var(--hazard)' : 'var(--ink-04)';
 
   return (
-    <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
-      <div className="w-full flex items-center justify-between mb-4">
-        <button onClick={() => setCurrentView('dashboard')} className="text-slate-400 hover:text-slate-600 text-sm font-bold cursor-pointer">
-          ← Exit
-        </button>
-        <div className="flex items-center gap-3">
-          <span className="text-[10px] font-bold text-slate-400 uppercase">
-            {currentIdx + 1} / {totalQuestions}
-          </span>
-          <span className={`text-sm font-black font-mono ${timerColor}`}>{timeStr}</span>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+      {/* Header */}
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>
+            MOCK INTERVIEW
+          </div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 600, color: 'var(--ink-00)' }}>
+            {phase === 'setup' ? 'Select level' : phase === 'active' ? `Q${currentIdx + 1} / ${totalQuestions}` : 'Session Complete'}
+          </div>
         </div>
+        <span style={{ flex: 1 }} />
+        {phase === 'active' && (
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 700, color: timerColor, letterSpacing: '0.1em', animation: timeLeft < 300 ? 'blink 0.8s steps(2) infinite' : undefined }}>
+            {timeStr}
+          </span>
+        )}
+        <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')}>← Studio</button>
       </div>
 
-      <div className="w-full mb-2">
-        <div className="h-1 bg-slate-100 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-indigo-500 rounded-full transition-all"
-            style={{ width: `${(currentIdx / totalQuestions) * 100}%` }}
-          />
-        </div>
-      </div>
+      <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px' }}>
 
-      {currentQuestion && (
-        <div className="w-full bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md mt-4 animate-in slide-in-from-bottom-4 duration-500">
-          <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest block mb-2">
-            {currentQuestion.topic}
-          </span>
-          <h2 className="text-lg font-bold leading-relaxed mb-6 text-slate-800">
-            {currentQuestion.question}
-          </h2>
-          <textarea
-            value={userAnswer}
-            onChange={e => setUserAnswer(e.target.value)}
-            placeholder="Your answer..."
-            disabled={isAnalyzing}
-            className="w-full h-36 bg-white border border-slate-300 rounded-xl p-4 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition-all resize-none mb-4"
-          />
-          <button
-            onClick={handleSubmit}
-            disabled={isAnalyzing || !userAnswer.trim()}
-            className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-sm cursor-pointer shadow-sm disabled:opacity-40"
-          >
-            {isAnalyzing ? 'Evaluating...' : currentIdx + 1 < totalQuestions ? 'Submit & Next' : 'Submit & Finish'}
-          </button>
-          {error && <div className="mt-3 p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl">{error}</div>}
-        </div>
-      )}
+        {/* SETUP */}
+        {phase === 'setup' && (
+          <>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.08em', marginBottom: 20, textAlign: 'center' as const }}>
+              5 questions · 20 minute timer · Oracle evaluates each answer
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 20 }}>
+              {LEVELS.map(l => (
+                <button
+                  key={l.value}
+                  onClick={() => setLevel(l.value)}
+                  style={{
+                    appearance: 'none', cursor: 'pointer', textAlign: 'left' as const,
+                    padding: '16px', borderRadius: 'var(--r-md)',
+                    background: level === l.value ? `${l.color}15` : 'oklch(0.13 0.018 55)',
+                    border: `1px solid ${level === l.value ? l.color : 'var(--line)'}`,
+                    transition: '100ms ease',
+                  }}
+                >
+                  <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 600, color: level === l.value ? l.color : 'var(--ink-00)', marginBottom: 4 }}>{l.label}</div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)' }}>{l.desc}</div>
+                </button>
+              ))}
+            </div>
+            <button className="cta-jumbo" onClick={startSession} style={{ width: '100%', justifyContent: 'center' }}>
+              Start Mock Interview <span className="arrow">›</span>
+            </button>
+          </>
+        )}
+
+        {/* INTERVIEW */}
+        {phase === 'active' && !currentQuestion && (
+          <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--ink-04)' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', marginBottom: 8 }}>NO QUESTIONS AVAILABLE</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-03)' }}>
+              Пул вопросов пуст для выбранного уровня. Попробуй другой уровень.
+            </div>
+            <button className="btn btn-ghost btn-sm" style={{ marginTop: 16 }} onClick={() => setCurrentView('studio')}>← Back to Studio</button>
+          </div>
+        )}
+        {phase === 'active' && currentQuestion && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <span className="pill-tag">{currentQuestion.topic}</span>
+              <span className="pill-tag">Tier {currentQuestion.minLevel}</span>
+            </div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 500, color: 'var(--ink-00)', lineHeight: 1.4 }}>
+              {currentQuestion.question}
+            </div>
+            <textarea
+              value={userAnswer}
+              onChange={e => setUserAnswer(e.target.value)}
+              placeholder="Your answer..."
+              disabled={isAnalyzing}
+              style={{
+                minHeight: 140,
+                background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
+                borderRadius: 'var(--r-md)', padding: 14,
+                fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.55,
+                resize: 'vertical', outline: 'none',
+              }}
+              onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--amber-bed)'; }}
+              onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'none'; }}
+            />
+            {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
+            <button
+              className="cta-jumbo"
+              onClick={handleSubmit}
+              disabled={isAnalyzing || !userAnswer.trim()}
+              style={{ justifyContent: 'center', opacity: (isAnalyzing || !userAnswer.trim()) ? 0.4 : 1 }}
+            >
+              {isAnalyzing ? 'Oracle analyzing...' : currentIdx + 1 < totalQuestions ? 'Submit & Next' : 'Submit & Finish'} <span className="arrow">›</span>
+            </button>
+          </div>
+        )}
+
+        {/* RESULTS */}
+        {phase === 'complete' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className={`verdict-box${avgScore >= 75 ? '' : ' crit'}`} style={{ textAlign: 'center' as const }}>
+              <div className="pct" style={{ color: avgScore >= 75 ? 'var(--teal)' : 'var(--rust)', fontSize: 40, marginBottom: 6 }}>{avgScore}%</div>
+              <div className="v" style={{ fontSize: 14 }}>{avgScore >= 75 ? 'PASSED' : 'NEEDS WORK'}</div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {results.map((r, i) => (
+                <div key={i} style={{ padding: '10px 14px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)' }}>Q{i + 1} · {r.category}</div>
+                  <span className={`score${r.score >= 90 ? ' ok' : r.score >= 75 ? ' warn' : ' crit'}`}>{r.score}</span>
+                </div>
+              ))}
+            </div>
+            <button className="btn btn-ghost" onClick={() => setCurrentView('studio')}>← Back to Studio</button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

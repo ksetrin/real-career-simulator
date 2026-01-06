@@ -1,640 +1,680 @@
 import { useState } from 'react';
+import { PanelLayout } from '../shared/ui/vault';
 import { useGameStore } from '../shared/store/useGameStore';
-import { ViewHeader } from '../widgets/ViewHeader';
-import { HelpDrawer } from '../widgets/HelpDrawer';
-import type { HelpSection } from '../widgets/HelpDrawer';
 import { SKILLS_CONFIG, selectSkillEffects, type SkillNode } from '../entities/skills';
 import { evaluateWithOracle } from '../shared/api/oracle';
 
-export const TalentsPage = () => {
-  const unlockedSkills = useGameStore(state => state.unlockedSkills);
-  const gold = useGameStore(state => state.gold);
-  const exp = useGameStore(state => state.exp);
-  const level = useGameStore(state => state.level);
-  const skills = useGameStore(state => state.skills);
+// ─────────────────────────────────────────────
+// Branch color mapping (vault tokens)
+// ─────────────────────────────────────────────
+const BRANCH_META = {
+  resume: { label: 'Resume / HR',    color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)' },
+  soft:   { label: 'Soft Skills',    color: 'var(--teal)',   bed: 'var(--teal-bed)',   dim: 'var(--teal-dim)'   },
+  hard:   { label: 'Hard Engineering',color: 'var(--amber)', bed: 'var(--amber-bed)',  dim: 'var(--amber-dim)'  },
+} as const;
 
-  // Active providers for Oracle challenge grading
-  const activeProviders = useGameStore(state => state.activeProviders);
-  const providerKeys = useGameStore(state => state.providerKeys);
-  const providers = useGameStore(state => state.providers);
+type Branch = keyof typeof BRANCH_META;
+type Availability = 'unlocked' | 'available' | 'locked-deps' | 'locked-prereq' | 'locked-funds';
 
-  // Actions
-  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
-  const unlockSkill = useGameStore(state => state.actions.unlockSkill);
-
-  // UI States
-  const [selectedSkill, setSelectedSkill] = useState<SkillNode | null>(null);
-  const [activeTab, setActiveTab] = useState<'theory' | 'challenge'>('theory');
-  const [userAnswer, setUserAnswer] = useState('');
-  const [isGrading, setIsGrading] = useState(false);
-  const [gradingError, setGradingError] = useState<string | null>(null);
-  const [gradeResult, setGradeResult] = useState<{ score: number; feedback: string; passed: boolean } | null>(null);
-  const [showHelp, setShowHelp] = useState(false);
-
-  const TALENTS_HELP: HelpSection[] = [
-    {
-      icon: '🔮',
-      title: 'ИТ Competency Matrix',
-      content: 'Дерево навыков с 3 ветками. Каждый навык — реальная профессиональная компетенция, дающая постоянный пассивный бонус.',
-    },
-    {
-      icon: '📚',
-      title: 'Ветка Resume Optimization',
-      content: 'Улучшает шансы получить редкий оффер после рейда или собеседования. (ATS Оптимизация, LinkedIn Присутствие, ...)',
-    },
-    {
-      icon: '🌸',
-      title: 'Ветка Soft Skills',
-      content: 'Снижает техдолг и делает Оракула мягче при оценке. (Leniency бонус: Оракул менее строг к формулировкам)',
-    },
-    {
-      icon: '📈',
-      title: 'Ветка Hard Engineering',
-      content: 'Увеличивает кристаллы от стажёров и бонус EXP. (Crystal Boost, EXP Boost множители)',
-    },
-    {
-      icon: '🔓',
-      title: 'Как разблокировать',
-      content: 'Нажми на карточку навыка → Откроется Study Center. Прочитай теорию → ответь на Practical Challenge → Оракул оценивает ответ.',
-      tips: [
-        'Для разблокировки нужен уровень категории, кристаллы, EXP и оценка ≥ 80.',
-        'Предыдущий навык в цепочке должен быть изучен.',
-        'Начни с Hard Engineering — пассивные кристаллы ускоряют всё остальное.',
-      ],
-    },
-  ];
-
-  // Dynamic QA Helper Action
-  const addTestCurrencies = () => {
-    const addGold = useGameStore.getState().actions.addGold;
-    addGold(500);
-    useGameStore.setState(prev => ({
-      level: prev.level + 5,
-      exp: 0
-    }));
-  };
-
+// ─────────────────────────────────────────────
+// Left — active effects
+// ─────────────────────────────────────────────
+const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
   const effects = selectSkillEffects(unlockedSkills);
 
-  // Group skills by branch
-  const resumeSkills = SKILLS_CONFIG.filter(s => s.branch === 'resume').sort((a, b) => a.tier - b.tier);
-  const softSkills = SKILLS_CONFIG.filter(s => s.branch === 'soft').sort((a, b) => a.tier - b.tier);
-  const hardSkills = SKILLS_CONFIG.filter(s => s.branch === 'hard').sort((a, b) => a.tier - b.tier);
+  const rows = [
+    { label: 'EXP Boost',       val: effects.expBoost > 0 ? `+${(effects.expBoost * 100).toFixed(0)}%` : '—',        active: effects.expBoost > 0 },
+    { label: 'Crystal Boost',   val: effects.crystalBoost > 0 ? `+${(effects.crystalBoost * 100).toFixed(0)}%` : '—', active: effects.crystalBoost > 0 },
+    { label: 'Offer Rarity',    val: effects.rarityBoost > 0 ? `+${(effects.rarityBoost * 100).toFixed(0)}%` : '—',  active: effects.rarityBoost > 0 },
+    { label: 'Debt Reduction',  val: effects.techDebtReduction > 0 ? `−${effects.techDebtReduction}` : '—',          active: effects.techDebtReduction > 0 },
+    { label: 'Oracle Leniency', val: effects.leniencyBoost > 0 ? `+${effects.leniencyBoost}` : '—',                  active: effects.leniencyBoost > 0 },
+  ];
 
-  const getBranchColor = (branch: string) => {
-    if (branch === 'resume') return { border: 'border-violet-500/30', bg: 'bg-violet-950/20', text: 'text-violet-400', glow: 'shadow-[0_0_15px_rgba(139,92,246,0.15)]', activeGlow: 'border-violet-500 shadow-[0_0_20px_rgba(139,92,246,0.45)] bg-violet-950/30' };
-    if (branch === 'soft') return { border: 'border-rose-500/30', bg: 'bg-rose-950/20', text: 'text-rose-400', glow: 'shadow-[0_0_15px_rgba(244,63,94,0.15)]', activeGlow: 'border-rose-500 shadow-[0_0_20px_rgba(244,63,94,0.45)] bg-rose-950/30' };
-    return { border: 'border-amber-500/30', bg: 'bg-amber-950/20', text: 'text-amber-400', glow: 'shadow-[0_0_15px_rgba(245,158,11,0.15)]', activeGlow: 'border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.45)] bg-amber-950/30' };
+  // Oracle Suggests — first non-unlocked skill, lowest tier first
+  const nextSkill = SKILLS_CONFIG
+    .slice()
+    .sort((a, b) => a.tier - b.tier)
+    .find(s => !unlockedSkills.includes(s.id));
+  const nextMeta = nextSkill ? BRANCH_META[nextSkill.branch] : null;
+
+  // Tier overview
+  const tiers = [1, 2, 3, 4];
+  const tierData = tiers.map(t => ({
+    t,
+    total:    SKILLS_CONFIG.filter(s => s.tier === t).length,
+    unlocked: SKILLS_CONFIG.filter(s => s.tier === t && unlockedSkills.includes(s.id)).length,
+  })).filter(td => td.total > 0);
+  const tierColors = ['var(--amber)', 'var(--teal)', 'var(--orchid)', 'var(--rust)'];
+
+  return (
+    <div className="scroll">
+      {/* Active Effects */}
+      <div className="rail-card">
+        <div className="rt"><span>STACKED · ALL SKILLS</span><span className="grow" /><span className="pill teal" style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}>{unlockedSkills.length} · ON</span></div>
+        {rows.filter(r => r.active).length === 0 ? (
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>No effects active yet</div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5 }}>
+            {rows.filter(r => r.active).map(r => (
+              <div key={r.label} style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
+                <span style={{ width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--amber)' }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 17 L8 12 L12 16 L21 7"/><path d="M15 7 H21 V13"/></svg>
+                </span>
+                <span style={{ color: 'var(--ink-02)', flex: 1, letterSpacing: '0.04em' }}>{r.label}</span>
+                <span style={{ color: 'var(--amber)', fontWeight: 700 }}>{r.val}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="kv-grid" style={{ marginTop: 8 }}>
+          {rows.filter(r => !r.active).map(r => (
+            <>
+              <span key={r.label + 'k'} className="k">{r.label}</span>
+              <span key={r.label + 'v'} className="v" style={{ color: 'var(--ink-05)' }}>{r.val}</span>
+            </>
+          ))}
+        </div>
+      </div>
+
+      {/* Oracle Suggests */}
+      {nextSkill && nextMeta && (
+        <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--amber)' }}>
+          <div className="rt"><span style={{ color: 'var(--amber)' }}>▸ ORACLE SUGGESTS</span><span className="grow" /></div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
+            {nextSkill.name}
+          </div>
+          <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45, marginBottom: 8 }}>
+            {nextSkill.description} · <b style={{ color: nextMeta.color }}>{nextSkill.cost.gold} ◈</b>
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
+            T{nextSkill.tier} · {nextMeta.label}
+          </div>
+        </div>
+      )}
+
+      {/* Tier overview */}
+      <div className="rail-card" style={{ marginTop: 14 }}>
+        <div className="rt"><span>TIERS · LADDER</span><span className="grow" /></div>
+        <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 6, fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
+          {tierData.map((td, i) => (
+            <div key={td.t} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '5px 8px', background: td.unlocked > 0 ? 'oklch(0.15 0.018 55)' : 'transparent', borderRadius: 'var(--r-sm)' }}>
+              <span style={{ color: td.unlocked > 0 ? tierColors[i] : 'var(--ink-05)', fontWeight: 700 }}>T{td.t}</span>
+              <div className="track" style={{ height: 4 }}>
+                <div className="fill" style={{ width: `${td.total > 0 ? (td.unlocked / td.total) * 100 : 0}%`, background: tierColors[i], boxShadow: `0 0 4px ${tierColors[i]}60` }} />
+              </div>
+              <span style={{ color: td.unlocked > 0 ? tierColors[i] : 'var(--ink-05)' }}>{td.unlocked} / {td.total}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Branch progress */}
+      {Object.entries(BRANCH_META).map(([branch, meta]) => {
+        const branchUnlocked = SKILLS_CONFIG.filter(s => s.branch === branch && unlockedSkills.includes(s.id)).length;
+        const branchTotal    = SKILLS_CONFIG.filter(s => s.branch === branch).length;
+        return (
+          <div key={branch} className="rail-card" style={{ borderLeft: `3px solid ${meta.color}`, marginTop: 8 }}>
+            <div className="rt"><span style={{ color: meta.color }}>{meta.label}</span><span className="grow" /></div>
+            <div className="kv-grid">
+              <span className="k">Unlocked</span><span className="v">{branchUnlocked} / {branchTotal}</span>
+            </div>
+            <div className="track" style={{ marginTop: 6 }}>
+              <div className="fill" style={{ width: `${(branchUnlocked / branchTotal) * 100}%`, background: meta.color, boxShadow: `0 0 6px ${meta.color}60` }} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Skill node card
+// ─────────────────────────────────────────────
+const SkillCard = ({
+  skill, availability, onSelect, isSelected,
+}: {
+  skill:        SkillNode;
+  availability: Availability;
+  onSelect:     () => void;
+  isSelected:   boolean;
+}) => {
+  const meta = BRANCH_META[skill.branch];
+  const isUnlocked   = availability === 'unlocked';
+  const isAvailable  = availability === 'available';
+
+  const cardClass = [
+    'card-ability',
+    isUnlocked ? 'on' : '',
+    availability === 'locked-deps' || availability === 'locked-prereq' ? 'locked' : '',
+  ].filter(Boolean).join(' ');
+
+  // Branch color overrides when active (vault.css defaults to amber for .on)
+  const activeStyle = isUnlocked && meta.color !== 'var(--amber)' ? {
+    borderColor: meta.dim,
+    boxShadow: `inset 0 1px 0 oklch(0.40 0.025 55), 0 0 0 1px ${meta.color}30, 0 0 16px ${meta.color}25, 0 2px 6px rgba(0,0,0,0.4)`,
+  } : {};
+
+  const selectedStyle = !isUnlocked && isSelected ? {
+    borderColor: meta.color + '80',
+    boxShadow: `0 0 0 1px ${meta.color}20`,
+  } : {};
+
+  return (
+    <button
+      onClick={onSelect}
+      className={cardClass}
+      style={{
+        appearance: 'none', cursor: 'pointer', textAlign: 'left' as const, width: '100%',
+        opacity: (availability === 'locked-deps' || availability === 'locked-prereq') && !isSelected ? 0.5 : 1,
+        ...activeStyle,
+        ...selectedStyle,
+      }}
+    >
+      <div className="ab-head">
+        <div className="ab-glyph" style={isUnlocked && meta.color !== 'var(--amber)' ? { background: meta.bed, borderColor: meta.dim, color: meta.color } : {}}>
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: 13 }}>
+            {skill.branch === 'resume' ? '◈' : skill.branch === 'soft' ? '◉' : '◆'}
+          </span>
+        </div>
+        <div>
+          <div className="ab-name" style={isUnlocked ? { color: meta.color } : {}}>{skill.name}</div>
+          <div className="ab-id">T{skill.tier} · {meta.label}</div>
+        </div>
+      </div>
+      {isUnlocked ? (
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: meta.color }}>
+          ACTIVE · {skill.effect.type.replace(/_/g, ' ')}
+        </div>
+      ) : isAvailable ? (
+        <div className="ab-cost">{skill.cost.gold} ◈ · <b>{skill.cost.exp}</b> xp</div>
+      ) : (
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>
+          {availability === 'locked-funds' ? 'Insufficient resources' : 'Prerequisites required'}
+        </div>
+      )}
+    </button>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Center — spatial canvas with absolutely-positioned skill nodes and SVG edges
+// ─────────────────────────────────────────────
+const MatrixCenter = ({
+  selectedSkill, onSelect, checkAvailability,
+}: {
+  selectedSkill: SkillNode | null;
+  onSelect: (s: SkillNode) => void;
+  checkAvailability: (s: SkillNode) => Availability;
+}) => {
+  const NODE_POS: Record<string, { left: number; top: number }> = {
+    clean_architecture:     { left: 30,  top: 110 },
+    system_design_mastery:  { left: 30,  top: 300 },
+    small_talk:             { left: 330, top: 110 },
+    stress_tolerance:       { left: 330, top: 300 },
+    ats_optimization:       { left: 630, top: 110 },
+    headhunter_magnet:      { left: 630, top: 300 },
   };
 
-  const checkAvailability = (skill: SkillNode) => {
-    if (unlockedSkills.includes(skill.id)) return 'unlocked';
-    
-    // Check dependencies
-    const hasDeps = skill.dependencies.every(depId => unlockedSkills.includes(depId));
-    if (!hasDeps) return 'locked-deps';
+  const EDGES = [
+    { from: 'clean_architecture',  to: 'system_design_mastery', branch: 'hard'   as const },
+    { from: 'small_talk',          to: 'stress_tolerance',       branch: 'soft'   as const },
+    { from: 'ats_optimization',    to: 'headhunter_magnet',      branch: 'resume' as const },
+  ];
 
-    // Check tech stack prerequisites
-    const userCategoryLevel = skills[skill.requiredCategory]?.level ?? 1;
-    if (userCategoryLevel < skill.requiredCategoryLevel) return 'locked-prereq';
+  const renderEdge = (edge: typeof EDGES[0]) => {
+    const src = NODE_POS[edge.from];
+    const dst = NODE_POS[edge.to];
+    const meta = BRANCH_META[edge.branch];
+    const srcSkill = SKILLS_CONFIG.find(s => s.id === edge.from)!;
+    const fromUnlocked = checkAvailability(srcSkill) !== 'locked-deps';
 
-    // Check funds
-    const totalExp = level * 100 + exp;
-    const totalCostExp = skill.cost.exp;
-    const canAfford = gold>= skill.cost.gold && totalExp >= totalCostExp;
-    
-    return canAfford ? 'available' : 'locked-funds';
+    const x1 = src.left + 100;
+    const y1 = src.top + 105;
+    const x2 = dst.left + 100;
+    const y2 = dst.top;
+
+    const path = `M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`;
+
+    return (
+      <path
+        key={`${edge.from}-${edge.to}`}
+        d={path}
+        fill="none"
+        stroke={fromUnlocked ? meta.color : 'var(--line)'}
+        strokeWidth={fromUnlocked ? 1.5 : 1}
+        strokeDasharray={fromUnlocked ? undefined : '4 3'}
+        opacity={fromUnlocked ? 0.7 : 0.4}
+      />
+    );
   };
 
-  // Launch Study Modal
-  const handleOpenStudy = (skill: SkillNode) => {
-    setSelectedSkill(skill);
-    setActiveTab('theory');
-    setUserAnswer('');
-    setGradingError(null);
-    setGradeResult(null);
-  };
+  const BRANCH_LABELS = [
+    { branch: 'hard'   as const, label: 'Hard Engineering', x: 30  },
+    { branch: 'soft'   as const, label: 'Soft Skills',       x: 330 },
+    { branch: 'resume' as const, label: 'Resume / HR',       x: 630 },
+  ];
 
-  // Submit typed answer for Oracle grading
-  const handleGradingSubmit = async () => {
-    if (!selectedSkill || !userAnswer.trim()) return;
-    setIsGrading(true);
-    setGradingError(null);
-    setGradeResult(null);
+  const skills = useGameStore(s => s.skills);
 
+  // Compute branch-level pills from category skills
+  const FE_CATS  = ['javascript', 'react', 'css', 'typescript', 'web_basics'];
+  const BE_CATS  = ['node', 'databases', 'algorithms', 'system_design', 'architecture'];
+  const SOFT_CATS = ['soft_skills', 'behavioral'];
+  const maxLvl = (cats: string[]) => Math.max(1, ...cats.map(c => skills[c]?.level ?? 1));
+  const feLvl   = maxLvl(FE_CATS);
+  const beLvl   = maxLvl(BE_CATS);
+  const softLvl = maxLvl(SOFT_CATS);
+
+  return (
+    <div style={{ flex: 1, overflow: 'auto', minHeight: 0, background: 'var(--bg-deepwell)' }}>
+      {/* Page header */}
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', boxShadow: 'inset 0 -1px 0 var(--line-soft)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>04 · MATRIX</div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>IT Competency Matrix</div>
+        </div>
+        <div style={{ display: 'flex', gap: 6, paddingBottom: 2 }}>
+          <span className="pill-tag amber">FE L {feLvl}</span>
+          <span className="pill-tag teal">BE L {beLvl}</span>
+          <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)' }}>Soft L {softLvl}</span>
+        </div>
+      </div>
+
+      {/* Canvas */}
+      <div style={{ overflow: 'auto', flex: 1 }}>
+        <div
+          style={{
+            position: 'relative',
+            minWidth: 870,
+            minHeight: 480,
+            background: 'radial-gradient(75% 70% at 50% 45%, oklch(0.15 0.025 65) 0%, var(--bg-deepwell) 70%)',
+          }}
+        >
+          {/* SVG edges layer */}
+          <svg
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}
+            viewBox="0 0 870 480"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            {EDGES.map(renderEdge)}
+          </svg>
+
+          {/* Branch labels */}
+          {BRANCH_LABELS.map(({ branch, label, x }) => {
+            const meta = BRANCH_META[branch];
+            return (
+              <div
+                key={branch}
+                style={{
+                  position: 'absolute',
+                  left: x,
+                  top: 50,
+                  width: 200,
+                  textAlign: 'center' as const,
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 12,
+                  color: meta.color,
+                  letterSpacing: '0.08em',
+                  textShadow: `0 0 6px ${meta.color}60`,
+                  background: `${meta.bed}CC`,
+                  border: `1px solid ${meta.dim}`,
+                  borderRadius: 'var(--r-sm)',
+                  padding: '4px 10px',
+                  backdropFilter: 'blur(4px)',
+                }}
+              >
+                {label}
+              </div>
+            );
+          })}
+
+          {/* Skill nodes */}
+          {SKILLS_CONFIG.map(skill => {
+            const pos = NODE_POS[skill.id];
+            if (!pos) return null;
+            const meta = BRANCH_META[skill.branch];
+            const avail = checkAvailability(skill);
+            const isUnlocked = avail === 'unlocked';
+            const isAvail = avail === 'available';
+            const isSelected = selectedSkill?.id === skill.id;
+
+            return (
+              <button
+                key={skill.id}
+                onClick={() => onSelect(skill)}
+                style={{
+                  position: 'absolute',
+                  left: pos.left,
+                  top: pos.top,
+                  width: 200,
+                  textAlign: 'left' as const,
+                  cursor: 'pointer',
+                  appearance: 'none' as const,
+                  background: isUnlocked
+                    ? `linear-gradient(180deg, ${meta.bed} 0%, oklch(0.13 0.018 55) 100%)`
+                    : 'linear-gradient(180deg, var(--bg-03) 0%, var(--bg-02) 100%)',
+                  border: `1px solid ${isUnlocked ? meta.dim : isSelected ? `${meta.color}60` : 'var(--line)'}`,
+                  borderRadius: 'var(--r-md)',
+                  padding: '12px 14px',
+                  boxShadow: isUnlocked
+                    ? `inset 0 1px 0 oklch(0.40 0.025 55), 0 0 0 1px ${meta.color}30, 0 0 18px ${meta.color}25, 0 4px 10px rgba(0,0,0,0.4)`
+                    : `inset 0 1px 0 oklch(0.35 0.022 55), 0 4px 10px rgba(0,0,0,0.4)`,
+                  opacity: (avail === 'locked-deps' || avail === 'locked-prereq') ? 0.5 : 1,
+                  transition: '140ms ease',
+                  zIndex: isSelected ? 2 : 1,
+                }}
+              >
+                {/* Head: glyph + name */}
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
+                  <div style={{
+                    width: 32, height: 32, borderRadius: 'var(--r-sm)', flexShrink: 0,
+                    background: isUnlocked ? meta.bed : 'oklch(0.18 0.030 65)',
+                    border: `1px solid ${isUnlocked ? meta.dim : 'var(--line-strong)'}`,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: isUnlocked ? meta.color : 'var(--ink-03)',
+                    boxShadow: isUnlocked ? `inset 0 1px 0 ${meta.color}40` : 'none',
+                  }}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: 14 }}>
+                      {skill.branch === 'resume' ? '◈' : skill.branch === 'soft' ? '◉' : '◆'}
+                    </span>
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12.5, fontWeight: 600, color: isUnlocked ? meta.color : 'var(--ink-00)', lineHeight: 1.2, marginBottom: 2 }}>{skill.name}</div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'var(--ink-05)' }}>T{skill.tier} · {meta.label.split('/')[0].trim()}</div>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <div style={{ fontSize: 10.5, color: 'var(--ink-04)', lineHeight: 1.4, marginBottom: 8, maxHeight: '2.8em', overflow: 'hidden' }}>
+                  {skill.description}
+                </div>
+
+                {/* Footer */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9, textTransform: 'uppercase' as const }}>
+                  {isUnlocked ? (
+                    <span style={{ color: meta.color, letterSpacing: '0.1em' }}>▣ ACTIVE</span>
+                  ) : isAvail ? (
+                    <span style={{ color: 'var(--ink-04)' }}>{skill.cost.gold} ◈ · {skill.cost.exp} xp</span>
+                  ) : (
+                    <span style={{ color: 'var(--ink-05)' }}>
+                      {avail === 'locked-funds' ? 'insufficient ◈' : avail === 'locked-prereq' ? `need ${skill.requiredCategory} L${skill.requiredCategoryLevel}` : 'prereq required'}
+                    </span>
+                  )}
+                  {isSelected && <span style={{ color: meta.color, fontSize: 8 }}>▶ selected</span>}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Right — skill detail + unlock flow
+// ─────────────────────────────────────────────
+const MatrixRight = ({
+  skill, availability, unlockedSkills,
+}: {
+  skill:          SkillNode | null;
+  availability:   Availability;
+  unlockedSkills: string[];
+}) => {
+  const gold            = useGameStore(s => s.gold);
+  const exp             = useGameStore(s => s.exp);
+  const level           = useGameStore(s => s.level);
+  const skills          = useGameStore(s => s.skills);
+  const activeProviders = useGameStore(s => s.activeProviders);
+  const providerKeys    = useGameStore(s => s.providerKeys);
+  const providers       = useGameStore(s => s.providers);
+  const unlockSkill     = useGameStore(s => s.actions.unlockSkill);
+
+  const [tab,         setTab]         = useState<'theory' | 'challenge'>('theory');
+  const [userAnswer,  setUserAnswer]  = useState('');
+  const [isGrading,   setIsGrading]   = useState(false);
+  const [gradeResult, setGradeResult] = useState<{ score: number; feedback: string; passed: boolean } | null>(null);
+  const [gradeError,  setGradeError]  = useState<string | null>(null);
+
+  // Reset state when skill changes
+  const resetChallenge = () => { setUserAnswer(''); setGradeResult(null); setGradeError(null); setIsGrading(false); setTab('theory'); };
+
+  const handleGrade = async () => {
+    if (!skill || !userAnswer.trim()) return;
+    setIsGrading(true); setGradeError(null); setGradeResult(null);
     try {
       const result = await evaluateWithOracle(
-        selectedSkill.curriculum.challengeQuestion,
-        "An elegant, technically sound engineering solution explaining core concepts clearly.",
-        userAnswer,
-        activeProviders,
-        providerKeys,
-        providers
+        skill.curriculum.challengeQuestion,
+        'An elegant, technically sound engineering solution explaining core concepts clearly.',
+        userAnswer, activeProviders, providerKeys, providers,
       );
-
       const passed = result.score >= 80;
-      setGradeResult({
-        score: result.score,
-        feedback: result.feedback || result.mentorExplanation || 'No feedack provided.',
-        passed
-      });
-
-      if (passed) {
-        unlockSkill(selectedSkill.id);
-      }
-    } catch (err: unknown) {
-      console.error(err);
-      setGradingError('All Oracle grading connections failed. Please check your provider settings or use the QA Skip bypass.');
+      setGradeResult({ score: result.score, feedback: result.feedback || 'No feedback.', passed });
+      if (passed) unlockSkill(skill.id);
+    } catch {
+      setGradeError('All Oracle connections failed. Check provider settings or use QA bypass.');
     } finally {
       setIsGrading(false);
     }
   };
 
-  // QA Bypass
   const handleQABypass = () => {
-    if (!selectedSkill) return;
-    unlockSkill(selectedSkill.id);
-    setGradeResult({
-      score: 100,
-      feedback: '[QA BYPASS] Node successfully unlocked instantly. Passive multipliers active.',
-      passed: true
-    });
+    if (!skill) return;
+    unlockSkill(skill.id);
+    setGradeResult({ score: 100, feedback: '[QA BYPASS] Unlocked instantly.', passed: true });
   };
 
-  const renderSkillCard = (skill: SkillNode) => {
-    const status = checkAvailability(skill);
-    const colors = getBranchColor(skill.branch);
-    const isUnlocked = status === 'unlocked';
-    const isAvailable = status === 'available';
-    
+  if (!skill) {
     return (
-      <div 
-        key={skill.id} 
-        onClick={() => handleOpenStudy(skill)}
-        className={`relative border rounded-2xl p-5 transition-all duration-300 cursor-pointer hover:scale-[1.01] ${
-          isUnlocked 
-            ? `${colors.activeGlow} ${colors.glow}` 
-            : isAvailable 
-            ? `${colors.border} bg-slate-900/60 shadow-[0_0_15px_rgba(255,255,255,0.02)] border-dashed border-2 hover:bg-slate-900/80` 
-            : 'border-slate-800/40 bg-slate-950/40 opacity-55'
-        }`}
-      >
-        <div className="flex justify-between items-start mb-2">
-          <span className={`text-[10px] uppercase font-black tracking-wider ${colors.text}`}>
-            Tier {skill.tier} {skill.branch.toUpperCase()}
-          </span>
-          {isUnlocked ? (
-            <span className={`px-2 py-0.5 rounded-full text-[9px] font-mono font-bold tracking-widest ${colors.text} bg-slate-900 border border-current shadow-inner animate-pulse`}>
-              ACTIVE
-            </span>
-          ) : (
-            <span className="text-[10px] font-bold text-slate-500 font-mono">
-              LOCKED
-            </span>
-          )}
-        </div>
-
-        <h4 className="text-base font-black text-slate-100 tracking-tight mb-1">{skill.name}</h4>
-        <p className="text-[11px] text-slate-400 leading-relaxed mb-4">{skill.description}</p>
-
-        {/* Cost & Requirements Block */}
-        {!isUnlocked && (
-          <div className="bg-slate-950/80 border border-slate-800/50 rounded-xl p-3 space-y-1">
-            <div className="flex justify-between text-[10px] font-mono">
-              <span className="text-slate-500">Requires Tech Level:</span>
-              <span className={(skills[skill.requiredCategory]?.level ?? 1) >= skill.requiredCategoryLevel ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
-                {skill.requiredCategory.toUpperCase()} Lvl {skill.requiredCategoryLevel}
-              </span>
-            </div>
-            <div className="flex justify-between text-[10px] font-mono">
-              <span className="text-slate-500">Crystals Cost:</span>
-              <span className={gold >= skill.cost.gold ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
-                {skill.cost.gold}💎
-              </span>
-            </div>
-            <div className="flex justify-between text-[10px] font-mono">
-              <span className="text-slate-500">Exp Cost:</span>
-              <span className={(level * 100 + exp) >= skill.cost.exp ? 'text-indigo-400 font-bold' : 'text-rose-500 font-bold'}>
-                {skill.cost.exp} XP
-              </span>
-            </div>
+      <div className="scroll">
+        <div className="instruction" style={{ marginBottom: 14 }}>
+          <div className="lbl">▸ КАК РАБОТАЕТ MATRIX</div>
+          <div className="body">
+            Кликни на навык в центре, чтобы увидеть детали и разблокировать его. Каждый навык дает постоянный бафф — EXP boost, снижение Tech Debt, более редкие офферы.
           </div>
-        )}
-
-        <div className="mt-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase text-right hover:text-white transition-colors">
-          Open Study Center →
+        </div>
+        <div className="rail-card" style={{ marginBottom: 10 }}>
+          <div className="rt"><span style={{ color: 'var(--amber)' }}>▸ ЧТО ДЕЛАЕТ КЛИК</span></div>
+          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 8 }}>
+            {[
+              { ts: '1', tag: 'ВЫБОР',    msg: 'Кликни на навык — появятся детали и цена разблокировки' },
+              { ts: '2', tag: 'ТЕОРИЯ',   msg: 'Читай контент (лекция, статьи) по теме навыка' },
+              { ts: '3', tag: 'ЗАДАНИЕ',  msg: 'Ответь на challenge-вопрос — Oracle оценит ответ' },
+              { ts: '4', tag: '≥80%',     msg: 'Если оценка ≥80 — навык открывается и бафф активен' },
+            ].map(l => (
+              <div key={l.ts} className="log sys" style={{ marginBottom: 0 }}>
+                <span className="ts">{l.ts}</span>
+                <span className="tag">{l.tag}</span>
+                <span className="msg">{l.msg}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rail-card">
+          <div className="rt"><span>ТРЕБОВАНИЯ</span></div>
+          <div className="kv-grid">
+            <span className="k">Цена</span>      <span className="v">◈ Gold + XP</span>
+            <span className="k">Oracle</span>    <span className="v">нужен API-ключ</span>
+            <span className="k">Bypass</span>    <span className="v">QA-кнопка для тестов</span>
+          </div>
         </div>
       </div>
     );
-  };
+  }
+
+  const meta      = BRANCH_META[skill.branch];
+  const isUnlocked = availability === 'unlocked';
+  const isAvailable = availability === 'available';
+  const totalExp  = level * 100 + exp;
+  const userCatLvl = skills[skill.requiredCategory]?.level ?? 1;
 
   return (
-    <div className="w-full max-w-6xl px-2 md:px-0 mx-auto text-slate-200">
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="IT Competency Matrix" sections={TALENTS_HELP} />
-      <ViewHeader title="IT Competency Matrix" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
-
-      <div className="grid lg:grid-cols-4 gap-6 animate-in fade-in duration-500">
-        
-        {/* Left Side Panel: Category Stack Mastery & Stats */}
-        <div className="lg:col-span-1 space-y-6">
-          
-          {/* Practical Stack Levels */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-3xl p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-indigo-500/10 to-transparent rounded-full blur-2xl"></div>
-            <span className="text-[10px] font-mono text-indigo-400 font-bold uppercase tracking-widest block mb-2">Interview Mastery</span>
-            <h3 className="text-base font-black text-slate-100 tracking-tight mb-4">Technology Stack</h3>
-
-            <div className="space-y-4">
-              {['frontend', 'backend', 'databases', 'devops', 'system_design'].map(cat => {
-                const data = skills[cat] || { level: 1, exp: 0 };
-                const percent = Math.min(100, data.exp);
-                return (
-                  <div key={cat} className="space-y-1 text-xs">
-                    <div className="flex justify-between font-mono">
-                      <span className="text-slate-300 font-bold capitalize">{cat.replace('_', ' ')}</span>
-                      <span className="text-indigo-400 font-black">Lvl {data.level}</span>
-                    </div>
-                    <div className="w-full h-2 bg-slate-900 border border-slate-800 rounded-full overflow-hidden p-0.5">
-                      <div 
-                        className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300"
-                        style={{ width: `${percent}%` }}
-                      ></div>
-                    </div>
-                    <div className="text-[9px] text-slate-500 font-mono text-right">{data.exp}/100 XP</div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Wallet Balance Display */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-3xl p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
-            <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-widest block mb-2">Resource Balance</span>
-            <div className="space-y-3 mt-4">
-              <div className="flex justify-between items-center bg-slate-900/60 border border-slate-850 p-3 rounded-2xl">
-                <span className="text-lg">💎</span>
-                <div className="text-right">
-                  <span className="text-[9px] text-slate-500 block">Crystals</span>
-                  <span className="font-mono font-bold text-emerald-400">{gold}</span>
-                </div>
-              </div>
-              <div className="flex justify-between items-center bg-slate-900/60 border border-slate-850 p-3 rounded-2xl">
-                <span className="text-lg">⚡</span>
-                <div className="text-right">
-                  <span className="text-[9px] text-slate-500 block">Profile EXP</span>
-                  <span className="font-mono font-bold text-indigo-400">LVL {level} ({exp}/100)</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Active Passive Multipliers */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-3xl p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
-            <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-widest block mb-2">Matrix Multipliers</span>
-            <h3 className="text-base font-black text-slate-100 tracking-tight mb-4">Permanent Passives</h3>
-            
-            <div className="space-y-2.5 text-xs font-mono">
-              <div className="border border-slate-900 bg-slate-900/30 rounded-xl p-2.5 flex justify-between items-center">
-                <span className="text-slate-500">EXP Mult:</span>
-                <span className="text-indigo-400 font-black">+{Math.round((effects.expBoost - 1.0) * 100)}%</span>
-              </div>
-              <div className="border border-slate-900 bg-slate-900/30 rounded-xl p-2.5 flex justify-between items-center">
-                <span className="text-slate-500">Crystal Yield:</span>
-                <span className="text-emerald-400 font-black">+{Math.round((effects.crystalBoost - 1.0) * 100)}%</span>
-              </div>
-              <div className="border border-slate-900 bg-slate-900/30 rounded-xl p-2.5 flex justify-between items-center">
-                <span className="text-slate-500">Rarity Drop:</span>
-                <span className="text-violet-400 font-black">+{Math.round(effects.rarityBoost * 100)}%</span>
-              </div>
-              <div className="border border-slate-900 bg-slate-900/30 rounded-xl p-2.5 flex justify-between items-center">
-                <span className="text-slate-500">Tech Debt Mitigation:</span>
-                <span className="text-rose-400 font-black">-{effects.techDebtReduction}</span>
-              </div>
-            </div>
-            
-            {effects.leniencyBoost > 0 && (
-              <div className="mt-3 border border-pink-950/30 bg-pink-950/10 rounded-xl p-2 flex justify-between items-center text-[9px] font-mono text-pink-400">
-                <span>💬 "Small Talk" Leniency:</span>
-                <span className="font-bold">ACTIVE</span>
-              </div>
-            )}
-          </div>
-
+    <div className="scroll" key={skill.id}>
+      {/* Skill header */}
+      <div className="rail-card" style={{ borderLeft: `3px solid ${meta.color}` }}>
+        <div className="rt">
+          <span style={{ color: meta.color }}>{meta.label}</span>
+          <span className="grow" />
+          <span className="pill-tag" style={{ color: meta.color, borderColor: meta.dim, background: meta.bed }}>Tier {skill.tier}</span>
         </div>
-
-        {/* Right Side Panel: Pathways Tree Grid */}
-        <div className="lg:col-span-3 grid md:grid-cols-3 gap-6">
-          
-          {/* Resume/HR Track */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-3 border-b border-violet-500/20 pb-3">
-              <span className="w-2.5 h-2.5 bg-violet-500 rounded-full shadow-[0_0_8px_rgba(139,92,246,0.6)] animate-pulse"></span>
-              <h3 className="text-lg font-black text-slate-200 tracking-tight">Resume Optimization</h3>
-            </div>
-            {resumeSkills.map((skill, index) => (
-              <div key={skill.id} className="relative">
-                {renderSkillCard(skill)}
-                {index === 0 && (
-                  <div className="flex justify-center my-3 text-violet-500/40 text-lg">
-                    <span>↓</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* Soft Skills Track */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-3 border-b border-rose-500/20 pb-3">
-              <span className="w-2.5 h-2.5 bg-rose-500 rounded-full shadow-[0_0_8px_rgba(244,63,94,0.6)] animate-pulse"></span>
-              <h3 className="text-lg font-black text-slate-200 tracking-tight">Soft Skills Pathway</h3>
-            </div>
-            {softSkills.map((skill, index) => (
-              <div key={skill.id} className="relative">
-                {renderSkillCard(skill)}
-                {index === 0 && (
-                  <div className="flex justify-center my-3 text-rose-500/40 text-lg">
-                    <span>↓</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* Hard Skills Track */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-3 border-b border-amber-500/20 pb-3">
-              <span className="w-2.5 h-2.5 bg-amber-500 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.6)] animate-pulse"></span>
-              <h3 className="text-lg font-black text-slate-200 tracking-tight">Hard Engineering</h3>
-            </div>
-            {hardSkills.map((skill, index) => (
-              <div key={skill.id} className="relative">
-                {renderSkillCard(skill)}
-                {index === 0 && (
-                  <div className="flex justify-center my-3 text-amber-500/40 text-lg">
-                    <span>↓</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 700, color: 'var(--ink-00)', marginBottom: 4 }}>
+          {skill.name}
         </div>
-
+        <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.55, marginBottom: 8 }}>
+          {skill.description}
+        </div>
+        {isUnlocked && <span className="stamp approved" style={{ fontSize: 9 }}>Active</span>}
       </div>
 
-      {/* Interactive Curriculum & Challenge study drawer Overlay */}
-      {selectedSkill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-end bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-300">
-          <div className="w-full max-w-2xl h-full bg-slate-900 border-l border-slate-800 p-6 md:p-8 flex flex-col justify-between shadow-2xl relative overflow-y-auto">
-            
-            {/* Header */}
-            <div>
-              <div className="flex justify-between items-start mb-6">
-                <div>
-                  <span className="text-[10px] uppercase font-black tracking-widest text-indigo-400 block mb-1">
-                    Node Study & Practice Center
-                  </span>
-                  <h2 className="text-2xl font-black text-slate-100 tracking-tight">{selectedSkill.name}</h2>
-                </div>
-                <button 
-                  onClick={() => setSelectedSkill(null)}
-                  className="p-2 border border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white rounded-xl transition-all"
-                >
-                  ✕ Close
-                </button>
-              </div>
-
-              {/* Tabs navigation */}
-              <div className="flex gap-2 border-b border-slate-800 mb-6">
-                <button
-                  onClick={() => setActiveTab('theory')}
-                  className={`pb-3 text-xs font-black tracking-widest uppercase border-b-2 transition-all px-4 ${
-                    activeTab === 'theory'
-                      ? 'border-indigo-500 text-indigo-400'
-                      : 'border-transparent text-slate-500 hover:text-slate-300'
-                  }`}
-                >
-                  1. Study Theory
-                </button>
-                <button
-                  onClick={() => setActiveTab('challenge')}
-                  className={`pb-3 text-xs font-black tracking-widest uppercase border-b-2 transition-all px-4 ${
-                    activeTab === 'challenge'
-                      ? 'border-indigo-500 text-indigo-400'
-                      : 'border-transparent text-slate-500 hover:text-slate-300'
-                  }`}
-                >
-                  2. Practical Challenge
-                </button>
-              </div>
-            </div>
-
-            {/* Scrollable Tab Body */}
-            <div className="flex-1 overflow-y-auto pr-2 space-y-6">
-              
-              {/* Theory Tab */}
-              {activeTab === 'theory' && (
-                <div className="space-y-6">
-                  {/* Detailed Curriculum summary */}
-                  <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-5">
-                    <span className="text-[9px] font-mono text-slate-500 uppercase tracking-widest block mb-2">Professional Brief</span>
-                    <p className="text-xs text-slate-300 leading-relaxed font-sans">{selectedSkill.curriculum.summary}</p>
-                  </div>
-
-                  {/* External verified references */}
-                  <div className="space-y-3">
-                    <span className="text-[10px] font-mono text-indigo-400 uppercase tracking-wider block font-bold">Curriculum Bibliography (External Links)</span>
-                    {selectedSkill.curriculum.links.map((link, idx) => (
-                      <a 
-                        key={idx}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="block bg-slate-950/40 border border-slate-850 hover:border-slate-750 p-4 rounded-xl hover:bg-slate-950/80 transition-all group"
-                      >
-                        <div className="flex justify-between items-center mb-1">
-                          <span className="text-xs font-bold text-slate-200 group-hover:text-indigo-400 transition-colors">{link.title}</span>
-                          <span className="text-[10px] text-slate-500 group-hover:translate-x-0.5 transition-transform">↗ Open Link</span>
-                        </div>
-                        <p className="text-[10px] text-slate-500 font-sans">{link.description}</p>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Challenge Tab */}
-              {activeTab === 'challenge' && (
-                <div className="space-y-6">
-                  
-                  {/* Prerequisites & Balance review */}
-                  <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-3">
-                    <span className="text-[9px] font-mono text-slate-500 uppercase tracking-widest block">Core Prerequisites Check</span>
-                    
-                    <div className="grid grid-cols-2 gap-4 text-xs font-mono">
-                      
-                      {/* Tech stack category level constraint */}
-                      <div className="flex flex-col">
-                        <span className="text-[9px] text-slate-500">Prerequisite Category Level</span>
-                        <span className={(skills[selectedSkill.requiredCategory]?.level ?? 1) >= selectedSkill.requiredCategoryLevel ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
-                          {selectedSkill.requiredCategory.toUpperCase()} Lvl {selectedSkill.requiredCategoryLevel}
-                          <span className="text-[10px] block text-slate-500 font-normal">(Current: Lvl {skills[selectedSkill.requiredCategory]?.level ?? 1})</span>
-                        </span>
-                      </div>
-
-                      {/* dependency */}
-                      <div className="flex flex-col">
-                        <span className="text-[9px] text-slate-500">Dependencies Unlocked</span>
-                        <span className={selectedSkill.dependencies.every(d => unlockedSkills.includes(d)) ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
-                          {selectedSkill.dependencies.length === 0 ? 'None' : selectedSkill.dependencies.map(d => SKILLS_CONFIG.find(sc => sc.id === d)?.name).join(', ')}
-                        </span>
-                      </div>
-
-                      {/* goldcost */}
-                      <div className="flex flex-col">
-                        <span className="text-[9px] text-slate-500">Crystals Cost</span>
-                        <span className={gold >= selectedSkill.cost.gold ? 'text-emerald-400 font-bold' : 'text-rose-500 font-bold'}>
-                          {selectedSkill.cost.gold}💎
-                          <span className="text-[10px] block text-slate-500 font-normal">(Current: {gold}💎)</span>
-                        </span>
-                      </div>
-
-                      {/* exp cost */}
-                      <div className="flex flex-col">
-                        <span className="text-[9px] text-slate-500">Profile EXP Cost</span>
-                        <span className={(level * 100 + exp) >= selectedSkill.cost.exp ? 'text-indigo-400 font-bold' : 'text-rose-500 font-bold'}>
-                          {selectedSkill.cost.exp} XP
-                          <span className="text-[10px] block text-slate-500 font-normal">(Current: {level * 100 + exp} XP)</span>
-                        </span>
-                      </div>
-
-                    </div>
-                  </div>
-
-                  {/* Locked message if prerequisite fails */}
-                  {checkAvailability(selectedSkill) === 'locked-prereq' && (
-                    <div className="border border-rose-950 bg-rose-950/10 text-rose-400 p-4 rounded-xl text-xs leading-normal">
-                      <strong>Access Locked:</strong> Вы должны прокачать категорию <strong>{selectedSkill.requiredCategory.toUpperCase()}</strong> до <strong>Lvl {selectedSkill.requiredCategoryLevel}</strong> на Арене, отвечая на вопросы, прежде чем проходить этот карьерный квест!
-                    </div>
-                  )}
-
-                  {checkAvailability(selectedSkill) === 'locked-deps' && (
-                    <div className="border border-rose-950 bg-rose-950/10 text-rose-400 p-4 rounded-xl text-xs leading-normal">
-                      <strong>Access Locked:</strong> Сначала изучите предшествующий навык: <strong>{selectedSkill.dependencies.map(d => SKILLS_CONFIG.find(sc => sc.id === d)?.name).join(', ')}</strong>.
-                    </div>
-                  )}
-
-                  {checkAvailability(selectedSkill) === 'locked-funds' && (
-                    <div className="border border-rose-950 bg-rose-950/10 text-rose-400 p-4 rounded-xl text-xs leading-normal">
-                      <strong>Access Locked:</strong> Недостаточно кристаллов или опыта профиля для оплаты стоимости навыка.
-                    </div>
-                  )}
-
-                  {/* Challenge details if requirements met */}
-                  {(checkAvailability(selectedSkill) === 'available' || unlockedSkills.includes(selectedSkill.id)) && (
-                    <div className="space-y-4">
-                      <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-                        <span className="text-[9px] font-mono text-indigo-400 uppercase tracking-widest block font-bold">Challenge Question Prompt</span>
-                        <p className="text-xs font-black text-slate-100 leading-relaxed font-sans">{selectedSkill.curriculum.challengeQuestion}</p>
-                      </div>
-
-                      {/* Status/Unlocked Banner */}
-                      {unlockedSkills.includes(selectedSkill.id) ? (
-                        <div className="bg-emerald-950/20 border border-emerald-500/40 p-4 rounded-2xl text-center">
-                          <span className="text-xs font-black text-emerald-400 uppercase block tracking-widest animate-pulse">✓ Mastery Certified & Active</span>
-                          <span className="text-[10px] text-slate-500 font-mono">You have successfully mastered this engineering discipline.</span>
-                        </div>
-                      ) : (
-                        <div className="space-y-3">
-                          <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest block">Type your engineering solution</span>
-                          <textarea
-                            disabled={isGrading}
-                            value={userAnswer}
-                            onChange={(e) => setUserAnswer(e.target.value)}
-                            placeholder="Write your comprehensive technical response here... Be detailed and structure your solution."
-                            className="w-full h-40 bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 transition-all font-mono leading-relaxed"
-                          />
-
-                          {/* Error overlay */}
-                          {gradingError && (
-                            <div className="border border-rose-950 bg-rose-950/10 text-rose-400 p-4 rounded-xl text-[11px]">
-                              {gradingError}
-                            </div>
-                          )}
-
-                          {/* Real-time Grades output overlay */}
-                          {gradeResult && (
-                            <div className={`border p-4 rounded-2xl space-y-2 ${gradeResult.passed ? 'border-emerald-500/40 bg-emerald-950/10 text-emerald-400' : 'border-rose-500/40 bg-rose-950/10 text-rose-400'}`}>
-                              <div className="flex justify-between items-center text-xs font-bold font-mono">
-                                <span>Oracle Assessment Result:</span>
-                                <span>{gradeResult.score} / 100 {gradeResult.passed ? '✓ PASSED' : '✕ FAILED'}</span>
-                              </div>
-                              <p className="text-[10px] leading-relaxed font-sans whitespace-pre-wrap">{gradeResult.feedback}</p>
-                            </div>
-                          )}
-
-                          {/* Submit Actions */}
-                          <div className="flex gap-3">
-                            <button
-                              disabled={isGrading || !userAnswer.trim()}
-                              onClick={handleGradingSubmit}
-                              className={`flex-1 py-3 rounded-2xl text-xs font-black tracking-widest uppercase border border-indigo-500 transition-all text-slate-950 bg-gradient-to-r from-indigo-400 to-violet-400 hover:shadow-[0_0_15px_rgba(129,140,248,0.45)] hover:scale-[1.01] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none`}
-                            >
-                              {isGrading ? 'Reviewing Submission...' : 'Submit to Oracle Tech Lead'}
-                            </button>
-                            
-                            <button
-                              disabled={isGrading}
-                              onClick={handleQABypass}
-                              className="px-4 py-3 bg-slate-950 border border-slate-800 hover:bg-slate-800 hover:text-white rounded-2xl text-[9px] font-mono tracking-widest text-slate-400 uppercase transition-all"
-                            >
-                              QA Skip
-                            </button>
-                          </div>
-                        </div>
-                      )}
-
-                    </div>
-                  )}
-
-                </div>
-              )}
-
-            </div>
-
-            {/* Dev cheat bar inside overlay */}
-            <div className="border-t border-slate-800/60 pt-4 mt-6 flex justify-between items-center text-[10px]">
-              <span className="text-slate-500 font-mono uppercase tracking-widest">Dev Console</span>
-              <button
-                onClick={addTestCurrencies}
-                className="px-3 py-1 bg-slate-950 border border-slate-800 hover:bg-slate-800 text-slate-400 rounded-lg hover:text-white transition-all font-mono"
-              >
-                +500💎 & +5 Profile Levels
-              </button>
-            </div>
-
+      {/* Requirements */}
+      {!isUnlocked && (
+        <div className="rail-card">
+          <div className="rt"><span>Requirements</span></div>
+          <div className="kv-grid">
+            <span className="k">Gold</span>
+            <span className={`v${gold >= skill.cost.gold ? ' teal' : ' rust'}`}>{skill.cost.gold} ◈ {gold >= skill.cost.gold ? '✓' : `(${gold})`}</span>
+            <span className="k">EXP</span>
+            <span className={`v${totalExp >= skill.cost.exp ? ' teal' : ' rust'}`}>{skill.cost.exp} {totalExp >= skill.cost.exp ? '✓' : `(${totalExp})`}</span>
+            <span className="k">{skill.requiredCategory} Lvl</span>
+            <span className={`v${userCatLvl >= skill.requiredCategoryLevel ? ' teal' : ' rust'}`}>
+              {skill.requiredCategoryLevel} {userCatLvl >= skill.requiredCategoryLevel ? '✓' : `(${userCatLvl})`}
+            </span>
           </div>
+          {skill.dependencies.length > 0 && (
+            <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
+              Requires: {skill.dependencies.map(dep => {
+                const node = SKILLS_CONFIG.find(s => s.id === dep);
+                const done = unlockedSkills.includes(dep);
+                return <span key={dep} style={{ color: done ? 'var(--teal)' : 'var(--rust)', marginRight: 6 }}>{node?.name ?? dep}</span>;
+              })}
+            </div>
+          )}
         </div>
       )}
 
-      {/* QA Cheat Bar */}
-      <div className="mt-8 border border-dashed border-slate-800 bg-slate-950/20 rounded-3xl p-5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs animate-in slide-in-from-bottom duration-300">
-        <div className="flex items-center gap-3">
-          <span className="text-lg">🧪</span>
-          <div>
-            <span className="text-slate-400 font-bold block">Developer QA panel</span>
-            <span className="text-[10px] text-slate-600 font-mono">Simulate crystal boosts & career leveling instantly</span>
+      {/* Theory / Challenge tabs */}
+      {(isUnlocked || isAvailable) && (
+        <>
+          <div className="seg" style={{ width: '100%', marginBottom: 12 }}>
+            <button className={tab === 'theory' ? 'on' : ''} onClick={() => setTab('theory')} style={{ flex: 1 }}>Theory</button>
+            <button className={tab === 'challenge' ? 'on' : ''} onClick={() => { setTab('challenge'); resetChallenge(); }} style={{ flex: 1 }}>Challenge</button>
           </div>
-        </div>
-        <button
-          onClick={addTestCurrencies}
-          className="px-5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl hover:bg-slate-800 text-[10px] font-mono tracking-widest text-slate-300 font-bold uppercase transition-all"
-        >
-          Grant +500💎 & +5 Levels
-        </button>
-      </div>
 
+          {tab === 'theory' && (
+            <div className="instruction">
+              <div className="lbl">{skill.name} · Theory</div>
+              <div className="body">{skill.curriculum.summary}</div>
+              {skill.curriculum.links.map(link => (
+                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', letterSpacing: '0.06em' }}>
+                  → {link.title}
+                </a>
+              ))}
+            </div>
+          )}
+
+          {tab === 'challenge' && !isUnlocked && (
+            <div>
+              <div className="t-eyebrow" style={{ marginBottom: 8 }}>Oracle Challenge</div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-02)', marginBottom: 10, lineHeight: 1.5 }}>
+                {skill.curriculum.challengeQuestion}
+              </div>
+              {!gradeResult ? (
+                <>
+                  <textarea
+                    value={userAnswer}
+                    onChange={e => setUserAnswer(e.target.value)}
+                    placeholder="Your answer..."
+                    style={{
+                      width: '100%', minHeight: 120,
+                      background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
+                      borderRadius: 'var(--r-sm)', padding: '10px 12px',
+                      fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-01)', lineHeight: 1.5,
+                      resize: 'vertical', outline: 'none', boxSizing: 'border-box' as const, marginBottom: 8,
+                    }}
+                  />
+                  {gradeError && (
+                    <div className="verdict-box crit" style={{ marginBottom: 8 }}>
+                      <div className="k">Error</div>
+                      <div className="v rust" style={{ fontSize: 11 }}>{gradeError}</div>
+                    </div>
+                  )}
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button className="btn btn-amber btn-sm" onClick={handleGrade} disabled={isGrading || !userAnswer.trim()} style={{ flex: 1, justifyContent: 'center' }}>
+                      {isGrading ? 'Grading...' : 'Submit to Oracle'}
+                    </button>
+                    <button className="btn btn-ghost btn-sm" onClick={handleQABypass} title="QA Bypass">
+                      QA
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className={`verdict-box${gradeResult.passed ? '' : ' crit'}`}>
+                  <div className="k">Oracle Score · {gradeResult.score}</div>
+                  <div className="v" style={{ fontSize: 12, lineHeight: 1.5 }}>{gradeResult.feedback}</div>
+                  {gradeResult.passed && <div style={{ marginTop: 8 }}><span className="stamp approved" style={{ fontSize: 9 }}>Skill Unlocked</span></div>}
+                  {!gradeResult.passed && (
+                    <button className="btn btn-ghost btn-sm" onClick={() => { setGradeResult(null); setUserAnswer(''); }} style={{ marginTop: 8 }}>
+                      Try Again
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {isUnlocked && (
+            <div className="verdict-box" style={{ marginTop: 8 }}>
+              <div className="k">Active Effect</div>
+              <div className="v teal">{skill.effect.type.replace(/_/g, ' ')} · +{skill.effect.value}</div>
+            </div>
+          )}
+        </>
+      )}
     </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Main export
+// ─────────────────────────────────────────────
+export const TalentsPage = () => {
+  const unlockedSkills = useGameStore(s => s.unlockedSkills);
+  const gold           = useGameStore(s => s.gold);
+  const exp            = useGameStore(s => s.exp);
+  const level          = useGameStore(s => s.level);
+  const skills         = useGameStore(s => s.skills);
+
+  const [selectedSkill, setSelectedSkill] = useState<SkillNode | null>(null);
+
+  const checkAvailability = (skill: SkillNode): Availability => {
+    if (unlockedSkills.includes(skill.id)) return 'unlocked';
+    const hasDeps = skill.dependencies.every(d => unlockedSkills.includes(d));
+    if (!hasDeps) return 'locked-deps';
+    const userCatLvl = skills[skill.requiredCategory]?.level ?? 1;
+    if (userCatLvl < skill.requiredCategoryLevel) return 'locked-prereq';
+    const totalExp = level * 100 + exp;
+    return gold >= skill.cost.gold && totalExp >= skill.cost.exp ? 'available' : 'locked-funds';
+  };
+
+  return (
+    <PanelLayout
+      leftLabel="Matrix · Effects"
+      rightLabel="Skill · Detail"
+      left={<MatrixLeft unlockedSkills={unlockedSkills} />}
+      right={
+        <MatrixRight
+          skill={selectedSkill}
+          availability={selectedSkill ? checkAvailability(selectedSkill) : 'locked-deps'}
+          unlockedSkills={unlockedSkills}
+        />
+      }
+    >
+      <MatrixCenter
+        selectedSkill={selectedSkill}
+        onSelect={skill => setSelectedSkill(prev => prev?.id === skill.id ? null : skill)}
+        checkAvailability={checkAvailability}
+      />
+    </PanelLayout>
   );
 };

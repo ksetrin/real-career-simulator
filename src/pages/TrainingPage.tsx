@@ -1,84 +1,53 @@
 import { useState, useCallback } from 'react';
 import type { QuizQuestion } from '../shared/types';
-import { ViewHeader } from '../widgets/ViewHeader';
-import { HelpDrawer } from '../widgets/HelpDrawer';
-import type { HelpSection } from '../widgets/HelpDrawer';
 import quizData from '../data/quiz';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useTrainingClaim } from '../features/training-claim/model/useTrainingClaim';
-import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
-import { CategorySelector } from '../features/toggle-category/ui/CategorySelector';
+import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
 
 const allQuizzes = quizData as QuizQuestion[];
 
-const TRAINING_HELP: HelpSection[] = [
-  {
-    icon: '📚',
-    title: 'Что такое Тренировка',
-    content: 'Быстрые тесты с вариантами ответов. Не нужно писать длинные ответы — просто выбери правильный. Хорошо для повторения и быстрой прокачки EXP.',
-  },
-  {
-    icon: '⚡',
-    title: 'Фокус и награды',
-    content: 'Каждый тест тратит 1 Фокус. Правильный ответ = +5 EXP в тему вопроса. Неправильный ответ = только списание фокуса, EXP не дает.',
-  },
-  {
-    icon: '🎟️',
-    title: 'Отличие от Арены',
-    content: 'На Арене ты пишешь развёрнутые ответы — получаешь больше EXP и кристаллов. Тренировка — для быстрой прокачки новых тем без техдолга.',
-  },
-  {
-    icon: '💡',
-    title: 'Советы',
-    content: 'Используй фильтр категорий чтобы сосредоточиться на слабых местах. Тренировка не создаёт техдолг никогда.',
-  },
-];
+// All known categories from the quiz data
+const ALL_CATEGORIES = [...new Set(allQuizzes.map(q => q.category || q.id.split('-')[0]))].sort();
 
-const TrainingPageContent = () => {
-  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
-  const selectedCategories = useGameStore(state => state.selectedCategories);
+export const TrainingPage = () => {
+  const setCurrentView      = useGameStore(s => s.actions.setCurrentView);
+  const selectedCategories  = useGameStore(s => s.selectedCategories);
+  const setSelectedCategories = useGameStore(s => s.actions.setSelectedCategories);
   const { currentFocus, claimTraining } = useTrainingClaim();
-  const [showHelp, setShowHelp] = useState(false);
 
   const getRandomQuiz = useCallback((): QuizQuestion | null => {
-    const filteredQuizzes = allQuizzes.filter(q => {
-      const qCategory = q.category || q.id.split('-')[0];
-      return selectedCategories.length === 0 || selectedCategories.includes(qCategory);
+    const pool = allQuizzes.filter(q => {
+      const cat = q.category || q.id.split('-')[0];
+      return selectedCategories.length === 0 || selectedCategories.includes(cat);
     });
-    const quizzesToUse = filteredQuizzes.length > 0 ? filteredQuizzes : allQuizzes;
-    const randomIndex = Math.floor(Math.random() * quizzesToUse.length);
-    return quizzesToUse[randomIndex] || null;
+    const arr = pool.length > 0 ? pool : allQuizzes;
+    return arr[Math.floor(Math.random() * arr.length)] || null;
   }, [selectedCategories]);
 
   const [currentQuiz, setCurrentQuiz] = useState<QuizQuestion | null>(() => getRandomQuiz());
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
   const [isVerified, setIsVerified] = useState(false);
-  const [isCorrect, setIsCorrect] = useState(false);
+  const [isCorrect,  setIsCorrect]  = useState(false);
 
   const loadRandomQuiz = useCallback(() => {
     setCurrentQuiz(getRandomQuiz());
-    setSelectedOptionIds([]);
-    setIsVerified(false);
-    setIsCorrect(false);
+    setSelectedOptionIds([]); setIsVerified(false); setIsCorrect(false);
   }, [getRandomQuiz]);
 
-  const handleOptionToggle = (optionId: string) => {
+  const handleOptionToggle = (id: string) => {
     if (isVerified || !currentQuiz) return;
     if (currentQuiz.multiSelect) {
-      setSelectedOptionIds(prev =>
-        prev.includes(optionId) ? prev.filter(id => id !== optionId) : [...prev, optionId]
-      );
+      setSelectedOptionIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
     } else {
-      setSelectedOptionIds([optionId]);
+      setSelectedOptionIds([id]);
     }
   };
 
   const verifyAnswer = () => {
     if (!currentQuiz || selectedOptionIds.length === 0) return;
-    const correctOptionIds = currentQuiz.options.filter(o => o.isCorrect).map(o => o.id);
-    const isAllCorrectSelected = correctOptionIds.every(id => selectedOptionIds.includes(id));
-    const isNoIncorrectSelected = selectedOptionIds.every(id => correctOptionIds.includes(id));
-    setIsCorrect(isAllCorrectSelected && isNoIncorrectSelected);
+    const correct = currentQuiz.options.filter(o => o.isCorrect).map(o => o.id);
+    setIsCorrect(correct.every(id => selectedOptionIds.includes(id)) && selectedOptionIds.every(id => correct.includes(id)));
     setIsVerified(true);
   };
 
@@ -88,93 +57,117 @@ const TrainingPageContent = () => {
     loadRandomQuiz();
   };
 
-  if (currentFocus === 0) {
-    return (
-      <div className="w-full max-w-2xl mt-4 md:mt-12 animate-in fade-in duration-700">
-        <FocusIndicator
-          description="You are too exhausted to train. Rest at the Tavern to restore your focus."
-          onBack={() => setCurrentView('dashboard')}
-          onVisitTavern={() => setCurrentView('tavern')}
-        />
-      </div>
-    );
-  }
-
-  if (!currentQuiz) return null;
+  const toggleCat = (cat: string) => {
+    setSelectedCategories(selectedCategories.includes(cat)
+      ? selectedCategories.filter(c => c !== cat)
+      : [...selectedCategories, cat]);
+    loadRandomQuiz();
+  };
 
   return (
-    <div className="w-full max-w-2xl mt-4 md:mt-8 animate-in fade-in duration-700 px-2 md:px-0">
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Training Grounds" sections={TRAINING_HELP} />
-      <ViewHeader title="Training Grounds" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
 
-      <div className="w-full mt-6 bg-slate-55 border border-slate-200 rounded-3xl p-6 shadow-sm">
-        <h3 className="text-xs font-bold text-slate-700 uppercase tracking-widest mb-3">
-          Select Disciplines (Leave empty for all)
-        </h3>
-        <CategorySelector />
+      {/* Header */}
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>QUICK QUIZ</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 600, color: 'var(--ink-00)', letterSpacing: '-0.01em' }}>
+              {currentQuiz?.question ?? 'Loading...'}
+            </div>
+          </div>
+          <span style={{ flex: 1 }} />
+          <span className="pill-tag">{currentQuiz?.category ?? '—'}</span>
+          <span className={`pill-tag${currentFocus < 5 ? ' rust' : ' amber'}`}>{currentFocus}/{MAX_FOCUS_CAPACITY} ep</span>
+        </div>
+        {/* Category chips */}
+        <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 5 }}>
+          {ALL_CATEGORIES.slice(0, 12).map(cat => (
+            <button
+              key={cat}
+              onClick={() => toggleCat(cat)}
+              className={`pill-tag${selectedCategories.includes(cat) ? ' amber' : ''}`}
+              style={{ cursor: 'pointer', appearance: 'none' as const, border: '1px solid', userSelect: 'none' as const }}
+            >
+              {cat}
+            </button>
+          ))}
+          {selectedCategories.length > 0 && (
+            <button className="pill-tag rust" style={{ cursor: 'pointer', appearance: 'none' as const }} onClick={() => setSelectedCategories([])}>
+              clear ×
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className="w-full mt-8 bg-white border border-slate-200 rounded-3xl p-6 md:p-8 flex flex-col items-center shadow-sm">
-        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-4 border border-slate-200 bg-slate-50 px-3 py-1 rounded-full">
-          {currentQuiz.category}
-        </span>
-        <h2 className="text-xl md:text-2xl font-bold text-center text-slate-805 mb-8 leading-relaxed">
-          {currentQuiz.question}
-        </h2>
-        <div className="w-full flex flex-col gap-3">
-          {currentQuiz.options.map(option => {
-            const isSelected = selectedOptionIds.includes(option.id);
-            let borderClass = isSelected ? 'border-blue-500 bg-blue-50/40 text-blue-800' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50/30';
-            let icon = currentQuiz.multiSelect ? (isSelected ? '☑️' : '⬜️') : (isSelected ? '🔘' : '⚪️');
+      {/* Focus empty state */}
+      {currentFocus === 0 ? (
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 40, textAlign: 'center' as const, background: 'var(--bg-deepwell)' }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: 'var(--rust)', letterSpacing: '0.14em' }}>FOCUS DEPLETED</div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 600, color: 'var(--ink-00)' }}>0 / {MAX_FOCUS_CAPACITY} EP</div>
+          <button className="cta-jumbo" onClick={() => setCurrentView('tavern')}>Visit Tavern <span className="arrow">›</span></button>
+        </div>
+      ) : (
+        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px', background: 'var(--bg-deepwell)', display: 'flex', flexDirection: 'column', gap: 12 }}>
+
+          {/* Options */}
+          {currentQuiz?.options.map(option => {
+            const selected = selectedOptionIds.includes(option.id);
+            let borderColor = selected ? 'var(--amber-dim)' : 'var(--line)';
+            let bg = selected ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)';
+            let textColor = selected ? 'var(--amber)' : 'var(--ink-01)';
+
             if (isVerified) {
-              if (option.isCorrect) { borderClass = 'border-emerald-250 bg-emerald-50 text-emerald-800'; icon = '✅'; }
-              else if (isSelected && !option.isCorrect) { borderClass = 'border-rose-250 bg-rose-50 text-rose-800 opacity-85'; icon = '❌'; }
-              else { borderClass = 'border-slate-200 bg-white opacity-40'; icon = currentQuiz.multiSelect ? '⬜️' : '⚪️'; }
+              if (option.isCorrect) { borderColor = 'var(--teal-dim)'; bg = 'var(--teal-bed)'; textColor = 'var(--teal)'; }
+              else if (selected && !option.isCorrect) { borderColor = 'var(--rust-dim)'; bg = 'var(--rust-bed)'; textColor = 'var(--rust)'; }
+              else { borderColor = 'var(--line-soft)'; bg = 'oklch(0.13 0.018 55)'; textColor = 'var(--ink-04)'; }
             }
+
             return (
               <button
                 key={option.id}
                 onClick={() => handleOptionToggle(option.id)}
-                disabled={isVerified}
-                className={`w-full flex items-center gap-4 p-4 rounded-xl border transition-all text-left cursor-pointer ${borderClass} ${!isVerified && !isSelected ? 'hover:bg-slate-50/50' : ''}`}
+                style={{
+                  appearance: 'none', cursor: isVerified ? 'default' : 'pointer',
+                  textAlign: 'left' as const, padding: '12px 16px',
+                  background: bg, border: `1px solid ${borderColor}`,
+                  borderRadius: 'var(--r-sm)', transition: '80ms ease',
+                  fontFamily: 'var(--font-sans)', fontSize: 13, color: textColor, lineHeight: 1.4,
+                }}
               >
-                <span className="text-xl w-6 text-center">{icon}</span>
-                <span className={`text-sm md:text-base ${isVerified && option.isCorrect ? 'text-emerald-700 font-bold' : 'text-slate-700 font-medium'}`}>
-                  {option.text}
-                </span>
+                {option.text}
               </button>
             );
           })}
-        </div>
-        <div className="w-full mt-8 flex flex-col items-center min-h-[80px]">
-          {!isVerified ? (
-            <button
-              onClick={verifyAnswer}
-              disabled={selectedOptionIds.length === 0}
-              className="w-full py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 active:scale-95 transition-all uppercase tracking-widest text-sm disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 cursor-pointer shadow-sm"
-            >
-              Verify Answer
-            </button>
-          ) : (
-            <div className="w-full flex flex-col items-center animate-in slide-in-from-bottom-2">
-              <span className={`text-xl font-black uppercase tracking-widest mb-4 ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`}>
-                {isCorrect ? 'SUCCESS! +5 EXP' : 'FAILED! -1 Focus'}
-              </span>
-              <button
-                onClick={handleNext}
-                className={`w-full py-4 text-white font-bold rounded-xl hover:opacity-90 active:scale-95 transition-all uppercase tracking-widest text-sm cursor-pointer shadow-sm ${isCorrect ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'}`}
-              >
-                Claim & Next
-              </button>
+
+          {/* Result */}
+          {isVerified && (
+            <div className={`verdict-box${isCorrect ? '' : ' crit'}`}>
+              <div className="k">{isCorrect ? 'Correct' : 'Incorrect'}</div>
+              {isCorrect
+                ? <div className="v teal">+5 XP in {currentQuiz?.category}</div>
+                : <div className="v rust">Correct: {currentQuiz?.options.filter(o => o.isCorrect).map(o => o.text).join(', ')}</div>
+              }
             </div>
           )}
+
+          {/* Actions */}
+          {!isVerified ? (
+            <button
+              className="cta-jumbo"
+              onClick={verifyAnswer}
+              disabled={selectedOptionIds.length === 0}
+              style={{ alignSelf: 'flex-start', opacity: selectedOptionIds.length === 0 ? 0.4 : 1 }}
+            >
+              Check Answer <span className="arrow">›</span>
+            </button>
+          ) : (
+            <button className="cta-jumbo" onClick={handleNext} style={{ alignSelf: 'flex-start' }}>
+              Next Question <span className="arrow">›</span>
+            </button>
+          )}
         </div>
-      </div>
+      )}
     </div>
   );
-};
-
-export const TrainingPage = () => {
-  const selectedCategories = useGameStore(state => state.selectedCategories);
-  return <TrainingPageContent key={selectedCategories.join(',')} />;
 };

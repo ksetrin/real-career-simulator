@@ -1,6 +1,7 @@
 import type { StateCreator } from 'zustand';
 import type { Question, Evaluation, Offer, FactionId } from '../../../shared/types';
-import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload } from '../../../shared/store/types';
+import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload, OnboardingStep } from '../../../shared/store/types';
+import { STEP_ORDER } from '../lib/onboarding';
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
 import {
   EXP_FROM_SCORE_DIVISOR,
@@ -18,22 +19,26 @@ import { getWeightedQuestion } from '../lib/adaptiveSelection';
 
 const allQuestions = questionsData as Question[];
 
-export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[] }): Question[] => {
+import { FACTION_CATS } from '../../../shared/constants/factions';
+
+export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[]; faction?: string | null }): Question[] => {
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
   const allowedTier = Math.floor((lvl - 1) / TIER_UNLOCK_EVERY_N_LEVELS) + 1;
   const selectedCats = state.selectedCategories || [];
-  
+  const factionCats = state.faction ? (FACTION_CATS[state.faction] ?? []) : [];
+  const activeCats = selectedCats.length > 0 ? selectedCats : factionCats;
+
   const available = allQuestions.filter(q => {
-    const matchesTier = (q.tier || 1) <= allowedTier;
+    const matchesTier = (q.tier ?? q.minLevel ?? 1) <= allowedTier;
     const qCategory = q.category || String(q.id).split('-')[0];
-    const matchesCategory = selectedCats.length === 0 || selectedCats.includes(qCategory);
+    const matchesCategory = activeCats.length === 0 || activeCats.includes(qCategory);
     return matchesTier && matchesCategory;
   });
 
   return available.length > 0 ? available : allQuestions;
 };
 
-export const selectCurrentQuestion = (state: { currentQuestionId: string | null; level: number; selectedCategories?: string[] }): Question => {
+export const selectCurrentQuestion = (state: { currentQuestionId: string | null; level: number; selectedCategories?: string[]; faction?: string | null }): Question => {
   if (state.currentQuestionId) {
     const found = allQuestions.find(q => String(q.id) === String(state.currentQuestionId));
     if (found) return found;
@@ -127,6 +132,27 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         seenQuestionsToday: seen,
       };
     });
+    // Onboarding: auto-advance after answering 3+ questions
+    const state = get();
+    const totalLogs = state.archiveLogs.length;
+    const step = state.onboardingStep;
+    const advanceTo = (target: OnboardingStep) => {
+      if (STEP_ORDER.indexOf(target) > STEP_ORDER.indexOf(step)) {
+        set({ onboardingStep: target });
+      }
+    };
+    if (totalLogs >= 3 && STEP_ORDER.indexOf(step) < STEP_ORDER.indexOf('base-unlocked')) {
+      advanceTo('base-unlocked');
+    }
+    if (state.level >= 5 && STEP_ORDER.indexOf(step) < STEP_ORDER.indexOf('expanding')) {
+      advanceTo('expanding');
+    }
+    if (state.level >= 10 && STEP_ORDER.indexOf(step) < STEP_ORDER.indexOf('advanced')) {
+      advanceTo('advanced');
+    }
+    if (state.level >= 15 && STEP_ORDER.indexOf(step) < STEP_ORDER.indexOf('graduated')) {
+      advanceTo('graduated');
+    }
     get().rollNextQuestion();
   },
 
@@ -200,6 +226,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       const available = selectAvailableQuestions({
         level: state.level,
         selectedCategories: state.selectedCategories,
+        faction: state.faction,
       });
 
       let pool = available.filter((q: Question) => !seen.includes(String(q.id)));
@@ -270,7 +297,15 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         : [...state.seenNarrativeScenes, id],
     })),
 
-  setFaction: (f: FactionId) => set({ faction: f }),
+  setFaction: (f: FactionId) => {
+    const cats = FACTION_CATS[f] ?? [];
+    set({ faction: f, selectedCategories: cats });
+    // Onboarding: choosing a faction advances to 'arena-trial'
+    const step = get().onboardingStep;
+    if (STEP_ORDER.indexOf(step) < STEP_ORDER.indexOf('arena-trial')) {
+      set({ onboardingStep: 'arena-trial' });
+    }
+  },
 
   addFactionContribution: (points: number) =>
     set((state: BaseGameState) => ({ factionContribution: state.factionContribution + points })),

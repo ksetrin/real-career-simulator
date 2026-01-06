@@ -1,382 +1,841 @@
-import { useSpeechToText } from '../shared/hooks/useSpeechToText';
 import { useState } from 'react';
-import { SCORE_PERFECT_THRESHOLD } from '../shared/constants/economy';
-import { ViewHeader } from '../widgets/ViewHeader';
-import { HelpDrawer } from '../widgets/HelpDrawer';
-import type { HelpSection } from '../widgets/HelpDrawer';
+import { SCORE_PERFECT_THRESHOLD, TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
+import { PanelLayout } from '../shared/ui/vault';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useRefactorArchive } from '../features/refactor-archive/model/useRefactorArchive';
-import { LogEntryCard } from '../entities/archive/ui/LogEntryCard';
+import type { ArchiveEntry } from '../shared/types';
 
-const ARCHIVE_HELP: HelpSection[] = [
-  {
-    icon: '📁',
-    title: 'Что такое Архив',
-    content: 'Здесь хранятся все твои ответы с Арены и результаты рейдов. Каждая запись показывает вопрос, твой ответ и оценку Оракула.',
-  },
-  {
-    icon: '⚠️',
-    title: 'Технический долг',
-    content: 'Любой ответ ниже 90 баллов становится «техдолгом» через 24 часа. При 20+ единицах долга кристаллы на Арене перестают начисляться!',
-    tips: [
-      'Красная подсветка записи = активный техдолг.',
-      'Рейдовые записи никогда не создают техдолг.',
-    ],
-  },
-  {
-    icon: '🛠️',
-    title: 'Рефакторинг',
-    content: 'Лучший способ исправить ситуацию. Переписываешь ответ и отправляешь Оракулу снова. При оценке ≥ 90 — долг снимается и ты получаешь +10 💎.',
-  },
-  {
-    icon: '✋',
-    title: 'Амнистия',
-    content: 'Списывает 10 старых записей техдолга бесплатно. Без награды, но быстро снижает уровень долга если записей много.',
-  },
-  {
-    icon: '🔥',
-    title: 'Сжигание логов',
-    content: 'Полностью удаляет запись из архива. Техдолг снижается, но история ответа теряется навсегда. Используй в крайнем случае.',
-  },
-  {
-    icon: '💡',
-    title: 'Стратегия',
-    content: 'Приоритет: Рефакторинг > Амнистия > Сжигание. Рефакторинг приносит деньги, закрепляет знания и снимает долг.',
-  },
-];
+// ─────────────────────────────────────────────
+// Refactor drawer (center panel)
+// ─────────────────────────────────────────────
+const RefactorDrawer = ({
+  log,
+  now,
+  onClose,
+  onBurn,
+}: {
+  log: ArchiveEntry;
+  now: number;
+  onClose: () => void;
+  onBurn: (id: string) => void;
+}) => {
+  const { isRefactoringAnalyzing, refactorEvaluation, refactorError, setRefactorEvaluation, refactorEvaluate } =
+    useRefactorArchive();
+  const [editedAnswer, setEditedAnswer] = useState(log.details.userAnswer ?? '');
+  const [confirmBurn, setConfirmBurn] = useState(false);
 
-export const ArchivePage = () => {
-  const [showHelp, setShowHelp] = useState(false);
-  const archiveLogs = useGameStore(state => state.archiveLogs);
-  const selectedLog = useGameStore(state => state.selectedLog);
+  const ageMs = now - new Date(log.date).getTime();
+  const isOld = ageMs > 86_400_000;
+  const isDebt = log.type !== 'raid' && isOld && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
+  const canRefactor = isDebt && !log.refactored;
 
-  const setSelectedLog = useGameStore(state => state.actions.setSelectedLog);
-  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
-  const burnArchiveEntry = useGameStore(state => state.actions.burnArchiveEntry);
-
-  const { isRefactoringAnalyzing, refactorEvaluation, refactorError, setRefactorEvaluation, refactorEvaluate } = useRefactorArchive();
-
-  const [isEditing, setIsEditing] = useState(false);
-  const [editedAnswer, setEditedAnswer] = useState('');
-  const [logToDelete, setLogToDelete] = useState<typeof archiveLogs[0] | null>(null);
-
-  const { isListening, isSupported, error: sttError, startListening, stopListening } = useSpeechToText((transcript) => {
-    setEditedAnswer(transcript);
-  });
-
-  const [now] = useState(() => Date.now());
-
-  const handleSelectLog = (log: typeof archiveLogs[0] | null) => {
-    setSelectedLog(log);
-    setIsEditing(false);
-    setEditedAnswer('');
-    setRefactorEvaluation(null);
-  };
-
-  const isRotting = (log: typeof archiveLogs[0]) => {
-    if (log.type === 'raid') return false;
-    const ageMs = now - new Date(log.date).getTime();
-    const isOld = ageMs > 24 * 60 * 60 * 1000;
-    return isOld && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
+  const handleRefactorSubmit = () => {
+    if (!editedAnswer.trim()) return;
+    refactorEvaluate(log.id, editedAnswer);
   };
 
   return (
-    <div className="w-full max-w-xl px-1 md:px-0">
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Knowledge Archive" sections={ARCHIVE_HELP} />
-      <ViewHeader title="Knowledge Archive" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: 20,
+        background: 'var(--bg-deepwell)',
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Header */}
+      <div
+        style={{
+          padding: '14px 20px',
+          borderBottom: '1px solid oklch(0.08 0.015 50)',
+          background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))',
+          flexShrink: 0,
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+          <span className={`pill-tag ${log.score >= SCORE_PERFECT_THRESHOLD ? 'teal' : log.score >= 75 ? '' : 'rust'}`}>
+            Score {log.score}
+          </span>
+          <span className="pill-tag">{log.category ?? log.type}</span>
+          {isDebt && <span className="pill-tag rust">Tech Debt</span>}
+          {log.refactored && <span className="pill-tag teal">Refactored</span>}
+          <span style={{ flex: 1 }} />
+          <button className="btn btn-ghost btn-sm" onClick={onClose}>
+            ← Back
+          </button>
+        </div>
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 500, color: 'var(--ink-00)', lineHeight: 1.4 }}>
+          {log.details.question ?? log.title}
+        </div>
+      </div>
 
-      {selectedLog ? (
-        isEditing ? (
-          <div className="animate-in fade-in zoom-in-95 duration-500 bg-white border border-indigo-200 rounded-[2rem] p-6 md:p-8 shadow-md">
-            <div className="flex justify-between items-center mb-6">
-              <span className="text-[10px] md:text-xs font-black text-indigo-650 uppercase tracking-widest">
-                ⚙️ Refactoring Forge Terminal
-              </span>
-              <button
-                onClick={() => { setIsEditing(false); setRefactorEvaluation(null); }}
-                className="text-[8px] md:text-[10px] font-bold text-slate-450 uppercase tracking-widest cursor-pointer bg-transparent border-none"
-              >
-                Cancel Forge
-              </button>
+      {/* Scrollable body */}
+      <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {log.details.userAnswer && (
+          <div>
+            <div className="t-eyebrow" style={{ marginBottom: 8 }}>Your Answer</div>
+            <div
+              style={{
+                background: 'var(--bg-03)',
+                border: '1px solid var(--line)',
+                borderRadius: 'var(--r-sm)',
+                padding: '10px 12px',
+                fontFamily: 'var(--font-sans)',
+                fontSize: 12,
+                color: 'var(--ink-02)',
+                lineHeight: 1.55,
+              }}
+            >
+              {log.details.userAnswer}
             </div>
+          </div>
+        )}
 
-            <div className="mb-6">
-              <span className="text-[8px] md:text-[10px] font-bold text-indigo-600 uppercase tracking-widest block mb-2">The Question</span>
-              <p className="text-sm md:text-base text-slate-800 leading-relaxed font-mono bg-slate-55 p-4 rounded-xl border border-indigo-100/60 shadow-sm">
-                {selectedLog.details.question}
-              </p>
+        {log.details.feedback && (
+          <div className="verdict-box">
+            <div className="k">Oracle Feedback</div>
+            <div className="v" style={{ fontSize: 12, lineHeight: 1.5 }}>
+              {log.details.feedback}
             </div>
+          </div>
+        )}
 
-            {refactorEvaluation ? (
-              <div className="space-y-6">
-                <div className={`p-5 rounded-2xl border text-center shadow-sm ${
-                  refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD
-                    ? 'bg-indigo-50 border-indigo-250 text-indigo-750'
-                    : 'bg-rose-50 border-rose-200 text-rose-750'
-                }`}>
-                  <div className="text-xl md:text-2xl font-black mb-2">
-                    {refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD ? '🔮 PERFECT REFACTOR!' : '⚠️ REFACTOR ROT DETECTED'}
-                  </div>
-                  <div className="text-2xl font-black mb-1 font-mono">Score: {refactorEvaluation.score}%</div>
-                  <div className="text-xs uppercase tracking-wider font-bold">
-                    {refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD
-                      ? '💎 +10 Crystals earned! Tech Debt resolved.'
-                      : `Requires >=${SCORE_PERFECT_THRESHOLD}% to resolve Tech Debt.`
-                    }
-                  </div>
-                </div>
-
-                <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
-                  <span className="text-[8px] md:text-[10px] font-bold text-amber-600 uppercase tracking-widest block mb-2">Oracle Feedback</span>
-                  <p className="text-xs md:text-sm text-slate-700 leading-relaxed font-mono">{refactorEvaluation.feedback}</p>
-                </div>
-
-                <div className="flex gap-3 justify-end">
-                  {refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD ? (
-                    <button
-                      onClick={() => {
-                        setIsEditing(false);
-                        setRefactorEvaluation(null);
-                        setSelectedLog(selectedLog ? { ...selectedLog, refactored: true, score: refactorEvaluation.score } : null);
-                      }}
-                      className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl uppercase text-xs tracking-wider cursor-pointer"
-                    >
-                      Close Forge
-                    </button>
-                  ) : (
-                    <>
-                      <button
-                        onClick={() => setRefactorEvaluation(null)}
-                        className="px-6 py-3 bg-slate-105 border border-slate-250 hover:bg-slate-200 text-slate-700 font-bold rounded-xl uppercase text-xs tracking-wider cursor-pointer"
-                      >
-                        Try Again
-                      </button>
-                      <button
-                        onClick={() => { setIsEditing(false); setRefactorEvaluation(null); }}
-                        className="px-6 py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-xl uppercase text-xs tracking-wider cursor-pointer"
-                      >
-                        Cancel
-                      </button>
-                    </>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-6">
-                <div>
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-[8px] md:text-[10px] font-bold text-indigo-600 uppercase tracking-widest">
-                      Your Refactored Code/Answer
-                    </span>
-                    <span className="text-[8px] font-bold text-slate-450 uppercase">
-                      Min score required: {SCORE_PERFECT_THRESHOLD}%
-                    </span>
-                  </div>
-                  <textarea
-                    value={editedAnswer}
-                    onChange={(e) => setEditedAnswer(e.target.value)}
-                    disabled={isRefactoringAnalyzing}
-                    placeholder="Refactor your technical explanation here..."
-                    className="w-full h-32 bg-white border border-slate-300 rounded-xl p-4 text-xs md:text-sm font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 leading-relaxed resize-none shadow-sm"
-                  />
-                  {sttError && (
-                    <div className="text-[9px] text-rose-600 mt-1 uppercase font-black font-mono">
-                      🎙️ Voice Error: {sttError}
-                    </div>
-                  )}
-                  <div className="flex justify-between items-center mt-3">
-                    <div className="flex gap-2">
-                      {isSupported && (
-                        <button
-                          type="button"
-                          onClick={isListening ? stopListening : startListening}
-                          className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all border text-[9px] md:text-[10px] font-bold uppercase cursor-pointer ${
-                            isListening
-                              ? 'bg-rose-50 border-rose-350 text-rose-605 animate-pulse'
-                              : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-850'
-                          }`}
-                        >
-                          <span>{isListening ? '🔴 Rec...' : '🎙️ Voice Input'}</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {refactorError && (
-                  <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs font-mono">
-                    ⚠️ {refactorError}
-                  </div>
-                )}
-
-                <div className="flex gap-3 justify-end">
-                  <button
-                    onClick={() => { setIsEditing(false); setRefactorEvaluation(null); }}
-                    disabled={isRefactoringAnalyzing}
-                    className="px-4 py-2 border border-slate-300 text-slate-500 hover:bg-slate-50 font-bold rounded-lg uppercase text-[10px] cursor-pointer"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    onClick={() => refactorEvaluate(selectedLog.id, editedAnswer)}
-                    disabled={isRefactoringAnalyzing || !editedAnswer.trim()}
-                    className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold rounded-lg uppercase text-[10px] tracking-wider flex items-center gap-2 cursor-pointer shadow-sm"
-                  >
-                    {isRefactoringAnalyzing ? (
-                      <>
-                        <span className="w-2.5 h-2.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                        Analyzing...
-                      </>
-                    ) : (
-                      'Submit Refactoring 🔮'
-                    )}
-                  </button>
+        {canRefactor && (
+          <div>
+            <div className="t-eyebrow" style={{ marginBottom: 8, color: 'var(--amber)' }}>Refactoring Forge</div>
+            <textarea
+              value={editedAnswer}
+              onChange={e => setEditedAnswer(e.target.value)}
+              placeholder="Improved answer..."
+              style={{
+                width: '100%',
+                minHeight: 140,
+                background: 'var(--bg-deepwell)',
+                border: '1px solid var(--amber-faint)',
+                borderRadius: 'var(--r-sm)',
+                padding: '12px 14px',
+                fontFamily: 'var(--font-sans)',
+                fontSize: 13,
+                color: 'var(--ink-01)',
+                lineHeight: 1.55,
+                resize: 'vertical',
+                outline: 'none',
+                boxSizing: 'border-box',
+              }}
+              onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--amber-bed)'; }}
+              onBlur={e => { e.target.style.borderColor = 'var(--amber-faint)'; e.target.style.boxShadow = 'none'; }}
+            />
+            {refactorEvaluation && (
+              <div className={`verdict-box ${refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD ? '' : 'crit'}`} style={{ marginTop: 10 }}>
+                <div className="k">Refactor Score · {refactorEvaluation.score}</div>
+                <div className="v" style={{ fontSize: 12 }}>{refactorEvaluation.feedback}</div>
+                <div style={{ marginTop: 8 }}>
+                  {refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD
+                    ? <span className="stamp approved" style={{ fontSize: 9 }}>Debt Cleared · +10 ◈</span>
+                    : <span className="stamp void" style={{ fontSize: 9 }}>Needs ≥{SCORE_PERFECT_THRESHOLD}%</span>}
                 </div>
               </div>
             )}
-          </div>
-        ) : (
-          <div className="animate-in fade-in zoom-in-95 duration-500 bg-white border border-slate-200 rounded-[2rem] p-6 md:p-8 shadow-md">
-            <div className="flex justify-between items-center mb-6">
+            {refactorError && (
+              <div className="verdict-box crit" style={{ marginTop: 10 }}>
+                <div className="k">Error</div>
+                <div className="v rust" style={{ fontSize: 12 }}>{refactorError}</div>
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
               <button
-                onClick={() => handleSelectLog(null)}
-                className="text-[8px] md:text-[10px] font-black text-slate-400 hover:text-slate-900 uppercase tracking-widest cursor-pointer bg-transparent border-none"
+                className="btn btn-amber"
+                onClick={handleRefactorSubmit}
+                disabled={isRefactoringAnalyzing || !editedAnswer.trim()}
+                style={{ flex: 1, justifyContent: 'center' }}
               >
-                ← Back to List
+                {isRefactoringAnalyzing ? 'Analyzing...' : 'Submit Refactor ›'}
               </button>
-              <div className="flex gap-2">
-                {!selectedLog.refactored && selectedLog.score < SCORE_PERFECT_THRESHOLD && selectedLog.type !== 'raid' && (
-                  <button
-                    onClick={() => { setEditedAnswer(selectedLog.details.userAnswer || ''); setIsEditing(true); }}
-                    className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors cursor-pointer"
-                  >
-                    🛠️ Refactor Answer
-                  </button>
-                )}
-                <button
-                  onClick={() => setLogToDelete(selectedLog)}
-                  className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-705 font-bold text-[8px] md:text-[10px] rounded uppercase transition-colors cursor-pointer"
-                >
-                  🔥 Burn Data
-                </button>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4 mb-8">
-              <span className="text-3xl md:text-4xl">
-                {selectedLog.refactored ? '⚙️' : selectedLog.type === 'legendary' ? '💎' : '☠️'}
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-xl md:text-2xl font-black text-slate-900 uppercase tracking-tighter truncate">
-                  {selectedLog.title}
-                </h3>
-                <div className="flex gap-2 items-center mt-1">
-                  <span className="text-[8px] md:text-[10px] text-slate-400 uppercase font-mono font-bold">
-                    {new Date(selectedLog.date).toLocaleString()}
-                  </span>
-                  {selectedLog.refactored && (
-                    <span className="text-[7px] md:text-[8px] bg-indigo-50 text-indigo-700 border border-indigo-200 px-1 rounded uppercase font-black">
-                      Refactored
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-6 md:space-y-8">
-              {selectedLog.type === 'legendary' ? (
-                <>
-                  <div>
-                    <span className="text-[8px] md:text-[10px] font-bold text-blue-600 uppercase tracking-widest block mb-2">The Question</span>
-                    <p className="text-sm md:text-base text-slate-800 leading-relaxed font-sans font-medium">{selectedLog.details.question}</p>
-                  </div>
-                  <div>
-                    <span className="text-[8px] md:text-[10px] font-bold text-emerald-600 uppercase tracking-widest block mb-2">Your Answer</span>
-                    <p className="text-xs md:text-sm text-slate-700 italic bg-slate-55 p-4 rounded-xl border border-slate-200 leading-relaxed">
-                      {selectedLog.details.userAnswer}
-                    </p>
-                  </div>
-                  <div>
-                    <span className="text-[8px] md:text-[10px] font-bold text-amber-600 uppercase tracking-widest block mb-2">Oracle Feedback</span>
-                    <p className="text-xs md:text-sm text-slate-650 leading-relaxed">{selectedLog.details.feedback}</p>
-                  </div>
-                </>
-              ) : (
-                <>
-                  {selectedLog.details.questions?.map((q, i) => (
-                    <div key={i} className="border-l-2 border-rose-200 pl-4 md:pl-6 mb-6">
-                      <span className="text-[8px] md:text-[10px] font-bold text-rose-600 uppercase tracking-widest block mb-1">Raid Q{i+1}</span>
-                      <p className="text-slate-800 font-bold text-xs md:text-sm mb-2">{q.question}</p>
-                      <p className="text-slate-500 text-[10px] md:text-xs italic leading-relaxed">{selectedLog.details.answers?.[i]}</p>
-                    </div>
-                  ))}
-                  <div className="mt-6 md:mt-8 p-4 md:p-6 bg-rose-50 border border-rose-200 rounded-2xl shadow-sm">
-                    <span className="text-[8px] md:text-[10px] font-bold text-rose-700 uppercase tracking-widest block mb-2">
-                      Final Verdict ({selectedLog.score}%)
-                    </span>
-                    <p className="text-xs md:text-sm text-slate-650 italic leading-relaxed">{selectedLog.details.feedback}</p>
-                  </div>
-                </>
-              )}
+              <button className="btn btn-ghost" onClick={() => setRefactorEvaluation(null)}>
+                Reset
+              </button>
             </div>
           </div>
-        )
-      ) : (
-        <div className="grid gap-3 animate-in slide-in-from-left-4 duration-500">
-          {archiveLogs.length === 0 ? (
-            <div className="text-center py-20 md:py-24 text-slate-350 font-black uppercase tracking-[0.3em] opacity-40">
-              The Archive is Empty
-            </div>
+        )}
+
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {!confirmBurn ? (
+            <button className="btn btn-rust btn-sm" onClick={() => setConfirmBurn(true)}>
+              Burn log
+            </button>
           ) : (
-            archiveLogs.map(log => (
-              <LogEntryCard
-                key={log.id}
-                log={log}
-                rotting={isRotting(log)}
-                onSelect={handleSelectLog}
-                onBurn={(e, l) => { e.stopPropagation(); setLogToDelete(l); }}
-              />
-            ))
+            <>
+              <button className="btn btn-rust btn-sm" onClick={() => { onBurn(log.id); setConfirmBurn(false); }}>
+                Confirm Burn
+              </button>
+              <button className="btn btn-ghost btn-sm" onClick={() => setConfirmBurn(false)}>
+                Cancel
+              </button>
+            </>
           )}
         </div>
-      )}
+      </div>
+    </div>
+  );
+};
 
-      {logToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 animate-in fade-in duration-300">
-          <div className="w-full max-w-md bg-white border border-rose-200 rounded-[2rem] p-6 md:p-8 shadow-2xl relative animate-in zoom-in-95 duration-300">
-            <div className="absolute inset-0 bg-gradient-to-b from-rose-50/10 to-transparent pointer-events-none rounded-[2rem]"></div>
-            <div className="text-center">
-              <div className="text-5xl mb-4">🔥</div>
-              <h3 className="text-lg md:text-xl font-black text-rose-605 uppercase tracking-tighter mb-3">Подтверждение Сжигания</h3>
-              <p className="text-xs md:text-sm text-slate-700 leading-relaxed mb-2">Вы собираетесь навсегда уничтожить запись:</p>
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs md:text-sm font-bold text-slate-800 font-mono mb-4 truncate shadow-sm">
-                {logToDelete.title}
+// ─────────────────────────────────────────────
+// Left panel — action cards + category histogram
+// ─────────────────────────────────────────────
+const actionCards = [
+  {
+    type: 'refactor' as const,
+    color: 'var(--teal)',
+    bed: 'var(--teal-bed)',
+    dim: 'var(--teal-dim)',
+    icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
+    name: 'Refactor',
+    effect: '+10 ◈ · debt cleared',
+    desc: 'Rewrite a past answer and resubmit to Oracle. Score ≥ 90 removes debt and awards 10 Gold.',
+    action: 'Select a log below ›',
+  },
+  {
+    type: 'amnesty' as const,
+    color: 'var(--amber)',
+    bed: 'var(--amber-bed)',
+    dim: 'var(--amber-dim)',
+    icon: 'M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z',
+    name: 'Amnesty',
+    effect: '−10 logs · 50 ◈ cost',
+    desc: 'Forgive 10 oldest debt entries. No reward but instantly reduces debt count.',
+    action: 'Forgive 10 entries',
+  },
+  {
+    type: 'burn' as const,
+    color: 'var(--rust)',
+    bed: 'var(--rust-bed)',
+    dim: 'var(--rust-dim)',
+    icon: 'M12 2c0 6.5-7 11-7 11s7 4.5 7 11c0-6.5 7-11 7-11s-7-4.5-7-11z',
+    name: 'Burn Log',
+    effect: 'permanent · no reward',
+    desc: 'Permanently delete a selected log. No EXP or Gold reward. Irreversible.',
+    action: 'Select a log below ›',
+  },
+];
+
+const ArchiveLeft = ({
+  logs,
+  now,
+  onForgive,
+}: {
+  logs: ArchiveEntry[];
+  now: number;
+  onForgive: () => void;
+}) => {
+  // Lifetime telemetry
+  const allScores   = logs.filter(l => l.score > 0).map(l => l.score);
+  const avgScore    = allScores.length ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length) : 0;
+  const refactored  = logs.filter(l => l.refactored).length;
+  const sortedLogs  = [...logs].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  let bestStreak = 0, cur = 0;
+  for (const log of sortedLogs) {
+    if (log.score >= 90) { cur++; bestStreak = Math.max(bestStreak, cur); }
+    else cur = 0;
+  }
+
+  const debtByCategory = logs
+    .filter(l => {
+      if (l.type === 'raid') return false;
+      const ageMs = now - new Date(l.date).getTime();
+      return ageMs > 86_400_000 && l.score < SCORE_PERFECT_THRESHOLD && !l.refactored;
+    })
+    .reduce<Record<string, number>>((acc, l) => {
+      const cat = l.category ?? 'unknown';
+      acc[cat] = (acc[cat] ?? 0) + 1;
+      return acc;
+    }, {});
+
+  const maxDebt = Math.max(...Object.values(debtByCategory), 1);
+  const topCategories = Object.entries(debtByCategory)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 5);
+
+  return (
+    <div className="scroll" style={{ padding: '12px 14px' }}>
+      <div className="instruction">
+        <div className="lbl">▸ Archive & Tech Debt</div>
+        <div className="body">
+          Ответы с оценкой &lt; 90 становятся <em>Tech Debt</em> через 24h. Набери ≥ {TECH_DEBT_THRESHOLD} — Arena заморозит награды. <em>Refactor</em> (переписать ответ, ≥ 90 = +10 ◈) или <em>Amnesty</em> (списать 10 записей за 50 ◈).
+        </div>
+      </div>
+      {/* Action cards */}
+      {actionCards.map(card => (
+        <div
+          key={card.type}
+          style={{
+            background: 'linear-gradient(180deg, var(--bg-03), var(--bg-02))',
+            border: '1px solid var(--line)',
+            borderLeft: `3px solid ${card.color}`,
+            borderRadius: 'var(--r-md)',
+            padding: 14,
+            marginBottom: 10,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+            <div
+              style={{
+                width: 28,
+                height: 28,
+                borderRadius: 'var(--r-sm)',
+                background: card.bed,
+                border: `1px solid ${card.dim}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: card.color,
+                flexShrink: 0,
+              }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d={card.icon} />
+              </svg>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)' }}>
+                {card.name}
               </div>
-              <p className="text-[10px] md:text-xs text-slate-500 leading-relaxed mb-6 font-medium">
-                Это действие безвозвратно удалит все ответы, вопросы и отзывы Оракула из базы знаний вашего нейроинтерфейса. Уровень техдолга снизится (если запись считалась устаревшей), но восстановить данные будет невозможно.
-              </p>
-              <div className="flex gap-3 justify-center">
-                <button
-                  onClick={() => setLogToDelete(null)}
-                  className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all cursor-pointer"
-                >
-                  Отмена
-                </button>
-                <button
-                  onClick={() => {
-                    burnArchiveEntry(logToDelete.id);
-                    if (selectedLog?.id === logToDelete.id) handleSelectLog(null);
-                    setLogToDelete(null);
-                  }}
-                  className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl uppercase text-[10px] tracking-wider transition-all cursor-pointer shadow-sm"
-                >
-                  Да, Сжечь! 🔥
-                </button>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 9,
+                  letterSpacing: '0.08em',
+                  color: card.color,
+                  textTransform: 'uppercase',
+                  marginTop: 1,
+                }}
+              >
+                {card.effect}
               </div>
             </div>
+          </div>
+          <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45, marginBottom: 10 }}>
+            {card.desc}
+          </div>
+          {card.type === 'amnesty' ? (
+            <button
+              onClick={onForgive}
+              className="btn btn-sm"
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                color: card.color,
+                borderColor: card.dim,
+                background: card.bed,
+              }}
+            >
+              {card.action}
+            </button>
+          ) : (
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 9,
+                color: 'var(--ink-05)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+              }}
+            >
+              {card.action}
+            </div>
+          )}
+        </div>
+      ))}
+
+      {/* Telemetry Lifetime */}
+      <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid oklch(0.08 0.015 50)' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-04)', marginBottom: 10 }}>
+          TELEMETRY · LIFETIME
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4px 10px', fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Total logs</span>
+          <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{logs.length}</span>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Refactored</span>
+          <span style={{ color: 'var(--teal)', fontWeight: 700 }}>{refactored}</span>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Avg score</span>
+          <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{avgScore > 0 ? avgScore : '—'}</span>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Best streak</span>
+          <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{bestStreak} ≥ 90</span>
+        </div>
+      </div>
+
+      {/* Category histogram */}
+      {topCategories.length > 0 && (
+        <div style={{ marginTop: 14 }}>
+          <div
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: 9,
+              fontWeight: 700,
+              letterSpacing: '0.18em',
+              textTransform: 'uppercase',
+              color: 'var(--ink-04)',
+              marginBottom: 10,
+            }}
+          >
+            Debt by Category
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontFamily: 'var(--font-mono)' }}>
+            {topCategories.map(([cat, count]) => (
+              <div
+                key={cat}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '80px 1fr auto',
+                  gap: 8,
+                  alignItems: 'center',
+                  fontSize: 10,
+                }}
+              >
+                <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {cat}
+                </span>
+                <div
+                  style={{
+                    height: 6,
+                    background: 'oklch(0.10 0.015 55)',
+                    borderRadius: 99,
+                    overflow: 'hidden',
+                    border: '1px solid var(--line-soft)',
+                  }}
+                >
+                  <div
+                    style={{
+                      height: '100%',
+                      width: `${(count / maxDebt) * 100}%`,
+                      background: 'var(--rust)',
+                    }}
+                  />
+                </div>
+                <span style={{ color: 'var(--rust)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+                  {count}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       )}
     </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Main export
+// ─────────────────────────────────────────────
+export const ArchivePage = () => {
+  const archiveLogs       = useGameStore(s => s.archiveLogs);
+  const burnArchiveEntry  = useGameStore(s => s.actions.burnArchiveEntry);
+  const forgiveTechDebt   = useGameStore(s => s.actions.forgiveTechDebt);
+
+  const [now] = useState(() => Date.now());
+  const [filter, setFilter] = useState<'all' | 'debt' | 'refactored' | 'raids'>('all');
+  const [search, setSearch] = useState('');
+  const [selectedLog, setSelectedLog] = useState<ArchiveEntry | null>(null);
+
+  const isDebtEntry = (l: ArchiveEntry) => {
+    if (l.type === 'raid') return false;
+    const ageMs = now - new Date(l.date).getTime();
+    return ageMs > 86_400_000 && l.score < SCORE_PERFECT_THRESHOLD && !l.refactored;
+  };
+
+  const techDebt = archiveLogs.filter(isDebtEntry).length;
+
+  const filteredLogs = archiveLogs.filter(l => {
+    if (filter === 'debt')       { if (!isDebtEntry(l)) return false; }
+    else if (filter === 'refactored') { if (!l.refactored) return false; }
+    else if (filter === 'raids') { if (l.type !== 'raid') return false; }
+    if (search) {
+      const s = search.toLowerCase();
+      return (
+        (l.title ?? '').toLowerCase().includes(s) ||
+        (l.details.question ?? '').toLowerCase().includes(s) ||
+        (l.category ?? '').toLowerCase().includes(s)
+      );
+    }
+    return true;
+  });
+
+  const handleBurn = (id: string) => {
+    burnArchiveEntry(id);
+    setSelectedLog(null);
+  };
+
+  return (
+    <PanelLayout
+      leftLabel="Archive · Actions"
+      leftSub={`${techDebt} debt`}
+      left={
+        <ArchiveLeft
+          logs={archiveLogs}
+          now={now}
+          onForgive={forgiveTechDebt}
+        />
+      }
+    >
+      {/* Relative container so RefactorDrawer can overlay */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
+
+        {/* Debt Rail */}
+        <div
+          style={{
+            padding: '20px 22px',
+            borderBottom: '1px solid oklch(0.08 0.015 50)',
+            display: 'grid',
+            gridTemplateColumns: '1fr auto auto auto',
+            gap: 20,
+            alignItems: 'center',
+            background: techDebt > 0
+              ? 'linear-gradient(180deg, oklch(0.18 0.030 28 / 0.5), var(--bg-deepwell))'
+              : 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
+            flexShrink: 0,
+          }}
+        >
+          <div>
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 10,
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                color: 'var(--rust)',
+                fontWeight: 700,
+                marginBottom: 4,
+              }}
+            >
+              TECH DEBT REGISTRY
+            </div>
+            <div
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 56,
+                lineHeight: 1,
+                color: 'var(--rust)',
+                textShadow: techDebt > 10 ? '0 0 16px oklch(0.65 0.17 28 / 0.5)' : 'none',
+                letterSpacing: '-0.02em',
+              }}
+            >
+              {techDebt}
+              <span style={{ color: 'var(--ink-04)', fontSize: 28 }}>/{TECH_DEBT_THRESHOLD}</span>
+            </div>
+            <div
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: 13,
+                color: 'var(--ink-02)',
+                marginTop: 4,
+                maxWidth: 380,
+                lineHeight: 1.4,
+              }}
+            >
+              {techDebt >= TECH_DEBT_THRESHOLD ? (
+                <>
+                  <span style={{ color: 'var(--rust)', fontWeight: 600 }}>ARENA REWARDS FROZEN</span>
+                  {' — refactor or forgive to unblock Gold rewards.'}
+                </>
+              ) : techDebt > 0 ? (
+                `${techDebt} answers below threshold older than 24h. ${TECH_DEBT_THRESHOLD - techDebt} until freeze.`
+              ) : (
+                'No tech debt. Arena rewards fully active.'
+              )}
+            </div>
+          </div>
+
+          {([
+            { k: 'Total logs', v: archiveLogs.length, color: undefined },
+            { k: 'Refactored', v: archiveLogs.filter(l => l.refactored).length, color: 'var(--teal)' },
+            { k: 'In debt',    v: techDebt, color: techDebt > 0 ? 'var(--rust)' : 'var(--teal)' },
+          ] as const).map(stat => (
+            <div
+              key={stat.k}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                fontFamily: 'var(--font-mono)',
+              }}
+            >
+              <div
+                style={{
+                  fontSize: 9,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  color: 'var(--ink-05)',
+                }}
+              >
+                {stat.k}
+              </div>
+              <div
+                style={{
+                  fontSize: 18,
+                  fontWeight: 700,
+                  color: stat.color ?? 'var(--ink-01)',
+                  marginTop: 2,
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {stat.v}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Filter Strip */}
+        <div
+          style={{
+            display: 'flex',
+            gap: 8,
+            padding: '10px 22px',
+            borderBottom: '1px solid oklch(0.08 0.015 50)',
+            alignItems: 'center',
+            background: 'var(--bg-01)',
+            flexShrink: 0,
+            flexWrap: 'wrap' as const,
+          }}
+        >
+          {/* Search input */}
+          <div style={{ position: 'relative' as const, display: 'flex', alignItems: 'center' }}>
+            <svg style={{ position: 'absolute' as const, left: 8, color: 'var(--ink-05)', flexShrink: 0 }} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              placeholder="search · category · keyword"
+              style={{
+                paddingLeft: 26, paddingRight: 10, paddingTop: 5, paddingBottom: 5,
+                background: 'oklch(0.13 0.018 55)',
+                border: '1px solid var(--line)',
+                borderRadius: 'var(--r-sm)',
+                fontFamily: 'var(--font-mono)',
+                fontSize: 10,
+                color: 'var(--ink-02)',
+                letterSpacing: '0.04em',
+                outline: 'none',
+                width: 200,
+              }}
+              onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; }}
+              onBlur={e => { e.target.style.borderColor = 'var(--line)'; }}
+            />
+          </div>
+          {(['all', 'debt', 'refactored', 'raids'] as const).map(f => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`btn btn-sm ${filter === f ? 'btn-amber' : 'btn-ghost'}`}
+            >
+              {f === 'all'
+                ? `All (${archiveLogs.length})`
+                : f === 'debt'
+                  ? `Debt (${techDebt})`
+                  : f === 'refactored'
+                    ? `Refactored (${archiveLogs.filter(l => l.refactored).length})`
+                    : `Raids (${archiveLogs.filter(l => l.type === 'raid').length})`}
+            </button>
+          ))}
+          <div style={{ flex: 1 }} />
+          <div
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: 9.5,
+              color: 'var(--ink-04)',
+              letterSpacing: '0.1em',
+            }}
+          >
+            {filteredLogs.length} entries
+          </div>
+        </div>
+
+        {/* Log Table */}
+        <div style={{ flex: 1, overflow: 'auto' }}>
+          <table
+            style={{
+              width: '100%',
+              borderCollapse: 'separate',
+              borderSpacing: 0,
+              fontFamily: 'var(--font-sans)',
+              fontSize: 12.5,
+            }}
+          >
+            <thead>
+              <tr>
+                {['Age', 'Topic', 'Category', 'Score', 'Status', 'Actions'].map(h => (
+                  <th
+                    key={h}
+                    style={{
+                      position: 'sticky',
+                      top: 0,
+                      zIndex: 2,
+                      background: 'oklch(0.16 0.020 55)',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 9,
+                      fontWeight: 700,
+                      letterSpacing: '0.18em',
+                      textTransform: 'uppercase',
+                      color: 'var(--ink-04)',
+                      textAlign: 'left',
+                      padding: '9px 14px',
+                      borderBottom: '1px solid var(--line)',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {filteredLogs.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={6}
+                    style={{
+                      padding: 24,
+                      textAlign: 'center',
+                      color: 'var(--ink-05)',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 10,
+                      letterSpacing: '0.1em',
+                    }}
+                  >
+                    NO ENTRIES · {filter !== 'all' ? 'change filter' : 'play in Arena to generate logs'}
+                  </td>
+                </tr>
+              ) : (
+                filteredLogs.map(log => {
+                  const ageMs   = Date.now() - new Date(log.date).getTime();
+                  const ageDays = Math.floor(ageMs / 86400000);
+                  const ageHours = Math.floor(ageMs / 3600000);
+                  const isDebt  = isDebtEntry(log);
+                  const ageColor = isDebt
+                    ? 'var(--rust)'
+                    : ageMs > 86400000 && log.score < SCORE_PERFECT_THRESHOLD
+                      ? 'var(--hazard)'
+                      : 'var(--ink-03)';
+                  const ageText   = ageDays > 0 ? `-${ageDays}d` : `-${ageHours}h`;
+                  const scoreColor = log.score >= SCORE_PERFECT_THRESHOLD ? 'ok' : log.score >= 75 ? 'warn' : 'crit';
+
+                  return (
+                    <tr
+                      key={log.id}
+                      style={{
+                        background: log.refactored
+                          ? 'oklch(0.17 0.03 192 / 0.2)'
+                          : isDebt
+                            ? 'oklch(0.17 0.03 28 / 0.3)'
+                            : 'transparent',
+                      }}
+                    >
+                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: 11,
+                            fontWeight: 700,
+                            fontVariantNumeric: 'tabular-nums',
+                            color: ageColor,
+                          }}
+                        >
+                          {ageText}
+                        </span>
+                      </td>
+                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)', maxWidth: 200 }}>
+                        <div
+                          style={{
+                            fontWeight: 500,
+                            color: log.refactored ? 'var(--ink-04)' : 'var(--ink-01)',
+                            textDecoration: log.refactored ? 'line-through' : 'none',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {log.title || log.details.question?.slice(0, 50) || '—'}
+                        </div>
+                      </td>
+                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: 9.5,
+                            letterSpacing: '0.1em',
+                            color: 'var(--ink-04)',
+                            textTransform: 'uppercase',
+                          }}
+                        >
+                          {log.category ?? '—'}
+                        </span>
+                      </td>
+                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
+                        <span className={`score sm ${scoreColor}`}>{log.score}</span>
+                      </td>
+                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
+                        {log.refactored ? (
+                          <span className="stamp approved" style={{ fontSize: 8, padding: '1px 5px' }}>Refactored</span>
+                        ) : isDebt ? (
+                          <span className="stamp void" style={{ fontSize: 8, padding: '1px 5px', color: 'var(--rust)', borderColor: 'var(--rust)' }}>In Debt</span>
+                        ) : log.type === 'raid' ? (
+                          <span className="pill-tag" style={{ fontSize: 9 }}>Raid</span>
+                        ) : (
+                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)' }}>Clean</span>
+                        )}
+                      </td>
+                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
+                        <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end' }}>
+                          {!log.refactored && log.type !== 'raid' && (
+                            <button
+                              onClick={() => setSelectedLog(log)}
+                              className="btn btn-sm"
+                              style={{
+                                fontSize: 9,
+                                padding: '3px 8px',
+                                color: 'var(--teal)',
+                                borderColor: 'var(--teal-dim)',
+                                background: 'var(--teal-bed)',
+                              }}
+                            >
+                              Refactor
+                            </button>
+                          )}
+                          <button
+                            onClick={() => handleBurn(log.id)}
+                            className="btn btn-sm"
+                            style={{
+                              fontSize: 9,
+                              padding: '3px 8px',
+                              color: 'var(--rust)',
+                              borderColor: 'var(--rust-dim)',
+                              background: 'var(--rust-bed)',
+                            }}
+                          >
+                            Burn
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Refactor overlay drawer */}
+        {selectedLog && (
+          <RefactorDrawer
+            log={selectedLog}
+            now={now}
+            onClose={() => setSelectedLog(null)}
+            onBurn={handleBurn}
+          />
+        )}
+      </div>
+    </PanelLayout>
   );
 };

@@ -1,142 +1,108 @@
 import ReactMarkdown from 'react-markdown';
-import { ViewHeader } from '../widgets/ViewHeader';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSolveProblem } from '../features/solve-problem/model/useSolveProblem';
-import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
+import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
 
 export const ProblemsPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
 
   const {
-    problem,
-    userCode,
-    setUserCode,
-    isAnalyzing,
-    evaluation,
-    error,
-    currentFocus,
-    handleEvaluate,
-    handleClaim,
-    nextProblem,
-    totalProblems,
+    problem, userCode, setUserCode,
+    isAnalyzing, evaluation, error,
+    currentFocus, handleEvaluate, handleClaim, nextProblem, totalProblems,
   } = useSolveProblem();
 
   return (
-    <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
-      <ViewHeader title="Live Code Arena" onBack={() => setCurrentView('dashboard')} />
-
-      <div className="w-full mb-4 flex items-center justify-between text-[9px] font-bold text-slate-400 uppercase tracking-widest px-1">
-        <div className="flex items-center gap-2">
-          <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg">
-            {problem.category}
-          </span>
-          <span className="bg-slate-50 text-slate-500 border border-slate-200 px-2.5 py-1 rounded-lg">
-            Tier {problem.minLevel}
-          </span>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+      {/* Header / question bar */}
+      <div style={{ padding: '14px 22px 12px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))', flexShrink: 0 }}>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 10 }}>
+          <span className="pill-tag teal">{problem.category}</span>
+          <span className="pill-tag">Tier {problem.minLevel}</span>
+          <span style={{ flex: 1 }} />
+          <span className="pill-tag">{totalProblems} problems</span>
+          <span className={`pill-tag${currentFocus < 5 ? ' rust' : ' amber'}`}>{currentFocus}/{MAX_FOCUS_CAPACITY} ep</span>
+          <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('dashboard')}>← Vault</button>
         </div>
-        <span className="text-slate-400">{totalProblems} problems available</span>
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 500, color: 'var(--ink-00)', lineHeight: 1.4 }}>
+          {problem.question}
+        </div>
       </div>
 
-      {currentFocus === 0 ? (
-        <FocusIndicator
-          description="No Focus left. Rest or visit the tavern to recover."
-          onVisitTavern={() => setCurrentView('tavern')}
-        />
-      ) : (
-        <div className="w-full animate-in slide-in-from-bottom-4 duration-500">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md">
-            <div className="mb-4">
-              <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest block mb-1">
-                💻 {problem.topic}
-              </span>
-              <h2 className="text-base md:text-lg font-bold leading-relaxed text-slate-800">
-                {problem.question}
-              </h2>
-            </div>
+      <div style={{ flex: 1, overflowY: 'auto', padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {/* Focus empty */}
+        {currentFocus === 0 && (
+          <div style={{ textAlign: 'center' as const, paddingTop: 40 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: 'var(--rust)', letterSpacing: '0.14em', marginBottom: 16 }}>FOCUS DEPLETED</div>
+            <button className="cta-jumbo" onClick={() => setCurrentView('tavern')}>Visit Tavern <span className="arrow">›</span></button>
+          </div>
+        )}
 
-            {!evaluation ? (
-              <div className="space-y-4">
-                <div className="relative">
-                  <textarea
-                    value={userCode}
-                    onChange={e => setUserCode(e.target.value)}
-                    placeholder="// Write your implementation here..."
-                    disabled={isAnalyzing}
-                    className="w-full h-48 md:h-56 bg-slate-950 text-emerald-400 border border-slate-700 rounded-xl p-4 text-sm font-mono placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-900/30 transition-all resize-none"
-                    spellCheck={false}
-                    autoCorrect="off"
-                    autoCapitalize="off"
-                  />
-                  <span className="absolute top-3 right-3 text-[9px] font-bold text-slate-600 uppercase tracking-wider">
-                    JS / TS
-                  </span>
-                </div>
-
-                <div className="flex gap-3">
-                  <button
-                    onClick={handleEvaluate}
-                    disabled={isAnalyzing || !userCode.trim()}
-                    className="flex-1 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-xs cursor-pointer shadow-sm disabled:opacity-40 disabled:bg-slate-200"
-                  >
-                    {isAnalyzing ? 'Evaluating...' : 'Submit Code'}
-                  </button>
-                  <button
-                    onClick={nextProblem}
-                    disabled={isAnalyzing}
-                    className="px-5 py-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl transition-all text-xs cursor-pointer border border-slate-300 disabled:opacity-40 uppercase tracking-wide"
-                  >
-                    Skip
-                  </button>
-                </div>
-
-                {error && (
-                  <div className="p-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl">
-                    {error}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="mt-2 p-4 md:p-6 bg-slate-50 border border-slate-200 rounded-xl">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className={`text-2xl md:text-3xl font-black ${evaluation.score >= 90 ? 'text-emerald-600' : evaluation.score >= 75 ? 'text-blue-600' : 'text-rose-500'}`}>
-                    {evaluation.score}%
-                  </div>
-                  <div className="text-slate-600 text-[10px] md:text-sm italic leading-snug">
-                    {evaluation.feedback}
-                  </div>
-                </div>
-
-                <div className={`mb-4 p-2.5 rounded-lg text-[9px] font-bold uppercase tracking-widest text-center border ${
-                  evaluation.score >= 90 ? 'bg-emerald-50 border-emerald-200 text-emerald-700' :
-                  evaluation.score >= 75 ? 'bg-blue-50 border-blue-200 text-blue-700' :
-                  'bg-slate-100 border-slate-200 text-slate-500'
-                }`}>
-                  {evaluation.score >= 90 ? `+15💎 Perfect implementation!` :
-                   evaluation.score >= 75 ? `+5💎 Acceptable solution` :
-                   'No crystals — improve your implementation'}
-                </div>
-
-                {evaluation.mentorExplanation && (
-                  <div className="mb-4 bg-emerald-50/50 border border-emerald-100 rounded-xl p-5 relative overflow-hidden">
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-400" />
-                    <h4 className="font-semibold text-emerald-900 text-sm uppercase tracking-wider mb-3">Code Review</h4>
-                    <div className="text-slate-700 leading-relaxed text-sm [&>p]:mb-2 [&_code]:bg-emerald-100/50 [&_code]:text-emerald-800 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md [&_code]:text-[0.85em] [&_code]:font-mono">
-                      <ReactMarkdown>{evaluation.mentorExplanation}</ReactMarkdown>
-                    </div>
-                  </div>
-                )}
-
-                <button
-                  onClick={handleClaim}
-                  className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-xs md:text-sm cursor-pointer shadow-sm"
-                >
-                  Claim & Next Problem →
-                </button>
+        {currentFocus > 0 && (
+          <>
+            {/* Problem answer hints */}
+            {problem.answer && (
+              <div className="instruction">
+                <div className="lbl">Expected Approach</div>
+                <div className="body">{problem.answer}</div>
               </div>
             )}
-          </div>
-        </div>
-      )}
+
+            {/* Code textarea */}
+            {!evaluation && (
+              <>
+                <div className="t-eyebrow" style={{ marginBottom: 6 }}>Your Implementation</div>
+                <textarea
+                  value={userCode}
+                  onChange={e => setUserCode(e.target.value)}
+                  placeholder="// Write your solution here..."
+                  disabled={isAnalyzing}
+                  style={{
+                    minHeight: 200,
+                    background: 'oklch(0.10 0.018 55)', border: '1px solid var(--line)',
+                    borderRadius: 'var(--r-sm)', padding: '14px',
+                    fontFamily: 'var(--font-mono)', fontSize: 12.5, color: 'var(--teal)', lineHeight: 1.6,
+                    resize: 'vertical', outline: 'none', tabSize: 2,
+                  }}
+                  onFocus={e => { e.target.style.borderColor = 'var(--teal-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--teal-bed)'; }}
+                  onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'none'; }}
+                />
+                {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button
+                    className="cta-jumbo"
+                    onClick={handleEvaluate}
+                    disabled={isAnalyzing || !userCode.trim()}
+                    style={{ opacity: (isAnalyzing || !userCode.trim()) ? 0.4 : 1 }}
+                  >
+                    {isAnalyzing ? 'Analyzing...' : 'Submit to Oracle'} <span className="arrow">›</span>
+                  </button>
+                  <button className="btn btn-ghost" onClick={nextProblem}>Skip</button>
+                </div>
+              </>
+            )}
+
+            {/* Result */}
+            {evaluation && (
+              <>
+                <div className={`verdict-box${evaluation.score >= 75 ? '' : ' crit'}`}>
+                  <div className="pct" style={{ color: evaluation.score >= 75 ? 'var(--teal)' : 'var(--rust)' }}>{evaluation.score}</div>
+                  <div className="v" style={{ fontSize: 12, lineHeight: 1.5 }}>{evaluation.feedback}</div>
+                </div>
+                {evaluation.mentorExplanation && (
+                  <div className="instruction">
+                    <div className="lbl">Oracle Analysis</div>
+                    <div className="body"><ReactMarkdown>{evaluation.mentorExplanation}</ReactMarkdown></div>
+                  </div>
+                )}
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button className="cta-jumbo" onClick={handleClaim}>Claim EXP &amp; Next <span className="arrow">›</span></button>
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 };

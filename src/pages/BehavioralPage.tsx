@@ -1,174 +1,126 @@
-import { ViewHeader } from '../widgets/ViewHeader';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useBehavioral } from '../features/behavioral/model/useBehavioral';
 
-const STAR_LABELS = [
-  { key: 'situation' as const, label: 'Situation', placeholder: 'Опишите контекст и ситуацию. Что происходило? Где? Когда?' },
-  { key: 'task' as const, label: 'Task', placeholder: 'Какова была ваша задача или обязанность в этой ситуации?' },
-  { key: 'action' as const, label: 'Action', placeholder: 'Какие конкретные действия вы предприняли? Что именно сделали лично вы?' },
-  { key: 'result' as const, label: 'Result', placeholder: 'К какому результату это привело? В идеале — с измеримыми показателями.' },
+const STAR_FIELDS = [
+  { key: 'situation' as const, label: 'Situation',  placeholder: 'Опишите контекст и ситуацию. Что происходило? Где? Когда?', color: 'var(--teal)' },
+  { key: 'task'      as const, label: 'Task',       placeholder: 'Какова была ваша задача или обязанность в этой ситуации?',    color: 'var(--orchid)' },
+  { key: 'action'   as const, label: 'Action',     placeholder: 'Какие конкретные действия вы предприняли?',                  color: 'var(--amber)' },
+  { key: 'result'   as const, label: 'Result',     placeholder: 'К какому результату это привело? Измеримые показатели.',      color: 'var(--hazard)' },
 ];
 
 export const BehavioralPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
 
   const {
-    currentQuestion,
-    questionIdx,
-    totalQuestions,
-    situation, setSituation,
-    task, setTask,
-    action, setAction,
-    resultText, setResultText,
-    phase,
-    evalResult,
-    error,
-    canSubmit,
-    nextQuestion,
-    submit,
-    reset,
+    currentQuestion, questionIdx, totalQuestions,
+    situation, setSituation, task, setTask, action, setAction, resultText, setResultText,
+    phase, evalResult, error, canSubmit, nextQuestion, submit, reset,
   } = useBehavioral();
 
-  const fieldValues = { situation, task, action, result: resultText };
-  const fieldSetters = {
-    situation: setSituation,
-    task: setTask,
-    action: setAction,
-    result: setResultText,
-  };
-
-  if (phase === 'evaluating') {
-    return (
-      <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
-        <ViewHeader title="Behavioral Track (STAR)" onBack={() => setCurrentView('arena')} />
-        <div className="flex flex-col items-center justify-center gap-4 mt-16">
-          <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">HR Director is evaluating...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (phase === 'result' && evalResult) {
-    const passed = evalResult.score >= 70;
-    const excellent = evalResult.score >= 85;
-    const { starScores } = evalResult;
-    const starKeys = ['situation', 'task', 'action', 'result'] as const;
-    const starColors: Record<string, string> = {
-      situation: 'bg-blue-500',
-      task: 'bg-purple-500',
-      action: 'bg-amber-500',
-      result: 'bg-emerald-500',
-    };
-
-    return (
-      <div className="w-full max-w-xl px-1 md:px-0">
-        <ViewHeader title="Behavioral Track (STAR)" onBack={() => setCurrentView('arena')} />
-
-        <div className={`p-6 rounded-2xl border-2 text-center mb-4 mt-4 ${excellent ? 'bg-emerald-50 border-emerald-300' : passed ? 'bg-blue-50 border-blue-300' : 'bg-rose-50 border-rose-300'}`}>
-          <div className="text-5xl mb-3">{excellent ? '🌟' : passed ? '✅' : '📋'}</div>
-          <div className="text-4xl font-black text-slate-800 mb-1">{evalResult.score}/100</div>
-          <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">
-            {excellent ? '+20 💎 · behavioral_expert skill unlocked' : passed ? '+10 💎' : 'Practice makes perfect'}
-          </p>
-        </div>
-
-        {/* STAR Score Breakdown */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 mb-4 shadow-sm">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-4">STAR Score Breakdown</h3>
-          <div className="space-y-3">
-            {starKeys.map(key => {
-              const score = starScores[key] ?? 0;
-              return (
-                <div key={key}>
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">{key}</span>
-                    <span className="text-xs font-black text-slate-800">{score}/25</span>
-                  </div>
-                  <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${starColors[key]}`}
-                      style={{ width: `${(score / 25) * 100}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 mb-4 shadow-sm">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">HR Feedback</h3>
-          <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{evalResult.feedback}</p>
-        </div>
-
-        <div className="flex gap-3 mb-4">
-          <button
-            onClick={reset}
-            className="flex-1 py-3 bg-white border-2 border-slate-200 hover:border-indigo-300 text-slate-700 font-bold text-xs uppercase tracking-widest rounded-xl cursor-pointer transition-all"
-          >
-            Try Again
-          </button>
-          <button
-            onClick={nextQuestion}
-            className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-widest rounded-xl cursor-pointer transition-all shadow-sm"
-          >
-            Next Question →
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const fieldValues   = { situation, task, action, result: resultText };
+  const fieldSetters  = { situation: setSituation, task: setTask, action: setAction, result: setResultText };
 
   return (
-    <div className="w-full max-w-xl px-1 md:px-0">
-      <ViewHeader title="Behavioral Track (STAR)" onBack={() => setCurrentView('arena')} />
-
-      <div className="mt-4 space-y-4 animate-in slide-in-from-bottom-4 duration-500">
-        <div className="flex items-center justify-between">
-          <p className="text-xs text-slate-500">
-            Question {questionIdx + 1} of {totalQuestions}
-          </p>
-          <button
-            onClick={nextQuestion}
-            className="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
-          >
-            Skip →
-          </button>
-        </div>
-
-        {/* Question */}
-        <div className="bg-white border-2 border-indigo-200 rounded-2xl p-5 shadow-sm">
-          <span className="text-[10px] font-black uppercase tracking-widest text-indigo-500 block mb-2">Behavioral Question</span>
-          <p className="text-sm font-bold text-slate-800 leading-relaxed">{currentQuestion}</p>
-        </div>
-
-        {/* STAR Fields */}
-        {STAR_LABELS.map(({ key, label, placeholder }) => (
-          <div key={key} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-            <label className="text-xs font-black uppercase tracking-widest text-slate-500 block mb-2">
-              {label}
-            </label>
-            <textarea
-              value={fieldValues[key]}
-              onChange={e => fieldSetters[key](e.target.value)}
-              placeholder={placeholder}
-              className="w-full h-24 bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition-all resize-none"
-            />
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+      {/* Header */}
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>
+            BEHAVIORAL · STAR
           </div>
-        ))}
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 600, color: 'var(--ink-00)' }}>
+            Behavioral Interview (STAR)
+          </div>
+        </div>
+        <span style={{ flex: 1 }} />
+        <span className="pill-tag">{questionIdx + 1} / {totalQuestions}</span>
+        <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')}>← Studio</button>
+      </div>
 
-        {error && (
-          <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl">{error}</div>
+      {/* Content */}
+      <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px' }}>
+
+        {phase === 'answering' && currentQuestion && (
+          <>
+            {/* Scenario */}
+            <div className="instruction" style={{ marginBottom: 20 }}>
+              <div className="lbl">Scenario</div>
+              <div className="body">{currentQuestion as unknown as string}</div>
+            </div>
+
+            {/* STAR fields */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {STAR_FIELDS.map(f => (
+                <div key={f.key}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: f.color, letterSpacing: '0.14em', textTransform: 'uppercase' as const, fontWeight: 700, marginBottom: 6 }}>
+                    {f.label}
+                  </div>
+                  <textarea
+                    value={fieldValues[f.key]}
+                    onChange={e => fieldSetters[f.key](e.target.value)}
+                    placeholder={f.placeholder}
+                    style={{
+                      width: '100%', minHeight: 80,
+                      background: 'var(--bg-deepwell)', border: `1px solid ${f.color}40`,
+                      borderRadius: 'var(--r-sm)', padding: '10px 12px',
+                      fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.5,
+                      resize: 'vertical', outline: 'none', boxSizing: 'border-box' as const,
+                    }}
+                    onFocus={e => { e.target.style.borderColor = f.color; }}
+                    onBlur={e => { e.target.style.borderColor = `${f.color}40`; }}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {error && (
+              <div className="verdict-box crit" style={{ marginTop: 14 }}>
+                <div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div>
+              </div>
+            )}
+
+            <button
+              className="cta-jumbo"
+              onClick={submit}
+              disabled={!canSubmit}
+              style={{ marginTop: 20, opacity: canSubmit ? 1 : 0.4 }}
+            >
+              Submit STAR Answer <span className="arrow">›</span>
+            </button>
+          </>
         )}
 
-        <button
-          onClick={submit}
-          disabled={!canSubmit}
-          className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-2xl transition-all uppercase tracking-widest text-sm cursor-pointer shadow-sm disabled:opacity-40"
-        >
-          Evaluate STAR Answer →
-        </button>
+        {phase === 'evaluating' && (
+          <div style={{ textAlign: 'center' as const, paddingTop: 60, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--amber)', letterSpacing: '0.14em', animation: 'blink 1.4s steps(2) infinite' }}>
+            HR DIRECTOR IS EVALUATING...
+          </div>
+        )}
+
+        {phase === 'result' && evalResult && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className={`verdict-box${evalResult.score >= 70 ? '' : ' crit'}`}>
+              <div className="pct" style={{ color: evalResult.score >= 70 ? 'var(--teal)' : 'var(--rust)' }}>{evalResult.score}</div>
+              <div className="v" style={{ fontSize: 12, lineHeight: 1.5 }}>{evalResult.feedback}</div>
+            </div>
+            {evalResult.starScores && (
+              <div className="rail-card">
+                <div className="rt"><span>STAR Scores</span></div>
+                <div className="kv-grid">
+                  {Object.entries(evalResult.starScores).map(([k, v]) => (
+                    <><span key={k+'k'} className="k">{k}</span><span key={k+'v'} className="v">{v}/10</span></>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: 8 }}>
+              {questionIdx + 1 < totalQuestions
+                ? <button className="cta-jumbo" onClick={nextQuestion}>Next Question <span className="arrow">›</span></button>
+                : <button className="cta-jumbo" onClick={() => setCurrentView('studio')}>Complete Session <span className="arrow">›</span></button>
+              }
+              <button className="btn btn-ghost" onClick={reset}>Reset</button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,152 +1,83 @@
-import { ViewHeader } from '../widgets/ViewHeader';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useCodeReview } from '../features/code-review/model/useCodeReview';
 
 export const CodeReviewPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
-
-  const {
-    currentPR,
-    userReview,
-    setUserReview,
-    phase,
-    result,
-    error,
-    nextPR,
-    submit,
-    reset,
-    prCount,
-    prIndex,
-  } = useCodeReview();
-
-  if (phase === 'evaluating') {
-    return (
-      <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
-        <ViewHeader title="Code Review Arena" onBack={() => setCurrentView('mainframe')} />
-        <div className="flex flex-col items-center justify-center gap-4 mt-16">
-          <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Tech Lead is reviewing...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (phase === 'result' && result) {
-    const passed = result.score >= 70;
-    const excellent = result.score >= 85;
-    return (
-      <div className="w-full max-w-xl px-1 md:px-0">
-        <ViewHeader title="Code Review Arena" onBack={() => setCurrentView('mainframe')} />
-
-        <div className={`p-6 rounded-2xl border-2 text-center mb-4 mt-4 ${excellent ? 'bg-emerald-50 border-emerald-300' : passed ? 'bg-blue-50 border-blue-300' : 'bg-rose-50 border-rose-300'}`}>
-          <div className="text-5xl mb-3">{excellent ? '🔍' : passed ? '✅' : '📋'}</div>
-          <div className="text-4xl font-black text-slate-800 mb-1">{result.score}/100</div>
-          <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">
-            {excellent ? '+10 💎 · code_reviewer skill unlocked' : passed ? '+10 💎' : 'Keep practising'}
-          </p>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 mb-4 shadow-sm">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Tech Lead Feedback</h3>
-          <p className="text-sm text-slate-700 leading-relaxed">{result.feedback}</p>
-        </div>
-
-        {result.foundIssues.length > 0 && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 mb-4 shadow-sm">
-            <h3 className="text-xs font-black uppercase tracking-widest text-emerald-700 mb-2">Issues Found</h3>
-            <ul className="space-y-1">
-              {result.foundIssues.map((issue, i) => (
-                <li key={i} className="text-xs text-emerald-700 flex gap-2">
-                  <span className="font-bold">✓</span>
-                  <span>{issue}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {result.missedIssues.length > 0 && (
-          <div className="bg-rose-50 border border-rose-200 rounded-2xl p-5 mb-4 shadow-sm">
-            <h3 className="text-xs font-black uppercase tracking-widest text-rose-700 mb-2">Issues Missed</h3>
-            <ul className="space-y-1">
-              {result.missedIssues.map((issue, i) => (
-                <li key={i} className="text-xs text-rose-700 flex gap-2">
-                  <span className="font-bold">✗</span>
-                  <span>{issue}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <div className="flex gap-3 mb-4">
-          <button
-            onClick={reset}
-            className="flex-1 py-3 bg-white border-2 border-slate-200 hover:border-indigo-300 text-slate-700 font-bold text-xs uppercase tracking-widest rounded-xl cursor-pointer transition-all"
-          >
-            Review Again
-          </button>
-          <button
-            onClick={nextPR}
-            className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-widest rounded-xl cursor-pointer transition-all shadow-sm"
-          >
-            Next PR →
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const { currentPR, userReview, setUserReview, phase, result, error, nextPR, submit, reset, prCount, prIndex } = useCodeReview();
 
   return (
-    <div className="w-full max-w-xl px-1 md:px-0">
-      <ViewHeader title="Code Review Arena" onBack={() => setCurrentView('mainframe')} />
-
-      <div className="mt-4 space-y-4 animate-in slide-in-from-bottom-4 duration-500">
-        <div className="flex items-center justify-between">
-          <p className="text-xs text-slate-500">
-            PR {prIndex + 1} of {prCount} · Find all the bugs and issues
-          </p>
-          <button
-            onClick={nextPR}
-            className="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
-          >
-            Next PR →
-          </button>
-        </div>
-
-        {/* PR Code */}
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-          <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
-            <span className="text-xs font-black uppercase tracking-widest text-slate-700">{currentPR.title}</span>
-            <span className="text-[10px] font-bold text-slate-400 uppercase bg-slate-100 px-2 py-0.5 rounded">{currentPR.language}</span>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>CODE REVIEW</div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 600, color: 'var(--ink-00)' }}>
+            {currentPR?.title ?? 'Code Review Arena'}
           </div>
-          <pre className="p-5 text-xs text-slate-800 font-mono overflow-x-auto whitespace-pre leading-relaxed bg-slate-50">
-            {currentPR.code}
-          </pre>
         </div>
+        <span style={{ flex: 1 }} />
+        <span className="pill-tag">{prIndex + 1} / {prCount}</span>
+        <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')}>← Studio</button>
+      </div>
 
-        {/* Review Input */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">Your Review Comments</h3>
-          <textarea
-            value={userReview}
-            onChange={e => setUserReview(e.target.value)}
-            placeholder="Describe issues you found: bugs, security vulnerabilities, performance problems, code smells, missing error handling..."
-            className="w-full h-36 bg-white border border-slate-300 rounded-xl p-4 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition-all resize-none"
-          />
-        </div>
-
-        {error && (
-          <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl">{error}</div>
+      <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {phase === 'evaluating' && (
+          <div style={{ textAlign: 'center' as const, paddingTop: 60, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--amber)', letterSpacing: '0.14em', animation: 'blink 1.4s steps(2) infinite' }}>
+            REVIEWING YOUR FEEDBACK...
+          </div>
         )}
 
-        <button
-          onClick={submit}
-          disabled={!userReview.trim()}
-          className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-2xl transition-all uppercase tracking-widest text-sm cursor-pointer shadow-sm disabled:opacity-40"
-        >
-          Submit Review →
-        </button>
+        {phase === 'reviewing' && currentPR && (
+          <>
+            <div className="rail-card">
+              <div className="rt"><span>PR Description</span></div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-03)', lineHeight: 1.5 }}>
+                Issues: {currentPR.knownIssues?.join(' · ') ?? 'Review the code below'}
+              </div>
+            </div>
+            {currentPR.code && (
+              <div>
+                <div className="t-eyebrow" style={{ marginBottom: 8 }}>Code Changes</div>
+                <pre style={{ background: 'oklch(0.10 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px', fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-02)', lineHeight: 1.6, overflowX: 'auto' }}>
+                  {currentPR.code}
+                </pre>
+              </div>
+            )}
+            <div>
+              <div className="t-eyebrow" style={{ marginBottom: 8, color: 'var(--amber)' }}>Your Review</div>
+              <textarea
+                value={userReview}
+                onChange={e => setUserReview(e.target.value)}
+                placeholder="Provide your code review feedback..."
+                style={{
+                  width: '100%', minHeight: 120,
+                  background: 'var(--bg-deepwell)', border: '1px solid var(--amber-faint)',
+                  borderRadius: 'var(--r-sm)', padding: '12px 14px',
+                  fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.5,
+                  resize: 'vertical', outline: 'none', boxSizing: 'border-box' as const,
+                }}
+                onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; }}
+                onBlur={e => { e.target.style.borderColor = 'var(--amber-faint)'; }}
+              />
+            </div>
+            {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
+            <button className="cta-jumbo" onClick={submit} disabled={!userReview.trim()} style={{ alignSelf: 'flex-start', opacity: userReview.trim() ? 1 : 0.4 }}>
+              Submit Review <span className="arrow">›</span>
+            </button>
+          </>
+        )}
+
+        {phase === 'result' && result && (
+          <>
+            <div className={`verdict-box${result.score >= 70 ? '' : ' crit'}`}>
+              <div className="pct" style={{ color: result.score >= 70 ? 'var(--teal)' : 'var(--rust)' }}>{result.score}</div>
+              <div className="v" style={{ fontSize: 12 }}>{result.feedback}</div>
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button className="cta-jumbo" onClick={nextPR}>Next PR <span className="arrow">›</span></button>
+              <button className="btn btn-ghost" onClick={reset}>Reset</button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

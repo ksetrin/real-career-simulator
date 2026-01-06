@@ -22,6 +22,7 @@ export const useMentor = () => {
   const [mentorFeedback, setMentorFeedback] = useState('');
   const [result, setResult] = useState<MentorResult | null>(null);
   const [totalMentorXP, setTotalMentorXP] = useState(0);
+  const [reviewCount, setReviewCount] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
   const activeProviders = useGameStore(s => s.activeProviders);
@@ -33,6 +34,14 @@ export const useMentor = () => {
 
   const loadNext = useCallback(() => {
     setCurrentSubmission(pickRandom());
+    setMentorFeedback('');
+    setResult(null);
+    setError(null);
+    setPhase('reviewing');
+  }, []);
+
+  const loadSpecific = useCallback((submission: MenteeSubmission) => {
+    setCurrentSubmission(submission);
     setMentorFeedback('');
     setResult(null);
     setError(null);
@@ -87,6 +96,7 @@ export const useMentor = () => {
 
       setResult(mentorResult);
       setTotalMentorXP(prev => prev + mentorXP);
+      setReviewCount(prev => prev + 1);
 
       if (clampedScore >= 70) {
         addGold(5);
@@ -120,8 +130,10 @@ export const useMentor = () => {
     setMentorFeedback,
     result,
     totalMentorXP,
+    reviewCount,
     error,
     loadNext,
+    loadSpecific,
     submit,
     reset,
   };

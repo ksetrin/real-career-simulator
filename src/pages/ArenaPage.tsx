@@ -1,87 +1,442 @@
 import { useRef, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { ViewHeader } from '../widgets/ViewHeader';
-import { HelpDrawer } from '../widgets/HelpDrawer';
-import type { HelpSection } from '../widgets/HelpDrawer';
+import { PanelLayout } from '../shared/ui/vault';
 import { useVoiceInput } from '../features/voice-input/model/useVoiceInput';
 import { VoiceInputButton } from '../features/voice-input/ui/VoiceInputButton';
-import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
+import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, MAX_FOCUS_CAPACITY, EXP_PER_LEVEL } from '../shared/constants/economy';
 import { ROLES } from '../shared/constants/roles';
+import { CATEGORY_LABELS } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import { selectCurrentQuestion } from '../entities/player/model/playerSlice';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 import { useEvaluateAnswer } from '../features/evaluate-answer/model/useEvaluateAnswer';
-import { TechDebtWarning } from '../entities/economy/ui/TechDebtWarning';
-import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
+import { getCurrentEvent } from '../entities/player/lib/weeklyEvent';
+import type { Skills, Offer, ArchiveEntry } from '../shared/types';
 
-const ARENA_HELP: HelpSection[] = [
-  {
-    icon: '⚔️',
-    title: 'Как это работает',
-    content: 'Тебе показывается реальный технический вопрос из собеседований. Ты пишешь развёрнутый ответ своими словами — ИИ-Оракул оценивает его от 0 до 100.',
-  },
-  {
-    icon: '🏆',
-    title: 'Система оценок',
-    content: 'Оракул оценивает глубину и полноту ответа по трём уровням:',
-    tips: [
-      'Score ≥ 90 (Отлично!) — максимум кристаллов. Первый идеальный ответ на вопрос = бонус +50 💎!',
-      'Score 75–89 (Зачёт) — стандартная награда +2 💎 и опыт.',
-      'Score < 75 (Провал) — 0 💎. Запись уходит в архив и через 24 ч станет Техдолгом.',
-    ],
-  },
-  {
-    icon: '⚡',
-    title: 'Фокус (энергия)',
-    content: 'Каждый ответ стоит 1 единицу Фокуса. Максимум 40 зарядов. Один заряд восстанавливается каждые 4 часа. Если фокус на нуле — подожди или купи восстановление в Таверне.',
-  },
-  {
-    icon: '⚠️',
-    title: 'Технический долг',
-    content: 'Если у тебя накопится 20+ единиц техдолга (плохих ответов старше 24 часов) — кристаллы на Арене перестанут начисляться. Иди в Архив и сделай Рефакторинг!',
-  },
-  {
-    icon: '🎤',
-    title: 'Голосовой ввод',
-    content: 'Нажми иконку микрофона и говори ответ вслух. Тренирует устную речь — как на реальном техническом интервью. Работает только в Chrome.',
-  },
-  {
-    icon: '💡',
-    title: 'Советы',
-    content: 'Не копируй готовые ответы — Оракул это распознаёт. Пиши своими словами, даже если ответ неполный.',
-    tips: [
-      'Выбирай знакомые категории в фильтре вопросов для начала.',
-      'Читай фидбек Оракула — там конкретные подсказки что улучшить.',
-      'Ответы ≥ 90 баллов не создают техдолг никогда.',
-    ],
-  },
-];
+// ─────────────────────────────────────────────
+// Left panel — controls
+// ─────────────────────────────────────────────
+const ArenaLeft = () => {
+  const targetRole          = useGameStore(s => s.targetRole);
+  const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
+  const selectedCategories  = useGameStore(s => s.selectedCategories);
+  const raidTickets         = useGameStore(s => s.raidTickets);
+  const currentFocus        = useGameStore(selectCurrentFocus);
+  const currentQuestion     = useGameStore(selectCurrentQuestion);
+  const clearedQuestions    = useGameStore(s => s.clearedQuestions);
+  const archiveLogs         = useGameStore(s => s.archiveLogs) as ArchiveEntry[];
 
-export const ArenaPage = () => {
-  const [showHelp, setShowHelp] = useState(false);
-  const { isAnalyzing, evaluation, error: oracleError, expInfo, handleEvaluate, handleClaim } = useEvaluateAnswer();
+  const setPressureModeEnabled = useGameStore(s => s.actions.setPressureModeEnabled);
+  const setSelectedCategories  = useGameStore(s => s.actions.setSelectedCategories);
+  const startRaid              = useGameStore(s => s.actions.startRaid);
+  const skipCurrentQuestion    = useGameStore(s => s.actions.skipCurrentQuestion);
 
-  const raidTickets = useGameStore(state => state.raidTickets);
-  const currentFocus = useGameStore(selectCurrentFocus);
-  const currentQuestion = useGameStore(selectCurrentQuestion);
-  const userAnswer = useGameStore(state => state.userAnswer);
-  const techDebt = useGameStore(selectTechDebt);
-  const clearedQuestions = useGameStore(state => state.clearedQuestions);
-  const selectedCategories = useGameStore(state => state.selectedCategories);
-  const currentQuestionId = useGameStore(state => state.currentQuestionId);
-  const mentorExplanation = useGameStore(state => state.mentorExplanation);
+  const activeRole = ROLES.find(r => r.id === targetRole) ?? null;
+  const isTargetModeActive = activeRole
+    ? activeRole.categories.every(c => selectedCategories.includes(c)) && selectedCategories.length === activeRole.categories.length
+    : false;
 
-  const targetRole = useGameStore(state => state.targetRole);
-  const pressureModeEnabled = useGameStore(state => state.pressureModeEnabled);
+  const isCleared = currentQuestion
+    ? clearedQuestions.includes(currentQuestion.id.toString())
+    : false;
 
-  const setUserAnswer = useGameStore(state => state.actions.setUserAnswer);
-  const setPressureModeEnabled = useGameStore(state => state.actions.setPressureModeEnabled);
-  const startRaid = useGameStore(state => state.actions.startRaid);
-  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
-  const skipCurrentQuestion = useGameStore(state => state.actions.skipCurrentQuestion);
-  const rollNextQuestion = useGameStore(state => state.actions.rollNextQuestion);
-  const setSelectedCategories = useGameStore(state => state.actions.setSelectedCategories);
+  return (
+    <div className="scroll" style={{ padding: '12px 14px' }}>
+
+      {/* Question meta */}
+      {currentQuestion && (
+        <div className="rail-card">
+          <div className="rt"><span>CURRENT · QUESTION</span><span className="grow" /></div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, marginBottom: 6 }}>
+            {currentQuestion.topic}
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' as const }}>
+            <span className="pill-tag">Tier {currentQuestion.minLevel}</span>
+            {isCleared
+              ? <span className="pill-tag teal">Cleared</span>
+              : <span className="pill-tag amber">First Clear +50</span>
+            }
+          </div>
+        </div>
+      )}
+
+      {/* Disciplines — all categories as clickable chips */}
+      <div className="rail-card">
+        <div className="rt">
+          <span>DISCIPLINES</span>
+          <span className="grow" />
+          {selectedCategories.length > 0 && (
+            <button className="btn btn-ghost btn-sm" onClick={() => setSelectedCategories([])}>clear</button>
+          )}
+        </div>
+        <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' as const }}>
+          {Object.entries(CATEGORY_LABELS).map(([cat, label]) => {
+            const isActive = selectedCategories.includes(cat);
+            return (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategories(isActive ? selectedCategories.filter(c => c !== cat) : [...selectedCategories, cat])}
+                className={`pill-tag${isActive ? ' amber' : ''}`}
+                style={{ cursor: 'pointer', appearance: 'none' as const }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+        {selectedCategories.length === 0 && (
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 6 }}>
+            All disciplines active
+          </div>
+        )}
+      </div>
+
+      {/* Pressure mode — with warning-stripes when armed */}
+      <div className="rail-card" style={{ borderLeft: pressureModeEnabled ? '3px solid var(--rust)' : '3px solid transparent', padding: 0, overflow: 'hidden' }}>
+        {pressureModeEnabled && <div className="warning-stripes thin" />}
+        <div style={{ padding: '11px 13px' }}>
+          <div className="rt" style={{ marginBottom: 8 }}>
+            <span style={{ color: pressureModeEnabled ? 'var(--rust)' : 'var(--ink-04)' }}>
+              {pressureModeEnabled ? '⚠ PRESSURE MODE · ARMED · 60s' : 'PRESSURE MODE · OFF'}
+            </span>
+            <span className="grow" />
+            <span className={`dot${pressureModeEnabled ? ' rust live' : ''}`} />
+          </div>
+          <div style={{ fontSize: 11, color: 'var(--ink-04)', marginBottom: 8 }}>
+            {pressureModeEnabled ? '×1.5 rewards · 60s timer active' : 'Enable for stress training & bonus rewards'}
+          </div>
+          <button onClick={() => setPressureModeEnabled(!pressureModeEnabled)} className={`btn btn-sm ${pressureModeEnabled ? 'btn-rust' : 'btn-ghost'}`} style={{ width: '100%', justifyContent: 'center' }}>
+            {pressureModeEnabled ? 'Disarm' : 'Arm Pressure Mode'}
+          </button>
+        </div>
+      </div>
+
+      {/* Target role mode */}
+      {activeRole && (
+        <div className="rail-card">
+          <div className="rt"><span>TARGET MODE</span><span className="grow" /></div>
+          <button
+            onClick={() => setSelectedCategories(isTargetModeActive ? [] : activeRole.categories)}
+            className={`btn btn-sm ${isTargetModeActive ? 'btn-amber' : 'btn-ghost'}`}
+            style={{ width: '100%', justifyContent: 'center' }}
+          >
+            {isTargetModeActive ? '★ ' : ''}{activeRole.label}
+            {isTargetModeActive ? ' · Active' : ' · Activate'}
+          </button>
+        </div>
+      )}
+
+      {/* Focus meter */}
+      <div className="rail-card">
+        <div className="rt">
+          <span>FOCUS</span>
+          <span className="grow" />
+          <span className={`pill${currentFocus < 5 ? ' rust' : ''}`} style={{ color: currentFocus < 5 ? 'var(--rust)' : 'var(--amber)', borderColor: currentFocus < 5 ? 'var(--rust-dim)' : 'var(--amber-faint)', background: currentFocus < 5 ? 'var(--rust-bed)' : 'var(--amber-bed)' }}>
+            {currentFocus} ep
+          </span>
+        </div>
+        <div className={`track${currentFocus < 5 ? ' rust' : ''}`}>
+          <div className="fill" style={{ width: `${(currentFocus / MAX_FOCUS_CAPACITY) * 100}%` }} />
+        </div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4 }}>
+          {currentFocus} / {MAX_FOCUS_CAPACITY} · −1 ep per answer · +1 every 4h
+        </div>
+      </div>
+
+      {/* Skip + Raid */}
+      <button className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }} onClick={skipCurrentQuestion}>
+        Skip question ›
+      </button>
+
+      {raidTickets > 0 && (
+        <button className="btn btn-rust" style={{ width: '100%', justifyContent: 'center', marginTop: 4 }} onClick={startRaid}>
+          Boss Raid ({raidTickets} tkt available)
+        </button>
+      )}
+
+      {/* SRS · Review Queue */}
+      {(() => {
+        const candidates = archiveLogs
+          .filter(e => e.score < 75 && !e.refactored && e.type !== 'raid')
+          .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+          .slice(0, 3);
+        if (candidates.length === 0) return null;
+        return (
+          <div className="rail-card" style={{ marginTop: 4 }}>
+            <div className="rt">
+              <span>SRS · REVIEW QUEUE</span>
+              <span className="grow" />
+              <span style={{ color: 'var(--rust)', fontFamily: 'var(--font-mono)', fontSize: 9 }}>{candidates.length} pending</span>
+            </div>
+            {candidates.map((c: ArchiveEntry) => {
+              const age = Math.floor((Date.now() - new Date(c.date).getTime()) / 86400000);
+              const label = (c.title ?? '').length > 35 ? (c.title ?? '').slice(0, 35) + '…' : (c.title ?? '');
+              return (
+                <div key={c.id} style={{ display: 'grid', gridTemplateColumns: '28px 1fr auto', gap: 8, alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--line-soft)' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700, color: age > 2 ? 'var(--rust)' : 'var(--hazard)', textAlign: 'center' as const }}>{age > 0 ? `-${age}d` : '0h'}</span>
+                  <span style={{ fontSize: 11, color: 'var(--ink-02)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const }}>{label}</span>
+                  <span className={`score sm ${c.score >= 75 ? 'warn' : 'crit'}`}>{c.score}</span>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })()}
+
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Right panel — Oracle results
+// ─────────────────────────────────────────────
+const ArenaRight = ({
+  isAnalyzing, evaluation, expInfo, mentorExplanation, techDebt, oracleError, onClaim, skills, currentQuestion,
+}: {
+  isAnalyzing:        boolean;
+  evaluation:         ReturnType<typeof useEvaluateAnswer>['evaluation'];
+  expInfo:            ReturnType<typeof useEvaluateAnswer>['expInfo'];
+  mentorExplanation:  string | null;
+  techDebt:           number;
+  oracleError:        string | null;
+  onClaim:            () => void;
+  skills:             Skills;
+  currentQuestion:    ReturnType<typeof selectCurrentQuestion>;
+}) => {
+  const activeOffer         = useGameStore(s => s.activeOffer) as Offer | null;
+  const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
+  const event               = getCurrentEvent();
+
+  return (
+  <div className="scroll" style={{ padding: '12px 14px' }}>
+
+    <div className="instruction">
+      <div className="lbl">▸ How Arena Works</div>
+      <div className="body">
+        Отвечай на вопросы → Oracle оценивает → получаешь <em>EXP + Gold</em>. Ответы с оценкой &lt; 90 создают <em>Tech Debt</em> через 24h. Держи фокус на слабых категориях — они блокируют рост.
+      </div>
+    </div>
+
+    {/* Oracle status */}
+    <div className="rail-card">
+      <div className="rt">
+        <span>ORACLE · ANALYSIS</span>
+        <span className="grow" />
+        <span className={`dot${isAnalyzing ? ' amber live' : evaluation ? ' teal' : ''}`} />
+      </div>
+
+      {!evaluation && !isAnalyzing && !oracleError && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          {[
+            { ts: '--', tag: 'SYS',  msg: 'Oracle · groq · llama-3.3-70b' },
+            { ts: '--', tag: 'SYS',  msg: 'Awaiting response deployment' },
+            { ts: '--', tag: 'INFO', msg: 'Submit answer to begin analysis' },
+          ].map((l, i) => (
+            <div key={i} className="log sys" style={{ opacity: 0.6 }}>
+              <span className="ts">{l.ts}</span>
+              <span className="tag">{l.tag}</span>
+              <span className="msg">{l.msg}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {isAnalyzing && (
+        <div>
+          <div className="log sys" style={{ marginBottom: 4 }}>
+            <span className="ts">now</span>
+            <span className="tag">SYS</span>
+            <span className="msg" style={{ animation: 'blink 1.4s steps(2) infinite' }}>Parsing response tokens...</span>
+          </div>
+          <div className="log sys">
+            <span className="ts">···</span>
+            <span className="tag">EVAL</span>
+            <span className="msg" style={{ color: 'var(--amber)', animation: 'blink 1.4s steps(2) infinite' }}>Oracle analyzing response</span>
+          </div>
+        </div>
+      )}
+
+      {oracleError && (
+        <div className="verdict-box crit" style={{ marginTop: 4 }}>
+          <div className="k">Error</div>
+          <div className="v rust" style={{ fontSize: 11 }}>{oracleError}</div>
+        </div>
+      )}
+    </div>
+
+    {evaluation && (
+      <>
+        {/* Score */}
+        <div className="rail-card">
+          <div className="rt"><span>VERDICT</span><span className="grow" /></div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+            <span
+              className={`score lg ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'ok' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'warn' : 'crit'}`}
+            >
+              {evaluation.score}
+            </span>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase' as const, marginBottom: 2,
+                color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--hazard)' : 'var(--rust)' }}>
+                {evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'Excellent' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'Acceptable' : 'Failed'}
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>
+                {evaluation.score >= SCORE_PERFECT_THRESHOLD ? '+50 ₿ first-clear / +5 ₿ repeat' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? '+2 ◈' : '0 ◈ · added to debt queue'}
+              </div>
+            </div>
+          </div>
+          {/* Stamps */}
+          <div style={{ display: 'flex', gap: 8 }}>
+            {techDebt >= TECH_DEBT_THRESHOLD
+              ? <span className="stamp void" style={{ fontSize: 9, padding: '2px 7px' }}>DEBT LOCKED</span>
+              : evaluation.score >= SCORE_PERFECT_THRESHOLD
+                ? <span className="stamp approved" style={{ fontSize: 9, padding: '2px 7px' }}>GRADED</span>
+                : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
+                  ? <span className="stamp warn" style={{ fontSize: 9, padding: '2px 7px', transform: 'rotate(-2deg)' }}>PASS</span>
+                  : <span style={{ fontSize: 10, color: 'var(--rust)', fontFamily: 'var(--font-mono)' }}>Answer saved to Archive · refactor later</span>
+            }
+          </div>
+        </div>
+
+        {/* Feedback */}
+        <div className="rail-card">
+          <div className="rt"><span>ORACLE FEEDBACK</span></div>
+          <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55 }}>
+            {evaluation.feedback}
+          </div>
+        </div>
+
+        {/* EXP info */}
+        {expInfo && expInfo.multiplier > 1 && (
+          <div className="rail-card">
+            <div className="rt"><span>EXP BREAKDOWN</span></div>
+            <div className="kv-grid">
+              <span className="k">Base</span>      <span className="v">{expInfo.baseExp} xp</span>
+              <span className="k">Multiplier</span><span className="v amber">×{expInfo.multiplier.toFixed(1)}</span>
+              <span className="k">Total</span>     <span className="v teal">+{expInfo.finalExp} xp</span>
+            </div>
+          </div>
+        )}
+
+        {/* Category Mastery */}
+        {(() => {
+          const catKey = currentQuestion?.category ?? '';
+          const catData = skills?.[catKey];
+          if (!catData) return null;
+          const catLabel = (CATEGORY_LABELS as Record<string, string>)[catKey] ?? catKey;
+          const expPct = Math.min(100, Math.round((catData.exp / EXP_PER_LEVEL) * 100));
+          return (
+            <div className="rail-card">
+              <div className="rt"><span>CATEGORY MASTERY</span><span className="grow" /></div>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 6 }}>
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, color: 'var(--amber)', lineHeight: 1 }}>
+                  L{catData.level}
+                </span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const }}>
+                  {catLabel}
+                </span>
+              </div>
+              <div className="track">
+                <div className="fill" style={{ width: `${expPct}%` }} />
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4 }}>
+                {catData.exp} / {EXP_PER_LEVEL} xp · next level at {EXP_PER_LEVEL} xp
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* Loadout · stacked cards */}
+        <div className="rail-card">
+          <div className="rt"><span>LOADOUT · APPLIED</span><span className="grow" /></div>
+          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5 }}>
+            {activeOffer ? (
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--amber-bed)', border: '1px solid var(--amber-faint)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
+                <span style={{ color: 'oklch(0.55 0.08 75)', textTransform: 'uppercase' as const }}>▣ {activeOffer.companyName}</span>
+                <span style={{ color: 'var(--amber)', fontWeight: 700 }}>×{activeOffer.multipliers.exp.toFixed(2)} xp · ×{activeOffer.multipliers.gold.toFixed(2)} ◈</span>
+              </div>
+            ) : (
+              <div style={{ padding: '7px 10px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)' }}>
+                ▣ No contract active
+              </div>
+            )}
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'oklch(0.20 0.05 60 / 0.5)', border: '1px solid oklch(0.45 0.10 65)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
+              <span style={{ color: 'var(--hazard)', textTransform: 'uppercase' as const }}>⚠ Event · {event.name}</span>
+              <span style={{ color: 'var(--hazard)', fontWeight: 700 }}>×{event.crystalMultiplier.toFixed(1)} ₿</span>
+            </div>
+            {pressureModeEnabled && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
+                <span style={{ color: 'oklch(0.55 0.14 28)', textTransform: 'uppercase' as const }}>⚡ Pressure · armed</span>
+                <span style={{ color: 'var(--rust)', fontWeight: 700 }}>×1.50 all</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Reward Projected */}
+        {!evaluation && (
+          <div className="rail-card">
+            <div className="rt"><span>REWARD · PROJECTED</span><span className="grow" /></div>
+            <div style={{ background: 'linear-gradient(180deg, oklch(0.16 0.040 65), var(--bg-02))', border: '1px solid var(--amber-faint)', borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '3px 12px', fontFamily: 'var(--font-mono)', fontSize: 10, fontVariantNumeric: 'tabular-nums' as const, color: 'var(--ink-03)' }}>
+                <span>base ₿</span><span style={{ color: 'var(--ink-01)' }}>~60</span>
+                {activeOffer && <><span>× contract {activeOffer.multipliers.gold.toFixed(2)}</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * activeOffer.multipliers.gold)}</span></>}
+                <span>× event {event.crystalMultiplier.toFixed(1)}</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.crystalMultiplier)}</span>
+                {pressureModeEnabled && <><span>× pressure 1.50</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.crystalMultiplier * 1.5)}</span></>}
+                <span style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--line)', color: 'var(--amber)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, fontWeight: 700 }}>final ₿</span>
+                <span style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--line)', color: 'var(--amber)', fontSize: 13, fontWeight: 700, textShadow: '0 0 6px var(--amber-glow)' }}>
+                  +{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.crystalMultiplier * (pressureModeEnabled ? 1.5 : 1))}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Mentor explanation */}
+        {mentorExplanation && (
+          <div className="instruction">
+            <div className="lbl">Tech Lead's Note</div>
+            <div className="body">
+              <ReactMarkdown>{mentorExplanation}</ReactMarkdown>
+            </div>
+          </div>
+        )}
+
+        {/* Claim button */}
+        <button className="cta-jumbo" style={{ width: '100%', justifyContent: 'center' }} onClick={onClaim}>
+          Claim EXP &amp; Next <span className="arrow">›</span>
+        </button>
+      </>
+    )}
+  </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Center — question + answer
+// ─────────────────────────────────────────────
+const ArenaCenter = ({
+  isAnalyzing, evaluation, oracleError, handleEvaluate, handleClaim, mentorExplanation,
+}: {
+  isAnalyzing: boolean;
+  evaluation: ReturnType<typeof useEvaluateAnswer>['evaluation'];
+  oracleError: string | null;
+  handleEvaluate: () => void;
+  handleClaim: () => void;
+  mentorExplanation: string | null;
+}) => {
+
+  const currentFocus     = useGameStore(selectCurrentFocus);
+  const currentQuestion  = useGameStore(selectCurrentQuestion);
+  const userAnswer       = useGameStore(s => s.userAnswer);
+  const clearedQuestions = useGameStore(s => s.clearedQuestions);
+  const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
+  const currentQuestionId   = useGameStore(s => s.currentQuestionId);
+  const setCurrentView      = useGameStore(s => s.actions.setCurrentView);
+  const setUserAnswer       = useGameStore(s => s.actions.setUserAnswer);
+  const rollNextQuestion    = useGameStore(s => s.actions.rollNextQuestion);
+  const skipCurrentQuestion = useGameStore(s => s.actions.skipCurrentQuestion);
 
   const { voiceState, isProcessingChunk, error: voiceError, recordingSeconds, startRecording, stopRecording, voiceEngine } = useVoiceInput((transcript) => {
     setUserAnswer(prev => {
@@ -91,44 +446,27 @@ export const ArenaPage = () => {
   });
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const [timeLeft, setTimeLeft] = useState<number | null>(() => {
-    return !pressureModeEnabled || evaluation ? null : 60;
-  });
+  const timerRef    = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const [prevCountdownTrigger, setPrevCountdownTrigger] = useState(() => ({
-    currentQuestionId,
-    pressureModeEnabled,
-    hasEvaluation: !!evaluation,
-  }));
+  const [timeLeft, setTimeLeft] = useState<number | null>(() =>
+    !pressureModeEnabled || evaluation ? null : 60,
+  );
+  const [prevTrigger, setPrevTrigger] = useState({ currentQuestionId, pressureModeEnabled, hasEval: !!evaluation });
 
-  const currentTrigger = {
-    currentQuestionId,
-    pressureModeEnabled,
-    hasEvaluation: !!evaluation,
-  };
-
-  if (
-    currentTrigger.currentQuestionId !== prevCountdownTrigger.currentQuestionId ||
-    currentTrigger.pressureModeEnabled !== prevCountdownTrigger.pressureModeEnabled ||
-    currentTrigger.hasEvaluation !== prevCountdownTrigger.hasEvaluation
-  ) {
-    setPrevCountdownTrigger(currentTrigger);
-    setTimeLeft(!currentTrigger.pressureModeEnabled || currentTrigger.hasEvaluation ? null : 60);
+  const trigger = { currentQuestionId, pressureModeEnabled, hasEval: !!evaluation };
+  if (trigger.currentQuestionId !== prevTrigger.currentQuestionId ||
+      trigger.pressureModeEnabled !== prevTrigger.pressureModeEnabled ||
+      trigger.hasEval !== prevTrigger.hasEval) {
+    setPrevTrigger(trigger);
+    setTimeLeft(!trigger.pressureModeEnabled || trigger.hasEval ? null : 60);
   }
 
-  // Pressure mode countdown — reset on new question or evaluation received
   useEffect(() => {
     if (timerRef.current) clearInterval(timerRef.current);
-    if (!pressureModeEnabled || evaluation) {
-      return;
-    }
+    if (!pressureModeEnabled || evaluation) return;
     timerRef.current = setInterval(() => {
       setTimeLeft(prev => {
-        if (prev === null || prev <= 1) {
-          if (timerRef.current) clearInterval(timerRef.current);
-          return 0;
-        }
+        if (prev === null || prev <= 1) { if (timerRef.current) clearInterval(timerRef.current); return 0; }
         return prev - 1;
       });
     }, 1000);
@@ -136,235 +474,297 @@ export const ArenaPage = () => {
   }, [currentQuestionId, pressureModeEnabled, evaluation]);
 
   useEffect(() => {
-    if (currentQuestionId === null) {
-      rollNextQuestion();
-    }
+    if (currentQuestionId === null) rollNextQuestion();
   }, [currentQuestionId, rollNextQuestion]);
 
   useEffect(() => {
-    if (textareaRef.current) {
-      textareaRef.current.scrollTop = textareaRef.current.scrollHeight;
-    }
+    if (textareaRef.current) textareaRef.current.scrollTop = textareaRef.current.scrollHeight;
   }, [userAnswer]);
 
-  return (
-    <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="The Arena" sections={ARENA_HELP} />
-      <ViewHeader title="The Arena" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
+  const isCleared = currentQuestion
+    ? clearedQuestions.includes(currentQuestion.id.toString())
+    : false;
 
-      <button
-        onClick={() => setCurrentView('behavioral')}
-        className="w-full mb-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-2xl transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
-      >
-        🌟 Behavioral Interview Track (STAR)
-      </button>
-
-      {raidTickets > 0 && (
-        <button
-          onClick={startRaid}
-          className="w-full mb-6 md:mb-8 py-4 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-sm transition-colors uppercase tracking-[0.2em] text-[10px] md:text-xs flex items-center justify-center gap-3 border border-rose-250/20 cursor-pointer"
-        >
-          ☠️ Start Boss Raid (Consumes 🎟️)
+  // ─── Focus empty state ───
+  if (currentFocus <= 0) {
+    return (
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 40, gap: 24, textAlign: 'center' as const }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: 14, color: 'var(--rust)', letterSpacing: '0.14em', textTransform: 'uppercase' as const }}>
+          Focus Depleted
+        </div>
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>
+          0 / {MAX_FOCUS_CAPACITY} EP
+        </div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.08em', lineHeight: 1.6, maxWidth: 340 }}>
+          Ресурс фокуса исчерпан. Восстанавливается +1 ep каждые 4 часа. Посети Таверну для немедленного восстановления.
+        </div>
+        <div className="track rust" style={{ width: 280 }}>
+          <div className="fill" style={{ width: '0%' }} />
+        </div>
+        <button className="cta-jumbo" onClick={() => setCurrentView('tavern')}>
+          Visit Tavern <span className="arrow">›</span>
         </button>
-      )}
+      </div>
+    );
+  }
 
-      {currentFocus > 0 ? (
-        <div className="w-full relative animate-in slide-in-from-bottom-4 duration-500">
-          {/* Pressure Mode toggle */}
-          <button
-            onClick={() => setPressureModeEnabled(!pressureModeEnabled)}
-            className={`w-full mb-2 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-xl border transition-all cursor-pointer ${
-              pressureModeEnabled
-                ? 'bg-rose-600 text-white border-rose-600'
-                : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200'
-            }`}
-          >
-            {pressureModeEnabled ? '🔥 Pressure Mode ON — 60s Timer Active' : '⚡ Enable Pressure Mode (+stress training)'}
-          </button>
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
 
-          {/* Target Mode button */}
-          {targetRole && (() => {
-            const role = ROLES.find(r => r.id === targetRole);
-            if (!role) return null;
-            const isActive = role.categories.every(c => selectedCategories.includes(c)) && selectedCategories.length === role.categories.length;
-            return (
-              <button
-                onClick={() => setSelectedCategories(isActive ? [] : role.categories)}
-                className={`w-full mb-2 py-1.5 text-[9px] font-black uppercase tracking-widest rounded-xl border transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'bg-indigo-50 text-indigo-600 border-indigo-200 hover:bg-indigo-100'
-                }`}
-              >
-                🎯 {isActive ? '✓ Target Mode Active' : `Activate Target Mode: ${role.label}`}
-              </button>
-            );
-          })()}
+      {/* qbar — question + meta */}
+      <div style={{
+        padding: '14px 22px 12px',
+        borderBottom: '1px solid oklch(0.08 0.015 50)',
+        boxShadow: 'inset 0 -1px 0 var(--line-soft)',
+        background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))',
+        flexShrink: 0,
+      }}>
+        {/* Meta row */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+          <span className="pill-tag amber">{currentQuestion?.topic ?? '—'}</span>
+          <span className="pill-tag">Tier {currentQuestion?.minLevel ?? '?'}</span>
+          {isCleared
+            ? <span className="stamp approved" style={{ fontSize: 8, padding: '1px 6px', transform: 'rotate(-2deg)' }}>Cleared</span>
+            : <span className="stamp" style={{ fontSize: 8, padding: '1px 6px', transform: 'rotate(-1deg)', color: 'var(--orchid)', borderColor: 'var(--orchid)' }}>First Clear +50</span>
+          }
+          <span style={{ flex: 1 }} />
+          {pressureModeEnabled && timeLeft !== null && (
+            <span style={{
+              fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700,
+              color: timeLeft <= 15 ? 'var(--rust)' : timeLeft <= 30 ? 'var(--hazard)' : 'var(--ink-03)',
+              letterSpacing: '0.12em',
+              animation: timeLeft <= 15 ? 'blink 0.8s steps(2) infinite' : undefined,
+            }}>
+              {timeLeft === 0 ? 'TIME UP' : `${timeLeft}s`}
+            </span>
+          )}
+        </div>
 
-          {/* Active Disciplines Indicator */}
-          <div className="w-full mb-3.5 px-1 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold text-slate-400">
-            <span>Disciplines:</span>
-            {selectedCategories.length === 0 ? (
-              <span className="bg-slate-50 text-slate-500 px-2.5 py-0.5 border border-slate-200 rounded-lg">
-                All
-              </span>
-            ) : (
-              selectedCategories.map(cat => (
-                <span key={cat} className="bg-blue-50 text-blue-600 px-2.5 py-0.5 border border-blue-200/60 rounded-lg">
-                  {cat}
-                </span>
-              ))
-            )}
-          </div>
+        {/* Question text */}
+        <div style={{
+          fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 500,
+          lineHeight: 1.4, color: 'var(--ink-00)', letterSpacing: '-0.005em',
+          maxWidth: '80ch',
+        }}>
+          {currentQuestion?.question ?? 'Loading question...'}
+        </div>
+        {pressureModeEnabled && <div className="warning-stripes thin" style={{ marginTop: 10, marginLeft: -22, marginRight: -22, opacity: 0.6 }} />}
+      </div>
 
-          <div className="relative bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-md">
-            <div className="mb-4 flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">
-              <span className="bg-blue-50 text-blue-700 px-2.5 py-1 border border-blue-200/60 rounded truncate max-w-[120px]">
-                {currentQuestion?.topic}
-              </span>
-              <div className="flex items-center gap-2">
-                {currentQuestion && clearedQuestions.includes(currentQuestion.id.toString()) ? (
-                  <span className="text-emerald-700 text-[8px] border border-emerald-250 bg-emerald-50 px-2 py-0.5 rounded-full whitespace-nowrap">
-                    ✓ Cleared (+5 💎)
-                  </span>
-                ) : (
-                  <span className="text-cyan-700 text-[8px] border border-cyan-250 bg-cyan-50 px-2 py-0.5 rounded-full whitespace-nowrap animate-pulse">
-                    ✨ First-Clear (+50 💎)
-                  </span>
-                )}
-                <span className="text-slate-400 whitespace-nowrap font-bold">Tier {currentQuestion?.minLevel}</span>
+      {/* Answer area */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0 }}>
+        {!evaluation ? (
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 22px', gap: 12, overflow: 'auto' }}>
+
+            {/* Editor tab bar */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0 }}>
+              {[
+                { label: '▣ TYPED', active: true },
+                { label: '▷ VOICE', active: false },
+                { label: '{ } CODE', active: false },
+              ].map(tab => (
+                <div key={tab.label} style={{
+                  padding: '5px 10px',
+                  fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase' as const,
+                  color: tab.active ? 'var(--amber)' : 'var(--ink-05)',
+                  background: tab.active ? 'var(--amber-bed)' : 'transparent',
+                  border: `1px solid ${tab.active ? 'var(--amber-dim)' : 'transparent'}`,
+                  borderBottom: tab.active ? '1px solid var(--amber-dim)' : '1px solid var(--line)',
+                  borderRadius: tab.active ? 'var(--r-sm) var(--r-sm) 0 0' : 0,
+                  fontWeight: tab.active ? 700 : 400,
+                }}>
+                  {tab.label}
+                </div>
+              ))}
+              <div style={{ flex: 1, borderBottom: '1px solid var(--line)' }} />
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.06em', borderBottom: '1px solid var(--line)', padding: '5px 0' }}>
+                {userAnswer.length} ch
               </div>
             </div>
-            <h2 className="text-lg md:text-xl font-bold leading-relaxed mb-6 text-slate-800">{currentQuestion?.question}</h2>
 
-            {!evaluation ? (
-              <div className="space-y-4 relative">
-                <div className="relative">
-                  <textarea
-                    ref={textareaRef}
-                    value={userAnswer}
-                    onChange={(e) => setUserAnswer(e.target.value)}
-                    placeholder="Ваш ответ..."
-                    disabled={isAnalyzing}
-                    className="w-full h-32 md:h-40 bg-white border border-slate-300 rounded-xl p-4 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all resize-none"
-                  />
-                  <VoiceInputButton
-                    voiceState={voiceState}
-                    isProcessingChunk={isProcessingChunk}
-                    recordingSeconds={recordingSeconds}
-                    error={voiceError}
-                    onToggle={voiceState === 'recording' ? stopRecording : startRecording}
-                    voiceEngine={voiceEngine}
-                    className="absolute bottom-4 right-4"
-                  />
-                </div>
-
-                {pressureModeEnabled && timeLeft !== null && (
-                  <div className={`text-center text-[10px] font-black uppercase tracking-widest py-1.5 rounded-lg transition-all ${
-                    timeLeft === 0 ? 'bg-rose-50 text-rose-600 animate-pulse border border-rose-200' :
-                    timeLeft <= 15 ? 'bg-amber-50 text-amber-600 animate-pulse border border-amber-200' :
-                    'bg-slate-50 text-slate-500 border border-slate-200'
-                  }`}>
-                    {timeLeft === 0 ? "⏰ Time's up! Submit your answer" : `⏱ ${timeLeft}s remaining`}
-                  </div>
-                )}
-
-                <button
-                  onClick={handleEvaluate}
-                  disabled={isAnalyzing || !userAnswer.trim()}
-                  className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-xs md:text-sm cursor-pointer shadow-sm disabled:opacity-40 disabled:bg-slate-200"
-                >
-                  {isAnalyzing ? "Oracle is analyzing..." : "Submit to Oracle"}
-                </button>
-
-                <button
-                  onClick={skipCurrentQuestion}
-                  disabled={isAnalyzing}
-                  className="w-full mt-3 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl transition-all uppercase tracking-widest text-xs cursor-pointer border border-slate-300 disabled:opacity-40"
-                >
-                  Skip Question
-                </button>
-
-                {(voiceError || oracleError) && (
-                  <div className="mt-4 p-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold rounded-xl animate-in fade-in">
-                    {voiceError ? `Voice Error: ${voiceError}` : oracleError}
-                  </div>
-                )}
+            {/* Textarea + voice */}
+            <div style={{ position: 'relative', flex: 1 }}>
+              <textarea
+                ref={textareaRef}
+                value={userAnswer}
+                onChange={e => setUserAnswer(e.target.value)}
+                placeholder="Твой ответ..."
+                disabled={isAnalyzing}
+                style={{
+                  width: '100%', height: '100%', minHeight: 160,
+                  background: 'var(--bg-deepwell)',
+                  border: '1px solid var(--line)',
+                  borderRadius: 'var(--r-md)',
+                  padding: '14px 50px 14px 14px',
+                  fontFamily: 'var(--font-sans)', fontSize: 13,
+                  color: 'var(--ink-01)', lineHeight: 1.55,
+                  resize: 'none',
+                  outline: 'none',
+                  transition: '100ms ease',
+                  boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.3)',
+                }}
+                onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--amber-bed), inset 0 1px 3px rgba(0,0,0,0.3)'; }}
+                onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'inset 0 1px 3px rgba(0,0,0,0.3)'; }}
+              />
+              <div style={{ position: 'absolute', bottom: 12, right: 12 }}>
+                <VoiceInputButton
+                  voiceState={voiceState}
+                  isProcessingChunk={isProcessingChunk}
+                  recordingSeconds={recordingSeconds}
+                  error={voiceError}
+                  onToggle={voiceState === 'recording' ? stopRecording : startRecording}
+                  voiceEngine={voiceEngine}
+                />
               </div>
-            ) : (
-              <div className="mt-4 p-4 md:p-6 bg-slate-55 border border-slate-200 rounded-xl">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="text-2xl md:text-3xl font-black text-blue-600">{evaluation.score}%</div>
-                  <div className="text-slate-600 text-[10px] md:text-sm italic leading-snug">{evaluation.feedback}</div>
+            </div>
+
+            {(voiceError || oracleError) && (
+              <div className="verdict-box crit" style={{ flexShrink: 0 }}>
+                <div className="k">Error</div>
+                <div className="v" style={{ color: 'var(--rust)', fontSize: 12 }}>
+                  {voiceError ? `Voice: ${voiceError}` : oracleError}
                 </div>
-
-                {techDebt >= TECH_DEBT_THRESHOLD ? (
-                  <TechDebtWarning techDebt={techDebt} threshold={TECH_DEBT_THRESHOLD} />
-                ) : (
-                  <>
-                    {evaluation.score >= SCORE_PERFECT_THRESHOLD ? (
-                      currentQuestion && clearedQuestions.includes(currentQuestion.id.toString()) ? (
-                        <div className="mb-4 p-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[8px] md:text-[10px] font-bold text-emerald-700 uppercase tracking-widest text-center animate-pulse">
-                          💎 +5 Crystals Earned! (Perfect mastery)
-                        </div>
-                      ) : (
-                        <div className="mb-4 p-2.5 bg-cyan-50 border border-cyan-200 rounded-lg text-[8px] md:text-[10px] font-bold text-cyan-700 uppercase tracking-widest text-center animate-bounce shadow-sm">
-                          ✨ +50 Crystals! First-Clear Seed Reward! ✨
-                        </div>
-                      )
-                    ) : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? (
-                      <div className="mb-4 p-2 bg-blue-50 border border-blue-200 rounded-lg text-[8px] md:text-[10px] font-bold text-blue-700 uppercase tracking-widest text-center animate-pulse">
-                        💎 +2 Crystals Earned! (Acceptable mastery)
-                      </div>
-                    ) : (
-                      <div className="mb-4 p-2 bg-slate-105 border border-slate-200 rounded-lg text-[8px] md:text-[10px] font-bold text-slate-600 uppercase tracking-widest text-center">
-                        ⚠️ +0 Crystals. Try harder for better rewards!
-                      </div>
-                    )}
-                  </>
-                )}
-
-                {mentorExplanation && (
-                  <div className="mb-4 bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 relative overflow-hidden">
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-indigo-400"></div>
-                    
-                    <div className="flex items-center gap-2 mb-3">
-                      <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      <h4 className="font-semibold text-indigo-900 text-sm uppercase tracking-wider">Tech Lead's Note</h4>
-                    </div>
-                    
-                    <div className="text-slate-700 leading-relaxed text-sm [&>p]:mb-2 [&>strong]:font-semibold [&>strong]:text-indigo-950 [&_code]:bg-indigo-100/50 [&_code]:text-indigo-800 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md [&_code]:text-[0.85em] [&_code]:font-mono">
-                      <ReactMarkdown>{mentorExplanation}</ReactMarkdown>
-                    </div>
-                  </div>
-                )}
-
-                {expInfo && expInfo.multiplier > 1 && (
-                  <div className="mb-4 text-[8px] md:text-[10px] text-slate-400 uppercase tracking-widest flex justify-between px-1 font-bold">
-                    <span>Base: {expInfo.baseExp}</span>
-                    <span>Buffs: x{expInfo.multiplier.toFixed(1)}</span>
-                    <span className="text-blue-600 font-black">Total: +{expInfo.finalExp}</span>
-                  </div>
-                )}
-
-                <button
-                  onClick={handleClaim}
-                  className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all uppercase tracking-widest text-xs md:text-sm cursor-pointer shadow-sm"
-                >
-                  Claim EXP & Next
-                </button>
               </div>
             )}
+
+            {/* Submit + skip row */}
+            <div style={{ display: 'flex', gap: 10, flexShrink: 0 }}>
+              <button
+                className="btn btn-ghost btn-tall"
+                onClick={skipCurrentQuestion}
+                disabled={isAnalyzing}
+                style={{ flexShrink: 0 }}
+              >
+                skip · −0.5 ⚡
+              </button>
+              <button
+                className="cta-jumbo"
+                onClick={handleEvaluate}
+                disabled={isAnalyzing || !userAnswer.trim()}
+                style={{ flex: 1, justifyContent: 'center', opacity: (isAnalyzing || !userAnswer.trim()) ? 0.4 : 1 }}
+              >
+                {isAnalyzing ? 'Oracle is analyzing...' : 'Submit to Oracle'}
+                {!isAnalyzing && <span className="arrow">›</span>}
+              </button>
+            </div>
           </div>
-        </div>
-      ) : (
-        <FocusIndicator
-          description="Your mind is exhausted (0/40 Focus). Rest or visit the tavern to recover."
-          onVisitTavern={() => setCurrentView('tavern')}
-        />
-      )}
+        ) : (
+          /* Result state — feedback + expert explanation in center */
+          <div style={{ flex: 1, overflowY: 'auto', padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+            {/* Score + verdict row */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexShrink: 0 }}>
+              <div
+                className={`score lg ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'ok' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'warn' : 'crit'}`}
+                style={{ fontSize: 48, minWidth: 88, padding: '10px 18px', flexShrink: 0 }}
+              >
+                {evaluation.score}
+              </div>
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase' as const, fontWeight: 700,
+                  color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--hazard)' : 'var(--rust)',
+                  marginBottom: 6 }}>
+                  {evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'Excellent · Oracle Approved' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'Acceptable · Pass' : 'Failed · Answer Archived'}
+                </div>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  {evaluation.score >= SCORE_PERFECT_THRESHOLD
+                    ? <span className="stamp approved" style={{ fontSize: 9 }}>Graded</span>
+                    : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
+                      ? <span className="stamp warn" style={{ fontSize: 9 }}>Pass</span>
+                      : <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', letterSpacing: '0.08em' }}>Saved to Archive · refactor for +10 ◈</span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            {/* Oracle Feedback — always visible, prominent */}
+            <div style={{
+              background: 'oklch(0.13 0.018 55)',
+              border: '1px solid var(--line)',
+              borderLeft: `3px solid ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--hazard)' : 'var(--rust)'}`,
+              borderRadius: 'var(--r-md)',
+              padding: '14px 18px',
+              flexShrink: 0,
+            }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', fontWeight: 700, marginBottom: 8 }}>
+                ● ORACLE FEEDBACK
+              </div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.65 }}>
+                {evaluation.feedback}
+              </div>
+            </div>
+
+            {/* Expert explanation — the main educational block */}
+            {mentorExplanation && (
+              <div style={{
+                background: 'linear-gradient(180deg, oklch(0.20 0.04 75 / 0.25), var(--bg-01))',
+                border: '1px solid var(--amber-faint)',
+                borderLeft: '3px solid var(--amber)',
+                borderRadius: 'var(--r-md)',
+                padding: '14px 18px',
+                flexShrink: 0,
+                boxShadow: '0 0 14px var(--amber-glow)',
+              }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 8 }}>
+                  ● TECH LEAD'S EXPLANATION
+                </div>
+                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12.5, color: 'var(--ink-02)', lineHeight: 1.7 }}>
+                  <ReactMarkdown>{mentorExplanation}</ReactMarkdown>
+                </div>
+              </div>
+            )}
+
+            {/* Claim */}
+            <button className="cta-jumbo" onClick={handleClaim} style={{ alignSelf: 'flex-start', flexShrink: 0 }}>
+              Claim EXP &amp; Next <span className="arrow">›</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Oracle panel proxy — pass state to right */}
+      {/* State is passed via prop-drilling through ArenaPage */}
     </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Main export — wires panels
+// ─────────────────────────────────────────────
+export const ArenaPage = () => {
+  const { isAnalyzing, evaluation, error: oracleError, expInfo, handleEvaluate, handleClaim } = useEvaluateAnswer();
+  const techDebt          = useGameStore(selectTechDebt);
+  const mentorExplanation = useGameStore(s => s.mentorExplanation);
+  const skills            = useGameStore(s => s.skills) as Skills;
+  const currentQuestion   = useGameStore(selectCurrentQuestion);
+
+  return (
+    <PanelLayout
+      leftLabel="Arena · Controls"
+      rightLabel="Oracle · Results"
+      left={<ArenaLeft />}
+      right={
+        <ArenaRight
+          isAnalyzing={isAnalyzing}
+          evaluation={evaluation}
+          expInfo={expInfo}
+          mentorExplanation={mentorExplanation}
+          techDebt={techDebt}
+          oracleError={oracleError}
+          onClaim={handleClaim}
+          skills={skills}
+          currentQuestion={currentQuestion}
+        />
+      }
+    >
+      <ArenaCenter
+        isAnalyzing={isAnalyzing}
+        evaluation={evaluation}
+        oracleError={oracleError}
+        handleEvaluate={handleEvaluate}
+        handleClaim={handleClaim}
+        mentorExplanation={mentorExplanation}
+      />
+    </PanelLayout>
   );
 };

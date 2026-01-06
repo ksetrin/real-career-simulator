@@ -1,0 +1,319 @@
+import { useState } from 'react';
+import type { LLMProvider } from '../shared/types';
+import { exportSave, importSave } from '../shared/utils/saveManager';
+import { useGameStore } from '../shared/store/useGameStore';
+import { CloudSyncManager } from '../features/cloud-sync/ui/CloudSyncManager';
+import { VoiceSettingsSection } from '../features/voice-input/ui/VoiceSettingsSection';
+import { PanelLayout } from '../shared/ui/vault';
+
+const inputStyle = {
+  width: '100%', background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
+  borderRadius: 'var(--r-sm)', padding: '8px 12px',
+  fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-01)',
+  outline: 'none', boxSizing: 'border-box' as const, transition: '100ms ease',
+};
+
+const fieldLabel = {
+  fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em',
+  textTransform: 'uppercase' as const, color: 'var(--ink-05)', display: 'block', marginBottom: 6,
+};
+
+type Tab = 'oracle' | 'voice' | 'storage';
+
+// ─────────────────────────────────────────────
+// Left — settings nav
+// ─────────────────────────────────────────────
+const SettingsNav = ({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => void }) => {
+  const setCurrentView = useGameStore(s => s.actions.setCurrentView);
+  const TABS: { id: Tab; label: string; sub: string }[] = [
+    { id: 'oracle',  label: 'Oracle',   sub: 'LLM providers & models' },
+    { id: 'voice',   label: 'Voice',    sub: 'Speech-to-text config'  },
+    { id: 'storage', label: 'Storage',  sub: 'Export · Import · Sync' },
+  ];
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
+      <div style={{ padding: '14px 14px 8px', borderBottom: '1px solid oklch(0.08 0.015 50)' }}>
+        <button
+          className="btn btn-ghost btn-sm"
+          onClick={() => setCurrentView('dashboard')}
+          style={{ marginBottom: 12 }}
+        >
+          ← Back to Vault
+        </button>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', color: 'var(--ink-05)', textTransform: 'uppercase' as const }}>
+          System
+        </div>
+      </div>
+      <div style={{ flex: 1, padding: '8px 10px', overflowY: 'auto' }}>
+        {TABS.map(tab => (
+          <button
+            key={tab.id}
+            onClick={() => onSelect(tab.id)}
+            style={{
+              width: '100%', textAlign: 'left' as const,
+              appearance: 'none', cursor: 'pointer',
+              padding: '10px 12px', marginBottom: 4,
+              background: active === tab.id ? 'var(--amber-bed)' : 'transparent',
+              border: `1px solid ${active === tab.id ? 'var(--amber-dim)' : 'transparent'}`,
+              borderRadius: 'var(--r-sm)',
+              borderLeft: `3px solid ${active === tab.id ? 'var(--amber)' : 'transparent'}`,
+              transition: '80ms ease',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: active === tab.id ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 2 }}>
+              {tab.label}
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>
+              {tab.sub}
+            </div>
+          </button>
+        ))}
+      </div>
+      <div style={{ padding: '12px 14px', borderTop: '1px solid oklch(0.08 0.015 50)' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.16em', textTransform: 'uppercase' as const }}>
+          Nomad Protocol v1.0
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Oracle tab
+// ─────────────────────────────────────────────
+const OracleTab = () => {
+  const [providerToDelete, setProviderToDelete] = useState<LLMProvider | null>(null);
+
+  const providers       = useGameStore(s => s.providers);
+  const providerKeys    = useGameStore(s => s.providerKeys);
+  const activeProviders = useGameStore(s => s.activeProviders);
+  const setActiveProviders = useGameStore(s => s.actions.setActiveProviders);
+  const setProviderKey     = useGameStore(s => s.actions.setProviderKey);
+  const addProvider        = useGameStore(s => s.actions.addProvider);
+  const updateProvider     = useGameStore(s => s.actions.updateProvider);
+  const deleteProvider     = useGameStore(s => s.actions.deleteProvider);
+
+  const toggleProvider = (id: string) => {
+    const isActive = activeProviders.includes(id);
+    if (isActive && activeProviders.length === 1) return;
+    setActiveProviders(isActive ? activeProviders.filter(x => x !== id) : [...activeProviders, id]);
+  };
+
+  const moveProvider = (id: string, dir: 'up' | 'down') => {
+    const idx = activeProviders.indexOf(id);
+    if (idx === -1) return;
+    const next = [...activeProviders];
+    const swap = dir === 'up' ? idx - 1 : idx + 1;
+    if (swap < 0 || swap >= next.length) return;
+    [next[idx], next[swap]] = [next[swap], next[idx]];
+    setActiveProviders(next);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div className="instruction">
+        <div className="lbl">Oracle Providers</div>
+        <div className="body">Настрой подключение к LLM-провайдерам. Оракул использует провайдеры по очереди при сбоях (<em>fallback chain</em>).</div>
+      </div>
+
+      {/* Priority order */}
+      {activeProviders.length > 0 && (
+        <div className="rail-card">
+          <div className="rt"><span>FALLBACK PRIORITY ORDER</span></div>
+          {activeProviders.map((id, idx) => {
+            const p = providers.find(x => x.id === id);
+            if (!p) return null;
+            return (
+              <div key={id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 4 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--amber)', width: 16 }}>{idx + 1}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-01)', flex: 1 }}>{p.name}</span>
+                <span className="dot teal live" />
+                <button className="btn btn-ghost btn-sm" onClick={() => moveProvider(id, 'up')}  disabled={idx === 0}>▲</button>
+                <button className="btn btn-ghost btn-sm" onClick={() => moveProvider(id, 'down')} disabled={idx === activeProviders.length - 1}>▼</button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Provider configs */}
+      <div>
+        <div className="t-eyebrow" style={{ marginBottom: 12 }}>Dynamic Providers ({providers.length})</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {providers.map(p => {
+            const isActive     = activeProviders.includes(p.id);
+            const isLastActive = isActive && activeProviders.length === 1;
+            return (
+              <div key={p.id} className="rail-card" style={{ borderLeft: `3px solid ${isActive ? 'var(--teal)' : 'var(--line)'}` }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12, paddingBottom: 10, borderBottom: '1px dashed var(--line)' }}>
+                  <button
+                    onClick={() => toggleProvider(p.id)}
+                    disabled={isLastActive}
+                    style={{ width: 18, height: 18, borderRadius: 3, background: isActive ? 'var(--teal-bed)' : 'var(--bg-deepwell)', border: `1px solid ${isActive ? 'var(--teal-dim)' : 'var(--line)'}`, cursor: isLastActive ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teal)', fontSize: 10, flexShrink: 0, appearance: 'none' }}
+                  >
+                    {isActive && '✓'}
+                  </button>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: isActive ? 'var(--teal)' : 'var(--ink-05)', letterSpacing: '0.08em', flex: 1 }}>
+                    {isActive ? 'ACTIVE IN SEQUENCE' : 'INACTIVE'}
+                  </span>
+                  <button className="btn btn-rust btn-sm" onClick={() => setProviderToDelete(p)}>Delete</button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 10 }}>
+                  <div><label style={fieldLabel}>Provider Name</label><input type="text" value={p.name} onChange={e => updateProvider(p.id, { name: e.target.value })} style={inputStyle} /></div>
+                  <div><label style={fieldLabel}>Default Model</label><input type="text" value={p.defaultModel} onChange={e => updateProvider(p.id, { defaultModel: e.target.value })} style={inputStyle} /></div>
+                </div>
+                <div style={{ marginBottom: 10 }}>
+                  <label style={fieldLabel}>Base Endpoint URL</label>
+                  <input type="text" value={p.baseUrl} onChange={e => updateProvider(p.id, { baseUrl: e.target.value })} style={inputStyle} placeholder="https://..." />
+                </div>
+                <div style={{ paddingTop: 10, borderTop: '1px dashed var(--line)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <input type="checkbox" checked={p.requiresKey} onChange={e => updateProvider(p.id, { requiresKey: e.target.checked })} style={{ accentColor: 'var(--amber)' }} />
+                  <label style={{ ...fieldLabel, marginBottom: 0 }}>Requires API Key</label>
+                </div>
+                {p.requiresKey && (
+                  <input type="password" value={providerKeys[p.id] || ''} onChange={e => setProviderKey(p.id, e.target.value)} placeholder={`${p.name} API Key...`} style={{ ...inputStyle, marginTop: 8 }} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <button onClick={() => addProvider({ id: '', name: 'Custom Provider', baseUrl: 'http://localhost:1234/v1/chat/completions', defaultModel: 'local-model', requiresKey: false })} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center', borderStyle: 'dashed', padding: '12px' }}>
+        + Add Custom Provider Network
+      </button>
+
+      {/* Delete confirm */}
+      {providerToDelete && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0 0 0 / 0.7)' }}>
+          <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 360, width: '100%', textAlign: 'center' as const }}>
+            <div className="warning-stripes" style={{ marginBottom: 14 }} />
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase' as const, marginBottom: 8 }}>Delete Provider?</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-01)', padding: '6px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 16 }}>{providerToDelete.name}</div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              <button className="btn btn-ghost" onClick={() => setProviderToDelete(null)}>Cancel</button>
+              <button className="btn btn-rust" onClick={() => { deleteProvider(providerToDelete.id); setProviderToDelete(null); }}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Storage tab
+// ─────────────────────────────────────────────
+const StorageTab = () => {
+  const [importStr, setImportStr]       = useState('');
+  const [copyLabel, setCopyLabel]       = useState('Copy to Clipboard');
+  const [showConfirm, setShowConfirm]   = useState(false);
+  const currentSave = exportSave();
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(currentSave);
+    setCopyLabel('Copied!');
+    setTimeout(() => setCopyLabel('Copy to Clipboard'), 2000);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="rail-card">
+        <div className="rt"><span>EXPORT SAVE PROTOCOL</span></div>
+        <textarea readOnly value={currentSave} style={{ ...inputStyle, height: 80, resize: 'none', marginBottom: 8, fontSize: 10, color: 'var(--ink-04)' }} />
+        <button className="btn btn-ghost" onClick={handleCopy} style={{ width: '100%', justifyContent: 'center' }}>{copyLabel}</button>
+      </div>
+
+      <CloudSyncManager />
+
+      <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)' }}>
+        <div className="rt"><span style={{ color: 'var(--rust)' }}>IMPORT EXTERNAL NODE</span></div>
+        <div className="instruction" style={{ marginBottom: 10 }}>
+          <div className="lbl">Warning</div>
+          <div className="body">Импорт <em>полностью перезапишет</em> прогресс. Сначала сохрани экспорт!</div>
+        </div>
+        <textarea value={importStr} onChange={e => setImportStr(e.target.value)} placeholder="Paste Base64 save string..." style={{ ...inputStyle, height: 72, resize: 'none', marginBottom: 8, fontSize: 10 }} />
+        <button className="btn btn-rust" onClick={() => importStr.trim() && setShowConfirm(true)} disabled={!importStr.trim()} style={{ width: '100%', justifyContent: 'center', opacity: importStr.trim() ? 1 : 0.4 }}>
+          Import &amp; Overwrite Save
+        </button>
+      </div>
+
+      {showConfirm && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0 0 0 / 0.7)' }}>
+          <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 360, width: '100%', textAlign: 'center' as const }}>
+            <div className="warning-stripes" style={{ marginBottom: 14 }} />
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase' as const, marginBottom: 10 }}>Overwrite All Progress?</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55, marginBottom: 20 }}>Весь текущий прогресс будет необратимо перезаписан.</div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              <button className="btn btn-ghost" onClick={() => setShowConfirm(false)}>Cancel</button>
+              <button className="btn btn-rust" onClick={() => { importSave(importStr); setShowConfirm(false); }}>Import</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Main page
+// ─────────────────────────────────────────────
+export const SettingsPage = () => {
+  const [activeTab, setActiveTab] = useState<Tab>('oracle');
+
+  const tabContent: Record<Tab, React.ReactNode> = {
+    oracle:  <OracleTab />,
+    voice:   <VoiceSettingsSection />,
+    storage: <StorageTab />,
+  };
+
+  const tabHelp: Record<Tab, { title: string; body: string }> = {
+    oracle:  { title: 'Oracle Providers', body: 'Оракул использует LLM провайдеры для оценки ответов. Поддержка Groq, OpenAI-compatible API и локальных моделей (LM Studio, Ollama).' },
+    voice:   { title: 'Voice Input', body: 'Голосовой ввод ответов на Арене. Поддержка Browser STT (Chrome), Groq Whisper API (сервер) и Transformers.js (локально, без сети).' },
+    storage: { title: 'Save Protocol', body: 'Экспорт/импорт игрового прогресса в Base64. Используй для резервных копий или переноса данных между устройствами.' },
+  };
+
+  return (
+    <PanelLayout
+      leftLabel="Settings · System"
+      rightLabel="Help · Reference"
+      left={<SettingsNav active={activeTab} onSelect={setActiveTab} />}
+      right={
+        <div className="scroll">
+          <div className="instruction">
+            <div className="lbl">{tabHelp[activeTab].title}</div>
+            <div className="body">{tabHelp[activeTab].body}</div>
+          </div>
+          {activeTab === 'oracle' && (
+            <div className="rail-card" style={{ marginTop: 14 }}>
+              <div className="rt"><span>Supported Providers</span></div>
+              {[
+                { name: 'Groq Cloud', note: 'Llama-3.3-70b · рекомендуется' },
+                { name: 'OpenAI', note: 'GPT-4o / GPT-4 mini' },
+                { name: 'Local LM Studio', note: 'Любая GGUF модель' },
+                { name: 'Ollama', note: 'localhost:11434' },
+              ].map(p => (
+                <div key={p.name} className="log sys" style={{ marginBottom: 6 }}>
+                  <span className="ts">✓</span>
+                  <span className="tag">{p.name}</span>
+                  <span className="msg">{p.note}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      }
+    >
+      <div style={{ flex: 1, overflowY: 'auto', padding: 22, background: 'var(--bg-deepwell)', minHeight: 0 }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 6, fontWeight: 700 }}>
+          SYSTEM · SETTINGS
+        </div>
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 20 }}>
+          {activeTab === 'oracle' ? 'Oracle Configuration' : activeTab === 'voice' ? 'Voice Settings' : 'Data Storage'}
+        </div>
+        {tabContent[activeTab]}
+      </div>
+    </PanelLayout>
+  );
+};

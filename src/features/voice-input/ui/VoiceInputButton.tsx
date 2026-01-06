@@ -1,83 +1,88 @@
 import type { VoiceState } from '../model/useVoiceInput';
 
+const formatTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+
 const MicIcon = () => (
-  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
-    <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+  <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style={{ display: 'block' }}>
+    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+    <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
   </svg>
 );
 
 const StopIcon = () => (
-  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-    <rect x="6" y="6" width="12" height="12" rx="2" />
+  <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" style={{ display: 'block' }}>
+    <rect x="6" y="6" width="12" height="12" rx="2"/>
   </svg>
 );
 
-const formatTime = (seconds: number): string => {
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return `${m}:${String(s).padStart(2, '0')}`;
-};
-
 interface VoiceInputButtonProps {
-  voiceState: VoiceState;
+  voiceState:       VoiceState;
   isProcessingChunk: boolean;
   recordingSeconds: number;
-  error: string | null;
-  onToggle: () => void;
-  voiceEngine: 'browser' | 'api' | 'transformers';
-  className?: string;
+  error:            string | null;
+  onToggle:         () => void;
+  voiceEngine:      'browser' | 'api' | 'transformers';
+  className?:       string;
 }
 
 export const VoiceInputButton = ({
-  voiceState,
-  isProcessingChunk,
-  recordingSeconds,
-  error,
-  onToggle,
-  voiceEngine,
-  className = '',
+  voiceState, isProcessingChunk, recordingSeconds, error, onToggle, voiceEngine,
 }: VoiceInputButtonProps) => {
-  const browserUnsupported =
+  const unsupported =
     voiceEngine === 'browser' &&
     typeof window !== 'undefined' &&
-    !(window.SpeechRecognition || window.webkitSpeechRecognition);
+    !(window.SpeechRecognition || (window as Window & { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition);
 
   const isRecording = voiceState === 'recording';
-  const isError = voiceState === 'error';
+  const isError     = voiceState === 'error';
 
-  const getTitle = (): string => {
-    if (browserUnsupported) return 'Настройте голосовой движок в Settings → Voice';
+  const getTitle = () => {
+    if (unsupported) return 'Настройте голосовой движок в Settings';
     if (isError && error) return error;
     if (isRecording) return 'Остановить запись';
-    return 'Голосовой ввод';
-  };
-
-  const getButtonClass = (): string => {
-    if (browserUnsupported) return 'bg-slate-100 text-slate-300 cursor-not-allowed';
-    if (isError) return 'bg-rose-50 text-rose-400 hover:bg-rose-100';
-    if (isRecording) return 'bg-blue-600 text-white shadow-sm animate-pulse';
-    return 'bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700';
+    return 'Голосовой ввод (mic)';
   };
 
   return (
-    <div className={`flex flex-col items-center gap-0.5 ${className}`}>
-      <div className="relative">
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+      <div style={{ position: 'relative' }}>
         <button
-          onClick={browserUnsupported ? undefined : onToggle}
-          disabled={browserUnsupported}
-          className={`p-3 rounded-full transition-all duration-350 cursor-pointer ${getButtonClass()}`}
-          title={getTitle()}
+          onClick={unsupported ? undefined : onToggle}
+          disabled={unsupported}
           type="button"
+          title={getTitle()}
+          style={{
+            width: 38, height: 38, borderRadius: '50%',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            border: '1px solid',
+            cursor: unsupported ? 'not-allowed' : 'pointer',
+            transition: '120ms ease',
+            ...(unsupported ? {
+              background: 'var(--bg-02)', borderColor: 'var(--line)', color: 'var(--ink-05)', opacity: 0.5,
+            } : isError ? {
+              background: 'var(--rust-bed)', borderColor: 'var(--rust-dim)', color: 'var(--rust)',
+            } : isRecording ? {
+              background: 'var(--amber-bed)', borderColor: 'var(--amber-dim)', color: 'var(--amber)',
+              boxShadow: '0 0 12px var(--amber-glow)',
+              animation: 'pulse-soft 1.2s ease-in-out infinite',
+            } : {
+              background: 'var(--bg-03)', borderColor: 'var(--line-strong)', color: 'var(--ink-03)',
+            }),
+          }}
         >
           {isRecording ? <StopIcon /> : <MicIcon />}
         </button>
         {isRecording && isProcessingChunk && (
-          <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+          <span style={{
+            position: 'absolute', top: 2, right: 2,
+            width: 6, height: 6, borderRadius: '50%',
+            background: 'var(--amber)', boxShadow: '0 0 4px var(--amber-glow)',
+            animation: 'pulse-soft 0.8s ease-in-out infinite',
+          }} />
         )}
       </div>
       {isRecording && (
-        <span className="text-[9px] font-mono font-bold text-blue-600 leading-none">
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--amber)', letterSpacing: '0.1em', fontWeight: 700 }}>
           {formatTime(recordingSeconds)}
         </span>
       )}

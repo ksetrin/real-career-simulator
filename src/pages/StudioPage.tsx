@@ -1,0 +1,563 @@
+import type { CSSProperties, ReactElement } from 'react';
+import { useGameStore } from '../shared/store/useGameStore';
+import { PanelLayout } from '../shared/ui/vault';
+import { computeReadiness, getTopWeaknesses } from '../entities/archive/lib/weaknessCalc';
+import type { ViewType } from '../shared/types';
+
+const FACTION_STUDIO_BUFF: Record<string, { label: string; value: string }> = {
+  frontend:  { label: 'Frontend Federation', value: '×1.10 PR Points в Live Code и Code Review' },
+  backend:   { label: 'Backend Brotherhood',  value: '×1.10 Mock ₿ за Backend вопросы' },
+  devops:    { label: 'DevOps Division',       value: '×1.15 reward · pressure mode active' },
+  fullstack: { label: 'Fullstack Freelancers', value: 'balanced pool — все треки равны' },
+};
+
+const s: CSSProperties = { display: 'block' };
+
+const Icons = {
+  Quiz: () => (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={s}>
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M9 9L15 12L9 15V9Z" fill="currentColor" stroke="none"/>
+    </svg>
+  ),
+  MockInterview: () => (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={s}>
+      <circle cx="12" cy="8" r="3"/><path d="M5 21C5 16 8 14 12 14C16 14 19 16 19 21"/>
+      <path d="M17 6l1.5 1.5M7 6L5.5 7.5"/>
+    </svg>
+  ),
+  CodeReview: () => (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={s}>
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      <line x1="14" y1="4" x2="10" y2="20"/>
+    </svg>
+  ),
+  SystemDesign: () => (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" style={s}>
+      <rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/>
+      <rect x="9" y="16" width="6" height="5" rx="1"/>
+      <path d="M5 8v3h14V8M12 11v5"/>
+    </svg>
+  ),
+  Behavioral: () => (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" style={s}>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  ),
+  Salary: () => (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" style={s}>
+      <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/>
+    </svg>
+  ),
+};
+
+interface Track {
+  view:    ViewType;
+  label:   string;
+  sub:     string;
+  desc:    string;
+  icon:    ReactElement;
+  color:   string;
+  accent:  string;
+  cost:    string;
+  cta:     string;
+}
+
+const PreviewQuiz = () => (
+  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 5, padding: '0 14px' }}>
+    {['var(--teal)', 'var(--line)', 'var(--line)'].map((c, i) => (
+      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ width: 10, height: 10, borderRadius: 2, border: `1px solid ${c}`, background: c !== 'var(--line)' ? 'var(--teal-bed)' : 'transparent', flexShrink: 0 }} />
+        <div style={{ height: 4, flex: 1, background: c !== 'var(--line)' ? 'var(--teal-bed)' : 'var(--line)', borderRadius: 2, opacity: c !== 'var(--line)' ? 1 : 0.5 }} />
+        {i === 0 && <span style={{ fontFamily: 'var(--font-mono)', fontSize: 7, color: 'var(--teal)', letterSpacing: '0.1em' }}>✓</span>}
+      </div>
+    ))}
+  </div>
+);
+
+const TRACKS: Track[] = [
+  {
+    view:   'mock-interview',
+    label:  'Mock Interview',
+    sub:    '5 questions · 20 min timer',
+    desc:   'Симуляция реального технического интервью с таймером. Полный транскрипт сохраняется в Архив.',
+    icon:   <Icons.MockInterview />,
+    color:  'var(--amber)',
+    accent: 'var(--amber-faint)',
+    cost:   '1 ⚡',
+    cta:    'Launch track ›',
+  },
+  {
+    view:   'code-review',
+    label:  'Code Review',
+    sub:    'live code · feedback',
+    desc:   'Анализ и улучшение реального кода. Тренируй взгляд на баги, паттерны и лучшие практики.',
+    icon:   <Icons.CodeReview />,
+    color:  'var(--teal)',
+    accent: 'var(--teal-bed)',
+    cost:   '2 ⚡',
+    cta:    'Review ›',
+  },
+  {
+    view:   'system-design',
+    label:  'System Design',
+    sub:    'architecture track',
+    desc:   'Проектирование систем с нуля. Кэширование, балансировка нагрузки, базы данных, очереди.',
+    icon:   <Icons.SystemDesign />,
+    color:  'var(--orchid)',
+    accent: 'var(--orchid-bed)',
+    cost:   '3 ⚡',
+    cta:    'Design ›',
+  },
+  {
+    view:   'behavioral',
+    label:  'Behavioral',
+    sub:    'STAR method',
+    desc:   'Ситуационные и поведенческие вопросы по методу STAR. Прокачай storytelling.',
+    icon:   <Icons.Behavioral />,
+    color:  'var(--teal)',
+    accent: 'var(--teal-bed)',
+    cost:   '1 ⚡',
+    cta:    'Narrate ›',
+  },
+  {
+    view:   'salary-negotiation',
+    label:  'Salary Negotiation',
+    sub:    'offer strategy',
+    desc:   'Переговоры об оффере с уверенностью. Anchoring, counter-offers, equity breakdown.',
+    icon:   <Icons.Salary />,
+    color:  'var(--hazard)',
+    accent: 'var(--hazard-bed)',
+    cost:   '1 ⚡',
+    cta:    'Negotiate ›',
+  },
+  {
+    view:   'training',
+    label:  'Quick Quiz',
+    sub:    'multi-choice · fast',
+    desc:   'Быстрые вопросы с множественным выбором. Тренируй знания без трат энергии — в любое время.',
+    icon:   <Icons.Quiz />,
+    color:  'var(--teal)',
+    accent: 'var(--teal-bed)',
+    cost:   '0 ⚡',
+    cta:    'Quiz ›',
+  },
+];
+
+// ── Preview visualizations per track ────────────────────────────────────────
+
+const PreviewMockInterview = ({ hasRuns }: { hasRuns: boolean }) => (
+  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', padding: '0 14px', gap: 4 }}>
+    {[
+      { l: 'R1 · HR',   done: hasRuns, now: false },
+      { l: 'R2 · TECH', done: false,   now: true  },
+      { l: 'R3 · SD',   done: false,   now: false },
+    ].map((seg, i) => (
+      <div key={i} style={{ flex: 1, height: 20, borderRadius: 3, position: 'relative', background: seg.done ? 'var(--teal-bed)' : seg.now ? 'var(--amber-bed)' : 'oklch(0.16 0.020 55)', border: `1px solid ${seg.done ? 'var(--teal-dim)' : seg.now ? 'var(--amber-dim)' : 'var(--line)'}` }}>
+        <div style={{ position: 'absolute', left: 4, top: 3, fontFamily: 'var(--font-mono)', fontSize: 8, color: seg.done ? 'var(--teal)' : seg.now ? 'var(--amber)' : 'var(--ink-05)', letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{seg.l}</div>
+      </div>
+    ))}
+  </div>
+);
+
+const PreviewCodeReview = () => (
+  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 14px', gap: 3, overflow: 'hidden' }}>
+    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, lineHeight: 1.5 }}>
+      <span style={{ color: 'var(--ink-05)', marginRight: 8 }}>01</span>
+      <span style={{ color: 'var(--orchid)' }}>function</span>
+      <span style={{ color: 'var(--teal)' }}> twoSum</span>
+      <span style={{ color: 'var(--ink-02)' }}>(nums, target) {'{'}</span>
+    </div>
+    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, lineHeight: 1.5 }}>
+      <span style={{ color: 'var(--ink-05)', marginRight: 8 }}>02</span>
+      <span style={{ color: 'var(--orchid)' }}>  const </span>
+      <span style={{ color: 'var(--ink-02)' }}>seen = </span>
+      <span style={{ color: 'var(--orchid)' }}>new </span>
+      <span style={{ color: 'var(--amber)' }}>Map</span>
+      <span style={{ color: 'var(--ink-02)' }}>();</span>
+    </div>
+    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, lineHeight: 1.5 }}>
+      <span style={{ color: 'var(--ink-05)', marginRight: 8 }}>03</span>
+      <span style={{ color: 'var(--orchid)' }}>  for </span>
+      <span style={{ color: 'var(--ink-02)' }}>(</span>
+      <span style={{ color: 'var(--orchid)' }}>let </span>
+      <span style={{ color: 'var(--teal)' }}>i</span>
+      <span style={{ color: 'var(--ink-04)' }}> = 0; ...</span>
+    </div>
+  </div>
+);
+
+const PreviewSystemDesign = () => (
+  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '0 14px' }}>
+    {[
+      { label: 'Client',  color: 'var(--amber-dim)' },
+      { label: 'API GW',  color: 'var(--teal-dim)'  },
+      { label: 'DB',      color: 'var(--orchid-dim)' },
+    ].map((box, i) => (
+      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ padding: '4px 8px', border: `1px solid ${box.color}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-03)', letterSpacing: '0.08em', background: 'oklch(0.14 0.018 55)', whiteSpace: 'nowrap' }}>{box.label}</div>
+        {i < 2 && <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>}
+      </div>
+    ))}
+  </div>
+);
+
+const PreviewBehavioral = () => (
+  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: 3, padding: 8 }}>
+    {[
+      { k: 'S', v: 'Situation', color: 'var(--teal)'   },
+      { k: 'T', v: 'Task',      color: 'var(--amber)'  },
+      { k: 'A', v: 'Action',    color: 'var(--orchid)' },
+      { k: 'R', v: 'Result',    color: 'var(--hazard)' },
+    ].map(cell => (
+      <div key={cell.k} style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'oklch(0.14 0.018 55)', borderRadius: 2, padding: '2px 6px', border: '1px solid var(--line)' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: cell.color, letterSpacing: '0.1em' }}>{cell.k}</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{cell.v}</span>
+      </div>
+    ))}
+  </div>
+);
+
+const PreviewSalary = () => (
+  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '0 14px' }}>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Their offer</div>
+      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-03)', letterSpacing: '-0.02em' }}>$140k</div>
+    </div>
+    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--hazard)', fontWeight: 700 }}>→</div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Your ask</div>
+      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--hazard)', letterSpacing: '-0.02em' }}>$175k</div>
+    </div>
+  </div>
+);
+
+// ── Left panel ───────────────────────────────────────────────────────────────
+
+const StudioLeft = () => {
+  const archiveLogs    = useGameStore(s => s.archiveLogs);
+  const raidState      = useGameStore(s => s.raidState);
+  const raidCurrentIdx = useGameStore(s => s.raidCurrentIdx);
+  const raidQuestions  = useGameStore(s => s.raidQuestions);
+
+  const mockRuns   = archiveLogs.filter(l => l.type === 'raid');
+  const mockScores = mockRuns.map(l => l.score);
+  const avgMockScore = mockScores.length > 0
+    ? Math.round(mockScores.reduce((a, b) => a + b, 0) / mockScores.length)
+    : 0;
+  const last7Days = archiveLogs.filter(
+    l => Date.now() - new Date(l.date).getTime() < 7 * 86400000
+  );
+
+  return (
+    <div className="scroll">
+      {/* Active mock session */}
+      {(raidState === 'active' || raidState === 'evaluating') && (
+        <div className="rail-card" style={{ borderLeft: '3px solid var(--amber)' }}>
+          <div className="rt">
+            <span style={{ color: 'var(--amber)' }}>MOCK · IN SESSION</span>
+            <span className="grow" />
+            <span className="pill amber">
+              {raidState === 'evaluating' ? 'GRADING' : `Q ${raidCurrentIdx + 1}/${raidQuestions.length}`}
+            </span>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--ink-02)', marginBottom: 8 }}>Career interview in progress</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {raidQuestions.map((q, i) => (
+              <div
+                key={i}
+                style={{
+                  display: 'grid', gridTemplateColumns: '36px 1fr auto', gap: 8,
+                  alignItems: 'center', padding: '6px 10px',
+                  background: i < raidCurrentIdx ? 'var(--teal-bed)' : i === raidCurrentIdx ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+                  border: `1px solid ${i < raidCurrentIdx ? 'var(--teal-dim)' : i === raidCurrentIdx ? 'var(--amber-dim)' : 'var(--line)'}`,
+                  borderRadius: 'var(--r-sm)',
+                  fontFamily: 'var(--font-mono)', fontSize: 10,
+                }}
+              >
+                <span style={{ color: i < raidCurrentIdx ? 'var(--teal)' : i === raidCurrentIdx ? 'var(--amber)' : 'var(--ink-05)', fontWeight: 700, letterSpacing: '0.1em' }}>
+                  Q{i + 1}
+                </span>
+                <span style={{ color: i === raidCurrentIdx ? 'var(--ink-00)' : 'var(--ink-03)', fontWeight: i === raidCurrentIdx ? 600 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {q.topic}
+                </span>
+                <span style={{ color: i < raidCurrentIdx ? 'var(--teal)' : i === raidCurrentIdx ? 'var(--amber)' : 'var(--ink-05)' }}>
+                  {i < raidCurrentIdx ? '✓' : i === raidCurrentIdx ? '▶' : '—'}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Studio stats */}
+      <div className="rail-card">
+        <div className="rt">
+          <span>STUDIO · STATS</span>
+          <span className="grow" />
+          <span className="pill">7d</span>
+        </div>
+        <div className="kv-grid">
+          <span className="k">Mock runs total</span>
+          <span className="v">{mockRuns.length}</span>
+          <span className="k">Avg mock score</span>
+          <span className={`v ${avgMockScore >= 80 ? 'teal' : avgMockScore >= 60 ? 'amber' : avgMockScore > 0 ? 'rust' : ''}`}>
+            {avgMockScore > 0 ? avgMockScore : '—'}
+          </span>
+          <span className="k">Sessions (7d)</span>
+          <span className="v">{last7Days.length}</span>
+        </div>
+      </div>
+
+      {/* Unlock progress */}
+      <div className="rail-card">
+        <div className="rt">
+          <span>UNLOCK · PROGRESS</span>
+          <span className="grow" />
+        </div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>▣ All 5 tracks active</div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-04)', marginBottom: 8, textTransform: 'uppercase' }}>
+          More tracks coming in future updates
+        </div>
+        <div className="track orchid"><div className="fill" style={{ width: '100%' }} /></div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4 }}>5 / 5 tracks</div>
+      </div>
+    </div>
+  );
+};
+
+// ── Right panel ──────────────────────────────────────────────────────────────
+
+const StudioRight = () => {
+  const faction             = useGameStore(s => s.faction);
+  const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
+  const skills              = useGameStore(s => s.skills);
+
+  const readiness  = computeReadiness(skills);
+  const weaknesses = getTopWeaknesses(readiness, 1);
+  const topWeak    = weaknesses[0];
+  const factionBuff = faction ? FACTION_STUDIO_BUFF[faction] : null;
+
+  return (
+    <div className="scroll">
+
+      <div className="instruction">
+        <div className="lbl">▸ How to use Studio</div>
+        <div className="body">
+          Studio — это <em>симуляции</em>, не Арена. Они <b>не сжигают</b> SRS-очередь и <b>не пишут</b> в Архив. Ошибся в Mock — Tech Debt не растёт.
+        </div>
+      </div>
+
+      {/* Faction Buff */}
+      {factionBuff && (
+        <div className="rail-card" style={{ marginTop: 14 }}>
+          <div className="rt">
+            <span>FACTION BUFF</span>
+            <span className="grow" />
+            <span className="pill amber">×1.10</span>
+          </div>
+          <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45 }}>
+            <b style={{ color: 'var(--amber)' }}>{factionBuff.label}</b>: {factionBuff.value}.
+          </div>
+        </div>
+      )}
+
+      {/* Oracle Recommends */}
+      {topWeak && (
+        <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--teal)' }}>
+          <div className="rt"><span style={{ color: 'var(--teal)' }}>▸ ORACLE RECOMMENDS</span></div>
+          <div style={{ fontSize: 12, color: 'var(--ink-01)', lineHeight: 1.45, marginBottom: 8 }}>
+            Слабая зона <b style={{ color: 'var(--rust)' }}>{topWeak.label}</b> ({topWeak.readiness}%).{' '}
+            Используй <b>System Design Canvas</b> или <b>Mock Interview</b> для закрепления.
+          </div>
+          <div className="track rust" style={{ marginBottom: 6 }}>
+            <div className="fill" style={{ width: `${topWeak.readiness}%` }} />
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
+            readiness {topWeak.readiness}% · focus here
+          </div>
+        </div>
+      )}
+
+      {/* Pressure Mode */}
+      <div className="rail-card" style={{ marginTop: 14, borderLeft: `3px solid ${pressureModeEnabled ? 'var(--rust)' : 'var(--line)'}` }}>
+        <div className="rt">
+          <span style={{ color: pressureModeEnabled ? 'var(--rust)' : 'var(--ink-04)' }}>⚡ PRESSURE</span>
+          <span className="grow" />
+          <span className="pill" style={{ color: pressureModeEnabled ? 'var(--rust)' : 'var(--ink-05)', borderColor: pressureModeEnabled ? 'var(--rust-dim)' : 'var(--line)', background: pressureModeEnabled ? 'var(--rust-bed)' : 'transparent' }}>
+            {pressureModeEnabled ? 'ARMED' : 'OFF'}
+          </span>
+        </div>
+        <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45 }}>
+          Studio runs respect Pressure mode:{' '}
+          {pressureModeEnabled
+            ? <><b style={{ color: 'var(--rust)' }}>таймер активен</b> · ×1.5 reward.</>
+            : <>включи в Арене для ×<b>1.5</b> reward во всех Studio треках.</>
+          }
+        </div>
+      </div>
+
+    </div>
+  );
+};
+
+// ── Main page ─────────────────────────────────────────────────────────────────
+
+export const StudioPage = () => {
+  const setCurrentView = useGameStore(s => s.actions.setCurrentView);
+  const archiveLogs    = useGameStore(s => s.archiveLogs);
+
+  const mockRuns = archiveLogs.filter(l => l.type === 'raid');
+  const avgScore = mockRuns.length
+    ? Math.round(mockRuns.reduce((a, b) => a + b.score, 0) / mockRuns.length)
+    : 0;
+
+  return (
+    <PanelLayout leftLabel="Studio · Session" left={<StudioLeft />} rightLabel="Studio · Notes" rightSub="tips" right={<StudioRight />}>
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+
+        {/* Page header */}
+        <div style={{
+          padding: '18px 22px',
+          borderBottom: '1px solid oklch(0.08 0.015 50)',
+          boxShadow: 'inset 0 -1px 0 var(--line-soft)',
+          background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
+          flexShrink: 0,
+        }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--amber)', marginBottom: 6, fontWeight: 700 }}>
+            03 · SIM LAB
+          </div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 4 }}>
+            Select a simulation
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            5 simulation modes + quick quiz
+          </div>
+        </div>
+
+        {/* Stats tiles */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, padding: '16px 22px 0', flexShrink: 0 }}>
+          {[
+            { k: 'Tracks',            v: TRACKS.length.toString(),                           sub: '5 simulation modes',                                         color: 'var(--amber)'  },
+            { k: 'Avg mock score · 30d', v: avgScore > 0 ? avgScore.toString() : '—',        sub: mockRuns.length > 0 ? `${mockRuns.length} runs total` : 'No runs yet', color: 'var(--teal)' },
+            { k: 'Mock runs total',   v: mockRuns.length.toString(),                          sub: 'arena career raids',                                         color: 'var(--ink-01)' },
+          ].map(tile => (
+            <div key={tile.k} style={{ background: 'linear-gradient(180deg, var(--bg-03) 0%, var(--bg-02) 100%)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px', boxShadow: 'inset 0 1px 0 oklch(0.35 0.022 55)' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>{tile.k}</div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 700, color: tile.color, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em', marginTop: 4 }}>{tile.v}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-05)', marginTop: 2, textTransform: 'uppercase' }}>{tile.sub}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Track grid */}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '16px 22px 22px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
+            {TRACKS.map(track => {
+              const trackRuns = track.view === 'mock-interview' ? mockRuns : [];
+              const trackAvg  = trackRuns.length
+                ? Math.round(trackRuns.reduce((a, b) => a + b.score, 0) / trackRuns.length)
+                : 0;
+
+              return (
+                <button
+                  key={track.view}
+                  onClick={() => setCurrentView(track.view)}
+                  style={{
+                    appearance: 'none', cursor: 'pointer', textAlign: 'left',
+                    background: 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)',
+                    border: '1px solid var(--line)',
+                    borderRadius: 'var(--r-md)',
+                    padding: 20,
+                    display: 'flex', flexDirection: 'column',
+                    boxShadow: 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 8px rgba(0,0,0,0.35)',
+                    transition: '140ms ease',
+                    position: 'relative', overflow: 'hidden',
+                  }}
+                  onMouseEnter={e => {
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.borderColor = track.color;
+                    el.style.transform = 'translateY(-2px)';
+                    el.style.boxShadow = `inset 0 1px 0 oklch(0.35 0.022 55), 0 0 0 1px ${track.color}40, 0 8px 22px rgba(0,0,0,0.4)`;
+                  }}
+                  onMouseLeave={e => {
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.borderColor = 'var(--line)';
+                    el.style.transform = 'translateY(0)';
+                    el.style.boxShadow = 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 8px rgba(0,0,0,0.35)';
+                  }}
+                >
+                  {/* Preview visualization */}
+                  {track.view === 'mock-interview'    && <PreviewMockInterview hasRuns={mockRuns.length > 0} />}
+                  {track.view === 'code-review'       && <PreviewCodeReview />}
+                  {track.view === 'system-design'     && <PreviewSystemDesign />}
+                  {track.view === 'behavioral'        && <PreviewBehavioral />}
+                  {track.view === 'salary-negotiation' && <PreviewSalary />}
+                  {track.view === 'training'          && <PreviewQuiz />}
+
+                  {/* Track header: glyph + title + badge */}
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 14 }}>
+                    <div style={{
+                      width: 52, height: 52, borderRadius: 'var(--r-md)',
+                      background: track.accent,
+                      border: `1px solid ${track.color}60`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      color: track.color, flexShrink: 0,
+                      boxShadow: `inset 0 1px 0 ${track.color}30`,
+                    }}>
+                      {track.icon}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 600, color: 'var(--ink-00)', letterSpacing: '-0.015em', lineHeight: 1.2, marginBottom: 6 }}>
+                        {track.label}
+                      </div>
+                      <span className="pill-tag" style={{ color: track.color, borderColor: `${track.color}60`, background: track.accent }}>
+                        {track.sub}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <div style={{ flex: 1, fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.55, marginBottom: 12 }}>
+                    {track.desc}
+                  </div>
+
+                  {/* Stats row */}
+                  <div style={{ display: 'flex', gap: 16, marginBottom: 14 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>runs</span>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: 'var(--ink-02)' }}>
+                        {trackRuns.length > 0 ? trackRuns.length : '0'}
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>avg score</span>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: trackAvg >= 80 ? 'var(--teal)' : trackAvg >= 60 ? 'var(--amber)' : trackAvg > 0 ? 'var(--rust)' : 'var(--ink-05)' }}>
+                        {trackAvg > 0 ? trackAvg : '—'}
+                      </span>
+                    </div>
+                    {trackRuns.length === 0 && (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 2, justifyContent: 'flex-end' }}>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>no data yet</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Footer: cost + CTA */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--line)', paddingTop: 12 }}>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>
+                      cost: <strong style={{ color: 'var(--ink-03)' }}>{track.cost}</strong>
+                    </div>
+                    <div className="btn btn-ghost btn-sm" style={{ color: track.color }}>
+                      {track.cta}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </PanelLayout>
+  );
+};

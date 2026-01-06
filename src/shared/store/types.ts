@@ -12,6 +12,19 @@ import type {
   FactionId
 } from '../types';
 
+export type OnboardingStep =
+  | 'faction-select'
+  | 'arena-trial'
+  | 'base-unlocked'
+  | 'expanding'
+  | 'advanced'
+  | 'graduated';
+
+export interface OnboardingSlice {
+  onboardingStep: OnboardingStep;
+  setOnboardingStep: (step: OnboardingStep) => void;
+}
+
 export interface AppSlice {
   currentView: ViewType;
   setCurrentView: (view: ViewType) => void;
@@ -255,9 +268,11 @@ export interface GameStoreActions {
   advanceRaid: RaidSlice['advanceRaid'];
   beginRaidEvaluation: RaidSlice['beginRaidEvaluation'];
   applyRaidResult: RaidSlice['applyRaidResult'];
+  // onboarding
+  setOnboardingStep: OnboardingSlice['setOnboardingStep'];
 }
 
-export type BaseGameState = AppSlice & ArenaSlice & PlayerSlice & EconomySlice & SettingsSlice & ArchiveSlice & RaidSlice & SkillsSlice;
+export type BaseGameState = AppSlice & ArenaSlice & PlayerSlice & EconomySlice & SettingsSlice & ArchiveSlice & RaidSlice & SkillsSlice & OnboardingSlice;
 
 export type GameState = BaseGameState & {
   actions: GameStoreActions;

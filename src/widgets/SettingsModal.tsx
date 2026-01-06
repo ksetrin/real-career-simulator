@@ -10,23 +10,46 @@ interface SettingsModalProps {
   onClose: () => void;
 }
 
+const inputStyle = {
+  width: '100%',
+  background: 'var(--bg-deepwell)',
+  border: '1px solid var(--line)',
+  borderRadius: 'var(--r-sm)',
+  padding: '8px 12px',
+  fontFamily: 'var(--font-mono)',
+  fontSize: 11.5,
+  color: 'var(--ink-01)',
+  outline: 'none',
+  boxSizing: 'border-box' as const,
+  transition: '100ms ease',
+};
+
+const labelStyle = {
+  fontFamily: 'var(--font-mono)',
+  fontSize: 9,
+  letterSpacing: '0.16em',
+  textTransform: 'uppercase' as const,
+  color: 'var(--ink-05)',
+  display: 'block',
+  marginBottom: 6,
+};
+
 export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
-  const [activeTab, setActiveTab] = useState<'connection' | 'voice' | 'storage'>('connection');
-  const [importString, setImportString] = useState('');
-  const [copyStatus, setCopyStatus] = useState('Copy to Clipboard');
+  const [activeTab, setActiveTab]             = useState<'connection' | 'voice' | 'storage'>('connection');
+  const [importString, setImportString]       = useState('');
+  const [copyStatus, setCopyStatus]           = useState('Copy to Clipboard');
   const [providerToDelete, setProviderToDelete] = useState<LLMProvider | null>(null);
   const [showImportConfirm, setShowImportConfirm] = useState(false);
 
-  // Subscribe to Zustand store
-  const providers = useGameStore(state => state.providers);
-  const providerKeys = useGameStore(state => state.providerKeys);
-  const activeProviders = useGameStore(state => state.activeProviders);
-  
-  const setActiveProviders = useGameStore(state => state.actions.setActiveProviders);
-  const setProviderKey = useGameStore(state => state.actions.setProviderKey);
-  const addProvider = useGameStore(state => state.actions.addProvider);
-  const updateProvider = useGameStore(state => state.actions.updateProvider);
-  const deleteProvider = useGameStore(state => state.actions.deleteProvider);
+  const providers       = useGameStore(s => s.providers);
+  const providerKeys    = useGameStore(s => s.providerKeys);
+  const activeProviders = useGameStore(s => s.activeProviders);
+
+  const setActiveProviders = useGameStore(s => s.actions.setActiveProviders);
+  const setProviderKey     = useGameStore(s => s.actions.setProviderKey);
+  const addProvider        = useGameStore(s => s.actions.addProvider);
+  const updateProvider     = useGameStore(s => s.actions.updateProvider);
+  const deleteProvider     = useGameStore(s => s.actions.deleteProvider);
 
   if (!show) return null;
 
@@ -38,15 +61,10 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
     setTimeout(() => setCopyStatus('Copy to Clipboard'), 2000);
   };
 
-  const handleImport = () => {
-    if (!importString.trim()) return;
-    setShowImportConfirm(true);
-  };
-
   const toggleProvider = (providerId: string) => {
     const isActive = activeProviders.includes(providerId);
     if (isActive) {
-      if (activeProviders.length === 1) return; // Prevent removing the last active provider
+      if (activeProviders.length === 1) return;
       setActiveProviders(activeProviders.filter(id => id !== providerId));
     } else {
       setActiveProviders([...activeProviders, providerId]);
@@ -64,92 +82,121 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
   };
 
   const handleAddCustom = () => {
-    addProvider({
-      id: '', // Will be overridden by UUID in store
-      name: 'Custom Provider',
-      baseUrl: 'http://localhost:1234/v1/chat/completions',
-      defaultModel: 'local-model',
-      requiresKey: false
-    });
+    addProvider({ id: '', name: 'Custom Provider', baseUrl: 'http://localhost:1234/v1/chat/completions', defaultModel: 'local-model', requiresKey: false });
   };
 
+  const TABS: { id: 'connection' | 'voice' | 'storage'; label: string }[] = [
+    { id: 'connection', label: 'Oracle' },
+    { id: 'voice',      label: 'Voice'  },
+    { id: 'storage',    label: 'Storage'},
+  ];
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-sm animate-in fade-in p-4">
-      <div className="bg-white border border-slate-200 w-full max-w-lg rounded-[2.5rem] p-8 md:p-10 shadow-2xl relative overflow-hidden max-h-[90vh] flex flex-col">
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-55 to-transparent pointer-events-none" />
+    <>
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        style={{
+          position: 'fixed', inset: 0, zIndex: 1000,
+          background: 'oklch(0 0 0 / 0.65)',
+          backdropFilter: 'blur(4px)',
+        }}
+      />
+
+      {/* Modal panel */}
+      <div style={{
+        position: 'fixed', zIndex: 1001,
+        top: '50%', left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: '100%', maxWidth: 560,
+        maxHeight: '90vh',
+        display: 'flex', flexDirection: 'column',
+        background: 'var(--bg-01)',
+        border: '1px solid var(--line)',
+        borderRadius: 'var(--r-lg)',
+        boxShadow: '0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px var(--line-soft)',
+        overflow: 'hidden',
+      }}>
 
         {/* Header */}
-        <div className="flex justify-between items-center mb-6 relative z-10">
-          <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter">System Settings</h2>
-          <button onClick={onClose} className="text-slate-450 hover:text-slate-900 transition-colors text-xl font-bold cursor-pointer">✕</button>
-        </div>
-
-        {/* Tab Switcher */}
-        <div className="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-55 border border-slate-200 rounded-2.5xl mb-6 flex-shrink-0 relative z-10">
+        <div style={{
+          padding: '14px 20px',
+          borderBottom: '1px solid oklch(0.08 0.015 50)',
+          background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))',
+          display: 'flex', alignItems: 'center', gap: 12,
+          flexShrink: 0,
+        }}>
+          <div className="warning-stripes thin" style={{ width: 40, flexShrink: 0 }} />
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', color: 'var(--amber)', fontWeight: 700, textTransform: 'uppercase' }}>
+              VAULT · SYSTEM
+            </div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.01em' }}>
+              System Settings
+            </div>
+          </div>
+          <span style={{ flex: 1 }} />
           <button
-            onClick={() => setActiveTab('connection')}
-            className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all cursor-pointer ${
-              activeTab === 'connection'
-                ? 'bg-white border border-slate-200 text-blue-600 shadow-sm font-bold'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
+            onClick={onClose}
+            style={{
+              width: 28, height: 28, borderRadius: 'var(--r-sm)',
+              background: 'var(--bg-03)', border: '1px solid var(--line)',
+              color: 'var(--ink-04)', cursor: 'pointer', display: 'flex',
+              alignItems: 'center', justifyContent: 'center', fontSize: 14,
+              appearance: 'none', flexShrink: 0,
+            }}
           >
-            📡 Oracle
-          </button>
-          <button
-            onClick={() => setActiveTab('voice')}
-            className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all cursor-pointer ${
-              activeTab === 'voice'
-                ? 'bg-white border border-slate-200 text-blue-600 shadow-sm font-bold'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            🎤 Voice
-          </button>
-          <button
-            onClick={() => setActiveTab('storage')}
-            className={`py-3 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all cursor-pointer ${
-              activeTab === 'storage'
-                ? 'bg-white border border-slate-200 text-blue-600 shadow-sm font-bold'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            💾 Storage
+            ×
           </button>
         </div>
 
-        {/* Tab Content Container */}
-        <div className="flex-1 overflow-y-auto space-y-6 pr-1 custom-scrollbar relative z-10">
+        {/* Tab bar */}
+        <div style={{
+          display: 'flex', borderBottom: '1px solid oklch(0.08 0.015 50)',
+          background: 'var(--bg-01)', flexShrink: 0,
+        }}>
+          {TABS.map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              style={{
+                appearance: 'none', cursor: 'pointer',
+                padding: '10px 20px', background: 'transparent', border: 'none',
+                fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 600,
+                letterSpacing: '0.18em', textTransform: 'uppercase',
+                color: activeTab === tab.id ? 'var(--amber)' : 'var(--ink-04)',
+                textShadow: activeTab === tab.id ? '0 0 8px var(--amber-glow)' : 'none',
+                position: 'relative', transition: '100ms ease',
+                borderBottom: activeTab === tab.id ? '2px solid var(--amber)' : '2px solid transparent',
+                marginBottom: -1,
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Content */}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '20px' }}>
+
+          {/* ── Oracle / Connection ── */}
           {activeTab === 'connection' && (
-            <div className="space-y-6">
-              {/* Fallback priority order */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+              {/* Fallback priority */}
               {activeProviders.length > 0 && (
-                <div className="space-y-2">
-                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1">Fallback Priority Order</p>
-                  <div className="space-y-1.5">
+                <div className="rail-card">
+                  <div className="rt"><span>FALLBACK PRIORITY ORDER</span></div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {activeProviders.map((providerId, idx) => {
                       const provider = providers.find(p => p.id === providerId);
                       if (!provider) return null;
                       return (
-                        <div key={providerId} className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                          <span className="text-[10px] font-mono font-black text-slate-400 w-4">{idx + 1}</span>
-                          <span className="text-[11px] font-bold text-slate-800 flex-1 truncate">{provider.name}</span>
-                          <button
-                            onClick={() => moveProvider(providerId, 'up')}
-                            disabled={idx === 0}
-                            className="text-slate-400 hover:text-blue-600 disabled:opacity-20 transition-colors text-xs px-1 cursor-pointer"
-                            title="Move Up"
-                          >
-                            ▲
-                          </button>
-                          <button
-                            onClick={() => moveProvider(providerId, 'down')}
-                            disabled={idx === activeProviders.length - 1}
-                            className="text-slate-400 hover:text-blue-600 disabled:opacity-20 transition-colors text-xs px-1 cursor-pointer"
-                            title="Move Down"
-                          >
-                            ▼
-                          </button>
+                        <div key={providerId} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', width: 16 }}>{idx + 1}</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-01)', flex: 1 }}>{provider.name}</span>
+                          <button className="btn btn-ghost btn-sm" onClick={() => moveProvider(providerId, 'up')} disabled={idx === 0}>▲</button>
+                          <button className="btn btn-ghost btn-sm" onClick={() => moveProvider(providerId, 'down')} disabled={idx === activeProviders.length - 1}>▼</button>
                         </div>
                       );
                     })}
@@ -157,253 +204,188 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                 </div>
               )}
 
-              {/* Provider configuration list */}
-              <div className="space-y-4">
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1">Dynamic Providers ({providers.length})</p>
-                {providers.map((provider) => {
-                  const isActive = activeProviders.includes(provider.id);
-                  const isLastActive = isActive && activeProviders.length === 1;
+              {/* Provider configs */}
+              <div>
+                <div className="t-eyebrow" style={{ marginBottom: 10 }}>Dynamic Providers ({providers.length})</div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  {providers.map(provider => {
+                    const isActive    = activeProviders.includes(provider.id);
+                    const isLastActive = isActive && activeProviders.length === 1;
 
-                  return (
-                    <div
-                      key={provider.id}
-                      className={`rounded-[1.5rem] border transition-all p-5 space-y-4 ${
-                        isActive
-                          ? 'border-blue-200 bg-blue-50/15'
-                          : 'border-slate-200 bg-slate-50/30'
-                      }`}
-                    >
-                      {/* Top bar controls */}
-                      <div className="flex items-center justify-between gap-3 border-b border-slate-200/60 pb-3">
-                        <div className="flex items-center gap-3">
+                    return (
+                      <div key={provider.id} className="rail-card" style={{ borderLeft: `3px solid ${isActive ? 'var(--teal)' : 'var(--line)'}` }}>
+                        {/* Controls */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12, paddingBottom: 10, borderBottom: '1px dashed var(--line)' }}>
                           <button
                             onClick={() => toggleProvider(provider.id)}
                             disabled={isLastActive}
-                            title={isLastActive ? 'Cannot disable the last active provider' : undefined}
-                            className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all flex-shrink-0 disabled:opacity-40 cursor-pointer ${
-                              isActive
-                                ? 'bg-blue-600 border-blue-600 text-white'
-                                : 'border-slate-300 bg-white'
-                            }`}
+                            style={{
+                              width: 18, height: 18, borderRadius: 3,
+                              background: isActive ? 'var(--teal-bed)' : 'var(--bg-deepwell)',
+                              border: `1px solid ${isActive ? 'var(--teal-dim)' : 'var(--line)'}`,
+                              cursor: isLastActive ? 'not-allowed' : 'pointer',
+                              display: 'flex', alignItems: 'center', justifyContent: 'center',
+                              color: 'var(--teal)', fontSize: 10, flexShrink: 0,
+                              appearance: 'none',
+                            }}
                           >
-                            {isActive && <span className="text-[10px] leading-none font-bold">✓</span>}
+                            {isActive && '✓'}
                           </button>
-                          <span className="text-[10px] font-black text-slate-500 uppercase tracking-wider">
-                            Active in sequence
+                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: isActive ? 'var(--teal)' : 'var(--ink-05)', letterSpacing: '0.08em' }}>
+                            {isActive ? 'ACTIVE IN SEQUENCE' : 'INACTIVE'}
                           </span>
+                          <span style={{ flex: 1 }} />
+                          <button className="btn btn-rust btn-sm" onClick={() => setProviderToDelete(provider)}>Delete</button>
                         </div>
 
-                        <button
-                          onClick={() => setProviderToDelete(provider)}
-                          className="text-[10px] font-bold text-rose-600 hover:text-rose-700 uppercase tracking-wider transition-colors px-2 py-1 bg-rose-50 rounded-lg border border-rose-200/50 cursor-pointer"
-                        >
-                          Delete
-                        </button>
-                      </div>
-
-                      {/* Inputs Grid */}
-                      <div className="grid grid-cols-2 gap-3">
-                        <div>
-                          <label className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Provider Name</label>
-                          <input
-                            type="text"
-                            value={provider.name}
-                            onChange={(e) => updateProvider(provider.id, { name: e.target.value })}
-                            className="w-full bg-white border border-slate-350 rounded-xl p-2.5 text-[11px] text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all font-sans"
-                            placeholder="Name..."
-                          />
+                        {/* Inputs grid */}
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 10 }}>
+                          <div>
+                            <label style={labelStyle}>Provider Name</label>
+                            <input type="text" value={provider.name} onChange={e => updateProvider(provider.id, { name: e.target.value })} style={inputStyle} placeholder="Name..." />
+                          </div>
+                          <div>
+                            <label style={labelStyle}>Default Model</label>
+                            <input type="text" value={provider.defaultModel} onChange={e => updateProvider(provider.id, { defaultModel: e.target.value })} style={inputStyle} placeholder="Model name..." />
+                          </div>
                         </div>
-                        <div>
-                          <label className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Default Model</label>
-                          <input
-                            type="text"
-                            value={provider.defaultModel}
-                            onChange={(e) => updateProvider(provider.id, { defaultModel: e.target.value })}
-                            className="w-full bg-white border border-slate-350 rounded-xl p-2.5 text-[11px] font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all"
-                            placeholder="Model name..."
-                          />
+                        <div style={{ marginBottom: 10 }}>
+                          <label style={labelStyle}>Base Endpoint URL</label>
+                          <input type="text" value={provider.baseUrl} onChange={e => updateProvider(provider.id, { baseUrl: e.target.value })} style={inputStyle} placeholder="https://..." />
                         </div>
-                      </div>
-
-                      {/* Base URL */}
-                      <div>
-                        <label className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Base Endpoint URL</label>
-                        <input
-                          type="text"
-                          value={provider.baseUrl}
-                          onChange={(e) => updateProvider(provider.id, { baseUrl: e.target.value })}
-                          className="w-full bg-white border border-slate-350 rounded-xl p-2.5 text-[11px] font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all"
-                          placeholder="Endpoint URL..."
-                        />
-                      </div>
-
-                      {/* Requires Key & Key Password Mask */}
-                      <div className="space-y-2 pt-2 border-t border-slate-200/60">
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="checkbox"
-                            id={`req-key-${provider.id}`}
-                            checked={provider.requiresKey}
-                            onChange={(e) => updateProvider(provider.id, { requiresKey: e.target.checked })}
-                            className="rounded border-slate-300 text-blue-600 focus:ring-0 w-3.5 h-3.5 cursor-pointer"
-                          />
-                          <label htmlFor={`req-key-${provider.id}`} className="text-[9px] font-bold text-slate-650 uppercase tracking-wide select-none cursor-pointer">
-                            Requires Authentication API Key
+                        <div style={{ paddingTop: 10, borderTop: '1px dashed var(--line)' }}>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+                            <input
+                              type="checkbox"
+                              checked={provider.requiresKey}
+                              onChange={e => updateProvider(provider.id, { requiresKey: e.target.checked })}
+                              style={{ accentColor: 'var(--amber)', width: 13, height: 13 }}
+                            />
+                            <span style={labelStyle}>Requires API Key</span>
                           </label>
+                          {provider.requiresKey && (
+                            <input type="password" value={providerKeys[provider.id] || ''} onChange={e => setProviderKey(provider.id, e.target.value)} placeholder={`${provider.name} API Key...`} style={{ ...inputStyle, marginTop: 8 }} />
+                          )}
                         </div>
-
-                        {provider.requiresKey && (
-                          <input
-                            type="password"
-                            value={providerKeys[provider.id] || ''}
-                            onChange={(e) => setProviderKey(provider.id, e.target.value)}
-                            placeholder={`${provider.name} API Key...`}
-                            className="w-full bg-white border border-slate-350 rounded-xl p-2.5 text-[11px] font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all"
-                          />
-                        )}
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Add custom network trigger */}
               <button
                 onClick={handleAddCustom}
-                className="w-full py-4 border-2 border-dashed border-slate-300 hover:border-blue-400 text-slate-500 hover:text-blue-600 font-bold text-[10px] rounded-[1.5rem] uppercase tracking-widest hover:bg-blue-50/10 transition-all cursor-pointer"
+                className="btn btn-ghost"
+                style={{
+                  width: '100%', justifyContent: 'center',
+                  borderStyle: 'dashed', padding: '12px',
+                }}
               >
-                ➕ Add Custom Provider Network
+                + Add Custom Provider Network
               </button>
             </div>
           )}
 
-          {activeTab === 'voice' && <VoiceSettingsSection />}
+          {/* ── Voice ── */}
+          {activeTab === 'voice' && (
+            <div>
+              <div className="instruction" style={{ marginBottom: 16 }}>
+                <div className="lbl">Voice Input</div>
+                <div className="body">Configure speech-to-text for arena voice answers. Supports browser STT, Groq Whisper API, and local Transformers.js.</div>
+              </div>
+              <VoiceSettingsSection />
+            </div>
+          )}
 
+          {/* ── Storage ── */}
           {activeTab === 'storage' && (
-            <div className="space-y-6">
-              {/* Export Section */}
-              <div>
-                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-3 px-1">Export Save Protocol</label>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+              <div className="rail-card">
+                <div className="rt"><span>EXPORT SAVE PROTOCOL</span></div>
                 <textarea
-                  readOnly
-                  value={currentSave}
-                  className="w-full h-24 bg-slate-55 border border-slate-200 rounded-2xl p-4 text-[10px] font-mono text-slate-600 focus:outline-none resize-none"
+                  readOnly value={currentSave}
+                  style={{ ...inputStyle, height: 80, resize: 'none', marginBottom: 8, fontSize: 10, color: 'var(--ink-04)' }}
                 />
-                <button
-                  onClick={handleCopy}
-                  className="mt-3 w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-[10px] rounded-xl uppercase tracking-widest transition-all cursor-pointer"
-                >
+                <button className="btn btn-ghost" onClick={handleCopy} style={{ width: '100%', justifyContent: 'center' }}>
                   {copyStatus}
                 </button>
               </div>
 
-              {/* Cloud Synchronization Section */}
               <CloudSyncManager />
 
-              {/* Import Section */}
-              <div>
-                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-3 px-1">Import External Node</label>
+              <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)' }}>
+                <div className="rt"><span style={{ color: 'var(--rust)' }}>IMPORT EXTERNAL NODE</span></div>
+                <div className="instruction" style={{ marginBottom: 10 }}>
+                  <div className="lbl">Warning</div>
+                  <div className="body">Импорт <em>полностью перезапишет</em> текущий прогресс. Сначала сохрани экспорт!</div>
+                </div>
                 <textarea
-                  value={importString}
-                  onChange={(e) => setImportString(e.target.value)}
-                  placeholder="Paste Base64 string here..."
-                  className="w-full h-24 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-[10px] font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all resize-none"
+                  value={importString} onChange={e => setImportString(e.target.value)}
+                  placeholder="Paste Base64 save string..."
+                  style={{ ...inputStyle, height: 72, resize: 'none', marginBottom: 8, fontSize: 10 }}
                 />
                 <button
-                  onClick={handleImport}
+                  className="btn btn-rust"
+                  onClick={() => importString.trim() && setShowImportConfirm(true)}
                   disabled={!importString.trim()}
-                  className="mt-3 w-full py-3 bg-rose-50 border border-rose-200 text-rose-700 font-bold text-[10px] rounded-xl uppercase tracking-widest hover:bg-rose-100 transition-all disabled:opacity-30 cursor-pointer"
+                  style={{ width: '100%', justifyContent: 'center', opacity: importString.trim() ? 1 : 0.4 }}
                 >
-                  🚀 Import &amp; Overwrite Save
+                  Import &amp; Overwrite Save
                 </button>
               </div>
+
             </div>
           )}
         </div>
 
-        <p className="mt-6 text-center text-[8px] text-slate-400 uppercase tracking-[0.2em] pt-4 border-t border-slate-100 flex-shrink-0 relative z-10">
-          Data encrypted via Nomad Protocol v1.0
-        </p>
+        {/* Footer */}
+        <div style={{ padding: '10px 20px', borderTop: '1px solid oklch(0.08 0.015 50)', background: 'var(--bg-01)', flexShrink: 0, textAlign: 'center' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+            Data encrypted via Nomad Protocol v1.0
+          </span>
+        </div>
       </div>
 
-      {/* Provider Delete Confirmation Modal */}
+      {/* Provider delete confirm */}
       {providerToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-white border border-rose-200 w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative animate-in zoom-in-95 duration-200 text-center">
-            <div className="absolute inset-0 bg-gradient-to-b from-rose-50/10 to-transparent pointer-events-none rounded-[2rem]"></div>
-            
-            <div className="text-4xl mb-3">📡</div>
-            <h3 className="text-base font-black text-rose-600 uppercase tracking-wider mb-2">
-              Удалить Провайдер?
-            </h3>
-            <p className="text-xs text-slate-700 leading-relaxed mb-2">
-              Вы собираетесь удалить конфигурацию сети:
-            </p>
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs font-bold text-slate-800 font-mono mb-4 truncate">
+        <div style={{ position: 'fixed', inset: 0, zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0 0 0 / 0.7)', backdropFilter: 'blur(4px)' }}>
+          <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 380, width: '100%', textAlign: 'center' as const }}>
+            <div className="warning-stripes" style={{ marginBottom: 16 }} />
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>Delete Provider?</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-01)', marginBottom: 10, padding: '6px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
               {providerToDelete.name}
             </div>
-            <p className="text-[10px] text-slate-500 leading-relaxed mb-6">
-              Это действие полностью сотрет API ключи, конечные URL-адреса и другие настройки провайдера с вашего устройства. Вы потеряете доступ к этой сети, пока не настроите её заново.
-            </p>
-
-            <div className="flex gap-2 justify-center">
-              <button
-                onClick={() => setProviderToDelete(null)}
-                className="px-4 py-2 bg-slate-100 border border-slate-200 text-slate-700 font-bold rounded-xl uppercase text-[9px] tracking-wider transition-all cursor-pointer"
-              >
-                Отмена
-              </button>
-              <button
-                onClick={() => {
-                  deleteProvider(providerToDelete.id);
-                  setProviderToDelete(null);
-                }}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl uppercase text-[9px] tracking-wider transition-all cursor-pointer shadow-sm"
-              >
-                Да, Удалить
-              </button>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.55, marginBottom: 20 }}>
+              API ключи и конфигурация провайдера будут удалены с устройства. Действие необратимо.
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              <button className="btn btn-ghost" onClick={() => setProviderToDelete(null)}>Cancel</button>
+              <button className="btn btn-rust" onClick={() => { deleteProvider(providerToDelete.id); setProviderToDelete(null); }}>Delete</button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Save Import & Overwrite Confirmation Modal */}
+      {/* Import confirm */}
       {showImportConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-white border border-rose-200 w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative animate-in zoom-in-95 duration-200 text-center">
-            <div className="absolute inset-0 bg-gradient-to-b from-rose-50/10 to-transparent pointer-events-none rounded-[2rem]"></div>
-            
-            <div className="text-4xl mb-3">⚠️</div>
-            <h3 className="text-base font-black text-rose-600 uppercase tracking-wider mb-2">
-              Перезаписать Весь Прогресс?
-            </h3>
-            <p className="text-xs text-slate-700 leading-relaxed mb-4">
-              Внимание! Импорт стороннего сохранения полностью сотрет ваш текущий игровой прогресс, кристаллы, накопленный опыт, навыки и историю ответов!
-            </p>
-            <p className="text-[10px] text-slate-500 leading-relaxed mb-6">
-              Это действие необратимо. Убедитесь, что вы скопировали текущее сохранение в надежное место перед импортом.
-            </p>
-
-            <div className="flex gap-2 justify-center">
-              <button
-                onClick={() => setShowImportConfirm(false)}
-                className="px-4 py-2 bg-slate-100 border border-slate-200 text-slate-700 font-bold rounded-xl uppercase text-[9px] tracking-wider transition-all cursor-pointer"
-              >
-                Отмена
-              </button>
-              <button
-                onClick={() => {
-                  importSave(importString);
-                  setShowImportConfirm(false);
-                }}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl uppercase text-[9px] tracking-wider transition-all cursor-pointer shadow-sm"
-              >
-                Да, Импортировать
-              </button>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0 0 0 / 0.7)', backdropFilter: 'blur(4px)' }}>
+          <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 380, width: '100%', textAlign: 'center' as const }}>
+            <div className="warning-stripes" style={{ marginBottom: 16 }} />
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 10 }}>Overwrite All Progress?</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55, marginBottom: 8 }}>
+              <strong>Внимание!</strong> Весь текущий прогресс — кристаллы, опыт, навыки, история ответов — будет <strong>необратимо</strong> перезаписан.
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', marginBottom: 20 }}>
+              Убедись что сохранил текущий экспорт перед импортом.
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              <button className="btn btn-ghost" onClick={() => setShowImportConfirm(false)}>Cancel</button>
+              <button className="btn btn-rust" onClick={() => { importSave(importString); setShowImportConfirm(false); }}>Import & Overwrite</button>
             </div>
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 };

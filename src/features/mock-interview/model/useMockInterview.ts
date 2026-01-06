@@ -104,19 +104,18 @@ export const useMockInterview = () => {
         score: result.score,
         feedback: result.feedback,
       };
-      setResults(prev => {
-        const next = [...prev, round];
-        if (next.length >= SESSION_QUESTIONS) {
-          if (timerRef.current) clearInterval(timerRef.current);
-          setPhase('complete');
-          const avg = Math.round(next.reduce((s, r) => s + r.score, 0) / next.length);
-          if (avg >= 80) addGold(30);
-          else if (avg >= 60) addGold(10);
-        }
-        return next;
-      });
+      const nextResults = [...results, round];
+      setResults(nextResults);
       setUserAnswer('');
       setCurrentIdx(i => i + 1);
+
+      if (nextResults.length >= SESSION_QUESTIONS) {
+        if (timerRef.current) clearInterval(timerRef.current);
+        const avg = Math.round(nextResults.reduce((s, r) => s + r.score, 0) / nextResults.length);
+        if (avg >= 80) addGold(30);
+        else if (avg >= 60) addGold(10);
+        setPhase('complete');
+      }
     } catch {
       setError('Oracle connection failed.');
     } finally {

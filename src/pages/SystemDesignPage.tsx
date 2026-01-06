@@ -1,148 +1,109 @@
-import { ViewHeader } from '../widgets/ViewHeader';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSystemDesign } from '../features/system-design/model/useSystemDesign';
 
 export const SystemDesignPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
-
-  const {
-    components,
-    placed,
-    toggleComponent,
-    rationale,
-    setRationale,
-    phase,
-    result,
-    architectureTokens,
-    error,
-    submit,
-    reset,
-  } = useSystemDesign();
-
-  const canSubmit = placed.length >= 3 && rationale.length >= 50;
-
-  if (phase === 'evaluating') {
-    return (
-      <div className="w-full max-w-xl flex flex-col items-center px-1 md:px-0">
-        <ViewHeader title="System Design Canvas" onBack={() => setCurrentView('mainframe')} />
-        <div className="flex flex-col items-center justify-center gap-4 mt-16">
-          <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Architect is evaluating...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (phase === 'result' && result) {
-    const passed = result.score >= 70;
-    const excellent = result.score >= 85;
-    return (
-      <div className="w-full max-w-xl px-1 md:px-0">
-        <ViewHeader title="System Design Canvas" onBack={() => setCurrentView('mainframe')} />
-        <div className={`p-6 rounded-2xl border-2 text-center mb-6 mt-4 ${excellent ? 'bg-emerald-50 border-emerald-300' : passed ? 'bg-blue-50 border-blue-300' : 'bg-rose-50 border-rose-300'}`}>
-          <div className="text-5xl mb-3">{excellent ? '🏗️' : passed ? '✅' : '📋'}</div>
-          <div className="text-4xl font-black text-slate-800 mb-1">{result.score}/100</div>
-          <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">
-            {excellent ? `+30 💎 · +20 Architecture Tokens` : passed ? `+15 💎 · +10 Architecture Tokens` : 'Keep practising'}
-          </p>
-          <p className="text-[10px] text-slate-500 mt-1">
-            Total Architecture Tokens: <strong>{architectureTokens}</strong>
-          </p>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 mb-6 shadow-sm">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Architect Feedback</h3>
-          <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{result.feedback}</p>
-        </div>
-
-        <button
-          onClick={reset}
-          className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black uppercase tracking-widest text-xs rounded-xl cursor-pointer transition-all shadow-sm"
-        >
-          Design Again
-        </button>
-      </div>
-    );
-  }
+  const { components, placed, toggleComponent, rationale, setRationale, phase, result, submit, error } = useSystemDesign();
 
   return (
-    <div className="w-full max-w-xl px-1 md:px-0">
-      <ViewHeader title="System Design Canvas" onBack={() => setCurrentView('mainframe')} />
-
-      <div className="mt-4 space-y-5 animate-in slide-in-from-bottom-4 duration-500">
-        <p className="text-xs text-slate-500 text-center">
-          Select at least 3 components · Write rationale (50+ chars) · Evaluate
-        </p>
-
-        {/* Component Palette */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Component Palette</h3>
-          <div className="grid grid-cols-2 gap-2">
-            {components.map(comp => {
-              const isPlaced = placed.includes(comp);
-              return (
-                <button
-                  key={comp}
-                  onClick={() => toggleComponent(comp)}
-                  className={`p-3 rounded-xl border-2 text-left text-xs font-bold transition-all cursor-pointer ${
-                    isPlaced
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-200'
-                  }`}
-                >
-                  {isPlaced ? '✓ ' : ''}{comp}
-                </button>
-              );
-            })}
-          </div>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>SYSTEM DESIGN</div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 600, color: 'var(--ink-00)' }}>Architecture Challenge</div>
         </div>
+        <span style={{ flex: 1 }} />
+        <span className="pill-tag">{placed.length} components selected</span>
+        <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')}>← Studio</button>
+      </div>
 
-        {/* Canvas */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-3">
-            Your Canvas {placed.length > 0 && <span className="text-indigo-600">({placed.length} components)</span>}
-          </h3>
-          {placed.length === 0 ? (
-            <p className="text-xs text-slate-400 italic">No components placed yet. Click to add from palette above.</p>
-          ) : (
-            <div className="flex flex-wrap gap-2">
-              {placed.map(comp => (
-                <span
-                  key={comp}
-                  className="bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-1 rounded-lg text-xs font-bold"
-                >
-                  {comp}
-                </span>
-              ))}
+      <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        {phase === 'designing' && (
+          <>
+            <div className="instruction">
+              <div className="lbl">Challenge</div>
+              <div className="body">Design a <em>scalable web system</em>. Select components and explain your architectural decisions.</div>
             </div>
-          )}
-        </div>
 
-        {/* Rationale */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">
-            Rationale
-            <span className="ml-2 text-slate-400 font-normal normal-case">({rationale.length}/50+ chars)</span>
-          </h3>
-          <textarea
-            value={rationale}
-            onChange={e => setRationale(e.target.value)}
-            placeholder="Explain your choices: CAP theorem tradeoffs, bottlenecks, SPOF concerns, scalability approach..."
-            className="w-full h-32 bg-white border border-slate-300 rounded-xl p-4 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition-all resize-none"
-          />
-        </div>
+            {/* Component palette */}
+            <div>
+              <div className="t-eyebrow" style={{ marginBottom: 10 }}>Available Components</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 8 }}>
+                {components.map(comp => {
+                  const isPlaced = placed.includes(comp);
+                  return (
+                    <button
+                      key={comp}
+                      onClick={() => toggleComponent(comp)}
+                      style={{
+                        appearance: 'none', cursor: 'pointer',
+                        padding: '6px 14px',
+                        background: isPlaced ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+                        border: `1px solid ${isPlaced ? 'var(--amber-dim)' : 'var(--line)'}`,
+                        borderRadius: 'var(--r-sm)',
+                        fontFamily: 'var(--font-mono)', fontSize: 10.5, fontWeight: 600,
+                        color: isPlaced ? 'var(--amber)' : 'var(--ink-03)',
+                        letterSpacing: '0.08em', transition: '80ms ease',
+                      }}
+                    >
+                      {isPlaced ? '◉' : '○'} {comp}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-        {error && (
-          <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl">{error}</div>
+            {/* Selected */}
+            {placed.length > 0 && (
+              <div className="rail-card">
+                <div className="rt"><span style={{ color: 'var(--amber)' }}>Your Architecture</span></div>
+                <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 6 }}>
+                  {placed.map(c => <span key={c} className="pill-tag amber">{c}</span>)}
+                </div>
+              </div>
+            )}
+
+            {/* Rationale */}
+            <div>
+              <div className="t-eyebrow" style={{ marginBottom: 8, color: 'var(--amber)' }}>Architecture Rationale</div>
+              <textarea
+                value={rationale}
+                onChange={e => setRationale(e.target.value)}
+                placeholder="Explain your architectural decisions, tradeoffs, scalability approach..."
+                style={{
+                  width: '100%', minHeight: 120,
+                  background: 'var(--bg-deepwell)', border: '1px solid var(--amber-faint)',
+                  borderRadius: 'var(--r-sm)', padding: '12px 14px',
+                  fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.5,
+                  resize: 'vertical', outline: 'none', boxSizing: 'border-box' as const,
+                }}
+                onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; }}
+                onBlur={e => { e.target.style.borderColor = 'var(--amber-faint)'; }}
+              />
+            </div>
+
+            {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
+            <button className="cta-jumbo" onClick={submit} disabled={placed.length === 0 || !rationale.trim()} style={{ alignSelf: 'flex-start', opacity: (placed.length === 0 || !rationale.trim()) ? 0.4 : 1 }}>
+              Submit Design <span className="arrow">›</span>
+            </button>
+          </>
         )}
 
-        <button
-          onClick={submit}
-          disabled={!canSubmit}
-          className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-2xl transition-all uppercase tracking-widest text-sm cursor-pointer shadow-sm disabled:opacity-40"
-        >
-          Evaluate Design →
-        </button>
+        {phase === 'evaluating' && (
+          <div style={{ textAlign: 'center' as const, paddingTop: 60, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--amber)', letterSpacing: '0.14em', animation: 'blink 1.4s steps(2) infinite' }}>
+            ARCHITECT IS REVIEWING YOUR DESIGN...
+          </div>
+        )}
+
+        {phase === 'result' && result && (
+          <>
+            <div className={`verdict-box${result.score >= 70 ? '' : ' crit'}`}>
+              <div className="pct" style={{ color: result.score >= 70 ? 'var(--teal)' : 'var(--rust)' }}>{result.score}</div>
+              <div className="v" style={{ fontSize: 12, lineHeight: 1.55 }}>{result.feedback}</div>
+            </div>
+            <button className="btn btn-ghost" onClick={() => setCurrentView('studio')}>← Back to Studio</button>
+          </>
+        )}
       </div>
     </div>
   );

@@ -83,7 +83,29 @@ export interface QuizQuestion {
 }
 
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';
-export type ViewType = 'dashboard' | 'arena' | 'talents' | 'archive' | 'tavern' | 'career' | 'training' | 'mainframe' | 'review' | 'daily-challenge' | 'problems' | 'mock-interview' | 'system-design' | 'code-review' | 'behavioral' | 'salary-negotiation' | 'factions' | 'learning-paths' | 'mentor';
+export type ViewType =
+  | 'dashboard'
+  | 'arena'
+  | 'studio'
+  | 'matrix'
+  | 'talents'      // legacy alias → matrix
+  | 'career'
+  | 'archive'
+  | 'learning-paths'
+  | 'mentor'
+  | 'factions'
+  | 'mainframe'
+  | 'tavern'
+  | 'review'
+  | 'training'
+  | 'daily-challenge'
+  | 'problems'
+  | 'mock-interview'
+  | 'system-design'
+  | 'code-review'
+  | 'behavioral'
+  | 'salary-negotiation'
+  | 'settings';
 
 export interface NarrativeMessage {
   role: 'mentor' | 'player';

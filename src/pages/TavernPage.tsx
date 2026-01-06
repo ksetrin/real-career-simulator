@@ -1,156 +1,202 @@
-import { useState } from 'react';
-import { useGameStore } from '../shared/store/useGameStore';
-import { ViewHeader } from '../widgets/ViewHeader';
-import { HelpDrawer } from '../widgets/HelpDrawer';
-import type { HelpSection } from '../widgets/HelpDrawer';
 import { ARTIFACTS } from '../shared/constants';
 import { JUNIOR_BASE_PRODUCTION_RATE } from '../shared/constants/economy';
 import { useTavernTransaction } from '../features/tavern-transaction/model/useTavernTransaction';
+import { useGameStore } from '../shared/store/useGameStore';
 
-const TAVERN_HELP: HelpSection[] = [
-  {
-    icon: '🦪',
-    title: 'Сброс Фокуса',
-    content: 'Убирает 10 старых записей истории фокуса — эффективно восстанавливает 10 единиц энергии сразу. Полезно если нужно продолжать работу прямо сейчас.',
-  },
-  {
-    icon: '📜',
-    title: 'Свиток Прощения',
-    content: 'Удаляет 10 старых записей техдолга из архива. Быстро снижает долг без рефакторинга. Альтернатива В архиве (Forgive).',
-  },
-  {
-    icon: '🏟️',
-    title: 'Билет в Рейд',
-    content: 'Даёт доступ к Bosss Raid в разделе Career. Каждый рейд — 3 вопроса Senior-уровня и случайный оффер при успехе.',
-  },
-  {
-    icon: '👨‍💻',
-    title: 'Обучение стажёров',
-    content: 'Повышает уровень команды — растёт пассивная генерация кристаллов в час. То же самое есть и на Главной странице.',
-  },
-  {
-    icon: '💍',
-    title: 'Артефакты',
-    content: 'Постоянные мультипликаторы EXP. Глобальные (для всех категорий) и специфичные (для одной темы). Скапливаются — купи несколько для максимального эффекта.',
-  },
-];
+const ShopRow = ({
+  label, desc, cost, currency = '◈', canAfford, owned, onClick,
+}: {
+  label:     string;
+  desc:      string;
+  cost:      number;
+  currency?: string;
+  canAfford: boolean;
+  owned?:    boolean;
+  onClick:   () => void;
+}) => (
+  <div style={{
+    display: 'grid', gridTemplateColumns: '1fr auto',
+    gap: 12, alignItems: 'center',
+    padding: '11px 14px',
+    background: 'oklch(0.13 0.018 55)',
+    border: '1px solid var(--line)',
+    borderRadius: 'var(--r-sm)',
+    marginBottom: 6,
+  }}>
+    <div>
+      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 2 }}>{label}</div>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.04em' }}>{desc}</div>
+    </div>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
+      {owned && <span className="pill-tag teal">Owned</span>}
+      <button
+        className={`btn btn-sm ${canAfford && !owned ? 'btn-amber' : 'btn-ghost'}`}
+        onClick={onClick}
+        disabled={!canAfford || owned}
+      >
+        {cost} {currency}
+      </button>
+    </div>
+  </div>
+);
 
 export const TavernPage = () => {
   const { gold, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem } = useTavernTransaction();
-  const setCurrentView = useGameStore(state => state.actions.setCurrentView);
-  const [showHelp, setShowHelp] = useState(false);
+  const raidTickets   = useGameStore(s => s.raidTickets);
+  const setCurrentView = useGameStore(s => s.actions.setCurrentView);
+  const raidTicketCost = 5;
+  const passiveRate   = (juniorLevel * JUNIOR_BASE_PRODUCTION_RATE).toFixed(2);
 
   return (
-    <div className="w-full max-w-xl px-1 md:px-0">
-      <HelpDrawer isOpen={showHelp} onClose={() => setShowHelp(false)} pageTitle="Oracle's Tavern" sections={TAVERN_HELP} />
-      <ViewHeader title="Oracle's Tavern" onBack={() => setCurrentView('dashboard')} onHelp={() => setShowHelp(true)} />
-      <div className="relative animate-in zoom-in-95 duration-500 flex flex-col items-center py-8 md:py-12 px-6 md:px-8 bg-white border border-slate-200 rounded-[2rem] overflow-hidden shadow-sm">
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-55/40 to-transparent pointer-events-none"></div>
-        <div className="text-6xl md:text-7xl mb-6 animate-pulse">🍺</div>
-        <h2 className="text-xl md:text-2xl font-black text-slate-900 mb-2 uppercase tracking-tighter text-center">Таверна "У Оракула"</h2>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
 
-        <div className="w-full space-y-8 mt-8">
+      {/* Header */}
+      <div style={{
+        padding: '16px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)',
+        boxShadow: 'inset 0 -1px 0 var(--line-soft)',
+        background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
+        display: 'grid', gridTemplateColumns: '1fr auto auto', alignItems: 'center', gap: 16, flexShrink: 0,
+      }}>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>
+            08 · TAVERN
+          </div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>
+            Oracle's Shop
+          </div>
+        </div>
+        <div style={{ textAlign: 'right' as const }}>
+          <div className="t-eyebrow" style={{ marginBottom: 4 }}>Gold ◈</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', fontVariantNumeric: 'tabular-nums' }}>
+            {gold.toLocaleString()}
+          </div>
+        </div>
+        <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('dashboard')}>
+          ← Back
+        </button>
+      </div>
+
+      {/* Scrollable shop */}
+      <div style={{ flex: 1, overflowY: 'auto', padding: '22px' }}>
+        <div className="instruction" style={{ marginBottom: 16 }}>
+          <div className="lbl">▸ How the Tavern Works</div>
+          <div className="body">
+            Трать <em>Gold ◈</em> на расходники, апгрейды команды и артефакты. <em>Focus Reset</em> восстанавливает EP, <em>Debt Forgiveness</em> списывает долг. <em>Artifacts</em> дают перманентный EXP-множитель.
+          </div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24, alignContent: 'start' }}>
+
+          {/* Consumables */}
           <div>
-            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-455 mb-4 px-1">Consumables</h3>
-            <div className="grid gap-3">
-              <div className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-blue-300 transition-all">
-                <div className="flex items-center gap-4">
-                  <div className="text-2xl md:text-3xl">🧪</div>
-                  <div className="flex flex-col">
-                    <span className="text-[10px] md:text-xs font-bold text-slate-800 uppercase tracking-wider">Сброс Фокуса</span>
-                    <span className="text-[8px] md:text-[10px] text-slate-500 uppercase">Clear oldest 10 focus history</span>
-                  </div>
-                </div>
-                <button
-                  onClick={() => purchaseItem('focus_reset')}
-                  disabled={gold < focusResetCost}
-                  className="px-3 md:px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold text-[9px] md:text-[10px] rounded-lg uppercase cursor-pointer"
-                >
-                  Buy ({focusResetCost} 💎)
-                </button>
-              </div>
+            <div className="t-eyebrow" style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+              Consumables
+              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+            </div>
 
-              <div className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-indigo-300 transition-all">
-                <div className="flex items-center gap-4">
-                  <div className="text-2xl md:text-3xl">📜</div>
-                  <div className="flex flex-col">
-                    <span className="text-[10px] md:text-xs font-bold text-slate-800 uppercase tracking-wider">Свиток Прощения</span>
-                    <span className="text-[8px] md:text-[10px] text-slate-500 uppercase">Forgive/Burn oldest 10 tech debt logs</span>
-                  </div>
-                </div>
-                <button
-                  onClick={() => purchaseItem('forgiveness')}
-                  disabled={gold < forgivenessCost}
-                  className="px-3 md:px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold text-[9px] md:text-[10px] rounded-lg uppercase cursor-pointer"
-                >
-                  Buy ({forgivenessCost} 💎)
-                </button>
-              </div>
-
-              <div className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-rose-300 transition-all">
-                <div className="flex items-center gap-4">
-                  <div className="text-2xl md:text-3xl">🎟️</div>
-                  <div className="flex flex-col">
-                    <span className="text-[10px] md:text-xs font-bold text-slate-800 uppercase tracking-wider">Билет в Рейд</span>
-                    <span className="text-[8px] md:text-[10px] text-slate-500 uppercase">Start Boss Raid</span>
-                  </div>
-                </div>
-                <button
-                  onClick={() => purchaseItem('raid_ticket')}
-                  disabled={gold < 5}
-                  className="px-3 md:px-4 py-2 bg-rose-600 hover:bg-rose-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold text-[9px] md:text-[10px] rounded-lg uppercase cursor-pointer"
-                >
-                  Buy (5 💎)
-                </button>
-              </div>
+            <ShopRow
+              label="Focus Reset"
+              desc="+10 EP сразу · убирает 10 старых записей фокуса"
+              cost={focusResetCost}
+              canAfford={gold >= focusResetCost}
+              onClick={() => purchaseItem('focus_reset')}
+            />
+            <ShopRow
+              label="Debt Forgiveness"
+              desc="Списать 10 записей техдолга · быстрая очистка"
+              cost={forgivenessCost}
+              canAfford={gold >= forgivenessCost}
+              onClick={() => purchaseItem('forgiveness')}
+            />
+            <ShopRow
+              label="Raid Ticket"
+              desc="1 билет для Boss Raid · Senior-вопросы + оффер при успехе"
+              cost={raidTicketCost}
+              currency="◈"
+              canAfford={gold >= raidTicketCost}
+              onClick={() => purchaseItem('raid_ticket')}
+            />
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em', marginTop: 4 }}>
+              Tickets in wallet: {raidTickets}
             </div>
           </div>
 
+          {/* Team upgrade */}
           <div>
-            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-455 mb-4 px-1">Upgrades</h3>
-            <div className="grid gap-3">
-              <div className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between group hover:border-amber-300 transition-all">
-                <div className="flex items-center gap-4">
-                  <div className="text-2xl md:text-3xl">👨‍💻</div>
-                  <div className="flex flex-col">
-                    <span className="text-[10px] md:text-xs font-bold text-slate-800 uppercase tracking-wider">Обучение стажёров</span>
-                    <span className="text-[8px] md:text-[10px] text-slate-500 uppercase">
-                      Level {juniorLevel} &rarr; {juniorLevel + 1} | Passive Rate: {juniorLevel * JUNIOR_BASE_PRODUCTION_RATE} &rarr; {(juniorLevel + 1) * JUNIOR_BASE_PRODUCTION_RATE} 💎/hr
-                    </span>
-                  </div>
-                </div>
-                <button
-                  onClick={() => purchaseItem('junior_upgrade')}
-                  disabled={gold < juniorUpgradeCost}
-                  className="px-3 md:px-4 py-2 bg-amber-600 hover:bg-amber-700 disabled:bg-slate-200 text-white disabled:text-slate-450 font-bold text-[9px] md:text-[10px] rounded-lg uppercase cursor-pointer"
-                >
-                  Train ({juniorUpgradeCost} 💎)
-                </button>
+            <div className="t-eyebrow" style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+              Team Upgrade
+              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+            </div>
+
+            <div className="rail-card" style={{ marginBottom: 8 }}>
+              <div className="rt"><span>JUNIOR TEAM · LVL {juniorLevel}</span></div>
+              <div className="kv-grid" style={{ marginBottom: 10 }}>
+                <span className="k">Current rate</span>   <span className="v amber">{passiveRate} ◈/hr</span>
+                <span className="k">After upgrade</span>  <span className="v teal">{((juniorLevel + 1) * JUNIOR_BASE_PRODUCTION_RATE).toFixed(2)} ◈/hr</span>
+                <span className="k">Upgrade cost</span>   <span className="v">{juniorUpgradeCost} ◈</span>
               </div>
+              <div className="track teal" style={{ marginBottom: 8 }}>
+                <div className="fill" style={{ width: `${Math.min(100, (juniorLevel / 10) * 100)}%` }} />
+              </div>
+              <button
+                className={`btn btn-sm ${gold >= juniorUpgradeCost ? 'btn-teal' : 'btn-ghost'}`}
+                onClick={() => purchaseItem('junior_upgrade')}
+                disabled={gold < juniorUpgradeCost}
+                style={{ width: '100%', justifyContent: 'center' }}
+              >
+                Upgrade Team · {juniorUpgradeCost} ◈
+              </button>
             </div>
           </div>
 
-          <div>
-            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-455 mb-4 px-1">Armory</h3>
-            <div className="grid gap-3">
-              {ARTIFACTS.map(art => {
-                const isOwned = inventory.includes(art.id);
+          {/* Artifacts */}
+          <div style={{ gridColumn: '1 / -1' }}>
+            <div className="t-eyebrow" style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+              Artifacts · EXP Multipliers
+              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+              <span className="pill-tag">Owned: {inventory.length}</span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 8 }}>
+              {ARTIFACTS.map(artifact => {
+                const owned = inventory.includes(artifact.id);
                 return (
-                  <div key={art.id} className="p-4 bg-slate-55 border border-slate-200 rounded-2xl flex items-center justify-between hover:border-amber-350 transition-all shadow-sm">
-                    <div className="flex items-center gap-4 max-w-[65%]">
-                      <div className="text-xl md:text-2xl shrink-0">{art.icon}</div>
-                      <div className="flex flex-col min-w-0">
-                        <span className="text-[10px] md:text-xs font-bold text-slate-800 uppercase tracking-wider truncate">{art.name}</span>
-                        <span className="text-[8px] md:text-[10px] text-slate-500 uppercase truncate">{art.description}</span>
+                  <div key={artifact.id} style={{
+                    padding: '12px 14px',
+                    background: owned ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+                    border: `1px solid ${owned ? 'var(--amber-faint)' : 'var(--line)'}`,
+                    borderRadius: 'var(--r-sm)',
+                    display: 'flex', gap: 10, alignItems: 'flex-start',
+                  }}>
+                    <div style={{
+                      width: 32, height: 32, borderRadius: 'var(--r-sm)',
+                      background: owned ? 'var(--amber-bed)' : 'var(--bg-03)',
+                      border: `1px solid ${owned ? 'var(--amber-dim)' : 'var(--line)'}`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      flexShrink: 0, fontFamily: 'var(--font-display)', fontSize: 12,
+                      color: owned ? 'var(--amber)' : 'var(--ink-04)',
+                    }}>
+                      {artifact.type === 'global' ? '◈' : artifact.targetCategory?.[0].toUpperCase() ?? '?'}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, fontWeight: 600, color: owned ? 'var(--amber)' : 'var(--ink-00)', marginBottom: 2 }}>
+                        {artifact.name}
+                      </div>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', marginBottom: 6 }}>
+                        {artifact.description}
+                      </div>
+                      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                        <span className={`pill-tag ${owned ? 'teal' : ''}`}>×{artifact.multiplier.toFixed(1)} EXP</span>
+                        {!owned && (
+                          <button
+                            className={`btn btn-sm ${gold >= artifact.cost ? 'btn-amber' : 'btn-ghost'}`}
+                            onClick={() => purchaseItem(artifact.id)}
+                            disabled={gold < artifact.cost}
+                          >
+                            {artifact.cost} ◈
+                          </button>
+                        )}
+                        {owned && <span className="pill-tag teal">Equipped</span>}
                       </div>
                     </div>
-                    <button
-                      onClick={() => purchaseItem(art.id)}
-                      disabled={isOwned || gold < art.cost}
-                      className={`px-3 md:px-4 py-2 font-bold text-[9px] md:text-[10px] rounded-lg uppercase shrink-0 cursor-pointer ${isOwned ? "bg-emerald-50 text-emerald-700 border border-emerald-250" : "bg-amber-600 hover:bg-amber-700 text-white disabled:bg-slate-200"}`}
-                    >
-                      {isOwned ? "Owned" : `${art.cost} 💎`}
-                    </button>
                   </div>
                 );
               })}

@@ -5,7 +5,7 @@ import { EXP_PER_LEVEL } from '../../../shared/constants/economy';
 
 export const selectSkillEffects = (unlockedSkills: string[]) => {
   let expBoost = 1.0;
-  let crystalBoost = 1.0;
+  let cryptoBoost = 1.0;
   let rarityBoost = 0.0;
   let techDebtReduction = 0;
   let leniencyBoost = 0.0;
@@ -15,8 +15,8 @@ export const selectSkillEffects = (unlockedSkills: string[]) => {
     if (config) {
       if (config.effect.type === 'EXP_BOOST') {
         expBoost += config.effect.value;
-      } else if (config.effect.type === 'CRYSTAL_BOOST') {
-        crystalBoost += config.effect.value;
+      } else if (config.effect.type === 'CRYPTO_BOOST') {
+        cryptoBoost += config.effect.value;
       } else if (config.effect.type === 'OFFER_RARITY_BOOST') {
         rarityBoost += config.effect.value;
       } else if (config.effect.type === 'TECH_DEBT_REDUCTION') {
@@ -27,7 +27,7 @@ export const selectSkillEffects = (unlockedSkills: string[]) => {
     }
   });
 
-  return { expBoost, crystalBoost, rarityBoost, techDebtReduction, leniencyBoost };
+  return { expBoost, cryptoBoost, rarityBoost, techDebtReduction, leniencyBoost };
 };
 
 export const createSkillsSlice: StateCreator<BaseGameState, [], [], SkillsSlice> = (set) => ({

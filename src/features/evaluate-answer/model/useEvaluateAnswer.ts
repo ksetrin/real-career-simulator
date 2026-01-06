@@ -149,7 +149,7 @@ export const useEvaluateAnswer = () => {
       }
     }
 
-    const eventMultiplier = getCurrentEvent().crystalMultiplier;
+    const eventMultiplier = getCurrentEvent().cryptoMultiplier;
     const finalGoldReward = goldReward > 0 ? Math.round(goldReward * eventMultiplier) : 0;
 
     // ─── Crypto reward ────────────────────────────────────────────────────────

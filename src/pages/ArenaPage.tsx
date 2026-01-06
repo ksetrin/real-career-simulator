@@ -11,6 +11,7 @@ import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import { selectCurrentQuestion } from '../entities/player/model/playerSlice';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 import { useEvaluateAnswer } from '../features/evaluate-answer/model/useEvaluateAnswer';
+import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
 import { getCurrentEvent } from '../entities/player/lib/weeklyEvent';
 import type { Skills, Offer, ArchiveEntry } from '../shared/types';
 
@@ -363,7 +364,7 @@ const ArenaRight = ({
             )}
             <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'oklch(0.20 0.05 60 / 0.5)', border: '1px solid oklch(0.45 0.10 65)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
               <span style={{ color: 'var(--hazard)', textTransform: 'uppercase' as const }}>⚠ Event · {event.name}</span>
-              <span style={{ color: 'var(--hazard)', fontWeight: 700 }}>×{event.crystalMultiplier.toFixed(1)} ₿</span>
+              <span style={{ color: 'var(--hazard)', fontWeight: 700 }}>×{event.cryptoMultiplier.toFixed(1)} ₿</span>
             </div>
             {pressureModeEnabled && (
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
@@ -382,11 +383,11 @@ const ArenaRight = ({
               <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '3px 12px', fontFamily: 'var(--font-mono)', fontSize: 10, fontVariantNumeric: 'tabular-nums' as const, color: 'var(--ink-03)' }}>
                 <span>base ₿</span><span style={{ color: 'var(--ink-01)' }}>~60</span>
                 {activeOffer && <><span>× contract {activeOffer.multipliers.gold.toFixed(2)}</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * activeOffer.multipliers.gold)}</span></>}
-                <span>× event {event.crystalMultiplier.toFixed(1)}</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.crystalMultiplier)}</span>
-                {pressureModeEnabled && <><span>× pressure 1.50</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.crystalMultiplier * 1.5)}</span></>}
+                <span>× event {event.cryptoMultiplier.toFixed(1)}</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.cryptoMultiplier)}</span>
+                {pressureModeEnabled && <><span>× pressure 1.50</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.cryptoMultiplier * 1.5)}</span></>}
                 <span style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--line)', color: 'var(--amber)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, fontWeight: 700 }}>final ₿</span>
                 <span style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--line)', color: 'var(--amber)', fontSize: 13, fontWeight: 700, textShadow: '0 0 6px var(--amber-glow)' }}>
-                  +{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.crystalMultiplier * (pressureModeEnabled ? 1.5 : 1))}
+                  +{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.cryptoMultiplier * (pressureModeEnabled ? 1.5 : 1))}
                 </span>
               </div>
             </div>
@@ -488,22 +489,11 @@ const ArenaCenter = ({
   // ─── Focus empty state ───
   if (currentFocus <= 0) {
     return (
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 40, gap: 24, textAlign: 'center' as const }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: 14, color: 'var(--rust)', letterSpacing: '0.14em', textTransform: 'uppercase' as const }}>
-          Focus Depleted
-        </div>
-        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>
-          0 / {MAX_FOCUS_CAPACITY} EP
-        </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.08em', lineHeight: 1.6, maxWidth: 340 }}>
-          Ресурс фокуса исчерпан. Восстанавливается +1 ep каждые 4 часа. Посети Таверну для немедленного восстановления.
-        </div>
-        <div className="track rust" style={{ width: 280 }}>
-          <div className="fill" style={{ width: '0%' }} />
-        </div>
-        <button className="cta-jumbo" onClick={() => setCurrentView('tavern')}>
-          Visit Tavern <span className="arrow">›</span>
-        </button>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 40 }}>
+        <FocusIndicator
+          description="Ресурс фокуса исчерпан. Вы можете восстановить его за Crypto или подождать."
+          onVisitTavern={() => setCurrentView('tavern')}
+        />
       </div>
     );
   }

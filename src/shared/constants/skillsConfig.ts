@@ -1,6 +1,6 @@
 export type SkillEffectType =
   | 'EXP_BOOST'
-  | 'CRYSTAL_BOOST'
+  | 'CRYPTO_BOOST'
   | 'OFFER_RARITY_BOOST'
   | 'TECH_DEBT_REDUCTION'
   | 'LLM_LENIENCY_BOOST';
@@ -185,12 +185,12 @@ export const SKILLS_CONFIG: SkillNode[] = [
   {
     id: 'system_design_mastery',
     name: 'System Design Mastery',
-    description: 'Design highly available distributed matrix architectures. Boosts all passive junior crystal production yields by +20%.',
+    description: 'Design highly available distributed matrix architectures. Boosts all passive junior crypto production yields by +20%.',
     branch: 'hard',
     tier: 2,
     cost: { gold: 600, exp: 1500 },
     dependencies: ['clean_architecture'],
-    effect: { type: 'CRYSTAL_BOOST', value: 0.20 },
+    effect: { type: 'CRYPTO_BOOST', value: 0.20 },
     requiredCategory: 'backend',
     requiredCategoryLevel: 5,
     curriculum: {

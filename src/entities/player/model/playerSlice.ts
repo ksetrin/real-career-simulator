@@ -25,7 +25,7 @@ export const selectAvailableQuestions = (state: { level: number; selectedCategor
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
   const allowedTier = Math.floor((lvl - 1) / TIER_UNLOCK_EVERY_N_LEVELS) + 1;
   const selectedCats = state.selectedCategories || [];
-  const factionCats = state.faction ? (FACTION_CATS[state.faction] ?? []) : [];
+  const factionCats = state.faction ? (FACTION_CATS[state.faction as keyof typeof FACTION_CATS] ?? []) : [];
   const activeCats = selectedCats.length > 0 ? selectedCats : factionCats;
 
   const available = allQuestions.filter(q => {
@@ -252,7 +252,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
     });
   },
 
-  completeDailyChallenge: (crystalReward) =>
+  completeDailyChallenge: (goldReward) =>
     set((state: BaseGameState) => {
       const today = getTodayDateStr();
       const prev = state.dailyChallengeLastDate;
@@ -266,7 +266,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         dailyChallengeCompleted: true,
         dailyChallengeStreak: newStreak,
         dailyChallengeLastDate: today,
-        gold: state.gold + crystalReward,
+        gold: state.gold + goldReward,
         crypto: state.crypto + CRYPTO_DAILY_CHALLENGE_REWARD,
       };
     }),

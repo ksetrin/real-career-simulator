@@ -109,7 +109,7 @@ export type ViewType =
 
 export interface NarrativeMessage {
   role: 'mentor' | 'player';
-  text: string; // может содержать {level}, {streak}, {crystals}
+  text: string; // может содержать {level}, {streak}, {crypto}
 }
 
 export interface NarrativeScene {

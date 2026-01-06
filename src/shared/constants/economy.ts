@@ -17,7 +17,7 @@ export const FOCUS_RESET_COUNT = 10;
 
 // ─── Tech Debt ───────────────────────────────────────────────────────────────
 export const TECH_DEBT_THRESHOLD = 20;
-export const TECH_DEBT_FORGIVENESS_COST = 50;
+export const TECH_DEBT_FORGIVENESS_COST = 500;
 export const TECH_DEBT_FORGIVENESS_COUNT = 10;
 
 // ─── Raids ───────────────────────────────────────────────────────────────────

@@ -69,12 +69,6 @@ const FACTIONS: FactionDef[] = [
 ];
 
 
-const FACTION_COLOR: Record<FactionId, string> = {
-  frontend: 'var(--amber)', backend: 'var(--teal)', devops: 'var(--rust)', fullstack: 'var(--orchid)',
-};
-const FACTION_INITIAL: Record<FactionId, string> = {
-  frontend: 'FE', backend: 'BE', devops: 'OPS', fullstack: 'FS',
-};
 
 function getPlayerRank(contrib: number): number {
   return Math.max(9, 200 - Math.floor(contrib / 10));
@@ -229,10 +223,7 @@ const FactionsLeft = () => {
 const FactionsCenter = () => {
   const currentFaction      = useGameStore(s => s.faction);
   const factionContribution = useGameStore(s => s.factionContribution);
-  const level               = useGameStore(s => s.level);
   const setFaction          = useGameStore(s => s.actions.setFaction);
-
-  const playerRank = currentFaction ? getPlayerRank(factionContribution) : null;
 
   // Compute faction race totals: base + player contribution if member
   const factionTotals = FACTIONS.map(f => ({
@@ -241,8 +232,6 @@ const FactionsCenter = () => {
   }));
   const maxTotal = Math.max(...factionTotals.map(f => f.total));
   const leadingFaction = factionTotals.reduce((a, b) => a.total > b.total ? a : b);
-
-  const playerDef = FACTIONS.find(f => f.id === currentFaction);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column' as const, height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>

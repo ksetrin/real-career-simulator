@@ -10,33 +10,33 @@ describe('idleCalc math utilities', () => {
     vi.useRealTimers();
   });
 
-  it('should calculate 0 unclaimed crystals when no time has passed', () => {
+  it('should calculate 0 unclaimed gold when no time has passed', () => {
     const baseTime = Date.now();
     const result = calcUnclaimedGold(baseTime, 1);
     expect(result).toBe(0);
   });
 
-  it('should calculate unclaimed crystals correctly for standard values', () => {
+  it('should calculate unclaimed gold correctly for standard values', () => {
     const baseTime = Date.now();
     // 2 hours passed
     vi.setSystemTime(baseTime + 2 * 3600000);
-    // rate = 0.5/hour * level 2 = 1.0 crystals/hour. For 2 hours = 2 crystals
+    // rate = 0.5/hour * level 2 = 1.0 gold/hour. For 2 hours = 2 gold
     expect(calcUnclaimedGold(baseTime, 2)).toBe(2);
   });
 
-  it('should cap unclaimed crystals at 12 hours buffer capacity', () => {
+  it('should cap unclaimed gold at 12 hours buffer capacity', () => {
     const baseTime = Date.now();
     // 20 hours passed
     vi.setSystemTime(baseTime + 20 * 3600000);
-    // rate = 0.5/hour * level 10 = 5.0 crystals/hour. Capped at 12 hours = 60 crystals
+    // rate = 0.5/hour * level 10 = 5.0 gold/hour. Capped at 12 hours = 60 gold
     expect(calcUnclaimedGold(baseTime, 10)).toBe(60);
   });
 
-  it('should apply crystalMultiplier to unclaimed crystals', () => {
+  it('should apply goldMultiplier to unclaimed gold', () => {
     const baseTime = Date.now();
     // 2 hours passed
     vi.setSystemTime(baseTime + 2 * 3600000);
-    // rate = 0.5/hour * level 2 * 1.5 crystalMultiplier = 1.5 crystals/hour. For 2 hours = 3 crystals
+    // rate = 0.5/hour * level 2 * 1.5 goldMultiplier = 1.5 gold/hour. For 2 hours = 3 gold
     expect(calcUnclaimedGold(baseTime, 2, 1.5)).toBe(3);
   });
 

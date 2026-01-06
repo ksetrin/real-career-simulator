@@ -338,7 +338,7 @@ const DashboardLeft = () => {
         </div>
         <div style={{ fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 6, lineHeight: 1.4 }}>{event.effect}</div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.12em', color: 'var(--ink-04)', textTransform: 'uppercase' as const, display: 'flex', alignItems: 'center', gap: 6 }}>
-          ENDS <span style={{ color: 'var(--hazard)', fontWeight: 600 }}>{daysLeft} d</span> · x{event.crystalMultiplier.toFixed(1)} ₿
+          ENDS <span style={{ color: 'var(--hazard)', fontWeight: 600 }}>{daysLeft} d</span> · x{event.cryptoMultiplier.toFixed(1)} ₿
         </div>
       </div>
 

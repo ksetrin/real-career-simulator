@@ -67,7 +67,7 @@ export const useSolveProblem = () => {
   const handleClaim = useCallback(() => {
     if (!evaluation) return;
     const baseReward = evaluation.score >= 90 ? REWARD_PERFECT : evaluation.score >= 75 ? REWARD_PASS : 0;
-    const eventMultiplier = getCurrentEvent().crystalMultiplier;
+    const eventMultiplier = getCurrentEvent().cryptoMultiplier;
     const finalReward = baseReward > 0 ? Math.round(baseReward * eventMultiplier) : 0;
     if (finalReward > 0) addGold(finalReward);
     nextProblem();

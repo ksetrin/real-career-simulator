@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { PanelLayout } from '../shared/ui/vault';
 import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
-import { CATEGORY_LABELS } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 import { computeReadiness, getTopWeaknesses } from '../entities/archive/lib/weaknessCalc';

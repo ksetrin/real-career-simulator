@@ -92,7 +92,7 @@ export interface PlayerSlice {
   toggleCategory: (category: string) => void;
   setSelectedCategories: (categories: string[]) => void;
   rollNextQuestion: () => void;
-  completeDailyChallenge: (crystalReward: number) => void;
+  completeDailyChallenge: (goldReward: number) => void;
   checkDailyChallengeReset: () => void;
   performPrestige: () => void;
   setFaction: (f: FactionId) => void;
@@ -121,6 +121,7 @@ export interface EconomySlice {
   upgradeJuniors: () => void;
   consumeFocus: () => void;
   resetFocus: (count: number) => void;
+  buyFocus: (amount: number, cost: number) => void;
   equipOffer: (offerId: string) => void;
   addOffer: (offer: Offer) => void;
   removeOffer: (offerId: string) => void;
@@ -235,6 +236,7 @@ export interface GameStoreActions {
   upgradeJuniors: EconomySlice['upgradeJuniors'];
   consumeFocus: EconomySlice['consumeFocus'];
   resetFocus: EconomySlice['resetFocus'];
+  buyFocus: EconomySlice['buyFocus'];
   equipOffer: EconomySlice['equipOffer'];
   addOffer: EconomySlice['addOffer'];
   removeOffer: EconomySlice['removeOffer'];

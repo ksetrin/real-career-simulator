@@ -121,7 +121,7 @@ export const BoltIcon = mk(
   '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" stroke="none"/>',
 );
 
-export const CrystalIcon = mk(
+export const CryptoIcon = mk(
   '<polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="8.5" x2="22" y2="8.5"/>',
 );
 
@@ -198,7 +198,7 @@ export const Icon = {
   Check:       CheckIcon,
   Alert:       AlertIcon,
   Bolt:        BoltIcon,
-  Crystal:     CrystalIcon,
+  Crypto:      CryptoIcon,
   Shield:      ShieldIcon,
   Star:        StarIcon,
   Book:        BookIcon,

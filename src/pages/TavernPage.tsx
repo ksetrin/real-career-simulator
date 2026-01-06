@@ -41,7 +41,7 @@ const ShopRow = ({
 );
 
 export const TavernPage = () => {
-  const { gold, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem } = useTavernTransaction();
+  const { gold, crypto, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem } = useTavernTransaction();
   const raidTickets   = useGameStore(s => s.raidTickets);
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
   const raidTicketCost = 5;
@@ -65,10 +65,18 @@ export const TavernPage = () => {
             Oracle's Shop
           </div>
         </div>
-        <div style={{ textAlign: 'right' as const }}>
-          <div className="t-eyebrow" style={{ marginBottom: 4 }}>Gold ◈</div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', fontVariantNumeric: 'tabular-nums' }}>
-            {gold.toLocaleString()}
+        <div style={{ textAlign: 'right' as const, display: 'flex', gap: 16 }}>
+          <div>
+            <div className="t-eyebrow" style={{ marginBottom: 4 }}>Crypto ₿</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', fontVariantNumeric: 'tabular-nums' }}>
+              {crypto.toLocaleString()}
+            </div>
+          </div>
+          <div>
+            <div className="t-eyebrow" style={{ marginBottom: 4 }}>Gold ◈</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', fontVariantNumeric: 'tabular-nums' }}>
+              {gold.toLocaleString()}
+            </div>
           </div>
         </div>
         <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('dashboard')}>
@@ -97,14 +105,16 @@ export const TavernPage = () => {
               label="Focus Reset"
               desc="+10 EP сразу · убирает 10 старых записей фокуса"
               cost={focusResetCost}
-              canAfford={gold >= focusResetCost}
+              currency="₿"
+              canAfford={crypto >= focusResetCost}
               onClick={() => purchaseItem('focus_reset')}
             />
             <ShopRow
               label="Debt Forgiveness"
               desc="Списать 10 записей техдолга · быстрая очистка"
               cost={forgivenessCost}
-              canAfford={gold >= forgivenessCost}
+              currency="₿"
+              canAfford={crypto >= forgivenessCost}
               onClick={() => purchaseItem('forgiveness')}
             />
             <ShopRow

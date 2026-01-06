@@ -121,7 +121,7 @@ interface LegacyState {
   focusHistory: number[];
   streak: number;
   lastPlayedDate: string;
-  crystals: number;
+  crypto: number;
   raidTickets: number;
   clearedQuestions: string[];
   juniorLevel: number;
@@ -143,7 +143,7 @@ export function getInitialStateFromOldKeys(): LegacyState {
   const level = safeParseInt('iid_level', 1, 1);
   const currentIdx = safeParseInt('iid_idx', 0, 0);
   const streak = safeParseInt('iid_streak', 1, 1);
-  const crystals = safeParseInt('iid_crystals', 0, 0);
+  const crypto = safeParseInt('iid_crystals', 0, 0);
   const raidTickets = safeParseInt('iid_raid_tickets', 0, 0);
   const juniorLevel = safeParseInt('iid_junior_level', 1, 1);
   const lastClaimTimestamp = safeParseInt('iid_last_claim_timestamp', Date.now(), 0);
@@ -169,7 +169,7 @@ export function getInitialStateFromOldKeys(): LegacyState {
     focusHistory,
     streak,
     lastPlayedDate,
-    crystals,
+    crypto,
     raidTickets,
     clearedQuestions,
     juniorLevel,

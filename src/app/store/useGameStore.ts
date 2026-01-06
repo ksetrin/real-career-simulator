@@ -98,6 +98,7 @@ export const useGameStoreImpl = create<GameState>()(
           upgradeJuniors: economy.upgradeJuniors,
           consumeFocus: economy.consumeFocus,
           resetFocus: economy.resetFocus,
+          buyFocus: economy.buyFocus,
           equipOffer: economy.equipOffer,
           addOffer: economy.addOffer,
           removeOffer: economy.removeOffer,
@@ -155,10 +156,10 @@ export const useGameStoreImpl = create<GameState>()(
         // Keep core primitive numbers typed and bound strictly (runtime schema verification/migration fallback)
         if (typeof merged.level !== 'number' || isNaN(merged.level) || merged.level < 1) merged.level = 1;
         if (typeof merged.exp !== 'number' || isNaN(merged.exp) || merged.exp < 0) merged.exp = 0;
-        // Migrate legacy crystals → gold
+        // Migrate legacy crypto → gold
         const legacy = merged as unknown as Record<string, unknown>;
-        if (typeof legacy['crystals'] === 'number' && typeof merged.gold !== 'number') {
-          merged.gold = legacy['crystals'] as number;
+        if (typeof legacy['crypto'] === 'number' && typeof merged.gold !== 'number') {
+          merged.gold = legacy['crypto'] as number;
         }
         if (typeof merged.gold !== 'number' || isNaN(merged.gold) || merged.gold < 0) merged.gold = 0;
         if (typeof merged.crypto !== 'number' || isNaN(merged.crypto) || merged.crypto < 0) merged.crypto = 0;

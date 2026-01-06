@@ -21,7 +21,7 @@ export const selectUnclaimedGold = (state: {
 }): number => {
   const skillEffects = selectSkillEffects(state.unlockedSkills);
   const offerMult = state.activeOffer?.multipliers.gold || 1.0;
-  return calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
+  return calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.cryptoBoost);
 };
 
 export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlice> = (set) => ({
@@ -65,7 +65,7 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
     set((state: BaseGameState) => {
       const skillEffects = selectSkillEffects(state.unlockedSkills);
       const offerMult = state.activeOffer?.multipliers.gold || 1.0;
-      const unclaimed = calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
+      const unclaimed = calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.cryptoBoost);
       return {
         gold: state.gold + unclaimed,
         lastClaimTimestamp: Date.now(),
@@ -80,7 +80,7 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
       if (state.gold < cost) return {};
       const skillEffects = selectSkillEffects(state.unlockedSkills);
       const offerMult = state.activeOffer?.multipliers.gold || 1.0;
-      const unclaimed = calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.crystalBoost);
+      const unclaimed = calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.cryptoBoost);
       return {
         gold: state.gold - cost + unclaimed,
         lastClaimTimestamp: Date.now(),
@@ -97,6 +97,15 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
     set((state: BaseGameState) => ({
       focusHistory: [...state.focusHistory].sort((a, b) => a - b).slice(count),
     })),
+
+  buyFocus: (amount, cost) =>
+    set((state: BaseGameState) => {
+      if (state.crypto < cost) return {};
+      return {
+        crypto: state.crypto - cost,
+        focusHistory: [...state.focusHistory].sort((a, b) => a - b).slice(amount),
+      };
+    }),
 
   equipOffer: (offerId) =>
     set((state: BaseGameState) => {

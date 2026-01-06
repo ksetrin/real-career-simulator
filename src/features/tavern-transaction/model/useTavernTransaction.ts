@@ -9,6 +9,8 @@ export const useTavernTransaction = () => {
   const inventory = useGameStore(s => s.inventory);
 
   const deductGold = useGameStore(s => s.actions.deductGold);
+  const deductCrypto = useGameStore(s => s.actions.deductCrypto);
+  const crypto = useGameStore(s => s.crypto);
   const resetFocus = useGameStore(s => s.actions.resetFocus);
   const forgiveTechDebt = useGameStore(s => s.actions.forgiveTechDebt);
   const setRaidTickets = useGameStore(s => s.actions.setRaidTickets);
@@ -23,14 +25,14 @@ export const useTavernTransaction = () => {
   const purchaseItem = (itemId: string) => {
     switch (itemId) {
       case 'focus_reset':
-        if (gold >= focusResetCost) {
-          deductGold(focusResetCost);
+        if (crypto >= focusResetCost) {
+          deductCrypto(focusResetCost);
           resetFocus(10);
         }
         break;
       case 'forgiveness':
-        if (gold >= forgivenessCost) {
-          deductGold(forgivenessCost);
+        if (crypto >= forgivenessCost) {
+          deductCrypto(forgivenessCost);
           forgiveTechDebt();
         }
         break;
@@ -54,5 +56,5 @@ export const useTavernTransaction = () => {
     }
   };
 
-  return { gold, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem };
+  return { gold, crypto, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem };
 };

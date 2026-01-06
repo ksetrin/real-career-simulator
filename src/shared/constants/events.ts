@@ -4,7 +4,7 @@ export interface GameEvent {
   description: string;
   icon: string;
   effect: string;
-  crystalMultiplier: number;
+  cryptoMultiplier: number;
   color: string;
   borderColor: string;
   textColor: string;
@@ -16,8 +16,8 @@ export const GAME_EVENTS: GameEvent[] = [
     name: 'Sprint Review',
     description: 'The team presents results. Every correct answer brings extra reward.',
     icon: '🚀',
-    effect: 'x1.5 Arena crystal rewards',
-    crystalMultiplier: 1.5,
+    effect: 'x1.5 Arena crypto rewards',
+    cryptoMultiplier: 1.5,
     color: 'bg-blue-50',
     borderColor: 'border-blue-200',
     textColor: 'text-blue-700',
@@ -27,8 +27,8 @@ export const GAME_EVENTS: GameEvent[] = [
     name: 'Weekend Hackathon',
     description: 'Non-stop coding marathon. Double rewards for the brave.',
     icon: '⚡',
-    effect: 'x2 Arena crystal rewards',
-    crystalMultiplier: 2.0,
+    effect: 'x2 Arena crypto rewards',
+    cryptoMultiplier: 2.0,
     color: 'bg-amber-50',
     borderColor: 'border-amber-200',
     textColor: 'text-amber-700',
@@ -39,7 +39,7 @@ export const GAME_EVENTS: GameEvent[] = [
     description: 'No new features — only knowledge consolidation.',
     icon: '❄️',
     effect: 'Standard rewards (consolidation week)',
-    crystalMultiplier: 1.0,
+    cryptoMultiplier: 1.0,
     color: 'bg-sky-50',
     borderColor: 'border-sky-200',
     textColor: 'text-sky-700',
@@ -49,8 +49,8 @@ export const GAME_EVENTS: GameEvent[] = [
     name: 'Talent Hunt',
     description: 'Recruiters are watching. Stand out from the crowd.',
     icon: '🔍',
-    effect: 'x1.75 Arena crystal rewards',
-    crystalMultiplier: 1.75,
+    effect: 'x1.75 Arena crypto rewards',
+    cryptoMultiplier: 1.75,
     color: 'bg-violet-50',
     borderColor: 'border-violet-200',
     textColor: 'text-violet-700',

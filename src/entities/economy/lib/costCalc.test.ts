@@ -21,12 +21,12 @@ describe('costCalc math utilities', () => {
 
   describe('calcTechDebtForgivenessCost', () => {
     it('should return base cost at level 0', () => {
-      expect(calcTechDebtForgivenessCost(0)).toBe(50);
+      expect(calcTechDebtForgivenessCost(0)).toBe(500);
     });
 
     it('should scale cost exponentially with inflation', () => {
-      // 50 * (1.15 ^ 3) = 76.04 => rounded to 76
-      expect(calcTechDebtForgivenessCost(3)).toBe(76);
+      // 500 * (1.15 ^ 3) = 760.43 => rounded to 760
+      expect(calcTechDebtForgivenessCost(3)).toBe(760);
     });
   });
 

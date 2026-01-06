@@ -17,7 +17,7 @@ export const LogEntryCard = ({ log, rotting, onSelect, onBurn }: LogEntryCardPro
         className="flex items-center gap-4 min-w-0 cursor-pointer flex-1 mr-4"
       >
         <span className="text-xl md:text-2xl shrink-0 text-slate-700">
-          {log.refactored ? '⚙️' : log.type === 'legendary' ? '💎' : '☠️'}
+          {log.refactored ? '⚙️' : log.type === 'legendary' ? '₿' : '☠️'}
         </span>
         <div className="min-w-0">
           <div className="flex gap-2 items-center">

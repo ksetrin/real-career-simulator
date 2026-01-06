@@ -204,7 +204,7 @@ const actionCards = [
     dim: 'var(--amber-dim)',
     icon: 'M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z',
     name: 'Amnesty',
-    effect: '−10 logs · 50 ◈ cost',
+    effect: '−10 logs · 500 ₿ cost',
     desc: 'Forgive 10 oldest debt entries. No reward but instantly reduces debt count.',
     action: 'Forgive 10 entries',
   },
@@ -263,7 +263,7 @@ const ArchiveLeft = ({
       <div className="instruction">
         <div className="lbl">▸ Archive & Tech Debt</div>
         <div className="body">
-          Ответы с оценкой &lt; 90 становятся <em>Tech Debt</em> через 24h. Набери ≥ {TECH_DEBT_THRESHOLD} — Arena заморозит награды. <em>Refactor</em> (переписать ответ, ≥ 90 = +10 ◈) или <em>Amnesty</em> (списать 10 записей за 50 ◈).
+          Ответы с оценкой &lt; 90 становятся <em>Tech Debt</em> через 24h. Набери ≥ {TECH_DEBT_THRESHOLD} — Arena заморозит награды. <em>Refactor</em> (переписать ответ, ≥ 90 = +10 ◈) или <em>Amnesty</em> (списать 10 записей за 500 ₿).
         </div>
       </div>
       {/* Action cards */}

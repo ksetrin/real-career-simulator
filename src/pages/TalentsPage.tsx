@@ -13,7 +13,7 @@ const BRANCH_META = {
   hard:   { label: 'Hard Engineering',color: 'var(--amber)', bed: 'var(--amber-bed)',  dim: 'var(--amber-dim)'  },
 } as const;
 
-type Branch = keyof typeof BRANCH_META;
+
 type Availability = 'unlocked' | 'available' | 'locked-deps' | 'locked-prereq' | 'locked-funds';
 
 // ─────────────────────────────────────────────
@@ -24,7 +24,7 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
 
   const rows = [
     { label: 'EXP Boost',       val: effects.expBoost > 0 ? `+${(effects.expBoost * 100).toFixed(0)}%` : '—',        active: effects.expBoost > 0 },
-    { label: 'Crystal Boost',   val: effects.crystalBoost > 0 ? `+${(effects.crystalBoost * 100).toFixed(0)}%` : '—', active: effects.crystalBoost > 0 },
+    { label: 'Crypto Boost',   val: effects.cryptoBoost > 0 ? `+${(effects.cryptoBoost * 100).toFixed(0)}%` : '—', active: effects.cryptoBoost > 0 },
     { label: 'Offer Rarity',    val: effects.rarityBoost > 0 ? `+${(effects.rarityBoost * 100).toFixed(0)}%` : '—',  active: effects.rarityBoost > 0 },
     { label: 'Debt Reduction',  val: effects.techDebtReduction > 0 ? `−${effects.techDebtReduction}` : '—',          active: effects.techDebtReduction > 0 },
     { label: 'Oracle Leniency', val: effects.leniencyBoost > 0 ? `+${effects.leniencyBoost}` : '—',                  active: effects.leniencyBoost > 0 },
@@ -131,71 +131,7 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
 // ─────────────────────────────────────────────
 // Skill node card
 // ─────────────────────────────────────────────
-const SkillCard = ({
-  skill, availability, onSelect, isSelected,
-}: {
-  skill:        SkillNode;
-  availability: Availability;
-  onSelect:     () => void;
-  isSelected:   boolean;
-}) => {
-  const meta = BRANCH_META[skill.branch];
-  const isUnlocked   = availability === 'unlocked';
-  const isAvailable  = availability === 'available';
 
-  const cardClass = [
-    'card-ability',
-    isUnlocked ? 'on' : '',
-    availability === 'locked-deps' || availability === 'locked-prereq' ? 'locked' : '',
-  ].filter(Boolean).join(' ');
-
-  // Branch color overrides when active (vault.css defaults to amber for .on)
-  const activeStyle = isUnlocked && meta.color !== 'var(--amber)' ? {
-    borderColor: meta.dim,
-    boxShadow: `inset 0 1px 0 oklch(0.40 0.025 55), 0 0 0 1px ${meta.color}30, 0 0 16px ${meta.color}25, 0 2px 6px rgba(0,0,0,0.4)`,
-  } : {};
-
-  const selectedStyle = !isUnlocked && isSelected ? {
-    borderColor: meta.color + '80',
-    boxShadow: `0 0 0 1px ${meta.color}20`,
-  } : {};
-
-  return (
-    <button
-      onClick={onSelect}
-      className={cardClass}
-      style={{
-        appearance: 'none', cursor: 'pointer', textAlign: 'left' as const, width: '100%',
-        opacity: (availability === 'locked-deps' || availability === 'locked-prereq') && !isSelected ? 0.5 : 1,
-        ...activeStyle,
-        ...selectedStyle,
-      }}
-    >
-      <div className="ab-head">
-        <div className="ab-glyph" style={isUnlocked && meta.color !== 'var(--amber)' ? { background: meta.bed, borderColor: meta.dim, color: meta.color } : {}}>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 13 }}>
-            {skill.branch === 'resume' ? '◈' : skill.branch === 'soft' ? '◉' : '◆'}
-          </span>
-        </div>
-        <div>
-          <div className="ab-name" style={isUnlocked ? { color: meta.color } : {}}>{skill.name}</div>
-          <div className="ab-id">T{skill.tier} · {meta.label}</div>
-        </div>
-      </div>
-      {isUnlocked ? (
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: meta.color }}>
-          ACTIVE · {skill.effect.type.replace(/_/g, ' ')}
-        </div>
-      ) : isAvailable ? (
-        <div className="ab-cost">{skill.cost.gold} ◈ · <b>{skill.cost.exp}</b> xp</div>
-      ) : (
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>
-          {availability === 'locked-funds' ? 'Insufficient resources' : 'Prerequisites required'}
-        </div>
-      )}
-    </button>
-  );
-};
 
 // ─────────────────────────────────────────────
 // Center — spatial canvas with absolutely-positioned skill nodes and SVG edges

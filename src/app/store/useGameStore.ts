@@ -79,6 +79,7 @@ export const useGameStoreImpl = create<GameState>()(
           toggleCategory: player.toggleCategory,
           rollNextQuestion: player.rollNextQuestion,
           setSelectedCategories: player.setSelectedCategories,
+          setSelectedTiers: player.setSelectedTiers,
           completeDailyChallenge: player.completeDailyChallenge,
           checkDailyChallengeReset: player.checkDailyChallengeReset,
           performPrestige: player.performPrestige,
@@ -165,6 +166,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (typeof merged.crypto !== 'number' || isNaN(merged.crypto) || merged.crypto < 0) merged.crypto = 0;
         if (typeof merged.raidTickets !== 'number' || isNaN(merged.raidTickets) || merged.raidTickets < 0) merged.raidTickets = 0;
         if (!Array.isArray(merged.selectedCategories)) merged.selectedCategories = [];
+        if (!Array.isArray(merged.selectedTiers)) merged.selectedTiers = [];
         if (typeof merged.currentQuestionId !== 'string' && merged.currentQuestionId !== null) merged.currentQuestionId = null;
         if (!Array.isArray(merged.seenQuestionsToday)) merged.seenQuestionsToday = [];
         if (typeof merged.lastPlayedDate !== 'string') merged.lastPlayedDate = '';

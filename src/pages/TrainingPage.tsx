@@ -3,32 +3,41 @@ import type { QuizQuestion } from '../shared/types';
 import quizData from '../data/quiz';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useTrainingClaim } from '../features/training-claim/model/useTrainingClaim';
-import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
+import { MAX_FOCUS_CAPACITY, TIER_UNLOCK_EVERY_N_LEVELS } from '../shared/constants/economy';
+import { CategorySelector } from '../features/toggle-category/ui/CategorySelector';
 
 const allQuizzes = quizData as QuizQuestion[];
-
-// All known categories from the quiz data
-const ALL_CATEGORIES = [...new Set(allQuizzes.map(q => q.category || q.id.split('-')[0]))].sort();
 
 export const TrainingPage = () => {
   const setCurrentView      = useGameStore(s => s.actions.setCurrentView);
   const selectedCategories  = useGameStore(s => s.selectedCategories);
-  const setSelectedCategories = useGameStore(s => s.actions.setSelectedCategories);
+  const selectedTiers       = useGameStore(s => s.selectedTiers);
+  const level               = useGameStore(s => s.level);
   const { currentFocus, claimTraining } = useTrainingClaim();
 
   const getRandomQuiz = useCallback((): QuizQuestion | null => {
+    const allowedTier = Math.floor((level - 1) / TIER_UNLOCK_EVERY_N_LEVELS) + 1;
+    
     const pool = allQuizzes.filter(q => {
       const cat = q.category || q.id.split('-')[0];
-      return selectedCategories.length === 0 || selectedCategories.includes(cat);
+      const qTier = q.minLevel ?? 1;
+      const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(cat);
+      const matchesTier = qTier <= allowedTier && (selectedTiers.length === 0 || selectedTiers.includes(qTier));
+      return matchesCategory && matchesTier;
     });
+    
     const arr = pool.length > 0 ? pool : allQuizzes;
     return arr[Math.floor(Math.random() * arr.length)] || null;
-  }, [selectedCategories]);
+  }, [selectedCategories, selectedTiers, level]);
 
   const [currentQuiz, setCurrentQuiz] = useState<QuizQuestion | null>(() => getRandomQuiz());
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
   const [isVerified, setIsVerified] = useState(false);
   const [isCorrect,  setIsCorrect]  = useState(false);
+
+  // When filters change, try to load a new question immediately if the current one doesn't match
+  // For simplicity, we just let the user answer the current one or we could force a reload. 
+  // Let's rely on the user to press 'Skip/Next' or answer.
 
   const loadRandomQuiz = useCallback(() => {
     setCurrentQuiz(getRandomQuiz());
@@ -57,19 +66,12 @@ export const TrainingPage = () => {
     loadRandomQuiz();
   };
 
-  const toggleCat = (cat: string) => {
-    setSelectedCategories(selectedCategories.includes(cat)
-      ? selectedCategories.filter(c => c !== cat)
-      : [...selectedCategories, cat]);
-    loadRandomQuiz();
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
 
       {/* Header */}
       <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))', flexShrink: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>QUICK QUIZ</div>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 600, color: 'var(--ink-00)', letterSpacing: '-0.01em' }}>
@@ -78,26 +80,12 @@ export const TrainingPage = () => {
           </div>
           <span style={{ flex: 1 }} />
           <span className="pill-tag">{currentQuiz?.category ?? '—'}</span>
+          <span className="pill-tag">Tier {currentQuiz?.minLevel ?? '?'}</span>
           <span className={`pill-tag${currentFocus < 5 ? ' rust' : ' amber'}`}>{currentFocus}/{MAX_FOCUS_CAPACITY} ep</span>
         </div>
-        {/* Category chips */}
-        <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 5 }}>
-          {ALL_CATEGORIES.slice(0, 12).map(cat => (
-            <button
-              key={cat}
-              onClick={() => toggleCat(cat)}
-              className={`pill-tag${selectedCategories.includes(cat) ? ' amber' : ''}`}
-              style={{ cursor: 'pointer', appearance: 'none' as const, border: '1px solid', userSelect: 'none' as const }}
-            >
-              {cat}
-            </button>
-          ))}
-          {selectedCategories.length > 0 && (
-            <button className="pill-tag rust" style={{ cursor: 'pointer', appearance: 'none' as const }} onClick={() => setSelectedCategories([])}>
-              clear ×
-            </button>
-          )}
-        </div>
+        
+        {/* Category & Tier Filters */}
+        <CategorySelector />
       </div>
 
       {/* Focus empty state */}

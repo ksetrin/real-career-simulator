@@ -19,7 +19,11 @@ const getLevelTitle = (level: number) => {
   return 'ARCHITECT';
 };
 
-export const TitleBar = () => {
+interface TitleBarProps {
+  onHelpClick: () => void;
+}
+
+export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
   const level          = useGameStore(s => s.level);
   const exp            = useGameStore(s => s.exp);
   const gold           = useGameStore(s => s.gold);
@@ -84,6 +88,26 @@ export const TitleBar = () => {
           <span className="live" />
           Oracle · Groq
         </div>
+        
+        <button
+          onClick={onHelpClick}
+          title="Help & Encyclopedia"
+          style={{
+            width: 30, height: 30, borderRadius: 'var(--r-sm)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: 'var(--bg-03)', border: '1px solid var(--line)',
+            color: 'var(--ink-04)', cursor: 'pointer', transition: '100ms ease',
+            appearance: 'none',
+            fontSize: '14px',
+            fontWeight: 'bold',
+            marginRight: '-4px'
+          }}
+          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'var(--ink-01)'; (e.currentTarget as HTMLElement).style.background = 'var(--bg-04)'; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'var(--ink-04)'; (e.currentTarget as HTMLElement).style.background = 'var(--bg-03)'; }}
+        >
+          ?
+        </button>
+
         <button
           onClick={() => setCurrentView('settings')}
           title="Settings"

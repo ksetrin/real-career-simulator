@@ -13,6 +13,7 @@ import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 import { useEvaluateAnswer } from '../features/evaluate-answer/model/useEvaluateAnswer';
 import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
 import { getCurrentEvent } from '../entities/player/lib/weeklyEvent';
+import { CategorySelector } from '../features/toggle-category/ui/CategorySelector';
 import type { Skills, Offer, ArchiveEntry } from '../shared/types';
 
 // ─────────────────────────────────────────────
@@ -62,36 +63,8 @@ const ArenaLeft = () => {
         </div>
       )}
 
-      {/* Disciplines — all categories as clickable chips */}
-      <div className="rail-card">
-        <div className="rt">
-          <span>DISCIPLINES</span>
-          <span className="grow" />
-          {selectedCategories.length > 0 && (
-            <button className="btn btn-ghost btn-sm" onClick={() => setSelectedCategories([])}>clear</button>
-          )}
-        </div>
-        <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' as const }}>
-          {Object.entries(CATEGORY_LABELS).map(([cat, label]) => {
-            const isActive = selectedCategories.includes(cat);
-            return (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategories(isActive ? selectedCategories.filter(c => c !== cat) : [...selectedCategories, cat])}
-                className={`pill-tag${isActive ? ' amber' : ''}`}
-                style={{ cursor: 'pointer', appearance: 'none' as const }}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-        {selectedCategories.length === 0 && (
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 6 }}>
-            All disciplines active
-          </div>
-        )}
-      </div>
+      {/* Filter — Categories & Tiers */}
+      <CategorySelector />
 
       {/* Pressure mode — with warning-stripes when armed */}
       <div className="rail-card" style={{ borderLeft: pressureModeEnabled ? '3px solid var(--rust)' : '3px solid transparent', padding: 0, overflow: 'hidden' }}>

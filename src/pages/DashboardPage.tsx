@@ -9,6 +9,7 @@ import { getCurrentEvent, getDaysUntilNextEvent } from '../entities/player/lib/w
 import { LEARNING_PATHS } from '../features/learning-paths/data/paths';
 import type { ViewType, ArchiveEntry } from '../shared/types';
 import { isFeatureUnlocked } from '../entities/player/lib/onboarding';
+import { LevelBadge } from '../entities/player/ui/LevelBadge';
 
 // ─────────────────────────────────────────────
 // Directive logic — smart "what to do now"
@@ -243,6 +244,7 @@ const DashboardLeft = () => {
   const lastClaimTimestamp = useGameStore(s => s.lastClaimTimestamp);
   const juniorLevel       = useGameStore(s => s.juniorLevel);
   const raidTickets       = useGameStore(s => s.raidTickets);
+  const level             = useGameStore(s => s.level);
   const setView           = useGameStore(s => s.actions.setCurrentView);
   const event             = getCurrentEvent();
   const daysLeft          = getDaysUntilNextEvent();
@@ -253,6 +255,11 @@ const DashboardLeft = () => {
 
   return (
     <div className="scroll">
+
+      {/* Operator Level Badge */}
+      <div style={{ marginBottom: 16 }}>
+        <LevelBadge level={level} />
+      </div>
 
       {/* Directive */}
       <div className="rail-card" style={{ borderLeft: '3px solid var(--amber)' }}>

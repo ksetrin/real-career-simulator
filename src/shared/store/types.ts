@@ -68,6 +68,7 @@ export interface PlayerSlice {
   clearedQuestions: string[];
   inventory: string[];
   selectedCategories: string[];
+  selectedTiers: number[];
   currentQuestionId: string | null;
   seenQuestionsToday: string[];
   dailyChallengeDate: string;
@@ -91,6 +92,7 @@ export interface PlayerSlice {
   skipCurrentQuestion: () => void;
   toggleCategory: (category: string) => void;
   setSelectedCategories: (categories: string[]) => void;
+  setSelectedTiers: (tiers: number[]) => void;
   rollNextQuestion: () => void;
   completeDailyChallenge: (goldReward: number) => void;
   checkDailyChallengeReset: () => void;
@@ -241,6 +243,7 @@ export interface GameStoreActions {
   addOffer: EconomySlice['addOffer'];
   removeOffer: EconomySlice['removeOffer'];
   setSelectedCategories: PlayerSlice['setSelectedCategories'];
+  setSelectedTiers: PlayerSlice['setSelectedTiers'];
   // settings
   setActiveProviders: SettingsSlice['setActiveProviders'];
   setProviderKey: SettingsSlice['setProviderKey'];

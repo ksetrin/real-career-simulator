@@ -1,6 +1,4 @@
 import { useState, useEffect } from 'react';
-import { ProviderBadge } from '../entities/settings/ui/ProviderBadge';
-
 interface OracleStatusEvent {
   status: 'loading' | 'fallback' | 'idle';
   provider?: string;
@@ -21,14 +19,29 @@ export function NetworkMonitor() {
     return () => window.removeEventListener('oracle-status', handleStatus);
   }, []);
 
-  return (
-    <div className="bg-white/95 border border-slate-200 shadow-sm px-4 py-2 rounded-full text-[10px] font-black tracking-widest uppercase inline-flex items-center">
-      <ProviderBadge
-        status={statusEvent.status}
-        provider={statusEvent.provider}
-        failedProvider={statusEvent.failedProvider}
-        nextProvider={statusEvent.nextProvider}
-      />
-    </div>
-  );
+  if (statusEvent.status === 'idle') {
+    return (
+      <span className="live" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <span className="dot teal live" /> ORACLE · IDLE
+      </span>
+    );
+  }
+
+  if (statusEvent.status === 'loading') {
+    return (
+      <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--amber)' }}>
+        <span className="dot amber live" /> ORACLE · {statusEvent.provider?.toUpperCase()}
+      </span>
+    );
+  }
+
+  if (statusEvent.status === 'fallback') {
+    return (
+      <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--hazard)' }}>
+        <span className="dot rust live" /> FALLBACK · {statusEvent.nextProvider?.toUpperCase()}
+      </span>
+    );
+  }
+
+  return null;
 }

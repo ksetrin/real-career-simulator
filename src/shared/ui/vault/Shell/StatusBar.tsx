@@ -5,6 +5,7 @@ import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../../../constants/econ
 import { getCurrentEvent } from '../../../../entities/player/lib/weeklyEvent';
 import { FACTION_INITIAL, FACTION_COLOR } from '../../../constants/factions';
 import type { FactionId } from '../../../types';
+import { NetworkMonitor } from '../../../../widgets/NetworkMonitor';
 
 export const StatusBar = () => {
   const currentFocus = useGameStore(selectCurrentFocus);
@@ -51,8 +52,8 @@ export const StatusBar = () => {
         </>
       )}
 
-      <span className="kbd">
-        <span>⌘</span><span>K</span> command
+      <span className="kbd" style={{ padding: 0, background: 'transparent', border: 'none' }}>
+        <NetworkMonitor />
       </span>
     </div>
   );

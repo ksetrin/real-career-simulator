@@ -21,15 +21,17 @@ const allQuestions = questionsData as Question[];
 
 import { FACTION_CATS } from '../../../shared/constants/factions';
 
-export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[]; faction?: string | null }): Question[] => {
+export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[]; selectedTiers?: number[]; faction?: string | null }): Question[] => {
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
   const allowedTier = Math.floor((lvl - 1) / TIER_UNLOCK_EVERY_N_LEVELS) + 1;
   const selectedCats = state.selectedCategories || [];
+  const selectedTiers = state.selectedTiers || [];
   const factionCats = state.faction ? (FACTION_CATS[state.faction as keyof typeof FACTION_CATS] ?? []) : [];
   const activeCats = selectedCats.length > 0 ? selectedCats : factionCats;
 
   const available = allQuestions.filter(q => {
-    const matchesTier = (q.tier ?? q.minLevel ?? 1) <= allowedTier;
+    const qTier = q.tier ?? q.minLevel ?? 1;
+    const matchesTier = qTier <= allowedTier && (selectedTiers.length === 0 || selectedTiers.includes(qTier));
     const qCategory = q.category || String(q.id).split('-')[0];
     const matchesCategory = activeCats.length === 0 || activeCats.includes(qCategory);
     return matchesTier && matchesCategory;
@@ -38,7 +40,7 @@ export const selectAvailableQuestions = (state: { level: number; selectedCategor
   return available.length > 0 ? available : allQuestions;
 };
 
-export const selectCurrentQuestion = (state: { currentQuestionId: string | null; level: number; selectedCategories?: string[]; faction?: string | null }): Question => {
+export const selectCurrentQuestion = (state: { currentQuestionId: string | null; level: number; selectedCategories?: string[]; selectedTiers?: number[]; faction?: string | null }): Question => {
   if (state.currentQuestionId) {
     const found = allQuestions.find(q => String(q.id) === String(state.currentQuestionId));
     if (found) return found;
@@ -54,6 +56,7 @@ export const selectExpInfo = (state: {
   currentQuestionId: string | null;
   level: number;
   selectedCategories?: string[];
+  selectedTiers?: number[];
   unlockedSkills?: string[];
 }) => {
   if (!state.evaluation) return null;
@@ -90,6 +93,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   clearedQuestions: [],
   inventory: [],
   selectedCategories: [],
+  selectedTiers: [],
   currentQuestionId: null,
   seenQuestionsToday: [],
   prestige: 0,
@@ -203,6 +207,11 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
     get().rollNextQuestion();
   },
 
+  setSelectedTiers: (tiers) => {
+    set({ selectedTiers: tiers, currentQuestionId: null });
+    get().rollNextQuestion();
+  },
+
   toggleCategory: (category: string) => {
     set((state: BaseGameState) => {
       const selected = state.selectedCategories.includes(category)
@@ -226,6 +235,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       const available = selectAvailableQuestions({
         level: state.level,
         selectedCategories: state.selectedCategories,
+        selectedTiers: state.selectedTiers,
         faction: state.faction,
       });
 

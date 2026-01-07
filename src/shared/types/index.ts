@@ -80,6 +80,7 @@ export interface QuizQuestion {
   question: string;
   options: QuizOption[];
   multiSelect: boolean;
+  minLevel?: number;
 }
 
 export type RaidState = 'inactive' | 'active' | 'evaluating' | 'result';

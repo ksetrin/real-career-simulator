@@ -26,47 +26,91 @@ export const HelpDrawer = ({ isOpen, onClose, pageTitle, sections }: HelpDrawerP
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div style={{
+      position: 'fixed', inset: 0, zIndex: 9999,
+      display: 'flex', justifyContent: 'flex-end',
+    }}>
       {/* Overlay */}
       <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200"
         onClick={onClose}
+        style={{
+          position: 'absolute', inset: 0,
+          background: 'oklch(0.12 0.02 55 / 0.8)',
+          backdropFilter: 'blur(4px)',
+          cursor: 'pointer',
+        }}
       />
 
       {/* Drawer panel */}
-      <div className="relative w-full max-w-sm bg-white border-l border-slate-200 shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
-
+      <div style={{
+        position: 'relative',
+        width: '100%', maxWidth: 440,
+        height: '100%',
+        background: 'var(--bg-deepwell)',
+        borderLeft: '1px solid var(--line-strong)',
+        boxShadow: '-8px 0 32px rgba(0, 0, 0, 0.6)',
+        display: 'flex', flexDirection: 'column',
+        animation: 'slideInRight 200ms ease-out forwards',
+      }}>
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100">
+        <div style={{
+          padding: '24px',
+          borderBottom: '1px solid var(--line-soft)',
+          display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
+          background: 'linear-gradient(180deg, var(--bg-01), var(--bg-deepwell))'
+        }}>
           <div>
-            <span className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-400 block mb-0.5">
-              Справка
+            <span style={{
+              fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700,
+              textTransform: 'uppercase', letterSpacing: '0.2em',
+              color: 'var(--ink-04)', display: 'block', marginBottom: 4
+            }}>
+              SYSTEM · HELP
             </span>
-            <h2 className="text-base font-black text-slate-900 tracking-tight">{pageTitle}</h2>
+            <h2 style={{
+              fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800,
+              color: 'var(--ink-00)', letterSpacing: '0.02em', margin: 0, lineHeight: 1.1
+            }}>
+              {pageTitle}
+            </h2>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-all text-sm font-bold"
+            className="btn btn-ghost btn-sm"
+            style={{ width: 32, height: 32, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             ✕
           </button>
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+        <div className="scroll" style={{ flex: 1, padding: '24px' }}>
           {sections.map((section, idx) => (
-            <div key={idx} className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-base">{section.icon}</span>
-                <h3 className="text-xs font-black text-slate-800 uppercase tracking-wider">{section.title}</h3>
+            <div key={idx} style={{ marginBottom: 32 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+                <span style={{ fontSize: 16 }}>{section.icon}</span>
+                <h3 style={{
+                  fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700,
+                  color: 'var(--amber)', textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0
+                }}>
+                  {section.title}
+                </h3>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed font-sans">{section.content}</p>
+              <p style={{
+                fontFamily: 'var(--font-sans)', fontSize: 14, color: 'var(--ink-02)',
+                lineHeight: 1.6, margin: '0 0 16px 0'
+              }}>
+                {section.content}
+              </p>
 
               {section.tips && section.tips.length > 0 && (
-                <ul className="space-y-1.5 mt-2">
+                <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {section.tips.map((tip, tIdx) => (
-                    <li key={tIdx} className="flex items-start gap-2 text-[11px] text-slate-500 font-sans">
-                      <span className="text-indigo-400 font-black mt-px shrink-0">→</span>
+                    <li key={tIdx} style={{
+                      display: 'flex', alignItems: 'flex-start', gap: 8,
+                      fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-03)'
+                    }}>
+                      <span style={{ color: 'var(--teal)', fontWeight: 800, marginTop: 1 }}>→</span>
                       <span>{tip}</span>
                     </li>
                   ))}
@@ -77,11 +121,25 @@ export const HelpDrawer = ({ isOpen, onClose, pageTitle, sections }: HelpDrawerP
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/60">
-          <p className="text-[9px] text-slate-400 font-mono uppercase tracking-widest text-center">
-            Нажми Esc или область вне панели, чтобы закрыть
+        <div style={{
+          padding: '16px 24px', borderTop: '1px solid var(--line-soft)',
+          background: 'var(--bg-02)', textAlign: 'center'
+        }}>
+          <p style={{
+            fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)',
+            textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0
+          }}>
+            Нажми Esc или кликни вне панели, чтобы закрыть
           </p>
         </div>
+        
+        {/* Slide In Animation Styles */}
+        <style dangerouslySetInnerHTML={{__html: `
+          @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+          }
+        `}} />
       </div>
     </div>
   );

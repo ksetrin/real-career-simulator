@@ -406,6 +406,12 @@ const Constellation = () => {
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.35, backgroundImage: 'linear-gradient(0deg, transparent 0 39px, oklch(0.20 0.015 55) 39px 40px), linear-gradient(90deg, transparent 0 39px, oklch(0.20 0.015 55) 39px 40px)' }} />
 
       {/* SVG — preserveAspectRatio="none" ensures spokes align with node positions */}
+      <style>{`
+        @keyframes starTwinkle1 { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+        @keyframes starTwinkle2 { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.1; } }
+        @keyframes spaceDrift { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.02); } }
+        @keyframes slowSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      `}</style>
       <svg
         viewBox="0 0 1000 720"
         preserveAspectRatio="none"
@@ -422,118 +428,121 @@ const Constellation = () => {
           </pattern>
         </defs>
 
-        <circle cx="500" cy="360" r="340" fill="url(#dash-halo)"/>
+        {/* Floating background mesh/rings */}
+        <g style={{ animation: 'spaceDrift 30s ease-in-out infinite', transformOrigin: 'center' }}>
+          <circle cx="500" cy="360" r="340" fill="url(#dash-halo)"/>
 
-        {/* Concentric rings */}
-        <g stroke="oklch(0.28 0.020 55)" strokeWidth="0.6" fill="none" strokeDasharray="2 6">
-          <circle cx="500" cy="360" r="140"/>
-          <circle cx="500" cy="360" r="240"/>
-          <circle cx="500" cy="360" r="320"/>
-        </g>
+          {/* Concentric rings */}
+          <g stroke="oklch(0.28 0.020 55)" strokeWidth="0.6" fill="none" strokeDasharray="2 6">
+            <circle cx="500" cy="360" r="140"/>
+            <circle cx="500" cy="360" r="240"/>
+            <circle cx="500" cy="360" r="320"/>
+          </g>
 
-        {/* Meridians */}
-        <g stroke="oklch(0.30 0.020 55)" strokeWidth="0.5" opacity="0.55">
-          <line x1="500" y1="40"  x2="500" y2="680"/>
-          <line x1="160" y1="360" x2="840" y2="360"/>
-        </g>
+          {/* Meridians */}
+          <g stroke="oklch(0.30 0.020 55)" strokeWidth="0.5" opacity="0.55">
+            <line x1="500" y1="40"  x2="500" y2="680"/>
+            <line x1="160" y1="360" x2="840" y2="360"/>
+          </g>
 
-        {/* Primary spokes — core (500,360) to each node (matching % positions × 1000,720) */}
-        <g fill="none" opacity="0.6">
-          {/* Arena  50%×1000=500, 21%×720=151 */}
-          {isFeatureUnlocked('arena', onboardingStep) && <line x1="500" y1="360" x2="500" y2="151" stroke="oklch(0.75 0.14 76)" strokeWidth="1.5" strokeDasharray="3 5" className={hoveredView === 'arena' ? 'flow' : 'flow-slow'}/>}
-          {/* Studio 68%×1000=680, 28%×720=202 */}
-          {isFeatureUnlocked('studio', onboardingStep) && <line x1="500" y1="360" x2="680" y2="202" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'studio' ? 'flow' : 'flow-slow'}/>}
-          {/* Career 80%×1000=800, 48%×720=346 */}
-          {isFeatureUnlocked('career', onboardingStep) && <line x1="500" y1="360" x2="800" y2="346" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'career' ? 'flow' : 'flow-slow'}/>}
-          {/* Mainframe 78%×1000=780, 72%×720=518 */}
-          <line x1="500" y1="360" x2="780" y2="518" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mainframe' ? 'flow' : 'flow-slow'}/>
-          {/* Factions 62%×1000=620, 83%×720=598 */}
-          <line x1="500" y1="360" x2="620" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'factions' ? 'flow' : 'flow-slow'}/>
-          {/* Mentor 38%×1000=380, 83%×720=598 */}
-          {isFeatureUnlocked('mentor', onboardingStep) && <line x1="500" y1="360" x2="380" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mentor' ? 'flow' : 'flow-slow'}/>}
-          {/* Archive 22%×1000=220, 72%×720=518 */}
-          {isFeatureUnlocked('archive', onboardingStep) && <line x1="500" y1="360" x2="220" y2="518" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'archive' ? 'flow' : 'flow-slow'}/>}
-          {/* Paths 20%×1000=200, 48%×720=346 */}
-          {isFeatureUnlocked('learning-paths', onboardingStep) && <line x1="500" y1="360" x2="200" y2="346" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'learning-paths' ? 'flow' : 'flow-slow'}/>}
-          {/* Matrix 32%×1000=320, 28%×720=202 */}
-          {isFeatureUnlocked('matrix', onboardingStep) && <line x1="500" y1="360" x2="320" y2="202" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'matrix' ? 'flow' : 'flow-slow'}/>}
-        </g>
+          {/* Primary spokes — core (500,360) to each node (matching % positions × 1000,720) */}
+          <g fill="none" opacity="0.6">
+            {/* Arena  50%×1000=500, 21%×720=151 */}
+            {isFeatureUnlocked('arena', onboardingStep) && <line x1="500" y1="360" x2="500" y2="151" stroke="oklch(0.75 0.14 76)" strokeWidth="1.5" strokeDasharray="3 5" className={hoveredView === 'arena' ? 'flow' : 'flow-slow'}/>}
+            {/* Studio 68%×1000=680, 28%×720=202 */}
+            {isFeatureUnlocked('studio', onboardingStep) && <line x1="500" y1="360" x2="680" y2="202" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'studio' ? 'flow' : 'flow-slow'}/>}
+            {/* Career 80%×1000=800, 48%×720=346 */}
+            {isFeatureUnlocked('career', onboardingStep) && <line x1="500" y1="360" x2="800" y2="346" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'career' ? 'flow' : 'flow-slow'}/>}
+            {/* Mainframe 78%×1000=780, 72%×720=518 */}
+            <line x1="500" y1="360" x2="780" y2="518" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mainframe' ? 'flow' : 'flow-slow'}/>
+            {/* Factions 62%×1000=620, 83%×720=598 */}
+            <line x1="500" y1="360" x2="620" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'factions' ? 'flow' : 'flow-slow'}/>
+            {/* Mentor 38%×1000=380, 83%×720=598 */}
+            {isFeatureUnlocked('mentor', onboardingStep) && <line x1="500" y1="360" x2="380" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mentor' ? 'flow' : 'flow-slow'}/>}
+            {/* Archive 22%×1000=220, 72%×720=518 */}
+            {isFeatureUnlocked('archive', onboardingStep) && <line x1="500" y1="360" x2="220" y2="518" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'archive' ? 'flow' : 'flow-slow'}/>}
+            {/* Paths 20%×1000=200, 48%×720=346 */}
+            {isFeatureUnlocked('learning-paths', onboardingStep) && <line x1="500" y1="360" x2="200" y2="346" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'learning-paths' ? 'flow' : 'flow-slow'}/>}
+            {/* Matrix 32%×1000=320, 28%×720=202 */}
+            {isFeatureUnlocked('matrix', onboardingStep) && <line x1="500" y1="360" x2="320" y2="202" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'matrix' ? 'flow' : 'flow-slow'}/>}
+          </g>
 
-        {/* Secondary spokes (faint, to small nodes) */}
-        <g fill="none" opacity="0.3" strokeDasharray="1 6">
-          {/* Review 34%×1000=340, 10%×720=72 */}
-          {isFeatureUnlocked('review', onboardingStep) && <line x1="500" y1="360" x2="340" y2="72" stroke="oklch(0.68 0.13 320)" strokeWidth="0.8"/>}
-          {/* Training 66%×1000=660, 10%×720=72 */}
-          {isFeatureUnlocked('training', onboardingStep) && <line x1="500" y1="360" x2="660" y2="72" stroke="oklch(0.50 0.05 70)" strokeWidth="0.8"/>}
-          {/* Tavern 50%×1000=500, 94%×720=677 */}
-          {isFeatureUnlocked('tavern', onboardingStep) && <line x1="500" y1="360" x2="500" y2="677" stroke="oklch(0.75 0.14 76)" strokeWidth="0.8"/>}
-        </g>
+          {/* Secondary spokes (faint, to small nodes) */}
+          <g fill="none" opacity="0.3" strokeDasharray="1 6">
+            {/* Review 34%×1000=340, 10%×720=72 */}
+            {isFeatureUnlocked('review', onboardingStep) && <line x1="500" y1="360" x2="340" y2="72" stroke="oklch(0.68 0.13 320)" strokeWidth="0.8"/>}
+            {/* Training 66%×1000=660, 10%×720=72 */}
+            {isFeatureUnlocked('training', onboardingStep) && <line x1="500" y1="360" x2="660" y2="72" stroke="oklch(0.50 0.05 70)" strokeWidth="0.8"/>}
+            {/* Tavern 50%×1000=500, 94%×720=677 */}
+            {isFeatureUnlocked('tavern', onboardingStep) && <line x1="500" y1="360" x2="500" y2="677" stroke="oklch(0.75 0.14 76)" strokeWidth="0.8"/>}
+          </g>
 
-        {/* Outer mesh */}
-        <g stroke="oklch(0.28 0.020 55)" strokeWidth="0.6" fill="none" opacity="0.6">
-          <path d="M 320 202 Q 250 280 200 346"/>
-          <path d="M 200 346 Q 200 440 220 518"/>
-          <path d="M 220 518 Q 290 570 380 598"/>
-          <path d="M 380 598 Q 500 640 620 598"/>
-          <path d="M 620 598 Q 700 560 780 518"/>
-          <path d="M 780 518 Q 820 430 800 346"/>
-          <path d="M 800 346 Q 740 280 680 202"/>
-          <path d="M 680 202 Q 590 170 500 151"/>
-          <path d="M 500 151 Q 410 175 320 202"/>
-        </g>
+          {/* Outer mesh */}
+          <g stroke="oklch(0.28 0.020 55)" strokeWidth="0.6" fill="none" opacity="0.6">
+            <path d="M 320 202 Q 250 280 200 346"/>
+            <path d="M 200 346 Q 200 440 220 518"/>
+            <path d="M 220 518 Q 290 570 380 598"/>
+            <path d="M 380 598 Q 500 640 620 598"/>
+            <path d="M 620 598 Q 700 560 780 518"/>
+            <path d="M 780 518 Q 820 430 800 346"/>
+            <path d="M 800 346 Q 740 280 680 202"/>
+            <path d="M 680 202 Q 590 170 500 151"/>
+            <path d="M 500 151 Q 410 175 320 202"/>
+          </g>
 
-        {/* Weak zone (tech debt) */}
-        {techDebt > 5 && (
-          <>
-            <path d="M 500 360 L 120 510 A 320 320 0 0 1 160 200 Z" fill="url(#hatch-rust)" opacity={Math.min(0.65, techDebt / TECH_DEBT_THRESHOLD)}/>
-            <text x="195" y="450" fill="oklch(0.55 0.13 28)" fontFamily="JetBrains Mono" fontSize="9" letterSpacing="2" opacity="0.6">
-              DEBT {techDebt}/{TECH_DEBT_THRESHOLD}
-            </text>
-          </>
-        )}
+          {/* Weak zone (tech debt) */}
+          {techDebt > 5 && (
+            <>
+              <path d="M 500 360 L 120 510 A 320 320 0 0 1 160 200 Z" fill="url(#hatch-rust)" opacity={Math.min(0.65, techDebt / TECH_DEBT_THRESHOLD)}/>
+              <text x="195" y="450" fill="oklch(0.55 0.13 28)" fontFamily="JetBrains Mono" fontSize="9" letterSpacing="2" opacity="0.6">
+                DEBT {techDebt}/{TECH_DEBT_THRESHOLD}
+              </text>
+            </>
+          )}
 
-        {/* Distant micro-stars — layer 1 (brighter) */}
-        <g fill="oklch(0.58 0.04 72)">
-          <circle cx="80"  cy="80"  r="1"/>
-          <circle cx="160" cy="120" r="0.8"/>
-          <circle cx="120" cy="240" r="1"/>
-          <circle cx="60"  cy="380" r="0.7"/>
-          <circle cx="90"  cy="610" r="1"/>
-          <circle cx="180" cy="660" r="0.7"/>
-          <circle cx="900" cy="100" r="1"/>
-          <circle cx="930" cy="220" r="0.8"/>
-          <circle cx="950" cy="430" r="0.7"/>
-          <circle cx="890" cy="600" r="1"/>
-          <circle cx="820" cy="660" r="0.7"/>
-          <circle cx="500" cy="50"  r="1"/>
-          <circle cx="500" cy="690" r="0.8"/>
-        </g>
-        {/* Layer 2 (dimmer, denser) */}
-        <g fill="oklch(0.38 0.02 65)">
-          <circle cx="40"  cy="150" r="0.8"/>
-          <circle cx="200" cy="50"  r="0.7"/>
-          <circle cx="140" cy="500" r="1"/>
-          <circle cx="30"  cy="600" r="0.7"/>
-          <circle cx="250" cy="690" r="0.8"/>
-          <circle cx="750" cy="50"  r="1"/>
-          <circle cx="970" cy="320" r="0.7"/>
-          <circle cx="980" cy="560" r="0.8"/>
-          <circle cx="850" cy="700" r="0.7"/>
-          <circle cx="650" cy="700" r="0.8"/>
-          <circle cx="350" cy="700" r="0.7"/>
-          <circle cx="200" cy="180" r="0.6"/>
-          <circle cx="800" cy="180" r="0.6"/>
-          <circle cx="70"  cy="260" r="0.6"/>
-          <circle cx="960" cy="140" r="0.6"/>
-        </g>
-        {/* Twinkle stars (brightest, single pixels) */}
-        <g fill="oklch(0.75 0.06 80)" opacity="0.7">
-          <circle cx="108" cy="44"  r="1.2"/>
-          <circle cx="870" cy="62"  r="1.1"/>
-          <circle cx="52"  cy="460" r="1.2"/>
-          <circle cx="955" cy="510" r="1.1"/>
-          <circle cx="300" cy="30"  r="1"/>
-          <circle cx="700" cy="710" r="1"/>
+          {/* Distant micro-stars — layer 1 (brighter) */}
+          <g fill="oklch(0.58 0.04 72)" style={{ animation: 'starTwinkle1 6s ease-in-out infinite', transformOrigin: 'center' }}>
+            <circle cx="80"  cy="80"  r="1"/>
+            <circle cx="160" cy="120" r="0.8"/>
+            <circle cx="120" cy="240" r="1"/>
+            <circle cx="60"  cy="380" r="0.7"/>
+            <circle cx="90"  cy="610" r="1"/>
+            <circle cx="180" cy="660" r="0.7"/>
+            <circle cx="900" cy="100" r="1"/>
+            <circle cx="930" cy="220" r="0.8"/>
+            <circle cx="950" cy="430" r="0.7"/>
+            <circle cx="890" cy="600" r="1"/>
+            <circle cx="820" cy="660" r="0.7"/>
+            <circle cx="500" cy="50"  r="1"/>
+            <circle cx="500" cy="690" r="0.8"/>
+          </g>
+          {/* Layer 2 (dimmer, denser) */}
+          <g fill="oklch(0.38 0.02 65)" style={{ animation: 'starTwinkle2 8s ease-in-out infinite alternate-reverse', transformOrigin: 'center' }}>
+            <circle cx="40"  cy="150" r="0.8"/>
+            <circle cx="200" cy="50"  r="0.7"/>
+            <circle cx="140" cy="500" r="1"/>
+            <circle cx="30"  cy="600" r="0.7"/>
+            <circle cx="250" cy="690" r="0.8"/>
+            <circle cx="750" cy="50"  r="1"/>
+            <circle cx="970" cy="320" r="0.7"/>
+            <circle cx="980" cy="560" r="0.8"/>
+            <circle cx="850" cy="700" r="0.7"/>
+            <circle cx="650" cy="700" r="0.8"/>
+            <circle cx="350" cy="700" r="0.7"/>
+            <circle cx="200" cy="180" r="0.6"/>
+            <circle cx="800" cy="180" r="0.6"/>
+            <circle cx="70"  cy="260" r="0.6"/>
+            <circle cx="960" cy="140" r="0.6"/>
+          </g>
+          {/* Twinkle stars (brightest, single pixels) */}
+          <g fill="oklch(0.75 0.06 80)" style={{ animation: 'starTwinkle1 4s ease-in-out infinite alternate', transformOrigin: 'center' }}>
+            <circle cx="108" cy="44"  r="1.2"/>
+            <circle cx="870" cy="62"  r="1.1"/>
+            <circle cx="52"  cy="460" r="1.2"/>
+            <circle cx="955" cy="510" r="1.1"/>
+            <circle cx="300" cy="30"  r="1"/>
+            <circle cx="700" cy="710" r="1"/>
+          </g>
         </g>
 
         {/* Coordinate labels */}
@@ -558,14 +567,13 @@ const Constellation = () => {
           </div>
         ))}
 
-        {/* Brain center — Oracle Core */}
-        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 200, height: 200, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' as const, pointerEvents: 'none' }}>
-          <div style={{ position: 'absolute', inset: 30, background: 'radial-gradient(circle at 35% 30%, oklch(0.32 0.10 70), oklch(0.18 0.04 55) 70%)', border: '1.5px solid var(--amber-dim)', borderRadius: '50%', boxShadow: 'inset 0 0 40px var(--amber-glow), 0 0 30px var(--amber-glow), 0 0 0 12px oklch(0.10 0.015 55 / 0.4)' }}>
-            <div style={{ position: 'absolute', inset: -8, border: '1px dashed var(--amber-faint)', borderRadius: '50%', opacity: 0.5, animation: 'spin 60s linear infinite' }} />
-            <div style={{ position: 'absolute', inset: '30%', background: 'radial-gradient(circle, var(--amber) 0%, transparent 70%)', opacity: 0.5, animation: 'pulse-bright 2.6s ease-in-out infinite' }} />
+        {/* Brain center — Cosmic Core (no text) */}
+        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 260, height: 260, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' as const, pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, oklch(0.32 0.15 260), oklch(0.18 0.04 260) 80%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px oklch(0.40 0.18 260 / 0.5), 0 0 50px oklch(0.50 0.20 260 / 0.4), 0 0 0 16px oklch(0.12 0.02 260 / 0.3)', animation: 'slowSpin 40s linear infinite' }}>
+            <div style={{ position: 'absolute', inset: -15, border: '1px dashed oklch(0.60 0.15 260 / 0.4)', borderRadius: '50%', opacity: 0.6, animation: 'slowSpin 20s linear infinite reverse' }} />
+            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, oklch(0.85 0.15 260) 0%, transparent 80%)', opacity: 0.7, animation: 'pulse-bright 3s ease-in-out infinite' }} />
+            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'oklch(0.95 0.1 260)', boxShadow: '0 0 10px oklch(0.95 0.1 260)' }} />
           </div>
-          <div style={{ position: 'relative', zIndex: 2, fontFamily: 'var(--font-display)', fontSize: 28, color: 'var(--amber)', textShadow: '0 0 16px var(--amber-glow)', letterSpacing: '0.05em' }}>⌬</div>
-          <div style={{ position: 'relative', zIndex: 2, marginTop: 4, fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, letterSpacing: '0.24em', color: 'var(--amber)', textShadow: '0 0 6px var(--amber-glow)' }}>ORACLE · CORE</div>
         </div>
 
         {/* Primary nodes */}

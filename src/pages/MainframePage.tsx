@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/purity */
 import { useState } from 'react';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';

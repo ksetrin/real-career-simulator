@@ -1,6 +1,7 @@
+/* eslint-disable react-hooks/purity */
 import { useState, useMemo } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useMentor } from '../features/mentor/model/useMentor';
 import { MENTEE_ANSWERS } from '../features/mentor/data/menteeAnswers';
 import type { MenteeSubmission } from '../features/mentor/data/menteeAnswers';

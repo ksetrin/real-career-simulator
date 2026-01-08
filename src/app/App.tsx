@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useGameStore, registerGameStore } from '../shared/store/useGameStore';
 import { useGameStoreImpl } from './store/useGameStore';
-import { VaultShell } from '../shared/ui/vault';
+import { VaultShell } from '../widgets/VaultShell/VaultShell';
 
 registerGameStore(useGameStoreImpl);
 

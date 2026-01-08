@@ -16,21 +16,40 @@ export const ReviewWidget = ({ onStart }: Props) => {
   if (due.length === 0) return null;
 
   return (
-    <div className="bg-white border border-indigo-200 p-6 rounded-[2rem] mb-8 shadow-sm relative overflow-hidden">
-      <div className="absolute top-0 right-0 p-4 text-5xl opacity-10 pointer-events-none select-none">🧠</div>
-      <div className="flex items-center justify-between gap-4 relative z-10">
-        <div className="flex-1">
-          <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest block mb-1">
+    <div style={{
+      background: 'var(--bg-02)', border: '1px solid var(--blue-dim)',
+      padding: '24px', borderRadius: 'var(--r-xl)', marginBottom: '32px',
+      position: 'relative', overflow: 'hidden'
+    }}>
+      <div style={{
+        position: 'absolute', top: 0, right: 0, padding: '16px',
+        fontSize: '48px', opacity: 0.1, pointerEvents: 'none', userSelect: 'none'
+      }}>🧠</div>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px',
+        position: 'relative', zIndex: 10
+      }}>
+        <div style={{ flex: 1 }}>
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
+            textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--blue)',
+            display: 'block', marginBottom: 4
+          }}>
             Spaced Repetition
           </span>
-          <h3 className="text-base font-bold text-slate-900 mb-1">
+          <h3 style={{
+            fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)',
+            marginBottom: 4
+          }}>
             {due.length} question{due.length !== 1 ? 's' : ''} due for review
           </h3>
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <p style={{
+            fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.6
+          }}>
             Reinforces long-term memory.{' '}
-            <span className="font-semibold text-indigo-600">No Focus cost.</span>
+            <span style={{ fontWeight: 600, color: 'var(--blue)' }}>No Focus cost.</span>
             {longTermCount > 0 && (
-              <span className="ml-2 text-emerald-600 font-semibold">
+              <span style={{ marginLeft: 8, color: 'var(--teal)', fontWeight: 600 }}>
                 🧬 {longTermCount} in long-term memory
               </span>
             )}
@@ -38,7 +57,8 @@ export const ReviewWidget = ({ onStart }: Props) => {
         </div>
         <button
           onClick={onStart}
-          className="shrink-0 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] uppercase tracking-wider rounded-xl transition-all shadow-sm cursor-pointer"
+          className="btn btn-blue"
+          style={{ flexShrink: 0, padding: '10px 20px', fontSize: 10 }}
         >
           Start Review →
         </button>

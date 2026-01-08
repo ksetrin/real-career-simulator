@@ -1,11 +1,11 @@
-import { useGameStore } from '../../../store/useGameStore';
-import { selectCurrentFocus } from '../../../../entities/economy/model/economySlice';
-import { selectTechDebt } from '../../../../entities/archive/model/archiveSlice';
-import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../../../constants/economy';
-import { getCurrentEvent } from '../../../../entities/player/lib/weeklyEvent';
-import { FACTION_INITIAL, FACTION_COLOR } from '../../../constants/factions';
-import type { FactionId } from '../../../types';
-import { NetworkMonitor } from '../../../../widgets/NetworkMonitor';
+import { useGameStore } from '../../shared/store/useGameStore';
+import { selectCurrentFocus } from '../../entities/economy/model/economySlice';
+import { selectTechDebt } from '../../entities/archive/model/archiveSlice';
+import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../../shared/constants/economy';
+import { getCurrentEvent } from '../../entities/player/lib/weeklyEvent';
+import { FACTION_INITIAL, FACTION_COLOR } from '../../shared/constants/factions';
+import type { FactionId } from '../../shared/types';
+import { NetworkMonitor } from '../NetworkMonitor';
 
 export const StatusBar = () => {
   const currentFocus = useGameStore(selectCurrentFocus);

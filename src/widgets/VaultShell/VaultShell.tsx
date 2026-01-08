@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { useGameStore } from '../../../store/useGameStore';
+import { useGameStore } from '../../shared/store/useGameStore';
 import { SloganBand } from './SloganBand';
 import { TitleBar }   from './TitleBar';
 import { NavBar }     from './NavBar';
 import { StatusBar }  from './StatusBar';
-import { HelpDrawer } from '../../../../widgets/HelpDrawer';
-import { HELP_CONTENT } from '../../../../data/helpContent';
+import { HelpDrawer } from '../HelpDrawer';
+import { HELP_CONTENT } from '../../data/helpContent';
 
 interface VaultShellProps {
   children: ReactNode;

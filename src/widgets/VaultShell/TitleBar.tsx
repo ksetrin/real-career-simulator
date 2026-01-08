@@ -1,7 +1,7 @@
-import { useGameStore } from '../../../store/useGameStore';
-import { selectCurrentFocus } from '../../../../entities/economy/model/economySlice';
-import { selectTechDebt } from '../../../../entities/archive/model/archiveSlice';
-import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../../../constants/economy';
+import { useGameStore } from '../../shared/store/useGameStore';
+import { selectCurrentFocus } from '../../entities/economy/model/economySlice';
+import { selectTechDebt } from '../../entities/archive/model/archiveSlice';
+import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../../shared/constants/economy';
 
 const GearIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>

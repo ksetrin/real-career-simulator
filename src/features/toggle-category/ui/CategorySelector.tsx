@@ -43,11 +43,11 @@ export const CategorySelector: React.FC = () => {
   const tiers = [1, 2, 3, 4, 5];
 
   return (
-    <div className="flex flex-col gap-4">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {/* Disciplines Section */}
-      <div className="v-panel p-4" style={{ borderRadius: 'var(--r-md)' }}>
-        <h3 className="lbl mb-3" style={{ fontSize: '10px' }}>▸ FILTER · DISCIPLINES (Leave empty for all)</h3>
-        <div className="flex flex-wrap gap-2">
+      <div className="v-panel" style={{ padding: 16, borderRadius: 'var(--r-md)' }}>
+        <h3 className="lbl" style={{ fontSize: '10px', marginBottom: 12 }}>▸ FILTER · DISCIPLINES (Leave empty for all)</h3>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {categories.map((cat: string) => {
             const isActive = selectedCategories.includes(cat);
             const displayName = CATEGORY_NAMES[cat] || cat;
@@ -67,9 +67,9 @@ export const CategorySelector: React.FC = () => {
       </div>
 
       {/* Difficulty Section */}
-      <div className="v-panel p-4" style={{ borderRadius: 'var(--r-md)' }}>
-        <h3 className="lbl mb-3" style={{ fontSize: '10px' }}>▸ FILTER · DIFFICULTY (Tier unlocks every 5 levels)</h3>
-        <div className="flex flex-wrap gap-3">
+      <div className="v-panel" style={{ padding: 16, borderRadius: 'var(--r-md)' }}>
+        <h3 className="lbl" style={{ fontSize: '10px', marginBottom: 12 }}>▸ FILTER · DIFFICULTY (Tier unlocks every 5 levels)</h3>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           {tiers.map((tier) => {
             const isLocked = tier > allowedTier;
             const isActive = selectedTiers.includes(tier);

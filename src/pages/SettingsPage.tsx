@@ -4,7 +4,7 @@ import { exportSave, importSave } from '../shared/utils/saveManager';
 import { useGameStore } from '../shared/store/useGameStore';
 import { CloudSyncManager } from '../features/cloud-sync/ui/CloudSyncManager';
 import { VoiceSettingsSection } from '../features/voice-input/ui/VoiceSettingsSection';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 
 const inputStyle = {
   width: '100%', background: 'var(--bg-deepwell)', border: '1px solid var(--line)',

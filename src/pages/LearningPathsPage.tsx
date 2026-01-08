@@ -1,6 +1,6 @@
 import { useGameStore } from '../shared/store/useGameStore';
 import { LEARNING_PATHS } from '../features/learning-paths/data/paths';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { LearningPath } from '../shared/types';
 
 // Pick a color per path based on first category

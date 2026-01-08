@@ -8,41 +8,58 @@ interface LogEntryCardProps {
 }
 
 export const LogEntryCard = ({ log, rotting, onSelect, onBurn }: LogEntryCardProps) => (
-  <div
-    className={`w-full p-5 md:p-6 bg-white border rounded-2xl flex flex-col hover:border-slate-300 transition-all shadow-sm ${rotting ? 'border-rose-300 bg-rose-50/15' : 'border-slate-200'}`}
-  >
-    <div className="flex items-center justify-between w-full">
+  <div style={{
+    width: '100%', padding: '20px 24px',
+    background: rotting ? 'var(--rust-bed)' : 'var(--bg-02)',
+    border: `1px solid ${rotting ? 'var(--rust-dim)' : 'var(--line-soft)'}`,
+    borderRadius: 'var(--r-md)',
+    display: 'flex', flexDirection: 'column',
+    transition: 'all 150ms ease',
+    cursor: 'pointer',
+    opacity: rotting ? 0.9 : 1
+  }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
       <div
         onClick={() => onSelect(log)}
-        className="flex items-center gap-4 min-w-0 cursor-pointer flex-1 mr-4"
+        style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0, flex: 1, marginRight: 16 }}
       >
-        <span className="text-xl md:text-2xl shrink-0 text-slate-700">
+        <span style={{ fontSize: 24, flexShrink: 0, color: 'var(--ink-03)' }}>
           {log.refactored ? '⚙️' : log.type === 'legendary' ? '₿' : '☠️'}
         </span>
-        <div className="min-w-0">
-          <div className="flex gap-2 items-center">
-            <span className="text-xs md:text-sm font-bold text-slate-900 block truncate">{log.title}</span>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 4 }}>
+            <span style={{
+              fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700,
+              color: 'var(--ink-00)', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
+            }}>
+              {log.title}
+            </span>
             {log.refactored && (
-              <span className="text-[6px] md:text-[8px] bg-indigo-50 text-indigo-700 border border-indigo-200 px-1 rounded uppercase font-black shrink-0">
-                Refactored
-              </span>
+              <span className="pill-tag teal">Refactored</span>
             )}
             {rotting && (
-              <span className="text-[6px] md:text-[8px] bg-rose-50 text-rose-700 border border-rose-200 px-1 rounded uppercase font-black shrink-0 animate-pulse">
-                ⚠️ Tech Debt
-              </span>
+              <span className="pill-tag rust" style={{ animation: 'blink 1.4s steps(2) infinite' }}>⚠ Tech Debt</span>
             )}
           </div>
-          <span className="text-[7px] md:text-[8px] text-slate-400 uppercase font-mono font-bold">
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)',
+            textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.05em'
+          }}>
             {new Date(log.date).toLocaleDateString()}
           </span>
         </div>
       </div>
-      <div className="flex items-center gap-4 shrink-0">
-        <span className="text-[10px] md:text-xs font-black text-slate-550">{log.score}%</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexShrink: 0 }}>
+        <span style={{
+          fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 800,
+          color: log.score >= 75 ? 'var(--teal)' : 'var(--rust)'
+        }}>
+          {log.score}%
+        </span>
         <button
-          onClick={(e) => onBurn(e, log)}
-          className="px-2 py-1 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-705 text-[8px] font-bold rounded uppercase transition-all cursor-pointer"
+          onClick={(e) => { e.stopPropagation(); onBurn(e, log); }}
+          className="btn btn-ghost btn-sm"
+          style={{ padding: '0 8px', height: 24, fontSize: 9, color: 'var(--rust)' }}
           title="Burn permanently"
         >
           Burn
@@ -51,14 +68,23 @@ export const LogEntryCard = ({ log, rotting, onSelect, onBurn }: LogEntryCardPro
     </div>
 
     {log.details?.mentorExplanation && (
-      <div className="mt-4 pt-4 border-t border-slate-100">
-        <div className="flex items-center gap-2 mb-2">
-          <svg className="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span className="text-[9px] font-bold uppercase tracking-wider text-indigo-800">Tech Lead's Note Included</span>
+      <div style={{
+        marginTop: 16, paddingTop: 16, borderTop: `1px solid ${rotting ? 'var(--rust-dim)' : 'var(--line-soft)'}`
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+          <span style={{ color: 'var(--amber)', fontSize: 14 }}>▸</span>
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
+            textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--amber)'
+          }}>
+            Tech Lead's Note Included
+          </span>
         </div>
-        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+        <p style={{
+          fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-03)',
+          lineHeight: 1.6, margin: 0,
+          display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden'
+        }}>
           {log.details.mentorExplanation}
         </p>
       </div>

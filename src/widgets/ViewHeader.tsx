@@ -5,26 +5,37 @@ interface ViewHeaderProps {
 }
 
 export const ViewHeader = ({ title, onBack, onHelp }: ViewHeaderProps) => (
-  <div className="w-full max-w-xl flex justify-between items-center mb-8 px-1">
+  <div style={{
+    width: '100%', maxWidth: '36rem', margin: '0 auto 32px auto', padding: '0 4px',
+    display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+  }}>
     <button
       onClick={onBack}
-      className="px-4 py-2 bg-white border border-slate-200 shadow-sm rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all flex items-center gap-2"
+      className="btn btn-ghost btn-sm"
+      style={{ padding: '0 12px', height: 28, fontSize: 10, gap: 8 }}
     >
-      ← Dashboard
+      <span style={{ fontSize: 14 }}>←</span> Dashboard
     </button>
 
-    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">{title}</span>
+    <span style={{
+      fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
+      textTransform: 'uppercase', letterSpacing: '0.3em',
+      color: 'var(--ink-03)'
+    }}>
+      {title}
+    </span>
 
     {onHelp ? (
       <button
         onClick={onHelp}
         title="Справка"
-        className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm text-slate-500 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 transition-all text-sm font-black"
+        className="btn btn-ghost btn-sm"
+        style={{ width: 28, height: 28, padding: 0, display: 'flex', alignItems: 'center', justifyItems: 'center', fontSize: 12 }}
       >
         ?
       </button>
     ) : (
-      <div className="w-8" />
+      <div style={{ width: 28 }} />
     )}
   </div>
 );

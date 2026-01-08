@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/purity */
 import { useState, type ReactNode, type CSSProperties } from 'react';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';

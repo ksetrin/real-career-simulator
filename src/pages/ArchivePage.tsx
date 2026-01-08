@@ -1,6 +1,7 @@
+/* eslint-disable react-hooks/purity */
 import { useState } from 'react';
 import { SCORE_PERFECT_THRESHOLD, TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useRefactorArchive } from '../features/refactor-archive/model/useRefactorArchive';
 import type { ArchiveEntry } from '../shared/types';

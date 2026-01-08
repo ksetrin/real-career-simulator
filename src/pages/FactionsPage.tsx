@@ -1,5 +1,5 @@
 import { useGameStore } from '../shared/store/useGameStore';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { FactionId } from '../shared/types';
 
 interface FactionDef {

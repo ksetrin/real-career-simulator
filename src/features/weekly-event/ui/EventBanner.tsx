@@ -5,24 +5,47 @@ export const EventBanner = () => {
   const daysLeft = getDaysUntilNextEvent();
 
   return (
-    <div className={`${event.color} border ${event.borderColor} p-4 rounded-2xl mb-6 relative overflow-hidden`}>
-      <div className="absolute top-0 right-0 p-3 text-4xl opacity-15 pointer-events-none select-none">
+    <div style={{
+      background: event.color, border: `1px solid ${event.borderColor}`,
+      padding: '16px', borderRadius: 'var(--r-lg)', marginBottom: '24px',
+      position: 'relative', overflow: 'hidden'
+    }}>
+      <div style={{
+        position: 'absolute', top: 0, right: 0, padding: '12px',
+        fontSize: '36px', opacity: 0.15, pointerEvents: 'none', userSelect: 'none'
+      }}>
         {event.icon}
       </div>
-      <div className="flex items-center justify-between gap-3 relative z-10">
-        <div className="flex-1">
-          <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-lg">{event.icon}</span>
-            <span className={`text-[10px] font-black uppercase tracking-widest ${event.textColor}`}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
+        position: 'relative', zIndex: 10
+      }}>
+        <div style={{ flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
+            <span style={{ fontSize: '18px' }}>{event.icon}</span>
+            <span style={{
+              fontSize: '10px', fontWeight: 800, textTransform: 'uppercase',
+              letterSpacing: '0.15em', color: event.textColor, fontFamily: 'var(--font-mono)'
+            }}>
               Weekly Event
             </span>
           </div>
-          <h3 className="text-sm font-bold text-slate-900 mb-0.5">{event.name}</h3>
-          <p className="text-[10px] text-slate-500 leading-relaxed">{event.description}</p>
+          <h3 style={{
+            fontSize: '14px', fontWeight: 700, color: 'var(--ink-00)', marginBottom: '2px',
+            fontFamily: 'var(--font-sans)'
+          }}>{event.name}</h3>
+          <p style={{
+            fontSize: '10px', color: 'var(--ink-03)', lineHeight: 1.6, fontFamily: 'var(--font-sans)'
+          }}>{event.description}</p>
         </div>
-        <div className="text-right shrink-0">
-          <div className={`text-xs font-black ${event.textColor} mb-0.5`}>{event.effect}</div>
-          <div className="text-[9px] text-slate-400 font-bold">
+        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+          <div style={{
+            fontSize: '12px', fontWeight: 800, color: event.textColor, marginBottom: '2px',
+            fontFamily: 'var(--font-mono)'
+          }}>{event.effect}</div>
+          <div style={{
+            fontSize: '9px', color: 'var(--ink-04)', fontWeight: 700, fontFamily: 'var(--font-mono)'
+          }}>
             Ends in {daysLeft}d
           </div>
         </div>

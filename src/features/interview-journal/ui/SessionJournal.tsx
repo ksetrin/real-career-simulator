@@ -8,21 +8,31 @@ export const SessionJournal = () => {
 
   if (report.totalAnswered === 0) {
     return (
-      <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-        <h2 className="text-sm font-black uppercase tracking-wider text-slate-800 pb-3 border-b border-slate-100">
+      <div style={{
+        padding: 24, background: 'var(--bg-02)', border: '1px solid var(--line-soft)',
+        borderRadius: 'var(--r-lg)'
+      }}>
+        <h2 style={{
+          fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 800,
+          textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)',
+          paddingBottom: 12, borderBottom: '1px solid var(--line-soft)'
+        }}>
           📓 Interview Journal — Today
         </h2>
-        <p className="text-xs text-slate-400 mt-4 text-center py-4">
+        <p style={{
+          fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-04)',
+          textAlign: 'center', padding: '16px 0', marginTop: 16
+        }}>
           No answers yet today. Head to the Arena to start your session.
         </p>
       </div>
     );
   }
 
-  const improvementColor = report.improvement === null ? 'text-slate-400'
-    : report.improvement > 0 ? 'text-emerald-600'
-    : report.improvement < 0 ? 'text-rose-500'
-    : 'text-slate-500';
+  const improvementColor = report.improvement === null ? 'var(--ink-04)'
+    : report.improvement > 0 ? 'var(--teal)'
+    : report.improvement < 0 ? 'var(--rust)'
+    : 'var(--ink-03)';
 
   const improvementText = report.improvement === null ? '—'
     : report.improvement > 0 ? `+${report.improvement} vs yesterday`
@@ -30,42 +40,69 @@ export const SessionJournal = () => {
     : '= same as yesterday';
 
   return (
-    <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h2 className="text-sm font-black uppercase tracking-wider text-slate-800">
+    <div style={{
+      padding: 24, background: 'var(--bg-02)', border: '1px solid var(--line-soft)',
+      borderRadius: 'var(--r-lg)'
+    }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        paddingBottom: 12, borderBottom: '1px solid var(--line-soft)'
+      }}>
+        <h2 style={{
+          fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 800,
+          textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)'
+        }}>
           📓 Interview Journal — Today
         </h2>
-        <span className={`text-[10px] font-bold ${improvementColor}`}>{improvementText}</span>
+        <span style={{
+          fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, color: improvementColor
+        }}>{improvementText}</span>
       </div>
 
-      <div className="mt-4 grid grid-cols-4 gap-3">
+      <div style={{
+        marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12
+      }}>
         {[
-          { label: 'Answered', value: report.totalAnswered, color: 'text-slate-800' },
-          { label: 'Avg Score', value: `${report.avgScore}%`, color: report.avgScore >= 80 ? 'text-emerald-600' : report.avgScore >= 60 ? 'text-blue-600' : 'text-rose-500' },
-          { label: '✓ Perfect', value: report.perfectCount, color: 'text-emerald-600' },
-          { label: '✗ Failed', value: report.failCount, color: report.failCount > 0 ? 'text-rose-500' : 'text-slate-400' },
+          { label: 'Answered', value: report.totalAnswered, color: 'var(--ink-00)' },
+          { label: 'Avg Score', value: `${report.avgScore}%`, color: report.avgScore >= 80 ? 'var(--teal)' : report.avgScore >= 60 ? 'var(--blue)' : 'var(--rust)' },
+          { label: '✓ Perfect', value: report.perfectCount, color: 'var(--teal)' },
+          { label: '✗ Failed', value: report.failCount, color: report.failCount > 0 ? 'var(--rust)' : 'var(--ink-04)' },
         ].map(stat => (
-          <div key={stat.label} className="text-center p-3 bg-slate-50 border border-slate-100 rounded-xl">
-            <div className={`text-xl font-black ${stat.color}`}>{stat.value}</div>
-            <div className="text-[8px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">{stat.label}</div>
+          <div key={stat.label} style={{
+            textAlign: 'center', padding: 12, background: 'var(--bg-03)',
+            border: '1px solid var(--line-soft)', borderRadius: 'var(--r-md)'
+          }}>
+            <div style={{
+              fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 800, color: stat.color
+            }}>{stat.value}</div>
+            <div style={{
+              fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700, color: 'var(--ink-04)',
+              textTransform: 'uppercase', letterSpacing: '0.15em', marginTop: 4
+            }}>{stat.label}</div>
           </div>
         ))}
       </div>
 
       {report.topCategory && (
-        <div className="mt-4 flex items-center justify-between">
+        <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
-            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Top Focus</span>
-            <span className="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">
+            <span style={{
+              fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: 'var(--ink-04)',
+              textTransform: 'uppercase', letterSpacing: '0.15em', display: 'block', marginBottom: 4
+            }}>Top Focus</span>
+            <span className="pill-tag blue">
               {CATEGORY_LABELS[report.topCategory] ?? report.topCategory}
             </span>
           </div>
           {report.categoriesPracticed.length > 1 && (
-            <div className="text-right">
-              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block mb-1">Also practiced</span>
-              <div className="flex flex-wrap gap-1 justify-end max-w-[160px]">
+            <div style={{ textAlign: 'right' }}>
+              <span style={{
+                fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: 'var(--ink-04)',
+                textTransform: 'uppercase', letterSpacing: '0.15em', display: 'block', marginBottom: 4
+              }}>Also practiced</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'flex-end', maxWidth: 160 }}>
                 {report.categoriesPracticed.filter(c => c !== report.topCategory).slice(0, 3).map(c => (
-                  <span key={c} className="text-[8px] font-bold bg-slate-50 border border-slate-200 text-slate-500 px-1.5 py-0.5 rounded-full">
+                  <span key={c} className="pill-tag ghost" style={{ fontSize: 8 }}>
                     {CATEGORY_LABELS[c] ?? c}
                   </span>
                 ))}

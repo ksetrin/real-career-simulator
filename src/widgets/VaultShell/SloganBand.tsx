@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useGameStore } from '../../../store/useGameStore';
-import { getCurrentEvent } from '../../../../entities/player/lib/weeklyEvent';
+import { useGameStore } from '../../shared/store/useGameStore';
+import { getCurrentEvent } from '../../entities/player/lib/weeklyEvent';
 
 export const SloganBand = () => {
   const streak = useGameStore(s => s.streak);

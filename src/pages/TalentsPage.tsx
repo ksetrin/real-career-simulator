@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
 import { SKILLS_CONFIG, selectSkillEffects, type SkillNode } from '../entities/skills';
 import { evaluateWithOracle } from '../shared/api/oracle';

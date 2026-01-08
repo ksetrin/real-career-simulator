@@ -12,35 +12,54 @@ export const FocusIndicator = ({ description, onVisitTavern, onBack }: FocusIndi
   const buyFocus = useGameStore(s => s.actions.buyFocus);
 
   return (
-    <div className="text-center py-10 md:py-12 px-6 md:px-8 bg-white border border-dashed border-slate-200 rounded-3xl w-full shadow-sm">
-      <div className="text-4xl mb-4">🪫</div>
-      <h3 className="text-lg font-bold text-slate-800 mb-2">Out of Focus Capacity</h3>
-      <p className="text-sm text-slate-500 mb-6 font-medium">{description}</p>
+    <div style={{
+      textAlign: 'center', padding: '48px 32px',
+      background: 'var(--bg-deepwell)',
+      border: '1px dashed var(--rust-dim)',
+      borderRadius: 'var(--r-lg)',
+      width: '100%', maxWidth: '400px', margin: '0 auto',
+      boxShadow: 'inset 0 0 40px rgba(0,0,0,0.5)'
+    }}>
+      <div style={{ fontSize: 40, marginBottom: 16 }}>🪫</div>
+      <h3 style={{
+        fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 800,
+        color: 'var(--rust)', marginBottom: 8, letterSpacing: '0.02em', textTransform: 'uppercase'
+      }}>
+        Out of Focus Capacity
+      </h3>
+      <p style={{
+        fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-03)',
+        marginBottom: 24, lineHeight: 1.6
+      }}>
+        {description}
+      </p>
       
-      <div className="flex flex-col gap-3 max-w-sm mx-auto">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <button
           onClick={() => buyFocus(1, CRYPTO_FOCUS_RESTORE_ONE)}
           disabled={crypto < CRYPTO_FOCUS_RESTORE_ONE}
-          className="px-6 py-3 bg-white border border-slate-300 text-slate-700 font-bold rounded-xl hover:bg-slate-50 disabled:opacity-50 transition-all text-sm cursor-pointer w-full flex justify-between items-center"
+          className="btn btn-ghost"
+          style={{ width: '100%', justifyContent: 'space-between', padding: '12px 16px', opacity: crypto < CRYPTO_FOCUS_RESTORE_ONE ? 0.4 : 1 }}
         >
           <span>Restore 1 Focus</span>
-          <span className="text-amber-600 font-mono font-bold">- {CRYPTO_FOCUS_RESTORE_ONE} ₿</span>
+          <span style={{ color: 'var(--amber)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>- {CRYPTO_FOCUS_RESTORE_ONE} ₿</span>
         </button>
         
         <button
           onClick={() => buyFocus(MAX_FOCUS_CAPACITY, CRYPTO_FOCUS_RESTORE_ALL)}
           disabled={crypto < CRYPTO_FOCUS_RESTORE_ALL}
-          className="px-6 py-3 bg-white border border-slate-300 text-slate-700 font-bold rounded-xl hover:bg-slate-50 disabled:opacity-50 transition-all text-sm cursor-pointer w-full flex justify-between items-center"
+          className="btn btn-ghost"
+          style={{ width: '100%', justifyContent: 'space-between', padding: '12px 16px', opacity: crypto < CRYPTO_FOCUS_RESTORE_ALL ? 0.4 : 1 }}
         >
           <span>Restore All Focus</span>
-          <span className="text-amber-600 font-mono font-bold">- {CRYPTO_FOCUS_RESTORE_ALL} ₿</span>
+          <span style={{ color: 'var(--amber)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>- {CRYPTO_FOCUS_RESTORE_ALL} ₿</span>
         </button>
         
-        <div className="flex justify-center gap-4 mt-2">
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 8 }}>
           {onBack && (
             <button
               onClick={onBack}
-              className="px-6 py-2 border border-slate-300 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-all uppercase text-[10px] tracking-wider cursor-pointer"
+              className="btn btn-ghost"
             >
               Back
             </button>
@@ -48,7 +67,7 @@ export const FocusIndicator = ({ description, onVisitTavern, onBack }: FocusIndi
           {onVisitTavern && (
             <button
               onClick={onVisitTavern}
-              className="px-6 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl uppercase text-[10px] tracking-widest cursor-pointer transition-colors shadow-sm"
+              className="btn btn-amber"
             >
               Visit Tavern
             </button>

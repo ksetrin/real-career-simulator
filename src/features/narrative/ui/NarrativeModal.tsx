@@ -20,24 +20,40 @@ export const NarrativeModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      style={{
+        position: 'fixed', inset: 0, zIndex: 9999,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: 'oklch(0.12 0.02 55 / 0.8)', padding: 16
+      }}
       onClick={close}
     >
       <div
-        className="w-full max-w-sm bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        style={{
+          width: '100%', maxWidth: '380px', background: 'var(--bg-deepwell)',
+          borderRadius: 'var(--r-lg)', border: '1px solid var(--line-soft)',
+          overflow: 'hidden', display: 'flex', flexDirection: 'column',
+          boxShadow: '0 0 40px rgba(0,0,0,0.5)'
+        }}
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-lg">💬</span>
-            <span className="text-xs font-black text-slate-700 uppercase tracking-widest">
+        <div style={{
+          padding: '16px 20px', borderBottom: '1px solid var(--line-soft)',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 18 }}>💬</span>
+            <span style={{
+              fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
+              textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--ink-00)'
+            }}>
               Разговор с ментором
             </span>
           </div>
           <button
             onClick={close}
-            className="text-slate-400 hover:text-slate-600 text-sm font-bold cursor-pointer leading-none"
+            className="btn btn-ghost"
+            style={{ width: 24, height: 24, padding: 0, fontSize: 12 }}
             aria-label="Закрыть"
           >
             ✕
@@ -45,30 +61,48 @@ export const NarrativeModal = ({
         </div>
 
         {/* Chat messages */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 max-h-96">
+        <div style={{
+          flex: 1, overflowY: 'auto', padding: 16, maxHeight: 384,
+          display: 'flex', flexDirection: 'column', gap: 12
+        }}>
           {visibleMessages.map((msg, i) => {
             const isMentor = msg.role === 'mentor';
             return (
               <div
                 key={i}
-                className={`flex items-end gap-2 ${isMentor ? 'justify-start' : 'justify-end'} animate-in fade-in duration-300`}
+                style={{
+                  display: 'flex', alignItems: 'flex-end', gap: 8,
+                  justifyContent: isMentor ? 'flex-start' : 'flex-end'
+                }}
               >
                 {isMentor && (
-                  <div className="shrink-0 w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-sm">
+                  <div style={{
+                    flexShrink: 0, width: 32, height: 32, borderRadius: 16,
+                    background: 'var(--bg-03)', border: '1px solid var(--line-soft)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14
+                  }}>
                     🧑‍💼
                   </div>
                 )}
                 <div
-                  className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm ${
-                    isMentor
-                      ? 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
-                      : 'bg-indigo-600 text-white rounded-br-sm'
-                  }`}
+                  style={{
+                    maxWidth: '80%', padding: '10px 16px', borderRadius: 'var(--r-md)',
+                    fontSize: 14, lineHeight: 1.6, fontFamily: 'var(--font-sans)',
+                    border: isMentor ? '1px solid var(--line-soft)' : 'none',
+                    background: isMentor ? 'var(--bg-02)' : 'var(--teal-dim)',
+                    color: isMentor ? 'var(--ink-00)' : 'var(--teal)',
+                    borderBottomLeftRadius: isMentor ? 4 : 'var(--r-md)',
+                    borderBottomRightRadius: !isMentor ? 4 : 'var(--r-md)'
+                  }}
                 >
                   {interpolate(msg.text)}
                 </div>
                 {!isMentor && (
-                  <div className="shrink-0 w-8 h-8 rounded-full bg-indigo-100 border border-indigo-200 flex items-center justify-center text-sm">
+                  <div style={{
+                    flexShrink: 0, width: 32, height: 32, borderRadius: 16,
+                    background: 'var(--teal-bed)', border: '1px solid var(--teal-dim)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14
+                  }}>
                     👤
                   </div>
                 )}
@@ -78,18 +112,20 @@ export const NarrativeModal = ({
         </div>
 
         {/* Action button */}
-        <div className="px-4 py-4 border-t border-slate-100">
+        <div style={{ padding: 16, borderTop: '1px solid var(--line-soft)' }}>
           {isLast ? (
             <button
               onClick={close}
-              className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-black text-xs uppercase tracking-widest rounded-xl cursor-pointer transition-all"
+              className="btn btn-ghost"
+              style={{ width: '100%', justifyContent: 'center' }}
             >
               Закрыть
             </button>
           ) : (
             <button
               onClick={advance}
-              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs uppercase tracking-widest rounded-xl cursor-pointer transition-all"
+              className="btn btn-teal"
+              style={{ width: '100%', justifyContent: 'center' }}
             >
               Далее →
             </button>

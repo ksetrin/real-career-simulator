@@ -25,21 +25,27 @@ export const WeaknessRadar = () => {
       )
     : null;
 
-  const readinessColor =
-    overall >= 70 ? 'text-emerald-600' :
-    overall >= 40 ? 'text-amber-600' :
-    'text-rose-600';
 
   return (
-    <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-      <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-        <h2 className="text-sm md:text-base font-black uppercase tracking-wider text-slate-800">
+    <div style={{
+      padding: 24, background: 'var(--bg-02)', border: '1px solid var(--line-soft)',
+      borderRadius: 'var(--r-lg)'
+    }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+        paddingBottom: 12, borderBottom: '1px solid var(--line-soft)'
+      }}>
+        <h2 style={{
+          fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 800,
+          textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)'
+        }}>
           🎯 Interview Readiness Report
         </h2>
         <select
           value={targetRole}
           onChange={e => setTargetRole(e.target.value)}
-          className="text-[10px] font-bold text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:border-indigo-400 cursor-pointer"
+          className="v-input"
+          style={{ padding: '4px 8px', fontSize: 10, height: 'auto', width: 'auto' }}
         >
           <option value="">All categories</option>
           {ROLES.map(r => (
@@ -49,57 +55,73 @@ export const WeaknessRadar = () => {
       </div>
 
       {readiness.length === 0 ? (
-        <div className="py-8 text-center">
-          <p className="text-sm text-slate-400">Answer questions on the Arena to build your skill radar.</p>
+        <div style={{ padding: '32px 0', textAlign: 'center' }}>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: 14, color: 'var(--ink-04)' }}>
+            Answer questions on the Arena to build your skill radar.
+          </p>
         </div>
       ) : (
-        <div className="mt-4 flex flex-col md:flex-row gap-6 items-center">
+        <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center' }}>
           {/* Radar chart */}
-          <div className="flex-shrink-0 flex flex-col items-center">
+          <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', width: 240, margin: '0 auto' }}>
             <RadarChart points={chartPoints} size={240} />
-            <div className="mt-2 text-center">
+            <div style={{ marginTop: 8, textAlign: 'center' }}>
               {roleReadiness !== null ? (
                 <>
-                  <span className="text-[9px] font-bold text-indigo-500 uppercase tracking-widest">
+                  <span style={{
+                    fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
+                    color: 'var(--teal)', textTransform: 'uppercase', letterSpacing: '0.15em'
+                  }}>
                     {activeRole?.label} Readiness
                   </span>
-                  <div className={`text-2xl font-black ${readinessColor}`}>{roleReadiness}%</div>
-                  <span className="text-[8px] text-slate-400">Overall: {overall}%</span>
+                  <div style={{
+                    fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800,
+                    color: overall >= 70 ? 'var(--teal)' : overall >= 40 ? 'var(--amber)' : 'var(--rust)'
+                  }}>{roleReadiness}%</div>
+                  <span style={{ fontSize: 8, color: 'var(--ink-04)' }}>Overall: {overall}%</span>
                 </>
               ) : (
                 <>
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Overall Readiness</span>
-                  <div className={`text-2xl font-black ${readinessColor}`}>{overall}%</div>
+                  <span style={{
+                    fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
+                    color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
+                  }}>Overall Readiness</span>
+                  <div style={{
+                    fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800,
+                    color: overall >= 70 ? 'var(--teal)' : overall >= 40 ? 'var(--amber)' : 'var(--rust)'
+                  }}>{overall}%</div>
                 </>
               )}
             </div>
           </div>
 
           {/* Weakness breakdown */}
-          <div className="flex-1 w-full">
-            <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">
+          <div style={{ flex: '1 1 300px', width: '100%' }}>
+            <h3 style={{
+              fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
+              color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 12
+            }}>
               Top Weaknesses
             </h3>
             {weaknesses.length === 0 ? (
-              <p className="text-xs text-slate-400">No weak spots detected yet.</p>
+              <p style={{ fontSize: 12, color: 'var(--ink-04)' }}>No weak spots detected yet.</p>
             ) : (
-              <div className="space-y-3">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {weaknesses.map((w, idx) => (
-                  <div key={w.category} className="flex items-center gap-3">
-                    <span className="text-[10px] font-black text-slate-300 w-4">#{idx + 1}</span>
-                    <div className="flex-1">
-                      <div className="flex justify-between mb-1">
-                        <span className="text-xs font-bold text-slate-700">{w.label}</span>
-                        <span className="text-[10px] font-bold text-rose-500">Lvl {w.level}</span>
+                  <div key={w.category} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800, color: 'var(--ink-05)', width: 16 }}>#{idx + 1}</span>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-01)' }}>{w.label}</span>
+                        <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--rust)' }}>Lvl {w.level}</span>
                       </div>
-                      <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div style={{ width: '100%', height: 6, background: 'var(--bg-03)', borderRadius: 4, overflow: 'hidden' }}>
                         <div
-                          className="h-full bg-rose-400 rounded-full transition-all"
-                          style={{ width: `${Math.round(w.readiness * 100)}%` }}
+                          style={{ height: '100%', background: 'var(--rust)', borderRadius: 4, transition: 'width 0.3s', width: `${Math.round(w.readiness * 100)}%` }}
                         />
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold text-slate-400 w-8 text-right">
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800, color: 'var(--ink-04)', width: 32, textAlign: 'right' }}>
                       {Math.round(w.readiness * 100)}%
                     </span>
                   </div>
@@ -109,24 +131,26 @@ export const WeaknessRadar = () => {
 
             {/* All categories mini list */}
             {readiness.length > 3 && (
-              <div className="mt-4 pt-4 border-t border-slate-100">
-                <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">
+              <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--line-soft)' }}>
+                <h3 style={{
+                  fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
+                  color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 8
+                }}>
                   All Categories ({readiness.length})
                 </h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {readiness.map(r => (
-                    <span
-                      key={r.category}
-                      className={`text-[8px] font-bold px-2 py-0.5 rounded-full border ${
-                        r.readiness >= 0.75 ? 'bg-emerald-50 border-emerald-200 text-emerald-700' :
-                        r.readiness >= 0.5  ? 'bg-blue-50 border-blue-200 text-blue-700' :
-                        r.readiness >= 0.25 ? 'bg-amber-50 border-amber-200 text-amber-700' :
-                                              'bg-rose-50 border-rose-200 text-rose-700'
-                      }`}
-                    >
-                      {r.label} {Math.round(r.readiness * 100)}%
-                    </span>
-                  ))}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {readiness.map(r => {
+                    const color = r.readiness >= 0.75 ? 'teal' : r.readiness >= 0.5 ? 'blue' : r.readiness >= 0.25 ? 'amber' : 'rust';
+                    return (
+                      <span
+                        key={r.category}
+                        className={`pill-tag ${color}`}
+                        style={{ fontSize: 8 }}
+                      >
+                        {r.label} {Math.round(r.readiness * 100)}%
+                      </span>
+                    )
+                  })}
                 </div>
               </div>
             )}

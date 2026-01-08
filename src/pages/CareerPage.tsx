@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { COMPANIES } from '../shared/constants';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { Offer } from '../shared/types';
 
 // Dev helper — keep for QA

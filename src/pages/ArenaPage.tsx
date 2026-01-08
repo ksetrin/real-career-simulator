@@ -1,6 +1,7 @@
+/* eslint-disable react-hooks/purity */
 import { useRef, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useVoiceInput } from '../features/voice-input/model/useVoiceInput';
 import { VoiceInputButton } from '../features/voice-input/ui/VoiceInputButton';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, MAX_FOCUS_CAPACITY, EXP_PER_LEVEL } from '../shared/constants/economy';

@@ -1,6 +1,6 @@
-import { useGameStore } from '../../../store/useGameStore';
-import { isFeatureUnlocked } from '../../../../entities/player/lib/onboarding';
-import type { ViewType, ArchiveEntry } from '../../../types';
+import { useGameStore } from '../../shared/store/useGameStore';
+import { isFeatureUnlocked } from '../../entities/player/lib/onboarding';
+import type { ViewType, ArchiveEntry } from '../../shared/types';
 
 interface NavItem {
   num: string;

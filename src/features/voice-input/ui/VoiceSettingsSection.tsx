@@ -73,30 +73,37 @@ export const VoiceSettingsSection = () => {
   }, [setTransformersModelDownloaded]);
 
   return (
-    <div className="space-y-5">
-      <h3 className="text-xs font-black uppercase tracking-widest text-slate-500">Voice Recognition</h3>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <h3 style={{
+        fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 800,
+        color: 'var(--ink-03)', textTransform: 'uppercase', letterSpacing: '0.15em'
+      }}>Voice Recognition</h3>
 
       {/* Engine */}
-      <div className="space-y-1.5">
-        <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Engine</p>
-        <div className="flex flex-wrap gap-2">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <p style={{
+          fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 800,
+          color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
+        }}>Engine</p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {(Object.keys(ENGINE_LABELS) as VoiceEngine[]).map(engine => (
             <button
               key={engine}
               type="button"
               onClick={() => setVoiceEngine(engine)}
-              className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg border transition-all cursor-pointer ${
-                voiceEngine === engine
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
-              }`}
+              className={`btn ${voiceEngine === engine ? 'btn-teal' : 'btn-ghost'}`}
+              style={{ padding: '6px 12px', fontSize: 10 }}
             >
               {ENGINE_LABELS[engine]}
             </button>
           ))}
         </div>
         {voiceEngine === 'browser' && (
-          <p className="text-[10px] text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+          <p style={{
+            fontSize: 10, color: 'var(--amber)', background: 'var(--amber-bed)',
+            border: '1px solid var(--amber-dim)', borderRadius: 'var(--r-md)', padding: '8px 12px',
+            fontFamily: 'var(--font-sans)', marginTop: 4
+          }}>
             Браузерный движок плохо распознаёт технические термины. Рекомендуем API Provider (Groq Whisper — бесплатно).
           </p>
         )}
@@ -104,50 +111,76 @@ export const VoiceSettingsSection = () => {
 
       {/* API Provider form */}
       {voiceEngine === 'api' && (
-        <div className="space-y-3 p-4 bg-slate-50 border border-slate-200 rounded-2xl">
-          <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">API Provider</p>
+        <div style={{
+          padding: 16, background: 'var(--bg-02)', border: '1px solid var(--line-soft)',
+          borderRadius: 'var(--r-lg)', display: 'flex', flexDirection: 'column', gap: 12
+        }}>
+          <p style={{
+            fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 800,
+            color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
+          }}>API Provider</p>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
-              <label className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Name</label>
+              <label style={{
+                fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
+                color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em',
+                display: 'block', marginBottom: 4
+              }}>Name</label>
               <input
                 type="text"
                 value={localConfig.name}
                 onChange={e => setLocalConfig(c => ({ ...c, name: e.target.value }))}
-                className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-[11px] text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all"
+                className="v-input"
+                style={{ width: '100%' }}
                 placeholder="e.g. Groq"
               />
             </div>
             <div>
-              <label className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Whisper Model</label>
+              <label style={{
+                fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
+                color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em',
+                display: 'block', marginBottom: 4
+              }}>Whisper Model</label>
               <input
                 type="text"
                 value={localConfig.model}
                 onChange={e => setLocalConfig(c => ({ ...c, model: e.target.value }))}
-                className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-[11px] font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all"
+                className="v-input"
+                style={{ width: '100%' }}
                 placeholder="whisper-large-v3-turbo"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Audio Transcription URL</label>
+            <label style={{
+              fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
+              color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em',
+              display: 'block', marginBottom: 4
+            }}>Audio Transcription URL</label>
             <input
               type="text"
               value={localConfig.baseUrl}
               onChange={e => setLocalConfig(c => ({ ...c, baseUrl: e.target.value }))}
-              className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-[11px] font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all"
+              className="v-input"
+              style={{ width: '100%' }}
               placeholder="https://api.groq.com/openai/v1/audio/transcriptions"
             />
           </div>
 
           <div>
-            <label className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">API Key</label>
+            <label style={{
+              fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
+              color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em',
+              display: 'block', marginBottom: 4
+            }}>API Key</label>
             <input
               type="password"
               value={localConfig.apiKey}
               onChange={e => setLocalConfig(c => ({ ...c, apiKey: e.target.value }))}
-              className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-[11px] font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all"
+              className="v-input"
+              style={{ width: '100%' }}
               placeholder="API key..."
             />
           </div>
@@ -155,46 +188,52 @@ export const VoiceSettingsSection = () => {
           <button
             type="button"
             onClick={handleSaveConfig}
-            className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-[10px] uppercase tracking-widest rounded-xl transition-all cursor-pointer"
+            className="btn btn-teal"
+            style={{ width: '100%', justifyContent: 'center', marginTop: 4 }}
           >
             Save Provider
           </button>
 
           {voiceApiConfig?.baseUrl && (
-            <p className="text-[10px] text-emerald-600 font-bold text-center">✓ Saved: {voiceApiConfig.name || voiceApiConfig.baseUrl}</p>
+            <p style={{
+              fontSize: 10, color: 'var(--teal)', fontWeight: 700, textAlign: 'center', marginTop: 4
+            }}>✓ Saved: {voiceApiConfig.name || voiceApiConfig.baseUrl}</p>
           )}
         </div>
       )}
 
       {/* Transformers.js */}
       {voiceEngine === 'transformers' && (
-        <div className="space-y-2">
-          <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Model Size</p>
-          <div className="flex gap-2">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <p style={{
+            fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 800,
+            color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
+          }}>Model Size</p>
+          <div style={{ display: 'flex', gap: 8 }}>
             {(Object.keys(MODEL_SIZE_LABELS) as ModelSize[]).map(size => (
               <button
                 key={size}
                 type="button"
                 onClick={() => { setTransformersModelSize(size); setModelReady(isModelLoaded(size)); }}
-                className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg border transition-all cursor-pointer ${
-                  transformersModelSize === size
-                    ? 'bg-blue-600 text-white border-blue-600'
-                    : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
-                }`}
+                className={`btn ${transformersModelSize === size ? 'btn-teal' : 'btn-ghost'}`}
+                style={{ padding: '6px 12px', fontSize: 10 }}
               >
                 {MODEL_SIZE_LABELS[size]}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             {modelReady ? (
               <>
-                <span className="text-[10px] text-emerald-600 font-bold">✓ Model loaded</span>
+                <span style={{ fontSize: 10, color: 'var(--teal)', fontWeight: 700 }}>✓ Model loaded</span>
                 <button
                   type="button"
                   onClick={() => void handleClearCache()}
-                  className="text-[10px] text-rose-500 underline cursor-pointer"
+                  style={{
+                    fontSize: 10, color: 'var(--rust)', textDecoration: 'underline',
+                    background: 'none', border: 'none', cursor: 'pointer'
+                  }}
                 >
                   Clear cache
                 </button>
@@ -204,7 +243,8 @@ export const VoiceSettingsSection = () => {
                 type="button"
                 onClick={() => void handleDownload()}
                 disabled={downloadProgress !== null}
-                className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 cursor-pointer disabled:opacity-50"
+                className="btn btn-ghost"
+                style={{ padding: '6px 12px', fontSize: 10, opacity: downloadProgress !== null ? 0.5 : 1 }}
               >
                 {downloadProgress !== null ? `Downloading... ${downloadProgress}%` : 'Download model'}
               </button>
@@ -212,25 +252,28 @@ export const VoiceSettingsSection = () => {
           </div>
 
           {downloadError && (
-            <p className="text-[10px] text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{downloadError}</p>
+            <p style={{
+              fontSize: 10, color: 'var(--rust)', background: 'var(--rust-bed)',
+              border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-md)', padding: '8px 12px'
+            }}>{downloadError}</p>
           )}
         </div>
       )}
 
       {/* Language */}
-      <div className="space-y-1.5">
-        <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">Language</p>
-        <div className="flex gap-2">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <p style={{
+          fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 800,
+          color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
+        }}>Language</p>
+        <div style={{ display: 'flex', gap: 8 }}>
           {(Object.keys(LANGUAGE_LABELS) as VoiceLanguage[]).map(lang => (
             <button
               key={lang}
               type="button"
               onClick={() => setVoiceLanguage(lang)}
-              className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-lg border transition-all cursor-pointer ${
-                voiceLanguage === lang
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
-              }`}
+              className={`btn ${voiceLanguage === lang ? 'btn-teal' : 'btn-ghost'}`}
+              style={{ padding: '6px 12px', fontSize: 10 }}
             >
               {LANGUAGE_LABELS[lang]}
             </button>

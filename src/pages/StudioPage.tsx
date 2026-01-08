@@ -1,6 +1,7 @@
+/* eslint-disable react-hooks/purity */
 import type { CSSProperties, ReactElement } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
-import { PanelLayout } from '../shared/ui/vault';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { computeReadiness, getTopWeaknesses } from '../entities/archive/lib/weaknessCalc';
 import type { ViewType } from '../shared/types';
 

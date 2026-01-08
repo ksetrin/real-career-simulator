@@ -51,94 +51,141 @@ export const CloudSyncManager = () => {
   };
 
   return (
-    <div className="border border-slate-200 rounded-[1.5rem] bg-slate-50/30 p-5 space-y-4 relative overflow-hidden">
-      {/* Visual background gradient glow */}
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-50/5 via-transparent to-transparent pointer-events-none" />
-
-      <div className="flex items-center justify-between border-b border-slate-250/50 pb-3 relative z-10">
+    <div style={{
+      border: '1px solid var(--line-soft)', borderRadius: 'var(--r-xl)',
+      background: 'var(--bg-02)', padding: 20, display: 'flex', flexDirection: 'column',
+      gap: 16, position: 'relative', overflow: 'hidden'
+    }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        borderBottom: '1px solid var(--line-soft)', paddingBottom: 12, position: 'relative', zIndex: 10
+      }}>
         <div>
-          <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">Cloud Synchronization</span>
-          <span className="text-[8px] text-slate-450 uppercase tracking-wider">Nomad Link protocol (Optional)</span>
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
+            color: 'var(--ink-03)', textTransform: 'uppercase', letterSpacing: '0.15em', display: 'block'
+          }}>Cloud Synchronization</span>
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-04)',
+            textTransform: 'uppercase', letterSpacing: '0.15em'
+          }}>Nomad Link protocol (Optional)</span>
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-slate-350'}`} />
-          <span className="text-[9px] font-bold text-slate-650 uppercase tracking-wider">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span style={{
+            width: 8, height: 8, borderRadius: 4,
+            background: isConnected ? 'var(--teal)' : 'var(--bg-04)',
+            animation: isConnected ? 'blink 2s ease-in-out infinite' : 'none'
+          }} />
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
+            color: isConnected ? 'var(--teal)' : 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.1em'
+          }}>
             {isConnected ? 'Connected' : 'Offline Mode'}
           </span>
         </div>
       </div>
 
-      <div className="relative z-10">
+      <div style={{ position: 'relative', zIndex: 10 }}>
         {isConnected ? (
-          <div className="space-y-4">
-            <p className="text-[10px] text-slate-600 leading-relaxed">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <p style={{
+              fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--ink-03)', lineHeight: 1.6
+            }}>
               Your save state is linked to the cloud. You can copy the code below to link other devices and share progress automatically.
             </p>
 
-            <div className="grid grid-cols-2 gap-3 items-center">
-              <div className="bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-center shadow-inner font-mono text-base font-black tracking-widest text-blue-650 select-all">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, alignItems: 'center' }}>
+              <div style={{
+                background: 'var(--bg-03)', border: '1px solid var(--line-soft)',
+                borderRadius: 'var(--r-md)', padding: '10px 16px', textAlign: 'center',
+                fontFamily: 'var(--font-mono)', fontSize: 16, fontWeight: 800, letterSpacing: '0.15em',
+                color: 'var(--blue)', userSelect: 'all'
+              }}>
                 {syncCode}
               </div>
               <button
                 onClick={handleCopy}
-                className="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-[9px] rounded-xl uppercase tracking-widest transition-all cursor-pointer"
+                className="btn btn-ghost"
+                style={{ padding: '10px 0', fontSize: 9, justifyContent: 'center' }}
               >
                 {copyStatus === 'Copied!' ? '📋 Copied!' : '🔗 Copy Code'}
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-2">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, paddingTop: 8 }}>
               <button
                 onClick={handleManualPush}
                 disabled={syncStatus !== 'idle'}
-                className="py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-[9px] rounded-xl uppercase tracking-widest transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                className="btn btn-blue"
+                style={{
+                  padding: '10px 0', fontSize: 9, justifyContent: 'center',
+                  opacity: syncStatus !== 'idle' ? 0.5 : 1
+                }}
               >
                 {syncStatus === 'syncing' ? '⌛ Syncing...' : syncStatus === 'done' ? '✓ Synced' : '🚀 Push Progress'}
               </button>
 
               <button
                 onClick={disconnectSync}
-                className="py-2.5 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 font-bold text-[9px] rounded-xl uppercase tracking-widest transition-all cursor-pointer"
+                className="btn btn-ghost"
+                style={{
+                  padding: '10px 0', fontSize: 9, justifyContent: 'center',
+                  color: 'var(--rust)', border: '1px solid var(--rust)'
+                }}
               >
                 断 Disconnect Link
               </button>
             </div>
           </div>
         ) : (
-          <div className="space-y-4">
-            <p className="text-[10px] text-slate-500 leading-relaxed">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <p style={{
+              fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--ink-04)', lineHeight: 1.6
+            }}>
               Generate a unique Sync Code to upload your progress, or enter a code from another device to sync your states.
             </p>
 
-            <div className="flex flex-col gap-3">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {/* Generate Trigger */}
               <button
                 onClick={generateCode}
-                className="w-full py-3 bg-blue-50 border border-blue-200 hover:bg-blue-100 text-blue-700 font-bold text-[10px] rounded-xl uppercase tracking-widest transition-all cursor-pointer shadow-sm"
+                className="btn btn-blue"
+                style={{ width: '100%', padding: '12px 0', fontSize: 10, justifyContent: 'center' }}
               >
                 🔑 Generate New Sync Room
               </button>
 
-              <div className="flex items-center gap-2 py-1">
-                <div className="h-px bg-slate-200 flex-1" />
-                <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Or Link Existing</span>
-                <div className="h-px bg-slate-200 flex-1" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>
+                <div style={{ height: 1, background: 'var(--line-soft)', flex: 1 }} />
+                <span style={{
+                  fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 800, color: 'var(--ink-04)',
+                  textTransform: 'uppercase', letterSpacing: '0.15em'
+                }}>Or Link Existing</span>
+                <div style={{ height: 1, background: 'var(--line-soft)', flex: 1 }} />
               </div>
 
               {/* Link Input Form */}
-              <form onSubmit={handleConnect} className="flex gap-2">
+              <form onSubmit={handleConnect} style={{ display: 'flex', gap: 8 }}>
                 <input
                   type="text"
                   value={inputCode}
                   onChange={(e) => setInputCode(e.target.value.toUpperCase())}
                   placeholder="ENTER SYNC CODE..."
                   maxLength={6}
-                  className="bg-white border border-slate-350 rounded-xl px-3 py-2.5 text-[11px] font-mono font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all flex-1 text-center tracking-widest uppercase"
+                  className="v-input"
+                  style={{
+                    flex: 1, textAlign: 'center', letterSpacing: '0.15em', textTransform: 'uppercase',
+                    fontSize: 11
+                  }}
                 />
                 <button
                   type="submit"
                   disabled={isLinking || !inputCode.trim() || inputCode.trim().length < 4}
-                  className="px-4 py-2.5 bg-slate-850 hover:bg-slate-900 text-white font-bold text-[9px] rounded-xl uppercase tracking-widest transition-all disabled:opacity-30 cursor-pointer flex-shrink-0"
+                  className="btn btn-ghost"
+                  style={{
+                    padding: '10px 16px', fontSize: 9, flexShrink: 0,
+                    opacity: isLinking || !inputCode.trim() || inputCode.trim().length < 4 ? 0.3 : 1
+                  }}
                 >
                   {isLinking ? 'Linking...' : 'Link Device'}
                 </button>

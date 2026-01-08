@@ -34,36 +34,66 @@ export const PortfolioModal = ({ show, onClose }: Props) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-        <div className="flex items-center justify-between p-5 border-b border-slate-100">
+    <div style={{
+      position: 'fixed', inset: 0, zIndex: 9999,
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'oklch(0.12 0.02 55 / 0.8)', padding: 16, backdropFilter: 'blur(4px)'
+    }}>
+      <div style={{
+        width: '100%', maxWidth: '512px', background: 'var(--bg-deepwell)',
+        borderRadius: 'var(--r-lg)', border: '1px solid var(--line-soft)',
+        overflow: 'hidden', display: 'flex', flexDirection: 'column',
+        boxShadow: '0 0 40px rgba(0,0,0,0.5)'
+      }}>
+        <div style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          padding: '20px 24px', borderBottom: '1px solid var(--line-soft)'
+        }}>
           <div>
-            <h2 className="text-sm font-black text-slate-900 uppercase tracking-wider">Developer Profile</h2>
-            <p className="text-[10px] text-slate-400 mt-0.5">Copy and share your progress</p>
+            <h2 style={{
+              fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 800,
+              textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--ink-00)',
+              marginBottom: 4
+            }}>Developer Profile</h2>
+            <p style={{
+              fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--ink-04)'
+            }}>Copy and share your progress</p>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 text-xl font-bold cursor-pointer">×</button>
+          <button
+            onClick={onClose}
+            className="btn btn-ghost"
+            style={{ width: 32, height: 32, padding: 0, fontSize: 16 }}
+          >×</button>
         </div>
 
-        <div className="p-5">
-          <pre className="w-full h-72 overflow-auto bg-slate-950 text-emerald-400 text-[11px] font-mono p-4 rounded-xl leading-relaxed whitespace-pre-wrap">
+        <div style={{ padding: 24 }}>
+          <pre style={{
+            width: '100%', height: 288, overflow: 'auto', background: 'var(--bg-02)',
+            color: 'var(--teal)', fontSize: 11, fontFamily: 'var(--font-mono)',
+            padding: 16, borderRadius: 'var(--r-md)', lineHeight: 1.6, whiteSpace: 'pre-wrap',
+            border: '1px solid var(--line-soft)'
+          }}>
             {text}
           </pre>
         </div>
 
-        <div className="px-5 pb-5 flex gap-3">
+        <div style={{ padding: '0 24px 24px', display: 'flex', gap: 12 }}>
           <button
             onClick={handleCopy}
-            className={`flex-1 py-3 font-bold text-[10px] uppercase tracking-wider rounded-xl transition-all cursor-pointer ${
-              copied
-                ? 'bg-emerald-600 text-white'
-                : 'bg-indigo-600 hover:bg-indigo-700 text-white'
-            }`}
+            className={`btn ${copied ? 'btn-ghost' : 'btn-teal'}`}
+            style={{
+              flex: 1, justifyContent: 'center',
+              background: copied ? 'var(--teal)' : undefined,
+              color: copied ? 'var(--bg-deepwell)' : undefined,
+              border: copied ? '1px solid var(--teal)' : undefined
+            }}
           >
             {copied ? '✓ Copied to Clipboard!' : 'Copy to Clipboard'}
           </button>
           <button
             onClick={onClose}
-            className="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[10px] uppercase tracking-wider rounded-xl transition-all cursor-pointer"
+            className="btn btn-ghost"
+            style={{ padding: '0 24px' }}
           >
             Close
           </button>

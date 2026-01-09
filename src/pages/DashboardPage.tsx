@@ -411,6 +411,12 @@ const Constellation = () => {
         @keyframes starTwinkle2 { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.1; } }
         @keyframes spaceDrift { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.02); } }
         @keyframes slowSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes nebulaBreath { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+        @keyframes coreGlow { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+        @keyframes dashFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+        @keyframes nodeBlip { 0%, 78%, 100% { opacity: 0.45; } 83% { opacity: 1; } }
+        @keyframes nodeBlip2 { 0%, 65%, 100% { opacity: 0.38; } 70% { opacity: 0.85; } }
+        @keyframes solarRing { 0% { opacity: 0.55; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
       `}</style>
       <svg
         viewBox="0 0 1000 720"
@@ -426,10 +432,28 @@ const Constellation = () => {
           <pattern id="hatch-rust" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="6" stroke="oklch(0.55 0.14 28)" strokeWidth="0.5" opacity="0.45"/>
           </pattern>
+          {/* Nebula clouds — teal upper-left, violet lower-right */}
+          <radialGradient id="nebula-cold" cx="200" cy="130" r="300" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="oklch(0.60 0.09 200)" stopOpacity="0.11"/>
+            <stop offset="100%" stopColor="oklch(0.60 0.09 200)" stopOpacity="0"/>
+          </radialGradient>
+          <radialGradient id="nebula-warm" cx="780" cy="580" r="260" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="oklch(0.55 0.07 285)" stopOpacity="0.09"/>
+            <stop offset="100%" stopColor="oklch(0.55 0.07 285)" stopOpacity="0"/>
+          </radialGradient>
+          <radialGradient id="nebula-amber" cx="500" cy="360" r="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="oklch(0.65 0.14 76)" stopOpacity="0.06"/>
+            <stop offset="100%" stopColor="oklch(0.65 0.14 76)" stopOpacity="0"/>
+          </radialGradient>
         </defs>
 
+        {/* Static nebula layers — rendered outside animated g to avoid drift */}
+        <rect x="0" y="0" width="1000" height="720" fill="url(#nebula-cold)" style={{ animation: 'nebulaBreath 50s ease-in-out infinite' }}/>
+        <rect x="0" y="0" width="1000" height="720" fill="url(#nebula-warm)" style={{ animation: 'nebulaBreath 65s ease-in-out infinite alternate' }}/>
+        <rect x="0" y="0" width="1000" height="720" fill="url(#nebula-amber)" style={{ animation: 'nebulaBreath 40s ease-in-out infinite alternate-reverse' }}/>
+
         {/* Floating background mesh/rings */}
-        <g style={{ animation: 'spaceDrift 30s ease-in-out infinite', transformOrigin: 'center' }}>
+        <g style={{ animation: 'spaceDrift 120s ease-in-out infinite', transformOrigin: 'center' }}>
           <circle cx="500" cy="360" r="340" fill="url(#dash-halo)"/>
 
           {/* Concentric rings */}
@@ -501,7 +525,7 @@ const Constellation = () => {
           )}
 
           {/* Distant micro-stars — layer 1 (brighter) */}
-          <g fill="oklch(0.58 0.04 72)" style={{ animation: 'starTwinkle1 6s ease-in-out infinite', transformOrigin: 'center' }}>
+          <g fill="oklch(0.58 0.04 72)" style={{ animation: 'starTwinkle1 80s ease-in-out infinite', transformOrigin: 'center' }}>
             <circle cx="80"  cy="80"  r="1"/>
             <circle cx="160" cy="120" r="0.8"/>
             <circle cx="120" cy="240" r="1"/>
@@ -517,7 +541,7 @@ const Constellation = () => {
             <circle cx="500" cy="690" r="0.8"/>
           </g>
           {/* Layer 2 (dimmer, denser) */}
-          <g fill="oklch(0.38 0.02 65)" style={{ animation: 'starTwinkle2 8s ease-in-out infinite alternate-reverse', transformOrigin: 'center' }}>
+          <g fill="oklch(0.38 0.02 65)" style={{ animation: 'starTwinkle2 110s ease-in-out infinite alternate-reverse', transformOrigin: 'center' }}>
             <circle cx="40"  cy="150" r="0.8"/>
             <circle cx="200" cy="50"  r="0.7"/>
             <circle cx="140" cy="500" r="1"/>
@@ -535,13 +559,36 @@ const Constellation = () => {
             <circle cx="960" cy="140" r="0.6"/>
           </g>
           {/* Twinkle stars (brightest, single pixels) */}
-          <g fill="oklch(0.75 0.06 80)" style={{ animation: 'starTwinkle1 4s ease-in-out infinite alternate', transformOrigin: 'center' }}>
+          <g fill="oklch(0.75 0.06 80)" style={{ animation: 'starTwinkle1 55s ease-in-out infinite alternate', transformOrigin: 'center' }}>
             <circle cx="108" cy="44"  r="1.2"/>
             <circle cx="870" cy="62"  r="1.1"/>
             <circle cx="52"  cy="460" r="1.2"/>
             <circle cx="955" cy="510" r="1.1"/>
             <circle cx="300" cy="30"  r="1"/>
             <circle cx="700" cy="710" r="1"/>
+          </g>
+          {/* Deep field — ultra-faint distant stars, very slow */}
+          <g fill="oklch(0.24 0.01 62)" style={{ animation: 'starTwinkle2 150s ease-in-out infinite', transformOrigin: 'center' }}>
+            <circle cx="55"  cy="200" r="0.5"/>
+            <circle cx="130" cy="330" r="0.4"/>
+            <circle cx="195" cy="425" r="0.5"/>
+            <circle cx="75"  cy="545" r="0.4"/>
+            <circle cx="310" cy="58"  r="0.5"/>
+            <circle cx="448" cy="32"  r="0.4"/>
+            <circle cx="600" cy="22"  r="0.5"/>
+            <circle cx="720" cy="88"  r="0.4"/>
+            <circle cx="878" cy="148" r="0.5"/>
+            <circle cx="942" cy="382" r="0.4"/>
+            <circle cx="918" cy="482" r="0.5"/>
+            <circle cx="828" cy="622" r="0.4"/>
+            <circle cx="682" cy="692" r="0.5"/>
+            <circle cx="418" cy="712" r="0.4"/>
+            <circle cx="172" cy="598" r="0.5"/>
+            <circle cx="42"  cy="702" r="0.4"/>
+            <circle cx="258" cy="142" r="0.5"/>
+            <circle cx="762" cy="678" r="0.4"/>
+            <circle cx="578" cy="696" r="0.5"/>
+            <circle cx="838" cy="282" r="0.4"/>
           </g>
         </g>
 
@@ -567,13 +614,41 @@ const Constellation = () => {
           </div>
         ))}
 
-        {/* Brain center — Cosmic Core (no text) */}
-        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 260, height: 260, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' as const, pointerEvents: 'none' }}>
-          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, oklch(0.32 0.15 45), oklch(0.18 0.04 45) 80%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px oklch(0.40 0.18 45 / 0.5), 0 0 50px oklch(0.50 0.20 45 / 0.4), 0 0 0 16px oklch(0.12 0.02 45 / 0.3)', animation: 'slowSpin 40s linear infinite' }}>
-            <div style={{ position: 'absolute', inset: -15, border: '1px dashed oklch(0.60 0.15 45 / 0.4)', borderRadius: '50%', opacity: 0.6, animation: 'slowSpin 20s linear infinite reverse' }} />
-            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, oklch(0.85 0.15 45) 0%, transparent 80%)', opacity: 0.7, animation: 'pulse-bright 3s ease-in-out infinite' }} />
-            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'oklch(0.95 0.1 45)', boxShadow: '0 0 10px oklch(0.95 0.1 45)' }} />
+        {/* Brain center — Cosmic Core */}
+        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 240, height: 240, pointerEvents: 'none' }}>
+          {/* Static lines from center to each synapse node */}
+          <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} viewBox="0 0 240 240">
+            <g stroke="oklch(0.50 0.11 76)" strokeWidth="0.7" opacity="0.42">
+              <line x1="120" y1="120" x2="120" y2="10"/>
+              <line x1="120" y1="120" x2="215" y2="65"/>
+              <line x1="120" y1="120" x2="215" y2="175"/>
+              <line x1="120" y1="120" x2="120" y2="230"/>
+              <line x1="120" y1="120" x2="25"  y2="175"/>
+              <line x1="120" y1="120" x2="25"  y2="65"/>
+            </g>
+            <g stroke="oklch(0.46 0.10 192)" strokeWidth="0.6" opacity="0.32">
+              <line x1="120" y1="120" x2="165" y2="42"/>
+              <line x1="120" y1="120" x2="210" y2="120"/>
+              <line x1="120" y1="120" x2="165" y2="198"/>
+              <line x1="120" y1="120" x2="75"  y2="198"/>
+              <line x1="120" y1="120" x2="30"  y2="120"/>
+              <line x1="120" y1="120" x2="75"  y2="42"/>
+            </g>
+          </svg>
+          {/* Sphere — gradient fades to transparent so no hard edge */}
+          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, oklch(0.48 0.18 76) 0%, oklch(0.32 0.13 74) 45%, oklch(0.14 0.04 72) 75%, transparent 100%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px oklch(0.52 0.20 76 / 0.5), 0 0 55px oklch(0.55 0.22 76 / 0.35)', animation: 'slowSpin 100s linear infinite' }}>
+            <div style={{ position: 'absolute', inset: -15, border: '1px dashed oklch(0.65 0.16 76 / 0.22)', borderRadius: '50%', animation: 'slowSpin 60s linear infinite reverse' }} />
+            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, oklch(0.82 0.16 76) 0%, transparent 80%)', opacity: 0.65, animation: 'pulse-bright 8s ease-in-out infinite' }} />
+            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'oklch(0.94 0.12 78)', boxShadow: '0 0 10px oklch(0.94 0.12 78)' }} />
           </div>
+          {/* Synapse dots — amber ring, r≈110px from center */}
+          {([[120,10],[215,65],[215,175],[120,230],[25,175],[25,65]] as [number,number][]).map(([l,t],i) => (
+            <div key={`sa${i}`} style={{ position: 'absolute', top: t, left: l, width: 7, height: 7, borderRadius: '50%', background: 'oklch(0.65 0.15 76)', transform: 'translate(-50%,-50%)', boxShadow: '0 0 9px oklch(0.65 0.15 76 / 0.8)', animation: `nodeBlip ${14 + i * 1.8}s ease-in-out ${i * 1.2}s infinite` }}/>
+          ))}
+          {/* Synapse dots — teal ring, r≈90px from center, offset 30° */}
+          {([[165,42],[210,120],[165,198],[75,198],[30,120],[75,42]] as [number,number][]).map(([l,t],i) => (
+            <div key={`st${i}`} style={{ position: 'absolute', top: t, left: l, width: 6, height: 6, borderRadius: '50%', background: 'oklch(0.58 0.11 192)', transform: 'translate(-50%,-50%)', boxShadow: '0 0 8px oklch(0.58 0.11 192 / 0.7)', animation: `nodeBlip2 ${18 + i * 2}s ease-in-out ${i * 1.4 + 2.5}s infinite` }}/>
+          ))}
         </div>
 
         {/* Primary nodes */}

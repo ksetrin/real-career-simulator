@@ -569,10 +569,10 @@ const Constellation = () => {
 
         {/* Brain center — Cosmic Core (no text) */}
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 260, height: 260, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' as const, pointerEvents: 'none' }}>
-          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, oklch(0.32 0.15 260), oklch(0.18 0.04 260) 80%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px oklch(0.40 0.18 260 / 0.5), 0 0 50px oklch(0.50 0.20 260 / 0.4), 0 0 0 16px oklch(0.12 0.02 260 / 0.3)', animation: 'slowSpin 40s linear infinite' }}>
-            <div style={{ position: 'absolute', inset: -15, border: '1px dashed oklch(0.60 0.15 260 / 0.4)', borderRadius: '50%', opacity: 0.6, animation: 'slowSpin 20s linear infinite reverse' }} />
-            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, oklch(0.85 0.15 260) 0%, transparent 80%)', opacity: 0.7, animation: 'pulse-bright 3s ease-in-out infinite' }} />
-            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'oklch(0.95 0.1 260)', boxShadow: '0 0 10px oklch(0.95 0.1 260)' }} />
+          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, oklch(0.32 0.15 45), oklch(0.18 0.04 45) 80%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px oklch(0.40 0.18 45 / 0.5), 0 0 50px oklch(0.50 0.20 45 / 0.4), 0 0 0 16px oklch(0.12 0.02 45 / 0.3)', animation: 'slowSpin 40s linear infinite' }}>
+            <div style={{ position: 'absolute', inset: -15, border: '1px dashed oklch(0.60 0.15 45 / 0.4)', borderRadius: '50%', opacity: 0.6, animation: 'slowSpin 20s linear infinite reverse' }} />
+            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, oklch(0.85 0.15 45) 0%, transparent 80%)', opacity: 0.7, animation: 'pulse-bright 3s ease-in-out infinite' }} />
+            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'oklch(0.95 0.1 45)', boxShadow: '0 0 10px oklch(0.95 0.1 45)' }} />
           </div>
         </div>
 

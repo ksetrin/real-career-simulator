@@ -62,6 +62,7 @@ interface Track {
   accent:  string;
   cost:    string;
   cta:     string;
+  requiredXp: number;
 }
 
 const PreviewQuiz = () => (
@@ -78,37 +79,16 @@ const PreviewQuiz = () => (
 
 const TRACKS: Track[] = [
   {
-    view:   'mock-interview',
-    label:  'Mock Interview',
-    sub:    '5 questions · 20 min timer',
-    desc:   'Симуляция реального технического интервью с таймером. Полный транскрипт сохраняется в Архив.',
-    icon:   <Icons.MockInterview />,
-    color:  'var(--amber)',
-    accent: 'var(--amber-faint)',
-    cost:   '1 ⚡',
-    cta:    'Launch track ›',
-  },
-  {
-    view:   'code-review',
-    label:  'Code Review',
-    sub:    'live code · feedback',
-    desc:   'Анализ и улучшение реального кода. Тренируй взгляд на баги, паттерны и лучшие практики.',
-    icon:   <Icons.CodeReview />,
+    view:   'training',
+    label:  'Quick Quiz',
+    sub:    'multi-choice · fast',
+    desc:   'Быстрые вопросы с множественным выбором. Тренируй знания без трат энергии — в любое время.',
+    icon:   <Icons.Quiz />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
-    cost:   '2 ⚡',
-    cta:    'Review ›',
-  },
-  {
-    view:   'system-design',
-    label:  'System Design',
-    sub:    'architecture track',
-    desc:   'Проектирование систем с нуля. Кэширование, балансировка нагрузки, базы данных, очереди.',
-    icon:   <Icons.SystemDesign />,
-    color:  'var(--orchid)',
-    accent: 'var(--orchid-bed)',
-    cost:   '3 ⚡',
-    cta:    'Design ›',
+    cost:   '0 ⚡',
+    cta:    'Quiz ›',
+    requiredXp: 60,
   },
   {
     view:   'behavioral',
@@ -120,6 +100,43 @@ const TRACKS: Track[] = [
     accent: 'var(--teal-bed)',
     cost:   '1 ⚡',
     cta:    'Narrate ›',
+    requiredXp: 80,
+  },
+  {
+    view:   'code-review',
+    label:  'Code Review',
+    sub:    'live code · feedback',
+    desc:   'Анализ и улучшение реального кода. Тренируй взгляд на баги, паттерны и лучшие практики.',
+    icon:   <Icons.CodeReview />,
+    color:  'var(--teal)',
+    accent: 'var(--teal-bed)',
+    cost:   '2 ⚡',
+    cta:    'Review ›',
+    requiredXp: 120,
+  },
+  {
+    view:   'mock-interview',
+    label:  'Mock Interview',
+    sub:    '5 questions · 20 min timer',
+    desc:   'Симуляция реального технического интервью с таймером. Полный транскрипт сохраняется в Архив.',
+    icon:   <Icons.MockInterview />,
+    color:  'var(--amber)',
+    accent: 'var(--amber-faint)',
+    cost:   '1 ⚡',
+    cta:    'Launch track ›',
+    requiredXp: 160,
+  },
+  {
+    view:   'system-design',
+    label:  'System Design',
+    sub:    'architecture track',
+    desc:   'Проектирование систем с нуля. Кэширование, балансировка нагрузки, базы данных, очереди.',
+    icon:   <Icons.SystemDesign />,
+    color:  'var(--orchid)',
+    accent: 'var(--orchid-bed)',
+    cost:   '3 ⚡',
+    cta:    'Design ›',
+    requiredXp: 200,
   },
   {
     view:   'salary-negotiation',
@@ -131,17 +148,7 @@ const TRACKS: Track[] = [
     accent: 'var(--hazard-bed)',
     cost:   '1 ⚡',
     cta:    'Negotiate ›',
-  },
-  {
-    view:   'training',
-    label:  'Quick Quiz',
-    sub:    'multi-choice · fast',
-    desc:   'Быстрые вопросы с множественным выбором. Тренируй знания без трат энергии — в любое время.',
-    icon:   <Icons.Quiz />,
-    color:  'var(--teal)',
-    accent: 'var(--teal-bed)',
-    cost:   '0 ⚡',
-    cta:    'Quiz ›',
+    requiredXp: 250,
   },
 ];
 
@@ -407,6 +414,9 @@ const StudioRight = () => {
 export const StudioPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
   const archiveLogs    = useGameStore(s => s.archiveLogs);
+  const level          = useGameStore(s => s.level);
+  const exp            = useGameStore(s => s.exp);
+  const totalExp       = (level - 1) * 100 + exp;
 
   const mockRuns = archiveLogs.filter(l => l.type === 'raid');
   const avgScore = mockRuns.length
@@ -460,28 +470,34 @@ export const StudioPage = () => {
                 ? Math.round(trackRuns.reduce((a, b) => a + b.score, 0) / trackRuns.length)
                 : 0;
 
+              const isUnlocked = totalExp >= track.requiredXp;
+
               return (
                 <button
                   key={track.view}
+                  disabled={!isUnlocked}
                   onClick={() => setCurrentView(track.view)}
                   style={{
-                    appearance: 'none', cursor: 'pointer', textAlign: 'left',
+                    appearance: 'none', cursor: isUnlocked ? 'pointer' : 'not-allowed', textAlign: 'left',
                     background: 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)',
-                    border: '1px solid var(--line)',
+                    border: `1px solid ${isUnlocked ? 'var(--line)' : 'oklch(0.12 0.015 55)'}`,
                     borderRadius: 'var(--r-md)',
                     padding: 20,
                     display: 'flex', flexDirection: 'column',
-                    boxShadow: 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 8px rgba(0,0,0,0.35)',
+                    boxShadow: isUnlocked ? 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 8px rgba(0,0,0,0.35)' : 'none',
                     transition: '140ms ease',
                     position: 'relative', overflow: 'hidden',
+                    opacity: isUnlocked ? 1 : 0.6,
                   }}
                   onMouseEnter={e => {
+                    if (!isUnlocked) return;
                     const el = e.currentTarget as HTMLElement;
                     el.style.borderColor = track.color;
                     el.style.transform = 'translateY(-2px)';
                     el.style.boxShadow = `inset 0 1px 0 oklch(0.35 0.022 55), 0 0 0 1px ${track.color}40, 0 8px 22px rgba(0,0,0,0.4)`;
                   }}
                   onMouseLeave={e => {
+                    if (!isUnlocked) return;
                     const el = e.currentTarget as HTMLElement;
                     el.style.borderColor = 'var(--line)';
                     el.style.transform = 'translateY(0)';
@@ -547,10 +563,10 @@ export const StudioPage = () => {
                   {/* Footer: cost + CTA */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--line)', paddingTop: 12 }}>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>
-                      cost: <strong style={{ color: 'var(--ink-03)' }}>{track.cost}</strong>
+                      {isUnlocked ? <>cost: <strong style={{ color: 'var(--ink-03)' }}>{track.cost}</strong></> : <>req: <strong style={{ color: 'var(--rust)' }}>{track.requiredXp} XP</strong></>}
                     </div>
-                    <div className="btn btn-ghost btn-sm" style={{ color: track.color }}>
-                      {track.cta}
+                    <div className={`btn btn-sm ${isUnlocked ? 'btn-ghost' : ''}`} style={{ color: isUnlocked ? track.color : 'var(--ink-05)', borderColor: isUnlocked ? undefined : 'transparent' }}>
+                      {isUnlocked ? track.cta : 'Locked'}
                     </div>
                   </div>
                 </button>

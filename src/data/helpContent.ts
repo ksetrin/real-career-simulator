@@ -51,8 +51,8 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
       },
       {
         icon: '🛠️',
-        title: 'Рефакторинг',
-        content: 'Лучший способ исправить ситуацию. Переписываешь ответ и отправляешь Оракулу снова. При оценке ≥ 90 — долг снимается и ты получаешь награду.',
+        title: 'Где прорабатывать ответы?',
+        content: 'В разделе "Archive" (Архив). Выбери любой ответ с оценкой ниже 90, нажми "Refactor", перепиши свой ответ с учетом фидбека Оракула и отправь снова. При оценке ≥ 90 — долг снимается и ты получаешь награду.',
       }
     ]
   },
@@ -125,9 +125,14 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
       }
     ]
   },
-  talents: {
+  matrix: {
     title: 'IT Competency Matrix',
     sections: [
+      {
+        icon: '🧠',
+        title: 'Как работает Матрица',
+        content: 'Это дерево талантов. Выбери навык в центре, прочитай теорию, выполни Challenge (ответь на сложный вопрос Оракулу на ≥80 баллов), и навык будет разблокирован. Нажми на любой заблокированный навык в центре чтобы увидеть требования.',
+      },
       {
         icon: '📚',
         title: 'Ветка Resume Optimization',
@@ -142,6 +147,29 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
         icon: '📈',
         title: 'Ветка Hard Engineering',
         content: 'Увеличивает крипту от стажёров и бонус EXP. (Crypto Boost, EXP Boost множители)',
+      }
+    ]
+  },
+  factions: {
+    title: 'Factions & Seasons',
+    sections: [
+      {
+        icon: '🛡️',
+        title: 'Выбор фракции',
+        content: 'Вступи в одну из 4 фракций (Frontend, Backend, DevOps, Fullstack) чтобы получить уникальные баффы и соревноваться в Сезонном Рейтинге.',
+        tips: [
+          'Смена фракции стоит 500 ◈ и сжигает 50% твоего сезонного вклада (Contribution). Выбирай с умом!',
+        ],
+      },
+      {
+        icon: '⚔️',
+        title: 'Сезонный Вклад (Contribution)',
+        content: 'Твои ответы на Арене приносят Contribution Points для твоей фракции. Фракция-победитель в конце сезона получает уникальный Артефакт для всех своих членов.',
+      },
+      {
+        icon: '🏆',
+        title: 'Личные награды',
+        content: 'Даже если твоя фракция не победит, ты получишь личную награду в зависимости от твоего ранга внутри фракции (Top 10, Top 50, и т.д.). Больше очков — лучше награда.',
       }
     ]
   },

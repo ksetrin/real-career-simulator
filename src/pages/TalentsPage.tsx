@@ -218,13 +218,13 @@ const MatrixCenter = ({
       </div>
 
       {/* Canvas */}
-      <div style={{ overflow: 'auto', flex: 1 }}>
+      <div style={{ overflow: 'auto', flex: 1, background: 'radial-gradient(75% 70% at 50% 45%, oklch(0.15 0.025 65) 0%, var(--bg-deepwell) 70%)' }}>
         <div
           style={{
             position: 'relative',
-            minWidth: 870,
-            minHeight: 480,
-            background: 'radial-gradient(75% 70% at 50% 45%, oklch(0.15 0.025 65) 0%, var(--bg-deepwell) 70%)',
+            width: 870,
+            height: 480,
+            margin: '0 auto',
           }}
         >
           {/* SVG edges layer */}
@@ -344,6 +344,23 @@ const MatrixCenter = ({
           })}
         </div>
       </div>
+
+      {/* Mobile CTA to open right drawer when a skill is selected */}
+      <style>{`
+        @media (min-width: 1181px) { .mobile-skill-cta { display: none !important; } }
+      `}</style>
+      {selectedSkill && (
+        <button
+          className="btn btn-amber btn-tall mobile-skill-cta"
+          style={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 100, boxShadow: '0 4px 12px rgba(0,0,0,0.5)' }}
+          onClick={() => {
+            const btn = document.querySelector('.drawer-toggle.right') as HTMLButtonElement;
+            if (btn) btn.click();
+          }}
+        >
+          View Skill Details ›
+        </button>
+      )}
     </div>
   );
 };

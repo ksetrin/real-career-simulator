@@ -308,13 +308,28 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
     })),
 
   setFaction: (f: FactionId) => {
-    const cats = FACTION_CATS[f] ?? [];
-    set({ faction: f, selectedCategories: cats });
-    // Onboarding: choosing a faction advances to 'arena-trial'
-    const step = get().onboardingStep;
-    if (STEP_ORDER.indexOf(step) < STEP_ORDER.indexOf('arena-trial')) {
-      set({ onboardingStep: 'arena-trial' });
-    }
+    set((state: BaseGameState) => {
+      const isSwitch = state.faction && state.faction !== f;
+      if (isSwitch && state.gold < 500) return {}; // Cannot afford switch
+
+      const cats = FACTION_CATS[f] ?? [];
+      const newContrib = isSwitch ? Math.floor(state.factionContribution / 2) : state.factionContribution;
+      const newGold = isSwitch ? state.gold - 500 : state.gold;
+
+      const step = state.onboardingStep;
+      let newStep = step;
+      if (STEP_ORDER.indexOf(step) < STEP_ORDER.indexOf('arena-trial')) {
+        newStep = 'arena-trial';
+      }
+
+      return {
+        faction: f,
+        selectedCategories: cats,
+        factionContribution: newContrib,
+        gold: newGold,
+        onboardingStep: newStep,
+      };
+    });
   },
 
   addFactionContribution: (points: number) =>

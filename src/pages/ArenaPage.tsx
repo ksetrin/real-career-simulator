@@ -650,10 +650,10 @@ const ArenaCenter = ({
               padding: '14px 18px',
               flexShrink: 0,
             }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', fontWeight: 700, marginBottom: 8 }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', fontWeight: 700, marginBottom: 8 }}>
                 ● ORACLE FEEDBACK
               </div>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.65 }}>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 15, color: 'var(--ink-01)', lineHeight: 1.65 }}>
                 {evaluation.feedback}
               </div>
             </div>
@@ -669,10 +669,10 @@ const ArenaCenter = ({
                 flexShrink: 0,
                 boxShadow: '0 0 14px var(--amber-glow)',
               }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 8 }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 8 }}>
                   ● TECH LEAD'S EXPLANATION
                 </div>
-                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12.5, color: 'var(--ink-02)', lineHeight: 1.7 }}>
+                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14.5, color: 'var(--ink-02)', lineHeight: 1.7 }}>
                   <ReactMarkdown>{mentorExplanation}</ReactMarkdown>
                 </div>
               </div>

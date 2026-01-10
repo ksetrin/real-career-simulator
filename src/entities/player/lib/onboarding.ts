@@ -40,13 +40,27 @@ const UNLOCK_AT: Partial<Record<ViewType, OnboardingStep>> = {
   problems:           'expanding',
 };
 
+export const XP_UNLOCKS: Record<ViewType, number> = {
+  arena: 0,
+  dashboard: 0,
+  archive: 10,
+  review: 10,
+  tavern: 30,
+  training: 60,
+  studio: 50,
+  mentor: 50,
+  matrix: 100,
+  factions: 150,
+  career: 200,
+  mainframe: 250,
+  'learning-paths': 300,
+};
+
 /**
- * Returns true if the given view is accessible at the current onboarding step.
+ * Returns true if the given view is accessible based on total EXP.
  */
-export function isFeatureUnlocked(view: ViewType, currentStep: OnboardingStep): boolean {
-  const requiredStep = UNLOCK_AT[view];
-  if (!requiredStep) return true; // not gated
-  return stepIndex(currentStep) >= stepIndex(requiredStep);
+export function isFeatureUnlocked(view: ViewType, currentStep: OnboardingStep, totalExp: number = 0): boolean {
+  return totalExp >= (XP_UNLOCKS[view] ?? 0);
 }
 
 /**

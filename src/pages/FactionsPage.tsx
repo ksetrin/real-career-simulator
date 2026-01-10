@@ -208,9 +208,6 @@ const FactionsLeft = () => {
         <div style={{ background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', padding: 10, fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.4 }}>
           Сменить фракцию: <b style={{ color: 'var(--rust)' }}>500 ◈</b> + <b style={{ color: 'var(--rust)' }}>−50% contribution</b> для нового сезона.
         </div>
-        <button className="btn btn-ghost btn-sm" style={{ width: '100%', marginTop: 10, justifyContent: 'center' }} disabled>
-          season active · locked ›
-        </button>
       </div>
 
     </div>
@@ -224,6 +221,7 @@ const FactionsCenter = () => {
   const currentFaction      = useGameStore(s => s.faction);
   const factionContribution = useGameStore(s => s.factionContribution);
   const setFaction          = useGameStore(s => s.actions.setFaction);
+  const gold                = useGameStore(s => s.gold);
 
   // Compute faction race totals: base + player contribution if member
   const factionTotals = FACTIONS.map(f => ({
@@ -399,8 +397,20 @@ const FactionsCenter = () => {
 
                   {/* CTA */}
                   {!isMember && (
-                    <button onClick={() => setFaction(faction.id)} className="btn btn-sm" style={{ width: '100%', justifyContent: 'center', borderColor: faction.dim, color: faction.color, background: faction.bed }}>
-                      Join {faction.initial} ›
+                    <button 
+                      onClick={() => setFaction(faction.id)} 
+                      disabled={!!currentFaction && gold < 500}
+                      className="btn btn-sm" 
+                      style={{ 
+                        width: '100%', 
+                        justifyContent: 'center', 
+                        borderColor: faction.dim, 
+                        color: faction.color, 
+                        background: faction.bed,
+                        opacity: (currentFaction && gold < 500) ? 0.5 : 1
+                      }}
+                    >
+                      {currentFaction ? 'Switch for 500 ◈' : `Join ${faction.initial} ›`}
                     </button>
                   )}
                 </div>

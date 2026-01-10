@@ -39,6 +39,9 @@ export const NavBar = () => {
   const currentView    = useGameStore(s => s.currentView);
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
   const onboardingStep = useGameStore(s => s.onboardingStep);
+  const level          = useGameStore(s => s.level);
+  const exp            = useGameStore(s => s.exp);
+  const totalExp       = (level - 1) * 100 + exp;
   const now = new Date();
   const techDebt = useGameStore(s =>
     s.archiveLogs.filter((e: ArchiveEntry) => !!e.nextReviewDate && new Date(e.nextReviewDate) <= now).length,
@@ -49,7 +52,7 @@ export const NavBar = () => {
   return (
     <nav className="navbar">
       {NAV_ITEMS.map(item => {
-        const unlocked = isFeatureUnlocked(item.view, onboardingStep);
+        const unlocked = isFeatureUnlocked(item.view, onboardingStep, totalExp);
         return (
           <button
             key={item.view}

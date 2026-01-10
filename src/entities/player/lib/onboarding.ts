@@ -13,8 +13,6 @@ export const STEP_ORDER: OnboardingStep[] = [
   'graduated',
 ];
 
-const stepIndex = (step: OnboardingStep): number => STEP_ORDER.indexOf(step);
-
 /**
  * Maps each view to the minimum onboarding step required to access it.
  * Views not listed here are always accessible.
@@ -59,7 +57,7 @@ export const XP_UNLOCKS: Record<ViewType, number> = {
 /**
  * Returns true if the given view is accessible based on total EXP.
  */
-export function isFeatureUnlocked(view: ViewType, currentStep: OnboardingStep, totalExp: number = 0): boolean {
+export function isFeatureUnlocked(view: ViewType, _currentStep: OnboardingStep, totalExp: number = 0): boolean {
   return totalExp >= (XP_UNLOCKS[view] ?? 0);
 }
 

@@ -38,7 +38,7 @@ const UNLOCK_AT: Partial<Record<ViewType, OnboardingStep>> = {
   problems:           'expanding',
 };
 
-export const XP_UNLOCKS: Record<ViewType, number> = {
+export const XP_UNLOCKS: Partial<Record<ViewType, number>> = {
   arena: 0,
   dashboard: 0,
   archive: 10,

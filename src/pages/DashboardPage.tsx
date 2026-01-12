@@ -481,9 +481,9 @@ const Constellation = () => {
             {/* Career 80%×1000=800, 48%×720=346 */}
             {isFeatureUnlocked('career', onboardingStep, totalExp) && <line x1="500" y1="360" x2="800" y2="346" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'career' ? 'flow' : 'flow-slow'}/>}
             {/* Mainframe 78%×1000=780, 72%×720=518 */}
-            <line x1="500" y1="360" x2="780" y2="518" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mainframe' ? 'flow' : 'flow-slow'}/>
+            {isFeatureUnlocked('mainframe', onboardingStep, totalExp) && <line x1="500" y1="360" x2="780" y2="518" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mainframe' ? 'flow' : 'flow-slow'}/>}
             {/* Factions 62%×1000=620, 83%×720=598 */}
-            <line x1="500" y1="360" x2="620" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'factions' ? 'flow' : 'flow-slow'}/>
+            {isFeatureUnlocked('factions', onboardingStep, totalExp) && <line x1="500" y1="360" x2="620" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'factions' ? 'flow' : 'flow-slow'}/>}
             {/* Mentor 38%×1000=380, 83%×720=598 */}
             {isFeatureUnlocked('mentor', onboardingStep, totalExp) && <line x1="500" y1="360" x2="380" y2="598" stroke="oklch(0.55 0.10 75)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mentor' ? 'flow' : 'flow-slow'}/>}
             {/* Archive 22%×1000=220, 72%×720=518 */}
@@ -497,7 +497,7 @@ const Constellation = () => {
           {/* Secondary spokes (faint, to small nodes) */}
           <g fill="none" opacity="0.3" strokeDasharray="1 6">
             {/* Review 34%×1000=340, 10%×720=72 */}
-            {isFeatureUnlocked('review', onboardingStep, totalExp) && <line x1="500" y1="360" x2="340" y2="72" stroke="oklch(0.68 0.13 320)" strokeWidth="0.8"/>}
+            {isFeatureUnlocked('review', onboardingStep, totalExp) && overdueCount > 0 && <line x1="500" y1="360" x2="340" y2="72" stroke="oklch(0.68 0.13 320)" strokeWidth="0.8"/>}
             {/* Training 66%×1000=660, 10%×720=72 */}
             {isFeatureUnlocked('training', onboardingStep, totalExp) && <line x1="500" y1="360" x2="660" y2="72" stroke="oklch(0.50 0.05 70)" strokeWidth="0.8"/>}
             {/* Tavern 50%×1000=500, 94%×720=677 */}
@@ -671,6 +671,7 @@ const Constellation = () => {
         {/* Secondary nodes */}
         {secondaryNodes.map(node => {
           if (!isFeatureUnlocked(node.view, onboardingStep, totalExp)) return null;
+          if (node.view === 'review' && overdueCount === 0) return null;
           return (
             <ModNode
               key={node.view}

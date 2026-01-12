@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/purity */
 import { useState, useMemo } from 'react';
-import { useGameStore } from '../shared/store/useGameStore';
+
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useMentor } from '../features/mentor/model/useMentor';
 import { MENTEE_ANSWERS } from '../features/mentor/data/menteeAnswers';
@@ -222,8 +222,6 @@ const MentorRight = ({
 // Main Page
 // ─────────────────────────────────────────────
 export const MentorPage = () => {
-  const level           = useGameStore(s => s.level);
-  const setCurrentView  = useGameStore(s => s.actions.setCurrentView);
 
   const { phase, currentSubmission, mentorFeedback, setMentorFeedback, result, totalMentorXP, reviewCount, error, loadSpecific, submit, reset } = useMentor();
 
@@ -264,19 +262,7 @@ export const MentorPage = () => {
     reset();
   };
 
-  // Level gate
-  if (level < 10) {
-    return (
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' as const, alignItems: 'center', justifyContent: 'center', gap: 20, padding: 40, textAlign: 'center' as const, background: 'var(--bg-deepwell)' }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: 14, color: 'var(--rust)', letterSpacing: '0.14em' }}>ACCESS DENIED</div>
-        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)' }}>Requires Level 10</div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.08em', lineHeight: 1.6 }}>
-          You are L{level}. Mentor mode unlocks at L10.
-        </div>
-        <button className="btn btn-ghost" onClick={() => setCurrentView('arena')}>Train in Arena →</button>
-      </div>
-    );
-  }
+  // Level gate removed. Access is now governed strictly by XP_UNLOCKS (via isFeatureUnlocked).
 
   const activeItem = activeIdx !== null ? queue[activeIdx] : null;
   const waitingCount = queueWithStatus.filter(q => q.status === 'waiting').length;

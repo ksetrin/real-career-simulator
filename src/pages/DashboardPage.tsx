@@ -247,6 +247,7 @@ const DashboardLeft = () => {
   const raidTickets       = useGameStore(s => s.raidTickets);
   const level             = useGameStore(s => s.level);
   const setView           = useGameStore(s => s.actions.setCurrentView);
+  const claimIdleGold     = useGameStore(s => s.actions.claimIdleGold);
   const event             = getCurrentEvent();
   const daysLeft          = getDaysUntilNextEvent();
 
@@ -327,6 +328,15 @@ const DashboardLeft = () => {
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4, letterSpacing: '0.08em' }}>
           буфер {hoursPassed.toFixed(1)} / 12 ч
         </div>
+        {idleAccumulated > 0 && (
+          <button
+            className="btn btn-teal btn-sm"
+            style={{ width: '100%', justifyContent: 'center', marginTop: 12 }}
+            onClick={() => claimIdleGold()}
+          >
+            Собрать +{idleAccumulated} ◈
+          </button>
+        )}
       </div>
 
       {/* Weekly event */}

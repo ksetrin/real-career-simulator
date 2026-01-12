@@ -11,6 +11,18 @@ export default defineConfig(({ command }) => ({
   optimizeDeps: {
     exclude: ['@huggingface/transformers'],
   },
+  build: {
+    chunkSizeWarningLimit: 4000,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            return 'vendor';
+          }
+        }
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'node',

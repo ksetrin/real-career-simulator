@@ -59,7 +59,9 @@ app.get('/api/users/search', async (req, res) => {
   }
 
   async compare(a, b) {
-    return Math.random(); // TODO: implement
+    // Naive simulated byte difference
+    const diff = Math.abs(a.length - b.length);
+    return Math.max(0, 1 - (diff / 100));
   }
 }`,
     knownIssues: ['O(n²) nested loop for comparisons', 'Memory leak: cache grows unbounded', 'Memory leak: EventEmitter listener added on every call', 'No error handling for fetch failures', 'TODO stub in production code'],

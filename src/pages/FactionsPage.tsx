@@ -206,7 +206,7 @@ const FactionsLeft = () => {
       <div className="rail-card" style={{ marginTop: 10 }}>
         <div className="rt"><span>SWITCH · COST</span></div>
         <div style={{ background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', padding: 10, fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.4 }}>
-          Сменить фракцию: <b style={{ color: 'var(--rust)' }}>500 ◈</b> + <b style={{ color: 'var(--rust)' }}>−50% contribution</b> для нового сезона.
+          Первый выбор <b>бесплатно</b>. Сменить фракцию: <b style={{ color: 'var(--rust)' }}>500 ◈</b> + <b style={{ color: 'var(--rust)' }}>−50% contribution</b> для нового сезона.
         </div>
       </div>
 
@@ -513,6 +513,37 @@ const FactionsCenter = () => {
         </div>
 
       </div>
+
+      {/* Mobile CTA to open panels */}
+      <style>{`
+        @media (min-width: 1181px) { .mobile-faction-cta { display: none !important; } }
+      `}</style>
+      <div
+        className="mobile-faction-cta"
+        style={{ position: 'fixed', bottom: 24, left: 0, right: 0, zIndex: 100, display: 'flex', justifyContent: 'center', gap: 12, pointerEvents: 'none' }}
+      >
+        <button
+          className="btn btn-tall"
+          style={{ pointerEvents: 'auto', background: 'var(--bg-02)', border: '1px solid var(--line)', color: 'var(--ink-01)', boxShadow: '0 4px 12px rgba(0,0,0,0.5)' }}
+          onClick={() => {
+            const btn = document.querySelector('.drawer-toggle.left') as HTMLButtonElement;
+            if (btn) btn.click();
+          }}
+        >
+          My Faction
+        </button>
+        <button
+          className="btn btn-tall"
+          style={{ pointerEvents: 'auto', background: 'var(--bg-02)', border: '1px solid var(--line)', color: 'var(--ink-01)', boxShadow: '0 4px 12px rgba(0,0,0,0.5)' }}
+          onClick={() => {
+            const btn = document.querySelector('.drawer-toggle.right') as HTMLButtonElement;
+            if (btn) btn.click();
+          }}
+        >
+          Rewards
+        </button>
+      </div>
+
     </div>
   );
 };

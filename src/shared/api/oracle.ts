@@ -313,3 +313,77 @@ export const evaluateRaidWithOracle = async (
 
   throw new Error('All Oracle connections failed.');
 };
+
+export const generateDeepLearningWithOracle = async (
+  question: string,
+  correctAnswer: string,
+  activeProviders: string[],
+  providerKeys: Record<string, string>,
+  providers: LLMProvider[]
+): Promise<string> => {
+  const SYSTEM_PROMPT_DEEP_LEARNING = `
+Ты — эксперт по обучению и наставник (Tech Lead). Твоя задача — помочь кандидату глубоко и надежно усвоить технический вопрос, на который он не смог дать правильный ответ (или забыл его).
+Отвечай строго в формате Markdown, используя заголовки (###). Твой ответ должен быть разбит на 4 блока:
+
+### Суть за 1 минуту
+Максимально простое (уровня ELI5) объяснение основной концепции. Без сложных терминов. В чем главная идея?
+
+### Ментальная модель
+Дай мощную ассоциацию, аналогию или паттерн, который поможет мозгу привязать эту информацию к уже известным вещам. Как это легко запомнить для собеседования?
+
+### Технические детали (Under the Hood)
+Сухой остаток: как это работает на самом деле. Ключевые термины, алгоритмы, протоколы или механизмы под капотом, которые ожидают услышать на Senior-интервью.
+
+### Самопроверка
+Один короткий, но каверзный вопрос на понимание этой темы. Не пиши на него ответ — оставь его открытым, чтобы заставить кандидата подумать.
+
+Правила:
+- Тон: профессиональный, но увлекательный.
+- Язык: русский.
+- Обязательно сохраняй структуру из 4 заголовков.
+`;
+
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT_DEEP_LEARNING },
+            { role: 'user', content: `Вопрос: ${question}\nЭталонный ответ: ${correctAnswer}` }
+          ],
+          temperature: 0.5
+        })
+      });
+
+      if (!response.ok) {
+        console.warn(`[Oracle] Provider "${provider.name}" failed to generate deep learning — HTTP ${response.status}. Trying next...`);
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      let content = data.choices[0].message.content;
+      content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return content;
+    } catch (err) {
+      console.warn(`[Oracle] Provider "${provider.name}" threw an error when generating deep learning:`, err, '— Trying next...');
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+    }
+  }
+
+  throw new Error('All Oracle connections failed.');
+};

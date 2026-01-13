@@ -1,9 +1,12 @@
 /* eslint-disable react-hooks/purity */
 import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { SCORE_PERFECT_THRESHOLD, TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useRefactorArchive } from '../features/refactor-archive/model/useRefactorArchive';
+import { generateDeepLearningWithOracle } from '../shared/api/oracle';
 import type { ArchiveEntry } from '../shared/types';
 
 // ─────────────────────────────────────────────
@@ -24,6 +27,29 @@ const RefactorDrawer = ({
     useRefactorArchive();
   const [editedAnswer, setEditedAnswer] = useState(log.details.userAnswer ?? '');
   const [confirmBurn, setConfirmBurn] = useState(false);
+
+  const [isFetchingExplanation, setIsFetchingExplanation] = useState(false);
+  const [explanationError, setExplanationError] = useState<string | null>(null);
+
+  const activeProviders = useGameStore(s => s.activeProviders);
+  const providerKeys    = useGameStore(s => s.providerKeys);
+  const providers       = useGameStore(s => s.providers);
+  const setMentorExplanationForArchive = useGameStore(s => s.actions.setMentorExplanationForArchive);
+
+  const handleGetExplanation = async () => {
+    setIsFetchingExplanation(true);
+    setExplanationError(null);
+    try {
+      const qText = log.details.question || log.title || '';
+      const aText = log.details.answer || '';
+      const expl = await generateDeepLearningWithOracle(qText, aText, activeProviders, providerKeys, providers);
+      setMentorExplanationForArchive(log.id, expl);
+    } catch (err) {
+      setExplanationError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setIsFetchingExplanation(false);
+    }
+  };
 
   const ageMs = now - new Date(log.date).getTime();
   const isOld = ageMs > 86_400_000;
@@ -104,6 +130,43 @@ const RefactorDrawer = ({
           </div>
         )}
 
+        {log.details.mentorExplanation ? (
+          <div className="instruction">
+            <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span>Tech Lead's Note</span>
+              <button 
+                onClick={handleGetExplanation} 
+                disabled={isFetchingExplanation}
+                style={{ 
+                  background: 'transparent', border: 'none', color: 'var(--amber)', 
+                  cursor: 'pointer', padding: 0, fontSize: 12, opacity: isFetchingExplanation ? 0.5 : 1 
+                }}
+                title="Перегенерировать разбор (Deep Dive)"
+              >
+                {isFetchingExplanation ? '⏳' : '🔄'}
+              </button>
+            </div>
+            <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{log.details.mentorExplanation}</ReactMarkdown></div>
+          </div>
+        ) : (
+          <div style={{ marginTop: 4 }}>
+            <button
+              className="btn btn-xs btn-ghost"
+              onClick={handleGetExplanation}
+              disabled={isFetchingExplanation}
+              style={{
+                fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--amber)', borderColor: 'var(--amber-dim)',
+                background: 'var(--amber-bed)', padding: '5px 10px', borderRadius: 'var(--r-sm)',
+                display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer',
+                opacity: isFetchingExplanation ? 0.6 : 1, width: '100%', justifyContent: 'center'
+              }}
+            >
+              {isFetchingExplanation ? '⏳ Запрашиваем разбор...' : '🧠 Глубокий разбор (Deep Dive)'}
+            </button>
+            {explanationError && <div style={{ color: 'var(--rust)', fontSize: 11, marginTop: 4 }}>{explanationError}</div>}
+          </div>
+        )}
+
         {canRefactor && (
           <div>
             <div className="t-eyebrow" style={{ marginBottom: 8, color: 'var(--amber)' }}>Refactoring Forge</div>
@@ -119,7 +182,7 @@ const RefactorDrawer = ({
                 borderRadius: 'var(--r-sm)',
                 padding: '12px 14px',
                 fontFamily: 'var(--font-sans)',
-                fontSize: 13,
+                fontSize: 15,
                 color: 'var(--ink-01)',
                 lineHeight: 1.55,
                 resize: 'vertical',
@@ -170,10 +233,10 @@ const RefactorDrawer = ({
           ) : (
             <>
               <button className="btn btn-rust btn-sm" onClick={() => { onBurn(log.id); setConfirmBurn(false); }}>
-                Confirm Burn
+                Sure?
               </button>
               <button className="btn btn-ghost btn-sm" onClick={() => setConfirmBurn(false)}>
-                Cancel
+                X
               </button>
             </>
           )}
@@ -439,6 +502,7 @@ export const ArchivePage = () => {
   const [filter, setFilter] = useState<'all' | 'debt' | 'refactored' | 'raids'>('all');
   const [search, setSearch] = useState('');
   const [selectedLog, setSelectedLog] = useState<ArchiveEntry | null>(null);
+  const [rowConfirmBurnId, setRowConfirmBurnId] = useState<string | null>(null);
 
   const isDebtEntry = (l: ArchiveEntry) => {
     if (l.type === 'raid') return false;
@@ -725,7 +789,9 @@ export const ArchivePage = () => {
                   return (
                     <tr
                       key={log.id}
+                      onClick={() => setSelectedLog(log)}
                       style={{
+                        cursor: 'pointer',
                         background: log.refactored
                           ? 'oklch(0.17 0.03 192 / 0.2)'
                           : isDebt
@@ -791,7 +857,7 @@ export const ArchivePage = () => {
                         <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end' }}>
                           {!log.refactored && log.type !== 'raid' && (
                             <button
-                              onClick={() => setSelectedLog(log)}
+                              onClick={(e) => { e.stopPropagation(); setSelectedLog(log); }}
                               className="btn btn-sm"
                               style={{
                                 fontSize: 9,
@@ -804,19 +870,41 @@ export const ArchivePage = () => {
                               Refactor
                             </button>
                           )}
-                          <button
-                            onClick={() => handleBurn(log.id)}
-                            className="btn btn-sm"
-                            style={{
-                              fontSize: 9,
-                              padding: '3px 8px',
-                              color: 'var(--rust)',
-                              borderColor: 'var(--rust-dim)',
-                              background: 'var(--rust-bed)',
-                            }}
-                          >
-                            Burn
-                          </button>
+                          {rowConfirmBurnId === log.id ? (
+                            <>
+                              <button
+                                onClick={(e) => { e.stopPropagation(); handleBurn(log.id); }}
+                                className="btn btn-sm"
+                                style={{
+                                  fontSize: 9, padding: '3px 8px', color: 'var(--rust)',
+                                  borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)',
+                                }}
+                              >
+                                Sure?
+                              </button>
+                              <button
+                                onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(null); }}
+                                className="btn btn-sm btn-ghost"
+                                style={{ fontSize: 9, padding: '3px 8px' }}
+                              >
+                                X
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(log.id); }}
+                              className="btn btn-sm"
+                              style={{
+                                fontSize: 9,
+                                padding: '3px 8px',
+                                color: 'var(--rust)',
+                                borderColor: 'var(--rust-dim)',
+                                background: 'var(--rust-bed)',
+                              }}
+                            >
+                              Burn
+                            </button>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -830,7 +918,7 @@ export const ArchivePage = () => {
         {/* Refactor overlay drawer */}
         {selectedLog && (
           <RefactorDrawer
-            log={selectedLog}
+            log={archiveLogs.find(l => l.id === selectedLog.id) || selectedLog}
             now={now}
             onClose={() => setSelectedLog(null)}
             onBurn={handleBurn}

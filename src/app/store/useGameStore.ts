@@ -122,6 +122,7 @@ export const useGameStoreImpl = create<GameState>()(
           recordTelemetry: archive.recordTelemetry,
           applyRefactorResult: archive.applyRefactorResult,
           scheduleReview: archive.scheduleReview,
+          setMentorExplanationForArchive: archive.setMentorExplanationForArchive,
           setRaidState: raid.setRaidState,
           setRaidUserAnswer: raid.setRaidUserAnswer,
           startRaid: raid.startRaid,

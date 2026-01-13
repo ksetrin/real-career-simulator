@@ -25,7 +25,6 @@ export class ErrorBoundary extends Component<Props, State> {
 
   private handleReset = (): void => {
     try {
-      localStorage.clear();
       window.location.hash = '';
       window.location.reload();
     } catch (e) {

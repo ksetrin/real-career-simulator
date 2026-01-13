@@ -165,6 +165,7 @@ export interface ArchiveSlice {
   recordTelemetry: (providerId: string | undefined, rawTokens: number | undefined, score: number) => void;
   applyRefactorResult: (logId: string, score: number, userAnswer: string, feedback: string) => void;
   scheduleReview: (logId: string, score: number) => void;
+  setMentorExplanationForArchive: (id: string, explanation: string) => void;
 }
 
 export interface RaidResultPayload {
@@ -265,6 +266,7 @@ export interface GameStoreActions {
   recordTelemetry: ArchiveSlice['recordTelemetry'];
   applyRefactorResult: ArchiveSlice['applyRefactorResult'];
   scheduleReview: ArchiveSlice['scheduleReview'];
+  setMentorExplanationForArchive: ArchiveSlice['setMentorExplanationForArchive'];
   // raid
   setRaidState: RaidSlice['setRaidState'];
   setRaidUserAnswer: RaidSlice['setRaidUserAnswer'];

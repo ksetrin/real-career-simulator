@@ -99,6 +99,18 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
         };
       }),
     })),
+
+  setMentorExplanationForArchive: (logId, explanation) =>
+    set((state: BaseGameState) => ({
+      archiveLogs: state.archiveLogs.map(log =>
+        log.id === logId
+          ? { ...log, details: { ...log.details, mentorExplanation: explanation } }
+          : log
+      ),
+      selectedLog: state.selectedLog?.id === logId
+        ? { ...state.selectedLog, details: { ...state.selectedLog.details, mentorExplanation: explanation } }
+        : state.selectedLog
+    })),
 });
 
 export const selectReviewsDueToday = (archiveLogs: ArchiveEntry[]): ArchiveEntry[] => {

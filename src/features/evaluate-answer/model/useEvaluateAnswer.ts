@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { selectCurrentQuestion, selectExpInfo } from '../../../entities/player/model/playerSlice';
 import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
 import { selectTechDebt } from '../../../entities/archive/model/archiveSlice';
-import { evaluateWithOracle } from '../../../shared/api/oracle';
+import { evaluateWithOracle, generateHintWithOracle, generateDetailedExplanationWithOracle } from '../../../shared/api/oracle';
 import { filterRecentFocus } from '../../../entities/economy/lib/focusCalc';
 import {
   SCORE_PERFECT_THRESHOLD,
@@ -30,6 +30,9 @@ export const useEvaluateAnswer = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isHintLoading, setIsHintLoading] = useState(false);
+  const [hintText, setHintText] = useState<string | null>(null);
+  const [hintError, setHintError] = useState<string | null>(null);
 
   const userAnswer = useGameStore(s => s.userAnswer);
   const activeProviders = useGameStore(s => s.activeProviders);
@@ -179,5 +182,82 @@ export const useEvaluateAnswer = () => {
     setEvaluation(null);
   };
 
-  return { isAnalyzing, evaluation, error, expInfo, handleEvaluate, handleClaim, setEvaluation };
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setHintText(null);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setHintError(null);
+  }, [currentQuestionId]);
+
+  const handleGetHint = async () => {
+    if (!currentQuestion) return;
+    setIsHintLoading(true);
+    setHintError(null);
+    setHintText(null);
+    try {
+      const hint = await generateHintWithOracle(
+        currentQuestion.question,
+        currentQuestion.answer,
+        activeProviders,
+        providerKeys,
+        providers
+      );
+      setHintText(hint);
+    } catch (err) {
+      console.warn('[useEvaluateAnswer] Failed to get hint from Oracle:', err);
+      setHintText(
+        `💡 Наводящий ориентир: тема "${currentQuestion.topic}". Попробуйте сфокусироваться на ключевых терминах и механике работы под капотом, описывающих "${currentQuestion.question}".`
+      );
+    } finally {
+      setIsHintLoading(false);
+    }
+  };
+
+  const handleIDontKnow = async () => {
+    if (currentFocus === 0 || !currentQuestion) return;
+    setIsAnalyzing(true);
+    setError(null);
+    setEvaluation(null);
+    
+    let explanation: string;
+    try {
+      explanation = await generateDetailedExplanationWithOracle(
+        currentQuestion.question,
+        currentQuestion.answer,
+        activeProviders,
+        providerKeys,
+        providers
+      );
+    } catch (err) {
+      console.warn('[useEvaluateAnswer] Failed to get explanation from Oracle:', err);
+      explanation = `### Подробный разбор темы:\n\n${currentQuestion.answer}\n\n*(Получено из локальной базы знаний из-за отсутствия подключения к Oracle)*`;
+    }
+
+    const mockEval: Evaluation = {
+      score: 0,
+      feedback: "Вы выбрали вариант 'Я не знаю'. Вопрос отправлен в ваш архив и добавлен в очередь интервального повторения (Tech Debt). Внимательно изучите разбор темы ниже, чтобы ответить правильно в следующий раз!",
+      mentorExplanation: explanation,
+      providerId: 'local/oracle'
+    };
+
+    setEvaluation(mockEval);
+    const setMentorExplanation = useGameStore.getState().actions.setMentorExplanation;
+    setMentorExplanation(explanation);
+    setIsAnalyzing(false);
+  };
+
+  return {
+    isAnalyzing,
+    evaluation,
+    error,
+    expInfo,
+    handleEvaluate,
+    handleClaim,
+    setEvaluation,
+    isHintLoading,
+    hintText,
+    hintError,
+    handleGetHint,
+    handleIDontKnow
+  };
 };

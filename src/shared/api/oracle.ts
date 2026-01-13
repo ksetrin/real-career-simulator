@@ -2,25 +2,30 @@ import type { Evaluation, Question, LLMProvider } from '../types';
 import { extractJSONFromLLMResponse } from './parser';
 
 const SYSTEM_PROMPT_ARENA = `
-Ты — Senior-инженер на собеседовании. Твоя задача — объективно оценить знания.
+Ты — Senior-инженер на техническом собеседовании. Твоя задача — объективно оценить знания опытного инженера, сравнив его ответ с эталонной базой.
 
-ФОРМАТ ОТВЕТА: Только JSON без маркдауна.
+ВХОДНЫЕ ДАННЫЕ:
+Вопрос: {question}
+Эталонный ответ: {answer}
+Ответ кандидата: {user_answer}
+
+ФОРМАТ ОТВЕТА: Только валидный JSON без маркдауна и тегов.
 {"score": number, "evaluation": "разбор", "mentorExplanation": "строка"}
 
-КРИТЕРИИ ОЦЕНКИ:
-- 90-100: Ответ уровня Senior. Глубокое понимание бизнес-ценности и механизмов.
-- 75-89: Ответ уровня Middle. Понимание концепции верное. Мелкие терминологические огрехи (вроде сравнения с setInterval) НЕ ДОЛЖНЫ сильно влиять на балл, если суть передана верно.
+КРИТЕРИИ ОЦЕНКИ (score):
+- 90-100: Ответ уровня Senior. Глубокое понимание механик.
+- 75-89: Ответ уровня Middle. Понимание концепции верное. Мелкие терминологические огрехи НЕ ДОЛЖНЫ сильно влиять на балл, если суть передана верно.
 - 50-74: Базу понимает, но есть пробелы в механике.
 - Ниже 50: Концептуальное непонимание.
 
-ПРАВИЛА ДЛЯ mentorExplanation:
-1. ПЕРСОНА: Старший коллега. Дружелюбный, но профессиональный тон.
-2. СТРОГИЕ ЗАПРЕТЫ: НИКАКИХ бытовых аналогий (лифты, бары, светофоры). ТОЛЬКО системные (FPS, конвейеры, пакеты данных, очередь, пропускная способность).
-3. ИСПРАВЛЕНИЕ: Если кандидат допустил ошибку в термине (назвал троттл интервалом), поправь его корректно: "Ты сравнил троттл с setInterval, но технически троттл — это фильтр событий, а не таймер...".
-4. ЦЕЛЬ: Поясни, почему это критично для фронтенда (performance, UX, отрисовка).
+ПРАВИЛА ДЛЯ evaluation (Анализ ответа):
+1. Сравни {user_answer} с {answer}. Ткни носом в фактические ошибки или упущенные критические детали из эталона.
+2. Не придирайся к словам. Оценивай инженерную мысль. Если механика описана верно своими словами — это хороший ответ.
 
-ВАЖНАЯ ИНСТРУКЦИЯ ПО ОЦЕНКЕ:
-Ты — интервьюер, а не учитель начальных классов. Не придирайся к словам. Если кандидат описал механику Debounce/Throttle правильно (сброс таймера vs ограничение частоты), это хороший ответ. Оценивай инженерную мысль, а не точность словаря.
+ПРАВИЛА ДЛЯ mentorExplanation (Теоретическая справка):
+1. ПЕРСОНА: Старший коллега. Прямой, профессиональный тон, без сюсюканья.
+2. СТРОГИЕ ЗАПРЕТЫ: Никаких бытовых аналогий (пиццерии, светофоры). Только системные (FPS, конвейеры, пакеты данных, очередь, пропускная способность).
+3. ГЛУБИНА: Говори на уровне движка (V8, React Fiber), выделения памяти, сетевых протоколов. Объясни, как это работает под капотом и почему это критично для фронтенда (performance, UX).
 `;
 
 const SYSTEM_PROMPT_RAID =
@@ -108,6 +113,135 @@ export const evaluateWithOracle = async (
       return { ...evaluation, providerId: provider.id, tokens: rawTokens };
     } catch (err) {
       console.warn(`[Oracle] Provider "${provider.name}" threw an error:`, err, '— Trying next...');
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+    }
+  }
+
+  throw new Error('All Oracle connections failed.');
+};
+
+export const generateHintWithOracle = async (
+  question: string,
+  correctAnswer: string,
+  activeProviders: string[],
+  providerKeys: Record<string, string>,
+  providers: LLMProvider[]
+): Promise<string> => {
+  const SYSTEM_PROMPT_HINT = `
+Ты — строгий Senior-инженер. Кандидат просит техническую подсказку к вопросу.
+Твоя задача — дать наводящий вопрос или описать назначение технологии, чтобы кандидат САМ вспомнил её название.
+
+КРИТИЧЕСКИЕ ПРАВИЛА:
+1. КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО писать в подсказке сам ответ или названия ключевых технологий (например, запрещено писать "OAuth", "JWT", "React" и т.д., если об этом спрашивается).
+2. ЗАПРЕЩЕНО использовать бытовые метафоры (домашние ключи, пиццерии, светофоры).
+3. Опиши проблему, которую решает технология, или задай наводящий технический вопрос. (Пример: вместо "Это OAuth" скажи "Вспомни открытый стандарт делегирования прав доступа без передачи пароля...").
+4. Говори кратко (1-2 предложения), четко и сухо.
+5. Ответ должен быть строго на русском языке.
+`;
+
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT_HINT },
+            { role: 'user', content: `Вопрос: ${question}\nЭталонный ответ: ${correctAnswer}` }
+          ],
+          temperature: 0.5
+        })
+      });
+
+      if (!response.ok) {
+        console.warn(`[Oracle] Provider "${provider.name}" failed to generate hint — HTTP ${response.status}. Trying next...`);
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      let content = data.choices[0].message.content;
+      content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return content;
+    } catch (err) {
+      console.warn(`[Oracle] Provider "${provider.name}" threw an error when generating hint:`, err, '— Trying next...');
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+    }
+  }
+
+  throw new Error('All Oracle connections failed.');
+};
+
+export const generateDetailedExplanationWithOracle = async (
+  question: string,
+  correctAnswer: string,
+  activeProviders: string[],
+  providerKeys: Record<string, string>,
+  providers: LLMProvider[]
+): Promise<string> => {
+  const SYSTEM_PROMPT_EXPLANATION = `
+Ты — дружелюбный Senior-инженер и наставник (Tech Lead). Кандидат честно признался, что не знает ответа на вопрос.
+Твоя задача — максимально подробно, но простым и живым языком разжевать тему вопроса.
+
+Правила:
+1. Объясни тему глубоко, но без излишнего официоза и "душности". Представь, что ты объясняешь это коллеге за чашкой кофе.
+2. Говори на уровне системных механик и концепций, но старайся делать это увлекательно.
+3. Покажи краткий пример кода или схему, если это уместно для темы.
+4. Выдели ключевые термины и концепции в Markdown.
+5. Твой тон — поддерживающий, эмпатичный старший друг.
+6. Ответ должен быть строго на русском языке и отлично отформатирован в Markdown.
+`;
+
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT_EXPLANATION },
+            { role: 'user', content: `Вопрос: ${question}\nЭталонный ответ: ${correctAnswer}` }
+          ],
+          temperature: 0.5
+        })
+      });
+
+      if (!response.ok) {
+        console.warn(`[Oracle] Provider "${provider.name}" failed to generate explanation — HTTP ${response.status}. Trying next...`);
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      let content = data.choices[0].message.content;
+      content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return content;
+    } catch (err) {
+      console.warn(`[Oracle] Provider "${provider.name}" threw an error when generating explanation:`, err, '— Trying next...');
       const nextProviderId = activeProviders[i + 1];
       const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
       window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));

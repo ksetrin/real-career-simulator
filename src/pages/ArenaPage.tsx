@@ -393,6 +393,7 @@ const ArenaRight = ({
 // ─────────────────────────────────────────────
 const ArenaCenter = ({
   isAnalyzing, evaluation, oracleError, handleEvaluate, handleClaim, mentorExplanation,
+  isHintLoading, hintText, hintError, handleGetHint, handleIDontKnow,
 }: {
   isAnalyzing: boolean;
   evaluation: ReturnType<typeof useEvaluateAnswer>['evaluation'];
@@ -400,6 +401,11 @@ const ArenaCenter = ({
   handleEvaluate: () => void;
   handleClaim: () => void;
   mentorExplanation: string | null;
+  isHintLoading: boolean;
+  hintText: string | null;
+  hintError: string | null;
+  handleGetHint: () => void;
+  handleIDontKnow: () => void;
 }) => {
 
   const currentFocus     = useGameStore(selectCurrentFocus);
@@ -512,6 +518,65 @@ const ArenaCenter = ({
         }}>
           {currentQuestion?.question ?? 'Loading question...'}
         </div>
+
+        {/* Hint Section */}
+        {!evaluation && currentQuestion && (
+          <div style={{ marginTop: 12 }}>
+            {!hintText ? (
+              <button
+                className="btn btn-xs btn-ghost"
+                onClick={handleGetHint}
+                disabled={isHintLoading || isAnalyzing}
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 10,
+                  color: 'var(--amber)',
+                  borderColor: 'var(--amber-dim)',
+                  background: 'var(--amber-bed)',
+                  padding: '5px 10px',
+                  borderRadius: 'var(--r-sm)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  cursor: 'pointer',
+                  opacity: (isHintLoading || isAnalyzing) ? 0.6 : 1,
+                }}
+              >
+                {isHintLoading ? (
+                  <>
+                    <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}>⏳</span>
+                    Думаем над подсказкой...
+                  </>
+                ) : (
+                  <>💡 Получить подсказку</>
+                )}
+              </button>
+            ) : (
+              <div style={{
+                background: 'linear-gradient(90deg, oklch(0.20 0.04 75 / 0.35), var(--bg-02))',
+                border: '1px solid var(--amber-faint)',
+                borderLeft: '3px solid var(--amber)',
+                borderRadius: 'var(--r-sm)',
+                padding: '11px 14px',
+                fontSize: 13,
+                color: 'var(--ink-02)',
+                lineHeight: 1.5,
+                boxShadow: '0 0 12px var(--amber-glow)',
+              }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', fontWeight: 700, letterSpacing: '0.1em', marginBottom: 4 }}>
+                  💡 НАВОДЯЩАЯ ПОДСКАЗКА
+                </div>
+                {hintText}
+              </div>
+            )}
+            {hintError && (
+              <div style={{ color: 'var(--rust)', fontSize: 11, marginTop: 4 }}>
+                {hintError}
+              </div>
+            )}
+          </div>
+        )}
+
         {pressureModeEnabled && <div className="warning-stripes thin" style={{ marginTop: 10, marginLeft: -22, marginRight: -22, opacity: 0.6 }} />}
       </div>
 
@@ -596,16 +661,34 @@ const ArenaCenter = ({
               <button
                 className="btn btn-ghost btn-tall"
                 onClick={skipCurrentQuestion}
-                disabled={isAnalyzing}
+                disabled={isAnalyzing || isHintLoading}
                 style={{ flexShrink: 0 }}
               >
                 skip · −0.5 ⚡
               </button>
+              
+              <button
+                className="btn btn-ghost btn-tall"
+                onClick={handleIDontKnow}
+                disabled={isAnalyzing || isHintLoading}
+                style={{
+                  flexShrink: 0,
+                  color: 'var(--rust)',
+                  borderColor: 'var(--rust-dim)',
+                  background: 'var(--rust-bed)',
+                  transition: '100ms ease',
+                  cursor: 'pointer',
+                  opacity: (isAnalyzing || isHintLoading) ? 0.6 : 1,
+                }}
+              >
+                ❓ Я не знаю
+              </button>
+
               <button
                 className="cta-jumbo"
                 onClick={handleEvaluate}
-                disabled={isAnalyzing || !userAnswer.trim()}
-                style={{ flex: 1, justifyContent: 'center', opacity: (isAnalyzing || !userAnswer.trim()) ? 0.4 : 1 }}
+                disabled={isAnalyzing || isHintLoading || !userAnswer.trim()}
+                style={{ flex: 1, justifyContent: 'center', opacity: (isAnalyzing || isHintLoading || !userAnswer.trim()) ? 0.4 : 1 }}
               >
                 {isAnalyzing ? 'Oracle is analyzing...' : 'Submit to Oracle'}
                 {!isAnalyzing && <span className="arrow">›</span>}
@@ -696,7 +779,20 @@ const ArenaCenter = ({
 // Main export — wires panels
 // ─────────────────────────────────────────────
 export const ArenaPage = () => {
-  const { isAnalyzing, evaluation, error: oracleError, expInfo, handleEvaluate, handleClaim } = useEvaluateAnswer();
+  const {
+    isAnalyzing,
+    evaluation,
+    error: oracleError,
+    expInfo,
+    handleEvaluate,
+    handleClaim,
+    isHintLoading,
+    hintText,
+    hintError,
+    handleGetHint,
+    handleIDontKnow
+  } = useEvaluateAnswer();
+  
   const techDebt          = useGameStore(selectTechDebt);
   const mentorExplanation = useGameStore(s => s.mentorExplanation);
   const skills            = useGameStore(s => s.skills) as Skills;
@@ -728,6 +824,11 @@ export const ArenaPage = () => {
         handleEvaluate={handleEvaluate}
         handleClaim={handleClaim}
         mentorExplanation={mentorExplanation}
+        isHintLoading={isHintLoading}
+        hintText={hintText}
+        hintError={hintError}
+        handleGetHint={handleGetHint}
+        handleIDontKnow={handleIDontKnow}
       />
     </PanelLayout>
   );

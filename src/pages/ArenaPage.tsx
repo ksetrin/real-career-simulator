@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/purity */
 import { useRef, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useVoiceInput } from '../features/voice-input/model/useVoiceInput';
 import { VoiceInputButton } from '../features/voice-input/ui/VoiceInputButton';
@@ -373,7 +374,7 @@ const ArenaRight = ({
           <div className="instruction">
             <div className="lbl">Tech Lead's Note</div>
             <div className="body">
-              <ReactMarkdown>{mentorExplanation}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{mentorExplanation}</ReactMarkdown>
             </div>
           </div>
         )}
@@ -625,7 +626,7 @@ const ArenaCenter = ({
                   border: '1px solid var(--line)',
                   borderRadius: 'var(--r-md)',
                   padding: '14px 50px 14px 14px',
-                  fontFamily: 'var(--font-sans)', fontSize: 13,
+                  fontFamily: 'var(--font-sans)', fontSize: 15,
                   color: 'var(--ink-01)', lineHeight: 1.55,
                   resize: 'none',
                   outline: 'none',

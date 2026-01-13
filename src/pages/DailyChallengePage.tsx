@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useDailyChallenge } from '../features/daily-challenge/model/useDailyChallenge';
 import { SCORE_PERFECT_THRESHOLD } from '../shared/constants/economy';
@@ -79,7 +80,7 @@ export const DailyChallengePage = () => {
             {evaluation.mentorExplanation && (
               <div className="instruction">
                 <div className="lbl">Explanation</div>
-                <div className="body"><ReactMarkdown>{evaluation.mentorExplanation}</ReactMarkdown></div>
+                <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{evaluation.mentorExplanation}</ReactMarkdown></div>
               </div>
             )}
             <button className="cta-jumbo" onClick={handleClaim} style={{ justifyContent: 'center' }}>

@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSolveProblem } from '../features/solve-problem/model/useSolveProblem';
 import { MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
@@ -92,7 +93,7 @@ export const ProblemsPage = () => {
                 {evaluation.mentorExplanation && (
                   <div className="instruction">
                     <div className="lbl">Oracle Analysis</div>
-                    <div className="body"><ReactMarkdown>{evaluation.mentorExplanation}</ReactMarkdown></div>
+                    <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{evaluation.mentorExplanation}</ReactMarkdown></div>
                   </div>
                 )}
                 <div style={{ display: 'flex', gap: 8 }}>

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSpacedRepetition } from '../features/spaced-repetition/model/useSpacedRepetition';
 import { LONG_TERM_STREAK } from '../entities/archive/lib/sm2';
@@ -128,7 +129,7 @@ export const ReviewPage = () => {
             {evaluation.mentorExplanation && (
               <div className="instruction">
                 <div className="lbl">Tech Lead's Note</div>
-                <div className="body"><ReactMarkdown>{evaluation.mentorExplanation}</ReactMarkdown></div>
+                <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{evaluation.mentorExplanation}</ReactMarkdown></div>
               </div>
             )}
             <button className="cta-jumbo" onClick={handleClaim} style={{ justifyContent: 'center' }}>

@@ -28,6 +28,7 @@ import { FactionsPage }          from '../pages/FactionsPage';
 import { LearningPathsPage }     from '../pages/LearningPathsPage';
 import { MentorPage }            from '../pages/MentorPage';
 import { SettingsPage }          from '../pages/SettingsPage';
+import { LabPage }               from '../pages/LabPage';
 import { OnboardingPage }        from '../pages/OnboardingPage';
 import { useNarrative }          from '../features/narrative/model/useNarrative';
 import { NarrativeModal }        from '../features/narrative/ui/NarrativeModal';
@@ -88,6 +89,7 @@ export default function App() {
       case 'learning-paths':     return <LearningPathsPage />;
       case 'mentor':             return <MentorPage />;
       case 'settings':           return <SettingsPage />;
+      case 'lab':                return <LabPage />;
       default:                   return <DashboardPage />;
     }
   };

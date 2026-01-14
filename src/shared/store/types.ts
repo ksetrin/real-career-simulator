@@ -101,6 +101,13 @@ export interface PlayerSlice {
   addFactionContribution: (points: number) => void;
   setActiveLearningPath: (id: string | null) => void;
   advanceLearningPath: (pathId: string) => void;
+  // Concept Lab
+  conceptMastery: Record<string, number>;
+  setConceptMastery: (conceptId: string, score: number) => void;
+  conceptExplanations: Record<string, string>;
+  setConceptExplanation: (conceptId: string, explanation: string) => void;
+  setCurrentQuestionId: (id: string | null) => void;
+  addExp: (amount: number) => void;
 }
 
 export interface EconomySlice {
@@ -227,6 +234,10 @@ export interface GameStoreActions {
   setActiveLearningPath: PlayerSlice['setActiveLearningPath'];
   advanceLearningPath: PlayerSlice['advanceLearningPath'];
   markNarrativeSeen: PlayerSlice['markNarrativeSeen'];
+  setConceptMastery: PlayerSlice['setConceptMastery'];
+  setConceptExplanation: PlayerSlice['setConceptExplanation'];
+  setCurrentQuestionId: PlayerSlice['setCurrentQuestionId'];
+  addExp: PlayerSlice['addExp'];
   // economy
   setGold: EconomySlice['setGold'];
   setCrypto: EconomySlice['setCrypto'];

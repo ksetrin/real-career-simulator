@@ -1,0 +1,800 @@
+import { useState, useCallback, useRef } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { useGameStore } from '../shared/store/useGameStore';
+import {
+  CONCEPT_TREE,
+  MASTERY_STUDIED,
+  MASTERY_PRACTICED,
+  isConceptUnlocked,
+  getConceptsByCategory,
+  type ConceptNode,
+} from '../data/conceptTree';
+import allQuestions from '../data/questions';
+import allQuizzes from '../data/quiz';
+import type { Question, QuizQuestion } from '../shared/types';
+import { useLabExplanation } from '../features/lab-explanation/model/useLabExplanation';
+import { useLabExam } from '../features/lab-explanation/model/useLabExam';
+
+const TIER_META = {
+  1: { label: 'Foundation',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
+  2: { label: 'Core Hooks',   color: 'var(--amber)',  dim: 'var(--amber-dim)'  },
+  3: { label: 'Intermediate', color: 'var(--orchid)', dim: 'var(--orchid-dim)' },
+  4: { label: 'Advanced',     color: 'var(--hazard)', dim: 'oklch(0.55 0.18 28)' },
+} as const;
+
+// ── Concept card ──────────────────────────────────────────────────────────────
+
+interface CardProps {
+  concept: ConceptNode;
+  mastery: number;
+  unlocked: boolean;
+  selected: boolean;
+  onClick: () => void;
+}
+
+const ConceptCard = ({ concept, mastery, unlocked, selected, onClick }: CardProps) => {
+  const tier = TIER_META[concept.tier];
+  const status = mastery >= MASTERY_PRACTICED ? 'mastered' : mastery >= MASTERY_STUDIED ? 'studied' : 'none';
+
+  const borderColor = selected
+    ? tier.color
+    : status === 'mastered' ? 'var(--teal-dim)'
+    : status === 'studied'  ? 'var(--amber-dim)'
+    : unlocked              ? 'var(--line)'
+    : 'oklch(0.10 0.012 55)';
+
+  const bg = selected
+    ? `${tier.color}12`
+    : status === 'mastered' ? 'var(--teal-bed)'
+    : status === 'studied'  ? 'var(--amber-faint)'
+    : 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)';
+
+  const statusIcon = !unlocked ? '⊘' : status === 'mastered' ? '✓' : status === 'studied' ? '◉' : '○';
+  const iconColor  = !unlocked ? 'var(--ink-05)'
+    : status === 'mastered' ? 'var(--teal)'
+    : status === 'studied'  ? 'var(--amber)'
+    : 'var(--ink-04)';
+
+  return (
+    <button
+      disabled={!unlocked}
+      onClick={onClick}
+      style={{
+        appearance: 'none', textAlign: 'left',
+        cursor: unlocked ? 'pointer' : 'not-allowed',
+        background: bg,
+        border: `1px solid ${borderColor}`,
+        borderRadius: 'var(--r-sm)',
+        padding: '10px 12px',
+        opacity: unlocked ? 1 : 0.4,
+        transition: '120ms ease',
+        boxShadow: selected ? `0 0 0 1px ${tier.color}30, inset 0 1px 0 ${tier.color}20` : 'none',
+      }}
+      onMouseEnter={e => {
+        if (!unlocked || selected) return;
+        (e.currentTarget as HTMLElement).style.borderColor = tier.dim;
+      }}
+      onMouseLeave={e => {
+        if (!unlocked || selected) return;
+        (e.currentTarget as HTMLElement).style.borderColor = borderColor;
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginBottom: mastery > 0 ? 6 : 0 }}>
+        <span style={{ fontSize: 10, color: iconColor, flexShrink: 0, marginTop: 1 }}>{statusIcon}</span>
+        <span style={{
+          fontFamily: 'var(--font-sans)', fontSize: 11.5, fontWeight: 600,
+          color: unlocked ? 'var(--ink-00)' : 'var(--ink-05)',
+          letterSpacing: '-0.01em', lineHeight: 1.35,
+        }}>
+          {concept.label}
+        </span>
+      </div>
+
+      {mastery > 0 && (
+        <div style={{ height: 2, background: 'var(--line)', borderRadius: 1, overflow: 'hidden' }}>
+          <div style={{
+            height: '100%', borderRadius: 1,
+            width: mastery >= MASTERY_PRACTICED ? '100%' : '50%',
+            background: mastery >= MASTERY_PRACTICED ? 'var(--teal)' : 'var(--amber)',
+          }} />
+        </div>
+      )}
+
+      {!unlocked && (
+        <div style={{
+          fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)',
+          marginTop: 4, letterSpacing: '0.05em', lineHeight: 1.4,
+        }}>
+          needs: {concept.requires.slice(0, 2).map(id => {
+            const n = CONCEPT_TREE.find(c => c.id === id);
+            return n?.label ?? id;
+          }).join(', ')}{concept.requires.length > 2 ? ` +${concept.requires.length - 2}` : ''}
+        </div>
+      )}
+    </button>
+  );
+};
+
+// ── Detail panel ──────────────────────────────────────────────────────────────
+
+type Tab = 'study' | 'quiz' | 'exam';
+
+interface RewardFlash { exp: number; gold: number; crypto: number }
+
+interface DetailProps {
+  concept: ConceptNode;
+  mastery: number;
+  unlocked: boolean;
+  allMastery: Record<string, number>;
+  storedExplanation: string | undefined;
+  onMark: (score: number) => void;
+  onNext?: () => void;
+  rewardFlash?: RewardFlash | null;
+}
+
+const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanation, onMark, onNext, rewardFlash }: DetailProps) => {
+  const [userInput, setUserInput]       = useState('');
+  const [tab, setTab]                   = useState<Tab>('study');
+  const [quizIdx, setQuizIdx]           = useState(0);
+  const [selectedOpts, setSelectedOpts] = useState<Set<string>>(new Set());
+  const [showAnswer, setShowAnswer]     = useState(false);
+  const [results, setResults]           = useState<boolean[]>([]);
+  const [examAnswer, setExamAnswer]     = useState('');
+
+  const tier = TIER_META[concept.tier];
+  const { generate, loading, error }                          = useLabExplanation();
+  const { evaluate: examEval, loading: examLoading,
+          error: examError, result: examResult, reset: resetExam } = useLabExam();
+
+  const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === concept.questionIds[0]);
+  const conceptQuizzes: QuizQuestion[] = allQuizzes.filter(q =>
+    concept.questionIds.some(qId => q.id.startsWith(`${qId}_quiz_`))
+  );
+  const currentQuiz = conceptQuizzes[quizIdx];
+  const quizDone    = results.length > 0 && results.length === conceptQuizzes.length;
+  const quizScore   = results.filter(Boolean).length;
+
+  const statusLabel = mastery >= MASTERY_PRACTICED ? 'MASTERED' : mastery >= MASTERY_STUDIED ? 'STUDIED' : 'NOT STARTED';
+  const statusColor = mastery >= MASTERY_PRACTICED ? 'var(--teal)' : mastery >= MASTERY_STUDIED ? 'var(--amber)' : 'var(--ink-05)';
+
+  const handleOptionToggle = (optId: string, multi: boolean) => {
+    if (showAnswer) return;
+    setSelectedOpts(prev => {
+      const next = multi ? new Set(prev) : new Set<string>();
+      if (prev.has(optId) && multi) next.delete(optId); else next.add(optId);
+      return next;
+    });
+  };
+
+  const handleCheck = () => {
+    if (selectedOpts.size === 0 || !currentQuiz) return;
+    const correctIds = new Set(currentQuiz.options.filter(o => o.isCorrect).map(o => o.id));
+    const isCorrect  = selectedOpts.size === correctIds.size && [...selectedOpts].every(id => correctIds.has(id));
+    setResults(prev => [...prev, isCorrect]);
+    setShowAnswer(true);
+  };
+
+  const handleNext = () => {
+    setSelectedOpts(new Set());
+    setShowAnswer(false);
+    setQuizIdx(i => i + 1);
+  };
+
+  const handleRestart = () => {
+    setQuizIdx(0);
+    setSelectedOpts(new Set());
+    setShowAnswer(false);
+    setResults([]);
+  };
+
+  const handleExamSubmit = useCallback(async () => {
+    if (!primaryQ || !examAnswer.trim()) return;
+    const ev = await examEval(
+      primaryQ.question,
+      (primaryQ as unknown as Record<string, string>)['answer'] ?? '',
+      examAnswer,
+    );
+    if (ev && ev.score >= 70) {
+      onMark(MASTERY_PRACTICED);
+    }
+  }, [primaryQ, examAnswer, examEval, onMark]);
+
+  const TABS: { id: Tab; label: string; color: string }[] = [
+    { id: 'study', label: 'Изучение',              color: 'var(--teal)'   },
+    { id: 'quiz',  label: `Квиз · ${conceptQuizzes.length}`, color: 'var(--orchid)' },
+    { id: 'exam',  label: 'Экзамен',               color: 'var(--amber)'  },
+  ];
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
+
+      {/* Header */}
+      <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--line)', flexShrink: 0 }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: tier.color, textTransform: 'uppercase', marginBottom: 5 }}>
+          REACT · TIER {concept.tier} · {tier.label}
+        </div>
+        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', lineHeight: 1.25, marginBottom: 5 }}>
+          {concept.label}
+        </div>
+        <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.5, marginBottom: 10 }}>
+          {concept.description}
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>mastery</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: statusColor, letterSpacing: '0.1em' }}>{statusLabel}</span>
+        </div>
+        <div style={{ height: 3, background: 'var(--line)', borderRadius: 2, overflow: 'hidden' }}>
+          <div style={{
+            height: '100%', borderRadius: 2, transition: 'width 0.3s ease',
+            width: mastery >= MASTERY_PRACTICED ? '100%' : mastery >= MASTERY_STUDIED ? '50%' : '0%',
+            background: mastery >= MASTERY_PRACTICED ? 'var(--teal)' : 'var(--amber)',
+          }} />
+        </div>
+        {rewardFlash && (
+          <div style={{
+            marginTop: 8, padding: '5px 10px', borderRadius: 'var(--r-sm)',
+            background: 'oklch(0.12 0.04 160)', border: '1px solid var(--teal-dim)',
+            display: 'flex', gap: 14, alignItems: 'center',
+            fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.08em',
+          }}>
+            <span style={{ color: 'var(--teal)', opacity: 0.7, fontSize: 8 }}>ПОЛУЧЕНО</span>
+            {rewardFlash.exp  > 0 && <span style={{ color: 'var(--teal)' }}>+{rewardFlash.exp} XP</span>}
+            {rewardFlash.gold > 0 && <span style={{ color: 'var(--amber)' }}>+{rewardFlash.gold} gold</span>}
+            {rewardFlash.crypto > 0 && <span style={{ color: 'var(--orchid)' }}>+{rewardFlash.crypto} crypto</span>}
+          </div>
+        )}
+      </div>
+
+      {/* Tab bar */}
+      {unlocked && (
+        <div style={{ display: 'flex', borderBottom: '1px solid var(--line)', flexShrink: 0 }}>
+          {TABS.map(t => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              style={{
+                flex: 1, padding: '7px 0', background: 'none', border: 'none', cursor: 'pointer',
+                fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase',
+                color: tab === t.id ? t.color : 'var(--ink-05)',
+                borderBottom: tab === t.id ? `2px solid ${t.color}` : '2px solid transparent',
+                transition: '120ms',
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Scrollable content */}
+      <div style={{ flex: 1, overflowY: 'auto' }}>
+        {!unlocked ? (
+          <div style={{ padding: 24, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 160 }}>
+            <div style={{ fontSize: 24, opacity: 0.4 }}>⊘</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', textAlign: 'center', lineHeight: 1.5, letterSpacing: '0.06em' }}>
+              Изучи все необходимые<br />концепты чтобы разблокировать
+            </div>
+          </div>
+
+        ) : tab === 'quiz' ? (
+
+          /* ── Quiz tab ── */
+          <div style={{ padding: '14px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+            {conceptQuizzes.length === 0 ? (
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', lineHeight: 1.6 }}>
+                Квиз-вопросы для этого концепта не найдены.
+              </div>
+            ) : quizDone ? (
+              /* Results screen */
+              <>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>РЕЗУЛЬТАТ КВИЗА</div>
+                <div style={{
+                  fontFamily: 'var(--font-sans)', fontSize: 36, fontWeight: 700, letterSpacing: '-0.02em',
+                  color: quizScore === conceptQuizzes.length ? 'var(--teal)' : quizScore >= Math.ceil(conceptQuizzes.length * 0.7) ? 'var(--amber)' : 'var(--rust)',
+                }}>
+                  {quizScore}/{conceptQuizzes.length}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.55 }}>
+                  {quizScore === conceptQuizzes.length
+                    ? 'Все ответы верны.'
+                    : quizScore >= Math.ceil(conceptQuizzes.length * 0.7)
+                    ? 'Хороший результат — концепт в целом понятен.'
+                    : 'Перечитай объяснение Оракула и попробуй снова.'}
+                </div>
+                {quizScore === conceptQuizzes.length && mastery < MASTERY_PRACTICED && (
+                  <button className="btn btn-sm" onClick={() => onMark(MASTERY_PRACTICED)} style={{ borderColor: 'var(--teal)', color: 'var(--teal)' }}>
+                    Отметить как освоено · +70
+                  </button>
+                )}
+                {quizScore >= Math.ceil(conceptQuizzes.length * 0.7) && quizScore < conceptQuizzes.length && mastery < MASTERY_STUDIED && (
+                  <button className="btn btn-sm" onClick={() => onMark(MASTERY_STUDIED)} style={{ borderColor: 'var(--amber)', color: 'var(--amber)' }}>
+                    Отметить как изучено · +30
+                  </button>
+                )}
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button className="btn btn-sm btn-ghost" onClick={handleRestart} style={{ flex: 1 }}>Повторить</button>
+                  <button className="btn btn-sm btn-ghost" onClick={() => setTab('study')} style={{ flex: 1 }}>К объяснению</button>
+                  <button className="btn btn-sm" onClick={() => setTab('exam')} style={{ flex: 1, borderColor: 'var(--amber)', color: 'var(--amber)' }}>
+                    Сдать экзамен →
+                  </button>
+                </div>
+                {onNext && (
+                  <button className="btn btn-sm" onClick={onNext} style={{ borderColor: 'var(--teal)', color: 'var(--teal)', width: '100%' }}>
+                    Следующий концепт →
+                  </button>
+                )}
+              </>
+            ) : currentQuiz ? (
+              /* Active quiz question */
+              <>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>
+                    ВОПРОС {quizIdx + 1} / {conceptQuizzes.length}
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)' }}>
+                    {results.filter(Boolean).length}/{results.length} верно
+                  </div>
+                </div>
+
+                <div style={{ fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.65, fontWeight: 500 }}>
+                  {currentQuiz.question}
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  {currentQuiz.options.map(opt => {
+                    const sel  = selectedOpts.has(opt.id);
+                    let bg     = sel ? 'oklch(0.14 0.02 270)' : 'oklch(0.10 0.015 55)';
+                    let border = sel ? 'var(--orchid)' : 'var(--line)';
+                    let color  = sel ? 'var(--ink-00)' : 'var(--ink-02)';
+                    if (showAnswer) {
+                      if (opt.isCorrect)      { bg = 'oklch(0.13 0.04 160)'; border = 'var(--teal)';  color = 'var(--teal)'; }
+                      else if (sel)            { bg = 'oklch(0.13 0.04 20)';  border = 'var(--rust)';  color = 'var(--rust)'; }
+                      else                     { color = 'var(--ink-05)'; border = 'oklch(0.16 0.01 55)'; }
+                    }
+                    return (
+                      <button
+                        key={opt.id}
+                        disabled={showAnswer}
+                        onClick={() => handleOptionToggle(opt.id, currentQuiz.multiSelect)}
+                        style={{
+                          appearance: 'none', textAlign: 'left', cursor: showAnswer ? 'default' : 'pointer',
+                          padding: '9px 12px', borderRadius: 'var(--r-sm)',
+                          background: bg, border: `1px solid ${border}`, color,
+                          fontSize: 12, lineHeight: 1.5, transition: '120ms ease',
+                        }}
+                      >
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, marginRight: 8, opacity: 0.5, textTransform: 'uppercase' }}>{opt.id}</span>
+                        {opt.text}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {showAnswer ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{
+                      fontFamily: 'var(--font-mono)', fontSize: 9, padding: '7px 10px',
+                      borderRadius: 'var(--r-sm)', letterSpacing: '0.06em',
+                      background: results.at(-1) ? 'oklch(0.13 0.04 160)' : 'oklch(0.13 0.04 20)',
+                      color: results.at(-1) ? 'var(--teal)' : 'var(--rust)',
+                      border: `1px solid ${results.at(-1) ? 'var(--teal-dim)' : 'oklch(0.30 0.10 20)'}`,
+                    }}>
+                      {results.at(-1) ? '✓ Верно' : '✗ Неверно — правильные выделены зелёным'}
+                    </div>
+                    <button
+                      className="btn btn-sm"
+                      onClick={handleNext}
+                      style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)' }}
+                    >
+                      {quizIdx < conceptQuizzes.length - 1 ? 'Следующий вопрос →' : 'Завершить квиз →'}
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    className="btn btn-sm"
+                    disabled={selectedOpts.size === 0}
+                    onClick={handleCheck}
+                    style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)', opacity: selectedOpts.size === 0 ? 0.4 : 1 }}
+                  >
+                    Проверить
+                  </button>
+                )}
+              </>
+            ) : null}
+          </div>
+
+        ) : tab === 'exam' ? (
+
+          /* ── Exam tab ── */
+          <div style={{ padding: '14px 20px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>ВОПРОС ЭКЗАМЕНА</div>
+              {primaryQ ? (
+                <div style={{ fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.65, fontWeight: 500, padding: '10px 12px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                  {primaryQ.question}
+                </div>
+              ) : (
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)' }}>
+                  Вопрос для этого концепта не найден.
+                </div>
+              )}
+            </div>
+
+            {primaryQ && !examResult && (
+              <>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 4 }}>ВАШ ОТВЕТ</div>
+                  <div style={{ fontSize: 10, color: 'var(--ink-04)', marginBottom: 8, lineHeight: 1.5 }}>
+                    Отвечай как на реальном собеседовании — развёрнуто, технически точно.
+                  </div>
+                  <textarea
+                    value={examAnswer}
+                    onChange={e => setExamAnswer(e.target.value)}
+                    placeholder="Опиши механику, приведи примеры, объясни edge cases..."
+                    rows={6}
+                    style={{
+                      width: '100%', boxSizing: 'border-box', resize: 'vertical', minHeight: 120,
+                      background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)',
+                      borderRadius: 'var(--r-sm)', color: 'var(--ink-01)',
+                      fontFamily: 'var(--font-sans)', fontSize: 13,
+                      padding: '8px 10px', outline: 'none',
+                    }}
+                  />
+                </div>
+                <button
+                  className="btn btn-sm"
+                  onClick={handleExamSubmit}
+                  disabled={examLoading || !examAnswer.trim()}
+                  style={{ borderColor: 'var(--amber)', color: 'var(--amber)', opacity: (examLoading || !examAnswer.trim()) ? 0.5 : 1 }}
+                >
+                  {examLoading ? 'Оракул оценивает...' : 'Сдать экзамен →'}
+                </button>
+                {examError && (
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)' }}>{examError}</div>
+                )}
+              </>
+            )}
+
+            {examResult && (
+              <>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>РЕЗУЛЬТАТ ЭКЗАМЕНА</div>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
+                  <div style={{
+                    fontFamily: 'var(--font-sans)', fontSize: 48, fontWeight: 700, letterSpacing: '-0.03em',
+                    color: examResult.score >= 70 ? 'var(--teal)' : examResult.score >= 50 ? 'var(--amber)' : 'var(--rust)',
+                    lineHeight: 1,
+                  }}>
+                    {examResult.score}
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>/100</div>
+                </div>
+
+                {examResult.score >= 70 && (
+                  <div style={{
+                    padding: '8px 12px', borderRadius: 'var(--r-sm)',
+                    background: 'oklch(0.13 0.04 160)', border: '1px solid var(--teal-dim)',
+                    fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.08em',
+                  }}>
+                    ✓ Концепт освоен — карточка выполнена
+                  </div>
+                )}
+
+                {examResult.feedback && (
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>РАЗБОР ОТВЕТА</div>
+                    <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                      {examResult.feedback}
+                    </div>
+                  </div>
+                )}
+
+                {examResult.mentorExplanation && (
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 8 }}>ОБЪЯСНЕНИЕ ОРАКУЛА</div>
+                    <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{examResult.mentorExplanation}</ReactMarkdown>
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button
+                    className="btn btn-sm btn-ghost"
+                    onClick={() => { resetExam(); setExamAnswer(''); }}
+                    style={{ flex: 1 }}
+                  >
+                    Попробовать снова
+                  </button>
+                  {onNext && (
+                    <button className="btn btn-sm" onClick={onNext} style={{ flex: 1, borderColor: 'var(--teal)', color: 'var(--teal)' }}>
+                      Следующий →
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+
+        ) : (
+
+          /* ── Study tab ── */
+          <div style={{ padding: '14px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+
+            {concept.requires.length > 0 && (
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>PREREQUISITES</div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                  {concept.requires.map(reqId => {
+                    const req  = CONCEPT_TREE.find(c => c.id === reqId);
+                    const done = (allMastery[reqId] ?? 0) >= MASTERY_STUDIED;
+                    return (
+                      <div key={reqId} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <span style={{ fontSize: 9, color: done ? 'var(--teal)' : 'var(--rust)', flexShrink: 0 }}>{done ? '✓' : '○'}</span>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: done ? 'var(--ink-02)' : 'var(--ink-04)', letterSpacing: '0.04em' }}>{req?.label ?? reqId}</span>
+                        {!done && <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--rust)' }}>· не изучен</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {primaryQ && (
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>ВОПРОС ДЛЯ ПРАКТИКИ</div>
+                <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55, padding: '10px 12px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontStyle: 'italic' }}>
+                  {primaryQ.question}
+                </div>
+              </div>
+            )}
+
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 4 }}>ЧТО ВЫ УЖЕ ЗНАЕТЕ?</div>
+              <div style={{ fontSize: 10, color: 'var(--ink-04)', marginBottom: 8, lineHeight: 1.5 }}>
+                Напиши своё понимание темы — Оракул адаптирует объяснение под твой уровень. Можно оставить пустым.
+              </div>
+              <textarea
+                value={userInput}
+                onChange={e => setUserInput(e.target.value)}
+                placeholder="Я знаю что... / Не уверен в... / Совсем не понимаю..."
+                rows={3}
+                style={{
+                  width: '100%', boxSizing: 'border-box', resize: 'vertical', minHeight: 72,
+                  background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)',
+                  borderRadius: 'var(--r-sm)', color: 'var(--ink-01)',
+                  fontFamily: 'var(--font-sans)', fontSize: 12,
+                  padding: '8px 10px', outline: 'none',
+                }}
+              />
+              <button
+                onClick={() => generate(concept, primaryQ, userInput)}
+                disabled={loading}
+                className="btn btn-sm"
+                style={{ width: '100%', marginTop: 8, borderColor: tier.color, color: tier.color, opacity: loading ? 0.6 : 1 }}
+              >
+                {loading ? 'Оракул думает...' : storedExplanation ? 'Обновить объяснение' : 'Получить объяснение от Оракула'}
+              </button>
+              {error && <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', marginTop: 6 }}>{error}</div>}
+            </div>
+
+            {storedExplanation && (
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 10 }}>ОБЪЯСНЕНИЕ ОРАКУЛА</div>
+                <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{storedExplanation}</ReactMarkdown>
+                </div>
+              </div>
+            )}
+
+          </div>
+        )}
+      </div>
+
+      {/* Actions — only in study tab */}
+      {unlocked && tab === 'study' && (
+        <div style={{ padding: '10px 20px', borderTop: '1px solid var(--line)', flexShrink: 0, display: 'flex', gap: 8 }}>
+          {mastery < MASTERY_STUDIED && (
+            <button className="btn btn-sm" onClick={() => onMark(MASTERY_STUDIED)} style={{ flex: 1, borderColor: 'var(--amber)', color: 'var(--amber)' }}>
+              Изучил(а) · +30
+            </button>
+          )}
+          {mastery >= MASTERY_STUDIED && mastery < MASTERY_PRACTICED && (
+            <button className="btn btn-sm" onClick={() => onMark(MASTERY_PRACTICED)} style={{ flex: 1, borderColor: 'var(--teal)', color: 'var(--teal)' }}>
+              Освоил(а) · +70
+            </button>
+          )}
+          {mastery >= MASTERY_PRACTICED && (
+            <div style={{ flex: 1, display: 'flex', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.1em' }}>
+              ✓ MASTERED
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ── Main page ─────────────────────────────────────────────────────────────────
+
+export const LabPage = () => {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const conceptMastery        = useGameStore(s => s.conceptMastery as Record<string, number>);
+  const conceptExplanations   = useGameStore(s => s.conceptExplanations as Record<string, string>);
+  const setConceptMastery     = useGameStore(s => s.actions.setConceptMastery);
+  const setCurrentView        = useGameStore(s => s.actions.setCurrentView);
+  const addExp                = useGameStore(s => s.actions.addExp);
+  const addGold               = useGameStore(s => s.actions.addGold);
+  const addCrypto             = useGameStore(s => s.actions.addCrypto);
+
+  const [rewardFlash, setRewardFlash] = useState<RewardFlash | null>(null);
+  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleMark = useCallback((conceptId: string, tier: number, currentMastery: number, newScore: number) => {
+    setConceptMastery(conceptId, newScore);
+    if (newScore <= currentMastery) return;
+
+    let exp = 0, gold = 0, crypto = 0;
+    if (newScore >= MASTERY_PRACTICED && currentMastery < MASTERY_PRACTICED) {
+      exp = tier * 50; gold = tier * 100; crypto = tier * 5;
+    } else if (newScore >= MASTERY_STUDIED && currentMastery < MASTERY_STUDIED) {
+      exp = tier * 25; gold = tier * 50;
+    }
+
+    if (exp > 0) addExp(exp);
+    if (gold > 0) addGold(gold);
+    if (crypto > 0) addCrypto(crypto);
+
+    if (exp > 0 || gold > 0 || crypto > 0) {
+      if (flashTimer.current) clearTimeout(flashTimer.current);
+      setRewardFlash({ exp, gold, crypto });
+      flashTimer.current = setTimeout(() => setRewardFlash(null), 2500);
+    }
+  }, [setConceptMastery, addExp, addGold, addCrypto]);
+
+  const reactConcepts = getConceptsByCategory('react');
+  const selected      = selectedId ? reactConcepts.find(c => c.id === selectedId) : null;
+
+  const tiers = ([1, 2, 3, 4] as const);
+
+  const totalStudied  = reactConcepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_STUDIED).length;
+  const totalMastered = reactConcepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_PRACTICED).length;
+
+  const getNextConceptId = (currentId: string): string | null => {
+    const sorted = [...reactConcepts].sort((a, b) => a.tier - b.tier);
+    const idx = sorted.findIndex(c => c.id === currentId);
+    for (let i = idx + 1; i < sorted.length; i++) {
+      if (isConceptUnlocked(sorted[i], conceptMastery)) return sorted[i].id;
+    }
+    return null;
+  };
+
+  const nextConceptId = selected ? getNextConceptId(selected.id) : null;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+
+      {/* Header */}
+      <div style={{
+        padding: '16px 22px',
+        borderBottom: '1px solid oklch(0.08 0.015 50)',
+        background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
+        flexShrink: 0,
+      }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--teal)', marginBottom: 5, fontWeight: 700 }}>
+              SIM LAB · CONCEPT TREE
+            </div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 3 }}>
+              Дерево концептов · React
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+              Изучи основы — разблокируй зависимости
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 16, flexShrink: 0 }}>
+            {[
+              { k: 'Изучено',   v: `${totalStudied}/${reactConcepts.length}`,  color: 'var(--amber)' },
+              { k: 'Освоено',   v: `${totalMastered}/${reactConcepts.length}`, color: 'var(--teal)'  },
+            ].map(stat => (
+              <div key={stat.k} style={{ textAlign: 'right' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 2 }}>{stat.k}</div>
+                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 700, color: stat.color, letterSpacing: '-0.02em' }}>{stat.v}</div>
+              </div>
+            ))}
+            <button
+              className="btn btn-sm btn-ghost"
+              onClick={() => setCurrentView('studio')}
+              style={{ alignSelf: 'flex-start', marginTop: 2 }}
+            >
+              ← Studio
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Body: tree + detail panel */}
+      <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+
+        {/* Concept tree — fixed narrow column */}
+        <div style={{ width: 300, flexShrink: 0, overflowY: 'auto', padding: '18px 14px', borderRight: '1px solid var(--line)' }}>
+          {tiers.map(tier => {
+            const meta         = TIER_META[tier];
+            const tierConcepts = reactConcepts.filter(c => c.tier === tier);
+            const studiedCount = tierConcepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_STUDIED).length;
+
+            return (
+              <div key={tier} style={{ marginBottom: 28 }}>
+                {/* Tier header */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: meta.color, fontWeight: 700, whiteSpace: 'nowrap' }}>
+                    TIER {tier} · {meta.label}
+                  </div>
+                  <div style={{ flex: 1, height: 1, background: `${meta.color}25` }} />
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>
+                    {studiedCount}/{tierConcepts.length} изучено
+                  </div>
+                </div>
+
+                {/* Cards grid */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 5 }}>
+                  {tierConcepts.map(concept => (
+                    <ConceptCard
+                      key={concept.id}
+                      concept={concept}
+                      mastery={conceptMastery[concept.id] ?? 0}
+                      unlocked={isConceptUnlocked(concept, conceptMastery)}
+                      selected={selectedId === concept.id}
+                      onClick={() => setSelectedId(selectedId === concept.id ? null : concept.id)}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Detail panel — takes remaining width */}
+        <div style={{
+          flex: 1,
+          minWidth: 0,
+          background: 'var(--bg-01)',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+        }}>
+          {selected ? (
+            <ConceptDetail
+              key={selected.id}
+              concept={selected}
+              mastery={conceptMastery[selected.id] ?? 0}
+              unlocked={isConceptUnlocked(selected, conceptMastery)}
+              allMastery={conceptMastery}
+              storedExplanation={conceptExplanations[selected.id]}
+              onMark={score => handleMark(selected.id, selected.tier, conceptMastery[selected.id] ?? 0, score)}
+              onNext={nextConceptId ? () => setSelectedId(nextConceptId) : undefined}
+              rewardFlash={rewardFlash}
+            />
+          ) : (
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 28, gap: 10 }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>
+                SELECT A CONCEPT
+              </div>
+              <div style={{ fontSize: 12, color: 'var(--ink-04)', textAlign: 'center', lineHeight: 1.55, maxWidth: 220 }}>
+                Нажми на концепт в дереве чтобы увидеть объяснение и начать изучение
+              </div>
+              <div style={{ marginTop: 8, padding: '8px 14px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em', lineHeight: 1.6 }}>
+                  ○ доступен · ◉ изучен · ✓ освоен<br />
+                  ⊘ заблокирован — нужны пред.
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

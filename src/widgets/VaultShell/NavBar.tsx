@@ -27,6 +27,7 @@ const VIEW_TO_NAV: Partial<Record<ViewType, ViewType>> = {
   training:             'arena',
   'daily-challenge':    'arena',
   problems:             'arena',
+  lab:                  'studio',
   'mock-interview':     'studio',
   'system-design':      'studio',
   'code-review':        'studio',

@@ -131,6 +131,10 @@ export const useGameStoreImpl = create<GameState>()(
           beginRaidEvaluation: raid.beginRaidEvaluation,
           applyRaidResult: raid.applyRaidResult,
           setOnboardingStep: onboarding.setOnboardingStep,
+          setConceptMastery: player.setConceptMastery,
+          setConceptExplanation: player.setConceptExplanation,
+          setCurrentQuestionId: player.setCurrentQuestionId,
+          addExp: player.addExp,
         },
       } as GameState;
     },

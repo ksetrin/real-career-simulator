@@ -5,6 +5,7 @@ import { STEP_ORDER } from '../lib/onboarding';
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
 import {
   EXP_FROM_SCORE_DIVISOR,
+  EXP_PER_LEVEL,
   TIER_UNLOCK_EVERY_N_LEVELS,
   CRYPTO_REWARD_DAILY_LOGIN,
   CRYPTO_STREAK_3_BONUS,
@@ -109,6 +110,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   learningPathProgress: {},
   // Wave 60: Narrative Layer
   seenNarrativeScenes: [],
+  // Concept Lab
+  conceptMastery: {},
 
   setInventory: (val) =>
     set((state: BaseGameState) => ({
@@ -344,6 +347,39 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         [pathId]: (state.learningPathProgress[pathId] ?? 0) + 1,
       },
     })),
+
+  setConceptMastery: (conceptId: string, score: number) =>
+    set((state: BaseGameState) => ({
+      conceptMastery: {
+        ...state.conceptMastery,
+        [conceptId]: Math.max((state.conceptMastery as Record<string, number>)[conceptId] ?? 0, score),
+      },
+    })),
+
+  setCurrentQuestionId: (id: string | null) => set({ currentQuestionId: id }),
+
+  conceptExplanations: {},
+
+  setConceptExplanation: (conceptId: string, explanation: string) =>
+    set((state: BaseGameState) => ({
+      conceptExplanations: {
+        ...(state.conceptExplanations as Record<string, string>),
+        [conceptId]: explanation,
+      },
+    })),
+
+  addExp: (amount: number) =>
+    set((state: BaseGameState) => {
+      let exp = state.exp + amount;
+      let level = state.level;
+      let showLevelUp = state.showLevelUp;
+      while (exp >= EXP_PER_LEVEL) {
+        exp -= EXP_PER_LEVEL;
+        level += 1;
+        showLevelUp = true;
+      }
+      return { exp, level, showLevelUp };
+    }),
 });
 
 export { selectTechDebt };

@@ -139,11 +139,16 @@ const RefactorDrawer = ({
                 disabled={isFetchingExplanation}
                 style={{ 
                   background: 'transparent', border: 'none', color: 'var(--amber)', 
-                  cursor: 'pointer', padding: 0, fontSize: 12, opacity: isFetchingExplanation ? 0.5 : 1 
+                  cursor: 'pointer', padding: 0, opacity: isFetchingExplanation ? 0.5 : 1,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center'
                 }}
                 title="Перегенерировать разбор (Deep Dive)"
               >
-                {isFetchingExplanation ? '⏳' : '🔄'}
+                {isFetchingExplanation ? (
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v4l-4 4v4l4 4v4M12 22v-4l4-4v-4l-4-4V2"/></svg>
+                ) : (
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                )}
               </button>
             </div>
             <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{log.details.mentorExplanation}</ReactMarkdown></div>
@@ -161,7 +166,11 @@ const RefactorDrawer = ({
                 opacity: isFetchingExplanation ? 0.6 : 1, width: '100%', justifyContent: 'center'
               }}
             >
-              {isFetchingExplanation ? '⏳ Запрашиваем разбор...' : '🧠 Глубокий разбор (Deep Dive)'}
+              {isFetchingExplanation ? (
+                <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v4l-4 4v4l4 4v4M12 22v-4l4-4v-4l-4-4V2"/></svg> ЗАПРАШИВАЕМ РАЗБОР...</>
+              ) : (
+                <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg> ГЛУБОКИЙ РАЗБОР (DEEP DIVE)</>
+              )}
             </button>
             {explanationError && <div style={{ color: 'var(--rust)', fontSize: 11, marginTop: 4 }}>{explanationError}</div>}
           </div>

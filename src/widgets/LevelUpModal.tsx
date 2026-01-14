@@ -1,3 +1,4 @@
+import { Icons } from '../shared/ui/Icons';
 interface LevelUpModalProps {
   level: number;
   show: boolean;
@@ -25,7 +26,7 @@ export const LevelUpModal = ({ level, show, onClose }: LevelUpModalProps) => {
         boxShadow: '0 0 40px var(--amber-glow)',
         animation: 'zoomIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards'
       }}>
-        <div style={{ fontSize: 48, marginBottom: 16 }}>🏆</div>
+        <div style={{ fontSize: 48, marginBottom: 16 }}><Icons.Check /></div>
         <h3 style={{
           fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 800,
           color: 'var(--amber)', marginBottom: 8, letterSpacing: '-0.02em', textTransform: 'uppercase'

@@ -1,3 +1,4 @@
+import { Icons } from '../../../shared/ui/Icons';
 import type { LearningPath } from '../../../shared/types';
 
 export const LEARNING_PATHS: LearningPath[] = [
@@ -6,7 +7,7 @@ export const LEARNING_PATHS: LearningPath[] = [
     title: 'Junior Frontend за 60 дней',
     description: 'Освой основы CSS, JavaScript и React для старта карьеры Frontend разработчика',
     duration: '60 дней',
-    icon: '🖥️',
+    icon: <Icons.Mainframe />,
     milestones: [
       {
         id: 'jf-1',
@@ -55,7 +56,7 @@ export const LEARNING_PATHS: LearningPath[] = [
     title: 'System Design мастер за 90 дней',
     description: 'Глубокое погружение в архитектуру, базы данных и алгоритмы для Senior-уровня',
     duration: '90 дней',
-    icon: '🏗️',
+    icon: <Icons.Career />,
     milestones: [
       {
         id: 'sdm-1',

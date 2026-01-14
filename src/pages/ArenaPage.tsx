@@ -1,3 +1,4 @@
+import { Icons } from '../shared/ui/Icons';
 /* eslint-disable react-hooks/purity */
 import { useRef, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -74,7 +75,7 @@ const ArenaLeft = () => {
         <div style={{ padding: '11px 13px' }}>
           <div className="rt" style={{ marginBottom: 8 }}>
             <span style={{ color: pressureModeEnabled ? 'var(--rust)' : 'var(--ink-04)' }}>
-              {pressureModeEnabled ? '⚠ PRESSURE MODE · ARMED · 60s' : 'PRESSURE MODE · OFF'}
+              {pressureModeEnabled ? 'PRESSURE MODE · ARMED · 60s' : 'PRESSURE MODE · OFF'}
             </span>
             <span className="grow" />
             <span className={`dot${pressureModeEnabled ? ' rust live' : ''}`} />
@@ -338,12 +339,12 @@ const ArenaRight = ({
               </div>
             )}
             <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'oklch(0.20 0.05 60 / 0.5)', border: '1px solid oklch(0.45 0.10 65)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-              <span style={{ color: 'var(--hazard)', textTransform: 'uppercase' as const }}>⚠ Event · {event.name}</span>
+              <span style={{ color: 'var(--hazard)', textTransform: 'uppercase' as const }}>Event · {event.name}</span>
               <span style={{ color: 'var(--hazard)', fontWeight: 700 }}>×{event.cryptoMultiplier.toFixed(1)} ₿</span>
             </div>
             {pressureModeEnabled && (
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                <span style={{ color: 'oklch(0.55 0.14 28)', textTransform: 'uppercase' as const }}>⚡ Pressure · armed</span>
+                <span style={{ color: 'oklch(0.55 0.14 28)', textTransform: 'uppercase' as const }}><Icons.Energy /> Pressure · armed</span>
                 <span style={{ color: 'var(--rust)', fontWeight: 700 }}>×1.50 all</span>
               </div>
             )}
@@ -545,11 +546,11 @@ const ArenaCenter = ({
               >
                 {isHintLoading ? (
                   <>
-                    <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}>⏳</span>
+                    <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}><Icons.Spinner /></span>
                     Думаем над подсказкой...
                   </>
                 ) : (
-                  <>💡 Получить подсказку</>
+                  <><Icons.Brain /> Получить подсказку</>
                 )}
               </button>
             ) : (
@@ -565,7 +566,7 @@ const ArenaCenter = ({
                 boxShadow: '0 0 12px var(--amber-glow)',
               }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', fontWeight: 700, letterSpacing: '0.1em', marginBottom: 4 }}>
-                  💡 НАВОДЯЩАЯ ПОДСКАЗКА
+                  <Icons.Brain /> НАВОДЯЩАЯ ПОДСКАЗКА
                 </div>
                 {hintText}
               </div>
@@ -665,7 +666,7 @@ const ArenaCenter = ({
                 disabled={isAnalyzing || isHintLoading}
                 style={{ flexShrink: 0 }}
               >
-                skip · −0.5 ⚡
+                skip · −0.5 <Icons.Energy />
               </button>
               
               <button
@@ -682,7 +683,7 @@ const ArenaCenter = ({
                   opacity: (isAnalyzing || isHintLoading) ? 0.6 : 1,
                 }}
               >
-                ❓ Я не знаю
+                <Icons.Help /> Я не знаю
               </button>
 
               <button

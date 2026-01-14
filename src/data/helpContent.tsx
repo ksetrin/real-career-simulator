@@ -1,3 +1,4 @@
+import { Icons } from '../shared/ui/Icons';
 import type { HelpSection } from '../widgets/HelpDrawer';
 import type { ViewType } from '../shared/types';
 
@@ -6,12 +7,12 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
     title: 'The Arena',
     sections: [
       {
-        icon: '⚔️',
+        icon: <Icons.Sword />,
         title: 'Как это работает',
         content: 'Тебе показывается реальный технический вопрос из собеседований. Ты пишешь развёрнутый ответ своими словами — ИИ-Оракул оценивает его от 0 до 100.',
       },
       {
-        icon: '🏆',
+        icon: <Icons.Check />,
         title: 'Система оценок',
         content: 'Оракул оценивает глубину и полноту ответа по трём уровням:',
         tips: [
@@ -21,12 +22,12 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
         ],
       },
       {
-        icon: '⚡',
+        icon: <Icons.Spinner />,
         title: 'Фокус (энергия)',
         content: 'Каждый ответ стоит 1 единицу Фокуса. Максимум 40 зарядов. Один заряд восстанавливается каждые 4 часа. Если фокус на нуле — подожди или купи восстановление в Таверне.',
       },
       {
-        icon: '⚠️',
+        icon: <Icons.Warning />,
         title: 'Технический долг',
         content: 'Если у тебя накопится 20+ единиц техдолга (плохих ответов старше 24 часов) — крипта на Арене перестанет начисляться. Иди в Архив и сделай Рефакторинг!',
       }
@@ -36,12 +37,12 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
     title: 'Knowledge Archive',
     sections: [
       {
-        icon: '📁',
+        icon: <Icons.Archive />,
         title: 'Что такое Архив',
         content: 'Здесь хранятся все твои ответы с Арены и результаты рейдов. Каждая запись показывает вопрос, твой ответ и оценку Оракула.',
       },
       {
-        icon: '⚠️',
+        icon: <Icons.Warning />,
         title: 'Технический долг',
         content: 'Любой ответ ниже 90 баллов становится «техдолгом» через 24 часа. При 20+ единицах долга заработок крипты блокируется!',
         tips: [
@@ -50,7 +51,7 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
         ],
       },
       {
-        icon: '🛠️',
+        icon: <Icons.Tool />,
         title: 'Где прорабатывать ответы?',
         content: 'В разделе "Archive" (Архив). Выбери любой ответ с оценкой ниже 90, нажми "Refactor", перепиши свой ответ с учетом фидбека Оракула и отправь снова. При оценке ≥ 90 — долг снимается и ты получаешь награду.',
       }
@@ -60,7 +61,7 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
     title: 'Dashboard',
     sections: [
       {
-        icon: '🏠',
+        icon: <Icons.Studio />,
         title: 'Главная — твой Офис',
         content: 'Здесь живёт твоя команда стажёров. Пока тебя нет, они работают и приносят золото каждый час. Максимальный буфер — 12 часов работы.',
       },
@@ -70,12 +71,12 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
         content: 'Стажёры зарабатывают базовое золото в час за каждый свой уровень. Навыки ветки Hard Engineering (Crypto Boost) и активный оффер дополнительно множат доход.',
       },
       {
-        icon: '⚡',
+        icon: <Icons.Spinner />,
         title: 'Фокус',
         content: 'Отображается в панели навигации. С максимумом 40 зарядов. Каждые 4 часа — +1 заряд восстанавливается. Управляй через Таверну.',
       },
       {
-        icon: '🔥',
+        icon: <Icons.Brain />,
         title: 'Стрик',
         content: 'Ежедневный заход поддерживает стрик. Стрик влияет на бонусы Daily Challenge.',
       }
@@ -85,7 +86,7 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
     title: 'Career Map',
     sections: [
       {
-        icon: '🏢',
+        icon: <Icons.Career />,
         title: 'Собеседования в компаниях',
         content: 'Каждая компания — это серия вопросов. Если средний балл всех ответов ≥ 80 — ты проходишь собеседование и получаешь постоянный оффер-контракт с множителями.',
         tips: [
@@ -94,12 +95,12 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
         ],
       },
       {
-        icon: '⚔️',
+        icon: <Icons.Sword />,
         title: 'Босс-Рейды',
-        content: '3 вопроса уровня Senior за 1 билет 🎟️. При среднем балле ≥ 80 — случайный оффер-контракт. Редкость оффера вырастает с навыками Resume Optimization в Matrix.',
+        content: '3 вопроса уровня Senior за 1 билет . При среднем балле ≥ 80 — случайный оффер-контракт. Редкость оффера вырастает с навыками Resume Optimization в Matrix.',
       },
       {
-        icon: '📜',
+        icon: <Icons.Archive />,
         title: 'Офферы-контракты',
         content: 'Постоянные мультипликаторы EXP и золота. Можно экипировать один активный контракт. Некоторые офферы имеют штраф на техдолг — выбирай внимательно!',
       }
@@ -109,17 +110,17 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
     title: 'The Mainframe',
     sections: [
       {
-        icon: '📊',
+        icon: <Icons.Mainframe />,
         title: 'Телеметрия',
         content: 'Отслеживай свою общую статистику: сколько токенов LLM потрачено, сколько ответов дано, и процент успешных ответов.',
       },
       {
-        icon: '🕸️',
+        icon: <Icons.Web />,
         title: 'Радар Уязвимостей',
         content: 'Визуализация твоих знаний по категориям. Большой радиус означает высокую компетентность.',
       },
       {
-        icon: '📁',
+        icon: <Icons.Archive />,
         title: 'Дневник и Достижения',
         content: 'Отслеживай историю своих сессий и разблокируй ачивки за особые заслуги.',
       }
@@ -129,22 +130,22 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
     title: 'IT Competency Matrix',
     sections: [
       {
-        icon: '🧠',
+        icon: <Icons.Brain />,
         title: 'Как работает Матрица',
         content: 'Это дерево талантов. Выбери навык в центре, прочитай теорию, выполни Challenge (ответь на сложный вопрос Оракулу на ≥80 баллов), и навык будет разблокирован. Нажми на любой заблокированный навык в центре чтобы увидеть требования.',
       },
       {
-        icon: '📚',
+        icon: <Icons.Archive />,
         title: 'Ветка Resume Optimization',
         content: 'Улучшает шансы получить редкий оффер после рейда или собеседования. (ATS Оптимизация, LinkedIn Присутствие, ...)',
       },
       {
-        icon: '🌸',
+        icon: <Icons.Snowflake />,
         title: 'Ветка Soft Skills',
         content: 'Снижает техдолг и делает Оракула мягче при оценке. (Leniency бонус: Оракул менее строг к формулировкам)',
       },
       {
-        icon: '📈',
+        icon: <Icons.Gear />,
         title: 'Ветка Hard Engineering',
         content: 'Увеличивает крипту от стажёров и бонус EXP. (Crypto Boost, EXP Boost множители)',
       }
@@ -154,7 +155,7 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
     title: 'Factions & Seasons',
     sections: [
       {
-        icon: '🛡️',
+        icon: <Icons.Shield />,
         title: 'Выбор фракции',
         content: 'Вступи в одну из 4 фракций (Frontend, Backend, DevOps, Fullstack) чтобы получить уникальные баффы и соревноваться в Сезонном Рейтинге.',
         tips: [
@@ -162,12 +163,12 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
         ],
       },
       {
-        icon: '⚔️',
+        icon: <Icons.Sword />,
         title: 'Сезонный Вклад (Contribution)',
         content: 'Твои ответы на Арене приносят Contribution Points для твоей фракции. Фракция-победитель в конце сезона получает уникальный Артефакт для всех своих членов.',
       },
       {
-        icon: '🏆',
+        icon: <Icons.Check />,
         title: 'Личные награды',
         content: 'Даже если твоя фракция не победит, ты получишь личную награду в зависимости от твоего ранга внутри фракции (Top 10, Top 50, и т.д.). Больше очков — лучше награда.',
       }
@@ -177,22 +178,22 @@ export const HELP_CONTENT: Partial<Record<ViewType, { title: string; sections: H
     title: 'Training Grounds',
     sections: [
       {
-        icon: '📚',
+        icon: <Icons.Archive />,
         title: 'Что такое Тренировка',
         content: 'Быстрые тесты с вариантами ответов. Не нужно писать длинные ответы — просто выбери правильный. Хорошо для повторения и быстрой прокачки EXP.',
       },
       {
-        icon: '⚡',
+        icon: <Icons.Spinner />,
         title: 'Фокус и награды',
         content: 'Каждый тест тратит 1 Фокус. Правильный ответ = +5 EXP в тему вопроса. Неправильный ответ = только списание фокуса, EXP не дает.',
       },
       {
-        icon: '🎟️',
+        icon: <Icons.Ticket />,
         title: 'Отличие от Арены',
         content: 'На Арене ты пишешь развёрнутые ответы — получаешь больше EXP, золота и крипты. Тренировка — для быстрой прокачки новых тем без техдолга.',
       },
       {
-        icon: '💡',
+        icon: <Icons.Brain />,
         title: 'Советы',
         content: 'Используй фильтр категорий и уровней (T1-T5) чтобы сосредоточиться на слабых местах. Тренировка не создаёт техдолг.',
       }

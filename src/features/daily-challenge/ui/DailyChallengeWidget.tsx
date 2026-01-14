@@ -1,3 +1,4 @@
+import { Icons } from '../../../shared/ui/Icons';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { DAILY_CHALLENGE_BONUS_GOLD, DAILY_CHALLENGE_STANDARD_GOLD } from '../../../shared/constants/economy';
 import { isWithinBonusWindow } from '../../../entities/player/lib/dailyChallenge';
@@ -62,7 +63,7 @@ export const DailyChallengeWidget = ({ onStart }: Props) => {
             {isCompleted
               ? 'Come back tomorrow for a new challenge.'
               : inBonus
-                ? <><span style={{ fontWeight: 700, color: 'var(--amber)' }}>⚡ Bonus active: +{DAILY_CHALLENGE_BONUS_GOLD}◈</span> — first 2 hours of the day!</>
+                ? <><span style={{ fontWeight: 700, color: 'var(--amber)' }}><Icons.Energy /> Bonus active: +{DAILY_CHALLENGE_BONUS_GOLD}◈</span> — first 2 hours of the day!</>
                 : <>Answer today's question for <span style={{ fontWeight: 600, color: 'var(--rust)' }}>+{DAILY_CHALLENGE_STANDARD_GOLD}◈</span>. No Focus cost.</>
             }
           </p>

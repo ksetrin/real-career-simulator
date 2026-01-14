@@ -206,7 +206,7 @@ export const useEvaluateAnswer = () => {
     } catch (err) {
       console.warn('[useEvaluateAnswer] Failed to get hint from Oracle:', err);
       setHintText(
-        `💡 Наводящий ориентир: тема "${currentQuestion.topic}". Попробуйте сфокусироваться на ключевых терминах и механике работы под капотом, описывающих "${currentQuestion.question}".`
+        `<Icons.Brain /> Наводящий ориентир: тема "${currentQuestion.topic}". Попробуйте сфокусироваться на ключевых терминах и механике работы под капотом, описывающих "${currentQuestion.question}".`
       );
     } finally {
       setIsHintLoading(false);

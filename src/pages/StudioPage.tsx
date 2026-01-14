@@ -1,9 +1,11 @@
+import { Icons } from '../shared/ui/Icons';
 /* eslint-disable react-hooks/purity */
 import type { CSSProperties, ReactElement } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { computeReadiness, getTopWeaknesses } from '../entities/archive/lib/weaknessCalc';
 import type { ViewType } from '../shared/types';
+import type { ReactNode } from 'react';
 
 const FACTION_STUDIO_BUFF: Record<string, { label: string; value: string }> = {
   frontend:  { label: 'Frontend Federation', value: '×1.10 PR Points в Live Code и Code Review' },
@@ -14,7 +16,15 @@ const FACTION_STUDIO_BUFF: Record<string, { label: string; value: string }> = {
 
 const s: CSSProperties = { display: 'block' };
 
-const Icons = {
+const StudioIcons = {
+  Lab: () => (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={s}>
+      <circle cx="12" cy="5" r="2"/>
+      <path d="M12 7v4M8 11H6a2 2 0 0 0-2 2v1a4 4 0 0 0 8 0v-1a2 2 0 0 0-2-2h-2"/>
+      <path d="M16 11h2a2 2 0 0 1 2 2v1a4 4 0 0 1-8 0v-1a2 2 0 0 1 2-2h2"/>
+      <line x1="12" y1="11" x2="12" y2="15"/>
+    </svg>
+  ),
   Quiz: () => (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={s}>
       <rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -60,7 +70,7 @@ interface Track {
   icon:    ReactElement;
   color:   string;
   accent:  string;
-  cost:    string;
+  cost:    ReactNode;
   cta:     string;
   requiredXp: number;
 }
@@ -77,16 +87,47 @@ const PreviewQuiz = () => (
   </div>
 );
 
+const PreviewLab = () => (
+  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', overflow: 'hidden' }}>
+    {[
+      { label: 'JSX',         color: 'var(--teal)',   done: true  },
+      { label: 'useState',    color: 'var(--teal)',   done: true  },
+      { label: 'useEffect',   color: 'var(--amber)',  done: false },
+      { label: 'Fiber',       color: 'var(--orchid)', done: false },
+      { label: 'useCallback', color: 'var(--hazard)', done: false },
+    ].map((node, i) => (
+      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+        <div style={{ padding: '2px 7px', border: `1px solid ${node.done ? node.color : 'var(--line)'}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 7, color: node.done ? node.color : 'var(--ink-05)', background: node.done ? `${node.color}15` : 'transparent', whiteSpace: 'nowrap', letterSpacing: '0.06em' }}>
+          {node.done ? '✓ ' : ''}{node.label}
+        </div>
+        {i < 4 && <span style={{ color: 'var(--ink-05)', fontSize: 8 }}>→</span>}
+      </div>
+    ))}
+  </div>
+);
+
 const TRACKS: Track[] = [
+  {
+    view:   'lab',
+    label:  'Concept Lab',
+    sub:    'concept tree · learn first',
+    desc:   'Дерево зависимостей концептов. Изучи основы — разблокируй сложные темы. Объяснение Оракула + прогресс освоения.',
+    icon:   <StudioIcons.Lab />,
+    color:  'var(--teal)',
+    accent: 'var(--teal-bed)',
+    cost:   <>0 <Icons.Energy /></>,
+    cta:    'Open tree ›',
+    requiredXp: 0,
+  },
   {
     view:   'training',
     label:  'Quick Quiz',
     sub:    'multi-choice · fast',
     desc:   'Быстрые вопросы с множественным выбором. Тренируй знания без трат энергии — в любое время.',
-    icon:   <Icons.Quiz />,
+    icon:   <StudioIcons.Quiz />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
-    cost:   '0 ⚡',
+    cost:   <>0 <Icons.Energy /></>,
     cta:    'Quiz ›',
     requiredXp: 60,
   },
@@ -95,10 +136,10 @@ const TRACKS: Track[] = [
     label:  'Behavioral',
     sub:    'STAR method',
     desc:   'Ситуационные и поведенческие вопросы по методу STAR. Прокачай storytelling.',
-    icon:   <Icons.Behavioral />,
+    icon:   <StudioIcons.Behavioral />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
-    cost:   '1 ⚡',
+    cost:   <>1 <Icons.Energy /></>,
     cta:    'Narrate ›',
     requiredXp: 80,
   },
@@ -107,10 +148,10 @@ const TRACKS: Track[] = [
     label:  'Code Review',
     sub:    'live code · feedback',
     desc:   'Анализ и улучшение реального кода. Тренируй взгляд на баги, паттерны и лучшие практики.',
-    icon:   <Icons.CodeReview />,
+    icon:   <StudioIcons.CodeReview />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
-    cost:   '2 ⚡',
+    cost:   <>2 <Icons.Energy /></>,
     cta:    'Review ›',
     requiredXp: 120,
   },
@@ -119,10 +160,10 @@ const TRACKS: Track[] = [
     label:  'Mock Interview',
     sub:    '5 questions · 20 min timer',
     desc:   'Симуляция реального технического интервью с таймером. Полный транскрипт сохраняется в Архив.',
-    icon:   <Icons.MockInterview />,
+    icon:   <StudioIcons.MockInterview />,
     color:  'var(--amber)',
     accent: 'var(--amber-faint)',
-    cost:   '1 ⚡',
+    cost:   <>1 <Icons.Energy /></>,
     cta:    'Launch track ›',
     requiredXp: 160,
   },
@@ -131,10 +172,10 @@ const TRACKS: Track[] = [
     label:  'System Design',
     sub:    'architecture track',
     desc:   'Проектирование систем с нуля. Кэширование, балансировка нагрузки, базы данных, очереди.',
-    icon:   <Icons.SystemDesign />,
+    icon:   <StudioIcons.SystemDesign />,
     color:  'var(--orchid)',
     accent: 'var(--orchid-bed)',
-    cost:   '3 ⚡',
+    cost:   <>3 <Icons.Energy /></>,
     cta:    'Design ›',
     requiredXp: 200,
   },
@@ -143,10 +184,10 @@ const TRACKS: Track[] = [
     label:  'Salary Negotiation',
     sub:    'offer strategy',
     desc:   'Переговоры об оффере с уверенностью. Anchoring, counter-offers, equity breakdown.',
-    icon:   <Icons.Salary />,
+    icon:   <StudioIcons.Salary />,
     color:  'var(--hazard)',
     accent: 'var(--hazard-bed)',
-    cost:   '1 ⚡',
+    cost:   <>1 <Icons.Energy /></>,
     cta:    'Negotiate ›',
     requiredXp: 250,
   },
@@ -390,7 +431,7 @@ const StudioRight = () => {
       {/* Pressure Mode */}
       <div className="rail-card" style={{ marginTop: 14, borderLeft: `3px solid ${pressureModeEnabled ? 'var(--rust)' : 'var(--line)'}` }}>
         <div className="rt">
-          <span style={{ color: pressureModeEnabled ? 'var(--rust)' : 'var(--ink-04)' }}>⚡ PRESSURE</span>
+          <span style={{ color: pressureModeEnabled ? 'var(--rust)' : 'var(--ink-04)' }}><Icons.Energy /> PRESSURE</span>
           <span className="grow" />
           <span className="pill" style={{ color: pressureModeEnabled ? 'var(--rust)' : 'var(--ink-05)', borderColor: pressureModeEnabled ? 'var(--rust-dim)' : 'var(--line)', background: pressureModeEnabled ? 'var(--rust-bed)' : 'transparent' }}>
             {pressureModeEnabled ? 'ARMED' : 'OFF'}
@@ -505,6 +546,7 @@ export const StudioPage = () => {
                   }}
                 >
                   {/* Preview visualization */}
+                  {track.view === 'lab'               && <PreviewLab />}
                   {track.view === 'mock-interview'    && <PreviewMockInterview hasRuns={mockRuns.length > 0} />}
                   {track.view === 'code-review'       && <PreviewCodeReview />}
                   {track.view === 'system-design'     && <PreviewSystemDesign />}

@@ -251,6 +251,80 @@ export const generateDetailedExplanationWithOracle = async (
   throw new Error('All Oracle connections failed.');
 };
 
+export const teachConceptWithOracle = async (
+  conceptLabel: string,
+  conceptDescription: string,
+  question: string,
+  correctAnswer: string,
+  userSelfAssessment: string,
+  activeProviders: string[],
+  providerKeys: Record<string, string>,
+  providers: LLMProvider[]
+): Promise<string> => {
+  const hasAssessment = userSelfAssessment.trim().length > 10;
+
+  const SYSTEM_PROMPT = `Ты — Senior-инженер и технический наставник. Объясни технический концепт разработчику, готовящемуся к собеседованию.
+
+ПРАВИЛА:
+1. Технический язык уровня Middle/Senior. Не разжёвывай очевидное.
+2. ЗАПРЕЩЕНО: бытовые аналогии (пиццерия, светофор, ключи от дома). Только технические (event loop, heap, call stack, garbage collector, React Fiber, сетевые протоколы).
+3. Объясни механику под капотом: движок, память, среда выполнения — конкретно.
+4. ${hasAssessment ? 'Разработчик описал своё понимание — сфокусируйся на пробелах и нюансах, не повторяй то что он уже знает.' : 'Разработчик не указал самооценку — дай полное техническое объяснение концепта.'}
+5. Ответ в Markdown: ### для разделов, \`code\` для терминов, блоки кода для примеров.
+6. Строго на русском языке.`;
+
+  const contextBlock = correctAnswer
+    ? `\nЭталонный ответ (для контекста, НЕ пересказывай дословно): ${correctAnswer}`
+    : '';
+  const userMsg = hasAssessment
+    ? `Концепт: ${conceptLabel}\nОписание: ${conceptDescription}\nВопрос для практики: ${question}${contextBlock}\n\nСамооценка разработчика:\n${userSelfAssessment}`
+    : `Концепт: ${conceptLabel}\nОписание: ${conceptDescription}\nВопрос для практики: ${question}${contextBlock}`;
+
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            { role: 'user', content: userMsg },
+          ],
+          temperature: 0.4,
+        }),
+      });
+
+      if (!response.ok) {
+        console.warn(`[Oracle] Provider "${provider.name}" failed to teach concept — HTTP ${response.status}. Trying next...`);
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      let content = data.choices[0].message.content;
+      content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return content;
+    } catch (err) {
+      console.warn(`[Oracle] Provider "${provider.name}" threw an error when teaching concept:`, err, '— Trying next...');
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+    }
+  }
+
+  throw new Error('All Oracle connections failed.');
+};
+
 export const evaluateRaidWithOracle = async (
   questions: Question[],
   answers: string[],

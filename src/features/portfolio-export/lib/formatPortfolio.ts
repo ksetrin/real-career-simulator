@@ -38,7 +38,7 @@ export const formatPortfolio = (data: PortfolioData): string => {
     `📊 Level ${data.level} Engineer  |  EXP: ${data.exp}/100`,
     `🔥 ${data.streak}d login streak  |  📅 ${data.dailyChallengeStreak}d challenge streak`,
     '',
-    `✅ ${totalAnswers} questions answered  |  ∅ ${avgScore}/100 avg score`,
+    `[OK] ${totalAnswers} questions answered  |  ∅ ${avgScore}/100 avg score`,
     `🏅 ${data.clearedQuestions.length} First-Clears  |  🧬 ${longTermCount} in Long-term Memory`,
     `🔮 ${data.unlockedSkills.length} skills unlocked`,
     '',

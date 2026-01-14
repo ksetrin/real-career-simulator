@@ -88,7 +88,7 @@ export const PrestigeSection = () => {
       ) : (
         <div style={{ marginTop: 10 }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', letterSpacing: '0.1em', textAlign: 'center' as const, marginBottom: 8, textTransform: 'uppercase' as const }}>
-            ⚠ Сбросит уровень, скиллы и архив. Уверен?
+            ВНИМАНИЕ: Сбросит уровень, скиллы и архив. Уверен?
           </div>
           <div style={{ display: 'flex', gap: 6 }}>
             <button

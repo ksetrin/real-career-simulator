@@ -88,6 +88,7 @@ export type ViewType =
   | 'dashboard'
   | 'arena'
   | 'studio'
+  | 'lab'
   | 'matrix'
   | 'talents'      // legacy alias → matrix
   | 'career'
@@ -132,7 +133,7 @@ export interface LearningPath {
   title: string;
   description: string;
   duration: string;
-  icon: string;
+  icon: import('react').ReactNode;
   milestones: LearningMilestone[];
 }
 

@@ -1,3 +1,4 @@
+import { Icons } from '../shared/ui/Icons';
 import { useRef, useEffect } from 'react';
 import { COMPANIES } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -52,7 +53,7 @@ export const RaidPage = () => {
         display: 'flex', alignItems: 'center', gap: 14,
       }}>
         <div style={{ fontFamily: 'var(--font-display)', fontSize: 16, color: 'var(--rust)', letterSpacing: '0.08em' }}>
-          ⚔ BOSS RAID
+          <Icons.Sword /> BOSS RAID
         </div>
         {company && (
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.1em' }}>
@@ -120,7 +121,7 @@ export const RaidPage = () => {
         {/* Evaluating */}
         {raidState === 'evaluating' && (
           <div style={{ textAlign: 'center' as const, paddingTop: 60 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, color: 'var(--rust)', letterSpacing: '0.1em', marginBottom: 16 }}>⚔</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, color: 'var(--rust)', letterSpacing: '0.1em', marginBottom: 16 }}><Icons.Sword /></div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--rust)', letterSpacing: '0.14em', animation: 'blink 1.4s steps(2) infinite' }}>
               THE BOSS IS JUDGING...
             </div>

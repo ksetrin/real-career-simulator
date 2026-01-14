@@ -1,3 +1,4 @@
+import { Icons } from '../../../shared/ui/Icons';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { selectReviewsDueToday } from '../../../entities/archive/model/archiveSlice';
 import { LONG_TERM_STREAK } from '../../../entities/archive/lib/sm2';
@@ -24,7 +25,7 @@ export const ReviewWidget = ({ onStart }: Props) => {
       <div style={{
         position: 'absolute', top: 0, right: 0, padding: '16px',
         fontSize: '48px', opacity: 0.1, pointerEvents: 'none', userSelect: 'none'
-      }}>🧠</div>
+      }}><Icons.Brain /></div>
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px',
         position: 'relative', zIndex: 10

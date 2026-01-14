@@ -1,3 +1,4 @@
+import { Icons } from '../shared/ui/Icons';
 import { useEffect, useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { COMPANIES } from '../shared/constants';
@@ -139,7 +140,7 @@ const CareerCenter = () => {
             Tickets
           </div>
           <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--orchid)', fontVariantNumeric: 'tabular-nums' as const }}>
-            {raidTickets} 🎟
+            {raidTickets} <Icons.Ticket />
           </div>
         </div>
       </div>
@@ -173,7 +174,7 @@ const CareerCenter = () => {
             </div>
             <div style={{ display: 'flex', gap: 20, fontFamily: 'var(--font-mono)', fontSize: 10, marginBottom: 16 }}>
               {[
-                { k: 'cost',     v: '1 🎟', color: 'var(--orchid)' },
+                { k: 'cost',     v: '1 <Icons.Ticket />', color: 'var(--orchid)' },
                 { k: 'pass ≥',   v: '75',   color: 'var(--amber)' },
                 { k: 'reward',   v: 'offer', color: 'var(--teal)' },
               ].map(s => (

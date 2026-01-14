@@ -1,3 +1,4 @@
+import { Icons } from '../../../shared/ui/Icons';
 import type { ArchiveEntry } from '../../../shared/types';
 
 interface LogEntryCardProps {
@@ -24,7 +25,7 @@ export const LogEntryCard = ({ log, rotting, onSelect, onBurn }: LogEntryCardPro
         style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0, flex: 1, marginRight: 16 }}
       >
         <span style={{ fontSize: 24, flexShrink: 0, color: 'var(--ink-03)' }}>
-          {log.refactored ? '⚙️' : log.type === 'legendary' ? '₿' : '☠️'}
+          {log.refactored ? <Icons.Gear /> : log.type === 'legendary' ? '₿' : <Icons.Skull />}
         </span>
         <div style={{ minWidth: 0 }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 4 }}>
@@ -38,7 +39,7 @@ export const LogEntryCard = ({ log, rotting, onSelect, onBurn }: LogEntryCardPro
               <span className="pill-tag teal">Refactored</span>
             )}
             {rotting && (
-              <span className="pill-tag rust" style={{ animation: 'blink 1.4s steps(2) infinite' }}>⚠ Tech Debt</span>
+              <span className="pill-tag rust" style={{ animation: 'blink 1.4s steps(2) infinite' }}><Icons.Warning /> Tech Debt</span>
             )}
           </div>
           <span style={{

@@ -1,3 +1,4 @@
+import { Icons } from '../shared/ui/Icons';
 /* eslint-disable react-hooks/purity */
 import { useState, useMemo } from 'react';
 
@@ -70,7 +71,7 @@ const MentorLeft = ({
           const av = avatarColor(item.type);
           const topicShort = item.submission.question.slice(0, 32) + (item.submission.question.length > 32 ? '…' : '');
           const metaColor = item.type === 'fresh' ? 'var(--hazard)' : item.type === 'rare' ? 'var(--orchid)' : 'var(--ink-04)';
-          const metaLabel = item.type === 'fresh' ? '⚡ FRESH' : item.type === 'rare' ? '★ RARE · Tech Lead Q' : `L ${item.level} · ${item.submission.category}`;
+          const metaLabel = item.type === 'fresh' ? <><Icons.Energy /> FRESH</> : item.type === 'rare' ? '★ RARE · Tech Lead Q' : `L ${item.level} · ${item.submission.category}`;
 
           return (
             <button

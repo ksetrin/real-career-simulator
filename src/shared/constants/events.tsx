@@ -1,8 +1,11 @@
+import { Icons } from '../ui/Icons';
+import type { ReactNode } from 'react';
+
 export interface GameEvent {
   id: string;
   name: string;
   description: string;
-  icon: string;
+  icon: ReactNode;
   effect: string;
   cryptoMultiplier: number;
   color: string;
@@ -15,7 +18,7 @@ export const GAME_EVENTS: GameEvent[] = [
     id: 'sprint_review',
     name: 'Sprint Review',
     description: 'The team presents results. Every correct answer brings extra reward.',
-    icon: '🚀',
+    icon: <Icons.Sword />,
     effect: 'x1.5 Arena crypto rewards',
     cryptoMultiplier: 1.5,
     color: 'var(--bg-02)',
@@ -26,7 +29,7 @@ export const GAME_EVENTS: GameEvent[] = [
     id: 'hackathon',
     name: 'Weekend Hackathon',
     description: 'Non-stop coding marathon. Double rewards for the brave.',
-    icon: '⚡',
+    icon: <Icons.Spinner />,
     effect: 'x2 Arena crypto rewards',
     cryptoMultiplier: 2.0,
     color: 'var(--amber-bed)',
@@ -37,7 +40,7 @@ export const GAME_EVENTS: GameEvent[] = [
     id: 'code_freeze',
     name: 'Code Freeze',
     description: 'No new features — only knowledge consolidation.',
-    icon: '❄️',
+    icon: <Icons.Snowflake />,
     effect: 'Standard rewards (consolidation week)',
     cryptoMultiplier: 1.0,
     color: 'var(--teal-bed)',
@@ -48,7 +51,7 @@ export const GAME_EVENTS: GameEvent[] = [
     id: 'talent_hunt',
     name: 'Talent Hunt',
     description: 'Recruiters are watching. Stand out from the crowd.',
-    icon: '🔍',
+    icon: <Icons.Archive />,
     effect: 'x1.75 Arena crypto rewards',
     cryptoMultiplier: 1.75,
     color: 'var(--rust-bed)',

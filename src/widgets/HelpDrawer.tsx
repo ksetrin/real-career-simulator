@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
 export interface HelpSection {
-  icon: string;
+  icon: ReactNode;
   title: string;
   content: string;
   tips?: string[];

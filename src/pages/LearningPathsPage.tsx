@@ -41,7 +41,7 @@ const PathsLeft = ({ activePath, completed }: { activePath: LearningPath | null;
       <div style={{ flex: 1, overflowY: 'auto' }}>
 
         {/* Current milestone */}
-        <div style={{ padding: 14, borderBottom: '1px solid oklch(0.08 0.015 50)', boxShadow: 'inset 0 -1px 0 var(--line-soft)' }}>
+        <div style={{ padding: 14, borderBottom: '1px solid var(--bg-00)', boxShadow: 'inset 0 -1px 0 var(--line-soft)' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: col?.color ?? 'var(--ink-04)', marginBottom: 8 }}>
             TODAY · MILESTONE {completed + 1} / {activePath.milestones.length}
           </div>
@@ -67,11 +67,11 @@ const PathsLeft = ({ activePath, completed }: { activePath: LearningPath | null;
         </div>
 
         {/* Path Buff */}
-        <div style={{ padding: 14, borderBottom: '1px solid oklch(0.08 0.015 50)', boxShadow: 'inset 0 -1px 0 var(--line-soft)' }}>
+        <div style={{ padding: 14, borderBottom: '1px solid var(--bg-00)', boxShadow: 'inset 0 -1px 0 var(--line-soft)' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 8 }}>
             PATH BUFF · ACTIVE
           </div>
-          <div style={{ background: 'oklch(0.13 0.018 55)', border: `1px solid ${col?.dim ?? 'var(--teal-dim)'}`, borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
+          <div style={{ background: 'var(--bg-00)', border: `1px solid ${col?.dim ?? 'var(--teal-dim)'}`, borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: col?.color ?? 'var(--teal)', fontWeight: 700, textTransform: 'uppercase' as const, marginBottom: 6 }}>
               ▣ ON · WHILE PATH ACTIVE
             </div>
@@ -92,7 +92,7 @@ const PathsLeft = ({ activePath, completed }: { activePath: LearningPath | null;
             STREAK · DAILY
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--teal)', textShadow: '0 0 8px oklch(0.75 0.10 192 / 0.4)', lineHeight: 1 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--teal)', textShadow: '0 0 8px color-mix(in srgb, var(--amber-mid) 40%, transparent)', lineHeight: 1 }}>
               {streak}
             </div>
             <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
@@ -208,7 +208,7 @@ export const LearningPathsPage = () => {
       <div style={{ display: 'flex', flexDirection: 'column' as const, height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
 
         {/* Header */}
-        <div style={{ padding: '16px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'grid', gridTemplateColumns: '1fr auto', gap: 16, alignItems: 'center' }}>
+        <div style={{ padding: '16px 22px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'grid', gridTemplateColumns: '1fr auto', gap: 16, alignItems: 'center' }}>
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>07 · PATHS</div>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>Learning Paths</div>
@@ -232,7 +232,7 @@ export const LearningPathsPage = () => {
                 padding: '18px 20px',
                 marginBottom: 14,
                 overflow: 'hidden',
-                boxShadow: `0 0 0 1px ${pathColor(activePath).color}20, inset 0 1px 0 oklch(0.35 0.022 55)`,
+                boxShadow: `0 0 0 1px ${pathColor(activePath).color}20, inset 0 1px 0 var(--bg-04)`,
               }}>
                 <div style={{ position: 'absolute' as const, top: 0, right: 0, width: 100, height: 100, background: `radial-gradient(circle at top right, ${pathColor(activePath).color} 0%, transparent 70%)`, opacity: 0.15, pointerEvents: 'none' as const }} />
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: pathColor(activePath).color, fontWeight: 700, marginBottom: 4 }}>
@@ -255,7 +255,7 @@ export const LearningPathsPage = () => {
                         <div style={{
                           width: current ? 14 : 10, height: current ? 14 : 10,
                           borderRadius: '50%',
-                          background: done ? pathColor(activePath).color : current ? pathColor(activePath).color : 'oklch(0.25 0.020 55)',
+                          background: done ? pathColor(activePath).color : current ? pathColor(activePath).color : 'var(--line-soft)',
                           border: `1px solid ${done || current ? pathColor(activePath).dim : 'var(--line)'}`,
                           boxShadow: current ? `0 0 8px ${pathColor(activePath).color}` : 'none',
                           transition: '120ms ease',
@@ -270,7 +270,7 @@ export const LearningPathsPage = () => {
 
                 {/* Current milestone card */}
                 {activePath.milestones[activeCompleted] && (
-                  <div style={{ background: 'oklch(0.13 0.018 55)', border: `1px solid ${pathColor(activePath).dim}`, borderRadius: 'var(--r-sm)', padding: '12px 14px', marginBottom: 14 }}>
+                  <div style={{ background: 'var(--bg-00)', border: `1px solid ${pathColor(activePath).dim}`, borderRadius: 'var(--r-sm)', padding: '12px 14px', marginBottom: 14 }}>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: pathColor(activePath).color, fontWeight: 700, marginBottom: 4 }}>
                       ▸ NEXT MILESTONE · M{activeCompleted + 1}
                     </div>
@@ -330,8 +330,8 @@ export const LearningPathsPage = () => {
                       padding: '18px 20px 16px',
                       overflow: 'hidden',
                       boxShadow: isActive
-                        ? `0 0 0 1px ${col.color}30, 0 0 24px ${col.color}18, inset 0 1px 0 oklch(0.35 0.022 55)`
-                        : 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 6px rgba(0,0,0,0.35)',
+                        ? `0 0 0 1px ${col.color}30, 0 0 24px ${col.color}18, inset 0 1px 0 var(--bg-04)`
+                        : 'inset 0 1px 0 var(--bg-04), 0 2px 6px rgba(0,0,0,0.35)',
                       transition: '140ms ease',
                     }}
                   >
@@ -353,7 +353,7 @@ export const LearningPathsPage = () => {
                     {/* Week pips */}
                     <div style={{ display: 'flex', gap: 3, marginBottom: 6, flexWrap: 'wrap' as const }}>
                       {path.milestones.map((m, i) => (
-                        <div key={m.id} style={{ width: 8, height: 8, borderRadius: 2, background: i < completed ? col.color : i === completed ? col.color : 'oklch(0.22 0.020 55)', border: `1px solid ${i < completed || i === completed ? col.dim : 'var(--line)'}`, boxShadow: i === completed ? `0 0 4px ${col.color}` : 'none', transition: '100ms ease' }} />
+                        <div key={m.id} style={{ width: 8, height: 8, borderRadius: 2, background: i < completed ? col.color : i === completed ? col.color : 'var(--bg-02)', border: `1px solid ${i < completed || i === completed ? col.dim : 'var(--line)'}`, boxShadow: i === completed ? `0 0 4px ${col.color}` : 'none', transition: '100ms ease' }} />
                       ))}
                     </div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-05)', marginBottom: 10 }}>

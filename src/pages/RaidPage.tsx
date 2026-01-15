@@ -111,7 +111,7 @@ export const RaidPage = () => {
               className="cta-jumbo"
               onClick={submitRaidQuestion}
               disabled={!raidUserAnswer.trim()}
-              style={{ justifyContent: 'center', opacity: raidUserAnswer.trim() ? 1 : 0.4, background: 'linear-gradient(180deg, var(--rust-dim) 0%, oklch(0.40 0.12 28) 100%)', borderColor: 'var(--rust-dim)', color: 'var(--ink-00)', boxShadow: '0 0 16px oklch(0.65 0.16 28 / 0.3)' }}
+              style={{ justifyContent: 'center', opacity: raidUserAnswer.trim() ? 1 : 0.4, background: 'linear-gradient(180deg, var(--rust-dim) 0%, var(--rust-dim) 100%)', borderColor: 'var(--rust-dim)', color: 'var(--ink-00)', boxShadow: '0 0 16px color-mix(in srgb, var(--rust) 30%, transparent)' }}
             >
               {raidCurrentIdx + 1 < raidQuestions.length ? 'Submit & Next' : 'Finish Raid'} <span className="arrow">›</span>
             </button>

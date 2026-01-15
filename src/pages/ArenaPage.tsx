@@ -330,21 +330,21 @@ const ArenaRight = ({
           <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5 }}>
             {activeOffer ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--amber-bed)', border: '1px solid var(--amber-faint)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                <span style={{ color: 'oklch(0.55 0.08 75)', textTransform: 'uppercase' as const }}>▣ {activeOffer.companyName}</span>
+                <span style={{ color: 'var(--amber-dim)', textTransform: 'uppercase' as const }}>▣ {activeOffer.companyName}</span>
                 <span style={{ color: 'var(--amber)', fontWeight: 700 }}>×{activeOffer.multipliers.exp.toFixed(2)} xp · ×{activeOffer.multipliers.gold.toFixed(2)} ◈</span>
               </div>
             ) : (
-              <div style={{ padding: '7px 10px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)' }}>
+              <div style={{ padding: '7px 10px', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)' }}>
                 ▣ No contract active
               </div>
             )}
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'oklch(0.20 0.05 60 / 0.5)', border: '1px solid oklch(0.45 0.10 65)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'color-mix(in srgb, var(--bg-01) 50%, transparent)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
               <span style={{ color: 'var(--hazard)', textTransform: 'uppercase' as const }}>Event · {event.name}</span>
               <span style={{ color: 'var(--hazard)', fontWeight: 700 }}>×{event.cryptoMultiplier.toFixed(1)} ₿</span>
             </div>
             {pressureModeEnabled && (
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                <span style={{ color: 'oklch(0.55 0.14 28)', textTransform: 'uppercase' as const }}><Icons.Energy /> Pressure · armed</span>
+                <span style={{ color: 'var(--amber-dim)', textTransform: 'uppercase' as const }}><Icons.Energy /> Pressure · armed</span>
                 <span style={{ color: 'var(--rust)', fontWeight: 700 }}>×1.50 all</span>
               </div>
             )}
@@ -355,7 +355,7 @@ const ArenaRight = ({
         {!evaluation && (
           <div className="rail-card">
             <div className="rt"><span>REWARD · PROJECTED</span><span className="grow" /></div>
-            <div style={{ background: 'linear-gradient(180deg, oklch(0.16 0.040 65), var(--bg-02))', border: '1px solid var(--amber-faint)', borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
+            <div style={{ background: 'linear-gradient(180deg, var(--bg-01), var(--bg-02))', border: '1px solid var(--amber-faint)', borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '3px 12px', fontFamily: 'var(--font-mono)', fontSize: 10, fontVariantNumeric: 'tabular-nums' as const, color: 'var(--ink-03)' }}>
                 <span>base ₿</span><span style={{ color: 'var(--ink-01)' }}>~60</span>
                 {activeOffer && <><span>× contract {activeOffer.multipliers.gold.toFixed(2)}</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * activeOffer.multipliers.gold)}</span></>}
@@ -486,9 +486,9 @@ const ArenaCenter = ({
       {/* qbar — question + meta */}
       <div style={{
         padding: '14px 22px 12px',
-        borderBottom: '1px solid oklch(0.08 0.015 50)',
+        borderBottom: '1px solid var(--bg-00)',
         boxShadow: 'inset 0 -1px 0 var(--line-soft)',
-        background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))',
+        background: 'linear-gradient(180deg, var(--bg-01), var(--bg-deepwell))',
         flexShrink: 0,
       }}>
         {/* Meta row */}
@@ -555,7 +555,7 @@ const ArenaCenter = ({
               </button>
             ) : (
               <div style={{
-                background: 'linear-gradient(90deg, oklch(0.20 0.04 75 / 0.35), var(--bg-02))',
+                background: 'linear-gradient(90deg, color-mix(in srgb, var(--bg-01) 35%, transparent), var(--bg-02))',
                 border: '1px solid var(--amber-faint)',
                 borderLeft: '3px solid var(--amber)',
                 borderRadius: 'var(--r-sm)',
@@ -728,7 +728,7 @@ const ArenaCenter = ({
 
             {/* Oracle Feedback — always visible, prominent */}
             <div style={{
-              background: 'oklch(0.13 0.018 55)',
+              background: 'var(--bg-00)',
               border: '1px solid var(--line)',
               borderLeft: `3px solid ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--hazard)' : 'var(--rust)'}`,
               borderRadius: 'var(--r-md)',
@@ -746,7 +746,7 @@ const ArenaCenter = ({
             {/* Expert explanation — the main educational block */}
             {mentorExplanation && (
               <div style={{
-                background: 'linear-gradient(180deg, oklch(0.20 0.04 75 / 0.25), var(--bg-01))',
+                background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 25%, transparent), var(--bg-01))',
                 border: '1px solid var(--amber-faint)',
                 borderLeft: '3px solid var(--amber)',
                 borderRadius: 'var(--r-md)',

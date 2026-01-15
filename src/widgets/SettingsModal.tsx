@@ -98,7 +98,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
         onClick={onClose}
         style={{
           position: 'fixed', inset: 0, zIndex: 1000,
-          background: 'oklch(0 0 0 / 0.65)',
+          background: 'color-mix(in srgb, var(--ink-00) 65%, transparent)',
           backdropFilter: 'blur(4px)',
         }}
       />
@@ -121,7 +121,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
         {/* Header */}
         <div style={{
           padding: '14px 20px',
-          borderBottom: '1px solid oklch(0.08 0.015 50)',
+          borderBottom: '1px solid var(--bg-00)',
           background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))',
           display: 'flex', alignItems: 'center', gap: 12,
           flexShrink: 0,
@@ -152,7 +152,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
 
         {/* Tab bar */}
         <div style={{
-          display: 'flex', borderBottom: '1px solid oklch(0.08 0.015 50)',
+          display: 'flex', borderBottom: '1px solid var(--bg-00)',
           background: 'var(--bg-01)', flexShrink: 0,
         }}>
           {TABS.map(tab => (
@@ -192,7 +192,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                       const provider = providers.find(p => p.id === providerId);
                       if (!provider) return null;
                       return (
-                        <div key={providerId} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                        <div key={providerId} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
                           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', width: 16 }}>{idx + 1}</span>
                           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-01)', flex: 1 }}>{provider.name}</span>
                           <button className="btn btn-ghost btn-sm" onClick={() => moveProvider(providerId, 'up')} disabled={idx === 0}>▲</button>
@@ -340,7 +340,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
         </div>
 
         {/* Footer */}
-        <div style={{ padding: '10px 20px', borderTop: '1px solid oklch(0.08 0.015 50)', background: 'var(--bg-01)', flexShrink: 0, textAlign: 'center' }}>
+        <div style={{ padding: '10px 20px', borderTop: '1px solid var(--bg-00)', background: 'var(--bg-01)', flexShrink: 0, textAlign: 'center' }}>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
             Data encrypted via Nomad Protocol v1.0
           </span>
@@ -349,7 +349,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
 
       {/* Provider delete confirm */}
       {providerToDelete && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0 0 0 / 0.7)', backdropFilter: 'blur(4px)' }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--ink-00) 70%, transparent)', backdropFilter: 'blur(4px)' }}>
           <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 380, width: '100%', textAlign: 'center' as const }}>
             <div className="warning-stripes" style={{ marginBottom: 16 }} />
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>Delete Provider?</div>
@@ -369,7 +369,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
 
       {/* Import confirm */}
       {showImportConfirm && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0 0 0 / 0.7)', backdropFilter: 'blur(4px)' }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--ink-00) 70%, transparent)', backdropFilter: 'blur(4px)' }}>
           <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 380, width: '100%', textAlign: 'center' as const }}>
             <div className="warning-stripes" style={{ marginBottom: 16 }} />
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 10 }}>Overwrite All Progress?</div>

@@ -20,8 +20,8 @@ const TOKEN_MILESTONES = [
 const getProviderDotColor = (id: string) => {
   if (id.includes('groq'))       return { color: 'var(--amber)',        shadow: 'var(--amber-glow)',            cls: 'groq' };
   if (id.includes('openai'))     return { color: 'var(--teal)',         shadow: 'var(--teal)',                 cls: 'openai' };
-  if (id.includes('anthropic'))  return { color: 'oklch(0.65 0.13 30)', shadow: 'oklch(0.65 0.13 30)',         cls: 'anthropic' };
-  if (id.includes('openrouter')) return { color: 'var(--orchid)',       shadow: 'oklch(0.68 0.13 320 / 0.5)', cls: 'openrouter' };
+  if (id.includes('anthropic'))  return { color: 'var(--rust)', shadow: 'var(--rust)',         cls: 'anthropic' };
+  if (id.includes('openrouter')) return { color: 'var(--orchid)',       shadow: 'color-mix(in srgb, var(--amber-mid) 50%, transparent)', cls: 'openrouter' };
   return { color: 'var(--ink-04)', shadow: 'none', cls: '' };
 };
 
@@ -66,7 +66,7 @@ const MainframeLeft = () => {
             <div key={m.threshold} style={{
               display: 'grid', gridTemplateColumns: '26px 1fr auto', gap: 8, alignItems: 'center',
               padding: '8px 10px',
-              background: earned ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+              background: earned ? 'var(--amber-bed)' : 'var(--bg-00)',
               border: `1px solid ${earned ? 'var(--amber-dim)' : 'var(--line)'}`,
               borderLeft: `3px solid ${earned ? 'var(--amber)' : 'var(--line)'}`,
               borderRadius: 'var(--r-sm)', marginBottom: 4,
@@ -256,7 +256,7 @@ const MainframeCenter = () => {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
           {TELEMETRY_TILES.map(tile => (
-            <div key={tile.k} style={{ background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px' }}>
+            <div key={tile.k} style={{ background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px' }}>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-05)', marginBottom: 4 }}>{tile.k}</div>
               <div style={{ fontFamily: 'var(--font-sans)', fontSize: 24, fontWeight: 700, color: tile.color, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.015em', lineHeight: 1.1 }}>{tile.v}</div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-05)', marginTop: 2, textTransform: 'uppercase' as const }}>{tile.sub}</div>
@@ -269,14 +269,14 @@ const MainframeCenter = () => {
       <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 18, marginBottom: 28 }}>
 
         {/* Radar */}
-        <div style={{ background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '18px 20px', boxShadow: 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 6px rgba(0,0,0,0.35)' }}>
+        <div style={{ background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '18px 20px', boxShadow: 'inset 0 1px 0 var(--bg-04), 0 2px 6px rgba(0,0,0,0.35)' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
             <span>● WEAKNESS · RADAR</span>
             <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, var(--line))' }} />
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10 }}>
             <svg viewBox="0 0 100 110" style={{ width: '100%', maxWidth: 220, height: 220, display: 'block', margin: '0 auto' }}>
-              <g stroke="oklch(0.28 0.020 55)" fill="none" strokeWidth="0.6">
+              <g stroke="var(--bg-03)" fill="none" strokeWidth="0.6">
                 {n > 0 && [0.33, 0.67, 1].map(f => (
                   <polygon key={f} points={Array.from({ length: n }, (_, i) => {
                     const a = i * angleStep - Math.PI / 2;
@@ -285,10 +285,10 @@ const MainframeCenter = () => {
                 ))}
                 {Array.from({ length: n }, (_, i) => {
                   const a = i * angleStep - Math.PI / 2;
-                  return <line key={i} x1={cx} y1={cy} x2={cx + r * Math.cos(a)} y2={cy + r * Math.sin(a)} strokeWidth="0.4" stroke="oklch(0.35 0.020 55)" />;
+                  return <line key={i} x1={cx} y1={cy} x2={cx + r * Math.cos(a)} y2={cy + r * Math.sin(a)} strokeWidth="0.4" stroke="var(--bg-04)" />;
                 })}
               </g>
-              {n > 0 && <polygon points={dataPath} fill="oklch(0.78 0.14 76 / 0.25)" stroke="oklch(0.78 0.14 76)" strokeWidth="1" />}
+              {n > 0 && <polygon points={dataPath} fill="color-mix(in srgb, var(--amber) 25%, transparent)" stroke="var(--amber)" strokeWidth="1" />}
               {worstIdx >= 0 && <circle cx={wx} cy={wy} r="2.5" fill="var(--rust)" />}
             </svg>
           </div>
@@ -304,7 +304,7 @@ const MainframeCenter = () => {
         </div>
 
         {/* Provider Mix */}
-        <div style={{ background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '18px 20px', boxShadow: 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 6px rgba(0,0,0,0.35)' }}>
+        <div style={{ background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '18px 20px', boxShadow: 'inset 0 1px 0 var(--bg-04), 0 2px 6px rgba(0,0,0,0.35)' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
             <span>● PROVIDER MIX</span>
             <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, var(--line))' }} />
@@ -331,7 +331,7 @@ const MainframeCenter = () => {
                         <b style={{ color: 'var(--ink-01)' }}>{(count / 1000).toFixed(1)}k</b> · {pct}%
                       </div>
                     </div>
-                    <div style={{ height: 4, background: 'oklch(0.10 0.015 55)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--line-soft)' }}>
+                    <div style={{ height: 4, background: 'var(--bg-deepwell)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--line-soft)' }}>
                       <div style={{ height: '100%', width: `${maxProviderCount > 0 ? (count / maxProviderCount) * 100 : 0}%`, background: dot.color, boxShadow: `0 0 4px ${dot.shadow}` }} />
                     </div>
                   </div>
@@ -370,7 +370,7 @@ const MainframeCenter = () => {
               key={scene.id}
               style={{
                 background: unlocked
-                  ? 'linear-gradient(180deg, oklch(0.20 0.04 320 / 0.5), var(--bg-01))'
+                  ? 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 50%, transparent), var(--bg-01))'
                   : 'linear-gradient(180deg, var(--bg-02), var(--bg-01))',
                 border: `1px solid ${unlocked ? 'var(--orchid-dim)' : 'var(--line)'}`,
                 borderRadius: 'var(--r-md)',
@@ -380,7 +380,7 @@ const MainframeCenter = () => {
                 filter: unlocked ? 'none' : 'grayscale(0.4)',
               }}
             >
-              <div style={{ position: 'absolute' as const, top: -8, right: 14, fontFamily: 'var(--font-display)', fontSize: 13, letterSpacing: '0.08em', background: unlocked ? 'var(--orchid-bed)' : 'oklch(0.13 0.018 55)', border: `1px solid ${unlocked ? 'var(--orchid-dim)' : 'var(--line)'}`, color: unlocked ? 'var(--orchid)' : 'var(--ink-05)', padding: '2px 10px', borderRadius: 99 }}>
+              <div style={{ position: 'absolute' as const, top: -8, right: 14, fontFamily: 'var(--font-display)', fontSize: 13, letterSpacing: '0.08em', background: unlocked ? 'var(--orchid-bed)' : 'var(--bg-00)', border: `1px solid ${unlocked ? 'var(--orchid-dim)' : 'var(--line)'}`, color: unlocked ? 'var(--orchid)' : 'var(--ink-05)', padding: '2px 10px', borderRadius: 99 }}>
                 L {scene.level}{unlocked && level >= scene.level + 5 ? ' ★' : ''}
               </div>
               <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 600, color: 'var(--ink-00)', lineHeight: 1.2, marginBottom: 4 }}>
@@ -398,12 +398,12 @@ const MainframeCenter = () => {
       <div style={{ marginBottom: 36 }}>
         <SectionHead color="var(--teal)" label="SESSION JOURNAL · LAST 7 DAYS" sub="APPEND-ONLY" />
         {journalDays.length === 0 ? (
-          <div style={{ padding: '20px 14px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-05)', letterSpacing: '0.08em', textAlign: 'center' as const }}>
+          <div style={{ padding: '20px 14px', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-05)', letterSpacing: '0.08em', textAlign: 'center' as const }}>
             No sessions recorded yet — play in Arena to generate journal entries.
           </div>
         ) : (
           journalDays.map(([date, logs]) => (
-            <div key={date} style={{ padding: '12px 14px 12px 22px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 8, position: 'relative' as const }}>
+            <div key={date} style={{ padding: '12px 14px 12px 22px', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 8, position: 'relative' as const }}>
               <div style={{ position: 'absolute' as const, left: 10, top: 16, bottom: 16, width: 2, background: 'var(--amber-faint)' }} />
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>
                 {formatDateLabel(date)}
@@ -431,13 +431,13 @@ const MainframeCenter = () => {
                 style={{
                   display: 'grid', gridTemplateColumns: '36px 1fr', gap: 10, alignItems: 'center',
                   padding: 10,
-                  background: isRare ? 'var(--orchid-bed)' : isEarned ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+                  background: isRare ? 'var(--orchid-bed)' : isEarned ? 'var(--amber-bed)' : 'var(--bg-00)',
                   border: `1px solid ${isRare ? 'var(--orchid-dim)' : isEarned ? 'var(--amber-dim)' : 'var(--line)'}`,
                   borderRadius: 'var(--r-sm)',
                   opacity: isLocked ? 0.4 : 1,
                 }}
               >
-                <div style={{ width: 36, height: 36, background: isRare ? 'oklch(0.30 0.06 320)' : isEarned ? 'oklch(0.30 0.06 75)' : 'oklch(0.20 0.025 55)', border: `1px solid ${isRare ? 'var(--orchid-dim)' : isEarned ? 'var(--amber-dim)' : 'var(--line-strong)'}`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: isRare ? 'var(--orchid)' : isEarned ? 'var(--amber)' : 'var(--ink-04)', flexShrink: 0 }}>
+                <div style={{ width: 36, height: 36, background: isRare ? 'var(--amber-faint)' : isEarned ? 'var(--amber-faint)' : 'var(--bg-01)', border: `1px solid ${isRare ? 'var(--orchid-dim)' : isEarned ? 'var(--amber-dim)' : 'var(--line-strong)'}`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: isRare ? 'var(--orchid)' : isEarned ? 'var(--amber)' : 'var(--ink-04)', flexShrink: 0 }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={ach.iconPath} /></svg>
                 </div>
                 <div>

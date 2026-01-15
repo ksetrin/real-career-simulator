@@ -16,7 +16,7 @@ export const ProblemsPage = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
       {/* Header / question bar */}
-      <div style={{ padding: '14px 22px 12px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))', flexShrink: 0 }}>
+      <div style={{ padding: '14px 22px 12px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-01), var(--bg-deepwell))', flexShrink: 0 }}>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 10 }}>
           <span className="pill-tag teal">{problem.category}</span>
           <span className="pill-tag">Tier {problem.minLevel}</span>
@@ -60,7 +60,7 @@ export const ProblemsPage = () => {
                   disabled={isAnalyzing}
                   style={{
                     minHeight: 200,
-                    background: 'oklch(0.10 0.018 55)', border: '1px solid var(--line)',
+                    background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
                     borderRadius: 'var(--r-sm)', padding: '14px',
                     fontFamily: 'var(--font-mono)', fontSize: 12.5, color: 'var(--teal)', lineHeight: 1.6,
                     resize: 'vertical', outline: 'none', tabSize: 2,

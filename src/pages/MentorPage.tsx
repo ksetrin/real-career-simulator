@@ -56,9 +56,9 @@ const MentorLeft = ({
   const avgQuality = reviewCount > 0 ? Math.min(99, Math.round((totalMentorXP / reviewCount) * 4)) : '—';
 
   const avatarColor = (type: QueueType) => {
-    if (type === 'fresh') return { bg: 'oklch(0.30 0.06 90)',  border: 'oklch(0.45 0.10 90)',  color: 'oklch(0.96 0.10 90)' };
-    if (type === 'rare')  return { bg: 'oklch(0.30 0.06 320)', border: 'var(--orchid-dim)',    color: 'oklch(0.96 0.06 320)' };
-    return { bg: 'oklch(0.22 0.03 192)', border: 'var(--teal-dim)', color: 'oklch(0.96 0.05 192)' };
+    if (type === 'fresh') return { bg: 'var(--amber-faint)',  border: 'var(--rust-dim)',  color: 'var(--ink-00)' };
+    if (type === 'rare')  return { bg: 'var(--amber-faint)', border: 'var(--orchid-dim)',    color: 'var(--ink-00)' };
+    return { bg: 'var(--bg-02)', border: 'var(--teal-dim)', color: 'var(--ink-00)' };
   };
 
   return (
@@ -109,7 +109,7 @@ const MentorLeft = ({
       </div>
 
       {/* Mentor stats */}
-      <div style={{ padding: 14, borderTop: '1px solid oklch(0.08 0.015 50)', flexShrink: 0 }}>
+      <div style={{ padding: 14, borderTop: '1px solid var(--bg-00)', flexShrink: 0 }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 8 }}>
           MENTOR · STATS
         </div>
@@ -152,11 +152,11 @@ const MentorRight = ({
     <div className="scroll">
 
       {/* Projected reward card */}
-      <div style={{ background: 'linear-gradient(180deg, var(--teal-bed), oklch(0.13 0.018 55))', border: '1px solid var(--teal-dim)', borderRadius: 'var(--r-md)', padding: 14, textAlign: 'center' as const }}>
+      <div style={{ background: 'linear-gradient(180deg, var(--teal-bed), var(--bg-00))', border: '1px solid var(--teal-dim)', borderRadius: 'var(--r-md)', padding: 14, textAlign: 'center' as const }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--teal)', fontWeight: 700 }}>
           ▲ Projected · this round
         </div>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: 36, color: 'var(--teal)', lineHeight: 1, textShadow: '0 0 12px oklch(0.75 0.10 192 / 0.5)', margin: '2px 0 4px', letterSpacing: '-0.02em' }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: 36, color: 'var(--teal)', lineHeight: 1, textShadow: '0 0 12px color-mix(in srgb, var(--amber-mid) 50%, transparent)', margin: '2px 0 4px', letterSpacing: '-0.02em' }}>
           {phase === 'reviewing' ? projectedScore : '—'}
         </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: 'var(--teal)', textTransform: 'uppercase' as const, fontWeight: 700 }}>
@@ -288,13 +288,13 @@ export const MentorPage = () => {
         {/* Session head — only when reviewing */}
         {(phase === 'reviewing' || phase === 'evaluating') && activeItem && currentSubmission && (
           <div style={{
-            padding: '16px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)',
+            padding: '16px 22px', borderBottom: '1px solid var(--bg-00)',
             boxShadow: 'inset 0 -1px 0 var(--line-soft)',
-            background: 'linear-gradient(180deg, oklch(0.18 0.03 192 / 0.35), var(--bg-deepwell))',
+            background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 35%, transparent), var(--bg-deepwell))',
             display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 16, alignItems: 'center',
             flexShrink: 0,
           }}>
-            <div style={{ width: 52, height: 52, background: 'radial-gradient(circle at 30% 30%, oklch(0.40 0.06 192), oklch(0.20 0.04 192))', border: '1px solid var(--teal-dim)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontSize: 22, color: 'oklch(0.96 0.05 192)', boxShadow: 'inset 0 1px 0 oklch(0.48 0.07 192), 0 0 12px oklch(0.75 0.10 192 / 0.4)', flexShrink: 0 }}>
+            <div style={{ width: 52, height: 52, background: 'radial-gradient(circle at 30% 30%, var(--line-strong), var(--bg-01))', border: '1px solid var(--teal-dim)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--ink-00)', boxShadow: 'inset 0 1px 0 var(--rivet), 0 0 12px color-mix(in srgb, var(--amber-mid) 40%, transparent)', flexShrink: 0 }}>
               {activeItem.name[0]}
             </div>
             <div>
@@ -340,10 +340,10 @@ export const MentorPage = () => {
           <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 340px', overflow: 'hidden', minHeight: 0 }}>
 
             {/* Left: question + student answer */}
-            <div style={{ padding: '18px 22px', overflowY: 'auto', borderRight: '1px solid oklch(0.08 0.015 50)', boxShadow: '1px 0 0 var(--line-soft)' }}>
+            <div style={{ padding: '18px 22px', overflowY: 'auto', borderRight: '1px solid var(--bg-00)', boxShadow: '1px 0 0 var(--line-soft)' }}>
 
               {/* Question prompt */}
-              <div style={{ background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderLeft: '3px solid var(--amber)', borderRadius: 'var(--r-sm)', padding: '12px 14px', marginBottom: 14 }}>
+              <div style={{ background: 'var(--bg-00)', border: '1px solid var(--line)', borderLeft: '3px solid var(--amber)', borderRadius: 'var(--r-sm)', padding: '12px 14px', marginBottom: 14 }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 6 }}>▸ STUDENT WAS ASKED</div>
                 <div style={{ fontSize: 13.5, color: 'var(--ink-00)', lineHeight: 1.45 }}>{currentSubmission.question}</div>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, marginTop: 8, paddingTop: 8, borderTop: '1px dashed var(--line)' }}>
@@ -352,9 +352,9 @@ export const MentorPage = () => {
               </div>
 
               {/* Student answer */}
-              <div style={{ padding: '14px 16px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 1.7, color: 'var(--ink-03)', marginBottom: 14 }}>
+              <div style={{ padding: '14px 16px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 1.7, color: 'var(--ink-03)', marginBottom: 14 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase' as const, color: 'var(--teal)', fontWeight: 700, marginBottom: 10, paddingBottom: 8, borderBottom: '1px dashed var(--line)' }}>
-                  <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'oklch(0.30 0.06 192)', color: 'oklch(0.96 0.05 192)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 700, flexShrink: 0 }}>
+                  <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'var(--amber-faint)', color: 'var(--ink-00)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 700, flexShrink: 0 }}>
                     {activeItem?.name[0]}
                   </div>
                   STUDENT · {activeItem?.name.toUpperCase()} · {currentSubmission.menteeAnswer.length} CHARS
@@ -388,7 +388,7 @@ export const MentorPage = () => {
                 disabled={phase === 'evaluating'}
                 style={{
                   flex: 1, minHeight: 160,
-                  background: 'oklch(0.10 0.015 55)',
+                  background: 'var(--bg-deepwell)',
                   border: '1px solid var(--line)', borderRadius: 'var(--r-sm)',
                   padding: 14,
                   fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-02)', lineHeight: 1.6,
@@ -410,7 +410,7 @@ export const MentorPage = () => {
                     onClick={() => setTone(t)}
                     style={{
                       flex: 1, padding: '6px 4px',
-                      background: tone === t ? 'var(--teal-bed)' : 'oklch(0.13 0.018 55)',
+                      background: tone === t ? 'var(--teal-bed)' : 'var(--bg-00)',
                       border: `1px solid ${tone === t ? 'var(--teal-dim)' : 'var(--line)'}`,
                       borderRadius: 'var(--r-sm)',
                       fontFamily: 'var(--font-mono)', fontSize: 7.5, letterSpacing: '0.1em', textTransform: 'uppercase' as const,
@@ -474,7 +474,7 @@ export const MentorPage = () => {
 
         {/* Bottom action bar — only in reviewing */}
         {phase === 'reviewing' && currentSubmission && (
-          <div style={{ background: 'var(--bg-01)', padding: '14px 22px', display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 14, alignItems: 'center', borderTop: '1px solid oklch(0.08 0.015 50)', boxShadow: 'inset 0 1px 0 var(--line-soft)', flexShrink: 0 }}>
+          <div style={{ background: 'var(--bg-01)', padding: '14px 22px', display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 14, alignItems: 'center', borderTop: '1px solid var(--bg-00)', boxShadow: 'inset 0 1px 0 var(--line-soft)', flexShrink: 0 }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.08em' }} />
             <button className="btn btn-ghost btn-tall" disabled>save draft</button>
             <button

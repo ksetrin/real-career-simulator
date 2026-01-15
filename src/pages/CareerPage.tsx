@@ -153,11 +153,11 @@ const CareerCenter = () => {
         </div>
         <div style={{
           display: 'grid', gridTemplateColumns: '1fr auto', gap: 20, alignItems: 'center',
-          background: `linear-gradient(135deg, oklch(0.18 0.04 320 / 0.5), var(--bg-01))`,
+          background: `linear-gradient(135deg, color-mix(in srgb, var(--bg-01) 50%, transparent), var(--bg-01))`,
           border: '1px solid var(--orchid-dim)',
           borderRadius: 'var(--r-md)',
           padding: '20px 24px',
-          boxShadow: '0 0 0 1px oklch(0.68 0.13 320 / 0.15), inset 0 1px 0 oklch(0.35 0.022 55)',
+          boxShadow: '0 0 0 1px color-mix(in srgb, var(--amber-mid) 15%, transparent), inset 0 1px 0 var(--bg-04)',
           overflow: 'hidden',
           position: 'relative' as const,
         }}>
@@ -197,8 +197,8 @@ const CareerCenter = () => {
           </div>
           {/* Rarity orb */}
           <div style={{ display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 6 }}>
-            <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'radial-gradient(circle, var(--orchid) 0%, oklch(0.20 0.05 320) 70%)', border: '1px solid var(--orchid)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 24px oklch(0.68 0.13 320 / 0.4)' }}>
-              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="oklch(0.96 0.05 320)" strokeWidth="1.5" strokeLinejoin="round">
+            <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'radial-gradient(circle, var(--orchid) 0%, var(--bg-01) 70%)', border: '1px solid var(--orchid)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 24px color-mix(in srgb, var(--amber-mid) 40%, transparent)' }}>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="var(--ink-00)" strokeWidth="1.5" strokeLinejoin="round">
                 <path d="M12 2 L14 9 L21 9 L15 13 L17 21 L12 17 L7 21 L9 13 L3 9 L10 9 Z"/>
               </svg>
             </div>

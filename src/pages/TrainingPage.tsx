@@ -70,7 +70,7 @@ export const TrainingPage = () => {
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
 
       {/* Header */}
-      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))', flexShrink: 0 }}>
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-01), var(--bg-deepwell))', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>QUICK QUIZ</div>
@@ -102,13 +102,13 @@ export const TrainingPage = () => {
           {currentQuiz?.options.map(option => {
             const selected = selectedOptionIds.includes(option.id);
             let borderColor = selected ? 'var(--amber-dim)' : 'var(--line)';
-            let bg = selected ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)';
+            let bg = selected ? 'var(--amber-bed)' : 'var(--bg-00)';
             let textColor = selected ? 'var(--amber)' : 'var(--ink-01)';
 
             if (isVerified) {
               if (option.isCorrect) { borderColor = 'var(--teal-dim)'; bg = 'var(--teal-bed)'; textColor = 'var(--teal)'; }
               else if (selected && !option.isCorrect) { borderColor = 'var(--rust-dim)'; bg = 'var(--rust-bed)'; textColor = 'var(--rust)'; }
-              else { borderColor = 'var(--line-soft)'; bg = 'oklch(0.13 0.018 55)'; textColor = 'var(--ink-04)'; }
+              else { borderColor = 'var(--line-soft)'; bg = 'var(--bg-00)'; textColor = 'var(--ink-04)'; }
             }
 
             return (

@@ -12,7 +12,7 @@ export const LevelUpModal = ({ level, show, onClose }: LevelUpModalProps) => {
     <div style={{
       position: 'fixed', inset: 0, zIndex: 9999,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'oklch(0.12 0.02 55 / 0.8)', backdropFilter: 'blur(4px)',
+      background: 'color-mix(in srgb, var(--bg-deepwell) 80%, transparent)', backdropFilter: 'blur(4px)',
       animation: 'fadeIn 200ms ease-out forwards'
     }}>
       <div style={{

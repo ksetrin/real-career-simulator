@@ -7,7 +7,7 @@ export const CodeReviewPage = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
-      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
         <div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>CODE REVIEW</div>
           <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 600, color: 'var(--ink-00)' }}>
@@ -37,7 +37,7 @@ export const CodeReviewPage = () => {
             {currentPR.code && (
               <div>
                 <div className="t-eyebrow" style={{ marginBottom: 8 }}>Code Changes</div>
-                <pre style={{ background: 'oklch(0.10 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px', fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-02)', lineHeight: 1.6, overflowX: 'auto' }}>
+                <pre style={{ background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px', fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-02)', lineHeight: 1.6, overflowX: 'auto' }}>
                   {currentPR.code}
                 </pre>
               </div>

@@ -77,8 +77,8 @@ const RefactorDrawer = ({
       <div
         style={{
           padding: '14px 20px',
-          borderBottom: '1px solid oklch(0.08 0.015 50)',
-          background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))',
+          borderBottom: '1px solid var(--bg-00)',
+          background: 'linear-gradient(180deg, var(--bg-01), var(--bg-deepwell))',
           flexShrink: 0,
         }}
       >
@@ -423,7 +423,7 @@ const ArchiveLeft = ({
       ))}
 
       {/* Telemetry Lifetime */}
-      <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid oklch(0.08 0.015 50)' }}>
+      <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--bg-00)' }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-04)', marginBottom: 10 }}>
           TELEMETRY · LIFETIME
         </div>
@@ -473,7 +473,7 @@ const ArchiveLeft = ({
                 <div
                   style={{
                     height: 6,
-                    background: 'oklch(0.10 0.015 55)',
+                    background: 'var(--bg-deepwell)',
                     borderRadius: 99,
                     overflow: 'hidden',
                     border: '1px solid var(--line-soft)',
@@ -560,13 +560,13 @@ export const ArchivePage = () => {
         <div
           style={{
             padding: '20px 22px',
-            borderBottom: '1px solid oklch(0.08 0.015 50)',
+            borderBottom: '1px solid var(--bg-00)',
             display: 'grid',
             gridTemplateColumns: '1fr auto auto auto',
             gap: 20,
             alignItems: 'center',
             background: techDebt > 0
-              ? 'linear-gradient(180deg, oklch(0.18 0.030 28 / 0.5), var(--bg-deepwell))'
+              ? 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 50%, transparent), var(--bg-deepwell))'
               : 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
             flexShrink: 0,
           }}
@@ -591,7 +591,7 @@ export const ArchivePage = () => {
                 fontSize: 56,
                 lineHeight: 1,
                 color: 'var(--rust)',
-                textShadow: techDebt > 10 ? '0 0 16px oklch(0.65 0.17 28 / 0.5)' : 'none',
+                textShadow: techDebt > 10 ? '0 0 16px color-mix(in srgb, var(--rust) 50%, transparent)' : 'none',
                 letterSpacing: '-0.02em',
               }}
             >
@@ -666,7 +666,7 @@ export const ArchivePage = () => {
             display: 'flex',
             gap: 8,
             padding: '10px 22px',
-            borderBottom: '1px solid oklch(0.08 0.015 50)',
+            borderBottom: '1px solid var(--bg-00)',
             alignItems: 'center',
             background: 'var(--bg-01)',
             flexShrink: 0,
@@ -684,7 +684,7 @@ export const ArchivePage = () => {
               placeholder="search · category · keyword"
               style={{
                 paddingLeft: 26, paddingRight: 10, paddingTop: 5, paddingBottom: 5,
-                background: 'oklch(0.13 0.018 55)',
+                background: 'var(--bg-00)',
                 border: '1px solid var(--line)',
                 borderRadius: 'var(--r-sm)',
                 fontFamily: 'var(--font-mono)',
@@ -746,7 +746,7 @@ export const ArchivePage = () => {
                       position: 'sticky',
                       top: 0,
                       zIndex: 2,
-                      background: 'oklch(0.16 0.020 55)',
+                      background: 'var(--bg-01)',
                       fontFamily: 'var(--font-mono)',
                       fontSize: 9,
                       fontWeight: 700,
@@ -802,9 +802,9 @@ export const ArchivePage = () => {
                       style={{
                         cursor: 'pointer',
                         background: log.refactored
-                          ? 'oklch(0.17 0.03 192 / 0.2)'
+                          ? 'color-mix(in srgb, var(--bg-01) 20%, transparent)'
                           : isDebt
-                            ? 'oklch(0.17 0.03 28 / 0.3)'
+                            ? 'color-mix(in srgb, var(--bg-01) 30%, transparent)'
                             : 'transparent',
                       }}
                     >

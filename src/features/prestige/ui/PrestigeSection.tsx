@@ -36,7 +36,7 @@ export const PrestigeSection = () => {
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 22,
-              color: i < prestige ? 'var(--amber)' : 'oklch(0.30 0.020 55)',
+              color: i < prestige ? 'var(--amber)' : 'var(--line)',
               textShadow: i < prestige ? '0 0 8px var(--amber-glow)' : 'none',
               transition: '200ms ease',
             }}

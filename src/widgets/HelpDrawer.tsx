@@ -35,7 +35,7 @@ export const HelpDrawer = ({ isOpen, onClose, pageTitle, sections }: HelpDrawerP
         onClick={onClose}
         style={{
           position: 'absolute', inset: 0,
-          background: 'oklch(0.12 0.02 55 / 0.8)',
+          background: 'color-mix(in srgb, var(--bg-deepwell) 80%, transparent)',
           backdropFilter: 'blur(4px)',
           cursor: 'pointer',
         }}

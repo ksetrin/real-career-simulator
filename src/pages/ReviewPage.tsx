@@ -61,7 +61,7 @@ export const ReviewPage = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
       {/* Progress bar */}
-      <div style={{ padding: '10px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'var(--bg-01)', flexShrink: 0 }}>
+      <div style={{ padding: '10px 22px', borderBottom: '1px solid var(--bg-00)', background: 'var(--bg-01)', flexShrink: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase' as const }}>
           <span>SRS Review · {currentIdx + 1} / {sessionQueue.length}</span>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -75,7 +75,7 @@ export const ReviewPage = () => {
       </div>
 
       {/* Question */}
-      <div style={{ padding: '16px 22px 12px', borderBottom: '1px solid oklch(0.08 0.015 50)', flexShrink: 0, background: 'linear-gradient(180deg, oklch(0.18 0.022 55), var(--bg-deepwell))' }}>
+      <div style={{ padding: '16px 22px 12px', borderBottom: '1px solid var(--bg-00)', flexShrink: 0, background: 'linear-gradient(180deg, var(--bg-01), var(--bg-deepwell))' }}>
         <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
           <span className="pill-tag">{currentEntry.category ?? 'review'}</span>
           <span className="pill-tag amber">Score {currentEntry.score}</span>

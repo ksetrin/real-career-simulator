@@ -76,7 +76,7 @@ interface Track {
 }
 
 const PreviewQuiz = () => (
-  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 5, padding: '0 14px' }}>
+  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 5, padding: '0 14px' }}>
     {['var(--teal)', 'var(--line)', 'var(--line)'].map((c, i) => (
       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <div style={{ width: 10, height: 10, borderRadius: 2, border: `1px solid ${c}`, background: c !== 'var(--line)' ? 'var(--teal-bed)' : 'transparent', flexShrink: 0 }} />
@@ -88,7 +88,7 @@ const PreviewQuiz = () => (
 );
 
 const PreviewLab = () => (
-  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', overflow: 'hidden' }}>
+  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', overflow: 'hidden' }}>
     {[
       { label: 'JSX',         color: 'var(--teal)',   done: true  },
       { label: 'useState',    color: 'var(--teal)',   done: true  },
@@ -196,13 +196,13 @@ const TRACKS: Track[] = [
 // ── Preview visualizations per track ────────────────────────────────────────
 
 const PreviewMockInterview = ({ hasRuns }: { hasRuns: boolean }) => (
-  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', padding: '0 14px', gap: 4 }}>
+  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', padding: '0 14px', gap: 4 }}>
     {[
       { l: 'R1 · HR',   done: hasRuns, now: false },
       { l: 'R2 · TECH', done: false,   now: true  },
       { l: 'R3 · SD',   done: false,   now: false },
     ].map((seg, i) => (
-      <div key={i} style={{ flex: 1, height: 20, borderRadius: 3, position: 'relative', background: seg.done ? 'var(--teal-bed)' : seg.now ? 'var(--amber-bed)' : 'oklch(0.16 0.020 55)', border: `1px solid ${seg.done ? 'var(--teal-dim)' : seg.now ? 'var(--amber-dim)' : 'var(--line)'}` }}>
+      <div key={i} style={{ flex: 1, height: 20, borderRadius: 3, position: 'relative', background: seg.done ? 'var(--teal-bed)' : seg.now ? 'var(--amber-bed)' : 'var(--bg-01)', border: `1px solid ${seg.done ? 'var(--teal-dim)' : seg.now ? 'var(--amber-dim)' : 'var(--line)'}` }}>
         <div style={{ position: 'absolute', left: 4, top: 3, fontFamily: 'var(--font-mono)', fontSize: 8, color: seg.done ? 'var(--teal)' : seg.now ? 'var(--amber)' : 'var(--ink-05)', letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{seg.l}</div>
       </div>
     ))}
@@ -210,7 +210,7 @@ const PreviewMockInterview = ({ hasRuns }: { hasRuns: boolean }) => (
 );
 
 const PreviewCodeReview = () => (
-  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 14px', gap: 3, overflow: 'hidden' }}>
+  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 14px', gap: 3, overflow: 'hidden' }}>
     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, lineHeight: 1.5 }}>
       <span style={{ color: 'var(--ink-05)', marginRight: 8 }}>01</span>
       <span style={{ color: 'var(--orchid)' }}>function</span>
@@ -237,14 +237,14 @@ const PreviewCodeReview = () => (
 );
 
 const PreviewSystemDesign = () => (
-  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '0 14px' }}>
+  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '0 14px' }}>
     {[
       { label: 'Client',  color: 'var(--amber-dim)' },
       { label: 'API GW',  color: 'var(--teal-dim)'  },
       { label: 'DB',      color: 'var(--orchid-dim)' },
     ].map((box, i) => (
       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <div style={{ padding: '4px 8px', border: `1px solid ${box.color}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-03)', letterSpacing: '0.08em', background: 'oklch(0.14 0.018 55)', whiteSpace: 'nowrap' }}>{box.label}</div>
+        <div style={{ padding: '4px 8px', border: `1px solid ${box.color}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-03)', letterSpacing: '0.08em', background: 'var(--bg-00)', whiteSpace: 'nowrap' }}>{box.label}</div>
         {i < 2 && <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>}
       </div>
     ))}
@@ -252,14 +252,14 @@ const PreviewSystemDesign = () => (
 );
 
 const PreviewBehavioral = () => (
-  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: 3, padding: 8 }}>
+  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: 3, padding: 8 }}>
     {[
       { k: 'S', v: 'Situation', color: 'var(--teal)'   },
       { k: 'T', v: 'Task',      color: 'var(--amber)'  },
       { k: 'A', v: 'Action',    color: 'var(--orchid)' },
       { k: 'R', v: 'Result',    color: 'var(--hazard)' },
     ].map(cell => (
-      <div key={cell.k} style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'oklch(0.14 0.018 55)', borderRadius: 2, padding: '2px 6px', border: '1px solid var(--line)' }}>
+      <div key={cell.k} style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'var(--bg-00)', borderRadius: 2, padding: '2px 6px', border: '1px solid var(--line)' }}>
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: cell.color, letterSpacing: '0.1em' }}>{cell.k}</span>
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{cell.v}</span>
       </div>
@@ -268,7 +268,7 @@ const PreviewBehavioral = () => (
 );
 
 const PreviewSalary = () => (
-  <div style={{ height: 64, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '0 14px' }}>
+  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '0 14px' }}>
     <div style={{ textAlign: 'center' }}>
       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Their offer</div>
       <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-03)', letterSpacing: '-0.02em' }}>$140k</div>
@@ -318,7 +318,7 @@ const StudioLeft = () => {
                 style={{
                   display: 'grid', gridTemplateColumns: '36px 1fr auto', gap: 8,
                   alignItems: 'center', padding: '6px 10px',
-                  background: i < raidCurrentIdx ? 'var(--teal-bed)' : i === raidCurrentIdx ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+                  background: i < raidCurrentIdx ? 'var(--teal-bed)' : i === raidCurrentIdx ? 'var(--amber-bed)' : 'var(--bg-00)',
                   border: `1px solid ${i < raidCurrentIdx ? 'var(--teal-dim)' : i === raidCurrentIdx ? 'var(--amber-dim)' : 'var(--line)'}`,
                   borderRadius: 'var(--r-sm)',
                   fontFamily: 'var(--font-mono)', fontSize: 10,
@@ -471,7 +471,7 @@ export const StudioPage = () => {
         {/* Page header */}
         <div style={{
           padding: '18px 22px',
-          borderBottom: '1px solid oklch(0.08 0.015 50)',
+          borderBottom: '1px solid var(--bg-00)',
           boxShadow: 'inset 0 -1px 0 var(--line-soft)',
           background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
           flexShrink: 0,
@@ -494,7 +494,7 @@ export const StudioPage = () => {
             { k: 'Avg mock score · 30d', v: avgScore > 0 ? avgScore.toString() : '—',        sub: mockRuns.length > 0 ? `${mockRuns.length} runs total` : 'No runs yet', color: 'var(--teal)' },
             { k: 'Mock runs total',   v: mockRuns.length.toString(),                          sub: 'arena career raids',                                         color: 'var(--ink-01)' },
           ].map(tile => (
-            <div key={tile.k} style={{ background: 'linear-gradient(180deg, var(--bg-03) 0%, var(--bg-02) 100%)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px', boxShadow: 'inset 0 1px 0 oklch(0.35 0.022 55)' }}>
+            <div key={tile.k} style={{ background: 'linear-gradient(180deg, var(--bg-03) 0%, var(--bg-02) 100%)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px', boxShadow: 'inset 0 1px 0 var(--bg-04)' }}>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>{tile.k}</div>
               <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 700, color: tile.color, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em', marginTop: 4 }}>{tile.v}</div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-05)', marginTop: 2, textTransform: 'uppercase' }}>{tile.sub}</div>
@@ -521,11 +521,11 @@ export const StudioPage = () => {
                   style={{
                     appearance: 'none', cursor: isUnlocked ? 'pointer' : 'not-allowed', textAlign: 'left',
                     background: 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)',
-                    border: `1px solid ${isUnlocked ? 'var(--line)' : 'oklch(0.12 0.015 55)'}`,
+                    border: `1px solid ${isUnlocked ? 'var(--line)' : 'var(--bg-deepwell)'}`,
                     borderRadius: 'var(--r-md)',
                     padding: 20,
                     display: 'flex', flexDirection: 'column',
-                    boxShadow: isUnlocked ? 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 8px rgba(0,0,0,0.35)' : 'none',
+                    boxShadow: isUnlocked ? 'inset 0 1px 0 var(--bg-04), 0 2px 8px rgba(0,0,0,0.35)' : 'none',
                     transition: '140ms ease',
                     position: 'relative', overflow: 'hidden',
                     opacity: isUnlocked ? 1 : 0.6,
@@ -535,14 +535,14 @@ export const StudioPage = () => {
                     const el = e.currentTarget as HTMLElement;
                     el.style.borderColor = track.color;
                     el.style.transform = 'translateY(-2px)';
-                    el.style.boxShadow = `inset 0 1px 0 oklch(0.35 0.022 55), 0 0 0 1px ${track.color}40, 0 8px 22px rgba(0,0,0,0.4)`;
+                    el.style.boxShadow = `inset 0 1px 0 var(--bg-04), 0 0 0 1px ${track.color}40, 0 8px 22px rgba(0,0,0,0.4)`;
                   }}
                   onMouseLeave={e => {
                     if (!isUnlocked) return;
                     const el = e.currentTarget as HTMLElement;
                     el.style.borderColor = 'var(--line)';
                     el.style.transform = 'translateY(0)';
-                    el.style.boxShadow = 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 8px rgba(0,0,0,0.35)';
+                    el.style.boxShadow = 'inset 0 1px 0 var(--bg-04), 0 2px 8px rgba(0,0,0,0.35)';
                   }}
                 >
                   {/* Preview visualization */}

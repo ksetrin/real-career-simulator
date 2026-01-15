@@ -41,7 +41,7 @@ export const StatusBar = () => {
       </span>
 
       <span className="sep" />
-      <span>STREAK · <span style={{ color: 'oklch(0.78 0.16 50)' }}>{streak} d</span></span>
+      <span>STREAK · <span style={{ color: 'var(--amber)' }}>{streak} d</span></span>
 
       <div className="grow" />
 

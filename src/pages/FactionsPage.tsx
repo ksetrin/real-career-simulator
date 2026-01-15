@@ -33,7 +33,7 @@ const FACTIONS: FactionDef[] = [
   {
     id: 'backend', name: 'Backend Brotherhood', tagline: 'Node.js, DB, APIs — engineers of the core',
     motto: '«BORING IS SACRED»',
-    color: 'var(--teal)', bed: 'var(--teal-bed)', dim: 'var(--teal-dim)', faint: 'oklch(0.75 0.10 192 / 0.15)',
+    color: 'var(--teal)', bed: 'var(--teal-bed)', dim: 'var(--teal-dim)', faint: 'color-mix(in srgb, var(--amber-mid) 15%, transparent)',
     initial: 'BE', baseScore: 36000,
     categories: ['node', 'databases', 'algorithms', 'architecture'],
     buffs: [
@@ -45,7 +45,7 @@ const FACTIONS: FactionDef[] = [
   {
     id: 'devops', name: 'DevOps Division', tagline: 'CI/CD, Cloud — rulers of infrastructure',
     motto: '«IT\'S NEVER DNS»',
-    color: 'var(--rust)', bed: 'var(--rust-bed)', dim: 'var(--rust-dim)', faint: 'oklch(0.65 0.17 28 / 0.15)',
+    color: 'var(--rust)', bed: 'var(--rust-bed)', dim: 'var(--rust-dim)', faint: 'color-mix(in srgb, var(--rust) 15%, transparent)',
     initial: 'OPS', baseScore: 30000,
     categories: ['devops', 'security', 'databases'],
     buffs: [
@@ -57,7 +57,7 @@ const FACTIONS: FactionDef[] = [
   {
     id: 'fullstack', name: 'Fullstack Freelancers', tagline: 'Generalist coders — they do it all',
     motto: '«SHIP IT YESTERDAY»',
-    color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)', faint: 'oklch(0.68 0.13 320 / 0.15)',
+    color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)', faint: 'color-mix(in srgb, var(--amber-mid) 15%, transparent)',
     initial: 'FS', baseScore: 24000,
     categories: ['javascript', 'react', 'node', 'architecture'],
     buffs: [
@@ -236,9 +236,9 @@ const FactionsCenter = () => {
 
       {/* Season header */}
       <div style={{
-        padding: '20px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)',
+        padding: '20px 22px', borderBottom: '1px solid var(--bg-00)',
         boxShadow: 'inset 0 -1px 0 var(--line-soft)',
-        background: 'linear-gradient(180deg, oklch(0.20 0.05 75 / 0.5) 0%, var(--bg-deepwell) 100%)',
+        background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 50%, transparent) 0%, var(--bg-deepwell) 100%)',
         display: 'grid', gridTemplateColumns: '1fr auto auto auto', gap: 20, alignItems: 'center',
         flexShrink: 0,
       }}>
@@ -272,7 +272,7 @@ const FactionsCenter = () => {
             <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
             <span style={{ fontSize: 10, color: 'var(--ink-05)' }}>{leadingFaction.initial} LEADING</span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 10, padding: 16, background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 10, padding: 16, background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)' }}>
             {factionTotals.map(f => {
               const barWidth = maxTotal > 0 ? (f.total / maxTotal) * 100 : 0;
               const isLeading = f.id === leadingFaction.id;
@@ -281,14 +281,14 @@ const FactionsCenter = () => {
                   <div style={{ fontSize: 10.5, letterSpacing: '0.1em', textTransform: 'uppercase' as const, fontWeight: 700, color: f.color }}>
                     {f.initial}{isLeading ? ' ✦' : ''}
                   </div>
-                  <div style={{ height: 22, background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', position: 'relative' as const, overflow: 'hidden', boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.4)' }}>
+                  <div style={{ height: 22, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', position: 'relative' as const, overflow: 'hidden', boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.4)' }}>
                     <div style={{
                       height: '100%', width: `${barWidth}%`, borderRadius: 'var(--r-sm)',
                       background: `linear-gradient(90deg, ${f.color}99, ${f.color})`,
                       boxShadow: `0 0 12px ${f.color}60`,
                       display: 'flex', alignItems: 'center', padding: '0 8px',
                       fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.06em',
-                      color: 'oklch(0.16 0.02 55)', whiteSpace: 'nowrap' as const, overflow: 'hidden',
+                      color: 'var(--bg-01)', whiteSpace: 'nowrap' as const, overflow: 'hidden',
                     }}>
                       {f.name}
                     </div>
@@ -325,8 +325,8 @@ const FactionsCenter = () => {
                     padding: 18,
                     overflow: 'hidden',
                     boxShadow: isMember
-                      ? `0 0 0 1px ${faction.color}30, 0 0 24px ${faction.color}18, inset 0 1px 0 oklch(0.35 0.022 55)`
-                      : 'inset 0 1px 0 oklch(0.35 0.022 55), 0 2px 6px rgba(0,0,0,0.35)',
+                      ? `0 0 0 1px ${faction.color}30, 0 0 24px ${faction.color}18, inset 0 1px 0 var(--bg-04)`
+                      : 'inset 0 1px 0 var(--bg-04), 0 2px 6px rgba(0,0,0,0.35)',
                     transition: '140ms ease',
                   }}
                 >
@@ -430,7 +430,7 @@ const FactionsCenter = () => {
           {/* Milestone tiers */}
           {(() => {
             const MILESTONES = [
-              { tier: 'T4', label: 'Recruit',    min: 0,    max: 100,  color: 'var(--ink-04)',  bed: 'oklch(0.13 0.018 55)', dim: 'var(--line)' },
+              { tier: 'T4', label: 'Recruit',    min: 0,    max: 100,  color: 'var(--ink-04)',  bed: 'var(--bg-00)', dim: 'var(--line)' },
               { tier: 'T3', label: 'Operative',  min: 100,  max: 500,  color: 'var(--teal)',    bed: 'var(--teal-bed)',      dim: 'var(--teal-dim)' },
               { tier: 'T2', label: 'Senior',     min: 500,  max: 2000, color: 'var(--amber)',   bed: 'var(--amber-bed)',     dim: 'var(--amber-dim)' },
               { tier: 'T1', label: 'Elite',      min: 2000, max: null, color: 'var(--orchid)',  bed: 'var(--orchid-bed)',    dim: 'var(--orchid-dim)' },
@@ -443,7 +443,7 @@ const FactionsCenter = () => {
               : 100;
 
             return (
-              <div style={{ background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', overflow: 'hidden', marginBottom: 20 }}>
+              <div style={{ background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', overflow: 'hidden', marginBottom: 20 }}>
                 {/* Header */}
                 <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--line-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
@@ -476,7 +476,7 @@ const FactionsCenter = () => {
                   <thead>
                     <tr>
                       {['Tier', 'Milestone', 'Threshold', 'Season Reward'].map(h => (
-                        <th key={h} style={{ background: 'oklch(0.15 0.018 55)', fontSize: 9, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' as const, color: 'var(--ink-05)', textAlign: 'left' as const, padding: '8px 14px', borderBottom: '1px solid var(--line)' }}>{h}</th>
+                        <th key={h} style={{ background: 'var(--bg-00)', fontSize: 9, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' as const, color: 'var(--ink-05)', textAlign: 'left' as const, padding: '8px 14px', borderBottom: '1px solid var(--line)' }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -567,9 +567,9 @@ const FactionsRight = () => {
 
   const tierRows = [
     { t: 'T1', label: 'Top 10 · rank 1–10',   reward: '2k ◈ + ★', color: 'var(--teal)',   bed: 'var(--teal-bed)',   dim: 'var(--teal-dim)' },
-    { t: 'T2', label: 'Top 50 · rank 11–50',   reward: '800 ◈',    color: 'var(--ink-01)', bed: 'oklch(0.13 0.018 55)', dim: 'var(--line)' },
+    { t: 'T2', label: 'Top 50 · rank 11–50',   reward: '800 ◈',    color: 'var(--ink-01)', bed: 'var(--bg-00)', dim: 'var(--line)' },
     { t: 'T3', label: 'Top 100 · rank 51–100', reward: '300 ◈ + frame', color: 'var(--amber)', bed: 'var(--amber-bed)', dim: 'var(--amber-dim)' },
-    { t: 'T4', label: 'Participation · 100+',  reward: '50 ◈',     color: 'var(--ink-05)', bed: 'oklch(0.13 0.018 55)', dim: 'var(--line)' },
+    { t: 'T4', label: 'Participation · 100+',  reward: '50 ◈',     color: 'var(--ink-05)', bed: 'var(--bg-00)', dim: 'var(--line)' },
   ];
 
   return (
@@ -593,7 +593,7 @@ const FactionsRight = () => {
           {tierRows.map((row, i) => {
             const isCurrentTier = tier === i + 1 && currentFaction;
             return (
-              <div key={row.t} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '6px 10px', background: isCurrentTier ? row.bed : 'oklch(0.13 0.018 55)', border: `1px solid ${isCurrentTier ? row.dim : 'var(--line)'}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
+              <div key={row.t} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '6px 10px', background: isCurrentTier ? row.bed : 'var(--bg-00)', border: `1px solid ${isCurrentTier ? row.dim : 'var(--line)'}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
                 <span style={{ color: isCurrentTier ? row.color : 'var(--ink-05)', fontWeight: 700 }}>{isCurrentTier ? '▣ ' : ''}{row.t}{isCurrentTier ? ' · YOU' : ''}</span>
                 <span style={{ color: isCurrentTier ? 'var(--ink-00)' : 'var(--ink-03)' }}>{row.label}</span>
                 <span style={{ color: isCurrentTier ? row.color : 'var(--ink-04)' }}>{row.reward}</span>
@@ -612,7 +612,7 @@ const FactionsRight = () => {
       <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--orchid)' }}>
         <div className="rt"><span style={{ color: 'var(--orchid)' }}>★ FACTION VICTORY ARTIFACT</span></div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-          <div style={{ width: 46, height: 46, background: 'radial-gradient(circle, var(--orchid), oklch(0.20 0.05 320))', border: '1px solid var(--orchid)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 14px oklch(0.68 0.13 320 / 0.5)', color: 'oklch(0.96 0.05 320)', flexShrink: 0 }}>
+          <div style={{ width: 46, height: 46, background: 'radial-gradient(circle, var(--orchid), var(--bg-01))', border: '1px solid var(--orchid)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 14px color-mix(in srgb, var(--amber-mid) 50%, transparent)', color: 'var(--ink-00)', flexShrink: 0 }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M12 3 L14 9 L21 9 L15 13 L17 21 L12 17 L7 21 L9 13 L3 9 L10 9 Z"/>
             </svg>

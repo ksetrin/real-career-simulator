@@ -18,7 +18,7 @@ const ShopRow = ({
     display: 'grid', gridTemplateColumns: '1fr auto',
     gap: 12, alignItems: 'center',
     padding: '11px 14px',
-    background: 'oklch(0.13 0.018 55)',
+    background: 'var(--bg-00)',
     border: '1px solid var(--line)',
     borderRadius: 'var(--r-sm)',
     marginBottom: 6,
@@ -52,7 +52,7 @@ export const TavernPage = () => {
 
       {/* Header */}
       <div style={{
-        padding: '16px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)',
+        padding: '16px 22px', borderBottom: '1px solid var(--bg-00)',
         boxShadow: 'inset 0 -1px 0 var(--line-soft)',
         background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
         display: 'grid', gridTemplateColumns: '1fr auto auto', alignItems: 'center', gap: 16, flexShrink: 0,
@@ -171,7 +171,7 @@ export const TavernPage = () => {
                 return (
                   <div key={artifact.id} style={{
                     padding: '12px 14px',
-                    background: owned ? 'var(--amber-bed)' : 'oklch(0.13 0.018 55)',
+                    background: owned ? 'var(--amber-bed)' : 'var(--bg-00)',
                     border: `1px solid ${owned ? 'var(--amber-faint)' : 'var(--line)'}`,
                     borderRadius: 'var(--r-sm)',
                     display: 'flex', gap: 10, alignItems: 'flex-start',

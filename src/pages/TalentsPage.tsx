@@ -97,7 +97,7 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
         <div className="rt"><span>TIERS · LADDER</span><span className="grow" /></div>
         <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 6, fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
           {tierData.map((td, i) => (
-            <div key={td.t} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '5px 8px', background: td.unlocked > 0 ? 'oklch(0.15 0.018 55)' : 'transparent', borderRadius: 'var(--r-sm)' }}>
+            <div key={td.t} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '5px 8px', background: td.unlocked > 0 ? 'var(--bg-00)' : 'transparent', borderRadius: 'var(--r-sm)' }}>
               <span style={{ color: td.unlocked > 0 ? tierColors[i] : 'var(--ink-05)', fontWeight: 700 }}>T{td.t}</span>
               <div className="track" style={{ height: 4 }}>
                 <div className="fill" style={{ width: `${td.total > 0 ? (td.unlocked / td.total) * 100 : 0}%`, background: tierColors[i], boxShadow: `0 0 4px ${tierColors[i]}60` }} />
@@ -205,7 +205,7 @@ const MatrixCenter = ({
   return (
     <div style={{ flex: 1, overflow: 'auto', minHeight: 0, background: 'var(--bg-deepwell)' }}>
       {/* Page header */}
-      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', boxShadow: 'inset 0 -1px 0 var(--line-soft)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid var(--bg-00)', boxShadow: 'inset 0 -1px 0 var(--line-soft)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
         <div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>04 · MATRIX</div>
           <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>IT Competency Matrix</div>
@@ -218,7 +218,7 @@ const MatrixCenter = ({
       </div>
 
       {/* Canvas */}
-      <div style={{ overflow: 'auto', flex: 1, background: 'radial-gradient(75% 70% at 50% 45%, oklch(0.15 0.025 65) 0%, var(--bg-deepwell) 70%)' }}>
+      <div style={{ overflow: 'auto', flex: 1, background: 'radial-gradient(75% 70% at 50% 45%, var(--bg-00) 0%, var(--bg-deepwell) 70%)' }}>
         <div
           style={{
             position: 'relative',
@@ -288,14 +288,14 @@ const MatrixCenter = ({
                   cursor: 'pointer',
                   appearance: 'none' as const,
                   background: isUnlocked
-                    ? `linear-gradient(180deg, ${meta.bed} 0%, oklch(0.13 0.018 55) 100%)`
+                    ? `linear-gradient(180deg, ${meta.bed} 0%, var(--bg-00) 100%)`
                     : 'linear-gradient(180deg, var(--bg-03) 0%, var(--bg-02) 100%)',
                   border: `1px solid ${isUnlocked ? meta.dim : isSelected ? `${meta.color}60` : 'var(--line)'}`,
                   borderRadius: 'var(--r-md)',
                   padding: '12px 14px',
                   boxShadow: isUnlocked
-                    ? `inset 0 1px 0 oklch(0.40 0.025 55), 0 0 0 1px ${meta.color}30, 0 0 18px ${meta.color}25, 0 4px 10px rgba(0,0,0,0.4)`
-                    : `inset 0 1px 0 oklch(0.35 0.022 55), 0 4px 10px rgba(0,0,0,0.4)`,
+                    ? `inset 0 1px 0 var(--line-strong), 0 0 0 1px ${meta.color}30, 0 0 18px ${meta.color}25, 0 4px 10px rgba(0,0,0,0.4)`
+                    : `inset 0 1px 0 var(--bg-04), 0 4px 10px rgba(0,0,0,0.4)`,
                   opacity: (avail === 'locked-deps' || avail === 'locked-prereq') ? 0.5 : 1,
                   transition: '140ms ease',
                   zIndex: isSelected ? 2 : 1,
@@ -305,7 +305,7 @@ const MatrixCenter = ({
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
                   <div style={{
                     width: 32, height: 32, borderRadius: 'var(--r-sm)', flexShrink: 0,
-                    background: isUnlocked ? meta.bed : 'oklch(0.18 0.030 65)',
+                    background: isUnlocked ? meta.bed : 'var(--bg-01)',
                     border: `1px solid ${isUnlocked ? meta.dim : 'var(--line-strong)'}`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     color: isUnlocked ? meta.color : 'var(--ink-03)',

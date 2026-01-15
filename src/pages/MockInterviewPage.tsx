@@ -24,7 +24,7 @@ export const MockInterviewPage = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
       {/* Header */}
-      <div style={{ padding: '14px 22px', borderBottom: '1px solid oklch(0.08 0.015 50)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ padding: '14px 22px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
         <div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>
             MOCK INTERVIEW
@@ -58,7 +58,7 @@ export const MockInterviewPage = () => {
                   style={{
                     appearance: 'none', cursor: 'pointer', textAlign: 'left' as const,
                     padding: '16px', borderRadius: 'var(--r-md)',
-                    background: level === l.value ? `${l.color}15` : 'oklch(0.13 0.018 55)',
+                    background: level === l.value ? `${l.color}15` : 'var(--bg-00)',
                     border: `1px solid ${level === l.value ? l.color : 'var(--line)'}`,
                     transition: '100ms ease',
                   }}
@@ -129,7 +129,7 @@ export const MockInterviewPage = () => {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {results.map((r, i) => (
-                <div key={i} style={{ padding: '10px 14px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div key={i} style={{ padding: '10px 14px', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)' }}>Q{i + 1} · {r.category}</div>
                   <span className={`score${r.score >= 90 ? ' ok' : r.score >= 75 ? ' warn' : ' crit'}`}>{r.score}</span>
                 </div>

@@ -37,7 +37,7 @@ export const PortfolioModal = ({ show, onClose }: Props) => {
     <div style={{
       position: 'fixed', inset: 0, zIndex: 9999,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'oklch(0.12 0.02 55 / 0.8)', padding: 16, backdropFilter: 'blur(4px)'
+      background: 'color-mix(in srgb, var(--bg-deepwell) 80%, transparent)', padding: 16, backdropFilter: 'blur(4px)'
     }}>
       <div style={{
         width: '100%', maxWidth: '512px', background: 'var(--bg-deepwell)',

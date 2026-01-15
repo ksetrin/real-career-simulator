@@ -20,7 +20,7 @@ const TIER_META = {
   1: { label: 'Foundation',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
   2: { label: 'Core Hooks',   color: 'var(--amber)',  dim: 'var(--amber-dim)'  },
   3: { label: 'Intermediate', color: 'var(--orchid)', dim: 'var(--orchid-dim)' },
-  4: { label: 'Advanced',     color: 'var(--hazard)', dim: 'oklch(0.55 0.18 28)' },
+  4: { label: 'Advanced',     color: 'var(--hazard)', dim: 'var(--amber-dim)' },
 } as const;
 
 // ── Concept card ──────────────────────────────────────────────────────────────
@@ -42,7 +42,7 @@ const ConceptCard = ({ concept, mastery, unlocked, selected, onClick }: CardProp
     : status === 'mastered' ? 'var(--teal-dim)'
     : status === 'studied'  ? 'var(--amber-dim)'
     : unlocked              ? 'var(--line)'
-    : 'oklch(0.10 0.012 55)';
+    : 'var(--bg-deepwell)';
 
   const bg = selected
     ? `${tier.color}12`
@@ -234,7 +234,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
         {rewardFlash && (
           <div style={{
             marginTop: 8, padding: '5px 10px', borderRadius: 'var(--r-sm)',
-            background: 'oklch(0.12 0.04 160)', border: '1px solid var(--teal-dim)',
+            background: 'var(--bg-deepwell)', border: '1px solid var(--teal-dim)',
             display: 'flex', gap: 14, alignItems: 'center',
             fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.08em',
           }}>
@@ -344,13 +344,13 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   {currentQuiz.options.map(opt => {
                     const sel  = selectedOpts.has(opt.id);
-                    let bg     = sel ? 'oklch(0.14 0.02 270)' : 'oklch(0.10 0.015 55)';
+                    let bg     = sel ? 'var(--bg-00)' : 'var(--bg-deepwell)';
                     let border = sel ? 'var(--orchid)' : 'var(--line)';
                     let color  = sel ? 'var(--ink-00)' : 'var(--ink-02)';
                     if (showAnswer) {
-                      if (opt.isCorrect)      { bg = 'oklch(0.13 0.04 160)'; border = 'var(--teal)';  color = 'var(--teal)'; }
-                      else if (sel)            { bg = 'oklch(0.13 0.04 20)';  border = 'var(--rust)';  color = 'var(--rust)'; }
-                      else                     { color = 'var(--ink-05)'; border = 'oklch(0.16 0.01 55)'; }
+                      if (opt.isCorrect)      { bg = 'var(--bg-00)'; border = 'var(--teal)';  color = 'var(--teal)'; }
+                      else if (sel)            { bg = 'var(--bg-00)';  border = 'var(--rust)';  color = 'var(--rust)'; }
+                      else                     { color = 'var(--ink-05)'; border = 'var(--bg-01)'; }
                     }
                     return (
                       <button
@@ -376,9 +376,9 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                     <div style={{
                       fontFamily: 'var(--font-mono)', fontSize: 9, padding: '7px 10px',
                       borderRadius: 'var(--r-sm)', letterSpacing: '0.06em',
-                      background: results.at(-1) ? 'oklch(0.13 0.04 160)' : 'oklch(0.13 0.04 20)',
+                      background: results.at(-1) ? 'var(--bg-00)' : 'var(--bg-00)',
                       color: results.at(-1) ? 'var(--teal)' : 'var(--rust)',
-                      border: `1px solid ${results.at(-1) ? 'var(--teal-dim)' : 'oklch(0.30 0.10 20)'}`,
+                      border: `1px solid ${results.at(-1) ? 'var(--teal-dim)' : 'var(--amber-faint)'}`,
                     }}>
                       {results.at(-1) ? '✓ Верно' : '✗ Неверно — правильные выделены зелёным'}
                     </div>
@@ -411,7 +411,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
             <div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>ВОПРОС ЭКЗАМЕНА</div>
               {primaryQ ? (
-                <div style={{ fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.65, fontWeight: 500, padding: '10px 12px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                <div style={{ fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.65, fontWeight: 500, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
                   {primaryQ.question}
                 </div>
               ) : (
@@ -435,7 +435,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                     rows={6}
                     style={{
                       width: '100%', boxSizing: 'border-box', resize: 'vertical', minHeight: 120,
-                      background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)',
+                      background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
                       borderRadius: 'var(--r-sm)', color: 'var(--ink-01)',
                       fontFamily: 'var(--font-sans)', fontSize: 13,
                       padding: '8px 10px', outline: 'none',
@@ -473,7 +473,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 {examResult.score >= 70 && (
                   <div style={{
                     padding: '8px 12px', borderRadius: 'var(--r-sm)',
-                    background: 'oklch(0.13 0.04 160)', border: '1px solid var(--teal-dim)',
+                    background: 'var(--bg-00)', border: '1px solid var(--teal-dim)',
                     fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.08em',
                   }}>
                     ✓ Концепт освоен — карточка выполнена
@@ -483,7 +483,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 {examResult.feedback && (
                   <div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>РАЗБОР ОТВЕТА</div>
-                    <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                    <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
                       {examResult.feedback}
                     </div>
                   </div>
@@ -543,7 +543,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
             {primaryQ && (
               <div>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>ВОПРОС ДЛЯ ПРАКТИКИ</div>
-                <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55, padding: '10px 12px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontStyle: 'italic' }}>
+                <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontStyle: 'italic' }}>
                   {primaryQ.question}
                 </div>
               </div>
@@ -561,7 +561,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 rows={3}
                 style={{
                   width: '100%', boxSizing: 'border-box', resize: 'vertical', minHeight: 72,
-                  background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)',
+                  background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
                   borderRadius: 'var(--r-sm)', color: 'var(--ink-01)',
                   fontFamily: 'var(--font-sans)', fontSize: 12,
                   padding: '8px 10px', outline: 'none',
@@ -678,7 +678,7 @@ export const LabPage = () => {
       {/* Header */}
       <div style={{
         padding: '16px 22px',
-        borderBottom: '1px solid oklch(0.08 0.015 50)',
+        borderBottom: '1px solid var(--bg-00)',
         background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
         flexShrink: 0,
       }}>
@@ -785,7 +785,7 @@ export const LabPage = () => {
               <div style={{ fontSize: 12, color: 'var(--ink-04)', textAlign: 'center', lineHeight: 1.55, maxWidth: 220 }}>
                 Нажми на концепт в дереве чтобы увидеть объяснение и начать изучение
               </div>
-              <div style={{ marginTop: 8, padding: '8px 14px', background: 'oklch(0.10 0.015 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+              <div style={{ marginTop: 8, padding: '8px 14px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em', lineHeight: 1.6 }}>
                   ○ доступен · ◉ изучен · ✓ освоен<br />
                   ⊘ заблокирован — нужны пред.

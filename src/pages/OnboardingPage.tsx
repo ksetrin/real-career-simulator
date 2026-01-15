@@ -50,8 +50,8 @@ export const OnboardingPage = () => {
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
       padding: '24px 16px',
       backgroundImage: [
-        'radial-gradient(60% 50% at 50% 50%, oklch(0.22 0.055 72) 0%, oklch(0.16 0.030 65) 40%, var(--bg-deepwell) 70%)',
-        'repeating-linear-gradient(0deg, transparent 0 2px, oklch(1 0 0 / 0.008) 2px 3px)',
+        'radial-gradient(60% 50% at 50% 50%, var(--bg-02) 0%, var(--bg-01) 40%, var(--bg-deepwell) 70%)',
+        'repeating-linear-gradient(0deg, transparent 0 2px, color-mix(in srgb, var(--ink-00) 1%, transparent) 2px 3px)',
       ].join(', '),
       overflow: 'auto',
     }}>
@@ -86,18 +86,18 @@ export const OnboardingPage = () => {
               borderRadius: 'var(--r-md)',
               padding: 20,
               display: 'flex', flexDirection: 'column',
-              boxShadow: `inset 0 1px 0 oklch(0.35 0.022 55), 0 0 0 1px ${f.color}20, 0 4px 16px rgba(0,0,0,0.5)`,
+              boxShadow: `inset 0 1px 0 var(--bg-04), 0 0 0 1px ${f.color}20, 0 4px 16px rgba(0,0,0,0.5)`,
               transition: '160ms ease',
             }}
             onMouseEnter={e => {
               const el = e.currentTarget as HTMLElement;
               el.style.transform = 'translateY(-3px)';
-              el.style.boxShadow = `inset 0 1px 0 oklch(0.40 0.025 55), 0 0 0 2px ${f.color}50, 0 12px 28px rgba(0,0,0,0.5), 0 0 20px ${f.color}20`;
+              el.style.boxShadow = `inset 0 1px 0 var(--line-strong), 0 0 0 2px ${f.color}50, 0 12px 28px rgba(0,0,0,0.5), 0 0 20px ${f.color}20`;
             }}
             onMouseLeave={e => {
               const el = e.currentTarget as HTMLElement;
               el.style.transform = 'translateY(0)';
-              el.style.boxShadow = `inset 0 1px 0 oklch(0.35 0.022 55), 0 0 0 1px ${f.color}20, 0 4px 16px rgba(0,0,0,0.5)`;
+              el.style.boxShadow = `inset 0 1px 0 var(--bg-04), 0 0 0 1px ${f.color}20, 0 4px 16px rgba(0,0,0,0.5)`;
             }}
           >
             {/* Header row */}

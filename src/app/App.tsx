@@ -44,6 +44,7 @@ export default function App() {
   const level        = useGameStore(s => s.level);
   const gold         = useGameStore(s => s.gold);
   const streak       = useGameStore(s => s.streak);
+  const theme        = useGameStore(s => s.theme);
   const showLevelUp  = useGameStore(s => s.showLevelUp);
   const setShowLevelUp           = useGameStore(s => s.actions.setShowLevelUp);
   const checkDailyReset          = useGameStore(s => s.actions.checkDailyReset);
@@ -55,6 +56,10 @@ export default function App() {
     checkDailyReset();
     checkDailyChallengeReset();
   }, [checkDailyReset, checkDailyChallengeReset]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme || 'vault';
+  }, [theme]);
 
   // Raid is a full-screen mode that replaces the shell entirely
   if (raidState !== 'inactive') {

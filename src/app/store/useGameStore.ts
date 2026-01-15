@@ -109,6 +109,7 @@ export const useGameStoreImpl = create<GameState>()(
           updateProvider: settings.updateProvider,
           deleteProvider: settings.deleteProvider,
           setTargetRole: settings.setTargetRole,
+          setTheme: settings.setTheme,
           setPressureModeEnabled: settings.setPressureModeEnabled,
           setVoiceEngine: settings.setVoiceEngine,
           setVoiceApiConfig: settings.setVoiceApiConfig,
@@ -211,6 +212,10 @@ export const useGameStoreImpl = create<GameState>()(
           merged.onboardingStep = 'graduated';
         } else if (!merged.onboardingStep) {
           merged.onboardingStep = 'faction-select';
+        }
+
+        if (merged.theme !== 'vault' && merged.theme !== 'milky-way') {
+          merged.theme = 'vault';
         }
 
         return merged;

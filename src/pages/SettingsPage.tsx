@@ -18,7 +18,7 @@ const fieldLabel = {
   textTransform: 'uppercase' as const, color: 'var(--ink-05)', display: 'block', marginBottom: 6,
 };
 
-type Tab = 'oracle' | 'voice' | 'storage';
+type Tab = 'interface' | 'oracle' | 'voice' | 'storage';
 
 // ─────────────────────────────────────────────
 // Left — settings nav
@@ -26,14 +26,15 @@ type Tab = 'oracle' | 'voice' | 'storage';
 const SettingsNav = ({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => void }) => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
   const TABS: { id: Tab; label: string; sub: string }[] = [
-    { id: 'oracle',  label: 'Oracle',   sub: 'LLM providers & models' },
-    { id: 'voice',   label: 'Voice',    sub: 'Speech-to-text config'  },
-    { id: 'storage', label: 'Storage',  sub: 'Export · Import · Sync' },
+    { id: 'interface', label: 'Interface', sub: 'Theme & Aesthetics' },
+    { id: 'oracle',    label: 'Oracle',    sub: 'LLM providers & models' },
+    { id: 'voice',     label: 'Voice',     sub: 'Speech-to-text config'  },
+    { id: 'storage',   label: 'Storage',   sub: 'Export · Import · Sync' },
   ];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-      <div style={{ padding: '14px 14px 8px', borderBottom: '1px solid oklch(0.08 0.015 50)' }}>
+      <div style={{ padding: '14px 14px 8px', borderBottom: '1px solid var(--bg-00)' }}>
         <button
           className="btn btn-ghost btn-sm"
           onClick={() => setCurrentView('dashboard')}
@@ -70,9 +71,61 @@ const SettingsNav = ({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => 
           </button>
         ))}
       </div>
-      <div style={{ padding: '12px 14px', borderTop: '1px solid oklch(0.08 0.015 50)' }}>
+      <div style={{ padding: '12px 14px', borderTop: '1px solid var(--bg-00)' }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.16em', textTransform: 'uppercase' as const }}>
           Nomad Protocol v1.0
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// Interface tab
+// ─────────────────────────────────────────────
+const InterfaceTab = () => {
+  const theme = useGameStore(s => s.theme);
+  const setTheme = useGameStore(s => s.actions.setTheme);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div className="instruction">
+        <div className="lbl">Aesthetics</div>
+        <div className="body">Выбор визуальной темы интерфейса.</div>
+      </div>
+
+      <div className="rail-card">
+        <div className="rt"><span>SYSTEM THEME</span></div>
+        <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
+          <button
+            onClick={() => setTheme('vault')}
+            style={{
+              flex: 1, padding: '16px', appearance: 'none', cursor: 'pointer',
+              background: theme === 'vault' ? 'var(--bg-02)' : 'var(--bg-deepwell)',
+              border: `1px solid ${theme === 'vault' ? 'var(--amber)' : 'var(--line)'}`,
+              borderRadius: 'var(--r-md)', textAlign: 'left',
+              boxShadow: theme === 'vault' ? '0 0 12px var(--amber-glow)' : 'none',
+              transition: '100ms ease',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'vault' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Vault OS</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Dark retro-terminal</div>
+          </button>
+          
+          <button
+            onClick={() => setTheme('milky-way')}
+            style={{
+              flex: 1, padding: '16px', appearance: 'none', cursor: 'pointer',
+              background: theme === 'milky-way' ? 'var(--bg-02)' : 'var(--bg-deepwell)',
+              border: `1px solid ${theme === 'milky-way' ? 'var(--teal)' : 'var(--line)'}`,
+              borderRadius: 'var(--r-md)', textAlign: 'left',
+              boxShadow: theme === 'milky-way' ? '0 0 12px color-mix(in srgb, var(--amber-mid) 35%, transparent)' : 'none',
+              transition: '100ms ease',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'milky-way' ? 'var(--teal)' : 'var(--ink-01)', marginBottom: 4 }}>Milky Way</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Orbital light station</div>
+          </button>
         </div>
       </div>
     </div>
@@ -125,7 +178,7 @@ const OracleTab = () => {
             const p = providers.find(x => x.id === id);
             if (!p) return null;
             return (
-              <div key={id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', background: 'oklch(0.13 0.018 55)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 4 }}>
+              <div key={id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 4 }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--amber)', width: 16 }}>{idx + 1}</span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-01)', flex: 1 }}>{p.name}</span>
                 <span className="dot teal live" />
@@ -186,7 +239,7 @@ const OracleTab = () => {
 
       {/* Delete confirm */}
       {providerToDelete && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0 0 0 / 0.7)' }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--ink-00) 70%, transparent)' }}>
           <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 360, width: '100%', textAlign: 'center' as const }}>
             <div className="warning-stripes" style={{ marginBottom: 14 }} />
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase' as const, marginBottom: 8 }}>Delete Provider?</div>
@@ -240,7 +293,7 @@ const StorageTab = () => {
       </div>
 
       {showConfirm && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'oklch(0 0 0 / 0.7)' }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--ink-00) 70%, transparent)' }}>
           <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 360, width: '100%', textAlign: 'center' as const }}>
             <div className="warning-stripes" style={{ marginBottom: 14 }} />
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase' as const, marginBottom: 10 }}>Overwrite All Progress?</div>
@@ -260,18 +313,20 @@ const StorageTab = () => {
 // Main page
 // ─────────────────────────────────────────────
 export const SettingsPage = () => {
-  const [activeTab, setActiveTab] = useState<Tab>('oracle');
+  const [activeTab, setActiveTab] = useState<Tab>('interface');
 
   const tabContent: Record<Tab, React.ReactNode> = {
-    oracle:  <OracleTab />,
-    voice:   <VoiceSettingsSection />,
-    storage: <StorageTab />,
+    interface: <InterfaceTab />,
+    oracle:    <OracleTab />,
+    voice:     <VoiceSettingsSection />,
+    storage:   <StorageTab />,
   };
 
   const tabHelp: Record<Tab, { title: string; body: string }> = {
-    oracle:  { title: 'Oracle Providers', body: 'Оракул использует LLM провайдеры для оценки ответов. Поддержка Groq, OpenAI-compatible API и локальных моделей (LM Studio, Ollama).' },
-    voice:   { title: 'Voice Input', body: 'Голосовой ввод ответов на Арене. Поддержка Browser STT (Chrome), Groq Whisper API (сервер) и Transformers.js (локально, без сети).' },
-    storage: { title: 'Save Protocol', body: 'Экспорт/импорт игрового прогресса в Base64. Используй для резервных копий или переноса данных между устройствами.' },
+    interface: { title: 'Interface Settings', body: 'Настройте внешний вид системы. Выберите между темным бункером и светлой орбитальной станцией.' },
+    oracle:    { title: 'Oracle Providers', body: 'Оракул использует LLM провайдеры для оценки ответов. Поддержка Groq, OpenAI-compatible API и локальных моделей (LM Studio, Ollama).' },
+    voice:     { title: 'Voice Input', body: 'Голосовой ввод ответов на Арене. Поддержка Browser STT (Chrome), Groq Whisper API (сервер) и Transformers.js (локально, без сети).' },
+    storage:   { title: 'Save Protocol', body: 'Экспорт/импорт игрового прогресса в Base64. Используй для резервных копий или переноса данных между устройствами.' },
   };
 
   return (
@@ -310,7 +365,7 @@ export const SettingsPage = () => {
           SYSTEM · SETTINGS
         </div>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 20 }}>
-          {activeTab === 'oracle' ? 'Oracle Configuration' : activeTab === 'voice' ? 'Voice Settings' : 'Data Storage'}
+          {activeTab === 'interface' ? 'Interface Aesthetics' : activeTab === 'oracle' ? 'Oracle Configuration' : activeTab === 'voice' ? 'Voice Settings' : 'Data Storage'}
         </div>
         {tabContent[activeTab]}
       </div>

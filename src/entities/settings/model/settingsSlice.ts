@@ -15,6 +15,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   providerKeys: {},
   activeProviders: ['groq'],
   targetRole: '',
+  theme: 'vault',
   pressureModeEnabled: false,
   voiceEngine: 'browser',
   voiceApiConfig: null,
@@ -46,6 +47,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
     })),
 
   setTargetRole: (role) => set({ targetRole: role }),
+  setTheme: (t) => set({ theme: t }),
   setPressureModeEnabled: (v) => set({ pressureModeEnabled: v }),
   setVoiceEngine: (engine) => set({ voiceEngine: engine }),
   setVoiceApiConfig: (config) => set({ voiceApiConfig: config }),

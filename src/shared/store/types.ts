@@ -141,6 +141,7 @@ export interface SettingsSlice {
   providerKeys: Record<string, string>;
   activeProviders: string[];
   targetRole: string;
+  theme: 'vault' | 'milky-way';
   pressureModeEnabled: boolean;
   voiceEngine: 'browser' | 'api' | 'transformers';
   voiceApiConfig: VoiceApiConfig | null;
@@ -153,6 +154,7 @@ export interface SettingsSlice {
   updateProvider: (id: string, updatedFields: Partial<LLMProvider>) => void;
   deleteProvider: (id: string) => void;
   setTargetRole: (role: string) => void;
+  setTheme: (t: 'vault' | 'milky-way') => void;
   setPressureModeEnabled: (v: boolean) => void;
   setVoiceEngine: (engine: 'browser' | 'api' | 'transformers') => void;
   setVoiceApiConfig: (config: VoiceApiConfig | null) => void;
@@ -263,6 +265,7 @@ export interface GameStoreActions {
   updateProvider: SettingsSlice['updateProvider'];
   deleteProvider: SettingsSlice['deleteProvider'];
   setTargetRole: SettingsSlice['setTargetRole'];
+  setTheme: SettingsSlice['setTheme'];
   setPressureModeEnabled: SettingsSlice['setPressureModeEnabled'];
   setVoiceEngine: SettingsSlice['setVoiceEngine'];
   setVoiceApiConfig: SettingsSlice['setVoiceApiConfig'];

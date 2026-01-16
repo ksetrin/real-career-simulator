@@ -126,6 +126,21 @@ const InterfaceTab = () => {
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'milky-way' ? 'var(--teal)' : 'var(--ink-01)', marginBottom: 4 }}>Milky Way</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Orbital light station</div>
           </button>
+
+          <button
+            onClick={() => setTheme('bakelite')}
+            style={{
+              flex: 1, padding: '16px', appearance: 'none', cursor: 'pointer',
+              background: theme === 'bakelite' ? 'var(--bg-02)' : 'var(--bg-deepwell)',
+              border: `1px solid ${theme === 'bakelite' ? 'var(--amber)' : 'var(--line)'}`,
+              borderRadius: 'var(--r-md)', textAlign: 'left',
+              boxShadow: theme === 'bakelite' ? '0 0 12px color-mix(in srgb, var(--amber) 35%, transparent)' : 'none',
+              transition: '100ms ease',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'bakelite' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Executive Bakelite</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Pre-war corporate chic</div>
+          </button>
         </div>
       </div>
     </div>

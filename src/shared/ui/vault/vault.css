@@ -112,6 +112,49 @@
   --orchid-bed:  oklch(0.960 0.040 320);
 }
 
+[data-theme="bakelite"] {
+  --bg-00:       oklch(0.850 0.040 80);
+  --bg-01:       oklch(0.880 0.030 80);
+  --bg-02:       oklch(0.920 0.020 85);
+  --bg-03:       oklch(0.950 0.010 85);
+  --bg-04:       oklch(0.980 0.010 85);
+  --bg-deepwell: oklch(0.820 0.050 75);
+
+  --line-soft:   oklch(0.800 0.040 80);
+  --line:        oklch(0.700 0.060 70);
+  --line-strong: oklch(0.600 0.080 65);
+  --rivet:       oklch(0.500 0.080 65);
+
+  --ink-00: oklch(0.150 0.020 45);
+  --ink-01: oklch(0.250 0.040 45);
+  --ink-02: oklch(0.350 0.050 45);
+  --ink-03: oklch(0.450 0.050 45);
+  --ink-04: oklch(0.550 0.050 45);
+  --ink-05: oklch(0.650 0.060 45);
+
+  --amber:       oklch(0.650 0.180 70);
+  --amber-mid:   oklch(0.700 0.160 70);
+  --amber-dim:   oklch(0.780 0.120 75);
+  --amber-faint: oklch(0.880 0.080 80);
+  --amber-bed:   oklch(0.940 0.040 80);
+  --amber-glow:  oklch(0.650 0.180 70 / 0.15);
+
+  --teal:        oklch(0.550 0.100 180);
+  --teal-dim:    oklch(0.650 0.080 180);
+  --teal-bed:    oklch(0.940 0.020 180);
+
+  --rust:        oklch(0.450 0.140 25);
+  --rust-dim:    oklch(0.550 0.100 25);
+  --rust-bed:    oklch(0.940 0.040 25);
+
+  --hazard:      oklch(0.550 0.160 35);
+  --hazard-bed:  oklch(0.940 0.060 35);
+
+  --orchid:      oklch(0.450 0.120 340);
+  --orchid-dim:  oklch(0.550 0.080 340);
+  --orchid-bed:  oklch(0.940 0.040 340);
+}
+
 /* ────────────────────────────────────────────────
    2 · RESET & BASE
    ──────────────────────────────────────────────── */
@@ -145,6 +188,11 @@ body::before {
     radial-gradient(70% 50% at 100% 0%, oklch(0.90 0.05 260 / 0.4), transparent 60%),
     radial-gradient(90% 70% at 0% 100%, oklch(0.95 0.08 200 / 0.3), transparent 65%);
 }
+[data-theme="bakelite"] body::before {
+  background:
+    radial-gradient(70% 50% at 100% 0%, oklch(0.95 0.05 80 / 0.4), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, oklch(0.85 0.06 70 / 0.3), transparent 65%);
+}
 
 /* Film grain */
 body::after {
@@ -156,6 +204,10 @@ body::after {
 }
 [data-theme="milky-way"] body::after {
   opacity: 0.15;
+  mix-blend-mode: multiply;
+}
+[data-theme="bakelite"] body::after {
+  opacity: 0.12;
   mix-blend-mode: multiply;
 }
 

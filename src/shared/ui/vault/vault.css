@@ -89,26 +89,26 @@
   --ink-04: oklch(0.550 0.030 260);
   --ink-05: oklch(0.650 0.020 260);
 
-  --amber:       oklch(0.700 0.160 80);
-  --amber-mid:   oklch(0.750 0.160 80);
-  --amber-dim:   oklch(0.820 0.120 80);
-  --amber-faint: oklch(0.920 0.060 80);
-  --amber-bed:   oklch(0.970 0.040 80);
-  --amber-glow:  oklch(0.700 0.160 80 / 0.15);
+  --amber:       oklch(0.600 0.180 65);
+  --amber-mid:   oklch(0.650 0.160 70);
+  --amber-dim:   oklch(0.750 0.120 75);
+  --amber-faint: oklch(0.880 0.080 80);
+  --amber-bed:   oklch(0.960 0.040 80);
+  --amber-glow:  oklch(0.600 0.180 65 / 0.15);
 
-  --teal:        oklch(0.650 0.140 210);
-  --teal-dim:    oklch(0.750 0.100 210);
+  --teal:        oklch(0.550 0.160 210);
+  --teal-dim:    oklch(0.650 0.120 210);
   --teal-bed:    oklch(0.960 0.040 210);
 
-  --rust:        oklch(0.650 0.180 20);
-  --rust-dim:    oklch(0.750 0.120 20);
-  --rust-bed:    oklch(0.960 0.040 20);
+  --rust:        oklch(0.550 0.200 25);
+  --rust-dim:    oklch(0.650 0.140 25);
+  --rust-bed:    oklch(0.960 0.040 25);
 
-  --hazard:      oklch(0.700 0.180 90);
-  --hazard-bed:  oklch(0.960 0.060 90);
+  --hazard:      oklch(0.600 0.200 35);
+  --hazard-bed:  oklch(0.960 0.060 35);
 
-  --orchid:      oklch(0.650 0.150 320);
-  --orchid-dim:  oklch(0.750 0.100 320);
+  --orchid:      oklch(0.550 0.180 320);
+  --orchid-dim:  oklch(0.650 0.120 320);
   --orchid-bed:  oklch(0.960 0.040 320);
 }
 

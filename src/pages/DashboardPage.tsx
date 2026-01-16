@@ -407,7 +407,7 @@ const Constellation = () => {
       style={{
         flex: 1, position: 'relative', overflow: 'hidden', minHeight: 0,
         background: [
-          'radial-gradient(55% 50% at 50% 50%, var(--bg-02) 0%, var(--bg-01) 35%, var(--bg-deepwell) 65%)',
+          'radial-gradient(55% 50% at 50% 50%, var(--bg-02) 0%, var(--bg-01) 35%, color-mix(in srgb, var(--line-soft) 25%, var(--bg-deepwell)) 85%)',
           'radial-gradient(30% 25% at 75% 15%, color-mix(in srgb, var(--amber-faint) 18%, transparent), transparent)',
           'radial-gradient(25% 20% at 20% 80%, color-mix(in srgb, var(--bg-02) 12%, transparent), transparent)',
         ].join(', '),
@@ -649,10 +649,10 @@ const Constellation = () => {
             </g>
           </svg>
           {/* Sphere — gradient fades to transparent so no hard edge */}
-          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, var(--rust-dim) 0%, var(--amber-faint) 45%, var(--bg-00) 75%, transparent 100%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px color-mix(in srgb, var(--amber-dim) 50%, transparent), 0 0 55px color-mix(in srgb, var(--amber-dim) 35%, transparent)', animation: 'slowSpin 100s linear infinite' }}>
+          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, var(--rust-dim) 0%, var(--amber-faint) 45%, color-mix(in srgb, var(--amber-dim) 30%, transparent) 75%, transparent 100%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px color-mix(in srgb, var(--amber-dim) 50%, transparent), 0 0 55px color-mix(in srgb, var(--amber-dim) 35%, transparent)', animation: 'slowSpin 100s linear infinite' }}>
             <div style={{ position: 'absolute', inset: -15, border: '1px dashed color-mix(in srgb, var(--rust) 22%, transparent)', borderRadius: '50%', animation: 'slowSpin 60s linear infinite reverse' }} />
-            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, var(--amber) 0%, transparent 80%)', opacity: 0.65, animation: 'pulse-bright 8s ease-in-out infinite' }} />
-            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'var(--ink-01)', boxShadow: '0 0 10px var(--ink-01)' }} />
+            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, var(--amber) 0%, transparent 80%)', opacity: 0.85, animation: 'pulse-bright 8s ease-in-out infinite' }} />
+            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'var(--bg-02)', boxShadow: '0 0 10px var(--bg-02)' }} />
           </div>
           {/* Synapse dots — amber ring, r≈110px from center */}
           {([[120,10],[215,65],[215,175],[120,230],[25,175],[25,65]] as [number,number][]).map(([l,t],i) => (

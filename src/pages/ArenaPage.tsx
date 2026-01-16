@@ -4,8 +4,7 @@ import { useRef, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
-import { useVoiceInput } from '../features/voice-input/model/useVoiceInput';
-import { VoiceInputButton } from '../features/voice-input/ui/VoiceInputButton';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, MAX_FOCUS_CAPACITY, EXP_PER_LEVEL } from '../shared/constants/economy';
 import { ROLES } from '../shared/constants/roles';
 import { CATEGORY_LABELS } from '../shared/constants';
@@ -421,14 +420,7 @@ const ArenaCenter = ({
   const rollNextQuestion    = useGameStore(s => s.actions.rollNextQuestion);
   const skipCurrentQuestion = useGameStore(s => s.actions.skipCurrentQuestion);
 
-  const { voiceState, isProcessingChunk, error: voiceError, recordingSeconds, startRecording, stopRecording, voiceEngine } = useVoiceInput((transcript) => {
-    setUserAnswer(prev => {
-      const needsSpace = prev.length > 0 && !prev.endsWith(' ');
-      return prev + (needsSpace ? ' ' : '') + transcript;
-    });
-  });
 
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const timerRef    = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const [timeLeft, setTimeLeft] = useState<number | null>(() =>
@@ -460,9 +452,6 @@ const ArenaCenter = ({
     if (currentQuestionId === null) rollNextQuestion();
   }, [currentQuestionId, rollNextQuestion]);
 
-  useEffect(() => {
-    if (textareaRef.current) textareaRef.current.scrollTop = textareaRef.current.scrollHeight;
-  }, [userAnswer]);
 
   const isCleared = currentQuestion
     ? clearedQuestions.includes(currentQuestion.id.toString())
@@ -614,46 +603,20 @@ const ArenaCenter = ({
             </div>
 
             {/* Textarea + voice */}
-            <div style={{ position: 'relative', flex: 1 }}>
-              <textarea
-                ref={textareaRef}
-                value={userAnswer}
-                onChange={e => setUserAnswer(e.target.value)}
-                placeholder="Твой ответ..."
-                disabled={isAnalyzing}
-                style={{
-                  width: '100%', height: '100%', minHeight: 160,
-                  background: 'var(--bg-deepwell)',
-                  border: '1px solid var(--line)',
-                  borderRadius: 'var(--r-md)',
-                  padding: '14px 50px 14px 14px',
-                  fontFamily: 'var(--font-sans)', fontSize: 15,
-                  color: 'var(--ink-01)', lineHeight: 1.55,
-                  resize: 'none',
-                  outline: 'none',
-                  transition: '100ms ease',
-                  boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.3)',
-                }}
-                onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--amber-bed), inset 0 1px 3px rgba(0,0,0,0.3)'; }}
-                onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'inset 0 1px 3px rgba(0,0,0,0.3)'; }}
-              />
-              <div style={{ position: 'absolute', bottom: 12, right: 12 }}>
-                <VoiceInputButton
-                  voiceState={voiceState}
-                  isProcessingChunk={isProcessingChunk}
-                  recordingSeconds={recordingSeconds}
-                  error={voiceError}
-                  onToggle={voiceState === 'recording' ? stopRecording : startRecording}
-                  voiceEngine={voiceEngine}
-                />
-              </div>
-            </div>
+            <VoiceTextarea
+              value={userAnswer}
+              onChangeValue={setUserAnswer}
+              placeholder="Твой ответ..."
+              disabled={isAnalyzing}
+              containerStyle={{ flex: 1 }}
+              style={{ minHeight: 160 }}
+            />
 
-            {(voiceError || oracleError) && (
+            {oracleError && (
               <div className="verdict-box crit" style={{ flexShrink: 0 }}>
                 <div className="k">Error</div>
                 <div className="v" style={{ color: 'var(--rust)', fontSize: 12 }}>
-                  {voiceError ? `Voice: ${voiceError}` : oracleError}
+                  Oracle: {oracleError}
                 </div>
               </div>
             )}

@@ -15,6 +15,7 @@ import allQuizzes from '../data/quiz';
 import type { Question, QuizQuestion } from '../shared/types';
 import { useLabExplanation } from '../features/lab-explanation/model/useLabExplanation';
 import { useLabExam } from '../features/lab-explanation/model/useLabExam';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 const TIER_META = {
   1: { label: 'Foundation',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
@@ -428,9 +429,9 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                   <div style={{ fontSize: 10, color: 'var(--ink-04)', marginBottom: 8, lineHeight: 1.5 }}>
                     Отвечай как на реальном собеседовании — развёрнуто, технически точно.
                   </div>
-                  <textarea
+                  <VoiceTextarea
                     value={examAnswer}
-                    onChange={e => setExamAnswer(e.target.value)}
+                    onChangeValue={setExamAnswer}
                     placeholder="Опиши механику, приведи примеры, объясни edge cases..."
                     rows={6}
                     style={{
@@ -554,9 +555,9 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
               <div style={{ fontSize: 10, color: 'var(--ink-04)', marginBottom: 8, lineHeight: 1.5 }}>
                 Напиши своё понимание темы — Оракул адаптирует объяснение под твой уровень. Можно оставить пустым.
               </div>
-              <textarea
+              <VoiceTextarea
                 value={userInput}
-                onChange={e => setUserInput(e.target.value)}
+                onChangeValue={setUserInput}
                 placeholder="Я знаю что... / Не уверен в... / Совсем не понимаю..."
                 rows={3}
                 style={{

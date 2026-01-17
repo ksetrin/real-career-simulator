@@ -472,3 +472,62 @@ export const generateDeepLearningWithOracle = async (
 
   throw new Error('All Oracle connections failed.');
 };
+
+export const generateQuizExplanationWithOracle = async (
+  question: string,
+  userAnswer: string,
+  correctAnswer: string,
+  activeProviders: string[],
+  providerKeys: Record<string, string>,
+  providers: LLMProvider[]
+): Promise<string> => {
+  const SYSTEM_PROMPT = `Ты — наставник на техническом курсе. Студент ответил неверно на вопрос квиза.
+Объясни кратко (2-3 предложения) почему его ответ неверен и почему правильный ответ верен.
+Тон: прямой, без воды. Не пересказывай вопрос — переходи сразу к объяснению.
+Язык: русский. Формат: обычный текст.`;
+
+  const userMsg = `Вопрос: ${question}\nОтвет студента (неверный): ${userAnswer}\nПравильный ответ: ${correctAnswer}`;
+
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            { role: 'user', content: userMsg },
+          ],
+          temperature: 0.3,
+        }),
+      });
+
+      if (!response.ok) {
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      let content = data.choices[0].message.content;
+      content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return content;
+    } catch (err) {
+      console.warn(`[Oracle] Quiz explanation failed for "${provider.name}":`, err);
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+    }
+  }
+
+  throw new Error('All Oracle connections failed.');
+};

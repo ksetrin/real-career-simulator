@@ -15,6 +15,7 @@ import allQuizzes from '../data/quiz';
 import type { Question, QuizQuestion } from '../shared/types';
 import { useLabExplanation } from '../features/lab-explanation/model/useLabExplanation';
 import { useLabExam } from '../features/lab-explanation/model/useLabExam';
+import { useQuizExplanation } from '../features/lab-explanation/model/useQuizExplanation';
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 const TIER_META = {
@@ -147,6 +148,8 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   const { generate, loading, error }                          = useLabExplanation();
   const { evaluate: examEval, loading: examLoading,
           error: examError, result: examResult, reset: resetExam } = useLabExam();
+  const { explain: explainQuiz, explanation: quizExplanation,
+          loading: quizExplLoading, reset: resetQuizExpl }         = useQuizExplanation();
 
   const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === concept.questionIds[0]);
   const conceptQuizzes: QuizQuestion[] = allQuizzes.filter(q =>
@@ -179,6 +182,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   const handleNext = () => {
     setSelectedOpts(new Set());
     setShowAnswer(false);
+    resetQuizExpl();
     setQuizIdx(i => i + 1);
   };
 
@@ -187,6 +191,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
     setSelectedOpts(new Set());
     setShowAnswer(false);
     setResults([]);
+    resetQuizExpl();
   };
 
   const handleExamSubmit = useCallback(async () => {
@@ -377,12 +382,45 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                     <div style={{
                       fontFamily: 'var(--font-mono)', fontSize: 9, padding: '7px 10px',
                       borderRadius: 'var(--r-sm)', letterSpacing: '0.06em',
-                      background: results.at(-1) ? 'var(--bg-00)' : 'var(--bg-00)',
+                      background: 'var(--bg-00)',
                       color: results.at(-1) ? 'var(--teal)' : 'var(--rust)',
                       border: `1px solid ${results.at(-1) ? 'var(--teal-dim)' : 'var(--amber-faint)'}`,
                     }}>
                       {results.at(-1) ? '✓ Верно' : '✗ Неверно — правильные выделены зелёным'}
                     </div>
+
+                    {!results.at(-1) && (
+                      <>
+                        {!quizExplanation && (
+                          <button
+                            className="btn btn-sm btn-ghost"
+                            disabled={quizExplLoading}
+                            onClick={() => {
+                              const wrongText   = currentQuiz.options.filter(o => selectedOpts.has(o.id)).map(o => o.text).join(', ');
+                              const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+                              explainQuiz(currentQuiz.question, wrongText, correctText);
+                            }}
+                            style={{ color: 'var(--orchid)', borderColor: 'var(--orchid)', opacity: quizExplLoading ? 0.6 : 1 }}
+                          >
+                            {quizExplLoading ? 'Оракул объясняет...' : 'Почему неверно? →'}
+                          </button>
+                        )}
+                        {quizExplanation && (
+                          <div style={{
+                            padding: '8px 12px',
+                            background: 'var(--bg-deepwell)',
+                            border: '1px solid var(--orchid-dim, #6b3fa030)',
+                            borderRadius: 'var(--r-sm)',
+                            fontSize: 12,
+                            color: 'var(--ink-02)',
+                            lineHeight: 1.65,
+                          }}>
+                            {quizExplanation}
+                          </div>
+                        )}
+                      </>
+                    )}
+
                     <button
                       className="btn btn-sm"
                       onClick={handleNext}

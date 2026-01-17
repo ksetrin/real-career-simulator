@@ -67,6 +67,57 @@
   --sp-5: 24px;
   --sp-6: 32px;
   --sp-7: 48px;
+
+  /* CONSTELLATION WIDGET */
+  --cx-bg-1: oklch(0.22 0.055 72);
+  --cx-bg-2: oklch(0.16 0.030 65);
+  --cx-bg-3: var(--bg-deepwell);
+  --cx-bg-glare-1: oklch(0.30 0.08 75 / 0.18);
+  --cx-bg-glare-2: oklch(0.22 0.04 240 / 0.12);
+  
+  --cx-grid-scan: oklch(1 0 0 / 0.012);
+  --cx-grid-line: oklch(0.20 0.015 55);
+  --cx-mesh-ring: oklch(0.28 0.020 55);
+  --cx-mesh-meridian: oklch(0.30 0.020 55);
+  
+  --cx-halo-inner: oklch(0.82 0.15 76);
+  --cx-halo-outer: oklch(0.55 0.12 76);
+  --cx-hatch-rust: oklch(0.55 0.14 28);
+  
+  --cx-nebula-cold: oklch(0.60 0.09 200);
+  --cx-nebula-warm: oklch(0.55 0.07 285);
+  --cx-nebula-amber: oklch(0.65 0.14 76);
+  
+  --cx-spoke-hl: oklch(0.75 0.14 76);
+  --cx-spoke-main: oklch(0.55 0.10 75);
+  --cx-spoke-sec-1: oklch(0.68 0.13 320);
+  --cx-spoke-sec-2: oklch(0.50 0.05 70);
+  --cx-spoke-sec-3: oklch(0.75 0.14 76);
+  
+  --cx-star-1: oklch(0.58 0.04 72);
+  --cx-star-2: oklch(0.38 0.02 65);
+  --cx-star-3: oklch(0.75 0.06 80);
+  --cx-star-4: oklch(0.24 0.01 62);
+  
+  --cx-coord-text: oklch(0.30 0.02 65);
+  --cx-debt-text: oklch(0.55 0.13 28);
+  
+  --cx-core-line-1: oklch(0.50 0.11 76);
+  --cx-core-line-2: oklch(0.46 0.10 192);
+  
+  --cx-sphere-1: oklch(0.48 0.18 76);
+  --cx-sphere-2: oklch(0.32 0.13 74);
+  --cx-sphere-3: oklch(0.14 0.04 72);
+  --cx-sphere-sh-1: oklch(0.52 0.20 76 / 0.5);
+  --cx-sphere-sh-2: oklch(0.55 0.22 76 / 0.35);
+  --cx-sphere-dash: oklch(0.65 0.16 76 / 0.22);
+  --cx-sphere-in: oklch(0.82 0.16 76);
+  --cx-sphere-pip: oklch(0.94 0.12 78);
+  
+  --cx-synapse-1: oklch(0.65 0.15 76);
+  --cx-synapse-1-sh: oklch(0.65 0.15 76 / 0.8);
+  --cx-synapse-2: oklch(0.58 0.11 192);
+  --cx-synapse-2-sh: oklch(0.58 0.11 192 / 0.7);
 }
 
 [data-theme="milky-way"] {
@@ -110,6 +161,57 @@
   --orchid:      oklch(0.550 0.180 320);
   --orchid-dim:  oklch(0.650 0.120 320);
   --orchid-bed:  oklch(0.960 0.040 320);
+
+  /* CONSTELLATION WIDGET */
+  --cx-bg-1: oklch(0.95 0.01 260);
+  --cx-bg-2: oklch(0.98 0.005 260);
+  --cx-bg-3: var(--bg-deepwell);
+  --cx-bg-glare-1: oklch(0.85 0.05 80 / 0.4);
+  --cx-bg-glare-2: oklch(0.85 0.05 210 / 0.3);
+  
+  --cx-grid-scan: oklch(0 0 0 / 0.02);
+  --cx-grid-line: oklch(0.92 0.01 260);
+  --cx-mesh-ring: oklch(0.88 0.01 260);
+  --cx-mesh-meridian: oklch(0.90 0.01 260);
+  
+  --cx-halo-inner: oklch(0.85 0.15 70);
+  --cx-halo-outer: oklch(0.95 0.05 70);
+  --cx-hatch-rust: oklch(0.65 0.15 25);
+  
+  --cx-nebula-cold: oklch(0.92 0.06 210);
+  --cx-nebula-warm: oklch(0.94 0.04 320);
+  --cx-nebula-amber: oklch(0.92 0.08 70);
+  
+  --cx-spoke-hl: oklch(0.60 0.16 65);
+  --cx-spoke-main: oklch(0.70 0.08 260);
+  --cx-spoke-sec-1: oklch(0.65 0.12 320);
+  --cx-spoke-sec-2: oklch(0.75 0.04 260);
+  --cx-spoke-sec-3: oklch(0.60 0.16 65);
+  
+  --cx-star-1: oklch(0.75 0.02 260);
+  --cx-star-2: oklch(0.85 0.01 260);
+  --cx-star-3: oklch(0.65 0.04 260);
+  --cx-star-4: oklch(0.90 0.01 260);
+  
+  --cx-coord-text: oklch(0.80 0.02 260);
+  --cx-debt-text: oklch(0.55 0.15 25);
+  
+  --cx-core-line-1: oklch(0.60 0.16 65);
+  --cx-core-line-2: oklch(0.55 0.16 210);
+  
+  --cx-sphere-1: oklch(0.95 0.04 70);
+  --cx-sphere-2: oklch(0.80 0.12 65);
+  --cx-sphere-3: oklch(0.60 0.16 65);
+  --cx-sphere-sh-1: oklch(0.60 0.16 65 / 0.2);
+  --cx-sphere-sh-2: oklch(0.60 0.16 65 / 0.1);
+  --cx-sphere-dash: oklch(0.60 0.16 65 / 0.4);
+  --cx-sphere-in: oklch(0.98 0.02 70);
+  --cx-sphere-pip: oklch(1 0 0);
+  
+  --cx-synapse-1: oklch(0.60 0.16 65);
+  --cx-synapse-1-sh: oklch(0.60 0.16 65 / 0.4);
+  --cx-synapse-2: oklch(0.55 0.16 210);
+  --cx-synapse-2-sh: oklch(0.55 0.16 210 / 0.4);
 }
 
 [data-theme="bakelite"] {
@@ -153,6 +255,57 @@
   --orchid:      oklch(0.450 0.120 340);
   --orchid-dim:  oklch(0.550 0.080 340);
   --orchid-bed:  oklch(0.940 0.040 340);
+
+  /* CONSTELLATION WIDGET */
+  --cx-bg-1: oklch(0.88 0.03 80);
+  --cx-bg-2: oklch(0.82 0.05 75);
+  --cx-bg-3: var(--bg-deepwell);
+  --cx-bg-glare-1: oklch(0.95 0.08 70 / 0.3);
+  --cx-bg-glare-2: oklch(0.90 0.04 40 / 0.2);
+  
+  --cx-grid-scan: oklch(0.5 0.1 40 / 0.04);
+  --cx-grid-line: oklch(0.80 0.05 75);
+  --cx-mesh-ring: oklch(0.70 0.06 70);
+  --cx-mesh-meridian: oklch(0.75 0.05 75);
+  
+  --cx-halo-inner: oklch(0.90 0.14 70);
+  --cx-halo-outer: oklch(0.80 0.10 75);
+  --cx-hatch-rust: oklch(0.55 0.12 25);
+  
+  --cx-nebula-cold: oklch(0.85 0.06 180);
+  --cx-nebula-warm: oklch(0.85 0.08 35);
+  --cx-nebula-amber: oklch(0.88 0.12 70);
+  
+  --cx-spoke-hl: oklch(0.60 0.16 70);
+  --cx-spoke-main: oklch(0.65 0.08 75);
+  --cx-spoke-sec-1: oklch(0.55 0.12 340);
+  --cx-spoke-sec-2: oklch(0.75 0.06 75);
+  --cx-spoke-sec-3: oklch(0.60 0.16 70);
+  
+  --cx-star-1: oklch(0.65 0.08 75);
+  --cx-star-2: oklch(0.75 0.06 75);
+  --cx-star-3: oklch(0.55 0.12 70);
+  --cx-star-4: oklch(0.80 0.04 75);
+  
+  --cx-coord-text: oklch(0.65 0.06 75);
+  --cx-debt-text: oklch(0.45 0.14 25);
+  
+  --cx-core-line-1: oklch(0.60 0.16 70);
+  --cx-core-line-2: oklch(0.55 0.10 180);
+  
+  --cx-sphere-1: oklch(0.92 0.10 75);
+  --cx-sphere-2: oklch(0.75 0.14 70);
+  --cx-sphere-3: oklch(0.55 0.18 65);
+  --cx-sphere-sh-1: oklch(0.65 0.18 70 / 0.3);
+  --cx-sphere-sh-2: oklch(0.65 0.18 70 / 0.15);
+  --cx-sphere-dash: oklch(0.65 0.18 70 / 0.4);
+  --cx-sphere-in: oklch(0.95 0.12 75);
+  --cx-sphere-pip: oklch(1 0 0);
+  
+  --cx-synapse-1: oklch(0.60 0.16 70);
+  --cx-synapse-1-sh: oklch(0.60 0.16 70 / 0.5);
+  --cx-synapse-2: oklch(0.55 0.10 180);
+  --cx-synapse-2-sh: oklch(0.55 0.10 180 / 0.5);
 }
 
 /* ────────────────────────────────────────────────

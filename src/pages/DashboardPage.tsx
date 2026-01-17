@@ -407,16 +407,16 @@ const Constellation = () => {
       style={{
         flex: 1, position: 'relative', overflow: 'hidden', minHeight: 0,
         background: [
-          'radial-gradient(55% 50% at 50% 50%, var(--bg-02) 0%, var(--bg-01) 35%, color-mix(in srgb, var(--line-soft) 25%, var(--bg-deepwell)) 85%)',
-          'radial-gradient(30% 25% at 75% 15%, color-mix(in srgb, var(--amber-faint) 18%, transparent), transparent)',
-          'radial-gradient(25% 20% at 20% 80%, color-mix(in srgb, var(--bg-02) 12%, transparent), transparent)',
+          'radial-gradient(55% 50% at 50% 50%, var(--cx-bg-1) 0%, var(--cx-bg-2) 35%, var(--cx-bg-3) 65%)',
+          'radial-gradient(30% 25% at 75% 15%, var(--cx-bg-glare-1), transparent)',
+          'radial-gradient(25% 20% at 20% 80%, var(--cx-bg-glare-2), transparent)',
         ].join(', '),
       }}
     >
       {/* Scanlines */}
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1, backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 2px, color-mix(in srgb, var(--ink-00) 1%, transparent) 2px 3px)' }} />
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1, backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 2px, var(--cx-grid-scan) 2px 3px)' }} />
       {/* Grid */}
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.35, backgroundImage: 'linear-gradient(0deg, transparent 0 39px, var(--bg-01) 39px 40px), linear-gradient(90deg, transparent 0 39px, var(--bg-01) 39px 40px)' }} />
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.35, backgroundImage: 'linear-gradient(0deg, transparent 0 39px, var(--cx-grid-line) 39px 40px), linear-gradient(90deg, transparent 0 39px, var(--cx-grid-line) 39px 40px)' }} />
 
       {/* SVG — preserveAspectRatio="none" ensures spokes align with node positions */}
       <style>{`
@@ -438,25 +438,25 @@ const Constellation = () => {
       >
         <defs>
           <radialGradient id="dash-halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%"   stopColor="var(--amber)" stopOpacity="0.22"/>
-            <stop offset="60%"  stopColor="var(--amber-dim)" stopOpacity="0.04"/>
-            <stop offset="100%" stopColor="var(--amber-dim)" stopOpacity="0"/>
+            <stop offset="0%"   style={{ stopColor: 'var(--cx-halo-inner)' }} stopOpacity="0.22"/>
+            <stop offset="60%"  style={{ stopColor: 'var(--cx-halo-outer)' }} stopOpacity="0.04"/>
+            <stop offset="100%" style={{ stopColor: 'var(--cx-halo-outer)' }} stopOpacity="0"/>
           </radialGradient>
           <pattern id="hatch-rust" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="6" stroke="var(--amber-dim)" strokeWidth="0.5" opacity="0.45"/>
+            <line x1="0" y1="0" x2="0" y2="6" style={{ stroke: 'var(--cx-hatch-rust)' }} strokeWidth="0.5" opacity="0.45"/>
           </pattern>
           {/* Nebula clouds — teal upper-left, violet lower-right */}
           <radialGradient id="nebula-cold" cx="200" cy="130" r="300" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="var(--teal-dim)" stopOpacity="0.11"/>
-            <stop offset="100%" stopColor="var(--teal-dim)" stopOpacity="0"/>
+            <stop offset="0%" style={{ stopColor: 'var(--cx-nebula-cold)' }} stopOpacity="0.11"/>
+            <stop offset="100%" style={{ stopColor: 'var(--cx-nebula-cold)' }} stopOpacity="0"/>
           </radialGradient>
           <radialGradient id="nebula-warm" cx="780" cy="580" r="260" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="var(--teal-dim)" stopOpacity="0.09"/>
-            <stop offset="100%" stopColor="var(--teal-dim)" stopOpacity="0"/>
+            <stop offset="0%" style={{ stopColor: 'var(--cx-nebula-warm)' }} stopOpacity="0.09"/>
+            <stop offset="100%" style={{ stopColor: 'var(--cx-nebula-warm)' }} stopOpacity="0"/>
           </radialGradient>
           <radialGradient id="nebula-amber" cx="500" cy="360" r="220" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="var(--rust)" stopOpacity="0.06"/>
-            <stop offset="100%" stopColor="var(--rust)" stopOpacity="0"/>
+            <stop offset="0%" style={{ stopColor: 'var(--cx-nebula-amber)' }} stopOpacity="0.06"/>
+            <stop offset="100%" style={{ stopColor: 'var(--cx-nebula-amber)' }} stopOpacity="0"/>
           </radialGradient>
         </defs>
 
@@ -470,14 +470,14 @@ const Constellation = () => {
           <circle cx="500" cy="360" r="340" fill="url(#dash-halo)"/>
 
           {/* Concentric rings */}
-          <g stroke="var(--bg-03)" strokeWidth="0.6" fill="none" strokeDasharray="2 6">
+          <g style={{ stroke: 'var(--cx-mesh-ring)' }} strokeWidth="0.6" fill="none" strokeDasharray="2 6">
             <circle cx="500" cy="360" r="140"/>
             <circle cx="500" cy="360" r="240"/>
             <circle cx="500" cy="360" r="320"/>
           </g>
 
           {/* Meridians */}
-          <g stroke="var(--line)" strokeWidth="0.5" opacity="0.55">
+          <g style={{ stroke: 'var(--cx-mesh-meridian)' }} strokeWidth="0.5" opacity="0.55">
             <line x1="500" y1="40"  x2="500" y2="680"/>
             <line x1="160" y1="360" x2="840" y2="360"/>
           </g>
@@ -485,37 +485,37 @@ const Constellation = () => {
           {/* Primary spokes — core (500,360) to each node (matching % positions × 1000,720) */}
           <g fill="none" opacity="0.6">
             {/* Arena  50%×1000=500, 21%×720=151 */}
-            {isFeatureUnlocked('arena', onboardingStep, totalExp) && <line x1="500" y1="360" x2="500" y2="151" stroke="var(--amber-mid)" strokeWidth="1.5" strokeDasharray="3 5" className={hoveredView === 'arena' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('arena', onboardingStep, totalExp) && <line x1="500" y1="360" x2="500" y2="151" style={{ stroke: 'var(--cx-spoke-hl)' }} strokeWidth="1.5" strokeDasharray="3 5" className={hoveredView === 'arena' ? 'flow' : 'flow-slow'}/>}
             {/* Studio 68%×1000=680, 28%×720=202 */}
-            {isFeatureUnlocked('studio', onboardingStep, totalExp) && <line x1="500" y1="360" x2="680" y2="202" stroke="var(--amber-dim)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'studio' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('studio', onboardingStep, totalExp) && <line x1="500" y1="360" x2="680" y2="202" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'studio' ? 'flow' : 'flow-slow'}/>}
             {/* Career 80%×1000=800, 48%×720=346 */}
-            {isFeatureUnlocked('career', onboardingStep, totalExp) && <line x1="500" y1="360" x2="800" y2="346" stroke="var(--amber-dim)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'career' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('career', onboardingStep, totalExp) && <line x1="500" y1="360" x2="800" y2="346" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'career' ? 'flow' : 'flow-slow'}/>}
             {/* Mainframe 78%×1000=780, 72%×720=518 */}
-            {isFeatureUnlocked('mainframe', onboardingStep, totalExp) && <line x1="500" y1="360" x2="780" y2="518" stroke="var(--amber-dim)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mainframe' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('mainframe', onboardingStep, totalExp) && <line x1="500" y1="360" x2="780" y2="518" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mainframe' ? 'flow' : 'flow-slow'}/>}
             {/* Factions 62%×1000=620, 83%×720=598 */}
-            {isFeatureUnlocked('factions', onboardingStep, totalExp) && <line x1="500" y1="360" x2="620" y2="598" stroke="var(--amber-dim)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'factions' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('factions', onboardingStep, totalExp) && <line x1="500" y1="360" x2="620" y2="598" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'factions' ? 'flow' : 'flow-slow'}/>}
             {/* Mentor 38%×1000=380, 83%×720=598 */}
-            {isFeatureUnlocked('mentor', onboardingStep, totalExp) && <line x1="500" y1="360" x2="380" y2="598" stroke="var(--amber-dim)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mentor' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('mentor', onboardingStep, totalExp) && <line x1="500" y1="360" x2="380" y2="598" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mentor' ? 'flow' : 'flow-slow'}/>}
             {/* Archive 22%×1000=220, 72%×720=518 */}
-            {isFeatureUnlocked('archive', onboardingStep, totalExp) && <line x1="500" y1="360" x2="220" y2="518" stroke="var(--amber-dim)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'archive' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('archive', onboardingStep, totalExp) && <line x1="500" y1="360" x2="220" y2="518" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'archive' ? 'flow' : 'flow-slow'}/>}
             {/* Paths 20%×1000=200, 48%×720=346 */}
-            {isFeatureUnlocked('learning-paths', onboardingStep, totalExp) && <line x1="500" y1="360" x2="200" y2="346" stroke="var(--amber-dim)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'learning-paths' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('learning-paths', onboardingStep, totalExp) && <line x1="500" y1="360" x2="200" y2="346" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'learning-paths' ? 'flow' : 'flow-slow'}/>}
             {/* Matrix 32%×1000=320, 28%×720=202 */}
-            {isFeatureUnlocked('matrix', onboardingStep, totalExp) && <line x1="500" y1="360" x2="320" y2="202" stroke="var(--amber-dim)" strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'matrix' ? 'flow' : 'flow-slow'}/>}
+            {isFeatureUnlocked('matrix', onboardingStep, totalExp) && <line x1="500" y1="360" x2="320" y2="202" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'matrix' ? 'flow' : 'flow-slow'}/>}
           </g>
 
           {/* Secondary spokes (faint, to small nodes) */}
           <g fill="none" opacity="0.3" strokeDasharray="1 6">
             {/* Review 34%×1000=340, 10%×720=72 */}
-            {isFeatureUnlocked('review', onboardingStep, totalExp) && overdueCount > 0 && <line x1="500" y1="360" x2="340" y2="72" stroke="var(--amber-mid)" strokeWidth="0.8"/>}
+            {isFeatureUnlocked('review', onboardingStep, totalExp) && overdueCount > 0 && <line x1="500" y1="360" x2="340" y2="72" style={{ stroke: 'var(--cx-spoke-sec-1)' }} strokeWidth="0.8"/>}
             {/* Training 66%×1000=660, 10%×720=72 */}
-            {isFeatureUnlocked('training', onboardingStep, totalExp) && <line x1="500" y1="360" x2="660" y2="72" stroke="var(--rivet)" strokeWidth="0.8"/>}
+            {isFeatureUnlocked('training', onboardingStep, totalExp) && <line x1="500" y1="360" x2="660" y2="72" style={{ stroke: 'var(--cx-spoke-sec-2)' }} strokeWidth="0.8"/>}
             {/* Tavern 50%×1000=500, 94%×720=677 */}
-            {isFeatureUnlocked('tavern', onboardingStep, totalExp) && <line x1="500" y1="360" x2="500" y2="677" stroke="var(--amber-mid)" strokeWidth="0.8"/>}
+            {isFeatureUnlocked('tavern', onboardingStep, totalExp) && <line x1="500" y1="360" x2="500" y2="677" style={{ stroke: 'var(--cx-spoke-sec-3)' }} strokeWidth="0.8"/>}
           </g>
 
           {/* Outer mesh */}
-          <g stroke="var(--bg-03)" strokeWidth="0.6" fill="none" opacity="0.6">
+          <g style={{ stroke: 'var(--cx-mesh-ring)' }} strokeWidth="0.6" fill="none" opacity="0.6">
             <path d="M 320 202 Q 250 280 200 346"/>
             <path d="M 200 346 Q 200 440 220 518"/>
             <path d="M 220 518 Q 290 570 380 598"/>
@@ -531,14 +531,14 @@ const Constellation = () => {
           {techDebt > 5 && (
             <>
               <path d="M 500 360 L 120 510 A 320 320 0 0 1 160 200 Z" fill="url(#hatch-rust)" opacity={Math.min(0.65, techDebt / TECH_DEBT_THRESHOLD)}/>
-              <text x="195" y="450" fill="var(--amber-dim)" fontFamily="JetBrains Mono" fontSize="9" letterSpacing="2" opacity="0.6">
+              <text x="195" y="450" style={{ fill: 'var(--cx-debt-text)' }} fontFamily="JetBrains Mono" fontSize="9" letterSpacing="2" opacity="0.6">
                 DEBT {techDebt}/{TECH_DEBT_THRESHOLD}
               </text>
             </>
           )}
 
           {/* Distant micro-stars — layer 1 (brighter) */}
-          <g fill="var(--ink-04)" style={{ animation: 'starTwinkle1 80s ease-in-out infinite', transformOrigin: 'center' }}>
+          <g  style={{ animation: 'starTwinkle1 80s ease-in-out infinite', transformOrigin: 'center' , fill: 'var(--cx-star-1)' }}>
             <circle cx="80"  cy="80"  r="1"/>
             <circle cx="160" cy="120" r="0.8"/>
             <circle cx="120" cy="240" r="1"/>
@@ -554,7 +554,7 @@ const Constellation = () => {
             <circle cx="500" cy="690" r="0.8"/>
           </g>
           {/* Layer 2 (dimmer, denser) */}
-          <g fill="var(--line-strong)" style={{ animation: 'starTwinkle2 110s ease-in-out infinite alternate-reverse', transformOrigin: 'center' }}>
+          <g  style={{ animation: 'starTwinkle2 110s ease-in-out infinite alternate-reverse', transformOrigin: 'center' , fill: 'var(--cx-star-2)' }}>
             <circle cx="40"  cy="150" r="0.8"/>
             <circle cx="200" cy="50"  r="0.7"/>
             <circle cx="140" cy="500" r="1"/>
@@ -572,7 +572,7 @@ const Constellation = () => {
             <circle cx="960" cy="140" r="0.6"/>
           </g>
           {/* Twinkle stars (brightest, single pixels) */}
-          <g fill="var(--ink-02)" style={{ animation: 'starTwinkle1 55s ease-in-out infinite alternate', transformOrigin: 'center' }}>
+          <g  style={{ animation: 'starTwinkle1 55s ease-in-out infinite alternate', transformOrigin: 'center' , fill: 'var(--cx-star-3)' }}>
             <circle cx="108" cy="44"  r="1.2"/>
             <circle cx="870" cy="62"  r="1.1"/>
             <circle cx="52"  cy="460" r="1.2"/>
@@ -581,7 +581,7 @@ const Constellation = () => {
             <circle cx="700" cy="710" r="1"/>
           </g>
           {/* Deep field — ultra-faint distant stars, very slow */}
-          <g fill="var(--line-soft)" style={{ animation: 'starTwinkle2 150s ease-in-out infinite', transformOrigin: 'center' }}>
+          <g  style={{ animation: 'starTwinkle2 150s ease-in-out infinite', transformOrigin: 'center' , fill: 'var(--cx-star-4)' }}>
             <circle cx="55"  cy="200" r="0.5"/>
             <circle cx="130" cy="330" r="0.4"/>
             <circle cx="195" cy="425" r="0.5"/>
@@ -606,10 +606,10 @@ const Constellation = () => {
         </g>
 
         {/* Coordinate labels */}
-        <text x="14"  y="20"  fill="var(--line)" fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">000 / 000</text>
-        <text x="986" y="20"  textAnchor="end" fill="var(--line)" fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">1000 / 000</text>
-        <text x="14"  y="710" fill="var(--line)" fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">000 / 720</text>
-        <text x="986" y="710" textAnchor="end" fill="var(--line)" fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">1000 / 720</text>
+        <text x="14"  y="20"  style={{ fill: 'var(--cx-coord-text)' }} fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">000 / 000</text>
+        <text x="986" y="20"  textAnchor="end" style={{ fill: 'var(--cx-coord-text)' }} fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">1000 / 000</text>
+        <text x="14"  y="710" style={{ fill: 'var(--cx-coord-text)' }} fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">000 / 720</text>
+        <text x="986" y="710" textAnchor="end" style={{ fill: 'var(--cx-coord-text)' }} fontFamily="JetBrains Mono" fontSize="8" letterSpacing="1">1000 / 720</text>
       </svg>
 
       {/* HTML overlay */}
@@ -620,7 +620,7 @@ const Constellation = () => {
           { style: { top: 14, left: 22 },   text: '↑ N · CORE LOOPS',    color: 'var(--ink-05)' },
           { style: { top: 14, right: 22 },   text: `SRS QUEUE · ${overdueCount} due →`, color: overdueCount > 0 ? 'var(--rust)' : 'var(--ink-05)' },
           { style: { bottom: 14, left: 22 }, text: '↗ PASSIVE INCOME',    color: 'var(--teal)' },
-          { style: { bottom: 14, right: 22 },text: ` DEBT · ${techDebt}/${TECH_DEBT_THRESHOLD}`, color: techDebt > 15 ? 'var(--rust)' : 'var(--ink-05)' },
+          { style: { bottom: 14, right: 22 },text: `⚠ DEBT · ${techDebt}/${TECH_DEBT_THRESHOLD}`, color: techDebt > 15 ? 'var(--rust)' : 'var(--ink-05)' },
         ].map((ann, i) => (
           <div key={i} style={{ position: 'absolute', ...ann.style, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: ann.color }}>
             {ann.text}
@@ -631,7 +631,7 @@ const Constellation = () => {
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 240, height: 240, pointerEvents: 'none' }}>
           {/* Static lines from center to each synapse node */}
           <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} viewBox="0 0 240 240">
-            <g stroke="var(--rust-dim)" strokeWidth="0.7" opacity="0.42">
+            <g style={{ stroke: 'var(--cx-core-line-1)' }} strokeWidth="0.7" opacity="0.42">
               <line x1="120" y1="120" x2="120" y2="10"/>
               <line x1="120" y1="120" x2="215" y2="65"/>
               <line x1="120" y1="120" x2="215" y2="175"/>
@@ -639,7 +639,7 @@ const Constellation = () => {
               <line x1="120" y1="120" x2="25"  y2="175"/>
               <line x1="120" y1="120" x2="25"  y2="65"/>
             </g>
-            <g stroke="var(--rust-dim)" strokeWidth="0.6" opacity="0.32">
+            <g style={{ stroke: 'var(--cx-core-line-2)' }} strokeWidth="0.6" opacity="0.32">
               <line x1="120" y1="120" x2="165" y2="42"/>
               <line x1="120" y1="120" x2="210" y2="120"/>
               <line x1="120" y1="120" x2="165" y2="198"/>
@@ -649,18 +649,18 @@ const Constellation = () => {
             </g>
           </svg>
           {/* Sphere — gradient fades to transparent so no hard edge */}
-          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, var(--rust-dim) 0%, var(--amber-faint) 45%, color-mix(in srgb, var(--amber-dim) 30%, transparent) 75%, transparent 100%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px color-mix(in srgb, var(--amber-dim) 50%, transparent), 0 0 55px color-mix(in srgb, var(--amber-dim) 35%, transparent)', animation: 'slowSpin 100s linear infinite' }}>
-            <div style={{ position: 'absolute', inset: -15, border: '1px dashed color-mix(in srgb, var(--rust) 22%, transparent)', borderRadius: '50%', animation: 'slowSpin 60s linear infinite reverse' }} />
-            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, var(--amber) 0%, transparent 80%)', opacity: 0.85, animation: 'pulse-bright 8s ease-in-out infinite' }} />
-            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'var(--bg-02)', boxShadow: '0 0 10px var(--bg-02)' }} />
+          <div style={{ position: 'absolute', inset: 60, background: 'radial-gradient(circle at 45% 45%, var(--cx-sphere-1) 0%, var(--cx-sphere-2) 45%, var(--cx-sphere-3) 75%, transparent 100%)', borderRadius: '50%', boxShadow: 'inset 0 0 60px var(--cx-sphere-sh-1), 0 0 55px var(--cx-sphere-sh-2)', animation: 'slowSpin 100s linear infinite' }}>
+            <div style={{ position: 'absolute', inset: -15, border: '1px dashed var(--cx-sphere-dash)', borderRadius: '50%', animation: 'slowSpin 60s linear infinite reverse' }} />
+            <div style={{ position: 'absolute', inset: '20%', background: 'radial-gradient(circle, var(--cx-sphere-in) 0%, transparent 80%)', opacity: 0.65, animation: 'pulse-bright 8s ease-in-out infinite' }} />
+            <div style={{ position: 'absolute', top: '10%', left: '20%', width: 8, height: 8, borderRadius: '50%', background: 'var(--cx-sphere-pip)', boxShadow: '0 0 10px var(--cx-sphere-pip)' }} />
           </div>
           {/* Synapse dots — amber ring, r≈110px from center */}
           {([[120,10],[215,65],[215,175],[120,230],[25,175],[25,65]] as [number,number][]).map(([l,t],i) => (
-            <div key={`sa${i}`} style={{ position: 'absolute', top: t, left: l, width: 7, height: 7, borderRadius: '50%', background: 'var(--rust)', transform: 'translate(-50%,-50%)', boxShadow: '0 0 9px color-mix(in srgb, var(--rust) 80%, transparent)', animation: `nodeBlip ${14 + i * 1.8}s ease-in-out ${i * 1.2}s infinite` }}/>
+            <div key={`sa${i}`} style={{ position: 'absolute', top: t, left: l, width: 7, height: 7, borderRadius: '50%', background: 'var(--cx-synapse-1)', transform: 'translate(-50%,-50%)', boxShadow: '0 0 9px var(--cx-synapse-1-sh)', animation: `nodeBlip ${14 + i * 1.8}s ease-in-out ${i * 1.2}s infinite` }}/>
           ))}
           {/* Synapse dots — teal ring, r≈90px from center, offset 30° */}
           {([[165,42],[210,120],[165,198],[75,198],[30,120],[75,42]] as [number,number][]).map(([l,t],i) => (
-            <div key={`st${i}`} style={{ position: 'absolute', top: t, left: l, width: 6, height: 6, borderRadius: '50%', background: 'var(--teal-dim)', transform: 'translate(-50%,-50%)', boxShadow: '0 0 8px color-mix(in srgb, var(--teal-dim) 70%, transparent)', animation: `nodeBlip2 ${18 + i * 2}s ease-in-out ${i * 1.4 + 2.5}s infinite` }}/>
+            <div key={`st${i}`} style={{ position: 'absolute', top: t, left: l, width: 6, height: 6, borderRadius: '50%', background: 'var(--cx-synapse-2)', transform: 'translate(-50%,-50%)', boxShadow: '0 0 8px var(--cx-synapse-2-sh)', animation: `nodeBlip2 ${18 + i * 2}s ease-in-out ${i * 1.4 + 2.5}s infinite` }}/>
           ))}
         </div>
 
@@ -789,7 +789,7 @@ const DashboardRight = () => {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '90px 1fr', gap: 12, alignItems: 'center', marginTop: 2 }}>
           <svg viewBox="0 0 100 100" style={{ width: 90, height: 90, display: 'block' }}>
-            <g stroke="var(--bg-03)" fill="none" strokeWidth="0.6">
+            <g style={{ stroke: 'var(--bg-03)' }} fill="none" strokeWidth="0.6">
               {n > 0 && [0.33, 0.67, 1].map(f => (
                 <polygon key={f} points={Array.from({ length: n }, (_, i) => {
                   const a = i * angleStep - Math.PI / 2;
@@ -798,11 +798,11 @@ const DashboardRight = () => {
               ))}
               {Array.from({ length: n }, (_, i) => {
                 const a = i * angleStep - Math.PI / 2;
-                return <line key={i} x1={cx} y1={cy} x2={cx + r * Math.cos(a)} y2={cy + r * Math.sin(a)} stroke="var(--bg-04)" strokeWidth="0.5" />;
+                return <line key={i} x1={cx} y1={cy} x2={cx + r * Math.cos(a)} y2={cy + r * Math.sin(a)} style={{ stroke: 'var(--bg-04)' }} strokeWidth="0.5" />;
               })}
             </g>
-            {n > 0 && <polygon points={dataPath} fill="color-mix(in srgb, var(--amber) 25%, transparent)" stroke="var(--amber)" strokeWidth="1"/>}
-            {worstIdx >= 0 && <circle cx={wx} cy={wy} r="2.5" fill="var(--rust)" stroke="var(--bg-01)" strokeWidth="0.6"/>}
+            {n > 0 && <polygon points={dataPath} fill="color-mix(in srgb, var(--amber) 25%, transparent)" style={{ stroke: 'var(--amber)' }} strokeWidth="1"/>}
+            {worstIdx >= 0 && <circle cx={wx} cy={wy} r="2.5"  style={{ stroke: 'var(--bg-01)' , fill: 'var(--rust)' }} strokeWidth="0.6"/>}
           </svg>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontFamily: 'var(--font-mono)', fontSize: 9.5 }}>
             {readiness.slice(0, 5).map(p => (

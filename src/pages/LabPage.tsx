@@ -152,9 +152,12 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
           loading: quizExplLoading, reset: resetQuizExpl }         = useQuizExplanation();
 
   const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === concept.questionIds[0]);
-  const conceptQuizzes: QuizQuestion[] = allQuizzes.filter(q =>
-    concept.questionIds.some(qId => q.id.startsWith(`${qId}_quiz_`))
-  );
+  const [conceptQuizzes] = useState<QuizQuestion[]>(() => {
+    const raw = allQuizzes.filter(q =>
+      concept.questionIds.some(qId => q.id.startsWith(`${qId}_quiz_`))
+    );
+    return [...raw].sort(() => Math.random() - 0.5);
+  });
   const currentQuiz = conceptQuizzes[quizIdx];
   const quizDone    = results.length > 0 && results.length === conceptQuizzes.length;
   const quizScore   = results.filter(Boolean).length;

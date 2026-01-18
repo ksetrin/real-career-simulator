@@ -632,20 +632,27 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
       {/* Actions — only in study tab */}
       {unlocked && tab === 'study' && (
-        <div style={{ padding: '10px 20px', borderTop: '1px solid var(--line)', flexShrink: 0, display: 'flex', gap: 8 }}>
-          {mastery < MASTERY_STUDIED && (
-            <button className="btn btn-sm" onClick={() => onMark(MASTERY_STUDIED)} style={{ flex: 1, borderColor: 'var(--amber)', color: 'var(--amber)' }}>
-              Изучил(а) · +30
-            </button>
-          )}
-          {mastery >= MASTERY_STUDIED && mastery < MASTERY_PRACTICED && (
-            <button className="btn btn-sm" onClick={() => onMark(MASTERY_PRACTICED)} style={{ flex: 1, borderColor: 'var(--teal)', color: 'var(--teal)' }}>
-              Освоил(а) · +70
-            </button>
-          )}
-          {mastery >= MASTERY_PRACTICED && (
+        <div style={{ padding: '10px 20px', borderTop: '1px solid var(--line)', flexShrink: 0, display: 'flex', gap: 8, alignItems: 'center' }}>
+          {mastery >= MASTERY_PRACTICED ? (
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.1em' }}>
               ✓ MASTERED
+            </div>
+          ) : storedExplanation ? (
+            <>
+              {mastery < MASTERY_STUDIED && (
+                <button className="btn btn-sm" onClick={() => onMark(MASTERY_STUDIED)} style={{ flex: 1, borderColor: 'var(--amber)', color: 'var(--amber)' }}>
+                  Изучил(а) · +30
+                </button>
+              )}
+              {mastery >= MASTERY_STUDIED && (
+                <button className="btn btn-sm" onClick={() => onMark(MASTERY_PRACTICED)} style={{ flex: 1, borderColor: 'var(--teal)', color: 'var(--teal)' }}>
+                  Освоил(а) · +70
+                </button>
+              )}
+            </>
+          ) : (
+            <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>
+              Получи объяснение от Оракула чтобы отметить прогресс
             </div>
           )}
         </div>

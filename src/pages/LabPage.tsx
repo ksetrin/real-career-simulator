@@ -143,6 +143,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   const [showAnswer, setShowAnswer]     = useState(false);
   const [results, setResults]           = useState<boolean[]>([]);
   const [examAnswer, setExamAnswer]     = useState('');
+  const [examAttempt, setExamAttempt]   = useState(0);
 
   const tier = TIER_META[concept.tier];
   const { generate, loading, error }                          = useLabExplanation();
@@ -151,7 +152,8 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   const { explain: explainQuiz, explanation: quizExplanation,
           loading: quizExplLoading, reset: resetQuizExpl }         = useQuizExplanation();
 
-  const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === concept.questionIds[0]);
+  const examQId = concept.questionIds[examAttempt % concept.questionIds.length];
+  const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === examQId);
   const [conceptQuizzes] = useState<QuizQuestion[]>(() => {
     const raw = allQuizzes.filter(q =>
       concept.questionIds.some(qId => q.id.startsWith(`${qId}_quiz_`))
@@ -543,7 +545,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button
                     className="btn btn-sm btn-ghost"
-                    onClick={() => { resetExam(); setExamAnswer(''); }}
+                    onClick={() => { resetExam(); setExamAnswer(''); setExamAttempt(a => a + 1); }}
                     style={{ flex: 1 }}
                   >
                     Попробовать снова

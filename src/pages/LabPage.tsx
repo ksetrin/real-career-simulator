@@ -207,7 +207,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
       (primaryQ as unknown as Record<string, string>)['answer'] ?? '',
       examAnswer,
     );
-    if (ev && ev.score >= 70) {
+    if (ev && ev.score >= 55) {
       onMark(MASTERY_PRACTICED);
     }
   }, [primaryQ, examAnswer, examEval, onMark]);
@@ -507,7 +507,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
                   <div style={{
                     fontFamily: 'var(--font-sans)', fontSize: 48, fontWeight: 700, letterSpacing: '-0.03em',
-                    color: examResult.score >= 70 ? 'var(--teal)' : examResult.score >= 50 ? 'var(--amber)' : 'var(--rust)',
+                    color: examResult.score >= 55 ? 'var(--teal)' : examResult.score >= 35 ? 'var(--amber)' : 'var(--rust)',
                     lineHeight: 1,
                   }}>
                     {examResult.score}
@@ -515,13 +515,13 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>/100</div>
                 </div>
 
-                {examResult.score >= 70 && (
+                {examResult.score >= 55 && (
                   <div style={{
                     padding: '8px 12px', borderRadius: 'var(--r-sm)',
                     background: 'var(--bg-00)', border: '1px solid var(--teal-dim)',
                     fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.08em',
                   }}>
-                    ✓ Концепт освоен — карточка выполнена
+                    ✓ Interview-Ready — ответ засчитан
                   </div>
                 )}
 

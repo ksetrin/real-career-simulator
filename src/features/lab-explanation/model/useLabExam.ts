@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
-import { evaluateWithOracle } from '../../../shared/api/oracle';
+import { evaluateLabExamWithOracle } from '../../../shared/api/oracle';
 import type { Evaluation } from '../../../shared/types';
 
 export function useLabExam() {
@@ -21,7 +21,7 @@ export function useLabExam() {
     setError(null);
     setResult(null);
     try {
-      const evaluation = await evaluateWithOracle(
+      const evaluation = await evaluateLabExamWithOracle(
         question,
         correctAnswer,
         userAnswer,

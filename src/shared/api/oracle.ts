@@ -122,6 +122,83 @@ export const evaluateWithOracle = async (
   throw new Error('All Oracle connections failed.');
 };
 
+const SYSTEM_PROMPT_LAB_EXAM = `
+Ты — интервьюер на техническом собеседовании. Оцени ответ кандидата с точки зрения РЕАЛЬНОГО интервью.
+
+ЦЕЛЬ: Определить, сможет ли кандидат успешно ответить на этот вопрос на собеседовании — а НЕ проверить, знает ли он абсолютно все аспекты темы.
+
+ФОРМАТ ОТВЕТА: Только валидный JSON без маркдауна.
+{"score": number, "feedback": "разбор", "mentorExplanation": "строка"}
+
+КРИТЕРИИ (score):
+- 80-100: Отлично. Суть концепта понята, объяснил ясно, есть практический пример или понимание применения.
+- 55-79: Хорошо. Основное понимание есть, объяснение понятно, мелкие пробелы не критичны.
+- 35-54: Частичное понимание. Концепт знакомый, но объяснение размытое или неточное.
+- Ниже 35: Концепт не понят или объяснение полностью неверно.
+
+СТРОГИЕ ПРАВИЛА:
+1. НЕ снижай балл за то, что кандидат не перечислил ВСЕ аспекты темы. На собеседовании никто не ожидает энциклопедического ответа.
+2. Оценивай ПОНИМАНИЕ, а не полноту. Если суть передана верно — это хорошо.
+3. Один точный пример из практики ценнее трёх заученных определений.
+4. Мелкие терминологические неточности при верном объяснении механики НЕ снижают балл.
+
+feedback: кратко (2-3 предложения) — что понял верно, что стоит уточнить.
+mentorExplanation: ключевые моменты темы в контексте собеседования, на что обратить внимание. Markdown, русский язык.
+`;
+
+export const evaluateLabExamWithOracle = async (
+  question: string,
+  correctAnswer: string,
+  userAnswer: string,
+  activeProviders: string[],
+  providerKeys: Record<string, string>,
+  providers: LLMProvider[],
+): Promise<Evaluation> => {
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT_LAB_EXAM },
+            { role: 'user', content: `Вопрос: ${question}\nЭталон (контекст, не пересказывай): ${correctAnswer}\nОтвет кандидата: ${userAnswer}` },
+          ],
+          temperature: 0.3,
+        }),
+      });
+
+      if (!response.ok) {
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      const content = data.choices[0].message.content;
+      const rawTokens = data.usage?.total_tokens || Math.floor(content.length / 4);
+      const evaluation = parseOracleResponse(content);
+
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return { ...evaluation, providerId: provider.id, tokens: rawTokens };
+    } catch (err) {
+      console.warn(`[Oracle] Lab exam evaluation failed for "${provider.name}":`, err);
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+    }
+  }
+
+  throw new Error('All Oracle connections failed.');
+};
+
 export const generateHintWithOracle = async (
   question: string,
   correctAnswer: string,

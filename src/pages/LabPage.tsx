@@ -12,6 +12,7 @@ import {
 } from '../data/conceptTree';
 import allQuestions from '../data/questions';
 import allQuizzes from '../data/quiz';
+import { calcSM2 } from '../entities/archive/lib/sm2';
 import type { Question, QuizQuestion } from '../shared/types';
 import { useLabExplanation } from '../features/lab-explanation/model/useLabExplanation';
 import { useLabExam } from '../features/lab-explanation/model/useLabExam';
@@ -678,6 +679,7 @@ export const LabPage = () => {
   const addExp                = useGameStore(s => s.actions.addExp);
   const addGold               = useGameStore(s => s.actions.addGold);
   const addCrypto             = useGameStore(s => s.actions.addCrypto);
+  const addArchiveEntry       = useGameStore(s => s.actions.addArchiveEntry);
 
   const [rewardFlash, setRewardFlash] = useState<RewardFlash | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -689,6 +691,28 @@ export const LabPage = () => {
     let exp = 0, gold = 0, crypto = 0;
     if (newScore >= MASTERY_PRACTICED && currentMastery < MASTERY_PRACTICED) {
       exp = tier * 50; gold = tier * 100; crypto = tier * 5;
+
+      const concept = CONCEPT_TREE.find(c => c.id === conceptId);
+      if (concept) {
+        const practiceQ = allQuestions.find(q => String(q.id) === concept.questionIds[0]);
+        const sm2 = calcSM2(75);
+        addArchiveEntry({
+          id: `concept_${conceptId}_${Date.now()}`,
+          date: new Date().toISOString(),
+          type: 'concept',
+          title: concept.label,
+          category: concept.category,
+          score: 75,
+          details: {
+            question: practiceQ?.question ?? concept.description,
+            answer: (practiceQ as unknown as Record<string, string>)?.['answer'] ?? '',
+          },
+          nextReviewDate: sm2.nextReviewDate,
+          reviewInterval: sm2.interval,
+          reviewEaseFactor: sm2.easeFactor,
+          reviewStreak: sm2.reviewStreak,
+        });
+      }
     } else if (newScore >= MASTERY_STUDIED && currentMastery < MASTERY_STUDIED) {
       exp = tier * 25; gold = tier * 50;
     }
@@ -702,7 +726,7 @@ export const LabPage = () => {
       setRewardFlash({ exp, gold, crypto });
       flashTimer.current = setTimeout(() => setRewardFlash(null), 2500);
     }
-  }, [setConceptMastery, addExp, addGold, addCrypto]);
+  }, [setConceptMastery, addExp, addGold, addCrypto, addArchiveEntry]);
 
   const reactConcepts = getConceptsByCategory('react');
   const selected      = selectedId ? reactConcepts.find(c => c.id === selectedId) : null;

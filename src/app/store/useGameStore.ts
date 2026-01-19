@@ -117,6 +117,7 @@ export const useGameStoreImpl = create<GameState>()(
           setTransformersModelSize: settings.setTransformersModelSize,
           setTransformersModelDownloaded: settings.setTransformersModelDownloaded,
           setSelectedLog: archive.setSelectedLog,
+          addArchiveEntry: archive.addArchiveEntry,
           burnArchiveEntry: archive.burnArchiveEntry,
           refactorArchiveEntry: archive.refactorArchiveEntry,
           forgiveTechDebt: archive.forgiveTechDebt,

@@ -168,6 +168,7 @@ export interface ArchiveSlice {
   selectedLog: ArchiveEntry | null;
   telemetry: TelemetryState;
   setSelectedLog: (log: ArchiveEntry | null) => void;
+  addArchiveEntry: (entry: ArchiveEntry) => void;
   burnArchiveEntry: (id: string) => void;
   refactorArchiveEntry: (id: string) => void;
   forgiveTechDebt: () => void;
@@ -274,6 +275,7 @@ export interface GameStoreActions {
   setTransformersModelDownloaded: SettingsSlice['setTransformersModelDownloaded'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];
+  addArchiveEntry: ArchiveSlice['addArchiveEntry'];
   burnArchiveEntry: ArchiveSlice['burnArchiveEntry'];
   refactorArchiveEntry: ArchiveSlice['refactorArchiveEntry'];
   forgiveTechDebt: ArchiveSlice['forgiveTechDebt'];

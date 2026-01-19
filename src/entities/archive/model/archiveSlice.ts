@@ -13,7 +13,7 @@ export const selectTechDebt = (state: {
 }): number => {
   const now = Date.now();
   const baseTechDebt = state.archiveLogs.filter(log => {
-    if (log.type === 'raid') return false;
+    if (log.type === 'raid' || log.type === 'concept') return false;
     const ageMs = now - new Date(log.date).getTime();
     return ageMs > 24 * 60 * 60 * 1000 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   }).length;
@@ -41,6 +41,11 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
   telemetry: EMPTY_TELEMETRY,
 
   setSelectedLog: (log) => set({ selectedLog: log }),
+
+  addArchiveEntry: (entry) =>
+    set((state: BaseGameState) => ({
+      archiveLogs: [...state.archiveLogs, entry],
+    })),
 
   burnArchiveEntry: (id) =>
     set((state: BaseGameState) => ({

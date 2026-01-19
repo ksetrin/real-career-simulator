@@ -37,7 +37,7 @@ export interface Artifact {
 export interface ArchiveEntry {
   id: string;
   date: string;
-  type: 'legendary' | 'raid';
+  type: 'legendary' | 'raid' | 'concept';
   title: string;
   category?: string;
   score: number;

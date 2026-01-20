@@ -136,6 +136,7 @@ export const useGameStoreImpl = create<GameState>()(
           setConceptMastery: player.setConceptMastery,
           setConceptExplanation: player.setConceptExplanation,
           setCurrentQuestionId: player.setCurrentQuestionId,
+          incrementDailyConcepts: player.incrementDailyConcepts,
           addExp: player.addExp,
         },
       } as GameState;

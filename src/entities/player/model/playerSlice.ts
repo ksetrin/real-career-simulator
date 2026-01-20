@@ -112,6 +112,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   seenNarrativeScenes: [],
   // Concept Lab
   conceptMastery: {},
+  dailyConceptsStudied: 0,
+  dailyConceptsDate: '',
 
   setInventory: (val) =>
     set((state: BaseGameState) => ({
@@ -367,6 +369,16 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         [conceptId]: explanation,
       },
     })),
+
+  incrementDailyConcepts: () =>
+    set((state: BaseGameState) => {
+      const today = getTodayDateStr();
+      const sameDay = (state.dailyConceptsDate as string) === today;
+      return {
+        dailyConceptsDate: today,
+        dailyConceptsStudied: sameDay ? (state.dailyConceptsStudied as number) + 1 : 1,
+      };
+    }),
 
   addExp: (amount: number) =>
     set((state: BaseGameState) => {

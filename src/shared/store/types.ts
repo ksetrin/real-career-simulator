@@ -107,6 +107,9 @@ export interface PlayerSlice {
   conceptExplanations: Record<string, string>;
   setConceptExplanation: (conceptId: string, explanation: string) => void;
   setCurrentQuestionId: (id: string | null) => void;
+  dailyConceptsStudied: number;
+  dailyConceptsDate: string;
+  incrementDailyConcepts: () => void;
   addExp: (amount: number) => void;
 }
 
@@ -240,6 +243,7 @@ export interface GameStoreActions {
   setConceptMastery: PlayerSlice['setConceptMastery'];
   setConceptExplanation: PlayerSlice['setConceptExplanation'];
   setCurrentQuestionId: PlayerSlice['setCurrentQuestionId'];
+  incrementDailyConcepts: PlayerSlice['incrementDailyConcepts'];
   addExp: PlayerSlice['addExp'];
   // economy
   setGold: EconomySlice['setGold'];

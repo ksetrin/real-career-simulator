@@ -674,12 +674,15 @@ export const LabPage = () => {
 
   const conceptMastery        = useGameStore(s => s.conceptMastery as Record<string, number>);
   const conceptExplanations   = useGameStore(s => s.conceptExplanations as Record<string, string>);
-  const setConceptMastery     = useGameStore(s => s.actions.setConceptMastery);
-  const setCurrentView        = useGameStore(s => s.actions.setCurrentView);
-  const addExp                = useGameStore(s => s.actions.addExp);
-  const addGold               = useGameStore(s => s.actions.addGold);
-  const addCrypto             = useGameStore(s => s.actions.addCrypto);
-  const addArchiveEntry       = useGameStore(s => s.actions.addArchiveEntry);
+  const setConceptMastery       = useGameStore(s => s.actions.setConceptMastery);
+  const setCurrentView          = useGameStore(s => s.actions.setCurrentView);
+  const addExp                  = useGameStore(s => s.actions.addExp);
+  const addGold                 = useGameStore(s => s.actions.addGold);
+  const addCrypto               = useGameStore(s => s.actions.addCrypto);
+  const addArchiveEntry         = useGameStore(s => s.actions.addArchiveEntry);
+  const incrementDailyConcepts  = useGameStore(s => s.actions.incrementDailyConcepts);
+  const dailyConceptsStudied    = useGameStore(s => s.dailyConceptsStudied as number);
+  const dailyConceptsDate       = useGameStore(s => s.dailyConceptsDate as string);
 
   const [rewardFlash, setRewardFlash] = useState<RewardFlash | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -687,6 +690,7 @@ export const LabPage = () => {
   const handleMark = useCallback((conceptId: string, tier: number, currentMastery: number, newScore: number) => {
     setConceptMastery(conceptId, newScore);
     if (newScore <= currentMastery) return;
+    incrementDailyConcepts();
 
     let exp = 0, gold = 0, crypto = 0;
     if (newScore >= MASTERY_PRACTICED && currentMastery < MASTERY_PRACTICED) {
@@ -726,7 +730,11 @@ export const LabPage = () => {
       setRewardFlash({ exp, gold, crypto });
       flashTimer.current = setTimeout(() => setRewardFlash(null), 2500);
     }
-  }, [setConceptMastery, addExp, addGold, addCrypto, addArchiveEntry]);
+  }, [setConceptMastery, addExp, addGold, addCrypto, addArchiveEntry, incrementDailyConcepts]);
+
+  const DAILY_GOAL = 3;
+  const todayStr   = new Date().toISOString().split('T')[0];
+  const todayCount = dailyConceptsDate === todayStr ? dailyConceptsStudied : 0;
 
   const reactConcepts = getConceptsByCategory('react');
   const selected      = selectedId ? reactConcepts.find(c => c.id === selectedId) : null;
@@ -771,6 +779,7 @@ export const LabPage = () => {
           </div>
           <div style={{ display: 'flex', gap: 16, flexShrink: 0 }}>
             {[
+              { k: 'Сегодня',   v: `${Math.min(todayCount, DAILY_GOAL)}/${DAILY_GOAL}`, color: todayCount >= DAILY_GOAL ? 'var(--teal)' : 'var(--orchid)' },
               { k: 'Изучено',   v: `${totalStudied}/${reactConcepts.length}`,  color: 'var(--amber)' },
               { k: 'Освоено',   v: `${totalMastered}/${reactConcepts.length}`, color: 'var(--teal)'  },
             ].map(stat => (

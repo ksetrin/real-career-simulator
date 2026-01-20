@@ -667,6 +667,21 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   );
 };
 
+// ── Quick Review queue builder (module-level to avoid render purity checks) ───
+
+function buildQuickReviewQueue(
+  concepts: ConceptNode[],
+  mastery: Record<string, number>,
+): QuizQuestion[] {
+  const mastered = concepts.filter(c => (mastery[c.id] ?? 0) >= MASTERY_PRACTICED);
+  const picks: QuizQuestion[] = [];
+  for (const c of mastered) {
+    const qs = allQuizzes.filter(q => c.questionIds.some(id => q.id.startsWith(`${id}_quiz_`)));
+    if (qs.length > 0) picks.push(qs[Math.floor(Math.random() * qs.length)]);
+  }
+  return picks.sort(() => Math.random() - 0.5);
+}
+
 // ── Main page ─────────────────────────────────────────────────────────────────
 
 export const LabPage = () => {
@@ -686,6 +701,14 @@ export const LabPage = () => {
 
   const [rewardFlash, setRewardFlash] = useState<RewardFlash | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Quick Review state
+  const [qrActive, setQrActive]       = useState(false);
+  const [qrQueue, setQrQueue]         = useState<QuizQuestion[]>([]);
+  const [qrIdx, setQrIdx]             = useState(0);
+  const [qrCorrect, setQrCorrect]     = useState(0);
+  const [qrSelected, setQrSelected]   = useState<Set<string>>(new Set());
+  const [qrShowAnswer, setQrShowAnswer] = useState(false);
 
   const handleMark = useCallback((conceptId: string, tier: number, currentMastery: number, newScore: number) => {
     setConceptMastery(conceptId, newScore);
@@ -755,8 +778,122 @@ export const LabPage = () => {
 
   const nextConceptId = selected ? getNextConceptId(selected.id) : null;
 
+  const startQuickReview = () => {
+    setQrQueue(buildQuickReviewQueue(reactConcepts, conceptMastery));
+    setQrIdx(0); setQrCorrect(0);
+    setQrSelected(new Set()); setQrShowAnswer(false);
+    setQrActive(true);
+  };
+
+  const qrCurrent = qrQueue[qrIdx];
+  const qrDone    = qrQueue.length > 0 && qrIdx >= qrQueue.length;
+
+  const qrCheck = () => {
+    if (!qrCurrent || qrSelected.size === 0) return;
+    const correctIds = new Set(qrCurrent.options.filter(o => o.isCorrect).map(o => o.id));
+    const isOk = qrSelected.size === correctIds.size && [...qrSelected].every(id => correctIds.has(id));
+    if (isOk) setQrCorrect(n => n + 1);
+    setQrShowAnswer(true);
+  };
+
+  const qrNext = () => {
+    setQrSelected(new Set());
+    setQrShowAnswer(false);
+    setQrIdx(i => i + 1);
+  };
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+    <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+
+      {/* Quick Review Overlay */}
+      {qrActive && (
+        <div style={{ position: 'absolute', inset: 0, zIndex: 20, background: 'var(--bg-deepwell)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+          {/* QR Header */}
+          <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--line)', background: 'var(--bg-01)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--orchid)', fontWeight: 700, marginBottom: 2 }}>QUICK REVIEW</div>
+              {!qrDone && <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)' }}>{qrIdx + 1} / {qrQueue.length} · {qrCorrect} верно</div>}
+            </div>
+            <button className="btn btn-sm btn-ghost" onClick={() => setQrActive(false)}>✕ Закрыть</button>
+          </div>
+
+          {/* QR Progress */}
+          {!qrDone && (
+            <div style={{ height: 2, background: 'var(--line)', flexShrink: 0 }}>
+              <div style={{ height: '100%', background: 'var(--orchid)', width: `${(qrIdx / qrQueue.length) * 100}%`, transition: '300ms ease' }} />
+            </div>
+          )}
+
+          {/* QR Content */}
+          <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 680, width: '100%', margin: '0 auto' }}>
+            {qrDone ? (
+              <>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>РЕЗУЛЬТАТ</div>
+                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 48, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1, color: qrCorrect === qrQueue.length ? 'var(--teal)' : qrCorrect >= Math.ceil(qrQueue.length * 0.7) ? 'var(--amber)' : 'var(--rust)' }}>
+                  {qrCorrect}/{qrQueue.length}
+                </div>
+                <div style={{ fontSize: 13, color: 'var(--ink-03)', lineHeight: 1.55 }}>
+                  {qrCorrect === qrQueue.length ? 'Всё верно — освоенные концепты в порядке.' : qrCorrect >= Math.ceil(qrQueue.length * 0.7) ? 'Хороший результат. Повторяй регулярно.' : 'Стоит вернуться к слабым концептам.'}
+                </div>
+                <button className="btn btn-sm" onClick={() => setQrActive(false)} style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)', marginTop: 8 }}>
+                  Закрыть ✓
+                </button>
+              </>
+            ) : qrCurrent ? (
+              <>
+                <div style={{ fontSize: 14, color: 'var(--ink-01)', lineHeight: 1.65, fontWeight: 500, padding: '12px 14px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                  {qrCurrent.question}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+                  {qrCurrent.options.map(opt => {
+                    const sel = qrSelected.has(opt.id);
+                    let bg = sel ? 'var(--bg-00)' : 'var(--bg-deepwell)';
+                    let border = sel ? 'var(--orchid)' : 'var(--line)';
+                    let color = sel ? 'var(--ink-00)' : 'var(--ink-02)';
+                    if (qrShowAnswer) {
+                      if (opt.isCorrect)   { bg = 'var(--bg-00)'; border = 'var(--teal)';  color = 'var(--teal)'; }
+                      else if (sel)        { bg = 'var(--bg-00)'; border = 'var(--rust)';  color = 'var(--rust)'; }
+                      else                 { color = 'var(--ink-05)'; border = 'var(--bg-01)'; }
+                    }
+                    return (
+                      <button
+                        key={opt.id}
+                        disabled={qrShowAnswer}
+                        onClick={() => {
+                          if (qrShowAnswer) return;
+                          setQrSelected(prev => {
+                            const next = qrCurrent.multiSelect ? new Set(prev) : new Set<string>();
+                            if (prev.has(opt.id) && qrCurrent.multiSelect) next.delete(opt.id); else next.add(opt.id);
+                            return next;
+                          });
+                        }}
+                        style={{ appearance: 'none', textAlign: 'left', cursor: qrShowAnswer ? 'default' : 'pointer', padding: '10px 13px', borderRadius: 'var(--r-sm)', background: bg, border: `1px solid ${border}`, color, fontSize: 13, lineHeight: 1.5, transition: '120ms ease' }}
+                      >
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, marginRight: 8, opacity: 0.5 }}>{opt.id}</span>
+                        {opt.text}
+                      </button>
+                    );
+                  })}
+                </div>
+                {qrShowAnswer ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, padding: '7px 10px', borderRadius: 'var(--r-sm)', color: qrCurrent.options.filter(o => qrSelected.has(o.id)).every(o => o.isCorrect) && qrSelected.size === qrCurrent.options.filter(o => o.isCorrect).length ? 'var(--teal)' : 'var(--rust)', border: `1px solid var(--line)` }}>
+                      {qrCurrent.options.filter(o => qrSelected.has(o.id)).every(o => o.isCorrect) && qrSelected.size === qrCurrent.options.filter(o => o.isCorrect).length ? '✓ Верно' : '✗ Неверно'}
+                    </div>
+                    <button className="btn btn-sm" onClick={qrNext} style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)' }}>
+                      {qrIdx < qrQueue.length - 1 ? 'Следующий →' : 'Завершить →'}
+                    </button>
+                  </div>
+                ) : (
+                  <button className="btn btn-sm" disabled={qrSelected.size === 0} onClick={qrCheck} style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)', opacity: qrSelected.size === 0 ? 0.4 : 1 }}>
+                    Проверить
+                  </button>
+                )}
+              </>
+            ) : null}
+          </div>
+        </div>
+      )}
 
       {/* Header */}
       <div style={{
@@ -788,6 +925,15 @@ export const LabPage = () => {
                 <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 700, color: stat.color, letterSpacing: '-0.02em' }}>{stat.v}</div>
               </div>
             ))}
+            {totalMastered > 0 && (
+              <button
+                className="btn btn-sm"
+                onClick={startQuickReview}
+                style={{ alignSelf: 'flex-start', marginTop: 2, borderColor: 'var(--orchid)', color: 'var(--orchid)' }}
+              >
+                Quick Review ↻
+              </button>
+            )}
             <button
               className="btn btn-sm btn-ghost"
               onClick={() => setCurrentView('studio')}

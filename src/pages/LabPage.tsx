@@ -21,10 +21,30 @@ import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 const TIER_META = {
   1: { label: 'Foundation',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
-  2: { label: 'Core Hooks',   color: 'var(--amber)',  dim: 'var(--amber-dim)'  },
+  2: { label: 'Core',         color: 'var(--amber)',  dim: 'var(--amber-dim)'  },
   3: { label: 'Intermediate', color: 'var(--orchid)', dim: 'var(--orchid-dim)' },
   4: { label: 'Advanced',     color: 'var(--hazard)', dim: 'var(--amber-dim)' },
 } as const;
+
+const TECH_LABELS: Record<string, string> = {
+  react:         'React',
+  javascript:    'JavaScript',
+  typescript:    'TypeScript',
+  css:           'CSS',
+  node:          'Node.js',
+  databases:     'Databases',
+  algorithms:    'Algorithms',
+  devops:        'DevOps',
+  testing:       'Testing',
+  architecture:  'Architecture',
+  next:          'Next.js',
+  web_basics:    'Web Basics',
+  react_native:  'React Native',
+  performance:   'Performance',
+  system_design: 'System Design',
+};
+
+const AVAILABLE_TECHS = [...new Set(CONCEPT_TREE.map(c => c.category))];
 
 // ── Concept card ──────────────────────────────────────────────────────────────
 
@@ -224,7 +244,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
       {/* Header */}
       <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--line)', flexShrink: 0 }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: tier.color, textTransform: 'uppercase', marginBottom: 5 }}>
-          REACT · TIER {concept.tier} · {tier.label}
+          {(TECH_LABELS[concept.category] ?? concept.category).toUpperCase()} · TIER {concept.tier} · {tier.label}
         </div>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', lineHeight: 1.25, marginBottom: 5 }}>
           {concept.label}
@@ -685,7 +705,13 @@ function buildQuickReviewQueue(
 // ── Main page ─────────────────────────────────────────────────────────────────
 
 export const LabPage = () => {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId]     = useState<string | null>(null);
+  const [selectedTech, setSelectedTech] = useState<string>(AVAILABLE_TECHS[0] ?? 'react');
+
+  const handleTechChange = (tech: string) => {
+    setSelectedTech(tech);
+    setSelectedId(null);
+  };
 
   const conceptMastery        = useGameStore(s => s.conceptMastery as Record<string, number>);
   const conceptExplanations   = useGameStore(s => s.conceptExplanations as Record<string, string>);
@@ -759,16 +785,16 @@ export const LabPage = () => {
   const todayStr   = new Date().toISOString().split('T')[0];
   const todayCount = dailyConceptsDate === todayStr ? dailyConceptsStudied : 0;
 
-  const reactConcepts = getConceptsByCategory('react');
-  const selected      = selectedId ? reactConcepts.find(c => c.id === selectedId) : null;
+  const concepts = getConceptsByCategory(selectedTech);
+  const selected = selectedId ? concepts.find(c => c.id === selectedId) : null;
 
   const tiers = ([1, 2, 3, 4] as const);
 
-  const totalStudied  = reactConcepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_STUDIED).length;
-  const totalMastered = reactConcepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_PRACTICED).length;
+  const totalStudied  = concepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_STUDIED).length;
+  const totalMastered = concepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_PRACTICED).length;
 
   const getNextConceptId = (currentId: string): string | null => {
-    const sorted = [...reactConcepts].sort((a, b) => a.tier - b.tier);
+    const sorted = [...concepts].sort((a, b) => a.tier - b.tier);
     const idx = sorted.findIndex(c => c.id === currentId);
     for (let i = idx + 1; i < sorted.length; i++) {
       if (isConceptUnlocked(sorted[i], conceptMastery)) return sorted[i].id;
@@ -779,7 +805,7 @@ export const LabPage = () => {
   const nextConceptId = selected ? getNextConceptId(selected.id) : null;
 
   const startQuickReview = () => {
-    setQrQueue(buildQuickReviewQueue(reactConcepts, conceptMastery));
+    setQrQueue(buildQuickReviewQueue(concepts, conceptMastery));
     setQrIdx(0); setQrCorrect(0);
     setQrSelected(new Set()); setQrShowAnswer(false);
     setQrActive(true);
@@ -908,7 +934,7 @@ export const LabPage = () => {
               SIM LAB · CONCEPT TREE
             </div>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 3 }}>
-              Дерево концептов · React
+              Дерево концептов · {TECH_LABELS[selectedTech] ?? selectedTech}
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
               Изучи основы — разблокируй зависимости
@@ -917,8 +943,8 @@ export const LabPage = () => {
           <div style={{ display: 'flex', gap: 16, flexShrink: 0 }}>
             {[
               { k: 'Сегодня',   v: `${Math.min(todayCount, DAILY_GOAL)}/${DAILY_GOAL}`, color: todayCount >= DAILY_GOAL ? 'var(--teal)' : 'var(--orchid)' },
-              { k: 'Изучено',   v: `${totalStudied}/${reactConcepts.length}`,  color: 'var(--amber)' },
-              { k: 'Освоено',   v: `${totalMastered}/${reactConcepts.length}`, color: 'var(--teal)'  },
+              { k: 'Изучено',   v: `${totalStudied}/${concepts.length}`,  color: 'var(--amber)' },
+              { k: 'Освоено',   v: `${totalMastered}/${concepts.length}`, color: 'var(--teal)'  },
             ].map(stat => (
               <div key={stat.k} style={{ textAlign: 'right' }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 2 }}>{stat.k}</div>
@@ -943,6 +969,26 @@ export const LabPage = () => {
             </button>
           </div>
         </div>
+        {AVAILABLE_TECHS.length > 1 && (
+          <div style={{ display: 'flex', gap: 4, marginTop: 12, flexWrap: 'wrap' }}>
+            {AVAILABLE_TECHS.map(tech => (
+              <button
+                key={tech}
+                onClick={() => handleTechChange(tech)}
+                style={{
+                  appearance: 'none', border: 'none', cursor: 'pointer',
+                  padding: '4px 10px', borderRadius: 'var(--r-sm)',
+                  fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase',
+                  background: selectedTech === tech ? 'var(--teal)' : 'var(--bg-deepwell)',
+                  color: selectedTech === tech ? 'var(--bg-deepwell)' : 'var(--ink-04)',
+                  transition: '120ms',
+                }}
+              >
+                {TECH_LABELS[tech] ?? tech}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Body: tree + detail panel */}
@@ -952,7 +998,7 @@ export const LabPage = () => {
         <div style={{ width: 300, flexShrink: 0, overflowY: 'auto', padding: '18px 14px', borderRight: '1px solid var(--line)' }}>
           {tiers.map(tier => {
             const meta         = TIER_META[tier];
-            const tierConcepts = reactConcepts.filter(c => c.tier === tier);
+            const tierConcepts = concepts.filter(c => c.tier === tier);
             const studiedCount = tierConcepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_STUDIED).length;
 
             return (

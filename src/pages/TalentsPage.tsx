@@ -23,11 +23,12 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
   const effects = selectSkillEffects(unlockedSkills);
 
   const rows = [
-    { label: 'EXP Boost',       val: effects.expBoost > 0 ? `+${(effects.expBoost * 100).toFixed(0)}%` : '—',        active: effects.expBoost > 0 },
-    { label: 'Crypto Boost',   val: effects.cryptoBoost > 0 ? `+${(effects.cryptoBoost * 100).toFixed(0)}%` : '—', active: effects.cryptoBoost > 0 },
-    { label: 'Offer Rarity',    val: effects.rarityBoost > 0 ? `+${(effects.rarityBoost * 100).toFixed(0)}%` : '—',  active: effects.rarityBoost > 0 },
-    { label: 'Debt Reduction',  val: effects.techDebtReduction > 0 ? `−${effects.techDebtReduction}` : '—',          active: effects.techDebtReduction > 0 },
-    { label: 'Oracle Leniency', val: effects.leniencyBoost > 0 ? `+${effects.leniencyBoost}` : '—',                  active: effects.leniencyBoost > 0 },
+    { label: 'EXP Boost',       val: effects.expBoost > 1 ? `+${((effects.expBoost - 1) * 100).toFixed(0)}%` : '—',   active: effects.expBoost > 1 },
+    { label: 'Gold Boost',      val: effects.goldBoost > 1 ? `+${((effects.goldBoost - 1) * 100).toFixed(0)}%` : '—',  active: effects.goldBoost > 1 },
+    { label: 'Crypto Boost',    val: effects.cryptoBoost > 1 ? `+${((effects.cryptoBoost - 1) * 100).toFixed(0)}%` : '—', active: effects.cryptoBoost > 1 },
+    { label: 'Offer Rarity',    val: effects.rarityBoost > 0 ? `+${(effects.rarityBoost * 100).toFixed(0)}%` : '—',   active: effects.rarityBoost > 0 },
+    { label: 'Debt Reduction',  val: effects.techDebtReduction > 0 ? `−${effects.techDebtReduction}` : '—',           active: effects.techDebtReduction > 0 },
+    { label: 'Oracle Leniency', val: effects.leniencyBoost > 0 ? `+${(effects.leniencyBoost * 100).toFixed(0)}%` : '—', active: effects.leniencyBoost > 0 },
   ];
 
   // Oracle Suggests — first non-unlocked skill, lowest tier first
@@ -144,18 +145,33 @@ const MatrixCenter = ({
   checkAvailability: (s: SkillNode) => Availability;
 }) => {
   const NODE_POS: Record<string, { left: number; top: number }> = {
-    clean_architecture:     { left: 30,  top: 110 },
-    system_design_mastery:  { left: 30,  top: 300 },
-    small_talk:             { left: 330, top: 110 },
-    stress_tolerance:       { left: 330, top: 300 },
-    ats_optimization:       { left: 630, top: 110 },
-    headhunter_magnet:      { left: 630, top: 300 },
+    // Hard Engineering column (left)
+    clean_architecture:      { left: 30,  top: 110 },
+    system_design_mastery:   { left: 30,  top: 300 },
+    performance_engineering: { left: 30,  top: 490 },
+    engineering_excellence:  { left: 30,  top: 680 },
+    // Soft Skills column (center)
+    small_talk:              { left: 330, top: 110 },
+    stress_tolerance:        { left: 330, top: 300 },
+    salary_negotiation:      { left: 330, top: 490 },
+    executive_presence:      { left: 330, top: 680 },
+    // Resume / HR column (right)
+    ats_optimization:        { left: 630, top: 110 },
+    headhunter_magnet:       { left: 630, top: 300 },
+    portfolio_architecture:  { left: 630, top: 490 },
+    thought_leadership:      { left: 630, top: 680 },
   };
 
   const EDGES = [
-    { from: 'clean_architecture',  to: 'system_design_mastery', branch: 'hard'   as const },
-    { from: 'small_talk',          to: 'stress_tolerance',       branch: 'soft'   as const },
-    { from: 'ats_optimization',    to: 'headhunter_magnet',      branch: 'resume' as const },
+    { from: 'clean_architecture',      to: 'system_design_mastery',   branch: 'hard'   as const },
+    { from: 'system_design_mastery',   to: 'performance_engineering', branch: 'hard'   as const },
+    { from: 'performance_engineering', to: 'engineering_excellence',  branch: 'hard'   as const },
+    { from: 'small_talk',              to: 'stress_tolerance',        branch: 'soft'   as const },
+    { from: 'stress_tolerance',        to: 'salary_negotiation',      branch: 'soft'   as const },
+    { from: 'salary_negotiation',      to: 'executive_presence',      branch: 'soft'   as const },
+    { from: 'ats_optimization',        to: 'headhunter_magnet',       branch: 'resume' as const },
+    { from: 'headhunter_magnet',       to: 'portfolio_architecture',  branch: 'resume' as const },
+    { from: 'portfolio_architecture',  to: 'thought_leadership',      branch: 'resume' as const },
   ];
 
   const renderEdge = (edge: typeof EDGES[0]) => {
@@ -223,14 +239,14 @@ const MatrixCenter = ({
           style={{
             position: 'relative',
             width: 870,
-            height: 480,
+            height: 760,
             margin: '0 auto',
           }}
         >
           {/* SVG edges layer */}
           <svg
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}
-            viewBox="0 0 870 480"
+            viewBox="0 0 870 760"
             preserveAspectRatio="xMidYMid meet"
           >
             {EDGES.map(renderEdge)}

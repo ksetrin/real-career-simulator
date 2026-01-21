@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { selectCurrentQuestion, selectExpInfo } from '../../../entities/player/model/playerSlice';
+import { selectSkillEffects } from '../../../entities/skills';
 import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
 import { selectTechDebt } from '../../../entities/archive/model/archiveSlice';
 import { evaluateWithOracle, generateHintWithOracle, generateDetailedExplanationWithOracle } from '../../../shared/api/oracle';
@@ -153,7 +154,8 @@ export const useEvaluateAnswer = () => {
     }
 
     const eventMultiplier = getCurrentEvent().cryptoMultiplier;
-    const finalGoldReward = goldReward > 0 ? Math.round(goldReward * eventMultiplier) : 0;
+    const { goldBoost } = selectSkillEffects(unlockedSkills);
+    const finalGoldReward = goldReward > 0 ? Math.round(goldReward * eventMultiplier * goldBoost) : 0;
 
     // ─── Crypto reward ────────────────────────────────────────────────────────
     let baseCrypto: number;

@@ -86,9 +86,13 @@ export const evaluateWithOracle = async (
           messages: [
             {
               role: 'system',
-              content: unlockedSkills.includes('small_talk')
-                ? `${SYSTEM_PROMPT_ARENA}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their answer is conceptually correct but lacks absolute precision, award them an extra +5 to +10 points to their score (do not exceed 100).`
-                : SYSTEM_PROMPT_ARENA,
+              content: (() => {
+                const hasSmallTalk = unlockedSkills.includes('small_talk');
+                const hasExecPresence = unlockedSkills.includes('executive_presence');
+                if (hasExecPresence) return `${SYSTEM_PROMPT_ARENA}\n\nIMPORTANT PERKS ACTIVE: The candidate has "Executive Presence" (Tier 4). Be moderately more lenient — if their answer captures the engineering substance correctly, award up to +10 to +15 bonus points (do not exceed 100).`;
+                if (hasSmallTalk) return `${SYSTEM_PROMPT_ARENA}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their answer is conceptually correct but lacks absolute precision, award them an extra +5 to +10 points (do not exceed 100).`;
+                return SYSTEM_PROMPT_ARENA;
+              })(),
             },
             { role: 'user', content: `Вопрос: ${question}\nЭталон: ${correctAnswer}\nОтвет кандидата: ${userAnswer}` }
           ],
@@ -440,9 +444,13 @@ export const evaluateRaidWithOracle = async (
           messages: [
             {
               role: 'system',
-              content: unlockedSkills.includes('small_talk')
-                ? `${SYSTEM_PROMPT_RAID}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their transcribed answers are slightly rough but they understand the technical substance, award them an extra +5 to +10 points to their score (do not exceed 100).`
-                : SYSTEM_PROMPT_RAID,
+              content: (() => {
+                const hasSmallTalk = unlockedSkills.includes('small_talk');
+                const hasExecPresence = unlockedSkills.includes('executive_presence');
+                if (hasExecPresence) return `${SYSTEM_PROMPT_RAID}\n\nIMPORTANT PERKS ACTIVE: The candidate has "Executive Presence" (Tier 4). Be moderately more lenient — if transcribed answers show technical substance, award up to +10 to +15 bonus points (do not exceed 100).`;
+                if (hasSmallTalk) return `${SYSTEM_PROMPT_RAID}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their transcribed answers are slightly rough but they understand the technical substance, award them an extra +5 to +10 points (do not exceed 100).`;
+                return SYSTEM_PROMPT_RAID;
+              })(),
             },
             { role: 'user', content: batchPrompt }
           ],

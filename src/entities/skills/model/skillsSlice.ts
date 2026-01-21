@@ -9,6 +9,7 @@ export const selectSkillEffects = (unlockedSkills: string[]) => {
   let rarityBoost = 0.0;
   let techDebtReduction = 0;
   let leniencyBoost = 0.0;
+  let goldBoost = 1.0;
 
   (unlockedSkills || []).forEach(skillId => {
     const config = SKILLS_CONFIG.find(s => s.id === skillId);
@@ -23,11 +24,13 @@ export const selectSkillEffects = (unlockedSkills: string[]) => {
         techDebtReduction += config.effect.value;
       } else if (config.effect.type === 'LLM_LENIENCY_BOOST') {
         leniencyBoost += config.effect.value;
+      } else if (config.effect.type === 'GOLD_BOOST') {
+        goldBoost += config.effect.value;
       }
     }
   });
 
-  return { expBoost, cryptoBoost, rarityBoost, techDebtReduction, leniencyBoost };
+  return { expBoost, cryptoBoost, rarityBoost, techDebtReduction, leniencyBoost, goldBoost };
 };
 
 export const createSkillsSlice: StateCreator<BaseGameState, [], [], SkillsSlice> = (set) => ({

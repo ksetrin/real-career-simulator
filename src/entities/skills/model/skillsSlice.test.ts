@@ -10,6 +10,7 @@ describe('Skills Tree model logic', () => {
     expect(effects.rarityBoost).toBe(0.0);
     expect(effects.techDebtReduction).toBe(0);
     expect(effects.leniencyBoost).toBe(0.0);
+    expect(effects.goldBoost).toBe(1.0);
   });
 
   it('should accumulate multipliers correctly when skills are unlocked', () => {
@@ -39,7 +40,7 @@ describe('Skills Tree model logic', () => {
       level: 10,
       exp: 0,
       skills: {
-        frontend: { level: 1, exp: 0 } // Required level for ats_optimization is 2
+        javascript: { level: 1, exp: 0 } // Required level for ats_optimization is 2
       }
     };
 
@@ -65,7 +66,7 @@ describe('Skills Tree model logic', () => {
       level: 10,
       exp: 0,
       skills: {
-        frontend: { level: 2, exp: 0 }
+        javascript: { level: 2, exp: 0 }
       }
     };
 

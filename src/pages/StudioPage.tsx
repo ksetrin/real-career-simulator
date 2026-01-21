@@ -347,6 +347,8 @@ const StudioLeft = () => {
           <span className="pill">7d</span>
         </div>
         <div className="kv-grid">
+          <span className="k">Tracks available</span>
+          <span className="v amber">{TRACKS.length}</span>
           <span className="k">Mock runs total</span>
           <span className="v">{mockRuns.length}</span>
           <span className="k">Avg mock score</span>
@@ -460,9 +462,6 @@ export const StudioPage = () => {
   const totalExp       = (level - 1) * 100 + exp;
 
   const mockRuns = archiveLogs.filter(l => l.type === 'raid');
-  const avgScore = mockRuns.length
-    ? Math.round(mockRuns.reduce((a, b) => a + b.score, 0) / mockRuns.length)
-    : 0;
 
   return (
     <PanelLayout leftLabel="Studio · Session" left={<StudioLeft />} rightLabel="Studio · Notes" rightSub="tips" right={<StudioRight />}>
@@ -470,36 +469,14 @@ export const StudioPage = () => {
 
         {/* Page header */}
         <div style={{
-          padding: '18px 22px',
-          borderBottom: '1px solid var(--bg-00)',
-          boxShadow: 'inset 0 -1px 0 var(--line-soft)',
+          padding: '14px 22px',
+          borderBottom: '1px solid var(--line)',
           background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
           flexShrink: 0,
         }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--amber)', marginBottom: 6, fontWeight: 700 }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--amber)', fontWeight: 700 }}>
             03 · SIM LAB
           </div>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 4 }}>
-            Select a simulation
-          </div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-            5 simulation modes + quick quiz
-          </div>
-        </div>
-
-        {/* Stats tiles */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, padding: '16px 22px 0', flexShrink: 0 }}>
-          {[
-            { k: 'Tracks',            v: TRACKS.length.toString(),                           sub: '5 simulation modes',                                         color: 'var(--amber)'  },
-            { k: 'Avg mock score · 30d', v: avgScore > 0 ? avgScore.toString() : '—',        sub: mockRuns.length > 0 ? `${mockRuns.length} runs total` : 'No runs yet', color: 'var(--teal)' },
-            { k: 'Mock runs total',   v: mockRuns.length.toString(),                          sub: 'arena career raids',                                         color: 'var(--ink-01)' },
-          ].map(tile => (
-            <div key={tile.k} style={{ background: 'linear-gradient(180deg, var(--bg-03) 0%, var(--bg-02) 100%)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px', boxShadow: 'inset 0 1px 0 var(--bg-04)' }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>{tile.k}</div>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 700, color: tile.color, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em', marginTop: 4 }}>{tile.v}</div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-05)', marginTop: 2, textTransform: 'uppercase' }}>{tile.sub}</div>
-            </div>
-          ))}
         </div>
 
         {/* Track grid */}

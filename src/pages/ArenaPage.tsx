@@ -8,6 +8,7 @@ import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, MAX_FOCUS_CAPACITY, EXP_PER_LEVEL } from '../shared/constants/economy';
 import { ROLES } from '../shared/constants/roles';
 import { CATEGORY_LABELS } from '../shared/constants';
+import { SKILLS_CONFIG } from '../entities/skills';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import { selectCurrentQuestion } from '../entities/player/model/playerSlice';
@@ -182,7 +183,12 @@ const ArenaRight = ({
 }) => {
   const activeOffer         = useGameStore(s => s.activeOffer) as Offer | null;
   const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
+  const unlockedSkills      = useGameStore(s => s.unlockedSkills);
   const event               = getCurrentEvent();
+
+  const matrixExpBonus = SKILLS_CONFIG
+    .filter(s => s.effect.type === 'EXP_BOOST' && unlockedSkills.includes(s.id))
+    .reduce((acc, s) => acc + s.effect.value, 0);
 
   return (
   <div className="scroll" style={{ padding: '12px 14px' }}>
@@ -288,9 +294,15 @@ const ArenaRight = ({
           <div className="rail-card">
             <div className="rt"><span>EXP BREAKDOWN</span></div>
             <div className="kv-grid">
-              <span className="k">Base</span>      <span className="v">{expInfo.baseExp} xp</span>
-              <span className="k">Multiplier</span><span className="v amber">×{expInfo.multiplier.toFixed(1)}</span>
-              <span className="k">Total</span>     <span className="v teal">+{expInfo.finalExp} xp</span>
+              <span className="k">Base</span><span className="v">{expInfo.baseExp} xp</span>
+              {matrixExpBonus > 0 && (
+                <>
+                  <span className="k" style={{ color: 'var(--amber)', paddingLeft: 8 }}>↳ Matrix skills</span>
+                  <span className="v amber">+{(matrixExpBonus * 100).toFixed(0)}%</span>
+                </>
+              )}
+              <span className="k">Multiplier</span><span className="v amber">×{expInfo.multiplier.toFixed(2)}</span>
+              <span className="k">Total</span><span className="v teal">+{expInfo.finalExp} xp</span>
             </div>
           </div>
         )}

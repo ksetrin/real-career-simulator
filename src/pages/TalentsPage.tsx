@@ -3,6 +3,7 @@ import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
 import { SKILLS_CONFIG, selectSkillEffects, type SkillNode } from '../entities/skills';
 import { evaluateWithOracle } from '../shared/api/oracle';
+import { CATEGORY_LABELS } from '../shared/constants';
 
 // ─────────────────────────────────────────────
 // Branch color mapping (vault tokens)
@@ -347,13 +348,18 @@ const MatrixCenter = ({
                   {isUnlocked ? (
                     <span style={{ color: meta.color, letterSpacing: '0.1em' }}>▣ ACTIVE</span>
                   ) : isAvail ? (
-                    <span style={{ color: 'var(--ink-04)' }}>{skill.cost.gold} ◈ · {skill.cost.exp} xp</span>
+                    isSelected
+                      ? <span style={{ color: meta.color, letterSpacing: '0.06em' }}>① Theory → ② Challenge → ③ Unlock</span>
+                      : <span style={{ color: 'var(--ink-04)' }}>{skill.cost.gold} ◈ · {skill.cost.exp} xp</span>
                   ) : (
                     <span style={{ color: 'var(--ink-05)' }}>
-                      {avail === 'locked-funds' ? 'insufficient ◈' : avail === 'locked-prereq' ? `need ${skill.requiredCategory} L${skill.requiredCategoryLevel}` : 'prereq required'}
+                      {avail === 'locked-funds'
+                        ? 'insufficient ◈'
+                        : avail === 'locked-prereq'
+                          ? `${skill.requiredCategory} L${skills[skill.requiredCategory]?.level ?? 1}/${skill.requiredCategoryLevel}`
+                          : 'prereq required'}
                     </span>
                   )}
-                  {isSelected && <span style={{ color: meta.color, fontSize: 8 }}>▶ selected</span>}
                 </div>
               </button>
             );
@@ -502,14 +508,24 @@ const MatrixRight = ({
           <div className="rt"><span>Requirements</span></div>
           <div className="kv-grid">
             <span className="k">Gold</span>
-            <span className={`v${gold >= skill.cost.gold ? ' teal' : ' rust'}`}>{skill.cost.gold} ◈ {gold >= skill.cost.gold ? '✓' : `(${gold})`}</span>
+            <span className={`v${gold >= skill.cost.gold ? ' teal' : ' rust'}`}>{skill.cost.gold} ◈ {gold >= skill.cost.gold ? '✓' : `(have ${gold})`}</span>
             <span className="k">EXP</span>
-            <span className={`v${totalExp >= skill.cost.exp ? ' teal' : ' rust'}`}>{skill.cost.exp} {totalExp >= skill.cost.exp ? '✓' : `(${totalExp})`}</span>
-            <span className="k">{skill.requiredCategory} Lvl</span>
+            <span className={`v${totalExp >= skill.cost.exp ? ' teal' : ' rust'}`}>{skill.cost.exp} {totalExp >= skill.cost.exp ? '✓' : `(have ${totalExp})`}</span>
+            <span className="k">{CATEGORY_LABELS[skill.requiredCategory] ?? skill.requiredCategory} Lvl</span>
             <span className={`v${userCatLvl >= skill.requiredCategoryLevel ? ' teal' : ' rust'}`}>
-              {skill.requiredCategoryLevel} {userCatLvl >= skill.requiredCategoryLevel ? '✓' : `(${userCatLvl})`}
+              {userCatLvl} / {skill.requiredCategoryLevel} {userCatLvl >= skill.requiredCategoryLevel ? '✓' : ''}
             </span>
           </div>
+          {userCatLvl < skill.requiredCategoryLevel && (
+            <div style={{ marginTop: 8 }}>
+              <div className="track" style={{ height: 3, marginBottom: 5 }}>
+                <div className="fill" style={{ width: `${Math.min(100, (userCatLvl / skill.requiredCategoryLevel) * 100)}%`, background: 'var(--rust)', boxShadow: 'none' }} />
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em' }}>
+                Answer {CATEGORY_LABELS[skill.requiredCategory] ?? skill.requiredCategory} questions in Arena to level up
+              </div>
+            </div>
+          )}
           {skill.dependencies.length > 0 && (
             <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
               Requires: {skill.dependencies.map(dep => {

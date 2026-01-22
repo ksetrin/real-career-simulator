@@ -209,6 +209,7 @@ const MatrixCenter = ({
   ];
 
   const skills = useGameStore(s => s.skills);
+  const level  = useGameStore(s => s.level);
 
   // Compute branch-level pills from category skills
   const FE_CATS  = ['javascript', 'react', 'css', 'typescript', 'web_basics'];
@@ -350,13 +351,15 @@ const MatrixCenter = ({
                   ) : isAvail ? (
                     isSelected
                       ? <span style={{ color: meta.color, letterSpacing: '0.06em' }}>① Theory → ② Challenge → ③ Unlock</span>
-                      : <span style={{ color: 'var(--ink-04)' }}>{skill.cost.gold} ◈ · {skill.cost.exp} xp</span>
+                      : <span style={{ color: 'var(--ink-04)' }}>{skill.cost.gold} ◈</span>
                   ) : (
                     <span style={{ color: 'var(--ink-05)' }}>
                       {avail === 'locked-funds'
                         ? 'insufficient ◈'
                         : avail === 'locked-prereq'
-                          ? `${skill.requiredCategory} L${skills[skill.requiredCategory]?.level ?? 1}/${skill.requiredCategoryLevel}`
+                          ? skill.requiredCategory === 'player_level'
+                            ? `Lvl ${level}/${skill.requiredCategoryLevel}`
+                            : `${skill.requiredCategory} L${skills[skill.requiredCategory]?.level ?? 1}/${skill.requiredCategoryLevel}`
                           : 'prereq required'}
                     </span>
                   )}
@@ -398,7 +401,6 @@ const MatrixRight = ({
   unlockedSkills: string[];
 }) => {
   const gold            = useGameStore(s => s.gold);
-  const exp             = useGameStore(s => s.exp);
   const level           = useGameStore(s => s.level);
   const skills          = useGameStore(s => s.skills);
   const activeProviders = useGameStore(s => s.activeProviders);
@@ -469,7 +471,7 @@ const MatrixRight = ({
         <div className="rail-card">
           <div className="rt"><span>ТРЕБОВАНИЯ</span></div>
           <div className="kv-grid">
-            <span className="k">Цена</span>      <span className="v">◈ Gold + XP</span>
+            <span className="k">Цена</span>      <span className="v">◈ Gold</span>
             <span className="k">Oracle</span>    <span className="v">нужен API-ключ</span>
             <span className="k">Bypass</span>    <span className="v">QA-кнопка для тестов</span>
           </div>
@@ -481,8 +483,9 @@ const MatrixRight = ({
   const meta      = BRANCH_META[skill.branch];
   const isUnlocked = availability === 'unlocked';
   const isAvailable = availability === 'available';
-  const totalExp  = level * 100 + exp;
-  const userCatLvl = skills[skill.requiredCategory]?.level ?? 1;
+  const isPlayerLevel = skill.requiredCategory === 'player_level';
+  const userCatLvl = isPlayerLevel ? level : (skills[skill.requiredCategory]?.level ?? 1);
+  const catLabel = isPlayerLevel ? 'Player Level' : (CATEGORY_LABELS[skill.requiredCategory] ?? skill.requiredCategory);
 
   return (
     <div className="scroll" key={skill.id}>
@@ -509,9 +512,7 @@ const MatrixRight = ({
           <div className="kv-grid">
             <span className="k">Gold</span>
             <span className={`v${gold >= skill.cost.gold ? ' teal' : ' rust'}`}>{skill.cost.gold} ◈ {gold >= skill.cost.gold ? '✓' : `(have ${gold})`}</span>
-            <span className="k">EXP</span>
-            <span className={`v${totalExp >= skill.cost.exp ? ' teal' : ' rust'}`}>{skill.cost.exp} {totalExp >= skill.cost.exp ? '✓' : `(have ${totalExp})`}</span>
-            <span className="k">{CATEGORY_LABELS[skill.requiredCategory] ?? skill.requiredCategory} Lvl</span>
+            <span className="k">{catLabel} Lvl</span>
             <span className={`v${userCatLvl >= skill.requiredCategoryLevel ? ' teal' : ' rust'}`}>
               {userCatLvl} / {skill.requiredCategoryLevel} {userCatLvl >= skill.requiredCategoryLevel ? '✓' : ''}
             </span>
@@ -522,7 +523,7 @@ const MatrixRight = ({
                 <div className="fill" style={{ width: `${Math.min(100, (userCatLvl / skill.requiredCategoryLevel) * 100)}%`, background: 'var(--rust)', boxShadow: 'none' }} />
               </div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em' }}>
-                Answer {CATEGORY_LABELS[skill.requiredCategory] ?? skill.requiredCategory} questions in Arena to level up
+                {isPlayerLevel ? 'Keep playing Arena to level up' : `Answer ${catLabel} questions in Arena to level up`}
               </div>
             </div>
           )}
@@ -626,7 +627,6 @@ const MatrixRight = ({
 export const TalentsPage = () => {
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
   const gold           = useGameStore(s => s.gold);
-  const exp            = useGameStore(s => s.exp);
   const level          = useGameStore(s => s.level);
   const skills         = useGameStore(s => s.skills);
 
@@ -636,10 +636,9 @@ export const TalentsPage = () => {
     if (unlockedSkills.includes(skill.id)) return 'unlocked';
     const hasDeps = skill.dependencies.every(d => unlockedSkills.includes(d));
     if (!hasDeps) return 'locked-deps';
-    const userCatLvl = skills[skill.requiredCategory]?.level ?? 1;
+    const userCatLvl = skill.requiredCategory === 'player_level' ? level : (skills[skill.requiredCategory]?.level ?? 1);
     if (userCatLvl < skill.requiredCategoryLevel) return 'locked-prereq';
-    const totalExp = level * 100 + exp;
-    return gold >= skill.cost.gold && totalExp >= skill.cost.exp ? 'available' : 'locked-funds';
+    return gold >= skill.cost.gold ? 'available' : 'locked-funds';
   };
 
   return (

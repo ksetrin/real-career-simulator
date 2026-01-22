@@ -29,7 +29,7 @@ export interface SkillNode {
   description: string;
   branch: 'resume' | 'soft' | 'hard';
   tier: number;
-  cost: { gold: number; exp: number };
+  cost: { gold: number };
   dependencies: string[];
   effect: SkillEffect;
   requiredCategory: string;
@@ -45,7 +45,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Fine-tune your CV keywords to bypass automated corporate filters. Artificially bumps offer drop rarity probability index by +10%.',
     branch: 'resume',
     tier: 1,
-    cost: { gold: 200, exp: 500 },
+    cost: { gold: 200 },
     dependencies: [],
     effect: { type: 'OFFER_RARITY_BOOST', value: 0.10 },
     requiredCategory: 'javascript',
@@ -65,7 +65,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Establish premium LinkedIn standing. Bumps offer drop rarity probability index by an additional +25%.',
     branch: 'resume',
     tier: 2,
-    cost: { gold: 500, exp: 1200 },
+    cost: { gold: 500 },
     dependencies: ['ats_optimization'],
     effect: { type: 'OFFER_RARITY_BOOST', value: 0.25 },
     requiredCategory: 'javascript',
@@ -85,7 +85,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Case studies, impact metrics, and technical narrative structure. Passive gold production boosted by +15%.',
     branch: 'resume',
     tier: 3,
-    cost: { gold: 750, exp: 2200 },
+    cost: { gold: 750 },
     dependencies: ['headhunter_magnet'],
     effect: { type: 'CRYPTO_BOOST', value: 0.15 },
     requiredCategory: 'javascript',
@@ -105,7 +105,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Conference talks, open source authority, and technical writing. Offer rarity at peak — legendary offers become reachable.',
     branch: 'resume',
     tier: 4,
-    cost: { gold: 1400, exp: 4500 },
+    cost: { gold: 1400 },
     dependencies: ['portfolio_architecture'],
     effect: { type: 'OFFER_RARITY_BOOST', value: 0.40 },
     requiredCategory: 'javascript',
@@ -127,11 +127,11 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Charm the interviewers and break the ice. Instructs LLM Oracle to be more lenient on technical formatting or overall scoring.',
     branch: 'soft',
     tier: 1,
-    cost: { gold: 150, exp: 400 },
+    cost: { gold: 150 },
     dependencies: [],
     effect: { type: 'LLM_LENIENCY_BOOST', value: 0.05 },
-    requiredCategory: 'react',
-    requiredCategoryLevel: 2,
+    requiredCategory: 'player_level',
+    requiredCategoryLevel: 5,
     curriculum: {
       summary: 'Active listening, behavioral empathy, and structured conversational frameworks (such as the STAR method) build initial rapport. Establishing chemistry in the first 5 minutes significantly boosts the evaluator\'s overall bias in subsequent technical rounds.',
       links: [
@@ -147,11 +147,11 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Keep your composure under intense cross-examination. Reduces all dynamic Tech Debt penalties from logs by a flat 5.',
     branch: 'soft',
     tier: 2,
-    cost: { gold: 400, exp: 1000 },
+    cost: { gold: 400 },
     dependencies: ['small_talk'],
     effect: { type: 'TECH_DEBT_REDUCTION', value: 5 },
-    requiredCategory: 'react',
-    requiredCategoryLevel: 4,
+    requiredCategory: 'player_level',
+    requiredCategoryLevel: 12,
     curriculum: {
       summary: 'Stress tolerance in engineering involves managing cognitive overload during live coding, whiteboard design sessions, or high-pressure stress-testing screens. Successful candidates think out loud, write structured pseudocode, and validate assumptions continuously.',
       links: [
@@ -167,11 +167,11 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Anchoring, BATNA frameworks, and compensation psychology. All Arena gold rewards boosted by +25%.',
     branch: 'soft',
     tier: 3,
-    cost: { gold: 700, exp: 2000 },
+    cost: { gold: 700 },
     dependencies: ['stress_tolerance'],
     effect: { type: 'GOLD_BOOST', value: 0.25 },
-    requiredCategory: 'react',
-    requiredCategoryLevel: 5,
+    requiredCategory: 'player_level',
+    requiredCategoryLevel: 18,
     curriculum: {
       summary: 'Salary negotiation is a structured game with proven mechanics: anchoring (stating a number first shifts the frame), BATNA (knowing your walk-away alternative removes fear), and the compensation package breakdown (base, equity vesting schedule, bonus structure, signing bonus). For engineering roles, equity valuation and refresher grant schedules are frequently underweighted by candidates and systematically exploited by employers.',
       links: [
@@ -187,11 +187,11 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Project authority in leadership and system design rounds. Oracle grades arena answers with +10% additional leniency.',
     branch: 'soft',
     tier: 4,
-    cost: { gold: 1200, exp: 4000 },
+    cost: { gold: 1200 },
     dependencies: ['salary_negotiation'],
     effect: { type: 'LLM_LENIENCY_BOOST', value: 0.10 },
-    requiredCategory: 'react',
-    requiredCategoryLevel: 7,
+    requiredCategory: 'player_level',
+    requiredCategoryLevel: 25,
     curriculum: {
       summary: 'Executive presence in engineering interviews is the ability to communicate technical decisions with the confidence and clarity expected of a principal or staff engineer. It combines structured thinking (framing problems before diving into solutions), confident uncertainty management (stating what you know, what you\'re assuming, and what you\'d validate), and stakeholder empathy (translating technical tradeoffs into business impact without dumbing them down).',
       links: [
@@ -209,7 +209,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Decouple codebase layers properly. Permanent passive multiplier to all manual and automatic EXP payouts of +15%.',
     branch: 'hard',
     tier: 1,
-    cost: { gold: 300, exp: 800 },
+    cost: { gold: 300 },
     dependencies: [],
     effect: { type: 'EXP_BOOST', value: 0.15 },
     requiredCategory: 'architecture',
@@ -229,7 +229,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'Design highly available distributed architectures. Boosts all passive gold production yields by +20%.',
     branch: 'hard',
     tier: 2,
-    cost: { gold: 600, exp: 1500 },
+    cost: { gold: 600 },
     dependencies: ['clean_architecture'],
     effect: { type: 'CRYPTO_BOOST', value: 0.20 },
     requiredCategory: 'architecture',
@@ -249,7 +249,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'CPU profiling, render timelines, and Core Web Vitals budgeting. Grants an additional +20% EXP on all arena evaluations.',
     branch: 'hard',
     tier: 3,
-    cost: { gold: 800, exp: 2500 },
+    cost: { gold: 800 },
     dependencies: ['system_design_mastery'],
     effect: { type: 'EXP_BOOST', value: 0.20 },
     requiredCategory: 'architecture',
@@ -269,7 +269,7 @@ export const SKILLS_CONFIG: SkillNode[] = [
     description: 'ADRs, systematic code review, and tech debt governance at scale. Final +30% EXP multiplier stacked permanently.',
     branch: 'hard',
     tier: 4,
-    cost: { gold: 1500, exp: 5000 },
+    cost: { gold: 1500 },
     dependencies: ['performance_engineering'],
     effect: { type: 'EXP_BOOST', value: 0.30 },
     requiredCategory: 'architecture',

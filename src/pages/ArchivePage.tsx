@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { SCORE_PERFECT_THRESHOLD, TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
+import { SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useRefactorArchive } from '../features/refactor-archive/model/useRefactorArchive';
@@ -219,13 +219,13 @@ const RefactorDrawer = ({
               onBlur={e => { e.target.style.borderColor = 'var(--amber-faint)'; e.target.style.boxShadow = 'none'; }}
             />
             {refactorEvaluation && (
-              <div className={`verdict-box ${refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD ? '' : 'crit'}`} style={{ marginTop: 10 }}>
+              <div className={`verdict-box ${refactorEvaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? '' : 'crit'}`} style={{ marginTop: 10 }}>
                 <div className="k">Refactor Score · {refactorEvaluation.score}</div>
                 <div className="v" style={{ fontSize: 12 }}>{refactorEvaluation.feedback}</div>
                 <div style={{ marginTop: 8 }}>
-                  {refactorEvaluation.score >= SCORE_PERFECT_THRESHOLD
+                  {refactorEvaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
                     ? <span className="stamp approved" style={{ fontSize: 9 }}>Debt Cleared · +10 ◈</span>
-                    : <span className="stamp void" style={{ fontSize: 9 }}>Needs ≥{SCORE_PERFECT_THRESHOLD}%</span>}
+                    : <span className="stamp void" style={{ fontSize: 9 }}>Needs ≥{SCORE_ACCEPTABLE_THRESHOLD}%</span>}
                 </div>
               </div>
             )}

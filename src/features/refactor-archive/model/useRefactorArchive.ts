@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
-import { SCORE_PERFECT_THRESHOLD, REFACTOR_GOLD_REWARD } from '../../../shared/constants/economy';
+import { SCORE_ACCEPTABLE_THRESHOLD, REFACTOR_GOLD_REWARD } from '../../../shared/constants/economy';
 import type { Evaluation, ArchiveEntry } from '../../../shared/types';
 
 export const useRefactorArchive = () => {
@@ -38,7 +38,7 @@ export const useRefactorArchive = () => {
       setRefactorEvaluation(result);
       recordTelemetry(result.providerId, result.tokens, result.score);
 
-      if (result.score >= SCORE_PERFECT_THRESHOLD) {
+      if (result.score >= SCORE_ACCEPTABLE_THRESHOLD) {
         applyRefactorResult(logId, result.score, newAnswer, result.feedback ?? '');
         addGold(REFACTOR_GOLD_REWARD);
       }

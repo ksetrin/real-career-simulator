@@ -20,7 +20,7 @@ export const useRefactorArchive = () => {
 
   const refactorEvaluate = async (logId: string, newAnswer: string) => {
     const log = archiveLogs.find((l: ArchiveEntry) => l.id === logId);
-    if (!log || !log.details.question || !log.details.answer) return;
+    if (!log || !log.details.question) return;
 
     setIsRefactoringAnalyzing(true);
     setRefactorError(null);
@@ -29,7 +29,7 @@ export const useRefactorArchive = () => {
     try {
       const result = await evaluateWithOracle(
         log.details.question,
-        log.details.answer,
+        log.details.answer ?? '',
         newAnswer,
         activeProviders,
         providerKeys,

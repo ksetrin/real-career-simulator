@@ -176,6 +176,23 @@ const RefactorDrawer = ({
           </div>
         )}
 
+        {!log.refactored && log.score < SCORE_PERFECT_THRESHOLD && !isDebt && (
+          <div
+            style={{
+              background: 'var(--bg-03)',
+              border: '1px solid var(--line)',
+              borderRadius: 'var(--r-sm)',
+              padding: '10px 14px',
+              fontFamily: 'var(--font-mono)',
+              fontSize: 10,
+              color: 'var(--ink-04)',
+              letterSpacing: '0.06em',
+            }}
+          >
+            REFACTORING FORGE · available after 24h
+          </div>
+        )}
+
         {canRefactor && (
           <div>
             <div className="t-eyebrow" style={{ marginBottom: 8, color: 'var(--amber)' }}>Refactoring Forge</div>

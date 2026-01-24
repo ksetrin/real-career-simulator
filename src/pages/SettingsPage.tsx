@@ -273,11 +273,26 @@ const OracleTab = () => {
 // ─────────────────────────────────────────────
 // Storage tab
 // ─────────────────────────────────────────────
+const LS_LIMIT_BYTES = 5 * 1024 * 1024;
+
+const getStorageUsedBytes = () => {
+  let total = 0;
+  for (const key of Object.keys(localStorage)) {
+    total += (localStorage.getItem(key)?.length ?? 0) + key.length;
+  }
+  return total * 2; // UTF-16: 2 bytes per char
+};
+
 const StorageTab = () => {
   const [importStr, setImportStr]       = useState('');
   const [copyLabel, setCopyLabel]       = useState('Copy to Clipboard');
   const [showConfirm, setShowConfirm]   = useState(false);
   const currentSave = exportSave();
+
+  const usedBytes = getStorageUsedBytes();
+  const usedMB    = usedBytes / 1024 / 1024;
+  const pct       = Math.min(100, (usedBytes / LS_LIMIT_BYTES) * 100);
+  const barColor  = pct >= 80 ? 'var(--rust)' : pct >= 50 ? 'var(--amber)' : 'var(--teal)';
 
   const handleCopy = () => {
     navigator.clipboard.writeText(currentSave);
@@ -287,6 +302,21 @@ const StorageTab = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="rail-card">
+        <div className="rt">
+          <span>LOCAL STORAGE USAGE</span>
+          <span className="grow" />
+          <span className="pill" style={{ color: barColor, borderColor: barColor, background: 'transparent' }}>
+            {usedMB.toFixed(2)} MB / 5 MB
+          </span>
+        </div>
+        <div className="track" style={{ marginTop: 10, marginBottom: 6, background: 'var(--bg-03)' }}>
+          <div className="fill" style={{ width: `${pct.toFixed(1)}%`, background: barColor, transition: 'width 0.4s ease' }} />
+        </div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em' }}>
+          {pct.toFixed(1)}% USED · {(LS_LIMIT_BYTES / 1024 / 1024 - usedMB).toFixed(2)} MB FREE
+        </div>
+      </div>
       <div className="rail-card">
         <div className="rt"><span>EXPORT SAVE PROTOCOL</span></div>
         <textarea readOnly value={currentSave} style={{ ...inputStyle, height: 80, resize: 'none', marginBottom: 8, fontSize: 10, color: 'var(--ink-04)' }} />

@@ -1,4 +1,5 @@
 import type { Skills } from '../../../shared/types';
+import { EXP_PER_LEVEL } from '../../../shared/constants/economy';
 
 const CATEGORY_LABELS: Record<string, string> = {
   javascript: 'JS',
@@ -37,7 +38,7 @@ export const computeReadiness = (skills: Skills): CategoryReadiness[] =>
       category: cat,
       label: CATEGORY_LABELS[cat] ?? cat,
       level: data.level,
-      readiness: Math.min(1, data.level / READINESS_MAX_LEVEL),
+      readiness: Math.min(1, (data.level + data.exp / EXP_PER_LEVEL) / READINESS_MAX_LEVEL),
     }))
     .sort((a, b) => b.readiness - a.readiness);
 

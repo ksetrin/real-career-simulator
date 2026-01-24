@@ -766,7 +766,7 @@ const DashboardRight = () => {
   const angleStep = n > 0 ? (2 * Math.PI) / n : 0;
   const toXY = (i: number, val: number) => {
     const a = i * angleStep - Math.PI / 2;
-    return [cx + (val / 100) * r * Math.cos(a), cy + (val / 100) * r * Math.sin(a)];
+    return [cx + val * r * Math.cos(a), cy + val * r * Math.sin(a)];
   };
   const dataPath = readiness.map(({ readiness: v }, i) => {
     const [x, y] = toXY(i, v);
@@ -809,7 +809,7 @@ const DashboardRight = () => {
               <div key={p.category} style={{ display: 'grid', gridTemplateColumns: '8px 1fr auto', gap: 6, alignItems: 'center' }}>
                 <div style={{ width: 8, height: 8, borderRadius: 2, background: weaknesses.some(w => w.category === p.category) ? 'var(--rust)' : 'var(--amber)' }} />
                 <span style={{ color: 'var(--ink-03)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const }}>{p.label}</span>
-                <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{p.readiness}</span>
+                <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{Math.round(p.readiness * 100)}%</span>
               </div>
             ))}
           </div>
@@ -878,9 +878,9 @@ const DashboardRight = () => {
             <div key={w.category} style={{ marginBottom: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4, fontFamily: 'var(--font-mono)', fontSize: 9.5 }}>
                 <span style={{ color: 'var(--ink-03)' }}>{w.label}</span>
-                <span style={{ color: 'var(--rust)', fontWeight: 700 }}>{w.readiness}%</span>
+                <span style={{ color: 'var(--rust)', fontWeight: 700 }}>{Math.round(w.readiness * 100)}%</span>
               </div>
-              <div className="track rust"><div className="fill" style={{ width: `${w.readiness}%` }} /></div>
+              <div className="track rust"><div className="fill" style={{ width: `${Math.round(w.readiness * 100)}%` }} /></div>
             </div>
           ))}
         </div>

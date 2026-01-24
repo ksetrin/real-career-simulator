@@ -418,14 +418,14 @@ const StudioRight = () => {
         <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--teal)' }}>
           <div className="rt"><span style={{ color: 'var(--teal)' }}>▸ ORACLE RECOMMENDS</span></div>
           <div style={{ fontSize: 12, color: 'var(--ink-01)', lineHeight: 1.45, marginBottom: 8 }}>
-            Слабая зона <b style={{ color: 'var(--rust)' }}>{topWeak.label}</b> ({topWeak.readiness}%).{' '}
+            Слабая зона <b style={{ color: 'var(--rust)' }}>{topWeak.label}</b> ({Math.round(topWeak.readiness * 100)}%).{' '}
             Используй <b>System Design Canvas</b> или <b>Mock Interview</b> для закрепления.
           </div>
           <div className="track rust" style={{ marginBottom: 6 }}>
-            <div className="fill" style={{ width: `${topWeak.readiness}%` }} />
+            <div className="fill" style={{ width: `${Math.round(topWeak.readiness * 100)}%` }} />
           </div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
-            readiness {topWeak.readiness}% · focus here
+            readiness {Math.round(topWeak.readiness * 100)}% · focus here
           </div>
         </div>
       )}

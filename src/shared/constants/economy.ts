@@ -4,6 +4,7 @@ export const SCORE_ACCEPTABLE_THRESHOLD = 75;
 
 // ─── EXP / Level system ──────────────────────────────────────────────────────
 export const EXP_PER_LEVEL = 100;
+export const SKILL_EXP_PER_LEVEL = 40;
 export const EXP_FROM_SCORE_DIVISOR = 5;          // baseExp = score / divisor
 export const TIER_UNLOCK_EVERY_N_LEVELS = 5;      // tier = floor((level-1) / N) + 1
 export const TRAINING_EXP_REWARD = 5;
@@ -36,9 +37,9 @@ export const DAILY_CHALLENGE_BONUS_GOLD = 10;
 export const DAILY_CHALLENGE_STANDARD_GOLD = 5;
 
 // ─── Junior (passive gold production) ────────────────────────────────────────
-export const JUNIOR_BASE_PRODUCTION_RATE = 0.5;   // Gold per hour per junior level
+export const JUNIOR_BASE_PRODUCTION_RATE = 2.0;   // Gold per hour per junior level
 export const JUNIOR_MAX_BUFFER_MS = 12 * 60 * 60 * 1000;
-export const JUNIOR_UPGRADE_BASE_COST = 100;
+export const JUNIOR_UPGRADE_BASE_COST = 50;
 export const JUNIOR_UPGRADE_COST_MULTIPLIER = 1.5;
 export const INFLATION_BASE_RATE = 1.15;
 

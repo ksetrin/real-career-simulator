@@ -32,14 +32,14 @@ describe('costCalc math utilities', () => {
 
   describe('calcJuniorUpgradeCost', () => {
     it('should return base upgrade cost at level 0', () => {
-      expect(calcJuniorUpgradeCost(0)).toBe(100);
+      expect(calcJuniorUpgradeCost(0)).toBe(50);
     });
 
     it('should scale exponentially with junior cost multiplier', () => {
-      // 100 * (1.5 ^ 1) = 150
-      expect(calcJuniorUpgradeCost(1)).toBe(150);
-      // 100 * (1.5 ^ 4) = 506.25 => rounded to 506
-      expect(calcJuniorUpgradeCost(4)).toBe(506);
+      // 50 * (1.5 ^ 1) = 75
+      expect(calcJuniorUpgradeCost(1)).toBe(75);
+      // 50 * (1.5 ^ 4) = 253.125 => rounded to 253
+      expect(calcJuniorUpgradeCost(4)).toBe(253);
     });
   });
 });

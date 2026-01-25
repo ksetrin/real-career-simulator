@@ -36,6 +36,7 @@ const ArenaLeft = () => {
   const setSelectedCategories  = useGameStore(s => s.actions.setSelectedCategories);
   const startRaid              = useGameStore(s => s.actions.startRaid);
   const skipCurrentQuestion    = useGameStore(s => s.actions.skipCurrentQuestion);
+  const setCurrentView         = useGameStore(s => s.actions.setCurrentView);
 
   const activeRole = ROLES.find(r => r.id === targetRole) ?? null;
   const isTargetModeActive = activeRole
@@ -126,9 +127,17 @@ const ArenaLeft = () => {
         Skip question ›
       </button>
 
-      {raidTickets > 0 && (
+      {raidTickets > 0 ? (
         <button className="btn btn-rust" style={{ width: '100%', justifyContent: 'center', marginTop: 4 }} onClick={startRaid}>
           Boss Raid ({raidTickets} tkt available)
+        </button>
+      ) : (
+        <button
+          className="btn btn-ghost"
+          style={{ width: '100%', justifyContent: 'center', marginTop: 4, opacity: 0.6, fontSize: 11 }}
+          onClick={() => setCurrentView('tavern')}
+        >
+          Boss Raid · Buy tickets in Tavern ›
         </button>
       )}
 

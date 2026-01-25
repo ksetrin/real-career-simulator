@@ -1,7 +1,7 @@
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
 import { filterRecentFocus } from '../../../entities/economy/lib/focusCalc';
-import { MAX_FOCUS_CAPACITY, EXP_PER_LEVEL, TRAINING_EXP_REWARD } from '../../../shared/constants/economy';
+import { MAX_FOCUS_CAPACITY, EXP_PER_LEVEL, SKILL_EXP_PER_LEVEL, TRAINING_EXP_REWARD } from '../../../shared/constants/economy';
 
 export const useTrainingClaim = () => {
   const exp = useGameStore(s => s.exp);
@@ -27,7 +27,7 @@ export const useTrainingClaim = () => {
       const sk = newSkills[category] || { level: 1, exp: 0 };
       let nExp = sk.exp + TRAINING_EXP_REWARD;
       let nLvl = sk.level;
-      if (nExp >= EXP_PER_LEVEL) { nLvl += 1; nExp -= EXP_PER_LEVEL; }
+      if (nExp >= SKILL_EXP_PER_LEVEL) { nLvl += 1; nExp -= SKILL_EXP_PER_LEVEL; }
       newSkills[category] = { level: nLvl, exp: nExp };
     }
 

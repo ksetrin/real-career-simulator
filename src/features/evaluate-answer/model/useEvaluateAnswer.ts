@@ -15,6 +15,7 @@ import {
   GOLD_REWARD_ACCEPTABLE,
   MAX_FOCUS_CAPACITY,
   EXP_PER_LEVEL,
+  SKILL_EXP_PER_LEVEL,
   PRESTIGE_EXP_BONUS_PER_LEVEL,
   CRYPTO_REWARD_PERFECT,
   CRYPTO_REWARD_ACCEPTABLE,
@@ -132,7 +133,7 @@ export const useEvaluateAnswer = () => {
     const sk = newSkills[category] || { level: 1, exp: 0 };
     let nExp = sk.exp + finalExp;
     let nLvl = sk.level;
-    if (nExp >= EXP_PER_LEVEL) { nLvl += 1; nExp -= EXP_PER_LEVEL; }
+    if (nExp >= SKILL_EXP_PER_LEVEL) { nLvl += 1; nExp -= SKILL_EXP_PER_LEVEL; }
     newSkills[category] = { level: nLvl, exp: nExp };
 
     // ─── Gold reward ──────────────────────────────────────────────────────────

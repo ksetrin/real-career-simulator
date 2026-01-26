@@ -1,9 +1,11 @@
 import { useEffect, useCallback, useRef } from 'react';
-import { pushAutoBackup, fetchAutoBackup } from '../api/syncApi';
+import { pushAutoBackup, fetchAutoBackup, pushDailySnapshot, fetchDailySnapshot } from '../api/syncApi';
 import { importSave } from '../../../shared/utils/saveManager';
 
 const DEVICE_ID_KEY = 'iid_device_id';
+const SNAPSHOT_TS_KEY = 'iid_snapshot_at';
 const BACKUP_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
+const SNAPSHOT_AGE_MS = 48 * 60 * 60 * 1000; // 48 hours
 
 export const getOrCreateDeviceId = (): string => {
   let id = localStorage.getItem(DEVICE_ID_KEY);
@@ -16,11 +18,20 @@ export const getOrCreateDeviceId = (): string => {
   return id;
 };
 
+const maybeRefreshSnapshot = async (deviceId: string) => {
+  const last = parseInt(localStorage.getItem(SNAPSHOT_TS_KEY) ?? '0', 10);
+  if (Date.now() - last > SNAPSHOT_AGE_MS) {
+    await pushDailySnapshot(deviceId);
+    localStorage.setItem(SNAPSHOT_TS_KEY, String(Date.now()));
+  }
+};
+
 export const useAutoBackup = () => {
   const deviceIdRef = useRef<string>(getOrCreateDeviceId());
 
   const doBackup = useCallback(() => {
     pushAutoBackup(deviceIdRef.current);
+    maybeRefreshSnapshot(deviceIdRef.current);
   }, []);
 
   // Periodic backup
@@ -44,5 +55,12 @@ export const useAutoBackup = () => {
     return true;
   }, []);
 
-  return { restoreFromCode };
+  const restoreSnapshot = useCallback(async (): Promise<boolean> => {
+    const data = await fetchDailySnapshot(deviceIdRef.current);
+    if (!data) return false;
+    importSave(data);
+    return true;
+  }, []);
+
+  return { restoreFromCode, restoreSnapshot };
 };

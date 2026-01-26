@@ -54,6 +54,39 @@ export const fetchAutoBackup = async (deviceId: string): Promise<string | null> 
 };
 
 /**
+ * Pushes the current state to snapshots/{deviceId}. Only called when the existing
+ * snapshot is older than 48h — so this collection holds a stable "two-day-old" save.
+ */
+export const pushDailySnapshot = async (deviceId: string): Promise<void> => {
+  try {
+    const firestoreDb = initializeFirebase();
+    const data = exportSave();
+    await setDoc(doc(firestoreDb, 'snapshots', deviceId), {
+      data,
+      updatedAt: serverTimestamp(),
+    }, { merge: true });
+  } catch (error) {
+    console.error('[Snapshot] Failed to push snapshot:', error);
+  }
+};
+
+/**
+ * Fetches a rolling snapshot from snapshots/{deviceId}. Returns the Base64 save string or null.
+ */
+export const fetchDailySnapshot = async (deviceId: string): Promise<string | null> => {
+  try {
+    const firestoreDb = initializeFirebase();
+    const snapshot = await getDoc(doc(firestoreDb, 'snapshots', deviceId));
+    if (!snapshot.exists()) return null;
+    const data = (snapshot.data() as Record<string, unknown>).data;
+    return typeof data === 'string' ? data : null;
+  } catch (error) {
+    console.error('[Snapshot] Failed to fetch snapshot:', error);
+    return null;
+  }
+};
+
+/**
  * Pushes the current local Base64 state to the Firestore document saves/{syncCode}.
  */
 export const pushState = async (syncCode: string): Promise<void> => {

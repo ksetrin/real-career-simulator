@@ -4,7 +4,7 @@ import { exportSave, importSave } from '../shared/utils/saveManager';
 import { useGameStore } from '../shared/store/useGameStore';
 import { CloudSyncManager } from '../features/cloud-sync/ui/CloudSyncManager';
 import { getOrCreateDeviceId } from '../features/cloud-sync/hooks/useAutoBackup';
-import { fetchAutoBackup } from '../features/cloud-sync/api/syncApi';
+import { fetchAutoBackup, fetchDailySnapshot } from '../features/cloud-sync/api/syncApi';
 import { VoiceSettingsSection } from '../features/voice-input/ui/VoiceSettingsSection';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 
@@ -293,6 +293,11 @@ const StorageTab = () => {
   const [copyDeviceLabel, setCopyDeviceLabel] = useState('Copy');
   const [restoreCode, setRestoreCode]       = useState('');
   const [restoreStatus, setRestoreStatus]   = useState<'idle' | 'loading' | 'ok' | 'fail'>('idle');
+  const [snapshotStatus, setSnapshotStatus] = useState<'idle' | 'loading' | 'fail'>('idle');
+  const [{ snapshotTs, snapshotAge }] = useState(() => {
+    const ts = parseInt(localStorage.getItem('iid_snapshot_at') ?? '0', 10);
+    return { snapshotTs: ts, snapshotAge: ts ? Math.round((Date.now() - ts) / (1000 * 60 * 60)) : null };
+  });
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const currentSave = exportSave();
 
@@ -397,8 +402,30 @@ const StorageTab = () => {
             {copyDeviceLabel}
           </button>
         </div>
-        <div style={{ borderTop: '1px dashed var(--line-soft)', paddingTop: 12 }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
+        <div style={{ borderTop: '1px dashed var(--line-soft)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                48h Snapshot
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', marginTop: 2 }}>
+                {snapshotAge !== null ? `saved ~${snapshotAge}h ago` : 'not yet created'}
+              </div>
+            </div>
+            <button
+              disabled={snapshotStatus === 'loading' || snapshotTs === 0}
+              className="btn btn-ghost"
+              onClick={async () => {
+                setSnapshotStatus('loading');
+                const data = await fetchDailySnapshot(deviceId);
+                if (data) { importSave(data); } else { setSnapshotStatus('fail'); setTimeout(() => setSnapshotStatus('idle'), 3000); }
+              }}
+              style={{ padding: '8px 14px', fontSize: 9, flexShrink: 0, opacity: snapshotTs > 0 ? 1 : 0.3 }}
+            >
+              {snapshotStatus === 'loading' ? 'Loading...' : snapshotStatus === 'fail' ? 'Not found' : 'Restore Snapshot'}
+            </button>
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
             Restore from Recovery Code
           </div>
           <form onSubmit={handleRestore} style={{ display: 'flex', gap: 8 }}>

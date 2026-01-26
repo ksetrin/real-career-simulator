@@ -84,6 +84,7 @@ export interface PlayerSlice {
   learningPathProgress: Record<string, number>;
   // Wave 60: Narrative Layer
   seenNarrativeScenes: string[];
+  lastPlayedAt: number;
   markNarrativeSeen: (id: string) => void;
   setInventory: (val: string[] | ((prev: string[]) => string[])) => void;
   applyEvaluationResult: (payload: EvaluationResultPayload) => void;

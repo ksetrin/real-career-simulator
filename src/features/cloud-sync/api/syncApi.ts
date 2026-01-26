@@ -1,5 +1,5 @@
 import { initializeApp, getApp, getApps } from 'firebase/app';
-import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp, Firestore } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, getDoc, onSnapshot, serverTimestamp, Firestore } from 'firebase/firestore';
 import { exportSave } from '../../../shared/utils/saveManager';
 
 const firebaseConfig = {
@@ -19,6 +19,38 @@ export const initializeFirebase = (): Firestore => {
   const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
   db = getFirestore(app);
   return db;
+};
+
+/**
+ * Pushes the current local Base64 state to backups/{deviceId} for auto-backup recovery.
+ */
+export const pushAutoBackup = async (deviceId: string): Promise<void> => {
+  try {
+    const firestoreDb = initializeFirebase();
+    const data = exportSave();
+    await setDoc(doc(firestoreDb, 'backups', deviceId), {
+      data,
+      updatedAt: serverTimestamp(),
+    }, { merge: true });
+  } catch (error) {
+    console.error('[AutoBackup] Failed to push backup:', error);
+  }
+};
+
+/**
+ * Fetches a backup from backups/{deviceId}. Returns the Base64 save string or null.
+ */
+export const fetchAutoBackup = async (deviceId: string): Promise<string | null> => {
+  try {
+    const firestoreDb = initializeFirebase();
+    const snapshot = await getDoc(doc(firestoreDb, 'backups', deviceId));
+    if (!snapshot.exists()) return null;
+    const data = (snapshot.data() as Record<string, unknown>).data;
+    return typeof data === 'string' ? data : null;
+  } catch (error) {
+    console.error('[AutoBackup] Failed to fetch backup:', error);
+    return null;
+  }
 };
 
 /**

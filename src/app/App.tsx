@@ -34,9 +34,11 @@ import { useNarrative }          from '../features/narrative/model/useNarrative'
 import { NarrativeModal }        from '../features/narrative/ui/NarrativeModal';
 import { ErrorBoundary }         from '../shared/ui/ErrorBoundary';
 import { useCloudSync }          from '../features/cloud-sync/hooks/useCloudSync';
+import { useAutoBackup }         from '../features/cloud-sync/hooks/useAutoBackup';
 
 export default function App() {
   useCloudSync();
+  useAutoBackup();
 
   const currentView  = useGameStore(s => s.currentView);
   const raidState    = useGameStore(s => s.raidState);

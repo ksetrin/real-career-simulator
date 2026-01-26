@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import type { LLMProvider } from '../shared/types';
 import { exportSave, importSave } from '../shared/utils/saveManager';
 import { useGameStore } from '../shared/store/useGameStore';
 import { CloudSyncManager } from '../features/cloud-sync/ui/CloudSyncManager';
+import { getOrCreateDeviceId } from '../features/cloud-sync/hooks/useAutoBackup';
+import { fetchAutoBackup } from '../features/cloud-sync/api/syncApi';
 import { VoiceSettingsSection } from '../features/voice-input/ui/VoiceSettingsSection';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 
@@ -284,9 +286,14 @@ const getStorageUsedBytes = () => {
 };
 
 const StorageTab = () => {
-  const [importStr, setImportStr]       = useState('');
-  const [copyLabel, setCopyLabel]       = useState('Copy to Clipboard');
-  const [showConfirm, setShowConfirm]   = useState(false);
+  const [importStr, setImportStr]           = useState('');
+  const [copyLabel, setCopyLabel]           = useState('Copy to Clipboard');
+  const [showConfirm, setShowConfirm]       = useState(false);
+  const [deviceId]                          = useState<string>(getOrCreateDeviceId);
+  const [copyDeviceLabel, setCopyDeviceLabel] = useState('Copy');
+  const [restoreCode, setRestoreCode]       = useState('');
+  const [restoreStatus, setRestoreStatus]   = useState<'idle' | 'loading' | 'ok' | 'fail'>('idle');
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
   const currentSave = exportSave();
 
   const usedBytes = getStorageUsedBytes();
@@ -298,6 +305,48 @@ const StorageTab = () => {
     navigator.clipboard.writeText(currentSave);
     setCopyLabel('Copied!');
     setTimeout(() => setCopyLabel('Copy to Clipboard'), 2000);
+  };
+
+  const handleDownload = () => {
+    const blob = new Blob([currentSave], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `iid-save-${new Date().toISOString().split('T')[0]}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const content = (ev.target?.result as string)?.trim();
+      if (content) setImportStr(content);
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleCopyDeviceId = () => {
+    navigator.clipboard.writeText(deviceId);
+    setCopyDeviceLabel('Copied!');
+    setTimeout(() => setCopyDeviceLabel('Copy'), 2000);
+  };
+
+  const handleRestore = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const code = restoreCode.trim().toUpperCase();
+    if (!code) return;
+    setRestoreStatus('loading');
+    const data = await fetchAutoBackup(code);
+    if (data) {
+      importSave(data);
+    } else {
+      setRestoreStatus('fail');
+      setTimeout(() => setRestoreStatus('idle'), 3000);
+    }
   };
 
   return (
@@ -317,13 +366,60 @@ const StorageTab = () => {
           {pct.toFixed(1)}% USED · {(LS_LIMIT_BYTES / 1024 / 1024 - usedMB).toFixed(2)} MB FREE
         </div>
       </div>
+
       <div className="rail-card">
         <div className="rt"><span>EXPORT SAVE PROTOCOL</span></div>
         <textarea readOnly value={currentSave} style={{ ...inputStyle, height: 80, resize: 'none', marginBottom: 8, fontSize: 10, color: 'var(--ink-04)' }} />
-        <button className="btn btn-ghost" onClick={handleCopy} style={{ width: '100%', justifyContent: 'center' }}>{copyLabel}</button>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <button className="btn btn-ghost" onClick={handleCopy} style={{ justifyContent: 'center' }}>{copyLabel}</button>
+          <button className="btn btn-ghost" onClick={handleDownload} style={{ justifyContent: 'center' }}>Download File</button>
+        </div>
       </div>
 
       <CloudSyncManager />
+
+      {/* Auto-Backup Recovery */}
+      <div className="rail-card" style={{ borderLeft: '3px solid var(--teal)' }}>
+        <div className="rt"><span style={{ color: 'var(--teal)' }}>AUTO-BACKUP RECOVERY</span></div>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-03)', lineHeight: 1.7, marginBottom: 12 }}>
+          Прогресс автоматически сохраняется в облако каждые 5 минут. Recovery Code — это твой уникальный идентификатор устройства. Сохрани его вне браузера (заметки, email).
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, alignItems: 'center', marginBottom: 14 }}>
+          <div style={{
+            background: 'var(--bg-03)', border: '1px solid var(--teal-dim)',
+            borderRadius: 'var(--r-md)', padding: '10px 14px',
+            fontFamily: 'var(--font-mono)', fontSize: 15, fontWeight: 800,
+            letterSpacing: '0.18em', color: 'var(--teal)', userSelect: 'all'
+          }}>
+            {deviceId}
+          </div>
+          <button className="btn btn-ghost" onClick={handleCopyDeviceId} style={{ padding: '10px 14px', fontSize: 9, whiteSpace: 'nowrap' }}>
+            {copyDeviceLabel}
+          </button>
+        </div>
+        <div style={{ borderTop: '1px dashed var(--line-soft)', paddingTop: 12 }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>
+            Restore from Recovery Code
+          </div>
+          <form onSubmit={handleRestore} style={{ display: 'flex', gap: 8 }}>
+            <input
+              type="text"
+              value={restoreCode}
+              onChange={e => setRestoreCode(e.target.value.toUpperCase())}
+              placeholder="ENTER RECOVERY CODE..."
+              style={{ ...inputStyle, flex: 1, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11 }}
+            />
+            <button
+              type="submit"
+              disabled={restoreStatus === 'loading' || !restoreCode.trim()}
+              className="btn btn-ghost"
+              style={{ padding: '10px 14px', fontSize: 9, flexShrink: 0, opacity: restoreCode.trim() ? 1 : 0.3 }}
+            >
+              {restoreStatus === 'loading' ? 'Loading...' : restoreStatus === 'fail' ? 'Not found' : 'Restore'}
+            </button>
+          </form>
+        </div>
+      </div>
 
       <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)' }}>
         <div className="rt"><span style={{ color: 'var(--rust)' }}>IMPORT EXTERNAL NODE</span></div>
@@ -331,6 +427,10 @@ const StorageTab = () => {
           <div className="lbl">Warning</div>
           <div className="body">Импорт <em>полностью перезапишет</em> прогресс. Сначала сохрани экспорт!</div>
         </div>
+        <input ref={fileInputRef} type="file" accept=".txt" onChange={handleFileUpload} style={{ display: 'none' }} />
+        <button className="btn btn-ghost" onClick={() => fileInputRef.current?.click()} style={{ width: '100%', justifyContent: 'center', marginBottom: 8, borderStyle: 'dashed' }}>
+          Upload from File
+        </button>
         <textarea value={importStr} onChange={e => setImportStr(e.target.value)} placeholder="Paste Base64 save string..." style={{ ...inputStyle, height: 72, resize: 'none', marginBottom: 8, fontSize: 10 }} />
         <button className="btn btn-rust" onClick={() => importStr.trim() && setShowConfirm(true)} disabled={!importStr.trim()} style={{ width: '100%', justifyContent: 'center', opacity: importStr.trim() ? 1 : 0.4 }}>
           Import &amp; Overwrite Save

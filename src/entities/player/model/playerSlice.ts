@@ -110,6 +110,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   learningPathProgress: {},
   // Wave 60: Narrative Layer
   seenNarrativeScenes: [],
+  lastPlayedAt: 0,
   // Concept Lab
   conceptMastery: {},
   dailyConceptsStudied: 0,
@@ -139,6 +140,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         userAnswer: '',
         mentorExplanation: null,
         seenQuestionsToday: seen,
+        lastPlayedAt: Date.now(),
       };
     });
     // Onboarding: auto-advance after answering 3+ questions

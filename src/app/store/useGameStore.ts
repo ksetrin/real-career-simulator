@@ -208,6 +208,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (merged.rolledOffer === undefined) merged.rolledOffer = null;
         if (!Array.isArray(merged.unlockedSkills)) merged.unlockedSkills = [];
         if (!Array.isArray(merged.seenNarrativeScenes)) merged.seenNarrativeScenes = [];
+        if (typeof merged.lastPlayedAt !== 'number' || isNaN(merged.lastPlayedAt)) merged.lastPlayedAt = 0;
 
         // Backward compat: existing players who already chose a faction graduate onboarding
         if (merged.faction && !merged.onboardingStep) {

@@ -20,6 +20,7 @@ interface GameSaveState {
     level?: number;
     exp?: number;
     gold?: number;
+    lastPlayedAt?: number;
   };
 }
 
@@ -77,12 +78,27 @@ export const useCloudSync = () => {
     const cloudLevel = cloudState.state.level ?? 1;
     const cloudExp = cloudState.state.exp ?? 0;
     const cloudGold = cloudState.state.gold ?? 0;
+    const cloudPlayedAt = cloudState.state.lastPlayedAt ?? 0;
 
     const localLevel = localState.state.level ?? 1;
     const localExp = localState.state.exp ?? 0;
     const localGold = localState.state.gold ?? 0;
+    const localPlayedAt = localState.state.lastPlayedAt ?? 0;
 
-    // Strict validation rules
+    // If timestamps differ by more than 60s, the more recent session wins unconditionally
+    const timeDiff = Math.abs(cloudPlayedAt - localPlayedAt);
+    if (timeDiff > 60_000) {
+      if (cloudPlayedAt > localPlayedAt) {
+        console.log(`[CloudSync] Cloud session is more recent (${new Date(cloudPlayedAt).toISOString()}). Importing.`);
+        importSave(cloudData);
+      } else {
+        console.log(`[CloudSync] Local session is more recent (${new Date(localPlayedAt).toISOString()}). Pushing.`);
+        if (document.hasFocus()) pushState(code);
+      }
+      return;
+    }
+
+    // Timestamps are close — fall back to level/exp/gold comparison
     const isCloudAhead =
       cloudLevel > localLevel ||
       (cloudLevel === localLevel && cloudExp > localExp) ||

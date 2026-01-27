@@ -22,13 +22,13 @@ export const initializeFirebase = (): Firestore => {
 };
 
 /**
- * Pushes the current local Base64 state to backups/{deviceId} for auto-backup recovery.
+ * Pushes the current local Base64 state to saves/BACKUP_{deviceId} for auto-backup recovery.
  */
 export const pushAutoBackup = async (deviceId: string): Promise<void> => {
   try {
     const firestoreDb = initializeFirebase();
     const data = exportSave();
-    await setDoc(doc(firestoreDb, 'backups', deviceId), {
+    await setDoc(doc(firestoreDb, 'saves', `BACKUP_${deviceId}`), {
       data,
       updatedAt: serverTimestamp(),
     }, { merge: true });
@@ -38,12 +38,12 @@ export const pushAutoBackup = async (deviceId: string): Promise<void> => {
 };
 
 /**
- * Fetches a backup from backups/{deviceId}. Returns the Base64 save string or null.
+ * Fetches a backup from saves/BACKUP_{deviceId}. Returns the Base64 save string or null.
  */
 export const fetchAutoBackup = async (deviceId: string): Promise<string | null> => {
   try {
     const firestoreDb = initializeFirebase();
-    const snapshot = await getDoc(doc(firestoreDb, 'backups', deviceId));
+    const snapshot = await getDoc(doc(firestoreDb, 'saves', `BACKUP_${deviceId}`));
     if (!snapshot.exists()) return null;
     const data = (snapshot.data() as Record<string, unknown>).data;
     return typeof data === 'string' ? data : null;
@@ -54,14 +54,14 @@ export const fetchAutoBackup = async (deviceId: string): Promise<string | null> 
 };
 
 /**
- * Pushes the current state to snapshots/{deviceId}. Only called when the existing
+ * Pushes the current state to saves/SNAPSHOT_{deviceId}. Only called when the existing
  * snapshot is older than 48h — so this collection holds a stable "two-day-old" save.
  */
 export const pushDailySnapshot = async (deviceId: string): Promise<void> => {
   try {
     const firestoreDb = initializeFirebase();
     const data = exportSave();
-    await setDoc(doc(firestoreDb, 'snapshots', deviceId), {
+    await setDoc(doc(firestoreDb, 'saves', `SNAPSHOT_${deviceId}`), {
       data,
       updatedAt: serverTimestamp(),
     }, { merge: true });
@@ -71,12 +71,12 @@ export const pushDailySnapshot = async (deviceId: string): Promise<void> => {
 };
 
 /**
- * Fetches a rolling snapshot from snapshots/{deviceId}. Returns the Base64 save string or null.
+ * Fetches a rolling snapshot from saves/SNAPSHOT_{deviceId}. Returns the Base64 save string or null.
  */
 export const fetchDailySnapshot = async (deviceId: string): Promise<string | null> => {
   try {
     const firestoreDb = initializeFirebase();
-    const snapshot = await getDoc(doc(firestoreDb, 'snapshots', deviceId));
+    const snapshot = await getDoc(doc(firestoreDb, 'saves', `SNAPSHOT_${deviceId}`));
     if (!snapshot.exists()) return null;
     const data = (snapshot.data() as Record<string, unknown>).data;
     return typeof data === 'string' ? data : null;

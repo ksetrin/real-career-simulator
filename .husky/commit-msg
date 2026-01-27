@@ -1,0 +1,6 @@
+if grep -qi "co-authored-by" "$1"; then
+  echo ""
+  echo "ERROR: Co-Authored-By запрещён в этом репозитории (см. docs/GIT.md)"
+  echo ""
+  exit 1
+fi

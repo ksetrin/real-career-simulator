@@ -24,13 +24,18 @@ interface TitleBarProps {
 }
 
 export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
-  const level          = useGameStore(s => s.level);
-  const exp            = useGameStore(s => s.exp);
-  const gold           = useGameStore(s => s.gold);
-  const crypto         = useGameStore(s => s.crypto);
-  const currentFocus   = useGameStore(selectCurrentFocus);
-  const techDebt       = useGameStore(selectTechDebt);
-  const setCurrentView = useGameStore(s => s.actions.setCurrentView);
+  const level           = useGameStore(s => s.level);
+  const exp             = useGameStore(s => s.exp);
+  const gold            = useGameStore(s => s.gold);
+  const crypto          = useGameStore(s => s.crypto);
+  const currentFocus    = useGameStore(selectCurrentFocus);
+  const techDebt        = useGameStore(selectTechDebt);
+  const setCurrentView  = useGameStore(s => s.actions.setCurrentView);
+  const providers       = useGameStore(s => s.providers);
+  const activeProviders = useGameStore(s => s.activeProviders);
+
+  const primaryProvider = providers.find(p => p.id === activeProviders[0]);
+  const providerName    = primaryProvider ? primaryProvider.name : 'Oracle';
 
   const debtCritical = techDebt >= TECH_DEBT_THRESHOLD * 0.8;
   const initial      = String(level).slice(-1);
@@ -86,7 +91,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
       <div className="tb-right">
         <div className="linkstate">
           <span className="live" />
-          Oracle · Groq
+          Oracle · {providerName}
         </div>
         
         <button

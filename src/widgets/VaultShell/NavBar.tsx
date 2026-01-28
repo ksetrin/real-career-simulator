@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { useGameStore } from '../../shared/store/useGameStore';
 import { isFeatureUnlocked } from '../../entities/player/lib/onboarding';
 import type { ViewType, ArchiveEntry } from '../../shared/types';
@@ -48,6 +49,26 @@ export const NavBar = () => {
     s.archiveLogs.filter((e: ArchiveEntry) => !!e.nextReviewDate && new Date(e.nextReviewDate) <= now).length,
   );
 
+  const [oracleState, setOracleState] = useState<{
+    status: 'idle' | 'loading' | 'fallback';
+    provider?: string;
+    nextProvider?: string;
+  }>({ status: 'idle' });
+
+  useEffect(() => {
+    const handleStatus = (e: Event) => {
+      const customEvent = e as CustomEvent<{
+        status: 'idle' | 'loading' | 'fallback';
+        provider?: string;
+        nextProvider?: string;
+      }>;
+      setOracleState(customEvent.detail);
+    };
+
+    window.addEventListener('oracle-status', handleStatus);
+    return () => window.removeEventListener('oracle-status', handleStatus);
+  }, []);
+
   const activeNav = VIEW_TO_NAV[currentView] ?? currentView;
 
   return (
@@ -72,10 +93,26 @@ export const NavBar = () => {
         );
       })}
 
-      <div className="nav-meta">
-        <span className="blink-amber">●</span>
-        <span className="blink-amber" style={{ marginLeft: -8 }}>REC</span>
-        <span className="dot-sep">·</span>
+      <div className="nav-meta" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        {oracleState.status === 'idle' && (
+          <>
+            <span className="dot teal live" style={{ width: 6, height: 6 }} />
+            <span style={{ color: 'var(--ink-04)', letterSpacing: '0.12em' }}>ORACLE · IDLE</span>
+          </>
+        )}
+        {oracleState.status === 'loading' && (
+          <>
+            <span className="dot amber live" style={{ width: 6, height: 6 }} />
+            <span className="blink-amber" style={{ color: 'var(--amber)', letterSpacing: '0.12em' }}>EVAL · {oracleState.provider?.toUpperCase()}</span>
+          </>
+        )}
+        {oracleState.status === 'fallback' && (
+          <>
+            <span className="dot rust live" style={{ width: 6, height: 6 }} />
+            <span className="blink-rust" style={{ color: 'var(--rust)', letterSpacing: '0.12em', animation: 'blink 1.4s steps(2) infinite' }}>FALLBACK · {oracleState.nextProvider?.toUpperCase()}</span>
+          </>
+        )}
+        <span className="dot-sep" style={{ margin: '0 4px' }}>·</span>
         <span>VAULT · OS</span>
       </div>
     </nav>

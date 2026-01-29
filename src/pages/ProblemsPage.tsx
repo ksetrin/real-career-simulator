@@ -11,6 +11,7 @@ export const ProblemsPage = () => {
     problem, userCode, setUserCode,
     isAnalyzing, evaluation, error,
     currentFocus, handleEvaluate, handleClaim, nextProblem, totalProblems,
+    selectedTier, changeTier,
   } = useSolveProblem();
 
   return (
@@ -20,6 +21,29 @@ export const ProblemsPage = () => {
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 10 }}>
           <span className="pill-tag teal">{problem.category}</span>
           <span className="pill-tag">Tier {problem.minLevel}</span>
+
+          {/* Difficulty selector tabs */}
+          <div style={{ display: 'flex', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: 2, gap: 2, marginLeft: 4 }}>
+            {(['all', 2, 3, 4] as const).map(tier => (
+              <button
+                key={tier}
+                onClick={() => changeTier(tier)}
+                disabled={isAnalyzing}
+                style={{
+                  appearance: 'none', border: 'none', cursor: isAnalyzing ? 'not-allowed' : 'pointer',
+                  padding: '2px 8px', borderRadius: 3,
+                  fontFamily: 'var(--font-mono)', fontSize: 10,
+                  background: selectedTier === tier ? 'var(--teal-bed)' : 'transparent',
+                  color: selectedTier === tier ? 'var(--teal)' : 'var(--ink-04)',
+                  fontWeight: selectedTier === tier ? 'bold' : 'normal',
+                  transition: '100ms ease',
+                }}
+              >
+                {tier === 'all' ? 'ALL' : `T${tier}`}
+              </button>
+            ))}
+          </div>
+
           <span style={{ flex: 1 }} />
           <span className="pill-tag">{totalProblems} problems</span>
           <span className={`pill-tag${currentFocus < 5 ? ' rust' : ' amber'}`}>{currentFocus}/{MAX_FOCUS_CAPACITY} ep</span>

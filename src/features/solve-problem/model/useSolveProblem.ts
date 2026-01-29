@@ -11,13 +11,23 @@ const PROBLEMS = problemsData as Question[];
 const REWARD_PERFECT = 15;
 const REWARD_PASS = 5;
 
-const pickRandom = (exclude?: string): Question => {
-  const pool = exclude ? PROBLEMS.filter(p => p.id !== exclude) : PROBLEMS;
+const pickRandom = (tier: 'all' | 2 | 3 | 4, exclude?: string): Question => {
+  let pool = PROBLEMS;
+  if (tier !== 'all') {
+    pool = PROBLEMS.filter(p => p.minLevel === tier);
+  }
+  if (exclude) {
+    const temp = pool.filter(p => String(p.id) !== exclude);
+    if (temp.length > 0) {
+      pool = temp;
+    }
+  }
   return pool[Math.floor(Math.random() * pool.length)] ?? PROBLEMS[0];
 };
 
 export const useSolveProblem = () => {
-  const [problem, setProblem] = useState<Question>(() => pickRandom());
+  const [selectedTier, setSelectedTier] = useState<'all' | 2 | 3 | 4>('all');
+  const [problem, setProblem] = useState<Question>(() => pickRandom('all'));
   const [userCode, setUserCode] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
@@ -33,12 +43,20 @@ export const useSolveProblem = () => {
   const addGold = useGameStore(s => s.actions.addGold);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
-  const nextProblem = useCallback(() => {
-    setProblem(prev => pickRandom(String(prev.id)));
+  const changeTier = useCallback((tier: 'all' | 2 | 3 | 4) => {
+    setSelectedTier(tier);
+    setProblem(pickRandom(tier));
     setUserCode('');
     setEvaluation(null);
     setError(null);
   }, []);
+
+  const nextProblem = useCallback(() => {
+    setProblem(prev => pickRandom(selectedTier, String(prev.id)));
+    setUserCode('');
+    setEvaluation(null);
+    setError(null);
+  }, [selectedTier]);
 
   const handleEvaluate = async () => {
     if (!userCode.trim() || currentFocus === 0) return;
@@ -84,6 +102,8 @@ export const useSolveProblem = () => {
     handleEvaluate,
     handleClaim,
     nextProblem,
-    totalProblems: PROBLEMS.length,
+    selectedTier,
+    changeTier,
+    totalProblems: PROBLEMS.filter(p => selectedTier === 'all' || p.minLevel === selectedTier).length,
   };
 };

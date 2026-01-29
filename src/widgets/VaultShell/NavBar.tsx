@@ -27,7 +27,7 @@ const VIEW_TO_NAV: Partial<Record<ViewType, ViewType>> = {
   talents:              'matrix',
   training:             'arena',
   'daily-challenge':    'arena',
-  problems:             'arena',
+  problems:             'studio',
   lab:                  'studio',
   'mock-interview':     'studio',
   'system-design':      'studio',
@@ -113,7 +113,7 @@ export const NavBar = () => {
           </>
         )}
         <span className="dot-sep" style={{ margin: '0 4px' }}>·</span>
-        <span>VAULT · OS</span>
+        <span>IID · OS</span>
       </div>
     </nav>
   );

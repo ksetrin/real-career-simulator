@@ -47,6 +47,7 @@ export const XP_UNLOCKS: Partial<Record<ViewType, number>> = {
   training: 60,
   studio: 0,
   lab: 0,
+  problems: 120,
   mentor: 50,
   matrix: 100,
   factions: 150,

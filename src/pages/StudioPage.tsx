@@ -60,6 +60,11 @@ const StudioIcons = {
       <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/>
     </svg>
   ),
+  Code: () => (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={s}>
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </svg>
+  ),
 };
 
 interface Track {
@@ -103,6 +108,23 @@ const PreviewLab = () => (
         {i < 4 && <span style={{ color: 'var(--ink-05)', fontSize: 8 }}>→</span>}
       </div>
     ))}
+  </div>
+);
+
+const PreviewProblems = () => (
+  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 14px', gap: 6, overflow: 'hidden' }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9 }}>
+      <span style={{ color: 'var(--teal)' }}>✓ test_sum_positive</span>
+      <span style={{ color: 'var(--ink-04)' }}>0.1ms</span>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9 }}>
+      <span style={{ color: 'var(--teal)' }}>✓ test_sum_negative</span>
+      <span style={{ color: 'var(--ink-04)' }}>0.2ms</span>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9 }}>
+      <span style={{ color: 'var(--teal)' }}>✓ test_large_integers</span>
+      <span style={{ color: 'var(--ink-04)' }}>0.3ms</span>
+    </div>
   </div>
 );
 
@@ -153,6 +175,18 @@ const TRACKS: Track[] = [
     accent: 'var(--teal-bed)',
     cost:   <>2 <Icons.Energy /></>,
     cta:    'Review ›',
+    requiredXp: 120,
+  },
+  {
+    view:   'problems',
+    label:  'Live Code',
+    sub:    'coding sandbox · real tests',
+    desc:   'Решай практические задачи на JS/TS. Напиши чистый код и отправь ИИ-Оракулу на детальный статический анализ и проверку.',
+    icon:   <StudioIcons.Code />,
+    color:  'var(--teal)',
+    accent: 'var(--teal-bed)',
+    cost:   <>2 <Icons.Energy /></>,
+    cta:    'Solve code ›',
     requiredXp: 120,
   },
   {
@@ -288,6 +322,8 @@ const StudioLeft = () => {
   const raidState      = useGameStore(s => s.raidState);
   const raidCurrentIdx = useGameStore(s => s.raidCurrentIdx);
   const raidQuestions  = useGameStore(s => s.raidQuestions);
+  const level          = useGameStore(s => s.level);
+  const exp            = useGameStore(s => s.exp);
 
   const mockRuns   = archiveLogs.filter(l => l.type === 'raid');
   const mockScores = mockRuns.map(l => l.score);
@@ -297,6 +333,10 @@ const StudioLeft = () => {
   const last7Days = archiveLogs.filter(
     l => Date.now() - new Date(l.date).getTime() < 7 * 86400000
   );
+
+  const totalExp      = (level - 1) * 100 + exp;
+  const unlockedCount = TRACKS.filter(t => totalExp >= t.requiredXp).length;
+  const totalCount    = TRACKS.length;
 
   return (
     <div className="scroll">
@@ -366,12 +406,18 @@ const StudioLeft = () => {
           <span>UNLOCK · PROGRESS</span>
           <span className="grow" />
         </div>
-        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>▣ All 5 tracks active</div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
+          {unlockedCount === totalCount ? '▣ All tracks active' : `▣ ${unlockedCount} / ${totalCount} tracks active`}
+        </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-04)', marginBottom: 8, textTransform: 'uppercase' }}>
           More tracks coming in future updates
         </div>
-        <div className="track orchid"><div className="fill" style={{ width: '100%' }} /></div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4 }}>5 / 5 tracks</div>
+        <div className="track orchid">
+          <div className="fill" style={{ width: `${(unlockedCount / totalCount) * 100}%` }} />
+        </div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4 }}>
+          {unlockedCount} / {totalCount} tracks
+        </div>
       </div>
     </div>
   );
@@ -526,6 +572,7 @@ export const StudioPage = () => {
                   {track.view === 'lab'               && <PreviewLab />}
                   {track.view === 'mock-interview'    && <PreviewMockInterview hasRuns={mockRuns.length > 0} />}
                   {track.view === 'code-review'       && <PreviewCodeReview />}
+                  {track.view === 'problems'          && <PreviewProblems />}
                   {track.view === 'system-design'     && <PreviewSystemDesign />}
                   {track.view === 'behavioral'        && <PreviewBehavioral />}
                   {track.view === 'salary-negotiation' && <PreviewSalary />}

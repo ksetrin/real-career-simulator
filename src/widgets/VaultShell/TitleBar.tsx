@@ -49,7 +49,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
           <span className="glyph">⌬</span>
         </div>
         <div className="wordmark">
-          <div className="wordmark-top">VAULT · OS</div>
+          <div className="wordmark-top">IID · OS</div>
           <div className="wordmark-sub">interview defense terminal</div>
         </div>
       </div>

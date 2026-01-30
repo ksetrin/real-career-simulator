@@ -12,6 +12,7 @@ export const ProblemsPage = () => {
     isAnalyzing, evaluation, error,
     currentFocus, handleEvaluate, handleClaim, nextProblem, totalProblems,
     selectedTier, changeTier,
+    consoleOutput, setConsoleOutput, handleRunCode,
   } = useSolveProblem();
 
   return (
@@ -80,7 +81,7 @@ export const ProblemsPage = () => {
                 <textarea
                   value={userCode}
                   onChange={e => setUserCode(e.target.value)}
-                  placeholder="// Write your solution here..."
+                  placeholder="// Write your solution here...&#10;// Add your test calls at the bottom, e.g. console.log(yourFunction()) and click 'Run Code' to execute!"
                   disabled={isAnalyzing}
                   style={{
                     minHeight: 200,
@@ -88,11 +89,52 @@ export const ProblemsPage = () => {
                     borderRadius: 'var(--r-sm)', padding: '14px',
                     fontFamily: 'var(--font-mono)', fontSize: 12.5, color: 'var(--teal)', lineHeight: 1.6,
                     resize: 'vertical', outline: 'none', tabSize: 2,
+                    marginBottom: 10,
                   }}
                   onFocus={e => { e.target.style.borderColor = 'var(--teal-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--teal-bed)'; }}
                   onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'none'; }}
                 />
                 {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
+
+                {/* Console Output Terminal */}
+                {consoleOutput && (
+                  <div style={{
+                    background: 'var(--bg-00)',
+                    border: '1px solid var(--line)',
+                    borderRadius: 'var(--r-sm)',
+                    padding: '12px 14px',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 11,
+                    color: 'var(--ink-03)',
+                    maxHeight: 180,
+                    overflowY: 'auto',
+                    marginBottom: 12,
+                    boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.5)',
+                  }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, borderBottom: '1px solid var(--line)', paddingBottom: 4 }}>
+                      <span style={{ color: 'var(--ink-05)', fontSize: 9, fontWeight: 700, letterSpacing: '0.08em' }}>CONSOLE OUTPUT</span>
+                      <button
+                        onClick={() => setConsoleOutput(null)}
+                        style={{ appearance: 'none', background: 'transparent', border: 'none', color: 'var(--ink-04)', cursor: 'pointer', fontSize: 9 }}
+                      >
+                        Clear
+                      </button>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, whiteSpace: 'pre-wrap' }}>
+                      {consoleOutput.map((line, i) => {
+                        let color = 'var(--teal)';
+                        if (line.startsWith('❌')) color = 'var(--rust)';
+                        else if (line.startsWith('⚠️')) color = 'var(--amber)';
+                        return (
+                          <div key={i} style={{ color, lineHeight: 1.4 }}>
+                            {line}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button
                     className="cta-jumbo"
@@ -101,6 +143,41 @@ export const ProblemsPage = () => {
                     style={{ opacity: (isAnalyzing || !userCode.trim()) ? 0.4 : 1 }}
                   >
                     {isAnalyzing ? 'Analyzing...' : 'Submit to Oracle'} <span className="arrow">›</span>
+                  </button>
+                  <button
+                    onClick={handleRunCode}
+                    disabled={!userCode.trim() || isAnalyzing}
+                    style={{
+                      appearance: 'none',
+                      background: 'var(--bg-01)',
+                      border: '1px solid var(--line)',
+                      borderRadius: 'var(--r-sm)',
+                      padding: '0 18px',
+                      color: 'var(--ink-02)',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 12,
+                      fontWeight: 600,
+                      cursor: (!userCode.trim() || isAnalyzing) ? 'not-allowed' : 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      height: 48,
+                      boxShadow: '0 2px 4px rgba(0,0,0,0.25)',
+                      transition: '120ms ease',
+                      opacity: (!userCode.trim() || isAnalyzing) ? 0.4 : 1,
+                    }}
+                    onMouseEnter={e => {
+                      if (userCode.trim() && !isAnalyzing) {
+                        e.currentTarget.style.borderColor = 'var(--teal)';
+                        e.currentTarget.style.background = 'var(--bg-00)';
+                      }
+                    }}
+                    onMouseLeave={e => {
+                      e.currentTarget.style.borderColor = 'var(--line)';
+                      e.currentTarget.style.background = 'var(--bg-01)';
+                    }}
+                  >
+                    ▶ Run Code
                   </button>
                   <button className="btn btn-ghost" onClick={nextProblem}>Skip</button>
                 </div>

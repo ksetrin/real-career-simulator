@@ -43,12 +43,15 @@ export const useSolveProblem = () => {
   const addGold = useGameStore(s => s.actions.addGold);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
+  const [consoleOutput, setConsoleOutput] = useState<string[] | null>(null);
+
   const changeTier = useCallback((tier: 'all' | 1 | 2 | 3 | 4) => {
     setSelectedTier(tier);
     setProblem(pickRandom(tier));
     setUserCode('');
     setEvaluation(null);
     setError(null);
+    setConsoleOutput(null);
   }, []);
 
   const nextProblem = useCallback(() => {
@@ -56,6 +59,7 @@ export const useSolveProblem = () => {
     setUserCode('');
     setEvaluation(null);
     setError(null);
+    setConsoleOutput(null);
   }, [selectedTier]);
 
   const handleEvaluate = async () => {
@@ -63,6 +67,7 @@ export const useSolveProblem = () => {
     consumeFocus();
     setIsAnalyzing(true);
     setError(null);
+    setConsoleOutput(null);
     try {
       const result = await evaluateWithOracle(
         problem.question,
@@ -81,6 +86,51 @@ export const useSolveProblem = () => {
       setIsAnalyzing(false);
     }
   };
+
+  const handleRunCode = useCallback(() => {
+    const logs: string[] = [];
+    const customConsole = {
+      log: (...args: unknown[]) => {
+        logs.push(args.map(arg => {
+          if (arg === null) return 'null';
+          if (arg === undefined) return 'undefined';
+          if (typeof arg === 'object') {
+            try {
+              return JSON.stringify(arg, null, 2);
+            } catch {
+              return '[Circular Object]';
+            }
+          }
+          return String(arg);
+        }).join(' '));
+      },
+      error: (...args: unknown[]) => {
+        logs.push('❌ ' + args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : String(arg)).join(' '));
+      },
+      warn: (...args: unknown[]) => {
+        logs.push('⚠️ ' + args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : String(arg)).join(' '));
+      }
+    };
+
+    try {
+      const runner = new Function('console', `
+        try {
+          ${userCode}
+        } catch (e) {
+          console.error(e.message);
+        }
+      `);
+      runner(customConsole);
+    } catch (e: unknown) {
+      const err = e as Error;
+      logs.push('❌ Syntax Error: ' + err.message);
+    }
+
+    if (logs.length === 0) {
+      logs.push('Execution completed with no logs. Use console.log() to print outputs.');
+    }
+    setConsoleOutput(logs);
+  }, [userCode]);
 
   const handleClaim = useCallback(() => {
     if (!evaluation) return;
@@ -105,5 +155,8 @@ export const useSolveProblem = () => {
     selectedTier,
     changeTier,
     totalProblems: PROBLEMS.filter(p => selectedTier === 'all' || p.minLevel === selectedTier).length,
+    consoleOutput,
+    setConsoleOutput,
+    handleRunCode,
   };
 };

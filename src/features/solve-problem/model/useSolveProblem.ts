@@ -11,7 +11,7 @@ const PROBLEMS = problemsData as Question[];
 const REWARD_PERFECT = 15;
 const REWARD_PASS = 5;
 
-const pickRandom = (tier: 'all' | 2 | 3 | 4, exclude?: string): Question => {
+const pickRandom = (tier: 'all' | 1 | 2 | 3 | 4, exclude?: string): Question => {
   let pool = PROBLEMS;
   if (tier !== 'all') {
     pool = PROBLEMS.filter(p => p.minLevel === tier);
@@ -26,7 +26,7 @@ const pickRandom = (tier: 'all' | 2 | 3 | 4, exclude?: string): Question => {
 };
 
 export const useSolveProblem = () => {
-  const [selectedTier, setSelectedTier] = useState<'all' | 2 | 3 | 4>('all');
+  const [selectedTier, setSelectedTier] = useState<'all' | 1 | 2 | 3 | 4>('all');
   const [problem, setProblem] = useState<Question>(() => pickRandom('all'));
   const [userCode, setUserCode] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -43,7 +43,7 @@ export const useSolveProblem = () => {
   const addGold = useGameStore(s => s.actions.addGold);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
-  const changeTier = useCallback((tier: 'all' | 2 | 3 | 4) => {
+  const changeTier = useCallback((tier: 'all' | 1 | 2 | 3 | 4) => {
     setSelectedTier(tier);
     setProblem(pickRandom(tier));
     setUserCode('');

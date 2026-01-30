@@ -24,7 +24,7 @@ export const ProblemsPage = () => {
 
           {/* Difficulty selector tabs */}
           <div style={{ display: 'flex', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: 2, gap: 2, marginLeft: 4 }}>
-            {(['all', 2, 3, 4] as const).map(tier => (
+            {(['all', 1, 2, 3, 4] as const).map(tier => (
               <button
                 key={tier}
                 onClick={() => changeTier(tier)}

@@ -112,6 +112,11 @@ export interface PlayerSlice {
   dailyConceptsDate: string;
   incrementDailyConcepts: () => void;
   addExp: (amount: number) => void;
+  // Sim Lab persistent problems
+  problemCodes: Record<string, string>;
+  problemEvaluations: Record<string, Evaluation | null>;
+  setProblemCode: (problemId: string, code: string) => void;
+  setProblemEvaluation: (problemId: string, evalResult: Evaluation | null) => void;
 }
 
 export interface EconomySlice {
@@ -246,6 +251,8 @@ export interface GameStoreActions {
   setCurrentQuestionId: PlayerSlice['setCurrentQuestionId'];
   incrementDailyConcepts: PlayerSlice['incrementDailyConcepts'];
   addExp: PlayerSlice['addExp'];
+  setProblemCode: PlayerSlice['setProblemCode'];
+  setProblemEvaluation: PlayerSlice['setProblemEvaluation'];
   // economy
   setGold: EconomySlice['setGold'];
   setCrypto: EconomySlice['setCrypto'];

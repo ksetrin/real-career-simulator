@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
 import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
@@ -33,6 +33,12 @@ export const useSolveProblem = () => {
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // Persistent problem storage in Zustand playerSlice
+  const problemCodes = useGameStore(s => s.problemCodes);
+  const problemEvaluations = useGameStore(s => s.problemEvaluations);
+  const setProblemCode = useGameStore(s => s.actions.setProblemCode);
+  const setProblemEvaluation = useGameStore(s => s.actions.setProblemEvaluation);
+
   const currentFocus = useGameStore(selectCurrentFocus);
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
@@ -45,22 +51,36 @@ export const useSolveProblem = () => {
 
   const [consoleOutput, setConsoleOutput] = useState<string[] | null>(null);
 
-  const changeTier = useCallback((tier: 'all' | 1 | 2 | 3 | 4) => {
-    setSelectedTier(tier);
-    setProblem(pickRandom(tier));
-    setUserCode('');
-    setEvaluation(null);
+  // Synchronize state with store when problem changes
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setUserCode(problemCodes[problem.id] ?? '');
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEvaluation(problemEvaluations[problem.id] ?? null);
     setError(null);
     setConsoleOutput(null);
+  }, [problem.id, problemCodes, problemEvaluations]);
+
+  const handleUserCodeChange = useCallback((code: string) => {
+    setUserCode(code);
+    setProblemCode(String(problem.id), code);
+  }, [problem.id, setProblemCode]);
+
+  const availableProblems = PROBLEMS.filter(p => selectedTier === 'all' || p.minLevel === selectedTier);
+
+  const changeTier = useCallback((tier: 'all' | 1 | 2 | 3 | 4) => {
+    setSelectedTier(tier);
+    const available = PROBLEMS.filter(p => tier === 'all' || p.minLevel === tier);
+    setProblem(available[0] ?? PROBLEMS[0]);
   }, []);
 
   const nextProblem = useCallback(() => {
-    setProblem(prev => pickRandom(selectedTier, String(prev.id)));
-    setUserCode('');
-    setEvaluation(null);
-    setError(null);
-    setConsoleOutput(null);
-  }, [selectedTier]);
+    const available = PROBLEMS.filter(p => selectedTier === 'all' || p.minLevel === selectedTier);
+    if (available.length === 0) return;
+    const curIdx = available.findIndex(p => String(p.id) === String(problem.id));
+    const nextIdx = (curIdx + 1) % available.length;
+    setProblem(available[nextIdx] ?? available[0] ?? PROBLEMS[0]);
+  }, [selectedTier, problem.id]);
 
   const handleEvaluate = async () => {
     if (!userCode.trim() || currentFocus === 0) return;
@@ -79,6 +99,7 @@ export const useSolveProblem = () => {
         unlockedSkills,
       );
       setEvaluation(result);
+      setProblemEvaluation(String(problem.id), result);
       recordTelemetry(result.providerId, result.tokens, result.score);
     } catch {
       setError('All Oracle connections failed. Configure a provider in Settings.');
@@ -143,8 +164,10 @@ export const useSolveProblem = () => {
 
   return {
     problem,
+    setProblem,
+    availableProblems,
     userCode,
-    setUserCode,
+    setUserCode: handleUserCodeChange,
     isAnalyzing,
     evaluation,
     error,
@@ -154,9 +177,10 @@ export const useSolveProblem = () => {
     nextProblem,
     selectedTier,
     changeTier,
-    totalProblems: PROBLEMS.filter(p => selectedTier === 'all' || p.minLevel === selectedTier).length,
+    totalProblems: availableProblems.length,
     consoleOutput,
     setConsoleOutput,
     handleRunCode,
   };
 };
+

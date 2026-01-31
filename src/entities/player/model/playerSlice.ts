@@ -115,6 +115,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   conceptMastery: {},
   dailyConceptsStudied: 0,
   dailyConceptsDate: '',
+  problemCodes: {},
+  problemEvaluations: {},
 
   setInventory: (val) =>
     set((state: BaseGameState) => ({
@@ -394,6 +396,22 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       }
       return { exp, level, showLevelUp };
     }),
+
+  setProblemCode: (problemId, code) =>
+    set((state: BaseGameState) => ({
+      problemCodes: {
+        ...state.problemCodes,
+        [problemId]: code,
+      },
+    })),
+
+  setProblemEvaluation: (problemId, evalResult) =>
+    set((state: BaseGameState) => ({
+      problemEvaluations: {
+        ...state.problemEvaluations,
+        [problemId]: evalResult,
+      },
+    })),
 });
 
 export { selectTechDebt };

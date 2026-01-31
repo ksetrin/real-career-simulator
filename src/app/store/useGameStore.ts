@@ -138,6 +138,8 @@ export const useGameStoreImpl = create<GameState>()(
           setCurrentQuestionId: player.setCurrentQuestionId,
           incrementDailyConcepts: player.incrementDailyConcepts,
           addExp: player.addExp,
+          setProblemCode: player.setProblemCode,
+          setProblemEvaluation: player.setProblemEvaluation,
         },
       } as GameState;
     },
@@ -209,6 +211,8 @@ export const useGameStoreImpl = create<GameState>()(
         if (!Array.isArray(merged.unlockedSkills)) merged.unlockedSkills = [];
         if (!Array.isArray(merged.seenNarrativeScenes)) merged.seenNarrativeScenes = [];
         if (typeof merged.lastPlayedAt !== 'number' || isNaN(merged.lastPlayedAt)) merged.lastPlayedAt = 0;
+        if (!merged.problemCodes) merged.problemCodes = {};
+        if (!merged.problemEvaluations) merged.problemEvaluations = {};
 
         // Backward compat: existing players who already chose a faction graduate onboarding
         if (merged.faction && !merged.onboardingStep) {

@@ -25,6 +25,100 @@ const pickRandom = (tier: 'all' | 1 | 2 | 3 | 4, exclude?: string): Question => 
   return pool[Math.floor(Math.random() * pool.length)] ?? PROBLEMS[0];
 };
 
+interface TestResult {
+  description: string;
+  expression: string;
+  got: unknown;
+  expected: unknown;
+  passed: boolean;
+  error: boolean;
+}
+
+interface TestCase {
+  expression: string;
+  expected: unknown;
+  description: string;
+}
+
+const TEST_CASES: Record<string, TestCase[]> = {
+  algo_064: [
+    { expression: "fizzBuzz(3)", expected: ["1", "2", "Fizz"], description: "n = 3 (Fizz check)" },
+    { expression: "fizzBuzz(5)", expected: ["1", "2", "Fizz", "4", "Buzz"], description: "n = 5 (Buzz check)" },
+    { expression: "fizzBuzz(15)[14]", expected: "FizzBuzz", description: "n = 15 (FizzBuzz check)" }
+  ],
+  algo_065: [
+    { expression: "isPalindrome('abba')", expected: true, description: "'abba' -> true" },
+    { expression: "isPalindrome('hello')", expected: false, description: "'hello' -> false" },
+    { expression: "isPalindrome('А роза упала на лапу Азора')", expected: true, description: "Cyrillic & Spaces -> true" }
+  ],
+  algo_066: [
+    { expression: "fibonacci(0)", expected: 0, description: "0th Fib" },
+    { expression: "fibonacci(1)", expected: 1, description: "1st Fib" },
+    { expression: "fibonacci(6)", expected: 8, description: "6th Fib" }
+  ],
+  algo_067: [
+    { expression: "unique([1, 2, 2, 3, 1])", expected: [1, 2, 3], description: "Numeric array with duplicates" },
+    { expression: "unique(['a', 'b', 'a'])", expected: ["a", "b"], description: "String array with duplicates" }
+  ],
+  js_056: [
+    { expression: "countShips([[1,0,1],[1,0,1],[0,0,1]])", expected: 3, description: "Standard grid (3 ships)" },
+    { expression: "countShips([[0,0],[0,0]])", expected: 0, description: "Empty grid" }
+  ],
+  js_057: [
+    {
+      expression: `(() => {
+        const cache = new LRUCache(2);
+        cache.put(1, 1);
+        cache.put(2, 2);
+        const r1 = cache.get(1);
+        cache.put(3, 3);
+        const r2 = cache.get(2);
+        return r1 === 1 && r2 === -1;
+      })()`,
+      expected: true,
+      description: "LRU Eviction correctness"
+    }
+  ],
+  js_058: [
+    {
+      expression: `(async () => {
+        let calls = 0;
+        const fn = async () => { calls++; if (calls < 2) throw new Error('fail'); return 'ok'; };
+        const res = await retry(fn, 2, 1);
+        return res === 'ok' && calls === 2;
+      })()`,
+      expected: true,
+      description: "Exponential Backoff retry"
+    }
+  ],
+  js_059: [
+    {
+      expression: `(async () => {
+        const timeout = (i: number) => new Promise(resolve => setTimeout(() => resolve(i * 2), 1));
+        const res = await asyncPool(2, [1, 2, 3], timeout);
+        return JSON.stringify(res) === '[2,4,6]';
+      })()`,
+      expected: true,
+      description: "Async limit execution"
+    }
+  ],
+  js_060: [
+    { expression: "toRanges([1,4,5,2,3,9,8,11,0])", expected: "0-5,8-9,11", description: "VK complex list" },
+    { expression: "toRanges([1,3,5])", expected: "1,3,5", description: "Sparse list" }
+  ],
+  js_061: [
+    { expression: "deepEqual({a: 1, b: {c: 2}}, {a: 1, b: {c: 2}})", expected: true, description: "Nested structures equality" },
+    { expression: "deepEqual({a: 1}, {a: 2})", expected: false, description: "Simple mismatch" }
+  ],
+  algo_062: [
+    { expression: "isAnagram('silent', 'listen')", expected: true, description: "'silent' & 'listen'" },
+    { expression: "isAnagram('hello', 'world')", expected: false, description: "'hello' & 'world'" }
+  ],
+  algo_063: [
+    { expression: "flattenObject({a: {b: 1, c: {d: 2}}})", expected: {"a.b": 1, "a.c.d": 2}, description: "Multi-depth flattening" }
+  ]
+};
+
 export const useSolveProblem = () => {
   const [selectedTier, setSelectedTier] = useState<'all' | 1 | 2 | 3 | 4>('all');
   const [problem, setProblem] = useState<Question>(() => pickRandom('all'));
@@ -33,7 +127,6 @@ export const useSolveProblem = () => {
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Persistent problem storage in Zustand playerSlice
   const problemCodes = useGameStore(s => s.problemCodes);
   const problemEvaluations = useGameStore(s => s.problemEvaluations);
   const setProblemCode = useGameStore(s => s.actions.setProblemCode);
@@ -50,16 +143,19 @@ export const useSolveProblem = () => {
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
   const [consoleOutput, setConsoleOutput] = useState<string[] | null>(null);
+  const [testResults, setTestResults] = useState<TestResult[] | null>(null);
+  const [activeTab, setActiveTab] = useState<'console' | 'tests'>('tests');
 
-  // Synchronize state with store when problem changes
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setUserCode(problemCodes[problem.id] ?? '');
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setEvaluation(problemEvaluations[problem.id] ?? null);
     setError(null);
     setConsoleOutput(null);
-  }, [problem.id, problemCodes, problemEvaluations]);
+    setTestResults(null);
+    setActiveTab('tests');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [problem.id]);
 
   const handleUserCodeChange = useCallback((code: string) => {
     setUserCode(code);
@@ -75,12 +171,8 @@ export const useSolveProblem = () => {
   }, []);
 
   const nextProblem = useCallback(() => {
-    const available = PROBLEMS.filter(p => selectedTier === 'all' || p.minLevel === selectedTier);
-    if (available.length === 0) return;
-    const curIdx = available.findIndex(p => String(p.id) === String(problem.id));
-    const nextIdx = (curIdx + 1) % available.length;
-    setProblem(available[nextIdx] ?? available[0] ?? PROBLEMS[0]);
-  }, [selectedTier, problem.id]);
+    setProblem(prev => pickRandom(selectedTier, String(prev.id)));
+  }, [selectedTier]);
 
   const handleEvaluate = async () => {
     if (!userCode.trim() || currentFocus === 0) return;
@@ -108,7 +200,7 @@ export const useSolveProblem = () => {
     }
   };
 
-  const handleRunCode = useCallback(() => {
+  const handleRunCode = useCallback(async () => {
     const logs: string[] = [];
     const customConsole = {
       log: (...args: unknown[]) => {
@@ -116,11 +208,7 @@ export const useSolveProblem = () => {
           if (arg === null) return 'null';
           if (arg === undefined) return 'undefined';
           if (typeof arg === 'object') {
-            try {
-              return JSON.stringify(arg, null, 2);
-            } catch {
-              return '[Circular Object]';
-            }
+            try { return JSON.stringify(arg, null, 2); } catch { return '[Circular Object]'; }
           }
           return String(arg);
         }).join(' '));
@@ -151,7 +239,65 @@ export const useSolveProblem = () => {
       logs.push('Execution completed with no logs. Use console.log() to print outputs.');
     }
     setConsoleOutput(logs);
-  }, [userCode]);
+
+    const currentTests = TEST_CASES[problem.id] || [];
+    if (currentTests.length === 0) {
+      setTestResults(null);
+      setActiveTab('console');
+      return;
+    }
+
+    try {
+      const asyncRunner = new Function('console', `
+        return (async () => {
+          ${userCode}
+
+          const res = [];
+          ${currentTests.map((tc) => `
+            try {
+              const val = await (${tc.expression});
+              const expectedStr = ${JSON.stringify(JSON.stringify(tc.expected))};
+              const gotStr = JSON.stringify(val);
+              const passed = gotStr === expectedStr;
+              res.push({
+                description: ${JSON.stringify(tc.description)},
+                expression: ${JSON.stringify(tc.expression)},
+                got: val,
+                expected: ${JSON.stringify(tc.expected)},
+                passed,
+                error: false
+              });
+            } catch (err) {
+              res.push({
+                description: ${JSON.stringify(tc.description)},
+                expression: ${JSON.stringify(tc.expression)},
+                got: err.message,
+                expected: ${JSON.stringify(tc.expected)},
+                passed: false,
+                error: true
+              });
+            }
+          `).join('\n')}
+          return res;
+        })();
+      `);
+
+      const testCasesOut = await asyncRunner(customConsole) as TestResult[];
+      setTestResults(testCasesOut);
+      setActiveTab('tests');
+    } catch (e: unknown) {
+      const err = e as Error;
+      setTestResults([{
+        description: 'Code execution error',
+        expression: 'Bootstrap',
+        got: err.message as unknown,
+        expected: 'Successful compilation' as unknown,
+        passed: false,
+        error: true
+      }]);
+      setActiveTab('tests');
+    }
+  }, [userCode, problem.id]);
 
   const handleClaim = useCallback(() => {
     if (!evaluation) return;
@@ -181,6 +327,8 @@ export const useSolveProblem = () => {
     consoleOutput,
     setConsoleOutput,
     handleRunCode,
+    testResults,
+    activeTab,
+    setActiveTab,
   };
 };
-

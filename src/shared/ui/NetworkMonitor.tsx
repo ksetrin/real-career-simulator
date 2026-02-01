@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+
 interface OracleStatusEvent {
   status: 'loading' | 'fallback' | 'idle';
   provider?: string;

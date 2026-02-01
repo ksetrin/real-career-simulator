@@ -214,10 +214,10 @@ export const useSolveProblem = () => {
         }).join(' '));
       },
       error: (...args: unknown[]) => {
-        logs.push('❌ ' + args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : String(arg)).join(' '));
+        logs.push('[ERR] ' + args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : String(arg)).join(' '));
       },
       warn: (...args: unknown[]) => {
-        logs.push('⚠️ ' + args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : String(arg)).join(' '));
+        logs.push('[WARN] ' + args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : String(arg)).join(' '));
       }
     };
 
@@ -232,7 +232,7 @@ export const useSolveProblem = () => {
       runner(customConsole);
     } catch (e: unknown) {
       const err = e as Error;
-      logs.push('❌ Syntax Error: ' + err.message);
+      logs.push('[ERR] Syntax Error: ' + err.message);
     }
 
     if (logs.length === 0) {

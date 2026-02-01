@@ -39,7 +39,7 @@ export const WeaknessRadar = () => {
           fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 800,
           textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)'
         }}>
-          🎯 Interview Readiness Report
+          ▣ Interview Readiness Report
         </h2>
         <select
           value={targetRole}

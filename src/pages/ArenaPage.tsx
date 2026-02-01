@@ -431,6 +431,8 @@ const ArenaCenter = ({
 }) => {
 
   const currentFocus     = useGameStore(selectCurrentFocus);
+  const crypto           = useGameStore(s => s.crypto);
+  const buyFocus         = useGameStore(s => s.actions.buyFocus);
   const currentQuestion  = useGameStore(selectCurrentQuestion);
   const userAnswer       = useGameStore(s => s.userAnswer);
   const clearedQuestions = useGameStore(s => s.clearedQuestions);
@@ -484,6 +486,8 @@ const ArenaCenter = ({
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 40 }}>
         <FocusIndicator
           description="Ресурс фокуса исчерпан. Вы можете восстановить его за Crypto или подождать."
+          crypto={crypto}
+          buyFocus={buyFocus}
           onVisitTavern={() => setCurrentView('tavern')}
         />
       </div>

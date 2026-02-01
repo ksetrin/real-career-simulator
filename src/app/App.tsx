@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useGameStore, registerGameStore } from '../shared/store/useGameStore';
 import { useGameStoreImpl } from './store/useGameStore';
 import { VaultShell } from '../widgets/VaultShell/VaultShell';
@@ -6,6 +6,8 @@ import { VaultShell } from '../widgets/VaultShell/VaultShell';
 registerGameStore(useGameStoreImpl);
 
 import { LevelUpModal }          from '../widgets/LevelUpModal';
+import { HelpDrawer }            from '../widgets/HelpDrawer';
+import { HELP_CONTENT }          from '../data/helpContent';
 import { DashboardPage }         from '../pages/DashboardPage';
 import { ArenaPage }             from '../pages/ArenaPage';
 import { StudioPage }            from '../pages/StudioPage';
@@ -40,6 +42,8 @@ export default function App() {
   useCloudSync();
   useAutoBackup();
 
+  const [showHelp, setShowHelp] = useState(false);
+
   const currentView  = useGameStore(s => s.currentView);
   const raidState    = useGameStore(s => s.raidState);
   const faction      = useGameStore(s => s.faction);
@@ -53,6 +57,7 @@ export default function App() {
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
 
   const narrative = useNarrative(level, gold, streak);
+  const helpData = HELP_CONTENT[currentView] || { title: 'Vault OS', sections: [] };
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -136,7 +141,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <VaultShell>
+      <VaultShell onHelpClick={() => setShowHelp(true)}>
         {renderView()}
       </VaultShell>
 
@@ -145,6 +150,12 @@ export default function App() {
         level={level}
         show={showLevelUp}
         onClose={() => setShowLevelUp(false)}
+      />
+      <HelpDrawer 
+        isOpen={showHelp} 
+        onClose={() => setShowHelp(false)} 
+        pageTitle={helpData.title} 
+        sections={helpData.sections} 
       />
       {narrative.isOpen && narrative.pendingScene && (
         <NarrativeModal

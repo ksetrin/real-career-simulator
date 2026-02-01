@@ -108,7 +108,7 @@ export const CloudSyncManager = () => {
                 className="btn btn-ghost"
                 style={{ padding: '10px 0', fontSize: 9, justifyContent: 'center' }}
               >
-                {copyStatus === 'Copied!' ? '📋 Copied!' : '🔗 Copy Code'}
+                {copyStatus === 'Copied!' ? '[COPIED] ✦' : 'Copy Code ›'}
               </button>
             </div>
 
@@ -122,7 +122,7 @@ export const CloudSyncManager = () => {
                   opacity: syncStatus !== 'idle' ? 0.5 : 1
                 }}
               >
-                {syncStatus === 'syncing' ? '⌛ Syncing...' : syncStatus === 'done' ? '✓ Synced' : '🚀 Push Progress'}
+                {syncStatus === 'syncing' ? 'Syncing... ✦' : syncStatus === 'done' ? '✓ Synced' : 'Push Progress ›'}
               </button>
 
               <button
@@ -152,7 +152,7 @@ export const CloudSyncManager = () => {
                 className="btn btn-blue"
                 style={{ width: '100%', padding: '12px 0', fontSize: 10, justifyContent: 'center' }}
               >
-                🔑 Generate New Sync Room
+                Generate New Sync Room ›
               </button>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>

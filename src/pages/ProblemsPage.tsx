@@ -425,8 +425,8 @@ export const ProblemsPage = () => {
                       )}
                       {consoleOutput && consoleOutput.map((line, i) => {
                         let color = 'var(--teal)';
-                        if (line.startsWith('❌')) color = 'var(--rust)';
-                        else if (line.startsWith('⚠️')) color = 'var(--amber)';
+                        if (line.startsWith('[ERR]')) color = 'var(--rust)';
+                        else if (line.startsWith('[WARN]')) color = 'var(--amber)';
                         return (
                           <div key={i} style={{ color, lineHeight: 1.4 }}>
                             {line}

@@ -85,7 +85,7 @@ export const NavBar = () => {
           >
             <span className="num">{item.num}</span>
             {item.label}
-            {!unlocked && <span style={{ marginLeft: 4, fontSize: 9, opacity: 0.7 }}>🔒</span>}
+            {!unlocked && <span style={{ marginLeft: 4, fontSize: 9, opacity: 0.7, color: 'var(--rust)', fontFamily: 'var(--font-mono)' }}>⊘</span>}
             {item.view === 'archive' && techDebt > 0 && unlocked && (
               <span className="badge">{techDebt > 9 ? '9+' : techDebt}</span>
             )}

@@ -2,9 +2,9 @@ import type { Artifact, Skills, Company } from '../types';
 
 
 export const ARTIFACTS: Artifact[] = [
-  { id: 'ring_of_wisdom', name: 'Ring of Wisdom', description: '+10% Global EXP', cost: 10, multiplier: 1.1, type: 'global', icon: '💍' },
-  { id: 'js_scroll', name: 'Scroll of JS', description: '+20% JS EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'javascript', icon: '📜' },
-  { id: 'react_crown', name: 'Crown of React', description: '+20% React EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'react', icon: '👑' }
+  { id: 'ring_of_wisdom', name: 'Ring of Wisdom', description: '+10% Global EXP', cost: 10, multiplier: 1.1, type: 'global', icon: '[RING]' },
+  { id: 'js_scroll', name: 'Scroll of JS', description: '+20% JS EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'javascript', icon: '[SCROLL]' },
+  { id: 'react_crown', name: 'Crown of React', description: '+20% React EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'react', icon: '[CROWN]' }
 ];
 
 export const DEFAULT_SKILLS: Skills = {
@@ -60,7 +60,7 @@ export const CATEGORY_GRADIENTS: Record<string, string> = {
 };
 
 export const COMPANIES: Company[] = [
-  { id: 'startup', name: 'Local Startup', cost: 10, difficulty: 2, questionsCount: 3, offerMultiplier: 1.2, icon: '🚀', description: 'Fast-paced, product-focused. Tests Middle-level React & JS.' },
-  { id: 'fintech', name: 'FinTech Enterprise', cost: 20, difficulty: 3, questionsCount: 3, offerMultiplier: 1.5, icon: '🏦', description: 'Strict processes, high load. Tests Senior Architecture & Core.' },
-  { id: 'bigtech', name: 'Global BigTech', cost: 50, difficulty: 4, questionsCount: 4, offerMultiplier: 2.0, icon: '🦄', description: 'The ultimate challenge. Tests deep architectural knowledge and scalability.' }
+  { id: 'startup', name: 'Local Startup', cost: 10, difficulty: 2, questionsCount: 3, offerMultiplier: 1.2, icon: '[STARTUP]', description: 'Fast-paced, product-focused. Tests Middle-level React & JS.' },
+  { id: 'fintech', name: 'FinTech Enterprise', cost: 20, difficulty: 3, questionsCount: 3, offerMultiplier: 1.5, icon: '[FINTECH]', description: 'Strict processes, high load. Tests Senior Architecture & Core.' },
+  { id: 'bigtech', name: 'Global BigTech', cost: 50, difficulty: 4, questionsCount: 4, offerMultiplier: 2.0, icon: '[BIGTECH]', description: 'The ultimate challenge. Tests deep architectural knowledge and scalability.' }
 ];

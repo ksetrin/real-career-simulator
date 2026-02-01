@@ -51,7 +51,7 @@ export const ReviewWidget = ({ onStart }: Props) => {
             <span style={{ fontWeight: 600, color: 'var(--blue)' }}>No Focus cost.</span>
             {longTermCount > 0 && (
               <span style={{ marginLeft: 8, color: 'var(--teal)', fontWeight: 600 }}>
-                🧬 {longTermCount} in long-term memory
+                ◈ {longTermCount} in long-term memory
               </span>
             )}
           </p>

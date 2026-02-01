@@ -39,8 +39,17 @@ useGameStore.setState = (
   if (!registeredStore) {
     throw new Error('[GameStore Registry] useGameStore.setState was called before registerGameStore was executed.');
   }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  registeredStore.setState(nextStateOrUpdater as any, shouldReplace as any);
+  if (shouldReplace) {
+    registeredStore.setState(
+      nextStateOrUpdater as GameState | ((state: GameState) => GameState),
+      true
+    );
+  } else {
+    registeredStore.setState(
+      nextStateOrUpdater as GameState | Partial<GameState> | ((state: GameState) => GameState | Partial<GameState>),
+      false
+    );
+  }
 };
 
 useGameStore.subscribe = (

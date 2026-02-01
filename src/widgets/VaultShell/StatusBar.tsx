@@ -5,7 +5,7 @@ import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../../shared/constants/
 import { getCurrentEvent } from '../../entities/player/lib/weeklyEvent';
 import { FACTION_INITIAL, FACTION_COLOR } from '../../shared/constants/factions';
 import type { FactionId } from '../../shared/types';
-import { NetworkMonitor } from '../NetworkMonitor';
+import { NetworkMonitor } from '../../shared/ui/NetworkMonitor';
 
 export const StatusBar = () => {
   const currentFocus = useGameStore(selectCurrentFocus);

@@ -42,7 +42,7 @@ export const NarrativeModal = ({
           display: 'flex', alignItems: 'center', justifyContent: 'space-between'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 18 }}>💬</span>
+            <span style={{ fontSize: 13, color: 'var(--amber)', fontFamily: 'var(--font-mono)' }}>▸</span>
             <span style={{
               fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
               textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--ink-00)'
@@ -79,9 +79,10 @@ export const NarrativeModal = ({
                   <div style={{
                     flexShrink: 0, width: 32, height: 32, borderRadius: 16,
                     background: 'var(--bg-03)', border: '1px solid var(--line-soft)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12,
+                    fontFamily: 'var(--font-mono)', fontWeight: 800, color: 'var(--amber)'
                   }}>
-                    🧑‍💼
+                    M
                   </div>
                 )}
                 <div
@@ -101,9 +102,10 @@ export const NarrativeModal = ({
                   <div style={{
                     flexShrink: 0, width: 32, height: 32, borderRadius: 16,
                     background: 'var(--teal-bed)', border: '1px solid var(--teal-dim)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12,
+                    fontFamily: 'var(--font-mono)', fontWeight: 800, color: 'var(--teal)'
                   }}>
-                    👤
+                    O
                   </div>
                 )}
               </div>

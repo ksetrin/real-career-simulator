@@ -1,6 +1,6 @@
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { computeSessionReport } from '../../../entities/archive/lib/sessionReport';
-import { CATEGORY_LABELS } from '../../portfolio-export/lib/categoryLabels';
+import { CATEGORY_LABELS } from '../../../shared/constants';
 
 export const SessionJournal = () => {
   const archiveLogs = useGameStore(s => s.archiveLogs);
@@ -17,7 +17,7 @@ export const SessionJournal = () => {
           textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)',
           paddingBottom: 12, borderBottom: '1px solid var(--line-soft)'
         }}>
-          📓 Interview Journal — Today
+          ▣ Session Journal · Today
         </h2>
         <p style={{
           fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-04)',
@@ -52,7 +52,7 @@ export const SessionJournal = () => {
           fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 800,
           textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)'
         }}>
-          📓 Interview Journal — Today
+          ▣ Session Journal · Today
         </h2>
         <span style={{
           fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, color: improvementColor

@@ -25,7 +25,7 @@ export const DailyChallengeWidget = ({ onStart }: Props) => {
         position: 'absolute', top: 0, right: 0, padding: '16px',
         fontSize: '48px', opacity: 0.1, pointerEvents: 'none', userSelect: 'none'
       }}>
-        {isCompleted ? '✓' : '📅'}
+        {isCompleted ? '✓' : '▣'}
       </div>
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px',
@@ -42,7 +42,7 @@ export const DailyChallengeWidget = ({ onStart }: Props) => {
             </span>
             {streak > 0 && (
               <span className="pill-tag rust" style={{ padding: '2px 6px' }}>
-                🔥 {streak}d streak
+                ◈ {streak}d active
               </span>
             )}
           </div>

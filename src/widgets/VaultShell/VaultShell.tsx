@@ -1,37 +1,22 @@
-import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { useGameStore } from '../../shared/store/useGameStore';
 import { SloganBand } from './SloganBand';
 import { TitleBar }   from './TitleBar';
 import { NavBar }     from './NavBar';
 import { StatusBar }  from './StatusBar';
-import { HelpDrawer } from '../HelpDrawer';
-import { HELP_CONTENT } from '../../data/helpContent';
 
 interface VaultShellProps {
   children: ReactNode;
+  onHelpClick: () => void;
 }
 
-export const VaultShell = ({ children }: VaultShellProps) => {
-  const [showHelp, setShowHelp] = useState(false);
-  const currentView = useGameStore(s => s.currentView);
-  
-  const helpData = HELP_CONTENT[currentView] || { title: 'Vault OS', sections: [] };
-
+export const VaultShell = ({ children, onHelpClick }: VaultShellProps) => {
   return (
     <div className="shell">
       <SloganBand />
-      <TitleBar onHelpClick={() => setShowHelp(true)} />
+      <TitleBar onHelpClick={onHelpClick} />
       <NavBar />
       {children}
       <StatusBar />
-      
-      <HelpDrawer 
-        isOpen={showHelp} 
-        onClose={() => setShowHelp(false)} 
-        pageTitle={helpData.title} 
-        sections={helpData.sections} 
-      />
     </div>
   );
 };

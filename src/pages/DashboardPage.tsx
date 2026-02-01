@@ -620,7 +620,7 @@ const Constellation = () => {
           { style: { top: 14, left: 22 },   text: '↑ N · CORE LOOPS',    color: 'var(--ink-05)' },
           { style: { top: 14, right: 22 },   text: `SRS QUEUE · ${overdueCount} due →`, color: overdueCount > 0 ? 'var(--rust)' : 'var(--ink-05)' },
           { style: { bottom: 14, left: 22 }, text: '↗ PASSIVE INCOME',    color: 'var(--teal)' },
-          { style: { bottom: 14, right: 22 },text: `⚠ DEBT · ${techDebt}/${TECH_DEBT_THRESHOLD}`, color: techDebt > 15 ? 'var(--rust)' : 'var(--ink-05)' },
+          { style: { bottom: 14, right: 22 },text: `[DEBT] · ${techDebt}/${TECH_DEBT_THRESHOLD}`, color: techDebt > 15 ? 'var(--rust)' : 'var(--ink-05)' },
         ].map((ann, i) => (
           <div key={i} style={{ position: 'absolute', ...ann.style, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: ann.color }}>
             {ann.text}

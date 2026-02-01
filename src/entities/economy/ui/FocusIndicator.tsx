@@ -1,16 +1,20 @@
-import { useGameStore } from '../../../shared/store/useGameStore';
 import { CRYPTO_FOCUS_RESTORE_ONE, CRYPTO_FOCUS_RESTORE_ALL, MAX_FOCUS_CAPACITY } from '../../../shared/constants/economy';
 
 interface FocusIndicatorProps {
   description: string;
+  crypto: number;
+  buyFocus: (amount: number, cost: number) => void;
   onVisitTavern?: () => void;
   onBack?: () => void;
 }
 
-export const FocusIndicator = ({ description, onVisitTavern, onBack }: FocusIndicatorProps) => {
-  const crypto = useGameStore(s => s.crypto);
-  const buyFocus = useGameStore(s => s.actions.buyFocus);
-
+export const FocusIndicator = ({
+  description,
+  crypto,
+  buyFocus,
+  onVisitTavern,
+  onBack
+}: FocusIndicatorProps) => {
   return (
     <div style={{
       textAlign: 'center', padding: '48px 32px',
@@ -20,7 +24,7 @@ export const FocusIndicator = ({ description, onVisitTavern, onBack }: FocusIndi
       width: '100%', maxWidth: '400px', margin: '0 auto',
       boxShadow: 'inset 0 0 40px rgba(0,0,0,0.5)'
     }}>
-      <div style={{ fontSize: 40, marginBottom: 16 }}>🪫</div>
+      <div style={{ fontSize: 40, marginBottom: 16, color: 'var(--rust)', fontFamily: 'var(--font-mono)' }}>⊘</div>
       <h3 style={{
         fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 800,
         color: 'var(--rust)', marginBottom: 8, letterSpacing: '0.02em', textTransform: 'uppercase'

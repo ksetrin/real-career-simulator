@@ -92,7 +92,7 @@ export const CategorySelector: React.FC = () => {
                 title={isLocked ? `Unlocks at level ${(tier - 1) * TIER_UNLOCK_EVERY_N_LEVELS + 1}` : `Filter by Tier ${tier}`}
               >
                 <span style={{ opacity: 0.6, marginRight: 4 }}>T</span>{tier}
-                {isLocked && <span style={{ marginLeft: 6, fontSize: '10px' }}>🔒</span>}
+                {isLocked && <span style={{ marginLeft: 6, fontSize: '10px', color: 'var(--rust)', fontFamily: 'var(--font-mono)' }}>⊘</span>}
               </button>
             );
           })}

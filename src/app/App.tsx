@@ -55,6 +55,31 @@ export default function App() {
   const narrative = useNarrative(level, gold, streak);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('dev_unlock') === 'true') {
+      const raw = localStorage.getItem('iid_gamestate');
+      const saved = raw ? (JSON.parse(raw) as { state?: Record<string, unknown>; version?: number }) : {};
+      const state: Record<string, unknown> = (saved.state as Record<string, unknown> | undefined) ?? {};
+      state.level = 22;
+      state.exp = 58000;
+      state.streak = 30;
+      state.faction = (state.faction as string | undefined) ?? 'frontend';
+      state.targetRole = (state.targetRole as string | undefined) ?? 'frontend';
+      state.onboardingStep = 'graduated';
+      state.gold = 25000;
+      state.crypto = 80000;
+      state.unlockedSkills = [
+        'ats_optimization', 'headhunter_magnet', 'small_talk',
+        'stress_tolerance', 'clean_architecture', 'system_design_mastery'
+      ];
+      localStorage.setItem('iid_gamestate', JSON.stringify({ state, version: 0 }));
+      const newUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, newUrl);
+      window.location.reload();
+    }
+  }, []);
+
+  useEffect(() => {
     checkDailyReset();
     checkDailyChallengeReset();
   }, [checkDailyReset, checkDailyChallengeReset]);

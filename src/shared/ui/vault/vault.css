@@ -1134,3 +1134,39 @@ code, .code-inline {
 .teal   { color: var(--teal); }
 .rust   { color: var(--rust); }
 .hazard { color: var(--hazard); }
+
+/* ────────────────────────────────────────────────
+   10 · READABILITY ACCESSIBILITY SCALE
+   ──────────────────────────────────────────────── */
+body[data-font-scale="large"] {
+  font-size: 15px;
+}
+body[data-font-scale="large"] .ab-desc {
+  font-size: 13.5px;
+}
+body[data-font-scale="large"] .instruction .body {
+  font-size: 14.5px;
+}
+body[data-font-scale="large"] .poster p {
+  font-size: 15px;
+}
+body[data-font-scale="large"] .directives .body {
+  font-size: 15px;
+}
+body[data-font-scale="large"] .callout .desc {
+  font-size: 14px;
+}
+body[data-font-scale="large"] textarea {
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+}
+body[data-font-scale="large"] input[type="text"] {
+  font-size: 14px !important;
+}
+body[data-font-scale="large"] .detail-view, 
+body[data-font-scale="large"] .explanation-text,
+body[data-font-scale="large"] .q-text,
+body[data-font-scale="large"] .markdown-content {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}

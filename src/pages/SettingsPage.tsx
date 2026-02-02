@@ -88,6 +88,10 @@ const SettingsNav = ({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => 
 const InterfaceTab = () => {
   const theme = useGameStore(s => s.theme);
   const setTheme = useGameStore(s => s.actions.setTheme);
+  const fontScale = useGameStore(s => s.fontScale);
+  const setFontScale = useGameStore(s => s.actions.setFontScale);
+  const soundEnabled = useGameStore(s => s.soundEnabled);
+  const setSoundEnabled = useGameStore(s => s.actions.setSoundEnabled);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -142,6 +146,49 @@ const InterfaceTab = () => {
           >
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'bakelite' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Executive Bakelite</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Pre-war corporate chic</div>
+          </button>
+        </div>
+      </div>
+
+      <div className="rail-card">
+        <div className="rt"><span>ACCESSIBILITY & AUDIO</span></div>
+        
+        {/* Global font scaling */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 12, marginBottom: 10 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Global Text Scale</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Enlarge main paragraphs, descriptions and chat logs for readability</div>
+          </div>
+          <div style={{ display: 'flex', gap: 6 }}>
+            <button
+              onClick={() => setFontScale('normal')}
+              className={`btn btn-sm ${fontScale === 'normal' ? 'active' : ''}`}
+              style={{ background: fontScale === 'normal' ? 'var(--teal-bed)' : 'transparent', borderColor: fontScale === 'normal' ? 'var(--teal-dim)' : 'var(--line)', color: fontScale === 'normal' ? 'var(--teal)' : 'var(--ink-03)' }}
+            >
+              Normal
+            </button>
+            <button
+              onClick={() => setFontScale('large')}
+              className={`btn btn-sm ${fontScale === 'large' ? 'active' : ''}`}
+              style={{ background: fontScale === 'large' ? 'var(--teal-bed)' : 'transparent', borderColor: fontScale === 'large' ? 'var(--teal-dim)' : 'var(--line)', color: fontScale === 'large' ? 'var(--teal)' : 'var(--ink-03)' }}
+            >
+              Large (+15%)
+            </button>
+          </div>
+        </div>
+
+        {/* Tactical UI Sound toggle */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)' }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Tactile Audio Feedback</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Synthesise terminal clicks, keypress ticks and assessment chime tones in real time</div>
+          </div>
+          <button
+            onClick={() => setSoundEnabled(!soundEnabled)}
+            className={`btn btn-sm ${soundEnabled ? 'btn-teal' : 'btn-ghost'}`}
+            style={{ width: 90, justifyContent: 'center' }}
+          >
+            {soundEnabled ? 'ENABLED' : 'MUTED'}
           </button>
         </div>
       </div>

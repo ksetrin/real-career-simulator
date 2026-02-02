@@ -80,8 +80,17 @@ export const useEvaluateAnswer = () => {
       const setMentorExplanation = useGameStore.getState().actions.setMentorExplanation;
       setMentorExplanation(result.mentorExplanation || null);
       recordTelemetry(result.providerId, result.tokens, result.score);
+
+      import('../../../shared/utils/soundEffects').then(({ sound }) => {
+        if (result.score >= SCORE_ACCEPTABLE_THRESHOLD) {
+          sound.playSuccess();
+        } else {
+          sound.playFailure();
+        }
+      });
     } catch {
       setError('All Oracle connections failed. Configure a provider in Settings.');
+      import('../../../shared/utils/soundEffects').then(({ sound }) => sound.playFailure());
     } finally {
       setIsAnalyzing(false);
     }

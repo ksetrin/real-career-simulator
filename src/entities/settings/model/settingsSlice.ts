@@ -22,6 +22,8 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   voiceLanguage: 'auto',
   transformersModelSize: 'tiny',
   transformersModelDownloaded: false,
+  soundEnabled: true,
+  fontScale: 'normal',
 
   setActiveProviders: (providers) => set({ activeProviders: providers }),
 
@@ -54,5 +56,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   setVoiceLanguage: (lang) => set({ voiceLanguage: lang }),
   setTransformersModelSize: (size) => set({ transformersModelSize: size }),
   setTransformersModelDownloaded: (downloaded) => set({ transformersModelDownloaded: downloaded }),
+  setSoundEnabled: (v) => set({ soundEnabled: v }),
+  setFontScale: (scale) => set({ fontScale: scale }),
 });
 export type { SettingsSlice };

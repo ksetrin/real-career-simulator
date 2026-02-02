@@ -52,6 +52,8 @@ export default function App() {
   const streak       = useGameStore(s => s.streak);
   const theme        = useGameStore(s => s.theme);
   const showLevelUp  = useGameStore(s => s.showLevelUp);
+  const fontScale    = useGameStore(s => s.fontScale);
+  const soundEnabled = useGameStore(s => s.soundEnabled);
   const setShowLevelUp           = useGameStore(s => s.actions.setShowLevelUp);
   const checkDailyReset          = useGameStore(s => s.actions.checkDailyReset);
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
@@ -92,6 +94,50 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme || 'vault';
   }, [theme]);
+
+  useEffect(() => {
+    document.body.dataset.fontScale = fontScale || 'normal';
+  }, [fontScale]);
+
+  useEffect(() => {
+    import('../shared/utils/soundEffects').then(({ sound }) => {
+      sound.setEnabled(!!soundEnabled);
+    });
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const isInteractive = target.closest('button, .btn, a, input, select, textarea, [role="button"], [role="tab"]');
+      if (isInteractive) {
+        import('../shared/utils/soundEffects').then(({ sound }) => sound.playClick());
+      }
+    };
+
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return;
+      import('../shared/utils/soundEffects').then(({ sound }) => sound.playClick());
+    };
+
+    window.addEventListener('click', handleGlobalClick);
+    window.addEventListener('keydown', handleGlobalKeyDown);
+
+    const triggerPowerOn = () => {
+      import('../shared/utils/soundEffects').then(({ sound }) => sound.playPowerOn());
+      window.removeEventListener('click', triggerPowerOn);
+      window.removeEventListener('keydown', triggerPowerOn);
+    };
+    window.addEventListener('click', triggerPowerOn);
+    window.addEventListener('keydown', triggerPowerOn);
+
+    return () => {
+      window.removeEventListener('click', handleGlobalClick);
+      window.removeEventListener('keydown', handleGlobalKeyDown);
+      window.removeEventListener('click', triggerPowerOn);
+      window.removeEventListener('keydown', triggerPowerOn);
+    };
+  }, []);
 
   // Raid is a full-screen mode that replaces the shell entirely
   if (raidState !== 'inactive') {

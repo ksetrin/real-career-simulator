@@ -116,6 +116,8 @@ export const useGameStoreImpl = create<GameState>()(
           setVoiceLanguage: settings.setVoiceLanguage,
           setTransformersModelSize: settings.setTransformersModelSize,
           setTransformersModelDownloaded: settings.setTransformersModelDownloaded,
+          setSoundEnabled: settings.setSoundEnabled,
+          setFontScale: settings.setFontScale,
           setSelectedLog: archive.setSelectedLog,
           addArchiveEntry: archive.addArchiveEntry,
           burnArchiveEntry: archive.burnArchiveEntry,
@@ -224,6 +226,9 @@ export const useGameStoreImpl = create<GameState>()(
         if (merged.theme !== 'vault' && merged.theme !== 'milky-way') {
           merged.theme = 'vault';
         }
+
+        if (merged.soundEnabled === undefined) merged.soundEnabled = true;
+        if (merged.fontScale === undefined) merged.fontScale = 'normal';
 
         return merged;
       },

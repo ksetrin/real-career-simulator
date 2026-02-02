@@ -285,6 +285,15 @@ export const useSolveProblem = () => {
       const testCasesOut = await asyncRunner(customConsole) as TestResult[];
       setTestResults(testCasesOut);
       setActiveTab('tests');
+      
+      const allPassed = testCasesOut.every(tc => tc.passed);
+      import('../../../shared/utils/soundEffects').then(({ sound }) => {
+        if (allPassed) {
+          sound.playSuccess();
+        } else {
+          sound.playFailure();
+        }
+      });
     } catch (e: unknown) {
       const err = e as Error;
       setTestResults([{
@@ -296,6 +305,7 @@ export const useSolveProblem = () => {
         error: true
       }]);
       setActiveTab('tests');
+      import('../../../shared/utils/soundEffects').then(({ sound }) => sound.playFailure());
     }
   }, [userCode, problem.id]);
 

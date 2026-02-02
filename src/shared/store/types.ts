@@ -157,6 +157,8 @@ export interface SettingsSlice {
   voiceLanguage: 'auto' | 'ru' | 'en';
   transformersModelSize: 'tiny' | 'small';
   transformersModelDownloaded: boolean;
+  soundEnabled: boolean;
+  fontScale: 'normal' | 'large';
   setActiveProviders: (providers: string[]) => void;
   setProviderKey: (providerId: string, key: string) => void;
   addProvider: (provider: LLMProvider) => void;
@@ -170,6 +172,8 @@ export interface SettingsSlice {
   setVoiceLanguage: (lang: 'auto' | 'ru' | 'en') => void;
   setTransformersModelSize: (size: 'tiny' | 'small') => void;
   setTransformersModelDownloaded: (downloaded: boolean) => void;
+  setSoundEnabled: (v: boolean) => void;
+  setFontScale: (scale: 'normal' | 'large') => void;
 }
 
 export interface ArchiveSlice {
@@ -285,6 +289,8 @@ export interface GameStoreActions {
   setVoiceLanguage: SettingsSlice['setVoiceLanguage'];
   setTransformersModelSize: SettingsSlice['setTransformersModelSize'];
   setTransformersModelDownloaded: SettingsSlice['setTransformersModelDownloaded'];
+  setSoundEnabled: SettingsSlice['setSoundEnabled'];
+  setFontScale: SettingsSlice['setFontScale'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];
   addArchiveEntry: ArchiveSlice['addArchiveEntry'];

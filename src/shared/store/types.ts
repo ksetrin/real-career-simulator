@@ -158,6 +158,7 @@ export interface SettingsSlice {
   transformersModelSize: 'tiny' | 'small';
   transformersModelDownloaded: boolean;
   soundEnabled: boolean;
+  soundVolume: number;
   fontScale: 'normal' | 'large';
   setActiveProviders: (providers: string[]) => void;
   setProviderKey: (providerId: string, key: string) => void;
@@ -173,6 +174,7 @@ export interface SettingsSlice {
   setTransformersModelSize: (size: 'tiny' | 'small') => void;
   setTransformersModelDownloaded: (downloaded: boolean) => void;
   setSoundEnabled: (v: boolean) => void;
+  setSoundVolume: (v: number) => void;
   setFontScale: (scale: 'normal' | 'large') => void;
 }
 
@@ -290,6 +292,7 @@ export interface GameStoreActions {
   setTransformersModelSize: SettingsSlice['setTransformersModelSize'];
   setTransformersModelDownloaded: SettingsSlice['setTransformersModelDownloaded'];
   setSoundEnabled: SettingsSlice['setSoundEnabled'];
+  setSoundVolume: SettingsSlice['setSoundVolume'];
   setFontScale: SettingsSlice['setFontScale'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];

@@ -54,6 +54,7 @@ export default function App() {
   const showLevelUp  = useGameStore(s => s.showLevelUp);
   const fontScale    = useGameStore(s => s.fontScale);
   const soundEnabled = useGameStore(s => s.soundEnabled);
+  const soundVolume  = useGameStore(s => s.soundVolume);
   const setShowLevelUp           = useGameStore(s => s.actions.setShowLevelUp);
   const checkDailyReset          = useGameStore(s => s.actions.checkDailyReset);
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
@@ -104,6 +105,12 @@ export default function App() {
       sound.setEnabled(!!soundEnabled);
     });
   }, [soundEnabled]);
+
+  useEffect(() => {
+    import('../shared/utils/soundEffects').then(({ sound }) => {
+      sound.setVolume(soundVolume);
+    });
+  }, [soundVolume]);
 
   useEffect(() => {
     const handleGlobalClick = (e: MouseEvent) => {

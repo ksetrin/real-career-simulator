@@ -92,6 +92,8 @@ const InterfaceTab = () => {
   const setFontScale = useGameStore(s => s.actions.setFontScale);
   const soundEnabled = useGameStore(s => s.soundEnabled);
   const setSoundEnabled = useGameStore(s => s.actions.setSoundEnabled);
+  const soundVolume = useGameStore(s => s.soundVolume);
+  const setSoundVolume = useGameStore(s => s.actions.setSoundVolume);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -191,6 +193,26 @@ const InterfaceTab = () => {
             {soundEnabled ? 'ENABLED' : 'MUTED'}
           </button>
         </div>
+
+        {/* Tactical UI Sound Volume Slider */}
+        {soundEnabled && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 10 }}>
+            <div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Audio Volume</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Adjust synthesized interface sound volume ({soundVolume}%)</div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, width: 140 }}>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={soundVolume}
+                onChange={e => setSoundVolume(Number(e.target.value))}
+                style={{ width: '100%', accentColor: 'var(--teal)', cursor: 'pointer' }}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

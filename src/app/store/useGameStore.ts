@@ -117,6 +117,7 @@ export const useGameStoreImpl = create<GameState>()(
           setTransformersModelSize: settings.setTransformersModelSize,
           setTransformersModelDownloaded: settings.setTransformersModelDownloaded,
           setSoundEnabled: settings.setSoundEnabled,
+          setSoundVolume: settings.setSoundVolume,
           setFontScale: settings.setFontScale,
           setSelectedLog: archive.setSelectedLog,
           addArchiveEntry: archive.addArchiveEntry,
@@ -228,6 +229,7 @@ export const useGameStoreImpl = create<GameState>()(
         }
 
         if (merged.soundEnabled === undefined) merged.soundEnabled = true;
+        if (merged.soundVolume === undefined) merged.soundVolume = 50;
         if (merged.fontScale === undefined) merged.fontScale = 'normal';
 
         return merged;

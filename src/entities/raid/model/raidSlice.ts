@@ -2,6 +2,7 @@ import type { StateCreator } from 'zustand';
 import type { Question, Offer, OfferRarity } from '../../../shared/types';
 import type { BaseGameState, RaidSlice } from '../../../shared/store/types';
 import { COMPANIES } from '../../../shared/constants';
+import { RAID_WIN_SCORE_THRESHOLD } from '../../../shared/constants/economy';
 import questionsData from '../../../data/questions';
 
 const allQuestions = questionsData as Question[];
@@ -89,7 +90,7 @@ export const generateOffer = (
   };
 };
 
-export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (set) => ({
+export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (set, get) => ({
   raidState: 'inactive',
   raidQuestions: [],
   raidAnswers: [],
@@ -155,7 +156,10 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
   beginRaidEvaluation: (newAnswers) =>
     set({ raidAnswers: newAnswers, raidUserAnswer: '', raidState: 'evaluating' }),
 
-  applyRaidResult: (payload) =>
+  applyRaidResult: (payload) => {
+    // Capture company ID before set() updates state
+    const companyId = get().targetCompanyId;
+
     set((state: BaseGameState) => ({
       raidResult: payload.result,
       raidState: 'result',
@@ -166,7 +170,13 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
       gold: payload.gold,
       offers: payload.offers,
       rolledOffer: payload.rolledOffer,
-    })),
+    }));
+
+    // Certify grade when a company interview passes the score threshold
+    if (companyId && payload.result.score >= RAID_WIN_SCORE_THRESHOLD) {
+      get().certifyGrade(companyId);
+    }
+  },
 });
 export type { RaidSlice };
 

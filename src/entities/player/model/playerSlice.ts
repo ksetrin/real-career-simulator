@@ -1,6 +1,7 @@
 import type { StateCreator } from 'zustand';
-import type { Question, Evaluation, Offer, FactionId } from '../../../shared/types';
+import type { Question, Evaluation, Offer, FactionId, GradeId } from '../../../shared/types';
 import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload, OnboardingStep } from '../../../shared/store/types';
+import { COMPANY_CERTIFIES_GRADE, GRADE_ORDER } from '../../../shared/constants/gradeSystem';
 import { STEP_ORDER } from '../lib/onboarding';
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
 import {
@@ -117,6 +118,12 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   dailyConceptsDate: '',
   problemCodes: {},
   problemEvaluations: {},
+  // Grade System
+  currentGrade: 'ungraded' as GradeId,
+  certifiedGrades: [] as string[],
+  gradeUnlockedAt: {} as Record<string, number>,
+  behavioralSessionsCompleted: 0,
+  roleLastChangedAt: null as number | null,
 
   setInventory: (val) =>
     set((state: BaseGameState) => ({
@@ -411,6 +418,37 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         ...state.problemEvaluations,
         [problemId]: evalResult,
       },
+    })),
+
+  // ── Grade System ───────────────────────────────────────────────────────────
+
+  /**
+   * Award the grade that corresponds to the given company interview.
+   * Only advances by exactly one step — no grade skipping allowed.
+   * Called from raidSlice.applyRaidResult when a company raid passes.
+   */
+  certifyGrade: (companyId: string) => {
+    const state = get();
+    const targetGrade = COMPANY_CERTIFIES_GRADE[companyId];
+    if (!targetGrade) return;
+
+    const currentIdx = GRADE_ORDER.indexOf(state.currentGrade);
+    const targetIdx = GRADE_ORDER.indexOf(targetGrade);
+    // Must be the immediate next grade — no skipping
+    if (targetIdx !== currentIdx + 1) return;
+
+    set({
+      currentGrade: targetGrade,
+      certifiedGrades: [...state.certifiedGrades, companyId],
+      gradeUnlockedAt: { ...state.gradeUnlockedAt, [targetGrade]: Date.now() },
+    });
+  },
+
+  setCurrentGrade: (grade: GradeId) => set({ currentGrade: grade }),
+
+  incrementBehavioralSessions: () =>
+    set((state: BaseGameState) => ({
+      behavioralSessionsCompleted: state.behavioralSessionsCompleted + 1,
     })),
 });
 

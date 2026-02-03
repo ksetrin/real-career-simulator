@@ -23,7 +23,13 @@ import {
   CRYPTO_REWARD_LEVEL_UP,
   CRYPTO_BOOTCAMP_MULTIPLIER,
   CRYPTO_BOOTCAMP_THRESHOLD,
+  EXP_MULTIPLIER_FIRST_ANSWER,
+  EXP_MULTIPLIER_REPEATED,
+  EXP_MULTIPLIER_ABOVE_GRADE,
+  EXP_MULTIPLIER_AT_GRADE,
+  EXP_MULTIPLIER_BELOW_GRADE,
 } from '../../../shared/constants/economy';
+import { GRADE_TIER } from '../../../shared/constants/gradeSystem';
 import type { Evaluation, ArchiveEntry } from '../../../shared/types';
 import { getInitialSM2 } from '../../../entities/archive/lib/sm2';
 import { getCurrentEvent } from '../../../entities/player/lib/weeklyEvent';
@@ -55,6 +61,7 @@ export const useEvaluateAnswer = () => {
   const selectedCategories = useGameStore(s => s.selectedCategories);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
   const prestige = useGameStore(s => s.prestige);
+  const currentGrade = useGameStore(s => s.currentGrade);
 
   const applyEvaluationResult = useGameStore(s => s.actions.applyEvaluationResult);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
@@ -102,7 +109,31 @@ export const useEvaluateAnswer = () => {
     if (!info) return;
 
     const { finalExp: baseExp } = info;
-    const finalExp = Math.round(baseExp * (1 + prestige * PRESTIGE_EXP_BONUS_PER_LEVEL));
+
+    // ── EXP diminishing-return multipliers (grade system) ─────────────────
+    // History: penalise answering the same question repeatedly
+    const isRepeated = archiveLogs.some(
+      (e) =>
+        e.type === 'legendary' &&
+        (e.questionId !== undefined
+          ? String(e.questionId) === String(currentQuestion.id)
+          : e.details.question === currentQuestion.question),
+    );
+    const historyMult = isRepeated ? EXP_MULTIPLIER_REPEATED : EXP_MULTIPLIER_FIRST_ANSWER;
+
+    // Tier vs grade: reward tackling harder material, penalise farming easy questions
+    const questionTier = currentQuestion.minLevel ?? 1;
+    const gradeTier = GRADE_TIER[currentGrade];
+    const tierMult =
+      questionTier < gradeTier
+        ? EXP_MULTIPLIER_BELOW_GRADE
+        : questionTier > gradeTier
+        ? EXP_MULTIPLIER_ABOVE_GRADE
+        : EXP_MULTIPLIER_AT_GRADE;
+
+    const finalExp = Math.round(
+      baseExp * historyMult * tierMult * (1 + prestige * PRESTIGE_EXP_BONUS_PER_LEVEL),
+    );
     const category = currentQuestion.category;
 
     const initialSM2 = evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
@@ -111,6 +142,8 @@ export const useEvaluateAnswer = () => {
 
     const entry: ArchiveEntry = {
       id: crypto.randomUUID(),
+      questionId: currentQuestion.id,
+      minLevel: currentQuestion.minLevel ?? 1,
       date: new Date().toISOString(),
       type: 'legendary',
       title: currentQuestion.topic,
@@ -197,7 +230,6 @@ export const useEvaluateAnswer = () => {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setHintText(null);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHintError(null);
   }, [currentQuestionId]);
 

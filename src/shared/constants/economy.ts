@@ -2,6 +2,17 @@
 export const SCORE_PERFECT_THRESHOLD = 90;
 export const SCORE_ACCEPTABLE_THRESHOLD = 75;
 
+// ─── EXP diminishing-return multipliers ──────────────────────────────────────
+// Applied in evaluate-answer/handleClaim based on question history and tier gap
+export const EXP_MULTIPLIER_FIRST_ANSWER = 1.0;   // First time answering this question
+export const EXP_MULTIPLIER_REPEATED     = 0.20;  // Question already exists in archiveLogs
+export const EXP_MULTIPLIER_REFACTOR     = 0.40;  // Refactoring a previous answer
+
+// Applied based on question tier vs player grade tier
+export const EXP_MULTIPLIER_BELOW_GRADE  = 0.25;  // Question tier < player grade tier
+export const EXP_MULTIPLIER_AT_GRADE     = 1.0;   // Question tier matches player grade tier
+export const EXP_MULTIPLIER_ABOVE_GRADE  = 1.5;   // Question tier > player grade tier
+
 // ─── EXP / Level system ──────────────────────────────────────────────────────
 export const EXP_PER_LEVEL = 100;
 export const SKILL_EXP_PER_LEVEL = 40;

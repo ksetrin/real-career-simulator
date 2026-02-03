@@ -143,6 +143,9 @@ export const useGameStoreImpl = create<GameState>()(
           addExp: player.addExp,
           setProblemCode: player.setProblemCode,
           setProblemEvaluation: player.setProblemEvaluation,
+          certifyGrade: player.certifyGrade,
+          setCurrentGrade: player.setCurrentGrade,
+          incrementBehavioralSessions: player.incrementBehavioralSessions,
         },
       } as GameState;
     },
@@ -216,6 +219,13 @@ export const useGameStoreImpl = create<GameState>()(
         if (typeof merged.lastPlayedAt !== 'number' || isNaN(merged.lastPlayedAt)) merged.lastPlayedAt = 0;
         if (!merged.problemCodes) merged.problemCodes = {};
         if (!merged.problemEvaluations) merged.problemEvaluations = {};
+
+        // Grade system migration
+        if (!merged.currentGrade) merged.currentGrade = 'ungraded';
+        if (!Array.isArray(merged.certifiedGrades)) merged.certifiedGrades = [];
+        if (!merged.gradeUnlockedAt || typeof merged.gradeUnlockedAt !== 'object') merged.gradeUnlockedAt = {};
+        if (typeof merged.behavioralSessionsCompleted !== 'number') merged.behavioralSessionsCompleted = 0;
+        if (merged.roleLastChangedAt === undefined) merged.roleLastChangedAt = null;
 
         // Backward compat: existing players who already chose a faction graduate onboarding
         if (merged.faction && !merged.onboardingStep) {

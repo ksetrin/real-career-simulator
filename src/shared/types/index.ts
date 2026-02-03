@@ -34,8 +34,14 @@ export interface Artifact {
   icon: string;
 }
 
+export type GradeId = 'ungraded' | 'intern' | 'junior' | 'middle' | 'senior' | 'techlead';
+
 export interface ArchiveEntry {
   id: string;
+  /** Source question ID — used for grade coverage tracking */
+  questionId?: string | number;
+  /** Tier of the question at time of answer — used for grade coverage tracking */
+  minLevel?: number;
   date: string;
   type: 'legendary' | 'raid' | 'concept';
   title: string;

@@ -9,7 +9,8 @@ import type {
   RaidState,
   ViewType,
   Offer,
-  FactionId
+  FactionId,
+  GradeId,
 } from '../types';
 
 export type OnboardingStep =
@@ -117,6 +118,20 @@ export interface PlayerSlice {
   problemEvaluations: Record<string, Evaluation | null>;
   setProblemCode: (problemId: string, code: string) => void;
   setProblemEvaluation: (problemId: string, evalResult: Evaluation | null) => void;
+  // ── Grade System ──────────────────────────────────────────────────────────
+  /** Current certified grade — advances only via certifyGrade after passing a company interview */
+  currentGrade: GradeId;
+  /** IDs of company interviews that have been passed (e.g. 'startup', 'fintech') */
+  certifiedGrades: string[];
+  /** Map of grade → Unix timestamp of certification */
+  gradeUnlockedAt: Record<string, number>;
+  /** Number of completed behavioral (STAR) sessions */
+  behavioralSessionsCompleted: number;
+  /** Unix timestamp of last specialisation change — null if never changed */
+  roleLastChangedAt: number | null;
+  certifyGrade: (companyId: string) => void;
+  setCurrentGrade: (grade: GradeId) => void;
+  incrementBehavioralSessions: () => void;
 }
 
 export interface EconomySlice {
@@ -259,6 +274,9 @@ export interface GameStoreActions {
   addExp: PlayerSlice['addExp'];
   setProblemCode: PlayerSlice['setProblemCode'];
   setProblemEvaluation: PlayerSlice['setProblemEvaluation'];
+  certifyGrade: PlayerSlice['certifyGrade'];
+  setCurrentGrade: PlayerSlice['setCurrentGrade'];
+  incrementBehavioralSessions: PlayerSlice['incrementBehavioralSessions'];
   // economy
   setGold: EconomySlice['setGold'];
   setCrypto: EconomySlice['setCrypto'];

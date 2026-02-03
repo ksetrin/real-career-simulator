@@ -2,6 +2,10 @@ import { Icons } from '../shared/ui/Icons';
 import { useEffect, useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { COMPANIES } from '../shared/constants';
+import { COMPANY_CERTIFIES_GRADE } from '../shared/constants/gradeSystem';
+import { selectGradeReadiness, selectInterviewCostMultiplier } from '../entities/player/lib/gradeCalc';
+import { GradeGateChecklist } from '../entities/player/ui/GradeGateChecklist';
+import { GradeBadge } from '../entities/player/ui/GradeBadge';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { Offer } from '../shared/types';
 
@@ -119,6 +123,20 @@ const CareerCenter = () => {
   const startCompanyRaid = useGameStore(s => s.actions.startCompanyRaid);
   const [activeId, setActiveId] = useState<string | null>(null);
 
+  // Grade system
+  const currentGrade               = useGameStore(s => s.currentGrade);
+  const targetRole                 = useGameStore(s => s.targetRole);
+  const clearedQuestions           = useGameStore(s => s.clearedQuestions);
+  const archiveLogs                = useGameStore(s => s.archiveLogs);
+  const problemEvaluations         = useGameStore(s => s.problemEvaluations);
+  const behavioralSessionsCompleted = useGameStore(s => s.behavioralSessionsCompleted);
+  const certifiedGrades            = useGameStore(s => s.certifiedGrades);
+
+  const readiness = selectGradeReadiness({
+    currentGrade, targetRole, clearedQuestions, archiveLogs,
+    problemEvaluations, behavioralSessionsCompleted,
+  });
+
   return (
     <div style={{ flex: 1, overflowY: 'auto', padding: 22, background: 'var(--bg-deepwell)', minHeight: 0 }}>
 
@@ -218,13 +236,26 @@ const CareerCenter = () => {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         {COMPANIES.map(company => {
-          const canAfford = gold >= company.cost;
           const isSelected = activeId === company.id;
-          const rarityLabel = company.offerMultiplier >= 2 ? 'Legendary' : company.offerMultiplier >= 1.5 ? 'Epic' : 'Rare';
-          const tierLabel   = company.difficulty >= 5 ? 'L+' : company.difficulty >= 4 ? 'SR' : 'MID';
-          const tierColor   = tierLabel === 'L+' ? 'var(--orchid)' : tierLabel === 'SR' ? 'var(--amber)' : 'var(--teal)';
-          const tierBed     = tierLabel === 'L+' ? 'var(--orchid-bed)' : tierLabel === 'SR' ? 'var(--amber-bed)' : 'var(--teal-bed)';
-          const tierDim     = tierLabel === 'L+' ? 'var(--orchid-dim)' : tierLabel === 'SR' ? 'var(--amber-dim)' : 'var(--teal-dim)';
+          const rarityLabel = company.offerMultiplier >= 3 ? 'Legendary' : company.offerMultiplier >= 2 ? 'Epic' : company.offerMultiplier >= 1.5 ? 'Rare' : 'Common';
+
+          // Difficulty label covering all 5 tiers
+          const tierLabel =
+            company.difficulty >= 5 ? 'L+' :
+            company.difficulty >= 4 ? 'SR' :
+            company.difficulty >= 3 ? 'MID' :
+            company.difficulty >= 2 ? 'JR' : 'INT';
+          const tierColor = tierLabel === 'L+' ? 'var(--orchid)' : tierLabel === 'SR' ? 'var(--amber)' : 'var(--teal)';
+          const tierBed   = tierLabel === 'L+' ? 'var(--orchid-bed)' : tierLabel === 'SR' ? 'var(--amber-bed)' : 'var(--teal-bed)';
+          const tierDim   = tierLabel === 'L+' ? 'var(--orchid-dim)' : tierLabel === 'SR' ? 'var(--amber-dim)' : 'var(--teal-dim)';
+
+          // Grade certification
+          const isCertified       = certifiedGrades.includes(company.id);
+          const certifiesNextGrade = COMPANY_CERTIFIES_GRADE[company.id] === readiness.targetGrade;
+          const costMultiplier    = certifiesNextGrade ? selectInterviewCostMultiplier(readiness.overall) : 1.0;
+          const effectiveCost     = Math.ceil(company.cost * costMultiplier);
+          const canAfford         = gold >= effectiveCost;
+          const costAdjusted      = certifiesNextGrade && costMultiplier > 1.0 && company.cost > 0;
           return (
             <div
               key={company.id}
@@ -242,15 +273,21 @@ const CareerCenter = () => {
                   {company.name[0]}
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2, flexWrap: 'wrap' as const }}>
                     <h2 style={{ margin: 0, fontSize: 16 }}>
                       {company.name.split(' ')[0]}{' '}
                       <em>{company.name.split(' ').slice(1).join(' ')}</em>
                     </h2>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.14em', color: tierColor, background: tierBed, border: `1px solid ${tierDim}`, borderRadius: 3, padding: '2px 6px' }}>{tierLabel}</span>
+                    {isCertified && (
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--teal)', background: 'var(--teal-bed)', border: '1px solid var(--teal-dim)', borderRadius: 3, padding: '2px 6px' }}>✓ CERTIFIED</span>
+                    )}
+                    {certifiesNextGrade && !isCertified && (
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--amber)', background: 'var(--amber-bed)', border: '1px solid var(--amber-dim)', borderRadius: 3, padding: '2px 6px' }}>NEXT CERT</span>
+                    )}
                   </div>
                   <div className="kicker" style={{ marginBottom: 0 }}>
-                    {['★','★★','★★★'][company.difficulty - 2] ?? '★'} diff {company.difficulty}/5 · {company.questionsCount} q
+                    {'★'.repeat(Math.max(1, company.difficulty))} diff {company.difficulty}/5 · {company.questionsCount} q
                   </div>
                 </div>
               </div>
@@ -262,19 +299,26 @@ const CareerCenter = () => {
 
               {isSelected && (
                 <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px dashed var(--amber-faint)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-                  {canAfford
-                    ? <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
-                        Entry fee: <span style={{ color: 'var(--amber)' }}>{company.cost} ◈</span>
+                  <div style={{ flex: 1 }}>
+                    {canAfford ? (
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
+                        {effectiveCost === 0
+                          ? <span style={{ color: 'var(--teal)' }}>Free entry</span>
+                          : <>Entry fee: <span style={{ color: costAdjusted ? 'var(--rust)' : 'var(--amber)' }}>{effectiveCost} ◈</span>
+                            {costAdjusted && <span style={{ color: 'var(--rust)', marginLeft: 4 }}>(readiness {readiness.overall}%)</span>}</>
+                        }
                       </div>
-                    : <div className="verdict-box crit" style={{ flex: 1, marginTop: 0 }}>
+                    ) : (
+                      <div className="verdict-box crit" style={{ marginTop: 0 }}>
                         <div className="k">Insufficient Gold</div>
-                        <div className="v rust" style={{ fontSize: 11 }}>Need {company.cost} ◈ to start this interview</div>
+                        <div className="v rust" style={{ fontSize: 11 }}>Need {effectiveCost} ◈ · have {gold} ◈</div>
                       </div>
-                  }
+                    )}
+                  </div>
                   <button
                     className="cta-jumbo"
                     disabled={!canAfford}
-                    onClick={e => { e.stopPropagation(); startCompanyRaid(company.id); }}
+                    onClick={e => { e.stopPropagation(); startCompanyRaid(company.id, effectiveCost); }}
                     style={{ opacity: canAfford ? 1 : 0.4, flexShrink: 0 }}
                   >
                     Start Interview <span className="arrow">›</span>
@@ -289,34 +333,64 @@ const CareerCenter = () => {
   );
 };
 
-// Right panel — tips / offer detail
-const CareerRight = () => (
-  <div className="scroll">
-    <div className="instruction">
-      <div className="lbl">Interview Strategy</div>
-      <div className="body">
-        Проходи собеседования только после практики в <em>Арене</em>. Начни с <em>Local Startup</em> для первого оффера — он даст базовый EXP-множитель.
-      </div>
-    </div>
+// Right panel — grade readiness checklist + tips
+const CareerRight = () => {
+  const currentGrade               = useGameStore(s => s.currentGrade);
+  const targetRole                 = useGameStore(s => s.targetRole);
+  const clearedQuestions           = useGameStore(s => s.clearedQuestions);
+  const archiveLogs                = useGameStore(s => s.archiveLogs);
+  const problemEvaluations         = useGameStore(s => s.problemEvaluations);
+  const behavioralSessionsCompleted = useGameStore(s => s.behavioralSessionsCompleted);
 
-    <div className="rail-card" style={{ marginTop: 14 }}>
-      <div className="rt"><span>OFFER RARITIES</span></div>
-      <div className="kv-grid">
-        <span className="k" style={{ color: 'var(--amber)' }}>Legendary</span><span className="v amber">×3.25 EXP</span>
-        <span className="k" style={{ color: 'var(--orchid)' }}>Epic</span>      <span className="v" style={{ color: 'var(--orchid)' }}>×2.10 EXP</span>
-        <span className="k" style={{ color: 'var(--teal)' }}>Rare</span>       <span className="v teal">×1.55 EXP</span>
-        <span className="k">Common</span>     <span className="v">×1.20 EXP</span>
-      </div>
-    </div>
+  const readiness = selectGradeReadiness({
+    currentGrade, targetRole, clearedQuestions, archiveLogs,
+    problemEvaluations, behavioralSessionsCompleted,
+  });
 
-    <div className="rail-card" style={{ marginTop: 8, borderLeft: '3px solid var(--rust)' }}>
-      <div className="rt"><span style={{ color: 'var(--rust)' }}>Debt Warning</span></div>
-      <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.55 }}>
-        Редкие офферы (Epic, Legendary) начисляют техдолг каждую неделю. Следи за балансом в Архиве.
+  return (
+    <div className="scroll">
+      {/* Grade progress badge */}
+      <div style={{ marginBottom: 12 }}>
+        <GradeBadge grade={currentGrade} roleId={targetRole} />
+      </div>
+
+      {/* Grade readiness checklist */}
+      {readiness.gateConfig && (
+        <div className="rail-card" style={{ marginBottom: 14 }}>
+          <div className="rt">
+            <span>GRADE READINESS · {readiness.targetGrade.toUpperCase()}</span>
+          </div>
+          <GradeGateChecklist readiness={readiness} />
+        </div>
+      )}
+
+      {/* Offer rarities */}
+      <div className="rail-card" style={{ marginTop: 8 }}>
+        <div className="rt"><span>OFFER RARITIES</span></div>
+        <div className="kv-grid">
+          <span className="k" style={{ color: 'var(--amber)' }}>Legendary</span><span className="v amber">×3.5 EXP</span>
+          <span className="k" style={{ color: 'var(--orchid)' }}>Epic</span>     <span className="v" style={{ color: 'var(--orchid)' }}>×2.10 EXP</span>
+          <span className="k" style={{ color: 'var(--teal)' }}>Rare</span>      <span className="v teal">×1.55 EXP</span>
+          <span className="k">Common</span>    <span className="v">×1.20 EXP</span>
+        </div>
+      </div>
+
+      <div className="rail-card" style={{ marginTop: 8, borderLeft: '3px solid var(--rust)' }}>
+        <div className="rt"><span style={{ color: 'var(--rust)' }}>Debt Warning</span></div>
+        <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.55 }}>
+          Редкие офферы (Epic, Legendary) начисляют техдолг каждую неделю. Следи за балансом в Архиве.
+        </div>
+      </div>
+
+      <div className="instruction" style={{ marginTop: 8 }}>
+        <div className="lbl">Soft Gates</div>
+        <div className="body">
+          Низкая готовность увеличивает стоимость входа (<em>×1.5</em> при 60–79%, <em>×2.0</em> при &lt;60%). Кнопка никогда не блокируется.
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 export const CareerPage = () => {
   useDevHelper();

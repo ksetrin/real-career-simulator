@@ -231,7 +231,8 @@ export interface RaidSlice {
   setRaidState: (state: RaidState) => void;
   setRaidUserAnswer: (ans: string | ((prev: string) => string)) => void;
   startRaid: () => void;
-  startCompanyRaid: (companyId: string) => void;
+  /** @param overrideCost — adjusted entry fee (soft-gate multiplier); defaults to company.cost */
+  startCompanyRaid: (companyId: string, overrideCost?: number) => void;
   advanceRaid: (newAnswers: string[]) => void;
   beginRaidEvaluation: (newAnswers: string[]) => void;
   applyRaidResult: (payload: RaidResultPayload) => void;

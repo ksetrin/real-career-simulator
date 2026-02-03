@@ -126,10 +126,12 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
       };
     }),
 
-  startCompanyRaid: (companyId) =>
+  startCompanyRaid: (companyId, overrideCost) =>
     set((state: BaseGameState) => {
       const company = COMPANIES.find(c => c.id === companyId);
-      if (!company || state.gold < company.cost) return {};
+      if (!company) return {};
+      const entryCost = overrideCost ?? company.cost;
+      if (state.gold < entryCost) return {};
       const companyQs = allQuestions
         .filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1)
         .sort(() => 0.5 - Math.random())
@@ -141,7 +143,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
         raidUserAnswer: '',
         targetCompanyId: companyId,
         raidState: 'active',
-        gold: state.gold - company.cost,
+        gold: state.gold - entryCost,
         rolledOffer: null,
       };
     }),

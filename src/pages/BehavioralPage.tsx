@@ -10,6 +10,7 @@ const STAR_FIELDS = [
 
 export const BehavioralPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
+  const incrementBehavioralSessions = useGameStore(s => s.actions.incrementBehavioralSessions);
 
   const {
     currentQuestion, questionIdx, totalQuestions,
@@ -115,7 +116,7 @@ export const BehavioralPage = () => {
             <div style={{ display: 'flex', gap: 8 }}>
               {questionIdx + 1 < totalQuestions
                 ? <button className="cta-jumbo" onClick={nextQuestion}>Next Question <span className="arrow">›</span></button>
-                : <button className="cta-jumbo" onClick={() => setCurrentView('studio')}>Complete Session <span className="arrow">›</span></button>
+                : <button className="cta-jumbo" onClick={() => { incrementBehavioralSessions(); setCurrentView('studio'); }}>Complete Session <span className="arrow">›</span></button>
               }
               <button className="btn btn-ghost" onClick={reset}>Reset</button>
             </div>

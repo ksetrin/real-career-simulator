@@ -11,6 +11,7 @@ import { LEARNING_PATHS } from '../features/learning-paths/data/paths';
 import type { ViewType, ArchiveEntry } from '../shared/types';
 import { isFeatureUnlocked } from '../entities/player/lib/onboarding';
 import { LevelBadge } from '../entities/player/ui/LevelBadge';
+import { GradeProgressCard } from '../entities/player/ui/GradeProgressCard';
 
 // ─────────────────────────────────────────────
 // Directive logic — smart "what to do now"
@@ -259,8 +260,13 @@ const DashboardLeft = () => {
     <div className="scroll">
 
       {/* Operator Level Badge */}
-      <div style={{ marginBottom: 16 }}>
+      <div style={{ marginBottom: 8 }}>
         <LevelBadge level={level} />
+      </div>
+
+      {/* Career Grade Progress */}
+      <div style={{ marginBottom: 16 }}>
+        <GradeProgressCard />
       </div>
 
       {/* Directive */}

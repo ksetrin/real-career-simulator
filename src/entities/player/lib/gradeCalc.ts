@@ -262,11 +262,19 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
       ? Math.min(1, currentBehavioral / gateConfig.behavioralRequired)
       : 1;
 
+  const refactorsProgress =
+    gateConfig.refactorsRequired > 0
+      ? Math.min(1, currentRefactors / gateConfig.refactorsRequired)
+      : 1;
+
+  // Weights: coverage 40%, avg score 25%, tech debt 10%, problems 10%, refactors 5%, behavioral 10%
+  // Refactors moved out of avgScore weight (30→25) to reflect active code-quality work.
   const overall = Math.round(
-    coverageProgress  * 40 +
-    avgScoreProgress  * 30 +
-    techDebtProgress  * 10 +
-    problemsProgress  * 10 +
+    coverageProgress   * 40 +
+    avgScoreProgress   * 25 +
+    techDebtProgress   * 10 +
+    problemsProgress   * 10 +
+    refactorsProgress  *  5 +
     behavioralProgress * 10,
   );
 

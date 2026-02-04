@@ -413,16 +413,18 @@ describe('selectGradeReadiness — allHardRequirementsMet', () => {
   });
 });
 
-// ─── overall composite score (weights: cov 40%, score 30%, debt 10%, probs 10%, behav 10%) ──
+// ─── overall composite score (weights: cov 40%, avgScore 25%, debt 10%, probs 10%, refactors 5%, behav 10%) ──
 
 describe('selectGradeReadiness — overall composite score', () => {
-  it('is 20 on cold start (zero-requirement behavioral and debt gates still contribute)', () => {
-    // coverageProgress=0 → 0; avgScoreProgress=0 → 0
-    // techDebtProgress=1 (0 debt ≤ max 10) → 10
-    // problemsProgress=0 (required 1, have 0) → 0
-    // behavioralProgress=1 (required 0) → 10
-    // overall = 0+0+10+0+10 = 20
-    expect(selectGradeReadiness(base).overall).toBe(20);
+  it('is 25 on cold start (zero-requirement refactors, behavioral, debt still contribute)', () => {
+    // coverageProgress=0 → 0×40 = 0
+    // avgScoreProgress=0 (no logs, but questions exist) → 0×25 = 0
+    // techDebtProgress=1 (0 debt ≤ max 10) → 1×10 = 10
+    // problemsProgress=0 (required 1, have 0) → 0×10 = 0
+    // refactorsProgress=1 (intern requires 0) → 1×5 = 5
+    // behavioralProgress=1 (intern requires 0) → 1×10 = 10
+    // overall = 0+0+10+0+5+10 = 25
+    expect(selectGradeReadiness(base).overall).toBe(25);
   });
 
   it('is 100 when all requirements are fully satisfied', () => {
@@ -452,15 +454,39 @@ describe('selectGradeReadiness — overall composite score', () => {
     expect(someProgress.overall).toBeGreaterThan(noProgress.overall);
   });
 
-  it('matches the weighted formula: coverageProgress×40 + scoreProgress×30 + debtProgress×10 + problemsProgress×10 + behavioralProgress×10', () => {
+  it('matches the weighted formula: cov×40 + avgScore×25 + debt×10 + problems×10 + refactors×5 + behavioral×10', () => {
     // Clear js-1,js-2 (2/4 js = 0.5 coverage); rest = 0
     // avgCoreCoverage = 0.5/6 = 0.0833; coverageProgress = 0.0833/0.40 = 0.2083 → ×40 = 8.33
-    // avgScoreProgress = 0 → ×30 = 0
+    // avgScoreProgress = 0 (no logs) → ×25 = 0
     // techDebtProgress = 1 → ×10 = 10
     // problemsProgress = 0 → ×10 = 0
-    // behavioralProgress = 1 → ×10 = 10
-    // overall = Math.round(8.33 + 0 + 10 + 0 + 10) = Math.round(28.33) = 28
+    // refactorsProgress = 1 (intern requires 0) → ×5 = 5
+    // behavioralProgress = 1 (intern requires 0) → ×10 = 10
+    // overall = Math.round(8.33 + 0 + 10 + 0 + 5 + 10) = Math.round(33.33) = 33
     const r = selectGradeReadiness({ ...base, clearedQuestions: ['js-1', 'js-2'] });
-    expect(r.overall).toBe(28);
+    expect(r.overall).toBe(33);
+  });
+
+  it('refactorsProgress contributes exactly 5 points when required and completed (junior gate)', () => {
+    // junior gate (currentGrade: 'intern'): refactorsRequired=1, behavioralRequired=0
+    // Use same score=90 logs so avgScoreProgress is identical in both states;
+    // only refactorsProgress differs (0 vs 1 completed refactor).
+    const sharedLog = makeLog({ category: 'javascript', score: 90, refactored: false });
+
+    const withoutRefactors = selectGradeReadiness({
+      ...base,
+      currentGrade: 'intern',
+      archiveLogs: [sharedLog],
+    });
+    const withRefactors = selectGradeReadiness({
+      ...base,
+      currentGrade: 'intern',
+      // Add a second log that counts as a completed refactor — same score, refactored=true
+      archiveLogs: [sharedLog, makeLog({ category: 'javascript', score: 90, refactored: true })],
+    });
+    // avgScore: (90+90)/2 = 90 ≥ 72 → progress=1 in both cases
+    // techDebt: score ≥ 75 in both → 0 in both
+    // Only refactorsProgress differs: 0 → 1 (+5 points)
+    expect(withRefactors.overall - withoutRefactors.overall).toBe(5);
   });
 });

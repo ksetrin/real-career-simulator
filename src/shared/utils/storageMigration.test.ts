@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { z } from 'zod';
-import { safeParseStorage, getInitialStateFromOldKeys, EMPTY_TELEMETRY } from './storageMigration';
-import { DEFAULT_SKILLS } from '../constants';
+import { safeParseStorage } from './storageMigration';
 
 class LocalStorageMock {
   private store: Record<string, string> = {};
@@ -73,47 +72,5 @@ describe('storageMigration safe parsing and migration', () => {
     });
   });
 
-  describe('getInitialStateFromOldKeys migration orchestrator', () => {
-    it('should fallback to clean default states when localStorage is empty', () => {
-      const state = getInitialStateFromOldKeys();
-      expect(state.exp).toBe(0);
-      expect(state.level).toBe(1);
-      expect(state.skills).toEqual(DEFAULT_SKILLS);
-      expect(state.telemetry).toEqual(EMPTY_TELEMETRY);
-      expect(state.focusHistory).toEqual([]);
-    });
 
-    it('should parse valid individual legacy keys correctly', () => {
-      mockLocalStorage.setItem('iid_exp', '250');
-      mockLocalStorage.setItem('iid_level', '4');
-      mockLocalStorage.setItem('iid_streak', '5');
-
-      const customSkills = {
-        react: { level: 2, exp: 50 },
-      };
-      mockLocalStorage.setItem('iid_skills', JSON.stringify(customSkills));
-
-      const state = getInitialStateFromOldKeys();
-      expect(state.exp).toBe(250);
-      expect(state.level).toBe(4);
-      expect(state.streak).toBe(5);
-      expect(state.skills).toEqual(customSkills);
-    });
-
-    it('should gracefully handle invalid legacy individual keys', () => {
-      mockLocalStorage.setItem('iid_exp', '-10'); // Below min = 0
-      mockLocalStorage.setItem('iid_level', 'invalid'); // NaN
-      mockLocalStorage.setItem('iid_skills', '{ broken }'); // JSON Parse error
-
-      const state = getInitialStateFromOldKeys();
-      expect(state.exp).toBe(0); // Fallback
-      expect(state.level).toBe(1); // Fallback
-      expect(state.skills).toEqual(DEFAULT_SKILLS); // Fallback
-
-      // Corrupted items must be removed
-      expect(mockLocalStorage.getItem('iid_exp')).toBeNull();
-      expect(mockLocalStorage.getItem('iid_level')).toBeNull();
-      expect(mockLocalStorage.getItem('iid_skills')).toBeNull();
-    });
-  });
 });

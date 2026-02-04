@@ -10,7 +10,6 @@ import { createArchiveSlice } from '../../entities/archive/model/archiveSlice';
 import { createRaidSlice } from '../../entities/raid/model/raidSlice';
 import { createSkillsSlice } from '../../entities/skills/model/skillsSlice';
 import { createOnboardingSlice } from '../../entities/player/model/onboardingSlice';
-import { getInitialStateFromOldKeys } from '../../shared/utils/storageMigration';
 import { COMPANIES } from '../../shared/constants';
 import type { Offer } from '../../shared/types';
 
@@ -26,33 +25,6 @@ export const useGameStoreImpl = create<GameState>()(
       const raid = createRaidSlice(set, get, store);
       const skills = createSkillsSlice(set, get, store);
       const onboarding = createOnboardingSlice(set, get, store);
-      const legacy = getInitialStateFromOldKeys();
-
-      const migratedOffers: Offer[] = [];
-      if (Array.isArray(legacy.offers)) {
-        legacy.offers.forEach((offerId: string) => {
-          const company = COMPANIES.find(c => c.id === offerId);
-          if (company) {
-            migratedOffers.push({
-              id: crypto.randomUUID(),
-              companyName: company.name,
-              rarity: 'Common',
-              multipliers: {
-                exp: company.offerMultiplier,
-                gold: company.offerMultiplier,
-              },
-              techDebtPenalty: 0,
-            });
-          }
-        });
-      }
-
-      const typedLegacy = {
-        ...legacy,
-        offers: migratedOffers,
-        activeOffer: null as Offer | null,
-        rolledOffer: null as Offer | null,
-      };
 
       return {
         ...app,
@@ -64,7 +36,6 @@ export const useGameStoreImpl = create<GameState>()(
         ...raid,
         ...skills,
         ...onboarding,
-        ...typedLegacy,
         actions: {
           setCurrentView: app.setCurrentView,
           unlockSkill: skills.unlockSkill,

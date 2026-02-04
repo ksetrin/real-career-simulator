@@ -1,9 +1,22 @@
+import { useGameStore } from '../../../shared/store/useGameStore';
+
 interface LevelBadgeProps {
   level: number;
 }
 
+const GRADE_LABELS: Record<string, string> = {
+  ungraded: 'UNGRADED',
+  intern: 'INTERN',
+  junior: 'JUNIOR',
+  middle: 'MIDDLE',
+  senior: 'SENIOR',
+  techlead: 'TECH LEAD',
+};
+
 export const LevelBadge = ({ level }: LevelBadgeProps) => {
+  const currentGrade = useGameStore(state => state.currentGrade);
   const isMaxLvl = level >= 100;
+  const statusText = isMaxLvl ? 'ARCHITECT' : (GRADE_LABELS[currentGrade] || String(currentGrade).toUpperCase());
   
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -27,9 +40,10 @@ export const LevelBadge = ({ level }: LevelBadgeProps) => {
           OPERATOR STATUS
         </div>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 600, color: 'var(--teal)', letterSpacing: '0.05em', textTransform: 'uppercase' as const }}>
-          {isMaxLvl ? 'ARCHITECT' : level >= 20 ? 'SENIOR' : level >= 10 ? 'MIDDLE' : level >= 5 ? 'JUNIOR' : 'INTERN'}
+          {statusText}
         </div>
       </div>
     </div>
   );
 };
+

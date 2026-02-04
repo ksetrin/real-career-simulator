@@ -354,12 +354,9 @@ const CareerRight = () => {
         <GradeBadge grade={currentGrade} roleId={targetRole} />
       </div>
 
-      {/* Grade readiness checklist */}
+      {/* Grade readiness checklist — self-contained rail-card, no outer wrapper */}
       {readiness.gateConfig && (
-        <div className="rail-card" style={{ marginBottom: 14 }}>
-          <div className="rt">
-            <span>GRADE READINESS · {readiness.targetGrade.toUpperCase()}</span>
-          </div>
+        <div style={{ marginBottom: 14 }}>
           <GradeGateChecklist readiness={readiness} />
         </div>
       )}

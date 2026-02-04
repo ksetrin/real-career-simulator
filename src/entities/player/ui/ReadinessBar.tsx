@@ -9,54 +9,71 @@ import {
 interface ReadinessBarProps {
   /** Readiness 0–100 */
   value: number;
-  /** Show the percentage label and status hint below the bar (default true) */
+  /** Show percentage label and status hint below the bar (default true) */
   showLabel?: boolean;
-  /** Additional Tailwind classes on the wrapper */
-  className?: string;
 }
 
 const barColor = (v: number): string => {
-  if (v >= READINESS_THRESHOLD_HIGH) return 'bg-emerald-500';
-  if (v >= READINESS_THRESHOLD_MID)  return 'bg-amber-500';
-  return 'bg-red-500';
+  if (v >= READINESS_THRESHOLD_HIGH) return 'var(--teal)';
+  if (v >= READINESS_THRESHOLD_MID)  return 'var(--amber)';
+  return 'var(--rust)';
 };
 
-const statusHint = (v: number): { label: string; cls: string } => {
+const statusHint = (v: number): { label: string; color: string } => {
   if (v >= READINESS_THRESHOLD_HIGH)
-    return { label: 'Ready — normal cost', cls: 'text-emerald-400' };
+    return { label: 'Ready — normal cost', color: 'var(--teal)' };
   if (v >= READINESS_THRESHOLD_MID)
-    return { label: `Risk premium ×${READINESS_COST_MULTIPLIER_MID}`, cls: 'text-amber-400' };
+    return { label: `Risk premium ×${READINESS_COST_MULTIPLIER_MID}`, color: 'var(--amber)' };
   return {
     label: `⚠ Low readiness — cost ×${READINESS_COST_MULTIPLIER_LOW}`,
-    cls: 'text-red-400',
+    color: 'var(--rust)',
   };
 };
 
 /**
  * Thin progress bar with optional status label.
  * Colour-codes by readiness threshold matching the soft-gate cost tiers.
+ * Uses project design-system CSS variables exclusively — no Tailwind.
  */
-export const ReadinessBar: React.FC<ReadinessBarProps> = ({
-  value,
-  showLabel = true,
-  className = '',
-}) => {
+export const ReadinessBar: React.FC<ReadinessBarProps> = ({ value, showLabel = true }) => {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
-  const hint = statusHint(clamped);
+  const hint    = statusHint(clamped);
 
   return (
-    <div className={`w-full ${className}`}>
-      <div className="relative h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-        <div
-          className={`absolute inset-y-0 left-0 ${barColor(clamped)} transition-all duration-500 ease-out rounded-full`}
-          style={{ width: `${clamped}%` }}
-        />
+    <div style={{ width: '100%' }}>
+      {/* Track */}
+      <div style={{
+        position: 'relative',
+        height: 4,
+        background: 'var(--bg-03)',
+        borderRadius: 'var(--r-sm)',
+        overflow: 'hidden',
+      }}>
+        {/* Fill */}
+        <div style={{
+          position: 'absolute',
+          top: 0, bottom: 0, left: 0,
+          width: `${clamped}%`,
+          background: barColor(clamped),
+          borderRadius: 'var(--r-sm)',
+          transition: 'width 400ms ease',
+        }} />
       </div>
 
       {showLabel && (
-        <div className="flex items-center justify-between mt-1">
-          <span className="text-xs font-mono text-zinc-500">{clamped}%</span>
-          <span className={`text-xs font-mono ${hint.cls}`}>{hint.label}</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 9,
+            color: 'var(--ink-04)', letterSpacing: '0.06em',
+          }}>
+            {clamped}%
+          </span>
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 9,
+            color: hint.color, letterSpacing: '0.04em',
+          }}>
+            {hint.label}
+          </span>
         </div>
       )}
     </div>

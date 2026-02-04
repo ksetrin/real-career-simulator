@@ -14,99 +14,121 @@ import { ReadinessBar } from './ReadinessBar';
  * - Readiness bar towards next grade certification
  * - Top-3 coverage gaps in core categories
  * - Hint about what to do next
+ *
+ * Uses project design-system CSS variables and .rail-card/.kv-grid classes.
  */
 export const GradeProgressCard: React.FC = () => {
-  const currentGrade = useGameStore((s) => s.currentGrade);
-  const targetRole = useGameStore((s) => s.targetRole);
-  const clearedQuestions = useGameStore((s) => s.clearedQuestions);
-  const archiveLogs = useGameStore((s) => s.archiveLogs);
-  const problemEvaluations = useGameStore((s) => s.problemEvaluations);
+  const currentGrade               = useGameStore((s) => s.currentGrade);
+  const targetRole                 = useGameStore((s) => s.targetRole);
+  const clearedQuestions           = useGameStore((s) => s.clearedQuestions);
+  const archiveLogs                = useGameStore((s) => s.archiveLogs);
+  const problemEvaluations         = useGameStore((s) => s.problemEvaluations);
   const behavioralSessionsCompleted = useGameStore((s) => s.behavioralSessionsCompleted);
 
   const readiness = selectGradeReadiness({
-    currentGrade,
-    targetRole,
-    clearedQuestions,
-    archiveLogs,
-    problemEvaluations,
-    behavioralSessionsCompleted,
+    currentGrade, targetRole, clearedQuestions,
+    archiveLogs, problemEvaluations, behavioralSessionsCompleted,
   });
 
-  const isMaxGrade = currentGrade === 'techlead';
+  const isMaxGrade     = currentGrade === 'techlead';
   const nextGradeLabel = GRADE_LABELS[readiness.targetGrade];
 
-  // Three weakest core categories sorted by coverage ascending
+  // Three weakest core categories (most coverage gap first)
   const topGaps = [...readiness.coreCategories]
     .filter((c) => c.totalQuestions > 0)
     .sort((a, b) => a.coverage - b.coverage)
     .slice(0, 3);
 
-  return (
-    <div className="rounded-lg border border-zinc-700/60 bg-zinc-900 p-4 space-y-3">
-      {/* Header row */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1">
-          <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-            Career Grade
-          </p>
-          <GradeBadge grade={currentGrade} roleId={targetRole} />
-        </div>
+  // Pill colour for overall %
+  const overallPillMod = readiness.overall >= 80 ? 'teal'
+    : readiness.overall >= 60 ? 'amber'
+    : 'rust';
 
+  return (
+    <div className="rail-card">
+      {/* ── Header row ─────────────────────────────────────────── */}
+      <div className="rt">
+        <span>Career Grade</span>
+        <span className="grow" />
         {!isMaxGrade && (
-          <div className="text-right shrink-0">
-            <p className="text-[10px] font-mono text-zinc-500">
-              Next: {nextGradeLabel}
-            </p>
-            <p className="text-sm font-bold font-mono text-zinc-100">
-              {readiness.overall}%
-            </p>
-          </div>
+          <span className={`pill ${overallPillMod}`}>
+            {readiness.overall}%
+          </span>
         )}
       </div>
 
-      {/* Progress bar */}
-      {!isMaxGrade && readiness.gateConfig && (
-        <ReadinessBar value={readiness.overall} showLabel={false} />
-      )}
+      {/* ── Grade badge + next target ──────────────────────────── */}
+      <div style={{
+        display: 'flex', alignItems: 'center',
+        justifyContent: 'space-between', marginBottom: 10,
+      }}>
+        <GradeBadge grade={currentGrade} roleId={targetRole} />
+        {!isMaxGrade && (
+          <span style={{
+            fontFamily: 'var(--font-mono)', fontSize: 9,
+            color: 'var(--ink-05)', letterSpacing: '0.12em',
+          }}>
+            NEXT: {nextGradeLabel.toUpperCase()}
+          </span>
+        )}
+      </div>
 
-      {/* Coverage gaps */}
-      {!isMaxGrade && topGaps.length > 0 && (
-        <div className="space-y-1.5">
-          <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-            Coverage gaps (Tier {readiness.gateConfig?.tier})
-          </p>
-          {topGaps.map((cat) => (
-            <div
-              key={cat.category}
-              className="flex items-center justify-between text-xs font-mono"
-            >
-              <span className="text-zinc-400">
-                {CATEGORY_LABELS[cat.category] ?? cat.category}
-              </span>
-              <span className={cat.coverageMet ? 'text-emerald-400' : 'text-zinc-500'}>
-                {Math.round(cat.coverage * 100)}%
-                <span className="text-zinc-700">
-                  {' '}/ {Math.round((readiness.gateConfig?.coreCoverage ?? 0) * 100)}%
-                </span>
-              </span>
-            </div>
-          ))}
+      {/* ── Readiness bar ──────────────────────────────────────── */}
+      {!isMaxGrade && readiness.gateConfig && (
+        <div style={{ marginBottom: 10 }}>
+          <ReadinessBar value={readiness.overall} showLabel={false} />
         </div>
       )}
 
-      {/* Footer hint */}
+      {/* ── Coverage gaps ──────────────────────────────────────── */}
+      {!isMaxGrade && topGaps.length > 0 && (
+        <div style={{ marginBottom: 8 }}>
+          <div style={{
+            fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em',
+            textTransform: 'uppercase', color: 'var(--ink-05)', marginBottom: 6,
+          }}>
+            Coverage gaps · Tier {readiness.gateConfig?.tier}
+          </div>
+          <div className="kv-grid" style={{ fontSize: 10 }}>
+            {topGaps.map((cat) => (
+              <React.Fragment key={cat.category}>
+                <span className="k">
+                  {CATEGORY_LABELS[cat.category] ?? cat.category}
+                </span>
+                <span className={`v${cat.coverageMet ? ' teal' : ''}`}>
+                  {Math.round(cat.coverage * 100)}%
+                  <span style={{ color: 'var(--ink-05)', marginLeft: 3, fontWeight: 400 }}>
+                    / {Math.round((readiness.gateConfig?.coreCoverage ?? 0) * 100)}%
+                  </span>
+                </span>
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ── Footer hint ────────────────────────────────────────── */}
       {!isMaxGrade && (
-        <div className="pt-1 border-t border-zinc-800">
-          <p className="text-[10px] font-mono text-zinc-600">
-            {readiness.allHardRequirementsMet
-              ? `✓ Ready — attempt ${nextGradeLabel} interview in Career`
-              : `Complete gaps above, then attempt ${nextGradeLabel} interview`}
-          </p>
+        <div style={{
+          paddingTop: 7,
+          borderTop: '1px solid var(--line-soft)',
+          fontFamily: 'var(--font-mono)', fontSize: 9,
+          letterSpacing: '0.06em',
+          color: readiness.allHardRequirementsMet ? 'var(--teal)' : 'var(--ink-05)',
+        }}>
+          {readiness.allHardRequirementsMet
+            ? `✓ Ready — attempt ${nextGradeLabel} interview in Career`
+            : `Complete gaps above, then attempt ${nextGradeLabel} interview`}
         </div>
       )}
 
       {isMaxGrade && (
-        <p className="text-xs font-mono text-amber-400">✦ Maximum grade achieved</p>
+        <div style={{
+          fontFamily: 'var(--font-mono)', fontSize: 10,
+          color: 'var(--amber)', letterSpacing: '0.1em',
+        }}>
+          ✦ Maximum grade achieved
+        </div>
       )}
     </div>
   );

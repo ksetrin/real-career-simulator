@@ -7,39 +7,56 @@ interface GradeGateChecklistProps {
   readiness: GradeReadiness;
 }
 
-// ─── Atomic check row ─────────────────────────────────────────────────────────
-const CheckRow: React.FC<{
-  met: boolean;
-  label: string;
-  detail?: string;
-}> = ({ met, label, detail }) => (
-  <div className="flex items-start gap-2 text-xs font-mono">
-    <span
-      className={`mt-px shrink-0 font-bold ${met ? 'text-emerald-400' : 'text-red-500'}`}
-      aria-label={met ? 'Requirement met' : 'Requirement not met'}
-    >
+// ─── Internal atoms ───────────────────────────────────────────────────────────
+
+const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{
+    fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em',
+    textTransform: 'uppercase', color: 'var(--ink-05)', marginBottom: 7,
+  }}>
+    {children}
+  </div>
+);
+
+const Divider: React.FC = () => (
+  <div style={{ borderTop: '1px solid var(--line-soft)', margin: '10px 0' }} />
+);
+
+const CheckRow: React.FC<{ met: boolean; label: string; detail?: string }> = ({
+  met, label, detail,
+}) => (
+  <div style={{
+    display: 'flex', alignItems: 'flex-start', gap: 7,
+    fontFamily: 'var(--font-mono)', fontSize: 10,
+  }}>
+    <span style={{
+      flexShrink: 0, fontWeight: 700, marginTop: 1,
+      color: met ? 'var(--teal)' : 'var(--rust)',
+    }}>
       {met ? '✓' : '✗'}
     </span>
-    <span className={met ? 'text-zinc-300' : 'text-zinc-400'}>
+    <span style={{ color: met ? 'var(--ink-02)' : 'var(--ink-04)' }}>
       {label}
       {detail && (
-        <span className="ml-1.5 text-zinc-600 tabular-nums">{detail}</span>
+        <span style={{ marginLeft: 6, color: 'var(--ink-05)' }}>{detail}</span>
       )}
     </span>
   </div>
 );
 
+// ─── Main component ───────────────────────────────────────────────────────────
+
 /**
  * Detailed gate-requirement checklist for the CareerPage sidebar.
  *
- * Displays:
- * - Overall readiness bar
- * - Per-category coverage mini-bars for core categories
- * - Individual gate checks (avg score, tech debt, problems, refactors, behavioral)
+ * Single .rail-card containing:
+ *   1. Overall readiness bar
+ *   2. Per-category coverage mini-bars for core categories
+ *   3. Individual gate requirement checks
+ *
+ * Uses project design-system CSS variables and .rail-card class — no Tailwind.
  */
-export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({
-  readiness,
-}) => {
+export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readiness }) => {
   if (!readiness.gateConfig) return null;
   const { gateConfig } = readiness;
 
@@ -52,58 +69,64 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({
       : 0;
 
   return (
-    <div className="space-y-4 text-sm">
-      {/* Overall readiness */}
-      <div className="space-y-1">
-        <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-          Overall Readiness
-        </p>
-        <ReadinessBar value={readiness.overall} />
-      </div>
+    <div className="rail-card">
+      <div className="rt"><span>Gate Checklist</span></div>
 
-      {/* Core category coverage */}
+      {/* ── 1. Overall readiness bar ────────────────────────────── */}
+      <SectionLabel>Overall Readiness</SectionLabel>
+      <ReadinessBar value={readiness.overall} />
+
+      {/* ── 2. Core category coverage ───────────────────────────── */}
       {readiness.coreCategories.length > 0 && (
-        <div className="space-y-2">
-          <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-            Core Coverage — Tier {gateConfig.tier}
-          </p>
-          {readiness.coreCategories.map((cat) => (
-            <div key={cat.category} className="space-y-0.5">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className={cat.coverageMet ? 'text-zinc-300' : 'text-zinc-500'}>
-                  {CATEGORY_LABELS[cat.category] ?? cat.category}
-                </span>
-                <span
-                  className={`tabular-nums ${cat.coverageMet ? 'text-emerald-400' : 'text-zinc-500'}`}
-                >
-                  {cat.clearedCount}/{cat.totalQuestions}
-                  <span className="text-zinc-600 ml-1">
-                    ({Math.round(cat.coverage * 100)}%)
+        <>
+          <Divider />
+          <SectionLabel>Core Coverage · Tier {gateConfig.tier}</SectionLabel>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {readiness.coreCategories.map((cat) => (
+              <div key={cat.category}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 3 }}>
+                  <span style={{
+                    fontFamily: 'var(--font-mono)', fontSize: 10,
+                    color: cat.coverageMet ? 'var(--ink-02)' : 'var(--ink-04)',
+                  }}>
+                    {CATEGORY_LABELS[cat.category] ?? cat.category}
                   </span>
-                </span>
-              </div>
-              {/* Mini progress bar scaled to the required coverage */}
-              <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    cat.coverageMet ? 'bg-emerald-500' : 'bg-zinc-600'
-                  }`}
-                  style={{
+                  <span style={{
+                    fontFamily: 'var(--font-mono)', fontSize: 10,
+                    fontVariantNumeric: 'tabular-nums',
+                    color: cat.coverageMet ? 'var(--teal)' : 'var(--ink-05)',
+                  }}>
+                    {cat.clearedCount}/{cat.totalQuestions}
+                    <span style={{ color: 'var(--ink-05)', marginLeft: 4 }}>
+                      ({Math.round(cat.coverage * 100)}%)
+                    </span>
+                  </span>
+                </div>
+                {/* Mini bar — scaled to the required coverage, not 100% */}
+                <div style={{
+                  height: 3,
+                  background: 'var(--bg-03)',
+                  borderRadius: 'var(--r-sm)',
+                  overflow: 'hidden',
+                }}>
+                  <div style={{
+                    height: '100%',
                     width: `${Math.min(100, (cat.coverage / gateConfig.coreCoverage) * 100)}%`,
-                  }}
-                />
+                    background: cat.coverageMet ? 'var(--teal)' : 'var(--amber-dim)',
+                    borderRadius: 'var(--r-sm)',
+                    transition: 'width 400ms ease',
+                  }} />
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </>
       )}
 
-      {/* Gate requirement checklist */}
-      <div className="space-y-2">
-        <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-          Gate Requirements
-        </p>
-
+      {/* ── 3. Gate requirement checklist ───────────────────────── */}
+      <Divider />
+      <SectionLabel>Gate Requirements</SectionLabel>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
         <CheckRow
           met={readiness.coreCovMet}
           label={`Core coverage ≥ ${Math.round(gateConfig.coreCoverage * 100)}% per category`}
@@ -141,10 +164,14 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({
         )}
       </div>
 
-      {/* Summary */}
-      <div className={`pt-2 border-t border-zinc-800 text-xs font-mono ${
-        readiness.allHardRequirementsMet ? 'text-emerald-400' : 'text-zinc-600'
-      }`}>
+      {/* ── Summary ─────────────────────────────────────────────── */}
+      <div style={{
+        marginTop: 10, paddingTop: 8,
+        borderTop: '1px solid var(--line-soft)',
+        fontFamily: 'var(--font-mono)', fontSize: 9.5,
+        letterSpacing: '0.06em',
+        color: readiness.allHardRequirementsMet ? 'var(--teal)' : 'var(--ink-05)',
+      }}>
         {readiness.allHardRequirementsMet
           ? '✓ All requirements met — good luck on the interview!'
           : 'Complete the requirements above to maximise your chances.'}

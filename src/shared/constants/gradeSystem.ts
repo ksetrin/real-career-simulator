@@ -61,6 +61,12 @@ export interface GradeGateConfig {
   refactorsRequired: number;
   /** Minimum behavioral (STAR) sessions completed */
   behavioralRequired: number;
+  /**
+   * When true, secondary coverage AND secondary avg score become hard requirements
+   * (included in allHardRequirementsMet) and contribute 5% to the composite score.
+   * False for Intern/Junior (advisory only), true for Middle/Senior (T-shaped enforcement).
+   */
+  enforceSecondary: boolean;
 }
 
 export const GRADE_GATES: Partial<Record<GradeId, GradeGateConfig>> = {
@@ -74,6 +80,7 @@ export const GRADE_GATES: Partial<Record<GradeId, GradeGateConfig>> = {
     problemsRequired:   1,
     refactorsRequired:  0,
     behavioralRequired: 0,
+    enforceSecondary:   false,
   },
   junior: {
     tier:               2,
@@ -85,6 +92,7 @@ export const GRADE_GATES: Partial<Record<GradeId, GradeGateConfig>> = {
     problemsRequired:   4,
     refactorsRequired:  1,
     behavioralRequired: 0,
+    enforceSecondary:   false,
   },
   middle: {
     tier:               3,
@@ -96,10 +104,11 @@ export const GRADE_GATES: Partial<Record<GradeId, GradeGateConfig>> = {
     problemsRequired:   7,
     refactorsRequired:  3,
     behavioralRequired: 1,
+    enforceSecondary:   true,   // T-shaped: secondary knowledge becomes a hard gate
   },
   senior: {
     tier:               4,
-    coreCoverage:       0.55,
+    coreCoverage:       0.65,   // raised from 0.55 — Senior must cover more breadth at Tier 4
     secondaryCoverage:  0.30,
     coreAvgScore:       80,
     secondaryAvgScore:  72,
@@ -107,6 +116,7 @@ export const GRADE_GATES: Partial<Record<GradeId, GradeGateConfig>> = {
     problemsRequired:   10,
     refactorsRequired:  3,
     behavioralRequired: 3,
+    enforceSecondary:   true,   // T-shaped: secondary knowledge becomes a hard gate
   },
   // techlead uses a special Mentor Bootcamp Path — no standard gate config
 };

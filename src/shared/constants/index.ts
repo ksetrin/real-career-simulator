@@ -63,6 +63,6 @@ export const COMPANIES: Company[] = [
   { id: 'tech_internship', name: 'Tech Internship Drive', cost: 0, difficulty: 1, questionsCount: 2, offerMultiplier: 0.8, icon: '[INTERN]', description: 'First step into the industry. Free entry — no financial barrier to starting your career.' },
   { id: 'startup', name: 'Local Startup', cost: 10, difficulty: 2, questionsCount: 3, offerMultiplier: 1.2, icon: '[STARTUP]', description: 'Fast-paced, product-focused. Junior certification: solid fundamentals and independence on small tasks.' },
   { id: 'fintech', name: 'FinTech Enterprise', cost: 20, difficulty: 3, questionsCount: 3, offerMultiplier: 1.5, icon: '[FINTECH]', description: 'Strict processes, high load. Middle certification: architectural trade-offs and feature ownership.' },
-  { id: 'bigtech', name: 'Global BigTech', cost: 50, difficulty: 4, questionsCount: 4, offerMultiplier: 2.0, icon: '[BIGTECH]', description: 'Senior certification. Tests deep architectural knowledge, system design, and code review leadership.' },
+  { id: 'bigtech', name: 'Global BigTech', cost: 50, difficulty: 4, questionsCount: 4, offerMultiplier: 2.0, icon: '[BIGTECH]', systemDesignRequired: 2, description: 'Senior certification. Tests deep architectural knowledge, system design, and code review leadership.' },
   { id: 'lead_interview', name: 'Lead Interview', cost: 100, difficulty: 5, questionsCount: 5, offerMultiplier: 3.5, icon: '[LEAD]', description: 'Tech Lead certification. Cross-team impact, mentoring track, and engineering-wide standards.' },
 ];

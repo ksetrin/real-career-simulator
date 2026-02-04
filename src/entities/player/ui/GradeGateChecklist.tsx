@@ -68,6 +68,12 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         )
       : 0;
 
+  const activeSecondary = readiness.secondaryCategories.filter((c) => c.totalQuestions > 0);
+  const avgSecondaryScore =
+    activeSecondary.length > 0
+      ? Math.round(activeSecondary.reduce((s, c) => s + c.averageScore, 0) / activeSecondary.length)
+      : 0;
+
   return (
     <div className="rail-card">
       <div className="rt"><span>Gate Checklist</span></div>
@@ -123,6 +129,50 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         </>
       )}
 
+      {/* ── 2b. Secondary category coverage (Middle/Senior only) ── */}
+      {gateConfig.enforceSecondary && activeSecondary.length > 0 && (
+        <>
+          <Divider />
+          <SectionLabel>Secondary Coverage</SectionLabel>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {activeSecondary.map((cat) => (
+              <div key={cat.category}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 3 }}>
+                  <span style={{
+                    fontFamily: 'var(--font-mono)', fontSize: 10,
+                    color: cat.coverageMet ? 'var(--ink-02)' : 'var(--ink-04)',
+                  }}>
+                    {CATEGORY_LABELS[cat.category] ?? cat.category}
+                  </span>
+                  <span style={{
+                    fontFamily: 'var(--font-mono)', fontSize: 10,
+                    fontVariantNumeric: 'tabular-nums',
+                    color: cat.coverageMet ? 'var(--teal)' : 'var(--ink-05)',
+                  }}>
+                    {cat.clearedCount}/{cat.totalQuestions}
+                    <span style={{ color: 'var(--ink-05)', marginLeft: 4 }}>
+                      ({Math.round(cat.coverage * 100)}%)
+                    </span>
+                  </span>
+                </div>
+                <div style={{
+                  height: 3, background: 'var(--bg-03)',
+                  borderRadius: 'var(--r-sm)', overflow: 'hidden',
+                }}>
+                  <div style={{
+                    height: '100%',
+                    width: `${Math.min(100, (cat.coverage / gateConfig.secondaryCoverage) * 100)}%`,
+                    background: cat.coverageMet ? 'var(--teal)' : 'var(--amber-dim)',
+                    borderRadius: 'var(--r-sm)',
+                    transition: 'width 400ms ease',
+                  }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
       {/* ── 3. Gate requirement checklist ───────────────────────── */}
       <Divider />
       <SectionLabel>Gate Requirements</SectionLabel>
@@ -136,6 +186,19 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
           label={`Core avg score ≥ ${gateConfig.coreAvgScore}`}
           detail={`now: ${avgCoreScore}`}
         />
+        {gateConfig.enforceSecondary && (
+          <>
+            <CheckRow
+              met={readiness.secondaryCovMet}
+              label={`Secondary coverage ≥ ${Math.round(gateConfig.secondaryCoverage * 100)}% per category`}
+            />
+            <CheckRow
+              met={readiness.secondaryAvgMet}
+              label={`Secondary avg score ≥ ${gateConfig.secondaryAvgScore}`}
+              detail={`now: ${avgSecondaryScore}`}
+            />
+          </>
+        )}
         <CheckRow
           met={readiness.techDebtMet}
           label={`Tech debt ≤ ${gateConfig.techDebtMax}`}

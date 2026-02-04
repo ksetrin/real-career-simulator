@@ -45,6 +45,10 @@ export interface GradeReadiness {
   // Individual gate checks
   coreCovMet: boolean;
   secondaryCovMet: boolean;
+  /** Average score met for every secondary category (vacuously true when !enforceSecondary) */
+  secondaryAvgMet: boolean;
+  /** Combined secondary gate: true when !enforceSecondary OR (secondaryCovMet && secondaryAvgMet) */
+  secondaryMet: boolean;
   avgScoreMet: boolean;
   techDebtMet: boolean;
   problemsMet: boolean;
@@ -145,6 +149,8 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
       secondaryCategories: [],
       coreCovMet: false,
       secondaryCovMet: false,
+      secondaryAvgMet: false,
+      secondaryMet: false,
       avgScoreMet: false,
       techDebtMet: false,
       problemsMet: false,
@@ -200,6 +206,16 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
   const avgScoreMet =
     coreReadiness.length === 0 || coreReadiness.every((r) => r.avgScoreMet);
 
+  // Secondary avg score: each secondary category must meet secondaryAvgScore
+  const secondaryAvgMet =
+    !gateConfig.enforceSecondary ||
+    secondaryReadiness.length === 0 ||
+    secondaryReadiness.every((r) => r.avgScoreMet);
+
+  // Secondary gate: enforced only for Middle+ (T-shaped requirement)
+  const secondaryMet =
+    !gateConfig.enforceSecondary || (secondaryCovMet && secondaryAvgMet);
+
   // Tech debt = legendary entries with score below acceptable threshold that have not been refactored
   const currentTechDebt = state.archiveLogs.filter(
     (e) =>
@@ -226,13 +242,16 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
   const allHardRequirementsMet =
     coreCovMet &&
     avgScoreMet &&
+    secondaryMet &&
     techDebtMet &&
     problemsMet &&
     refactorsMet &&
     behavioralMet;
 
   // ── Composite overall readiness (0–100) ──────────────────────────────────
-  // Weights: coverage 40%, avg score 30%, tech debt 10%, problems 10%, behavioral 10%
+  // Weights depend on enforceSecondary:
+  //   intern/junior (enforceSecondary=false): core 40%, avgScore 25%, debt 10%, probs 10%, refactors 5%, behavioral 10%
+  //   middle/senior (enforceSecondary=true):  core 35%, avgScore 25%, secondary 5%, debt 10%, probs 10%, refactors 5%, behavioral 10%
   const avgCoreCoverage =
     coreReadiness.length > 0
       ? coreReadiness.reduce((s, r) => s + r.coverage, 0) / coreReadiness.length
@@ -246,6 +265,14 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
         activeCoreWithQuestions.length
       : gateConfig.coreAvgScore; // assume met if no questions yet
   const avgScoreProgress = Math.min(1, avgCoreScore / gateConfig.coreAvgScore);
+
+  const avgSecondaryCoverage =
+    secondaryReadiness.length > 0
+      ? secondaryReadiness.reduce((s, r) => s + r.coverage, 0) / secondaryReadiness.length
+      : 0;
+  const secondaryCoverageProgress = gateConfig.enforceSecondary
+    ? Math.min(1, avgSecondaryCoverage / gateConfig.secondaryCoverage)
+    : 0;
 
   const techDebtProgress =
     gateConfig.techDebtMax > 0
@@ -267,15 +294,17 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
       ? Math.min(1, currentRefactors / gateConfig.refactorsRequired)
       : 1;
 
-  // Weights: coverage 40%, avg score 25%, tech debt 10%, problems 10%, refactors 5%, behavioral 10%
-  // Refactors moved out of avgScore weight (30→25) to reflect active code-quality work.
+  const coreWeight      = gateConfig.enforceSecondary ? 35 : 40;
+  const secondaryWeight = gateConfig.enforceSecondary ?  5 :  0;
+
   const overall = Math.round(
-    coverageProgress   * 40 +
-    avgScoreProgress   * 25 +
-    techDebtProgress   * 10 +
-    problemsProgress   * 10 +
-    refactorsProgress  *  5 +
-    behavioralProgress * 10,
+    coverageProgress           * coreWeight +
+    avgScoreProgress           * 25 +
+    secondaryCoverageProgress  * secondaryWeight +
+    techDebtProgress           * 10 +
+    problemsProgress           * 10 +
+    refactorsProgress          *  5 +
+    behavioralProgress         * 10,
   );
 
   return {
@@ -285,6 +314,8 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
     secondaryCategories: secondaryReadiness,
     coreCovMet,
     secondaryCovMet,
+    secondaryAvgMet,
+    secondaryMet,
     avgScoreMet,
     techDebtMet,
     problemsMet,

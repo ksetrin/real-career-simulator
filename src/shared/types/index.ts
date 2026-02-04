@@ -72,6 +72,9 @@ export interface Company {
   offerMultiplier: number;
   icon: string;
   description: string;
+  /** Optional: minimum system-design sessions required before this company certifies the grade.
+   *  Enforcement UI is shown; actual blocking will activate once the SD mini-game is built. */
+  systemDesignRequired?: number;
 }
 
 export interface QuizOption {

@@ -130,7 +130,8 @@ const CareerCenter = () => {
   const archiveLogs                = useGameStore(s => s.archiveLogs);
   const problemEvaluations         = useGameStore(s => s.problemEvaluations);
   const behavioralSessionsCompleted = useGameStore(s => s.behavioralSessionsCompleted);
-  const certifiedGrades            = useGameStore(s => s.certifiedGrades);
+  const certifiedGrades                = useGameStore(s => s.certifiedGrades);
+  const systemDesignSessionsCompleted  = useGameStore(s => s.systemDesignSessionsCompleted);
 
   const readiness = selectGradeReadiness({
     currentGrade, targetRole, clearedQuestions, archiveLogs,
@@ -250,12 +251,15 @@ const CareerCenter = () => {
           const tierDim   = tierLabel === 'L+' ? 'var(--orchid-dim)' : tierLabel === 'SR' ? 'var(--amber-dim)' : 'var(--teal-dim)';
 
           // Grade certification
-          const isCertified       = certifiedGrades.includes(company.id);
+          const isCertified        = certifiedGrades.includes(company.id);
           const certifiesNextGrade = COMPANY_CERTIFIES_GRADE[company.id] === readiness.targetGrade;
-          const costMultiplier    = certifiesNextGrade ? selectInterviewCostMultiplier(readiness.overall) : 1.0;
-          const effectiveCost     = Math.ceil(company.cost * costMultiplier);
-          const canAfford         = gold >= effectiveCost;
-          const costAdjusted      = certifiesNextGrade && costMultiplier > 1.0 && company.cost > 0;
+          const costMultiplier     = certifiesNextGrade ? selectInterviewCostMultiplier(readiness.overall) : 1.0;
+          const effectiveCost      = Math.ceil(company.cost * costMultiplier);
+          const canAfford          = gold >= effectiveCost;
+          const costAdjusted       = certifiesNextGrade && costMultiplier > 1.0 && company.cost > 0;
+          // System design gate (BigTech only) — shown informationally; enforcement activates once SD mini-game ships
+          const sdRequired         = company.systemDesignRequired ?? 0;
+          const sdMet              = sdRequired === 0 || systemDesignSessionsCompleted >= sdRequired;
           return (
             <div
               key={company.id}
@@ -299,7 +303,7 @@ const CareerCenter = () => {
 
               {isSelected && (
                 <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px dashed var(--amber-faint)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-                  <div style={{ flex: 1 }}>
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {canAfford ? (
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
                         {effectiveCost === 0
@@ -312,6 +316,13 @@ const CareerCenter = () => {
                       <div className="verdict-box crit" style={{ marginTop: 0 }}>
                         <div className="k">Insufficient Gold</div>
                         <div className="v rust" style={{ fontSize: 11 }}>Need {effectiveCost} ◈ · have {gold} ◈</div>
+                      </div>
+                    )}
+                    {sdRequired > 0 && (
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: sdMet ? 'var(--teal)' : 'var(--amber)' }}>
+                        {sdMet
+                          ? `✓ System Design · ${systemDesignSessionsCompleted}/${sdRequired} sessions`
+                          : `◎ System Design · ${systemDesignSessionsCompleted}/${sdRequired} sessions (coming soon)`}
                       </div>
                     )}
                   </div>

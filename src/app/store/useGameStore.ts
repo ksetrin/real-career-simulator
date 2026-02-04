@@ -117,6 +117,7 @@ export const useGameStoreImpl = create<GameState>()(
           certifyGrade: player.certifyGrade,
           setCurrentGrade: player.setCurrentGrade,
           incrementBehavioralSessions: player.incrementBehavioralSessions,
+          incrementSystemDesignSessions: player.incrementSystemDesignSessions,
         },
       } as GameState;
     },
@@ -196,6 +197,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (!Array.isArray(merged.certifiedGrades)) merged.certifiedGrades = [];
         if (!merged.gradeUnlockedAt || typeof merged.gradeUnlockedAt !== 'object') merged.gradeUnlockedAt = {};
         if (typeof merged.behavioralSessionsCompleted !== 'number') merged.behavioralSessionsCompleted = 0;
+        if (typeof merged.systemDesignSessionsCompleted !== 'number') merged.systemDesignSessionsCompleted = 0;
         if (merged.roleLastChangedAt === undefined) merged.roleLastChangedAt = null;
 
         // Backward compat: existing players who already chose a faction graduate onboarding

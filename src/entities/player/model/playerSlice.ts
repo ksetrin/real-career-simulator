@@ -123,6 +123,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   certifiedGrades: [] as string[],
   gradeUnlockedAt: {} as Record<string, number>,
   behavioralSessionsCompleted: 0,
+  systemDesignSessionsCompleted: 0,
   roleLastChangedAt: null as number | null,
 
   setInventory: (val) =>
@@ -449,6 +450,11 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   incrementBehavioralSessions: () =>
     set((state: BaseGameState) => ({
       behavioralSessionsCompleted: state.behavioralSessionsCompleted + 1,
+    })),
+
+  incrementSystemDesignSessions: () =>
+    set((state: BaseGameState) => ({
+      systemDesignSessionsCompleted: state.systemDesignSessionsCompleted + 1,
     })),
 });
 

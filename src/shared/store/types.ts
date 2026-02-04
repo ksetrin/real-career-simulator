@@ -127,11 +127,14 @@ export interface PlayerSlice {
   gradeUnlockedAt: Record<string, number>;
   /** Number of completed behavioral (STAR) sessions */
   behavioralSessionsCompleted: number;
+  /** Number of completed system-design sessions (used for BigTech certification gate) */
+  systemDesignSessionsCompleted: number;
   /** Unix timestamp of last specialisation change — null if never changed */
   roleLastChangedAt: number | null;
   certifyGrade: (companyId: string) => void;
   setCurrentGrade: (grade: GradeId) => void;
   incrementBehavioralSessions: () => void;
+  incrementSystemDesignSessions: () => void;
 }
 
 export interface EconomySlice {
@@ -278,6 +281,7 @@ export interface GameStoreActions {
   certifyGrade: PlayerSlice['certifyGrade'];
   setCurrentGrade: PlayerSlice['setCurrentGrade'];
   incrementBehavioralSessions: PlayerSlice['incrementBehavioralSessions'];
+  incrementSystemDesignSessions: PlayerSlice['incrementSystemDesignSessions'];
   // economy
   setGold: EconomySlice['setGold'];
   setCrypto: EconomySlice['setCrypto'];

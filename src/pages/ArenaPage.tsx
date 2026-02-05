@@ -19,14 +19,12 @@ import { CategorySelector } from '../features/toggle-category/ui/CategorySelecto
 // ─────────────────────────────────────────────
 // Left panel — controls
 // ─────────────────────────────────────────────
-const ArenaLeft = ({ evaluation }: { evaluation: ReturnType<typeof useEvaluateAnswer>['evaluation'] }) => {
+const ArenaLeft = () => {
   const targetRole          = useGameStore(s => s.targetRole);
   const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
   const selectedCategories  = useGameStore(s => s.selectedCategories);
   const raidTickets         = useGameStore(s => s.raidTickets);
   const currentFocus        = useGameStore(selectCurrentFocus);
-  const currentQuestion     = useGameStore(selectCurrentQuestion);
-  const clearedQuestions    = useGameStore(s => s.clearedQuestions);
 
   const setPressureModeEnabled = useGameStore(s => s.actions.setPressureModeEnabled);
   const setSelectedCategories  = useGameStore(s => s.actions.setSelectedCategories);
@@ -39,81 +37,8 @@ const ArenaLeft = ({ evaluation }: { evaluation: ReturnType<typeof useEvaluateAn
     ? activeRole.categories.every(c => selectedCategories.includes(c)) && selectedCategories.length === activeRole.categories.length
     : false;
 
-  const isCleared = currentQuestion
-    ? clearedQuestions.includes(currentQuestion.id.toString())
-    : false;
-
   return (
     <div className="scroll" style={{ padding: '12px 14px' }}>
-
-      {/* Question meta */}
-      {currentQuestion && (
-        <div className="rail-card">
-          <div className="rt"><span>CURRENT · QUESTION</span><span className="grow" /></div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, marginBottom: 6 }}>
-            {currentQuestion.topic}
-          </div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' as const }}>
-            <span className="pill-tag">Tier {currentQuestion.minLevel}</span>
-            {isCleared
-              ? <span className="pill-tag teal">Cleared</span>
-              : <span className="pill-tag amber">First Clear +50</span>
-            }
-          </div>
-        </div>
-      )}
-
-      {/* Rubric Widget */}
-      {currentQuestion && (
-        <div className="rail-card">
-          <div className="rt">
-            <span>RUBRIC · 4 DIMENSIONS</span>
-            <span className="grow" />
-            <span className="dot" style={{ background: evaluation?.rubric ? 'var(--teal)' : 'var(--ink-05)', width: 6, height: 6 }} />
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
-            {[
-              { key: 'correctness', label: 'Точность', weight: '35%', val: evaluation?.rubric?.correctness },
-              { key: 'examples', label: 'Примеры', weight: '25%', val: evaluation?.rubric?.examples },
-              { key: 'tradeoffs', label: 'Компромиссы', weight: '25%', val: evaluation?.rubric?.tradeoffs },
-              { key: 'depth', label: 'Глубина', weight: '15%', val: evaluation?.rubric?.depth },
-            ].map(dim => {
-              const hasVal = typeof dim.val === 'number';
-              const percent = typeof dim.val === 'number' ? dim.val : 0;
-              const colorValue = percent >= 85 ? 'var(--teal)' : percent >= 70 ? 'var(--hazard)' : 'var(--rust)';
-              const colorDim = percent >= 85 ? 'var(--teal-dim)' : percent >= 70 ? 'var(--amber-dim)' : 'var(--rust-dim)';
-
-              return (
-                <div key={dim.key} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-03)' }}>
-                    <span style={{ color: 'var(--ink-02)', fontWeight: 600 }}>{dim.label} <span style={{ color: 'var(--ink-05)', fontWeight: 400 }}>({dim.weight})</span></span>
-                    <span style={{ color: hasVal ? colorValue : 'var(--ink-05)', fontWeight: 700 }}>
-                      {hasVal ? `${dim.val}%` : '——'}
-                    </span>
-                  </div>
-                  <div style={{
-                    height: 8,
-                    background: hasVal ? 'var(--bg-deepwell)' : 'transparent',
-                    border: hasVal ? '1px solid var(--line-soft)' : '1px dashed var(--line)',
-                    borderRadius: 'var(--r-sm)',
-                    overflow: 'hidden',
-                    position: 'relative'
-                  }}>
-                    {hasVal && (
-                      <div style={{
-                        height: '100%',
-                        width: `${percent}%`,
-                        background: `linear-gradient(90deg, ${colorDim}, ${colorValue})`,
-                        transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
-                      }} />
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       {/* Filter — Categories & Tiers */}
       <CategorySelector />
@@ -198,15 +123,13 @@ const ArenaLeft = ({ evaluation }: { evaluation: ReturnType<typeof useEvaluateAn
 // Right panel — Oracle results
 // ─────────────────────────────────────────────
 const ArenaRight = ({
-  isAnalyzing, evaluation, expInfo, mentorExplanation, techDebt, oracleError, onClaim,
+  isAnalyzing, evaluation, expInfo, techDebt, oracleError,
 }: {
-  isAnalyzing:        boolean;
-  evaluation:         ReturnType<typeof useEvaluateAnswer>['evaluation'];
-  expInfo:            ReturnType<typeof useEvaluateAnswer>['expInfo'];
-  mentorExplanation:  string | null;
-  techDebt:           number;
-  oracleError:        string | null;
-  onClaim:            () => void;
+  isAnalyzing:  boolean;
+  evaluation:   ReturnType<typeof useEvaluateAnswer>['evaluation'];
+  expInfo:      ReturnType<typeof useEvaluateAnswer>['expInfo'];
+  techDebt:     number;
+  oracleError:  string | null;
 }) => {
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
 
@@ -300,13 +223,39 @@ const ArenaRight = ({
           </div>
         </div>
 
-        {/* Feedback */}
-        <div className="rail-card">
-          <div className="rt"><span>ORACLE FEEDBACK</span></div>
-          <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55 }}>
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{evaluation.feedback}</ReactMarkdown>
+        {/* Rubric · 4 dimensions */}
+        {evaluation.rubric && (
+          <div className="rail-card">
+            <div className="rt">
+              <span>RUBRIC · 4 DIMENSIONS</span>
+              <span className="grow" />
+              <span className="dot" style={{ background: 'var(--teal)', width: 6, height: 6 }} />
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
+              {[
+                { key: 'correctness', label: 'Точность',     weight: '35%', val: evaluation.rubric.correctness },
+                { key: 'examples',    label: 'Примеры',      weight: '25%', val: evaluation.rubric.examples },
+                { key: 'tradeoffs',   label: 'Компромиссы',  weight: '25%', val: evaluation.rubric.tradeoffs },
+                { key: 'depth',       label: 'Глубина',      weight: '15%', val: evaluation.rubric.depth },
+              ].map(dim => {
+                const pct = dim.val;
+                const colorValue = pct >= 85 ? 'var(--teal)' : pct >= 70 ? 'var(--hazard)' : 'var(--rust)';
+                const colorDim   = pct >= 85 ? 'var(--teal-dim)' : pct >= 70 ? 'var(--amber-dim)' : 'var(--rust-dim)';
+                return (
+                  <div key={dim.key} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9.5 }}>
+                      <span style={{ color: 'var(--ink-02)', fontWeight: 600 }}>{dim.label} <span style={{ color: 'var(--ink-05)', fontWeight: 400 }}>({dim.weight})</span></span>
+                      <span style={{ color: colorValue, fontWeight: 700 }}>{pct}%</span>
+                    </div>
+                    <div style={{ height: 8, background: 'var(--bg-deepwell)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)', overflow: 'hidden' }}>
+                      <div style={{ height: '100%', width: `${pct}%`, background: `linear-gradient(90deg, ${colorDim}, ${colorValue})`, transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)' }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* EXP info */}
         {expInfo && expInfo.multiplier > 1 && (
@@ -325,22 +274,6 @@ const ArenaRight = ({
             </div>
           </div>
         )}
-
-
-        {/* Mentor explanation */}
-        {mentorExplanation && (
-          <div className="instruction">
-            <div className="lbl">Tech Lead's Note</div>
-            <div className="body">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{mentorExplanation}</ReactMarkdown>
-            </div>
-          </div>
-        )}
-
-        {/* Claim button */}
-        <button className="cta-jumbo" style={{ width: '100%', justifyContent: 'center' }} onClick={onClaim}>
-          Claim EXP &amp; Next <span className="arrow">›</span>
-        </button>
       </>
     )}
   </div>
@@ -743,16 +676,14 @@ export const ArenaPage = () => {
     <PanelLayout
       leftLabel="Arena · Controls"
       rightLabel="Oracle · Results"
-      left={<ArenaLeft evaluation={evaluation} />}
+      left={<ArenaLeft />}
       right={
         <ArenaRight
           isAnalyzing={isAnalyzing}
           evaluation={evaluation}
           expInfo={expInfo}
-          mentorExplanation={mentorExplanation}
           techDebt={techDebt}
           oracleError={oracleError}
-          onClaim={handleClaim}
         />
       }
     >

@@ -5,13 +5,13 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
-import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
+import { SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
 import { ROLES } from '../shared/constants/roles';
 import { SKILLS_CONFIG } from '../entities/skills';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import { selectCurrentQuestion } from '../entities/player/model/playerSlice';
-import { selectTechDebt } from '../entities/archive/model/archiveSlice';
+
 import { useEvaluateAnswer } from '../features/evaluate-answer/model/useEvaluateAnswer';
 import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
 import { CategorySelector } from '../features/toggle-category/ui/CategorySelector';
@@ -24,8 +24,6 @@ const ArenaLeft = () => {
   const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
   const selectedCategories  = useGameStore(s => s.selectedCategories);
   const raidTickets         = useGameStore(s => s.raidTickets);
-  const currentFocus        = useGameStore(selectCurrentFocus);
-
   const setPressureModeEnabled = useGameStore(s => s.actions.setPressureModeEnabled);
   const setSelectedCategories  = useGameStore(s => s.actions.setSelectedCategories);
   const startRaid              = useGameStore(s => s.actions.startRaid);
@@ -78,23 +76,6 @@ const ArenaLeft = () => {
         </div>
       )}
 
-      {/* Focus meter */}
-      <div className="rail-card">
-        <div className="rt">
-          <span>FOCUS</span>
-          <span className="grow" />
-          <span className={`pill${currentFocus < 5 ? ' rust' : ''}`} style={{ color: currentFocus < 5 ? 'var(--rust)' : 'var(--amber)', borderColor: currentFocus < 5 ? 'var(--rust-dim)' : 'var(--amber-faint)', background: currentFocus < 5 ? 'var(--rust-bed)' : 'var(--amber-bed)' }}>
-            {currentFocus} ep
-          </span>
-        </div>
-        <div className={`track${currentFocus < 5 ? ' rust' : ''}`}>
-          <div className="fill" style={{ width: `${(currentFocus / MAX_FOCUS_CAPACITY) * 100}%` }} />
-        </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4 }}>
-          {currentFocus} / {MAX_FOCUS_CAPACITY} · −1 ep per answer · +1 every 4h
-        </div>
-      </div>
-
       {/* Skip + Raid */}
       <button className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }} onClick={skipCurrentQuestion}>
         Skip question ›
@@ -123,12 +104,11 @@ const ArenaLeft = () => {
 // Right panel — Oracle results
 // ─────────────────────────────────────────────
 const ArenaRight = ({
-  isAnalyzing, evaluation, expInfo, techDebt, oracleError,
+  isAnalyzing, evaluation, expInfo, oracleError,
 }: {
   isAnalyzing:  boolean;
   evaluation:   ReturnType<typeof useEvaluateAnswer>['evaluation'];
   expInfo:      ReturnType<typeof useEvaluateAnswer>['expInfo'];
-  techDebt:     number;
   oracleError:  string | null;
 }) => {
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
@@ -191,38 +171,6 @@ const ArenaRight = ({
 
     {evaluation && (
       <>
-        {/* Score */}
-        <div className="rail-card">
-          <div className="rt"><span>VERDICT</span><span className="grow" /></div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-            <span
-              className={`score lg ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'ok' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'warn' : 'crit'}`}
-            >
-              {evaluation.score}
-            </span>
-            <div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase' as const, marginBottom: 2,
-                color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--hazard)' : 'var(--rust)' }}>
-                {evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'Excellent' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'Acceptable' : 'Failed'}
-              </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>
-                {evaluation.score >= SCORE_PERFECT_THRESHOLD ? '+50 ₿ first-clear / +5 ₿ repeat' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? '+2 ◈' : '0 ◈ · added to debt queue'}
-              </div>
-            </div>
-          </div>
-          {/* Stamps */}
-          <div style={{ display: 'flex', gap: 8 }}>
-            {techDebt >= TECH_DEBT_THRESHOLD
-              ? <span className="stamp void" style={{ fontSize: 9, padding: '2px 7px' }}>DEBT LOCKED</span>
-              : evaluation.score >= SCORE_PERFECT_THRESHOLD
-                ? <span className="stamp approved" style={{ fontSize: 9, padding: '2px 7px' }}>GRADED</span>
-                : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
-                  ? <span className="stamp warn" style={{ fontSize: 9, padding: '2px 7px', transform: 'rotate(-2deg)' }}>PASS</span>
-                  : <span style={{ fontSize: 10, color: 'var(--rust)', fontFamily: 'var(--font-mono)' }}>Answer saved to Archive · refactor later</span>
-            }
-          </div>
-        </div>
-
         {/* Rubric · 4 dimensions */}
         {evaluation.rubric && (
           <div className="rail-card">
@@ -669,7 +617,6 @@ export const ArenaPage = () => {
     handleIDontKnow
   } = useEvaluateAnswer();
   
-  const techDebt          = useGameStore(selectTechDebt);
   const mentorExplanation = useGameStore(s => s.mentorExplanation);
 
   return (
@@ -682,7 +629,6 @@ export const ArenaPage = () => {
           isAnalyzing={isAnalyzing}
           evaluation={evaluation}
           expInfo={expInfo}
-          techDebt={techDebt}
           oracleError={oracleError}
         />
       }

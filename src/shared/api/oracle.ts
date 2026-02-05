@@ -139,7 +139,7 @@ export const evaluateWithOracle = async (
             },
             { role: 'user', content: `Вопрос: ${question}\nЭталон: ${correctAnswer}\nОтвет кандидата: ${userAnswer}` }
           ],
-          temperature: 0.3
+          temperature: 0.1
         })
       });
 

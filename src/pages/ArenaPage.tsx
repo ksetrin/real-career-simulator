@@ -83,7 +83,7 @@ const ArenaLeft = ({ evaluation }: { evaluation: ReturnType<typeof useEvaluateAn
               { key: 'depth', label: 'Глубина', weight: '15%', val: evaluation?.rubric?.depth },
             ].map(dim => {
               const hasVal = typeof dim.val === 'number';
-              const percent = hasVal ? dim.val : 0;
+              const percent = typeof dim.val === 'number' ? dim.val : 0;
               const colorValue = percent >= 85 ? 'var(--teal)' : percent >= 70 ? 'var(--hazard)' : 'var(--rust)';
               const colorDim = percent >= 85 ? 'var(--teal-dim)' : percent >= 70 ? 'var(--amber-dim)' : 'var(--rust-dim)';
 

@@ -67,35 +67,37 @@ interface OracleResponse {
 }
 
 function parseOracleResponse(content: string): Evaluation {
-  const json = extractJSONFromLLMResponse(content) as Record<string, any>;
-  if (json['evaluation'] && !json['feedback']) {
-    json['feedback'] = json['evaluation'];
+  const json = extractJSONFromLLMResponse(content) as Record<string, unknown>;
+
+  let feedback = '';
+  if (typeof json['evaluation'] === 'string') {
+    feedback = json['evaluation'];
+  } else if (typeof json['feedback'] === 'string') {
+    feedback = json['feedback'];
   }
-  
-  // Calculate client-side weighted average score based on the 4-dimension rubric
-  const correctness = typeof json['correctness'] === 'number' ? json['correctness'] : 0;
-  const examples = typeof json['examples'] === 'number' ? json['examples'] : 0;
-  const tradeoffs = typeof json['tradeoffs'] === 'number' ? json['tradeoffs'] : 0;
-  const depth = typeof json['depth'] === 'number' ? json['depth'] : 0;
 
-  const score = Math.round(
-    correctness * 0.35 +
-    examples * 0.25 +
-    tradeoffs * 0.25 +
-    depth * 0.15
-  );
+  const mentorExplanation = typeof json['mentorExplanation'] === 'string' ? json['mentorExplanation'] : undefined;
 
-  return {
-    score,
-    feedback: json['feedback'] || '',
-    mentorExplanation: json['mentorExplanation'],
-    rubric: {
-      correctness,
-      examples,
-      tradeoffs,
-      depth
-    }
-  };
+  // Detect whether LLM returned rubric fields (Arena prompt) or flat score (Raid/Lab prompt).
+  // If no rubric fields are present, fall back to json['score'] to avoid always returning 0.
+  const hasRubric =
+    typeof json['correctness'] === 'number' ||
+    typeof json['examples']    === 'number' ||
+    typeof json['tradeoffs']   === 'number' ||
+    typeof json['depth']       === 'number';
+
+  if (hasRubric) {
+    const correctness = typeof json['correctness'] === 'number' ? json['correctness'] : 0;
+    const examples    = typeof json['examples']    === 'number' ? json['examples']    : 0;
+    const tradeoffs   = typeof json['tradeoffs']   === 'number' ? json['tradeoffs']   : 0;
+    const depth       = typeof json['depth']       === 'number' ? json['depth']       : 0;
+    const score = Math.round(correctness * 0.35 + examples * 0.25 + tradeoffs * 0.25 + depth * 0.15);
+    return { score, feedback, mentorExplanation, rubric: { correctness, examples, tradeoffs, depth } };
+  }
+
+  // Flat-score path — Raid and Lab Exam prompts return {"score": number, "feedback": "..."}
+  const score = typeof json['score'] === 'number' ? json['score'] : 0;
+  return { score, feedback, mentorExplanation };
 }
 
 export const evaluateWithOracle = async (

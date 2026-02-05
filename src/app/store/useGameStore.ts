@@ -192,6 +192,11 @@ export const useGameStoreImpl = create<GameState>()(
         if (!merged.problemCodes) merged.problemCodes = {};
         if (!merged.problemEvaluations) merged.problemEvaluations = {};
 
+        // Adaptive ELO migration
+        if (typeof merged.playerElo !== 'number' || isNaN(merged.playerElo)) merged.playerElo = 1200;
+        if (!merged.questionElos || typeof merged.questionElos !== 'object') merged.questionElos = {};
+        if (!merged.questionLastAnswered || typeof merged.questionLastAnswered !== 'object') merged.questionLastAnswered = {};
+
         // Grade system migration
         if (!merged.currentGrade) merged.currentGrade = 'ungraded';
         if (!Array.isArray(merged.certifiedGrades)) merged.certifiedGrades = [];

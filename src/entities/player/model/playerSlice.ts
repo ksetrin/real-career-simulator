@@ -118,6 +118,10 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   dailyConceptsDate: '',
   problemCodes: {},
   problemEvaluations: {},
+  // Adaptive ELO
+  playerElo: 1200,
+  questionElos: {} as Record<string, number>,
+  questionLastAnswered: {} as Record<string, string>,
   // Grade System
   currentGrade: 'ungraded' as GradeId,
   certifiedGrades: [] as string[],
@@ -137,6 +141,18 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       const seen = currentQuestionId && !state.seenQuestionsToday.includes(currentQuestionId)
         ? [...state.seenQuestionsToday, currentQuestionId]
         : state.seenQuestionsToday;
+
+      // ── Adaptive ELO update (K=32, standard formula) ──────────────────────
+      const ELO_K = 32;
+      const qId = currentQuestionId ?? '';
+      const qElo = (state.questionElos as Record<string, number>)[qId] ?? 1200;
+      const pElo = (state.playerElo as number) ?? 1200;
+      const expected = 1 / (1 + Math.pow(10, (qElo - pElo) / 400));
+      const won = payload.entry.score >= 75 ? 1 : 0;
+      const newPlayerElo = Math.max(800, Math.round(pElo + ELO_K * (won - expected)));
+      const newQuestionElo = Math.max(800, Math.round(qElo + ELO_K * (expected - won)));
+      const today = new Date().toISOString().split('T')[0];
+
       return {
         archiveLogs: [payload.entry, ...state.archiveLogs],
         exp: payload.expAfter,
@@ -151,6 +167,13 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         mentorExplanation: null,
         seenQuestionsToday: seen,
         lastPlayedAt: Date.now(),
+        playerElo: newPlayerElo,
+        questionElos: qId
+          ? { ...(state.questionElos as Record<string, number>), [qId]: newQuestionElo }
+          : state.questionElos,
+        questionLastAnswered: qId
+          ? { ...(state.questionLastAnswered as Record<string, string>), [qId]: today }
+          : state.questionLastAnswered,
       };
     });
     // Onboarding: auto-advance after answering 3+ questions
@@ -241,6 +264,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
 
   rollNextQuestion: () => {
     const today = new Date().toISOString().split('T')[0];
+    // Questions answered within the last 3 days are on cooldown
+    const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
     set((state: BaseGameState) => {
       let seen = state.seenQuestionsToday;
       let lastDate = state.lastPlayedDate;
@@ -256,9 +281,41 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         faction: state.faction,
       });
 
-      let pool = available.filter((q: Question) => !seen.includes(String(q.id)));
+      const lastAnswered = state.questionLastAnswered as Record<string, string>;
+
+      // Compute which questions are "learned" (≥2 good answers) — used for weight penalty
+      const goodAnswerCounts: Record<string, number> = {};
+      for (const log of state.archiveLogs) {
+        if (log.score >= 75 && log.questionId !== undefined) {
+          const id = String(log.questionId);
+          goodAnswerCounts[id] = (goodAnswerCounts[id] ?? 0) + 1;
+        }
+      }
+      const learnedIds = new Set(
+        Object.entries(goodAnswerCounts)
+          .filter(([, count]) => count >= 2)
+          .map(([id]) => id),
+      );
+
+      // Primary pool: exclude seen-today AND questions in 3-day cooldown
+      let pool = available.filter((q: Question) => {
+        const qId = String(q.id);
+        if (seen.includes(qId)) return false;
+        const last = lastAnswered[qId];
+        return !last || last < threeDaysAgo;
+      });
+
+      // Fallback 1: ignore seen-today, keep 3-day cooldown
       if (pool.length === 0) {
         seen = [];
+        pool = available.filter((q: Question) => {
+          const last = lastAnswered[String(q.id)];
+          return !last || last < threeDaysAgo;
+        });
+      }
+
+      // Fallback 2: ignore all filters (very small question pool edge case)
+      if (pool.length === 0) {
         pool = available;
       }
 
@@ -270,7 +327,13 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         };
       }
 
-      const randomQ = getWeightedQuestion(pool, state.skills);
+      const randomQ = getWeightedQuestion(
+        pool,
+        state.skills,
+        (state.playerElo as number) ?? 1200,
+        state.questionElos as Record<string, number>,
+        learnedIds,
+      );
       return {
         seenQuestionsToday: seen,
         lastPlayedDate: lastDate,
@@ -315,6 +378,9 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       archiveLogs: [],
       seenQuestionsToday: [],
       currentQuestionId: null,
+      playerElo: 1200,
+      questionElos: {},
+      questionLastAnswered: {},
     })),
 
   markNarrativeSeen: (id: string) =>

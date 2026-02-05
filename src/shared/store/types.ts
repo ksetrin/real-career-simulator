@@ -118,6 +118,13 @@ export interface PlayerSlice {
   problemEvaluations: Record<string, Evaluation | null>;
   setProblemCode: (problemId: string, code: string) => void;
   setProblemEvaluation: (problemId: string, evalResult: Evaluation | null) => void;
+  // ── Adaptive ELO ──────────────────────────────────────────────────────────
+  /** Player's personal ELO rating (starts at 1200). Used for adaptive question selection. */
+  playerElo: number;
+  /** Per-question ELO ratings. Keys are question IDs (strings). Defaults to 1200 if absent. */
+  questionElos: Record<string, number>;
+  /** Date (YYYY-MM-DD) when a question was last answered. Used for 3-day cooldown. */
+  questionLastAnswered: Record<string, string>;
   // ── Grade System ──────────────────────────────────────────────────────────
   /** Current certified grade — advances only via certifyGrade after passing a company interview */
   currentGrade: GradeId;

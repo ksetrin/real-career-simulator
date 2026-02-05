@@ -125,7 +125,7 @@ const RefactorDrawer = ({
           <div className="verdict-box">
             <div className="k">Oracle Feedback</div>
             <div className="v" style={{ fontSize: 12, lineHeight: 1.5 }}>
-              {log.details.feedback}
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{log.details.feedback}</ReactMarkdown>
             </div>
           </div>
         )}
@@ -221,7 +221,9 @@ const RefactorDrawer = ({
             {refactorEvaluation && (
               <div className={`verdict-box ${refactorEvaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? '' : 'crit'}`} style={{ marginTop: 10 }}>
                 <div className="k">Refactor Score · {refactorEvaluation.score}</div>
-                <div className="v" style={{ fontSize: 12 }}>{refactorEvaluation.feedback}</div>
+                <div className="v" style={{ fontSize: 12 }}>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{refactorEvaluation.feedback}</ReactMarkdown>
+                </div>
                 <div style={{ marginTop: 8 }}>
                   {refactorEvaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
                     ? <span className="stamp approved" style={{ fontSize: 9 }}>Debt Cleared · +10 ◈</span>

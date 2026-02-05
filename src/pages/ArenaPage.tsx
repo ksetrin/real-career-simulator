@@ -5,9 +5,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
-import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, MAX_FOCUS_CAPACITY, EXP_PER_LEVEL } from '../shared/constants/economy';
+import { TECH_DEBT_THRESHOLD, SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, MAX_FOCUS_CAPACITY } from '../shared/constants/economy';
 import { ROLES } from '../shared/constants/roles';
-import { CATEGORY_LABELS } from '../shared/constants';
 import { SKILLS_CONFIG } from '../entities/skills';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
@@ -15,9 +14,7 @@ import { selectCurrentQuestion } from '../entities/player/model/playerSlice';
 import { selectTechDebt } from '../entities/archive/model/archiveSlice';
 import { useEvaluateAnswer } from '../features/evaluate-answer/model/useEvaluateAnswer';
 import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
-import { getCurrentEvent } from '../entities/player/lib/weeklyEvent';
 import { CategorySelector } from '../features/toggle-category/ui/CategorySelector';
-import type { Skills, Offer, ArchiveEntry } from '../shared/types';
 
 // ─────────────────────────────────────────────
 // Left panel — controls
@@ -30,7 +27,6 @@ const ArenaLeft = ({ evaluation }: { evaluation: ReturnType<typeof useEvaluateAn
   const currentFocus        = useGameStore(selectCurrentFocus);
   const currentQuestion     = useGameStore(selectCurrentQuestion);
   const clearedQuestions    = useGameStore(s => s.clearedQuestions);
-  const archiveLogs         = useGameStore(s => s.archiveLogs) as ArchiveEntry[];
 
   const setPressureModeEnabled = useGameStore(s => s.actions.setPressureModeEnabled);
   const setSelectedCategories  = useGameStore(s => s.actions.setSelectedCategories);
@@ -193,34 +189,6 @@ const ArenaLeft = ({ evaluation }: { evaluation: ReturnType<typeof useEvaluateAn
         </button>
       )}
 
-      {/* SRS · Review Queue */}
-      {(() => {
-        const candidates = archiveLogs
-          .filter(e => e.score < 75 && !e.refactored && e.type !== 'raid')
-          .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-          .slice(0, 3);
-        if (candidates.length === 0) return null;
-        return (
-          <div className="rail-card" style={{ marginTop: 4 }}>
-            <div className="rt">
-              <span>SRS · REVIEW QUEUE</span>
-              <span className="grow" />
-              <span style={{ color: 'var(--rust)', fontFamily: 'var(--font-mono)', fontSize: 9 }}>{candidates.length} pending</span>
-            </div>
-            {candidates.map((c: ArchiveEntry) => {
-              const age = Math.floor((Date.now() - new Date(c.date).getTime()) / 86400000);
-              const label = (c.title ?? '').length > 35 ? (c.title ?? '').slice(0, 35) + '…' : (c.title ?? '');
-              return (
-                <div key={c.id} style={{ display: 'grid', gridTemplateColumns: '28px 1fr auto', gap: 8, alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--line-soft)' }}>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700, color: age > 2 ? 'var(--rust)' : 'var(--hazard)', textAlign: 'center' as const }}>{age > 0 ? `-${age}d` : '0h'}</span>
-                  <span style={{ fontSize: 11, color: 'var(--ink-02)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' as const }}>{label}</span>
-                  <span className={`score sm ${c.score >= 75 ? 'warn' : 'crit'}`}>{c.score}</span>
-                </div>
-              );
-            })}
-          </div>
-        );
-      })()}
 
     </div>
   );
@@ -230,7 +198,7 @@ const ArenaLeft = ({ evaluation }: { evaluation: ReturnType<typeof useEvaluateAn
 // Right panel — Oracle results
 // ─────────────────────────────────────────────
 const ArenaRight = ({
-  isAnalyzing, evaluation, expInfo, mentorExplanation, techDebt, oracleError, onClaim, skills, currentQuestion,
+  isAnalyzing, evaluation, expInfo, mentorExplanation, techDebt, oracleError, onClaim,
 }: {
   isAnalyzing:        boolean;
   evaluation:         ReturnType<typeof useEvaluateAnswer>['evaluation'];
@@ -239,13 +207,8 @@ const ArenaRight = ({
   techDebt:           number;
   oracleError:        string | null;
   onClaim:            () => void;
-  skills:             Skills;
-  currentQuestion:    ReturnType<typeof selectCurrentQuestion>;
 }) => {
-  const activeOffer         = useGameStore(s => s.activeOffer) as Offer | null;
-  const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
-  const unlockedSkills      = useGameStore(s => s.unlockedSkills);
-  const event               = getCurrentEvent();
+  const unlockedSkills = useGameStore(s => s.unlockedSkills);
 
   const matrixExpBonus = SKILLS_CONFIG
     .filter(s => s.effect.type === 'EXP_BOOST' && unlockedSkills.includes(s.id))
@@ -254,59 +217,54 @@ const ArenaRight = ({
   return (
   <div className="scroll" style={{ padding: '12px 14px' }}>
 
-    <div className="instruction">
-      <div className="lbl">▸ How Arena Works</div>
-      <div className="body">
-        Отвечай на вопросы → Oracle оценивает → получаешь <em>EXP + Gold</em>. Ответы с оценкой &lt; 90 создают <em>Tech Debt</em> через 24h. Держи фокус на слабых категориях — они блокируют рост.
-      </div>
-    </div>
+    {/* Oracle status — shown only while idle or analyzing (hidden once result is ready) */}
+    {!evaluation && (
+      <div className="rail-card">
+        <div className="rt">
+          <span>ORACLE · ANALYSIS</span>
+          <span className="grow" />
+          <span className={`dot${isAnalyzing ? ' amber live' : ''}`} />
+        </div>
 
-    {/* Oracle status */}
-    <div className="rail-card">
-      <div className="rt">
-        <span>ORACLE · ANALYSIS</span>
-        <span className="grow" />
-        <span className={`dot${isAnalyzing ? ' amber live' : evaluation ? ' teal' : ''}`} />
-      </div>
+        {!isAnalyzing && !oracleError && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {[
+              { ts: '--', tag: 'SYS',  msg: 'Oracle · groq · llama-3.3-70b' },
+              { ts: '--', tag: 'SYS',  msg: 'Awaiting response deployment' },
+              { ts: '--', tag: 'INFO', msg: 'Submit answer to begin analysis' },
+            ].map((l, i) => (
+              <div key={i} className="log sys" style={{ opacity: 0.6 }}>
+                <span className="ts">{l.ts}</span>
+                <span className="tag">{l.tag}</span>
+                <span className="msg">{l.msg}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
-      {!evaluation && !isAnalyzing && !oracleError && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          {[
-            { ts: '--', tag: 'SYS',  msg: 'Oracle · groq · llama-3.3-70b' },
-            { ts: '--', tag: 'SYS',  msg: 'Awaiting response deployment' },
-            { ts: '--', tag: 'INFO', msg: 'Submit answer to begin analysis' },
-          ].map((l, i) => (
-            <div key={i} className="log sys" style={{ opacity: 0.6 }}>
-              <span className="ts">{l.ts}</span>
-              <span className="tag">{l.tag}</span>
-              <span className="msg">{l.msg}</span>
+        {isAnalyzing && (
+          <div>
+            <div className="log sys" style={{ marginBottom: 4 }}>
+              <span className="ts">now</span>
+              <span className="tag">SYS</span>
+              <span className="msg" style={{ animation: 'blink 1.4s steps(2) infinite' }}>Parsing response tokens...</span>
             </div>
-          ))}
-        </div>
-      )}
-
-      {isAnalyzing && (
-        <div>
-          <div className="log sys" style={{ marginBottom: 4 }}>
-            <span className="ts">now</span>
-            <span className="tag">SYS</span>
-            <span className="msg" style={{ animation: 'blink 1.4s steps(2) infinite' }}>Parsing response tokens...</span>
+            <div className="log sys">
+              <span className="ts">···</span>
+              <span className="tag">EVAL</span>
+              <span className="msg" style={{ color: 'var(--amber)', animation: 'blink 1.4s steps(2) infinite' }}>Oracle analyzing response</span>
+            </div>
           </div>
-          <div className="log sys">
-            <span className="ts">···</span>
-            <span className="tag">EVAL</span>
-            <span className="msg" style={{ color: 'var(--amber)', animation: 'blink 1.4s steps(2) infinite' }}>Oracle analyzing response</span>
-          </div>
-        </div>
-      )}
+        )}
 
-      {oracleError && (
-        <div className="verdict-box crit" style={{ marginTop: 4 }}>
-          <div className="k">Error</div>
-          <div className="v rust" style={{ fontSize: 11 }}>{oracleError}</div>
-        </div>
-      )}
-    </div>
+        {oracleError && (
+          <div className="verdict-box crit" style={{ marginTop: 4 }}>
+            <div className="k">Error</div>
+            <div className="v rust" style={{ fontSize: 11 }}>{oracleError}</div>
+          </div>
+        )}
+      </div>
+    )}
 
     {evaluation && (
       <>
@@ -368,79 +326,6 @@ const ArenaRight = ({
           </div>
         )}
 
-        {/* Category Mastery */}
-        {(() => {
-          const catKey = currentQuestion?.category ?? '';
-          const catData = skills?.[catKey];
-          if (!catData) return null;
-          const catLabel = (CATEGORY_LABELS as Record<string, string>)[catKey] ?? catKey;
-          const expPct = Math.min(100, Math.round((catData.exp / EXP_PER_LEVEL) * 100));
-          return (
-            <div className="rail-card">
-              <div className="rt"><span>CATEGORY MASTERY</span><span className="grow" /></div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 6 }}>
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, color: 'var(--amber)', lineHeight: 1 }}>
-                  L{catData.level}
-                </span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const }}>
-                  {catLabel}
-                </span>
-              </div>
-              <div className="track">
-                <div className="fill" style={{ width: `${expPct}%` }} />
-              </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4 }}>
-                {catData.exp} / {EXP_PER_LEVEL} xp · next level at {EXP_PER_LEVEL} xp
-              </div>
-            </div>
-          );
-        })()}
-
-        {/* Loadout · stacked cards */}
-        <div className="rail-card">
-          <div className="rt"><span>LOADOUT · APPLIED</span><span className="grow" /></div>
-          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5 }}>
-            {activeOffer ? (
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--amber-bed)', border: '1px solid var(--amber-faint)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                <span style={{ color: 'var(--amber-dim)', textTransform: 'uppercase' as const }}>▣ {activeOffer.companyName}</span>
-                <span style={{ color: 'var(--amber)', fontWeight: 700 }}>×{activeOffer.multipliers.exp.toFixed(2)} xp · ×{activeOffer.multipliers.gold.toFixed(2)} ◈</span>
-              </div>
-            ) : (
-              <div style={{ padding: '7px 10px', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)' }}>
-                ▣ No contract active
-              </div>
-            )}
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'color-mix(in srgb, var(--bg-01) 50%, transparent)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-              <span style={{ color: 'var(--hazard)', textTransform: 'uppercase' as const }}>Event · {event.name}</span>
-              <span style={{ color: 'var(--hazard)', fontWeight: 700 }}>×{event.cryptoMultiplier.toFixed(1)} ₿</span>
-            </div>
-            {pressureModeEnabled && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                <span style={{ color: 'var(--amber-dim)', textTransform: 'uppercase' as const }}><Icons.Energy /> Pressure · armed</span>
-                <span style={{ color: 'var(--rust)', fontWeight: 700 }}>×1.50 all</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Reward Projected */}
-        {!evaluation && (
-          <div className="rail-card">
-            <div className="rt"><span>REWARD · PROJECTED</span><span className="grow" /></div>
-            <div style={{ background: 'linear-gradient(180deg, var(--bg-01), var(--bg-02))', border: '1px solid var(--amber-faint)', borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '3px 12px', fontFamily: 'var(--font-mono)', fontSize: 10, fontVariantNumeric: 'tabular-nums' as const, color: 'var(--ink-03)' }}>
-                <span>base ₿</span><span style={{ color: 'var(--ink-01)' }}>~60</span>
-                {activeOffer && <><span>× contract {activeOffer.multipliers.gold.toFixed(2)}</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * activeOffer.multipliers.gold)}</span></>}
-                <span>× event {event.cryptoMultiplier.toFixed(1)}</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.cryptoMultiplier)}</span>
-                {pressureModeEnabled && <><span>× pressure 1.50</span><span style={{ color: 'var(--ink-01)' }}>~{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.cryptoMultiplier * 1.5)}</span></>}
-                <span style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--line)', color: 'var(--amber)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, fontWeight: 700 }}>final ₿</span>
-                <span style={{ marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--line)', color: 'var(--amber)', fontSize: 13, fontWeight: 700, textShadow: '0 0 6px var(--amber-glow)' }}>
-                  +{Math.round(60 * (activeOffer?.multipliers.gold ?? 1) * event.cryptoMultiplier * (pressureModeEnabled ? 1.5 : 1))}
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Mentor explanation */}
         {mentorExplanation && (
@@ -853,8 +738,6 @@ export const ArenaPage = () => {
   
   const techDebt          = useGameStore(selectTechDebt);
   const mentorExplanation = useGameStore(s => s.mentorExplanation);
-  const skills            = useGameStore(s => s.skills) as Skills;
-  const currentQuestion   = useGameStore(selectCurrentQuestion);
 
   return (
     <PanelLayout
@@ -870,8 +753,6 @@ export const ArenaPage = () => {
           techDebt={techDebt}
           oracleError={oracleError}
           onClaim={handleClaim}
-          skills={skills}
-          currentQuestion={currentQuestion}
         />
       }
     >

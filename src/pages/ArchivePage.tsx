@@ -121,6 +121,36 @@ const RefactorDrawer = ({
           </div>
         )}
 
+        {log.rubric && (
+          <div>
+            <div className="t-eyebrow" style={{ marginBottom: 6 }}>Rubric Evaluation</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
+              {[
+                { key: 'correctness', label: 'Точность', val: log.rubric.correctness },
+                { key: 'examples', label: 'Примеры', val: log.rubric.examples },
+                { key: 'tradeoffs', label: 'Компромиссы', val: log.rubric.tradeoffs },
+                { key: 'depth', label: 'Глубина', val: log.rubric.depth },
+              ].map(dim => {
+                const percent = dim.val;
+                const colorValue = percent >= 85 ? 'var(--teal)' : percent >= 70 ? 'var(--hazard)' : 'var(--rust)';
+                const colorDim = percent >= 85 ? 'var(--teal-dim)' : percent >= 70 ? 'var(--amber-dim)' : 'var(--rust-dim)';
+                
+                return (
+                  <div key={dim.key} style={{ background: 'var(--bg-03)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '6px 8px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-03)' }}>
+                      <span style={{ fontWeight: 600, color: 'var(--ink-02)' }}>{dim.label}</span>
+                      <span style={{ color: colorValue, fontWeight: 700 }}>{percent}%</span>
+                    </div>
+                    <div style={{ height: 4, background: 'var(--bg-deepwell)', borderRadius: 2, overflow: 'hidden' }}>
+                      <div style={{ height: '100%', width: `${percent}%`, background: `linear-gradient(90deg, ${colorDim}, ${colorValue})` }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {log.details.feedback && (
           <div className="verdict-box">
             <div className="k">Oracle Feedback</div>
@@ -221,6 +251,32 @@ const RefactorDrawer = ({
             {refactorEvaluation && (
               <div className={`verdict-box ${refactorEvaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? '' : 'crit'}`} style={{ marginTop: 10 }}>
                 <div className="k">Refactor Score · {refactorEvaluation.score}</div>
+                {refactorEvaluation.rubric && (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 6, margin: '8px 0' }}>
+                    {[
+                      { key: 'correctness', label: 'Точность', val: refactorEvaluation.rubric.correctness },
+                      { key: 'examples', label: 'Примеры', val: refactorEvaluation.rubric.examples },
+                      { key: 'tradeoffs', label: 'Компромиссы', val: refactorEvaluation.rubric.tradeoffs },
+                      { key: 'depth', label: 'Глубина', val: refactorEvaluation.rubric.depth },
+                    ].map(dim => {
+                      const percent = dim.val;
+                      const colorValue = percent >= 85 ? 'var(--teal)' : percent >= 70 ? 'var(--hazard)' : 'var(--rust)';
+                      const colorDim = percent >= 85 ? 'var(--teal-dim)' : percent >= 70 ? 'var(--amber-dim)' : 'var(--rust-dim)';
+                      
+                      return (
+                        <div key={dim.key} style={{ background: 'var(--bg-deepwell)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)', padding: '5px 7px', display: 'flex', flexDirection: 'column', gap: 3 }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 8.5, color: 'var(--ink-03)' }}>
+                            <span style={{ fontWeight: 600, color: 'var(--ink-02)' }}>{dim.label}</span>
+                            <span style={{ color: colorValue, fontWeight: 700 }}>{percent}%</span>
+                          </div>
+                          <div style={{ height: 3, background: 'var(--bg-03)', borderRadius: 1.5, overflow: 'hidden' }}>
+                            <div style={{ height: '100%', width: `${percent}%`, background: `linear-gradient(90deg, ${colorDim}, ${colorValue})` }} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
                 <div className="v" style={{ fontSize: 12 }}>
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>{refactorEvaluation.feedback}</ReactMarkdown>
                 </div>

@@ -22,7 +22,7 @@ import type { Skills, Offer, ArchiveEntry } from '../shared/types';
 // ─────────────────────────────────────────────
 // Left panel — controls
 // ─────────────────────────────────────────────
-const ArenaLeft = () => {
+const ArenaLeft = ({ evaluation }: { evaluation: ReturnType<typeof useEvaluateAnswer>['evaluation'] }) => {
   const targetRole          = useGameStore(s => s.targetRole);
   const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
   const selectedCategories  = useGameStore(s => s.selectedCategories);
@@ -63,6 +63,58 @@ const ArenaLeft = () => {
               ? <span className="pill-tag teal">Cleared</span>
               : <span className="pill-tag amber">First Clear +50</span>
             }
+          </div>
+        </div>
+      )}
+
+      {/* Rubric Widget */}
+      {currentQuestion && (
+        <div className="rail-card">
+          <div className="rt">
+            <span>RUBRIC · 4 DIMENSIONS</span>
+            <span className="grow" />
+            <span className="dot" style={{ background: evaluation?.rubric ? 'var(--teal)' : 'var(--ink-05)', width: 6, height: 6 }} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
+            {[
+              { key: 'correctness', label: 'Точность', weight: '35%', val: evaluation?.rubric?.correctness },
+              { key: 'examples', label: 'Примеры', weight: '25%', val: evaluation?.rubric?.examples },
+              { key: 'tradeoffs', label: 'Компромиссы', weight: '25%', val: evaluation?.rubric?.tradeoffs },
+              { key: 'depth', label: 'Глубина', weight: '15%', val: evaluation?.rubric?.depth },
+            ].map(dim => {
+              const hasVal = typeof dim.val === 'number';
+              const percent = hasVal ? dim.val : 0;
+              const colorValue = percent >= 85 ? 'var(--teal)' : percent >= 70 ? 'var(--hazard)' : 'var(--rust)';
+              const colorDim = percent >= 85 ? 'var(--teal-dim)' : percent >= 70 ? 'var(--amber-dim)' : 'var(--rust-dim)';
+
+              return (
+                <div key={dim.key} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-03)' }}>
+                    <span style={{ color: 'var(--ink-02)', fontWeight: 600 }}>{dim.label} <span style={{ color: 'var(--ink-05)', fontWeight: 400 }}>({dim.weight})</span></span>
+                    <span style={{ color: hasVal ? colorValue : 'var(--ink-05)', fontWeight: 700 }}>
+                      {hasVal ? `${dim.val}%` : '——'}
+                    </span>
+                  </div>
+                  <div style={{
+                    height: 8,
+                    background: hasVal ? 'var(--bg-deepwell)' : 'transparent',
+                    border: hasVal ? '1px solid var(--line-soft)' : '1px dashed var(--line)',
+                    borderRadius: 'var(--r-sm)',
+                    overflow: 'hidden',
+                    position: 'relative'
+                  }}>
+                    {hasVal && (
+                      <div style={{
+                        height: '100%',
+                        width: `${percent}%`,
+                        background: `linear-gradient(90deg, ${colorDim}, ${colorValue})`,
+                        transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
+                      }} />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
@@ -808,7 +860,7 @@ export const ArenaPage = () => {
     <PanelLayout
       leftLabel="Arena · Controls"
       rightLabel="Oracle · Results"
-      left={<ArenaLeft />}
+      left={<ArenaLeft evaluation={evaluation} />}
       right={
         <ArenaRight
           isAnalyzing={isAnalyzing}

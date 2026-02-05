@@ -14,6 +14,12 @@ export interface Evaluation {
   mentorExplanation?: string;
   providerId?: string;
   tokens?: number;
+  rubric?: {
+    correctness: number;
+    examples: number;
+    tradeoffs: number;
+    depth: number;
+  };
 }
 
 export interface SkillData {
@@ -48,6 +54,12 @@ export interface ArchiveEntry {
   category?: string;
   score: number;
   refactored?: boolean;
+  rubric?: {
+    correctness: number;
+    examples: number;
+    tradeoffs: number;
+    depth: number;
+  };
   nextReviewDate?: string;
   reviewInterval?: number;
   reviewEaseFactor?: number;

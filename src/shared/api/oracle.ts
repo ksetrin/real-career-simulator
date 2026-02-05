@@ -10,13 +10,20 @@ const SYSTEM_PROMPT_ARENA = `
 Ответ кандидата: {user_answer}
 
 ФОРМАТ ОТВЕТА: Только валидный JSON без маркдауна и тегов.
-{"score": number, "evaluation": "разбор", "mentorExplanation": "строка"}
+{
+  "correctness": number,
+  "examples": number,
+  "tradeoffs": number,
+  "depth": number,
+  "evaluation": "разбор",
+  "mentorExplanation": "строка"
+}
 
-КРИТЕРИИ ОЦЕНКИ (score):
-- 90-100: Ответ уровня Senior. Глубокое понимание механик.
-- 75-89: Ответ уровня Middle. Понимание концепции верное. Мелкие терминологические огрехи НЕ ДОЛЖНЫ сильно влиять на балл, если суть передана верно.
-- 50-74: Базу понимает, но есть пробелы в механике.
-- Ниже 50: Концептуальное непонимание.
+КРИТЕРИИ ОЦЕНКИ РУБРИК (каждая оценка от 0 до 100):
+- correctness (Точность): Правильно ли описана техническая суть. Есть ли фактические ошибки или терминологические искажения.
+- examples (Примеры): Приведены ли конкретные практические примеры применения, типы данных, сценарии использования.
+- tradeoffs (Компромиссы): Разобраны ли плюсы и минусы подходов, компромиссы, влияние на архитектуру/производительность, сравнение с альтернативами.
+- depth (Глубина): Раскрыта ли тема на низком уровне (под капотом, движки, рендеринг, выделение памяти, системные детали), терминологическая полнота.
 
 ПРАВИЛА ДЛЯ evaluation (Анализ ответа):
 1. Сделай разбор ответа кандидата максимально конструктивным, детальным и обучающим.
@@ -60,11 +67,35 @@ interface OracleResponse {
 }
 
 function parseOracleResponse(content: string): Evaluation {
-  const json = extractJSONFromLLMResponse(content);
+  const json = extractJSONFromLLMResponse(content) as Record<string, any>;
   if (json['evaluation'] && !json['feedback']) {
     json['feedback'] = json['evaluation'];
   }
-  return json as unknown as Evaluation;
+  
+  // Calculate client-side weighted average score based on the 4-dimension rubric
+  const correctness = typeof json['correctness'] === 'number' ? json['correctness'] : 0;
+  const examples = typeof json['examples'] === 'number' ? json['examples'] : 0;
+  const tradeoffs = typeof json['tradeoffs'] === 'number' ? json['tradeoffs'] : 0;
+  const depth = typeof json['depth'] === 'number' ? json['depth'] : 0;
+
+  const score = Math.round(
+    correctness * 0.35 +
+    examples * 0.25 +
+    tradeoffs * 0.25 +
+    depth * 0.15
+  );
+
+  return {
+    score,
+    feedback: json['feedback'] || '',
+    mentorExplanation: json['mentorExplanation'],
+    rubric: {
+      correctness,
+      examples,
+      tradeoffs,
+      depth
+    }
+  };
 }
 
 export const evaluateWithOracle = async (

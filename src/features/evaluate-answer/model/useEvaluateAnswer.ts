@@ -149,6 +149,7 @@ export const useEvaluateAnswer = () => {
       title: currentQuestion.topic,
       category: currentQuestion.category,
       score: evaluation.score,
+      ...(evaluation.rubric && { rubric: evaluation.rubric }),
       ...(initialSM2 && {
         nextReviewDate: initialSM2.nextReviewDate,
         reviewInterval: initialSM2.interval,

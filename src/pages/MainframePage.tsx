@@ -145,6 +145,8 @@ const MainframeCenter = () => {
   const unlockedSkills     = useGameStore(s => s.unlockedSkills);
   const selectedCategories = useGameStore(s => s.selectedCategories);
   const techDebt           = useGameStore(selectTechDebt);
+  const sessionCount       = useGameStore(s => s.sessionCount);
+  const totalPlaytimeMs    = useGameStore(s => s.totalPlaytimeMs);
 
   const tokens = telemetry.totalEffectiveTokens;
 
@@ -235,7 +237,12 @@ const MainframeCenter = () => {
     else curStreak = 0;
   }
 
+  const hoursPlayed = Math.floor(totalPlaytimeMs / (1000 * 60 * 60));
+  const minsPlayed  = Math.floor((totalPlaytimeMs % (1000 * 60 * 60)) / (1000 * 60));
+
   const TELEMETRY_TILES = [
+    { k: 'Sessions',     v: sessionCount > 0 ? sessionCount.toString() : '—',  sub: 'play sessions',    color: 'var(--teal)' },
+    { k: 'Hours played', v: sessionCount > 0 ? `${hoursPlayed}h ${minsPlayed}m` : '—', sub: 'total playtime', color: 'var(--amber)' },
     { k: 'Total tokens', v: tokens.toLocaleString(),                            sub: 'score-weighted',   color: 'var(--amber)' },
     { k: 'Answers',      v: totalAnswers.toString(),                            sub: `${archiveLogs.filter(l => l.type === 'raid').length} raids`, color: 'var(--ink-01)' },
     { k: 'Avg score',    v: avgScore > 0 ? avgScore.toString() : '—',          sub: 'all time',         color: 'var(--teal)' },

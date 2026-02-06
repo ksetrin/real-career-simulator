@@ -58,6 +58,7 @@ export default function App() {
   const setShowLevelUp           = useGameStore(s => s.actions.setShowLevelUp);
   const checkDailyReset          = useGameStore(s => s.actions.checkDailyReset);
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
+  const incrementSession         = useGameStore(s => s.actions.incrementSession);
 
   const narrative = useNarrative(level, gold, streak);
   const helpData = HELP_CONTENT[currentView] || { title: 'Vault OS', sections: [] };
@@ -91,6 +92,23 @@ export default function App() {
     checkDailyReset();
     checkDailyChallengeReset();
   }, [checkDailyReset, checkDailyChallengeReset]);
+
+  // Session counter — record duration on page hide or unload
+  useEffect(() => {
+    const sessionStart = Date.now();
+    const endSession = () => {
+      const dur = Date.now() - sessionStart;
+      if (dur > 10_000) incrementSession(dur); // ignore accidental sub-10s reloads
+    };
+    window.addEventListener('beforeunload', endSession);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') endSession();
+    });
+    return () => {
+      window.removeEventListener('beforeunload', endSession);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme || 'vault';

@@ -1,5 +1,4 @@
 import { Icons } from '../shared/ui/Icons';
-/* eslint-disable react-hooks/purity */
 import { useRef, useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -19,7 +18,15 @@ import { CategorySelector } from '../features/toggle-category/ui/CategorySelecto
 // ─────────────────────────────────────────────
 // Left panel — controls
 // ─────────────────────────────────────────────
-const ArenaLeft = () => {
+const ArenaLeft = ({
+  totalRounds,
+  currentRound,
+  onSetTotalRounds,
+}: {
+  totalRounds: number;
+  currentRound: number;
+  onSetTotalRounds: (n: number) => void;
+}) => {
   const targetRole          = useGameStore(s => s.targetRole);
   const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
   const selectedCategories  = useGameStore(s => s.selectedCategories);
@@ -37,6 +44,37 @@ const ArenaLeft = () => {
 
   return (
     <div className="scroll" style={{ padding: '12px 14px' }}>
+
+      {/* Session config */}
+      <div className="rail-card">
+        <div className="rt">
+          <span>SESSION · ROUNDS</span>
+          <span className="grow" />
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: currentRound > 1 ? 'var(--teal)' : 'var(--ink-04)' }}>
+            {currentRound}/{totalRounds}
+          </span>
+        </div>
+        <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>
+          {([4, 8, 16] as const).map(n => (
+            <button
+              key={n}
+              className={`btn btn-sm ${totalRounds === n ? 'btn-amber' : 'btn-ghost'}`}
+              style={{ flex: 1, justifyContent: 'center', opacity: currentRound > 1 ? 0.45 : 1 }}
+              onClick={() => { if (currentRound === 1) onSetTotalRounds(n); }}
+              disabled={currentRound > 1}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+        {currentRound > 1 && (
+          <div style={{ marginTop: 6 }}>
+            <div style={{ height: 4, background: 'var(--bg-deepwell)', borderRadius: 2, overflow: 'hidden' }}>
+              <div style={{ height: '100%', width: `${((currentRound - 1) / totalRounds) * 100}%`, background: 'var(--teal)', transition: 'width 0.5s ease' }} />
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Filter — Categories & Tiers */}
       <CategorySelector />
@@ -234,6 +272,7 @@ const ArenaRight = ({
 const ArenaCenter = ({
   isAnalyzing, evaluation, oracleError, handleEvaluate, handleClaim, mentorExplanation,
   isHintLoading, hintText, hintError, handleGetHint, handleIDontKnow,
+  currentRound, totalRounds, sessionXP, sessionFails, showSessionSummary, onRestartSession,
 }: {
   isAnalyzing: boolean;
   evaluation: ReturnType<typeof useEvaluateAnswer>['evaluation'];
@@ -246,6 +285,12 @@ const ArenaCenter = ({
   hintError: string | null;
   handleGetHint: () => void;
   handleIDontKnow: () => void;
+  currentRound: number;
+  totalRounds: number;
+  sessionXP: number;
+  sessionFails: number;
+  showSessionSummary: boolean;
+  onRestartSession: () => void;
 }) => {
 
   const currentFocus     = useGameStore(selectCurrentFocus);
@@ -414,9 +459,49 @@ const ArenaCenter = ({
         {pressureModeEnabled && <div className="warning-stripes thin" style={{ marginTop: 10, marginLeft: -22, marginRight: -22, opacity: 0.6 }} />}
       </div>
 
+      {/* Session strip */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0,
+        padding: '5px 22px', borderBottom: '1px solid var(--line-soft)',
+        background: 'var(--bg-02)', fontFamily: 'var(--font-mono)', fontSize: 9.5,
+      }}>
+        <span style={{ color: 'var(--ink-05)' }}>ROUND</span>
+        <span style={{ color: 'var(--amber)', fontWeight: 700 }}>{currentRound}<span style={{ color: 'var(--ink-05)', fontWeight: 400 }}>/{totalRounds}</span></span>
+        <span style={{ color: 'var(--line-soft)' }}>·</span>
+        <span style={{ color: 'var(--ink-05)' }}>XP</span>
+        <span style={{ color: 'var(--teal)', fontWeight: 700 }}>+{sessionXP}</span>
+        {sessionFails > 0 && (
+          <><span style={{ color: 'var(--line-soft)' }}>·</span>
+          <span style={{ color: 'var(--rust)', fontWeight: 700 }}>FAILS {sessionFails}</span></>
+        )}
+        <span style={{ flex: 1 }} />
+        <div style={{ width: 56, height: 3, background: 'var(--bg-deepwell)', borderRadius: 2, overflow: 'hidden' }}>
+          <div style={{ height: '100%', width: `${((currentRound - 1) / totalRounds) * 100}%`, background: 'var(--teal)', transition: 'width 0.5s ease' }} />
+        </div>
+      </div>
+
       {/* Answer area */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0 }}>
-        {!evaluation ? (
+        {showSessionSummary ? (
+          /* Session complete overlay */
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 28px', gap: 24 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.2em', color: 'var(--teal)', fontWeight: 700 }}>SESSION COMPLETE</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 52, fontWeight: 700, color: 'var(--amber)', lineHeight: 1 }}>
+              {totalRounds}<span style={{ fontSize: 24, color: 'var(--ink-04)' }}>/{totalRounds}</span>
+            </div>
+            <div className="kv-grid" style={{ width: '100%', maxWidth: 260, gap: '6px 16px' }}>
+              <span className="k">Rounds</span><span className="v teal">{totalRounds}</span>
+              <span className="k">Session XP</span><span className="v amber">+{sessionXP}</span>
+              <span className="k">Fails</span>
+              <span className="v" style={{ color: sessionFails > 0 ? 'var(--rust)' : 'var(--teal)' }}>{sessionFails}</span>
+              <span className="k">Pass rate</span>
+              <span className="v">{Math.round(((totalRounds - sessionFails) / totalRounds) * 100)}%</span>
+            </div>
+            <button className="cta-jumbo" onClick={onRestartSession} style={{ marginTop: 8 }}>
+              New Session <span className="arrow">›</span>
+            </button>
+          </div>
+        ) : !evaluation ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 22px', gap: 12, overflow: 'auto' }}>
 
             {/* Editor tab bar */}
@@ -603,6 +688,12 @@ const ArenaCenter = ({
 // Main export — wires panels
 // ─────────────────────────────────────────────
 export const ArenaPage = () => {
+  const [totalRounds, setTotalRounds] = useState(8);
+  const [currentRound, setCurrentRound] = useState(1);
+  const [sessionXP, setSessionXP] = useState(0);
+  const [sessionFails, setSessionFails] = useState(0);
+  const [showSessionSummary, setShowSessionSummary] = useState(false);
+
   const {
     isAnalyzing,
     evaluation,
@@ -619,11 +710,37 @@ export const ArenaPage = () => {
   
   const mentorExplanation = useGameStore(s => s.mentorExplanation);
 
+  const handleClaimWithSession = () => {
+    const xpGained = expInfo?.finalExp ?? 0;
+    const isFail = (evaluation?.score ?? 101) < SCORE_ACCEPTABLE_THRESHOLD;
+    handleClaim();
+    setSessionXP(prev => prev + xpGained);
+    if (isFail) setSessionFails(prev => prev + 1);
+    if (currentRound >= totalRounds) {
+      setShowSessionSummary(true);
+    } else {
+      setCurrentRound(prev => prev + 1);
+    }
+  };
+
+  const handleRestartSession = () => {
+    setCurrentRound(1);
+    setSessionXP(0);
+    setSessionFails(0);
+    setShowSessionSummary(false);
+  };
+
   return (
     <PanelLayout
       leftLabel="Arena · Controls"
       rightLabel="Oracle · Results"
-      left={<ArenaLeft />}
+      left={
+        <ArenaLeft
+          totalRounds={totalRounds}
+          currentRound={currentRound}
+          onSetTotalRounds={setTotalRounds}
+        />
+      }
       right={
         <ArenaRight
           isAnalyzing={isAnalyzing}
@@ -638,13 +755,19 @@ export const ArenaPage = () => {
         evaluation={evaluation}
         oracleError={oracleError}
         handleEvaluate={handleEvaluate}
-        handleClaim={handleClaim}
+        handleClaim={handleClaimWithSession}
         mentorExplanation={mentorExplanation}
         isHintLoading={isHintLoading}
         hintText={hintText}
         hintError={hintError}
         handleGetHint={handleGetHint}
         handleIDontKnow={handleIDontKnow}
+        currentRound={currentRound}
+        totalRounds={totalRounds}
+        sessionXP={sessionXP}
+        sessionFails={sessionFails}
+        showSessionSummary={showSessionSummary}
+        onRestartSession={handleRestartSession}
       />
     </PanelLayout>
   );

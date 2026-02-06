@@ -34,6 +34,7 @@ export const selectSkillEffects = (unlockedSkills: string[]) => {
 
 export const createSkillsSlice: StateCreator<BaseGameState, [], [], SkillsSlice> = (set) => ({
   unlockedSkills: [],
+  skillProgress: {},
 
   unlockSkill: (skillId) =>
     set((state: BaseGameState) => {
@@ -55,9 +56,56 @@ export const createSkillsSlice: StateCreator<BaseGameState, [], [], SkillsSlice>
       // Check funds
       if (state.gold < skill.cost.gold) return {};
 
+      const newProgress = { ...(state.skillProgress as Record<string, number>) };
+      delete newProgress[skillId]; // clear partial progress on full unlock
+
       return {
         gold: state.gold - skill.cost.gold,
         unlockedSkills: [...state.unlockedSkills, skillId],
+        skillProgress: newProgress,
+      };
+    }),
+
+  contributeToSkill: (skillId, amount) =>
+    set((state: BaseGameState) => {
+      if (state.unlockedSkills.includes(skillId)) return {};
+
+      const skill = SKILLS_CONFIG.find(s => s.id === skillId);
+      if (!skill) return {};
+
+      // Must satisfy prereqs to contribute
+      const hasDeps = skill.dependencies.every(depId => state.unlockedSkills.includes(depId));
+      if (!hasDeps) return {};
+      const userCategoryLevel = skill.requiredCategory === 'player_level'
+        ? state.level
+        : (state.skills[skill.requiredCategory]?.level ?? 1);
+      if (userCategoryLevel < skill.requiredCategoryLevel) return {};
+
+      // Clamp contribution to available gold and remaining cost
+      const currentProgress = (state.skillProgress as Record<string, number>)[skillId] ?? 0;
+      const remaining = skill.cost.gold - currentProgress;
+      const actual = Math.min(amount, remaining, state.gold);
+      if (actual <= 0) return {};
+
+      const newProgress = currentProgress + actual;
+      const newSkillProgress = {
+        ...(state.skillProgress as Record<string, number>),
+        [skillId]: newProgress,
+      };
+
+      // Auto-unlock if fully funded
+      if (newProgress >= skill.cost.gold) {
+        delete newSkillProgress[skillId];
+        return {
+          gold: state.gold - actual,
+          skillProgress: newSkillProgress,
+          unlockedSkills: [...state.unlockedSkills, skillId],
+        };
+      }
+
+      return {
+        gold: state.gold - actual,
+        skillProgress: newSkillProgress,
       };
     }),
 });

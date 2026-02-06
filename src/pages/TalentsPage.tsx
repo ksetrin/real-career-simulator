@@ -208,8 +208,13 @@ const MatrixCenter = ({
     { branch: 'resume' as const, label: 'Resume / HR',       x: 630 },
   ];
 
-  const skills = useGameStore(s => s.skills);
-  const level  = useGameStore(s => s.level);
+  const skills       = useGameStore(s => s.skills);
+  const level        = useGameStore(s => s.level);
+  const gold         = useGameStore(s => s.gold);
+  const skillProgress = useGameStore(s => s.skillProgress);
+
+  const [shakingId, setShakingId]   = useState<string | null>(null);
+  const [toastInfo, setToastInfo]   = useState<{ id: string; msg: string } | null>(null);
 
   // Compute branch-level pills from category skills
   const FE_CATS  = ['javascript', 'react', 'css', 'typescript', 'web_basics'];
@@ -292,11 +297,33 @@ const MatrixCenter = ({
             const isUnlocked = avail === 'unlocked';
             const isAvail = avail === 'available';
             const isSelected = selectedSkill?.id === skill.id;
+            const progress = (skillProgress as Record<string, number>)[skill.id] ?? 0;
+            const isLearning = isAvail && progress > 0;
+
+            const isLocked = avail === 'locked-deps' || avail === 'locked-prereq' || avail === 'locked-funds';
+
+            const handleNodeClick = () => {
+              if (isLocked) {
+                setShakingId(skill.id);
+                setTimeout(() => setShakingId(null), 320);
+                let msg = 'Unlock prerequisite first';
+                if (avail === 'locked-prereq') {
+                  const isPlLvl = skill.requiredCategory === 'player_level';
+                  const catName = isPlLvl ? 'Level' : (CATEGORY_LABELS[skill.requiredCategory] ?? skill.requiredCategory);
+                  msg = `Need ${catName} L${skill.requiredCategoryLevel}`;
+                } else if (avail === 'locked-funds') {
+                  msg = `Need ${skill.cost.gold - gold} ◈ more`;
+                }
+                setToastInfo({ id: skill.id, msg });
+                setTimeout(() => setToastInfo(prev => prev?.id === skill.id ? null : prev), 1600);
+              }
+              onSelect(skill);
+            };
 
             return (
               <button
                 key={skill.id}
-                onClick={() => onSelect(skill)}
+                onClick={handleNodeClick}
                 style={{
                   position: 'absolute',
                   left: pos.left,
@@ -307,30 +334,61 @@ const MatrixCenter = ({
                   appearance: 'none' as const,
                   background: isUnlocked
                     ? `linear-gradient(180deg, ${meta.bed} 0%, var(--bg-00) 100%)`
-                    : 'linear-gradient(180deg, var(--bg-03) 0%, var(--bg-02) 100%)',
-                  border: `1px solid ${isUnlocked ? meta.dim : isSelected ? `${meta.color}60` : 'var(--line)'}`,
+                    : isLearning
+                      ? 'linear-gradient(180deg, var(--teal-bed) 0%, var(--bg-02) 100%)'
+                      : 'linear-gradient(180deg, var(--bg-03) 0%, var(--bg-02) 100%)',
+                  border: `1px solid ${isUnlocked ? meta.dim : isLearning ? 'var(--teal-dim)' : isSelected ? `${meta.color}60` : 'var(--line)'}`,
                   borderRadius: 'var(--r-md)',
                   padding: '12px 14px',
                   boxShadow: isUnlocked
                     ? `inset 0 1px 0 var(--line-strong), 0 0 0 1px ${meta.color}30, 0 0 18px ${meta.color}25, 0 4px 10px rgba(0,0,0,0.4)`
-                    : `inset 0 1px 0 var(--bg-04), 0 4px 10px rgba(0,0,0,0.4)`,
+                    : isLearning
+                      ? 'inset 0 1px 0 var(--teal-bed), 0 0 0 1px var(--teal-dim), 0 0 12px var(--teal-bed), 0 4px 10px rgba(0,0,0,0.4)'
+                      : `inset 0 1px 0 var(--bg-04), 0 4px 10px rgba(0,0,0,0.4)`,
                   opacity: (avail === 'locked-deps' || avail === 'locked-prereq') ? 0.5 : 1,
-                  transition: '140ms ease',
+                  transition: shakingId === skill.id ? 'none' : '140ms ease',
+                  animation: shakingId === skill.id ? 'shake 300ms ease' : undefined,
                   zIndex: isSelected ? 2 : 1,
+                  overflow: 'visible',
                 }}
               >
+                {/* Lock toast overlay */}
+                {toastInfo?.id === skill.id && (
+                  <div style={{
+                    position: 'absolute',
+                    bottom: 'calc(100% + 6px)',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    background: 'var(--bg-00)',
+                    border: '1px solid var(--rust)',
+                    borderRadius: 'var(--r-sm)',
+                    padding: '4px 10px',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 9.5,
+                    letterSpacing: '0.06em',
+                    color: 'var(--rust)',
+                    whiteSpace: 'nowrap' as const,
+                    zIndex: 10,
+                    pointerEvents: 'none',
+                    boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
+                    animation: 'fadeInUp 180ms ease',
+                  }}>
+                    🔒 {toastInfo.msg}
+                  </div>
+                )}
+
                 {/* Head: glyph + name */}
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
                   <div style={{
                     width: 32, height: 32, borderRadius: 'var(--r-sm)', flexShrink: 0,
-                    background: isUnlocked ? meta.bed : 'var(--bg-01)',
-                    border: `1px solid ${isUnlocked ? meta.dim : 'var(--line-strong)'}`,
+                    background: isUnlocked ? meta.bed : isLearning ? 'var(--teal-bed)' : 'var(--bg-01)',
+                    border: `1px solid ${isUnlocked ? meta.dim : isLearning ? 'var(--teal-dim)' : 'var(--line-strong)'}`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: isUnlocked ? meta.color : 'var(--ink-03)',
-                    boxShadow: isUnlocked ? `inset 0 1px 0 ${meta.color}40` : 'none',
+                    color: isUnlocked ? meta.color : isLearning ? 'var(--teal)' : 'var(--ink-03)',
+                    boxShadow: isUnlocked ? `inset 0 1px 0 ${meta.color}40` : isLearning ? 'inset 0 1px 0 var(--teal-dim)' : 'none',
                   }}>
                     <span style={{ fontFamily: 'var(--font-display)', fontSize: 14 }}>
-                      {skill.branch === 'resume' ? '◈' : skill.branch === 'soft' ? '◉' : '◆'}
+                      {isLearning ? '◐' : skill.branch === 'resume' ? '◈' : skill.branch === 'soft' ? '◉' : '◆'}
                     </span>
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -344,10 +402,25 @@ const MatrixCenter = ({
                   {skill.description}
                 </div>
 
+                {/* Learning progress bar */}
+                {isLearning && (
+                  <div style={{ marginBottom: 6 }}>
+                    <div style={{ height: 4, background: 'var(--bg-deepwell)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--teal-dim)' }}>
+                      <div style={{ height: '100%', width: `${Math.min((progress / skill.cost.gold) * 100, 100)}%`, background: 'var(--teal)', boxShadow: '0 0 6px var(--teal)', transition: '300ms ease' }} />
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--teal)', marginTop: 2, letterSpacing: '0.06em' }}>
+                      <span>◐ LEARNING</span>
+                      <span>{progress} / {skill.cost.gold} ◈</span>
+                    </div>
+                  </div>
+                )}
+
                 {/* Footer */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9, textTransform: 'uppercase' as const }}>
                   {isUnlocked ? (
                     <span style={{ color: meta.color, letterSpacing: '0.1em' }}>▣ ACTIVE</span>
+                  ) : isLearning ? (
+                    <span style={{ color: 'var(--teal)', letterSpacing: '0.06em' }}>Click to contribute ◈</span>
                   ) : isAvail ? (
                     isSelected
                       ? <span style={{ color: meta.color, letterSpacing: '0.06em' }}>① Theory → ② Challenge → ③ Unlock</span>
@@ -400,15 +473,18 @@ const MatrixRight = ({
   availability:   Availability;
   unlockedSkills: string[];
 }) => {
-  const gold            = useGameStore(s => s.gold);
-  const level           = useGameStore(s => s.level);
-  const skills          = useGameStore(s => s.skills);
-  const activeProviders = useGameStore(s => s.activeProviders);
-  const providerKeys    = useGameStore(s => s.providerKeys);
-  const providers       = useGameStore(s => s.providers);
-  const unlockSkill     = useGameStore(s => s.actions.unlockSkill);
+  const gold               = useGameStore(s => s.gold);
+  const level              = useGameStore(s => s.level);
+  const skills             = useGameStore(s => s.skills);
+  const skillProgress      = useGameStore(s => s.skillProgress);
+  const activeProviders    = useGameStore(s => s.activeProviders);
+  const providerKeys       = useGameStore(s => s.providerKeys);
+  const providers          = useGameStore(s => s.providers);
+  const unlockSkill        = useGameStore(s => s.actions.unlockSkill);
+  const contributeToSkill  = useGameStore(s => s.actions.contributeToSkill);
 
-  const [tab,         setTab]         = useState<'theory' | 'challenge'>('theory');
+  const [tab,             setTab]             = useState<'theory' | 'challenge'>('theory');
+  const [contributeAmt,   setContributeAmt]   = useState<string>('');
   const [userAnswer,  setUserAnswer]  = useState('');
   const [isGrading,   setIsGrading]   = useState(false);
   const [gradeResult, setGradeResult] = useState<{ score: number; feedback: string; passed: boolean } | null>(null);
@@ -538,6 +614,82 @@ const MatrixRight = ({
           )}
         </div>
       )}
+
+      {/* Contribute — spread cost over sessions */}
+      {isAvailable && !isUnlocked && (() => {
+        const invested = (skillProgress as Record<string, number>)[skill.id] ?? 0;
+        const remaining = skill.cost.gold - invested;
+        const pct = Math.round((invested / skill.cost.gold) * 100);
+        return (
+          <div className="rail-card" style={{ borderLeft: '3px solid var(--teal)' }}>
+            <div className="rt">
+              <span style={{ color: 'var(--teal)' }}>◐ CONTRIBUTE · PARTIAL PAY</span>
+              <span className="grow" />
+              {invested > 0 && <span className="pill-tag" style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}>LEARNING</span>}
+            </div>
+            <div className="kv-grid" style={{ marginBottom: 8 }}>
+              <span className="k">Invested</span>
+              <span className="v" style={{ color: 'var(--teal)' }}>{invested} ◈</span>
+              <span className="k">Remaining</span>
+              <span className="v" style={{ color: remaining === 0 ? 'var(--teal)' : 'var(--ink-02)' }}>{remaining} ◈</span>
+            </div>
+            {invested > 0 && (
+              <div style={{ marginBottom: 8 }}>
+                <div style={{ height: 4, background: 'var(--bg-deepwell)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--teal-dim)' }}>
+                  <div style={{ height: '100%', width: `${pct}%`, background: 'var(--teal)', boxShadow: '0 0 6px var(--teal)', transition: '300ms ease' }} />
+                </div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--teal)', marginTop: 2 }}>{pct}% funded</div>
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' as const }}>
+              {[100, 500, Math.min(remaining, gold)].filter((v, i, a) => v > 0 && a.indexOf(v) === i).map(amount => (
+                <button
+                  key={amount}
+                  className="btn btn-sm"
+                  style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
+                  onClick={() => contributeToSkill(skill.id, amount)}
+                  disabled={gold < amount}
+                >
+                  +{amount} ◈
+                </button>
+              ))}
+              <input
+                type="number"
+                min={1}
+                max={Math.min(remaining, gold)}
+                value={contributeAmt}
+                onChange={e => setContributeAmt(e.target.value)}
+                placeholder="custom ◈"
+                style={{
+                  width: 80,
+                  padding: '3px 6px',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 10,
+                  background: 'var(--bg-00)',
+                  border: '1px solid var(--line)',
+                  borderRadius: 'var(--r-sm)',
+                  color: 'var(--ink-02)',
+                  outline: 'none',
+                }}
+              />
+              <button
+                className="btn btn-sm"
+                style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
+                onClick={() => {
+                  const v = parseInt(contributeAmt, 10);
+                  if (v > 0) { contributeToSkill(skill.id, v); setContributeAmt(''); }
+                }}
+                disabled={!contributeAmt || parseInt(contributeAmt, 10) <= 0 || gold < parseInt(contributeAmt, 10)}
+              >
+                Contribute
+              </button>
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 8, letterSpacing: '0.06em' }}>
+              Balance: {gold} ◈ · Progress saved between sessions
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Theory / Challenge tabs */}
       {(isUnlocked || isAvailable) && (

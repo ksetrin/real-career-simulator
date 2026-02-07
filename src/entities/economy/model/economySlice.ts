@@ -24,6 +24,8 @@ export const selectUnclaimedGold = (state: {
   return calcUnclaimedGold(state.lastClaimTimestamp, state.juniorLevel, offerMult * skillEffects.cryptoBoost);
 };
 
+export const PR_TO_CRYPTO_RATE = 4;
+
 export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlice> = (set) => ({
   gold: 0,
   crypto: 0,
@@ -33,6 +35,8 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
   raidTickets: 0,
   offers: [],
   activeOffer: null,
+  prPoints: 0,
+  prPointsHistory: [],
 
   setGold: (val) =>
     set((state: BaseGameState) => ({
@@ -125,6 +129,30 @@ export const createEconomySlice: StateCreator<BaseGameState, [], [], EconomySlic
       return {
         offers: filteredOffers,
         activeOffer: isCurrentlyEquipped ? null : state.activeOffer,
+      };
+    }),
+
+  addPrPoints: (amount, source) =>
+    set((state: BaseGameState) => {
+      const today = new Date().toISOString().slice(0, 10);
+      const newEntry = { date: today, source, amount };
+      // Keep up to 90 entries (≈ 3 months of history)
+      const history = [...(state.prPointsHistory as { date: string; source: string; amount: number }[]), newEntry].slice(-90);
+      return {
+        prPoints: (state.prPoints ?? 0) + amount,
+        prPointsHistory: history,
+      };
+    }),
+
+  convertPrToCrypto: (prAmount) =>
+    set((state: BaseGameState) => {
+      const available = state.prPoints ?? 0;
+      const actual = Math.min(prAmount, available);
+      if (actual <= 0) return {};
+      const cryptoGained = actual * PR_TO_CRYPTO_RATE;
+      return {
+        prPoints: available - actual,
+        crypto: state.crypto + cryptoGained,
       };
     }),
 });

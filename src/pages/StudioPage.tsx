@@ -227,6 +227,60 @@ const TRACKS: Track[] = [
   },
 ];
 
+// ── Locked tracks — future tracks with explicit unlock requirements ──────────
+
+interface LockedTrack {
+  id:            string;
+  label:         string;
+  sub:           string;
+  desc:          string;
+  rarity:        string;
+  rarityColor:   string;
+  icon:          ReactElement;
+  color:         string;
+  reqLevel:      number;
+  reqMockClears: number;
+}
+
+const LOCKED_TRACKS: LockedTrack[] = [
+  {
+    id:            'pair-programming',
+    label:         'Live Pair Programming',
+    sub:           'navigator role · RARE',
+    desc:          'Oracle acts as driver writing buggy/incomplete code. You navigate — write inline comments, code review suggestions. Scored on communication + correctness.',
+    rarity:        'RARE',
+    rarityColor:   'var(--orchid)',
+    icon:          <StudioIcons.Code />,
+    color:         'var(--orchid)',
+    reqLevel:      18,
+    reqMockClears: 5,
+  },
+  {
+    id:            'code-golf',
+    label:         'Code Golf',
+    sub:           'minimum chars · UNCOMMON',
+    desc:          'Solve a coding problem in minimum characters. Oracle scores on correctness + char count.',
+    rarity:        'UNCOMMON',
+    rarityColor:   'var(--teal)',
+    icon:          <StudioIcons.Code />,
+    color:         'var(--teal)',
+    reqLevel:      12,
+    reqMockClears: 3,
+  },
+  {
+    id:            'live-whiteboard',
+    label:         'Live Whiteboard',
+    sub:           'architecture diagram · EPIC',
+    desc:          'Draw architecture diagrams on HTML5 canvas. Oracle evaluates based on your diagram description + drawing clarity.',
+    rarity:        'EPIC',
+    rarityColor:   'var(--amber)',
+    icon:          <StudioIcons.SystemDesign />,
+    color:         'var(--amber)',
+    reqLevel:      20,
+    reqMockClears: 8,
+  },
+];
+
 // ── Preview visualizations per track ────────────────────────────────────────
 
 const PreviewMockInterview = ({ hasRuns }: { hasRuns: boolean }) => (
@@ -317,13 +371,19 @@ const PreviewSalary = () => (
 
 // ── Left panel ───────────────────────────────────────────────────────────────
 
+const PR_TO_CRYPTO_RATE = 4;
+
 const StudioLeft = () => {
-  const archiveLogs    = useGameStore(s => s.archiveLogs);
-  const raidState      = useGameStore(s => s.raidState);
-  const raidCurrentIdx = useGameStore(s => s.raidCurrentIdx);
-  const raidQuestions  = useGameStore(s => s.raidQuestions);
-  const level          = useGameStore(s => s.level);
-  const exp            = useGameStore(s => s.exp);
+  const archiveLogs      = useGameStore(s => s.archiveLogs);
+  const raidState        = useGameStore(s => s.raidState);
+  const raidCurrentIdx   = useGameStore(s => s.raidCurrentIdx);
+  const raidQuestions    = useGameStore(s => s.raidQuestions);
+  const level            = useGameStore(s => s.level);
+  const exp              = useGameStore(s => s.exp);
+  const prPoints         = useGameStore(s => s.prPoints);
+  const prPointsHistory  = useGameStore(s => s.prPointsHistory);
+  const addPrPoints      = useGameStore(s => s.actions.addPrPoints);
+  const convertPrToCrypto = useGameStore(s => s.actions.convertPrToCrypto);
 
   const mockRuns   = archiveLogs.filter(l => l.type === 'raid');
   const mockScores = mockRuns.map(l => l.score);
@@ -337,6 +397,12 @@ const StudioLeft = () => {
   const totalExp      = (level - 1) * 100 + exp;
   const unlockedCount = TRACKS.filter(t => totalExp >= t.requiredXp).length;
   const totalCount    = TRACKS.length;
+  const mockClearsCount = mockRuns.length;
+
+  // Find the next locked track the player can work toward
+  const nextLockedTrack = LOCKED_TRACKS
+    .filter(lt => !(level >= lt.reqLevel && mockClearsCount >= lt.reqMockClears))
+    .sort((a, b) => (a.reqLevel + a.reqMockClears) - (b.reqLevel + b.reqMockClears))[0] ?? null;
 
   return (
     <div className="scroll">
@@ -379,6 +445,74 @@ const StudioLeft = () => {
         </div>
       )}
 
+      {/* PR Points Earnings */}
+      {(() => {
+        const sevenDaysAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+        const recentHistory = (prPointsHistory as { date: string; source: string; amount: number }[]).filter(h => h.date >= sevenDaysAgo);
+        const earned7d = recentHistory.reduce((s, h) => s + h.amount, 0);
+        // Group by source for 7-day breakdown
+        const bySource = recentHistory.reduce<Record<string, number>>((acc, h) => {
+          acc[h.source] = (acc[h.source] ?? 0) + h.amount;
+          return acc;
+        }, {});
+        return (
+          <div className="rail-card" style={{ borderLeft: '3px solid var(--orchid)' }}>
+            <div className="rt">
+              <span style={{ color: 'var(--orchid)' }}>STUDIO · EARNINGS</span>
+              <span className="grow" />
+              <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)', fontWeight: 700 }}>
+                {prPoints} PR
+              </span>
+            </div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--orchid)', textShadow: '0 0 10px var(--orchid-bed)', lineHeight: 1, marginBottom: 6 }}>
+              {prPoints}
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--ink-04)', marginLeft: 6 }}>PR pts</span>
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.08em', color: 'var(--ink-05)', marginBottom: 8 }}>
+              1 PR = {PR_TO_CRYPTO_RATE} ₿ · earned from Studio sessions
+            </div>
+
+            {/* 7-day breakdown */}
+            {Object.keys(bySource).length > 0 && (
+              <div style={{ marginBottom: 8 }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 4 }}>7D BREAKDOWN</div>
+                <div className="kv-grid">
+                  {Object.entries(bySource).map(([src, amt]) => (
+                    <>
+                      <span key={src + 'k'} className="k">{src}</span>
+                      <span key={src + 'v'} className="v" style={{ color: 'var(--orchid)' }}>+{amt} PR</span>
+                    </>
+                  ))}
+                  <span className="k">Total 7d</span>
+                  <span className="v" style={{ color: 'var(--orchid)', fontWeight: 700 }}>+{earned7d} PR</span>
+                </div>
+              </div>
+            )}
+
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' as const }}>
+              {/* Claim session bonus */}
+              <button
+                className="btn btn-sm"
+                style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)' }}
+                onClick={() => addPrPoints(10, 'Studio Session')}
+              >
+                + Claim 10 PR
+              </button>
+              {/* Convert to Crypto */}
+              {prPoints > 0 && (
+                <button
+                  className="btn btn-sm"
+                  style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
+                  onClick={() => convertPrToCrypto(prPoints)}
+                >
+                  Convert → {prPoints * PR_TO_CRYPTO_RATE} ₿
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Studio stats */}
       <div className="rail-card">
         <div className="rt">
@@ -419,6 +553,44 @@ const StudioLeft = () => {
           {unlockedCount} / {totalCount} tracks
         </div>
       </div>
+
+      {/* Next locked track unlock goal */}
+      {nextLockedTrack && (
+        <div className="rail-card" style={{ borderLeft: `3px solid ${nextLockedTrack.color}` }}>
+          <div className="rt">
+            <span style={{ color: nextLockedTrack.color }}>UNLOCK · NEXT TRACK</span>
+            <span className="grow" />
+            <span className="pill-tag" style={{ color: nextLockedTrack.rarityColor, borderColor: `${nextLockedTrack.rarityColor}50`, background: `${nextLockedTrack.rarityColor}15`, fontSize: 8 }}>
+              {nextLockedTrack.rarity}
+            </span>
+          </div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
+            ▣ {nextLockedTrack.label}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 6, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
+            {/* Level requirement */}
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: level >= nextLockedTrack.reqLevel ? 'var(--teal)' : 'var(--ink-04)', marginBottom: 3 }}>
+                <span>Level {level >= nextLockedTrack.reqLevel ? '✓' : `${level} / ${nextLockedTrack.reqLevel}`}</span>
+                <span style={{ color: 'var(--ink-05)' }}>requires L{nextLockedTrack.reqLevel}</span>
+              </div>
+              <div style={{ height: 3, background: 'var(--bg-deepwell)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--line)' }}>
+                <div style={{ height: '100%', width: `${Math.min(100, (level / nextLockedTrack.reqLevel) * 100)}%`, background: level >= nextLockedTrack.reqLevel ? 'var(--teal)' : nextLockedTrack.color, transition: '300ms ease' }} />
+              </div>
+            </div>
+            {/* Mock clears requirement */}
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: mockClearsCount >= nextLockedTrack.reqMockClears ? 'var(--teal)' : 'var(--ink-04)', marginBottom: 3 }}>
+                <span>Mock clears {mockClearsCount >= nextLockedTrack.reqMockClears ? '✓' : `${mockClearsCount} / ${nextLockedTrack.reqMockClears}`}</span>
+                <span style={{ color: 'var(--ink-05)' }}>{nextLockedTrack.reqMockClears} clears</span>
+              </div>
+              <div style={{ height: 3, background: 'var(--bg-deepwell)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--line)' }}>
+                <div style={{ height: '100%', width: `${Math.min(100, (mockClearsCount / nextLockedTrack.reqMockClears) * 100)}%`, background: mockClearsCount >= nextLockedTrack.reqMockClears ? 'var(--teal)' : nextLockedTrack.color, transition: '300ms ease' }} />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -505,9 +677,11 @@ export const StudioPage = () => {
   const archiveLogs    = useGameStore(s => s.archiveLogs);
   const level          = useGameStore(s => s.level);
   const exp            = useGameStore(s => s.exp);
+  const prPoints       = useGameStore(s => s.prPoints);
   const totalExp       = (level - 1) * 100 + exp;
 
-  const mockRuns = archiveLogs.filter(l => l.type === 'raid');
+  const mockRuns        = archiveLogs.filter(l => l.type === 'raid');
+  const mockClearsCount = mockRuns.length;
 
   return (
     <PanelLayout leftLabel="Studio · Session" left={<StudioLeft />} rightLabel="Studio · Notes" rightSub="tips" right={<StudioRight />}>
@@ -520,8 +694,14 @@ export const StudioPage = () => {
           background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
           flexShrink: 0,
         }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--amber)', fontWeight: 700 }}>
-            03 · SIM LAB
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--amber)', fontWeight: 700 }}>
+              03 · SIM LAB
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--orchid)', fontWeight: 700, letterSpacing: '0.08em' }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              {prPoints} PR pts
+            </div>
           </div>
         </div>
 
@@ -638,6 +818,76 @@ export const StudioPage = () => {
                 </button>
               );
             })}
+          </div>
+
+          {/* Locked tracks — future goals */}
+          <div style={{ marginTop: 24 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-05)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span>COMING SOON · LOCKED</span>
+              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
+              {LOCKED_TRACKS.map(lt => {
+                const metLevel    = level >= lt.reqLevel;
+                const metClears   = mockClearsCount >= lt.reqMockClears;
+                const isFullyMet  = metLevel && metClears;
+                return (
+                  <div
+                    key={lt.id}
+                    style={{
+                      background: isFullyMet
+                        ? `linear-gradient(180deg, ${lt.color}18 0%, var(--bg-01) 100%)`
+                        : 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)',
+                      border: `1px solid ${isFullyMet ? lt.color + '60' : 'var(--bg-deepwell)'}`,
+                      borderRadius: 'var(--r-md)',
+                      padding: 20,
+                      opacity: isFullyMet ? 1 : 0.65,
+                      position: 'relative',
+                    }}
+                  >
+                    {/* Lock / unlock badge */}
+                    <div style={{ position: 'absolute', top: 12, right: 12, fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase', color: isFullyMet ? lt.color : 'var(--ink-05)', background: isFullyMet ? `${lt.color}20` : 'var(--bg-00)', border: `1px solid ${isFullyMet ? lt.color + '50' : 'var(--line)'}`, borderRadius: 'var(--r-sm)', padding: '2px 6px' }}>
+                      {isFullyMet ? '▣ READY' : '🔒 LOCKED'}
+                    </div>
+
+                    {/* Header */}
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 12 }}>
+                      <div style={{ width: 52, height: 52, borderRadius: 'var(--r-md)', background: 'var(--bg-00)', border: `1px solid ${isFullyMet ? lt.color + '60' : 'var(--line)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: isFullyMet ? lt.color : 'var(--ink-05)', flexShrink: 0 }}>
+                        {lt.icon}
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 600, color: isFullyMet ? 'var(--ink-00)' : 'var(--ink-04)', letterSpacing: '-0.015em', lineHeight: 1.2, marginBottom: 6 }}>
+                          {lt.label}
+                        </div>
+                        <span className="pill-tag" style={{ color: lt.rarityColor, borderColor: `${lt.rarityColor}50`, background: `${lt.rarityColor}12`, fontSize: 8 }}>
+                          {lt.sub}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div style={{ fontSize: 11.5, color: 'var(--ink-04)', lineHeight: 1.5, marginBottom: 12 }}>
+                      {lt.desc}
+                    </div>
+
+                    {/* Requirements */}
+                    <div style={{ borderTop: '1px solid var(--line)', paddingTop: 12, display: 'flex', flexDirection: 'column' as const, gap: 6 }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-05)', marginBottom: 2 }}>REQUIREMENTS</div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '2px 10px', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
+                        <span style={{ color: metLevel ? 'var(--teal)' : 'var(--ink-04)' }}>Level {metLevel ? '✓' : `${level} / ${lt.reqLevel}`}</span>
+                        <span style={{ color: metLevel ? 'var(--teal)' : 'var(--rust)', fontWeight: 700 }}>L{lt.reqLevel}</span>
+                        <span style={{ color: metClears ? 'var(--teal)' : 'var(--ink-04)' }}>Mock clears {metClears ? '✓' : `${mockClearsCount} / ${lt.reqMockClears}`}</span>
+                        <span style={{ color: metClears ? 'var(--teal)' : 'var(--rust)', fontWeight: 700 }}>{lt.reqMockClears}×</span>
+                      </div>
+                      {isFullyMet && (
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: lt.color, letterSpacing: '0.08em', marginTop: 4 }}>
+                          ▸ Requirements met — track coming in a future update
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

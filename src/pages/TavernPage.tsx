@@ -40,10 +40,14 @@ const ShopRow = ({
   </div>
 );
 
+const PR_TO_CRYPTO_RATE = 4;
+
 export const TavernPage = () => {
   const { gold, crypto, inventory, juniorLevel, focusResetCost, forgivenessCost, juniorUpgradeCost, purchaseItem } = useTavernTransaction();
-  const raidTickets   = useGameStore(s => s.raidTickets);
-  const setCurrentView = useGameStore(s => s.actions.setCurrentView);
+  const raidTickets       = useGameStore(s => s.raidTickets);
+  const prPoints          = useGameStore(s => s.prPoints);
+  const convertPrToCrypto = useGameStore(s => s.actions.convertPrToCrypto);
+  const setCurrentView    = useGameStore(s => s.actions.setCurrentView);
   const raidTicketCost = 5;
   const passiveRate   = (juniorLevel * JUNIOR_BASE_PRODUCTION_RATE).toFixed(2);
 
@@ -92,6 +96,42 @@ export const TavernPage = () => {
             Трать <em>Gold ◈</em> на расходники, апгрейды команды и артефакты. <em>Focus Reset</em> восстанавливает EP, <em>Debt Forgiveness</em> списывает долг. <em>Artifacts</em> дают перманентный EXP-множитель.
           </div>
         </div>
+
+        {/* PR Points Exchange */}
+        {prPoints > 0 && (
+          <div className="rail-card" style={{ marginBottom: 20, borderLeft: '3px solid var(--orchid)' }}>
+            <div className="rt">
+              <span style={{ color: 'var(--orchid)' }}>◐ PR POINTS · EXCHANGE</span>
+              <span className="grow" />
+              <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)', fontWeight: 700 }}>
+                {prPoints} PR
+              </span>
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.06em', marginBottom: 10 }}>
+              Earned in Studio tracks · 1 PR = {PR_TO_CRYPTO_RATE} ₿ Crypto
+            </div>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' as const }}>
+              {[10, 50, 100].filter(v => v <= prPoints).map(amount => (
+                <button
+                  key={amount}
+                  className="btn btn-sm"
+                  style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)' }}
+                  onClick={() => convertPrToCrypto(amount)}
+                >
+                  {amount} PR → {amount * PR_TO_CRYPTO_RATE} ₿
+                </button>
+              ))}
+              <button
+                className="btn btn-sm"
+                style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
+                onClick={() => convertPrToCrypto(prPoints)}
+              >
+                All {prPoints} PR → {prPoints * PR_TO_CRYPTO_RATE} ₿
+              </button>
+            </div>
+          </div>
+        )}
+
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24, alignContent: 'start' }}>
 
           {/* Consumables */}

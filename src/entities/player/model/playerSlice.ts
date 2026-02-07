@@ -22,6 +22,7 @@ import { getWeightedQuestion } from '../lib/adaptiveSelection';
 const allQuestions = questionsData as Question[];
 
 import { FACTION_CATS } from '../../../shared/constants/factions';
+import { PATH_POOL_BIASES } from '../../../shared/constants/learningPaths';
 
 export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[]; selectedTiers?: number[]; faction?: string | null }): Question[] => {
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
@@ -109,6 +110,10 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   // Wave 52: Learning Paths
   activeLearningPathId: null,
   learningPathProgress: {},
+  pathStreaks: {},
+  lastPathActivityDates: {},
+  dailyPathCheckIn: false,
+  dailyPathCheckInDate: '',
   // Wave 60: Narrative Layer
   seenNarrativeScenes: [],
   lastPlayedAt: 0,
@@ -118,6 +123,9 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   dailyConceptsDate: '',
   problemCodes: {},
   problemEvaluations: {},
+  // Session stats (Wave 7)
+  sessionCount: 0,
+  totalPlaytimeMs: 0,
   // Adaptive ELO
   playerElo: 1200,
   questionElos: {} as Record<string, number>,
@@ -212,7 +220,20 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   checkDailyReset: () =>
     set((s: BaseGameState) => {
       const today = new Date().toISOString().split('T')[0];
-      if (s.lastPlayedDate === today) return {};
+
+      // Path daily check-in: award +50 gold on first login per day when a path is active
+      const needsPathCheckin = !!(s.activeLearningPathId && (s.dailyPathCheckInDate as string) !== today);
+      const pathGoldBonus = needsPathCheckin ? 50 : 0;
+
+      if (s.lastPlayedDate === today) {
+        if (!needsPathCheckin) return {};
+        return {
+          dailyPathCheckIn: true,
+          dailyPathCheckInDate: today,
+          gold: s.gold + 50,
+        };
+      }
+
       let newStreak = s.streak;
       if (s.lastPlayedDate) {
         const diffDays = Math.ceil(
@@ -224,7 +245,14 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       let cryptoBonus = CRYPTO_REWARD_DAILY_LOGIN;
       if (newStreak % 7 === 0) cryptoBonus += CRYPTO_STREAK_7_BONUS;
       else if (newStreak % 3 === 0) cryptoBonus += CRYPTO_STREAK_3_BONUS;
-      return { streak: newStreak, lastPlayedDate: today, seenQuestionsToday: [], crypto: s.crypto + cryptoBonus };
+      return {
+        streak: newStreak,
+        lastPlayedDate: today,
+        seenQuestionsToday: [],
+        crypto: s.crypto + cryptoBonus,
+        gold: s.gold + pathGoldBonus,
+        ...(needsPathCheckin ? { dailyPathCheckIn: true, dailyPathCheckInDate: today } : {}),
+      };
     }),
 
   skipCurrentQuestion: () => {
@@ -327,12 +355,18 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         };
       }
 
+      // Apply path pool bias if a learning path is active
+      const pathBias: Record<string, number> = state.activeLearningPathId
+        ? (PATH_POOL_BIASES[state.activeLearningPathId] ?? {})
+        : {};
+
       const randomQ = getWeightedQuestion(
         pool,
         state.skills,
         (state.playerElo as number) ?? 1200,
         state.questionElos as Record<string, number>,
         learnedIds,
+        pathBias,
       );
       return {
         seenQuestionsToday: seen,
@@ -421,12 +455,40 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   setActiveLearningPath: (id: string | null) => set({ activeLearningPathId: id }),
 
   advanceLearningPath: (pathId: string) =>
-    set((state: BaseGameState) => ({
-      learningPathProgress: {
-        ...state.learningPathProgress,
-        [pathId]: (state.learningPathProgress[pathId] ?? 0) + 1,
-      },
-    })),
+    set((state: BaseGameState) => {
+      const today = getTodayDateStr();
+      const lastDate = (state.lastPathActivityDates as Record<string, string>)[pathId] ?? '';
+      const curStreak = (state.pathStreaks as Record<string, number>)[pathId] ?? 0;
+
+      // Compute yesterday string
+      const yd = new Date();
+      yd.setDate(yd.getDate() - 1);
+      const yesterday = yd.toISOString().slice(0, 10);
+
+      const alreadyToday = lastDate === today;
+      const newStreak = alreadyToday
+        ? curStreak                              // no change — already logged today
+        : lastDate === yesterday
+          ? curStreak + 1                        // consecutive day → extend streak
+          : 1;                                   // gap or first day → reset
+
+      return {
+        learningPathProgress: {
+          ...state.learningPathProgress,
+          [pathId]: (state.learningPathProgress[pathId] ?? 0) + 1,
+        },
+        pathStreaks: {
+          ...(state.pathStreaks as Record<string, number>),
+          [pathId]: newStreak,
+        },
+        lastPathActivityDates: {
+          ...(state.lastPathActivityDates as Record<string, string>),
+          [pathId]: today,
+        },
+        // +50 gold bonus on first advance each day
+        gold: alreadyToday ? state.gold : state.gold + 50,
+      };
+    }),
 
   setConceptMastery: (conceptId: string, score: number) =>
     set((state: BaseGameState) => ({
@@ -521,6 +583,12 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   incrementSystemDesignSessions: () =>
     set((state: BaseGameState) => ({
       systemDesignSessionsCompleted: state.systemDesignSessionsCompleted + 1,
+    })),
+
+  incrementSession: (durationMs: number) =>
+    set((state: BaseGameState) => ({
+      sessionCount: (state.sessionCount ?? 0) + 1,
+      totalPlaytimeMs: (state.totalPlaytimeMs ?? 0) + durationMs,
     })),
 });
 

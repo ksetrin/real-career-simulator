@@ -28,6 +28,7 @@ export const getWeightedQuestion = (
   playerElo: number = 1200,
   questionElos: Record<string, number> = {},
   learnedIds: Set<string> = new Set(),
+  pathBias: Record<string, number> = {},
 ): Question => {
   if (pool.length === 0) throw new Error('Empty pool');
 
@@ -37,7 +38,8 @@ export const getWeightedQuestion = (
     const qElo       = questionElos[qId] ?? 1200;
     const eloFactor  = getEloFactor(qElo, playerElo);
     const learnedFactor = learnedIds.has(qId) ? LEARNED_WEIGHT_FACTOR : 1.0;
-    return catWeight * eloFactor * learnedFactor;
+    const pathFactor = pathBias[q.category] ?? 1.0;
+    return catWeight * eloFactor * learnedFactor * pathFactor;
   });
 
   const total = weights.reduce((s, w) => s + w, 0);

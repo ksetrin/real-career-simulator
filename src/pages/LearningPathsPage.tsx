@@ -1,5 +1,6 @@
 import { useGameStore } from '../shared/store/useGameStore';
 import { LEARNING_PATHS } from '../features/learning-paths/data/paths';
+import { PATH_POOL_BIASES } from '../shared/constants/learningPaths';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { LearningPath } from '../shared/types';
 
@@ -15,7 +16,7 @@ const pathColor = (path: LearningPath) => {
 // ─────────────────────────────────────────────
 // Left — Active Path Detail
 // ─────────────────────────────────────────────
-const PathsLeft = ({ activePath, completed }: { activePath: LearningPath | null; completed: number }) => {
+const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: LearningPath | null; completed: number; pathStreak: number }) => {
   const streak = useGameStore(s => s.streak);
   const col = activePath ? pathColor(activePath) : null;
   const currentMilestone = activePath?.milestones[completed];
@@ -73,30 +74,67 @@ const PathsLeft = ({ activePath, completed }: { activePath: LearningPath | null;
           </div>
           <div style={{ background: 'var(--bg-00)', border: `1px solid ${col?.dim ?? 'var(--teal-dim)'}`, borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: col?.color ?? 'var(--teal)', fontWeight: 700, textTransform: 'uppercase' as const, marginBottom: 6 }}>
-              ▣ ON · WHILE PATH ACTIVE
+              ▣ ARENA POOL BIAS · ACTIVE
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '3px 10px', fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
-              <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Question pool</span>
-              <span style={{ color: col?.color ?? 'var(--teal)', fontWeight: 700 }}>
-                +{currentMilestone?.categories[0] ? `60% ${currentMilestone.categories[0]}` : 'biased'}
-              </span>
-              <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Milestone reward</span>
-              <span style={{ color: col?.color ?? 'var(--teal)', fontWeight: 700 }}>+{currentMilestone?.reward ?? 0} ◈</span>
-            </div>
+            {activePath && PATH_POOL_BIASES[activePath.id] ? (
+              <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 3, fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
+                {Object.entries(PATH_POOL_BIASES[activePath.id]).map(([cat, mult]) => (
+                  <div key={cat} style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>{cat}</span>
+                    <span style={{ color: col?.color ?? 'var(--teal)', fontWeight: 700 }}>×{mult.toFixed(1)}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>
+                No bias data
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Streak */}
+        {/* Path Streak */}
+        <div style={{ padding: 14, borderBottom: '1px solid var(--bg-00)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: col?.color ?? 'var(--teal)', marginBottom: 8 }}>
+            STREAK · PATH
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 6 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 40, color: col?.color ?? 'var(--teal)', textShadow: `0 0 10px ${col?.color ?? 'var(--teal)'}60`, lineHeight: 1 }}>
+              {pathStreak}
+            </div>
+            <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
+              <div style={{ marginBottom: 2 }}>CONSECUTIVE DAYS</div>
+              <div style={{ color: pathStreak > 0 ? 'var(--teal)' : 'var(--ink-05)' }}>+50 ◈ / DAY</div>
+            </div>
+          </div>
+          {/* Mini pip track */}
+          <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' as const }}>
+            {Array.from({ length: Math.max(7, pathStreak + 1) }, (_, i) => (
+              <div
+                key={i}
+                style={{
+                  width: 7, height: 7,
+                  borderRadius: '50%',
+                  background: i < pathStreak ? (col?.color ?? 'var(--teal)') : 'var(--bg-deepwell)',
+                  border: `1px solid ${i < pathStreak ? (col?.dim ?? 'var(--teal-dim)') : 'var(--line-soft)'}`,
+                  boxShadow: i === pathStreak - 1 && pathStreak > 0 ? `0 0 5px ${col?.color ?? 'var(--teal)'}` : 'none',
+                }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Global daily streak */}
         <div style={{ padding: 14 }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 8 }}>
             STREAK · DAILY
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--teal)', textShadow: '0 0 8px color-mix(in srgb, var(--amber-mid) 40%, transparent)', lineHeight: 1 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: 'var(--teal)', textShadow: '0 0 8px color-mix(in srgb, var(--amber-mid) 40%, transparent)', lineHeight: 1 }}>
               {streak}
             </div>
             <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
-              <div style={{ marginBottom: 2 }}>CONSECUTIVE DAYS</div>
+              <div>CONSECUTIVE DAYS</div>
             </div>
           </div>
         </div>
@@ -182,18 +220,25 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
 export const LearningPathsPage = () => {
   const activeLearningPathId  = useGameStore(s => s.activeLearningPathId);
   const learningPathProgress  = useGameStore(s => s.learningPathProgress);
+  const pathStreaks            = useGameStore(s => s.pathStreaks);
   const setActiveLearningPath = useGameStore(s => s.actions.setActiveLearningPath);
+  const advanceLearningPath   = useGameStore(s => s.actions.advanceLearningPath);
   const setSelectedCategories = useGameStore(s => s.actions.setSelectedCategories);
   const setCurrentView        = useGameStore(s => s.actions.setCurrentView);
 
-  const activePath  = LEARNING_PATHS.find(p => p.id === activeLearningPathId) ?? null;
+  const activePath      = LEARNING_PATHS.find(p => p.id === activeLearningPathId) ?? null;
   const activeCompleted = activePath ? (learningPathProgress[activePath.id] ?? 0) : 0;
+  const activeStreak    = activePath ? (pathStreaks[activePath.id] ?? 0) : 0;
 
   const handleStart    = (path: LearningPath) => setActiveLearningPath(path.id);
   const handleContinue = (path: LearningPath) => {
     const completed  = learningPathProgress[path.id] ?? 0;
     const milestone  = path.milestones[completed];
     if (milestone) { setSelectedCategories(milestone.categories); setCurrentView('arena'); }
+  };
+  const handleMarkDone = () => {
+    if (!activePath) return;
+    advanceLearningPath(activePath.id);
   };
 
   return (
@@ -202,7 +247,7 @@ export const LearningPathsPage = () => {
       leftSub={activePath ? activePath.title.split(' ')[0] : undefined}
       rightLabel="Path · Notes"
       rightSub="tips"
-      left={<PathsLeft activePath={activePath} completed={activeCompleted} />}
+      left={<PathsLeft activePath={activePath} completed={activeCompleted} pathStreak={activeStreak} />}
       right={<PathsRight progressMap={learningPathProgress} />}
     >
       <div style={{ display: 'flex', flexDirection: 'column' as const, height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
@@ -287,11 +332,21 @@ export const LearningPathsPage = () => {
                   </div>
                 )}
 
-                <div style={{ display: 'flex', gap: 10 }}>
+                <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' as const }}>
                   {activeCompleted < activePath.milestones.length ? (
-                    <button className="cta-jumbo" onClick={() => handleContinue(activePath)}>
-                      Continue to Arena <span className="arrow">›</span>
-                    </button>
+                    <>
+                      <button className="cta-jumbo" onClick={() => handleContinue(activePath)}>
+                        Continue to Arena <span className="arrow">›</span>
+                      </button>
+                      <button
+                        className="btn btn-sm"
+                        onClick={handleMarkDone}
+                        style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
+                        title="Mark today's milestone as done (+50 ◈ streak bonus)"
+                      >
+                        ✓ Mark Done · +50 ◈
+                      </button>
+                    </>
                   ) : (
                     <span className="stamp approved" style={{ fontSize: 9 }}>Path Complete</span>
                   )}

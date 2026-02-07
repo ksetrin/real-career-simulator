@@ -373,10 +373,14 @@ const ArchiveLeft = ({
   logs,
   now,
   onForgive,
+  categoryFilter,
+  onCategoryFilter,
 }: {
   logs: ArchiveEntry[];
   now: number;
   onForgive: () => void;
+  categoryFilter: string | null;
+  onCategoryFilter: (cat: string | null) => void;
 }) => {
   // Lifetime telemetry
   const allScores   = logs.filter(l => l.score > 0).map(l => l.score);
@@ -517,56 +521,90 @@ const ArchiveLeft = ({
       {/* Category histogram */}
       {topCategories.length > 0 && (
         <div style={{ marginTop: 14 }}>
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 9,
-              fontWeight: 700,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'var(--ink-04)',
-              marginBottom: 10,
-            }}
-          >
-            Debt by Category
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontFamily: 'var(--font-mono)' }}>
-            {topCategories.map(([cat, count]) => (
-              <div
-                key={cat}
+          <div style={{ display: 'flex', alignItems: 'center', marginBottom: 10, gap: 6 }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 9,
+                fontWeight: 700,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: 'var(--ink-04)',
+                flex: 1,
+              }}
+            >
+              DEBT · BY CATEGORY
+            </div>
+            {categoryFilter && (
+              <button
+                onClick={() => onCategoryFilter(null)}
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: '80px 1fr auto',
-                  gap: 8,
-                  alignItems: 'center',
-                  fontSize: 10,
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 8,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: 'var(--rust)',
+                  background: 'var(--rust-bed)',
+                  border: '1px solid var(--rust-dim)',
+                  borderRadius: 'var(--r-sm)',
+                  padding: '2px 6px',
+                  cursor: 'pointer',
                 }}
               >
-                <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {cat}
-                </span>
-                <div
+                ✕ clear
+              </button>
+            )}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontFamily: 'var(--font-mono)' }}>
+            {topCategories.map(([cat, count]) => {
+              const isActive = categoryFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => onCategoryFilter(isActive ? null : cat)}
                   style={{
-                    height: 6,
-                    background: 'var(--bg-deepwell)',
-                    borderRadius: 99,
-                    overflow: 'hidden',
-                    border: '1px solid var(--line-soft)',
+                    display: 'grid',
+                    gridTemplateColumns: '76px 1fr auto',
+                    gap: 8,
+                    alignItems: 'center',
+                    fontSize: 10,
+                    background: isActive ? 'var(--rust-bed)' : 'transparent',
+                    border: `1px solid ${isActive ? 'var(--rust-dim)' : 'transparent'}`,
+                    borderRadius: 'var(--r-sm)',
+                    padding: '4px 6px',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    transition: '120ms ease',
                   }}
                 >
+                  <span style={{ color: isActive ? 'var(--rust)' : 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {cat}
+                  </span>
                   <div
                     style={{
-                      height: '100%',
-                      width: `${(count / maxDebt) * 100}%`,
-                      background: 'var(--rust)',
+                      height: 6,
+                      background: 'var(--bg-deepwell)',
+                      borderRadius: 99,
+                      overflow: 'hidden',
+                      border: `1px solid ${isActive ? 'var(--rust-dim)' : 'var(--line-soft)'}`,
                     }}
-                  />
-                </div>
-                <span style={{ color: 'var(--rust)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
-                  {count}
-                </span>
-              </div>
-            ))}
+                  >
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${(count / maxDebt) * 100}%`,
+                        background: isActive ? 'var(--rust)' : 'color-mix(in srgb, var(--rust) 70%, transparent)',
+                        boxShadow: isActive ? '0 0 6px var(--rust)' : 'none',
+                        transition: '120ms ease',
+                      }}
+                    />
+                  </div>
+                  <span style={{ color: isActive ? 'var(--rust)' : 'var(--ink-03)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
@@ -585,6 +623,7 @@ export const ArchivePage = () => {
   const [now] = useState(() => Date.now());
   const [filter, setFilter] = useState<'all' | 'debt' | 'refactored' | 'raids'>('all');
   const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [selectedLog, setSelectedLog] = useState<ArchiveEntry | null>(null);
   const [rowConfirmBurnId, setRowConfirmBurnId] = useState<string | null>(null);
 
@@ -600,6 +639,7 @@ export const ArchivePage = () => {
     if (filter === 'debt')       { if (!isDebtEntry(l)) return false; }
     else if (filter === 'refactored') { if (!l.refactored) return false; }
     else if (filter === 'raids') { if (l.type !== 'raid') return false; }
+    if (categoryFilter && (l.category ?? 'unknown') !== categoryFilter) return false;
     if (search) {
       const s = search.toLowerCase();
       return (
@@ -625,6 +665,8 @@ export const ArchivePage = () => {
           logs={archiveLogs}
           now={now}
           onForgive={forgiveTechDebt}
+          categoryFilter={categoryFilter}
+          onCategoryFilter={setCategoryFilter}
         />
       }
     >
@@ -788,6 +830,15 @@ export const ArchivePage = () => {
                     : `Raids (${archiveLogs.filter(l => l.type === 'raid').length})`}
             </button>
           ))}
+          {categoryFilter && (
+            <button
+              onClick={() => setCategoryFilter(null)}
+              className="btn btn-sm"
+              style={{ color: 'var(--rust)', borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)' }}
+            >
+              ◈ {categoryFilter} ✕
+            </button>
+          )}
           <div style={{ flex: 1 }} />
           <div
             style={{

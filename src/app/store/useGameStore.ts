@@ -39,6 +39,7 @@ export const useGameStoreImpl = create<GameState>()(
         actions: {
           setCurrentView: app.setCurrentView,
           unlockSkill: skills.unlockSkill,
+          contributeToSkill: skills.contributeToSkill,
           setUserAnswer: arena.setUserAnswer,
           setShowLevelUp: arena.setShowLevelUp,
           setMentorExplanation: arena.setMentorExplanation,
@@ -74,6 +75,8 @@ export const useGameStoreImpl = create<GameState>()(
           equipOffer: economy.equipOffer,
           addOffer: economy.addOffer,
           removeOffer: economy.removeOffer,
+          addPrPoints: economy.addPrPoints,
+          convertPrToCrypto: economy.convertPrToCrypto,
           setActiveProviders: settings.setActiveProviders,
           setProviderKey: settings.setProviderKey,
           addProvider: settings.addProvider,
@@ -118,6 +121,7 @@ export const useGameStoreImpl = create<GameState>()(
           setCurrentGrade: player.setCurrentGrade,
           incrementBehavioralSessions: player.incrementBehavioralSessions,
           incrementSystemDesignSessions: player.incrementSystemDesignSessions,
+          incrementSession: player.incrementSession,
         },
       } as GameState;
     },
@@ -186,11 +190,18 @@ export const useGameStoreImpl = create<GameState>()(
         if (!Array.isArray(merged.offers)) merged.offers = [];
         if (merged.activeOffer === undefined) merged.activeOffer = null;
         if (merged.rolledOffer === undefined) merged.rolledOffer = null;
+        if (typeof merged.prPoints !== 'number' || isNaN(merged.prPoints)) merged.prPoints = 0;
+        if (!Array.isArray(merged.prPointsHistory)) merged.prPointsHistory = [];
         if (!Array.isArray(merged.unlockedSkills)) merged.unlockedSkills = [];
+        if (!merged.skillProgress || typeof merged.skillProgress !== 'object') merged.skillProgress = {};
         if (!Array.isArray(merged.seenNarrativeScenes)) merged.seenNarrativeScenes = [];
         if (typeof merged.lastPlayedAt !== 'number' || isNaN(merged.lastPlayedAt)) merged.lastPlayedAt = 0;
         if (!merged.problemCodes) merged.problemCodes = {};
         if (!merged.problemEvaluations) merged.problemEvaluations = {};
+        if (!merged.pathStreaks || typeof merged.pathStreaks !== 'object') merged.pathStreaks = {};
+        if (!merged.lastPathActivityDates || typeof merged.lastPathActivityDates !== 'object') merged.lastPathActivityDates = {};
+        if (merged.dailyPathCheckIn === undefined) merged.dailyPathCheckIn = false;
+        if (typeof merged.dailyPathCheckInDate !== 'string') merged.dailyPathCheckInDate = '';
 
         // Adaptive ELO migration
         if (typeof merged.playerElo !== 'number' || isNaN(merged.playerElo)) merged.playerElo = 1200;
@@ -204,6 +215,8 @@ export const useGameStoreImpl = create<GameState>()(
         if (typeof merged.behavioralSessionsCompleted !== 'number') merged.behavioralSessionsCompleted = 0;
         if (typeof merged.systemDesignSessionsCompleted !== 'number') merged.systemDesignSessionsCompleted = 0;
         if (merged.roleLastChangedAt === undefined) merged.roleLastChangedAt = null;
+        if (typeof merged.sessionCount !== 'number') merged.sessionCount = 0;
+        if (typeof merged.totalPlaytimeMs !== 'number') merged.totalPlaytimeMs = 0;
 
         // Backward compat: existing players who already chose a faction graduate onboarding
         if (merged.faction && !merged.onboardingStep) {

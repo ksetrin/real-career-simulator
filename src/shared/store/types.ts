@@ -83,6 +83,10 @@ export interface PlayerSlice {
   // Wave 52: Learning Paths
   activeLearningPathId: string | null;
   learningPathProgress: Record<string, number>;
+  pathStreaks: Record<string, number>;
+  lastPathActivityDates: Record<string, string>;
+  dailyPathCheckIn: boolean;
+  dailyPathCheckInDate: string;
   // Wave 60: Narrative Layer
   seenNarrativeScenes: string[];
   lastPlayedAt: number;
@@ -138,11 +142,19 @@ export interface PlayerSlice {
   systemDesignSessionsCompleted: number;
   /** Unix timestamp of last specialisation change — null if never changed */
   roleLastChangedAt: number | null;
+  /** Total number of play sessions (incremented on app close/visibility change) */
+  sessionCount: number;
+  /** Total accumulated playtime in milliseconds */
+  totalPlaytimeMs: number;
   certifyGrade: (companyId: string) => void;
   setCurrentGrade: (grade: GradeId) => void;
   incrementBehavioralSessions: () => void;
   incrementSystemDesignSessions: () => void;
+  /** Called on session end — increments sessionCount and accumulates playtime */
+  incrementSession: (durationMs: number) => void;
 }
+
+export interface PrPointsHistoryEntry { date: string; source: string; amount: number; }
 
 export interface EconomySlice {
   gold: number;
@@ -153,6 +165,8 @@ export interface EconomySlice {
   raidTickets: number;
   offers: Offer[];
   activeOffer: Offer | null;
+  prPoints: number;
+  prPointsHistory: PrPointsHistoryEntry[];
   setGold: (val: number | ((prev: number) => number)) => void;
   setCrypto: (val: number | ((prev: number) => number)) => void;
   setRaidTickets: (val: number | ((prev: number) => number)) => void;
@@ -168,6 +182,8 @@ export interface EconomySlice {
   equipOffer: (offerId: string) => void;
   addOffer: (offer: Offer) => void;
   removeOffer: (offerId: string) => void;
+  addPrPoints: (amount: number, source: string) => void;
+  convertPrToCrypto: (prAmount: number) => void;
 }
 
 export interface SettingsSlice {
@@ -250,7 +266,9 @@ export interface RaidSlice {
 
 export interface SkillsSlice {
   unlockedSkills: string[];
+  skillProgress: Record<string, number>;
   unlockSkill: (skillId: string) => void;
+  contributeToSkill: (skillId: string, amount: number) => void;
 }
 
 export interface GameStoreActions {
@@ -258,6 +276,7 @@ export interface GameStoreActions {
   setCurrentView: AppSlice['setCurrentView'];
   // skills
   unlockSkill: SkillsSlice['unlockSkill'];
+  contributeToSkill: SkillsSlice['contributeToSkill'];
   // arena
   setUserAnswer: ArenaSlice['setUserAnswer'];
   setShowLevelUp: ArenaSlice['setShowLevelUp'];
@@ -289,6 +308,7 @@ export interface GameStoreActions {
   setCurrentGrade: PlayerSlice['setCurrentGrade'];
   incrementBehavioralSessions: PlayerSlice['incrementBehavioralSessions'];
   incrementSystemDesignSessions: PlayerSlice['incrementSystemDesignSessions'];
+  incrementSession: PlayerSlice['incrementSession'];
   // economy
   setGold: EconomySlice['setGold'];
   setCrypto: EconomySlice['setCrypto'];
@@ -305,6 +325,8 @@ export interface GameStoreActions {
   equipOffer: EconomySlice['equipOffer'];
   addOffer: EconomySlice['addOffer'];
   removeOffer: EconomySlice['removeOffer'];
+  addPrPoints: EconomySlice['addPrPoints'];
+  convertPrToCrypto: EconomySlice['convertPrToCrypto'];
   setSelectedCategories: PlayerSlice['setSelectedCategories'];
   setSelectedTiers: PlayerSlice['setSelectedTiers'];
   // settings

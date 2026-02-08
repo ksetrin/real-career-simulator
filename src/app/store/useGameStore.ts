@@ -109,6 +109,7 @@ export const useGameStoreImpl = create<GameState>()(
           advanceRaid: raid.advanceRaid,
           beginRaidEvaluation: raid.beginRaidEvaluation,
           applyRaidResult: raid.applyRaidResult,
+          claimRecoveryRefund: raid.claimRecoveryRefund,
           setOnboardingStep: onboarding.setOnboardingStep,
           setConceptMastery: player.setConceptMastery,
           setConceptExplanation: player.setConceptExplanation,
@@ -202,6 +203,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (!merged.lastPathActivityDates || typeof merged.lastPathActivityDates !== 'object') merged.lastPathActivityDates = {};
         if (merged.dailyPathCheckIn === undefined) merged.dailyPathCheckIn = false;
         if (typeof merged.dailyPathCheckInDate !== 'string') merged.dailyPathCheckInDate = '';
+        if (!Array.isArray(merged.rejectedInterviews)) merged.rejectedInterviews = [];
 
         // Adaptive ELO migration
         if (typeof merged.playerElo !== 'number' || isNaN(merged.playerElo)) merged.playerElo = 1200;

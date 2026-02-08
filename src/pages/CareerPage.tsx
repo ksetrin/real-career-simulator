@@ -2,6 +2,8 @@ import { Icons } from '../shared/ui/Icons';
 import { useEffect, useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { COMPANIES } from '../shared/constants';
+import questionsData from '../data/questions';
+import type { Question } from '../shared/types';
 import { COMPANY_CERTIFIES_GRADE } from '../shared/constants/gradeSystem';
 import { selectGradeReadiness, selectInterviewCostMultiplier } from '../entities/player/lib/gradeCalc';
 import { GradeGateChecklist } from '../entities/player/ui/GradeGateChecklist';
@@ -26,6 +28,8 @@ const useDevHelper = () => {
     return () => { delete win.addTestOffer; };
   }, []);
 };
+
+const allCareerQuestions = questionsData as Question[];
 
 const RARITY_COLOR: Record<string, string> = {
   Legendary: 'var(--amber)',
@@ -62,12 +66,17 @@ const OfferCard = ({ offer, isActive, onEquip, onRemove }: {
   </div>
 );
 
-// Left panel — offers
+// Left panel — offers + recovery
 const CareerLeft = () => {
-  const offers      = useGameStore(s => s.offers);
-  const activeOffer = useGameStore(s => s.activeOffer);
-  const equipOffer  = useGameStore(s => s.actions.equipOffer);
-  const removeOffer = useGameStore(s => s.actions.removeOffer);
+  const offers              = useGameStore(s => s.offers);
+  const activeOffer         = useGameStore(s => s.activeOffer);
+  const archiveLogs         = useGameStore(s => s.archiveLogs);
+  const rejectedInterviews  = useGameStore(s => s.rejectedInterviews);
+  const equipOffer          = useGameStore(s => s.actions.equipOffer);
+  const removeOffer         = useGameStore(s => s.actions.removeOffer);
+  const claimRecoveryRefund = useGameStore(s => s.actions.claimRecoveryRefund);
+
+  const activeRejections = rejectedInterviews.filter(r => !r.refundClaimed);
 
   return (
     <div className="scroll">
@@ -94,6 +103,88 @@ const CareerLeft = () => {
           </div>
         )}
       </div>
+
+      {/* ── Recovery Mode — one card per pending rejection ── */}
+      {activeRejections.map(r => {
+        const passedIds = r.recoveryQuestionIds.filter(qId =>
+          archiveLogs.some(log => String(log.questionId) === qId && log.score >= 75),
+        );
+        const allPassed   = passedIds.length === r.recoveryQuestionIds.length;
+        const refundAmount = Math.floor(r.entryCost * 0.5);
+
+        return (
+          <div
+            key={r.companyId}
+            className="rail-card"
+            style={{ marginTop: 14, borderLeft: '3px solid var(--rust)' }}
+          >
+            <div className="rt">
+              <span style={{ color: 'var(--rust)' }}>RECOVERY · POST-MORTEM</span>
+              <span className="grow" />
+              <span className="pill-tag" style={{ color: 'var(--rust)', borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)' }}>
+                REJECTED
+              </span>
+            </div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
+              {r.companyName}
+            </div>
+            <div className="kv-grid" style={{ marginBottom: 10 }}>
+              <span className="k">Score</span>
+              <span className="v rust">{r.score}</span>
+              <span className="k">Focus</span>
+              <span className="v" style={{ textTransform: 'uppercase' as const, letterSpacing: '0.06em' }}>{r.weakestCategory}</span>
+              <span className="k">Refund</span>
+              <span className="v teal">+{refundAmount} ◈</span>
+            </div>
+
+            {/* Progress tracker */}
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const, marginBottom: 6 }}>
+              RECOVERY QUESTIONS · {passedIds.length}/{r.recoveryQuestionIds.length}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5, marginBottom: 10 }}>
+              {r.recoveryQuestionIds.map((qId, i) => {
+                const isPassed = archiveLogs.some(log => String(log.questionId) === qId && log.score >= 75);
+                const q        = allCareerQuestions.find(q => String(q.id) === qId);
+                const label    = q ? q.question.slice(0, 55) + (q.question.length > 55 ? '…' : '') : `Q-${qId}`;
+                return (
+                  <div key={qId} style={{ display: 'flex', alignItems: 'flex-start', gap: 7 }}>
+                    <div style={{
+                      flexShrink: 0, width: 16, height: 16, borderRadius: '50%', marginTop: 1,
+                      background: isPassed ? 'var(--teal)' : 'var(--bg-deepwell)',
+                      border: `1px solid ${isPassed ? 'var(--teal-dim)' : 'var(--line-soft)'}`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: 8, color: isPassed ? 'var(--bg-00)' : 'var(--ink-05)',
+                    }}>
+                      {isPassed ? '✓' : String(i + 1)}
+                    </div>
+                    <span style={{
+                      fontFamily: 'var(--font-mono)', fontSize: 9.5, lineHeight: 1.4,
+                      color: isPassed ? 'var(--teal)' : 'var(--ink-03)',
+                      letterSpacing: '0.02em',
+                    }}>
+                      {label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {allPassed ? (
+              <button
+                className="btn btn-teal btn-sm"
+                onClick={() => claimRecoveryRefund(r.companyId)}
+                style={{ width: '100%', justifyContent: 'center' }}
+              >
+                Claim +{refundAmount} ◈ Refund ✓
+              </button>
+            ) : (
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.06em', lineHeight: 1.5 }}>
+                Ответь на все 3 вопроса с оценкой ≥ 75 в Арене чтобы получить возврат взноса.
+              </div>
+            )}
+          </div>
+        );
+      })}
 
       {offers.length > 0 && (
         <div style={{ marginTop: 14 }}>

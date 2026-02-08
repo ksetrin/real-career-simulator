@@ -1,6 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { Question, Offer, OfferRarity } from '../../../shared/types';
-import type { BaseGameState, RaidSlice } from '../../../shared/store/types';
+import type { BaseGameState, RaidSlice, RejectedInterview } from '../../../shared/store/types';
 import { COMPANIES } from '../../../shared/constants';
 import { RAID_WIN_SCORE_THRESHOLD } from '../../../shared/constants/economy';
 import questionsData from '../../../data/questions';
@@ -99,6 +99,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
   raidUserAnswer: '',
   targetCompanyId: null,
   rolledOffer: null,
+  rejectedInterviews: [] as RejectedInterview[],
 
   setRaidState: (state) => set({ raidState: state }),
 
@@ -159,8 +160,9 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
     set({ raidAnswers: newAnswers, raidUserAnswer: '', raidState: 'evaluating' }),
 
   applyRaidResult: (payload) => {
-    // Capture company ID before set() updates state
+    // Capture state before set() call
     const companyId = get().targetCompanyId;
+    const raidQs    = get().raidQuestions;
 
     set((state: BaseGameState) => ({
       raidResult: payload.result,
@@ -177,8 +179,80 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
     // Certify grade when a company interview passes the score threshold
     if (companyId && payload.result.score >= RAID_WIN_SCORE_THRESHOLD) {
       get().certifyGrade(companyId);
+      return;
+    }
+
+    // Recovery Mode: record rejection for targeted practice
+    if (companyId && payload.result.score < RAID_WIN_SCORE_THRESHOLD) {
+      const company = COMPANIES.find(c => c.id === companyId);
+      const alreadyPending = get().rejectedInterviews.some(
+        r => r.companyId === companyId && !r.refundClaimed,
+      );
+
+      if (company && !alreadyPending) {
+        // Find most-common category in raid questions → weakest area
+        const catCounts: Record<string, number> = {};
+        for (const q of raidQs) {
+          const cat = q.category ?? 'algorithms';
+          catCounts[cat] = (catCounts[cat] ?? 0) + 1;
+        }
+        const weakestCat = Object.entries(catCounts)
+          .sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'algorithms';
+
+        // Pick 3 recovery questions from that category
+        const recoveryPool = allQuestions
+          .filter(q => q.category === weakestCat)
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 3);
+
+        const recoveryQIds = recoveryPool.length >= 3
+          ? recoveryPool.map(q => String(q.id))
+          : allQuestions.sort(() => 0.5 - Math.random()).slice(0, 3).map(q => String(q.id));
+
+        set((s: BaseGameState) => ({
+          rejectedInterviews: [
+            ...(s.rejectedInterviews as RejectedInterview[]),
+            {
+              companyId,
+              companyName: company.name,
+              score: payload.result.score,
+              weakestCategory: weakestCat,
+              entryCost: company.cost,
+              recoveryQuestionIds: recoveryQIds,
+              refundClaimed: false,
+              rejectedAt: Date.now(),
+            } satisfies RejectedInterview,
+          ],
+        }));
+      }
     }
   },
+
+  claimRecoveryRefund: (companyId: string) =>
+    set((state: BaseGameState) => {
+      const rejected = (state.rejectedInterviews as RejectedInterview[]).find(
+        r => r.companyId === companyId && !r.refundClaimed,
+      );
+      if (!rejected) return {};
+
+      // Check all 3 recovery questions passed with score ≥ 75 in archiveLogs
+      const passedAll = rejected.recoveryQuestionIds.every(qId =>
+        state.archiveLogs.some(
+          log => String(log.questionId) === qId && log.score >= 75,
+        ),
+      );
+      if (!passedAll) return {};
+
+      const refundAmount = Math.floor(rejected.entryCost * 0.5);
+      return {
+        rejectedInterviews: (state.rejectedInterviews as RejectedInterview[]).map(r =>
+          r.companyId === companyId && !r.refundClaimed
+            ? { ...r, refundClaimed: true }
+            : r,
+        ),
+        gold: state.gold + refundAmount,
+      };
+    }),
 });
 export type { RaidSlice };
 

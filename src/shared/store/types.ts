@@ -245,6 +245,18 @@ export interface RaidResultPayload {
   rolledOffer: Offer | null;
 }
 
+export interface RejectedInterview {
+  companyId: string;
+  companyName: string;
+  score: number;
+  weakestCategory: string;
+  entryCost: number;
+  /** IDs of 3 targeted recovery questions */
+  recoveryQuestionIds: string[];
+  refundClaimed: boolean;
+  rejectedAt: number;
+}
+
 export interface RaidSlice {
   raidState: RaidState;
   raidQuestions: Question[];
@@ -254,6 +266,8 @@ export interface RaidSlice {
   raidUserAnswer: string;
   targetCompanyId: string | null;
   rolledOffer: Offer | null;
+  /** Active rejections pending recovery */
+  rejectedInterviews: RejectedInterview[];
   setRaidState: (state: RaidState) => void;
   setRaidUserAnswer: (ans: string | ((prev: string) => string)) => void;
   startRaid: () => void;
@@ -262,6 +276,8 @@ export interface RaidSlice {
   advanceRaid: (newAnswers: string[]) => void;
   beginRaidEvaluation: (newAnswers: string[]) => void;
   applyRaidResult: (payload: RaidResultPayload) => void;
+  /** Award 50% entry-fee refund when all recovery questions have been passed */
+  claimRecoveryRefund: (companyId: string) => void;
 }
 
 export interface SkillsSlice {
@@ -364,6 +380,7 @@ export interface GameStoreActions {
   advanceRaid: RaidSlice['advanceRaid'];
   beginRaidEvaluation: RaidSlice['beginRaidEvaluation'];
   applyRaidResult: RaidSlice['applyRaidResult'];
+  claimRecoveryRefund: RaidSlice['claimRecoveryRefund'];
   // onboarding
   setOnboardingStep: OnboardingSlice['setOnboardingStep'];
 }

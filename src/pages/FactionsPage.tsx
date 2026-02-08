@@ -548,39 +548,78 @@ const FactionsCenter = () => {
   );
 };
 
+const SEASON_DURATION_DAYS = 30;
+
+const getSeasonTier = (contrib: number) =>
+  contrib >= 2000 ? 1 : contrib >= 500 ? 2 : contrib >= 100 ? 3 : 4;
+
+const getTierReward = (tier: number) =>
+  tier === 1 ? 2000 : tier === 2 ? 800 : tier === 3 ? 300 : 50;
+
 // ─────────────────────────────────────────────
 // Right — Season Rewards
 // ─────────────────────────────────────────────
 const FactionsRight = () => {
   const currentFaction      = useGameStore(s => s.faction);
   const factionContribution = useGameStore(s => s.factionContribution);
-  const playerRank = currentFaction ? getPlayerRank(factionContribution) : null;
+  const currentSeasonId     = useGameStore(s => s.currentSeasonId);
+  const seasonStartDate     = useGameStore(s => s.seasonStartDate);
+  const seasonHistory       = useGameStore(s => s.seasonHistory);
+  const claimSeasonReward   = useGameStore(s => s.actions.claimSeasonReward);
+  const inventory           = useGameStore(s => s.inventory);
 
-  const getTier = (rank: number | null) => {
-    if (!rank) return 4;
-    if (rank <= 10) return 1;
-    if (rank <= 50) return 2;
-    if (rank <= 100) return 3;
-    return 4;
-  };
-  const tier = getTier(playerRank);
+  const tier        = getSeasonTier(factionContribution);
+  const tierReward  = getTierReward(tier);
+
+  // Season countdown
+  const daysRemaining = (() => {
+    if (!seasonStartDate) return SEASON_DURATION_DAYS;
+    const start = new Date(seasonStartDate);
+    const now   = new Date();
+    const elapsed = Math.floor((now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+    return Math.max(0, SEASON_DURATION_DAYS - elapsed);
+  })();
+  const isSeasonEnded = daysRemaining === 0 && !!seasonStartDate;
+  const hasCrown      = inventory.includes('concurrent_crown');
 
   const tierRows = [
-    { t: 'T1', label: 'Top 10 · rank 1–10',   reward: '2k ◈ + ★', color: 'var(--teal)',   bed: 'var(--teal-bed)',   dim: 'var(--teal-dim)' },
-    { t: 'T2', label: 'Top 50 · rank 11–50',   reward: '800 ◈',    color: 'var(--ink-01)', bed: 'var(--bg-00)', dim: 'var(--line)' },
-    { t: 'T3', label: 'Top 100 · rank 51–100', reward: '300 ◈ + frame', color: 'var(--amber)', bed: 'var(--amber-bed)', dim: 'var(--amber-dim)' },
-    { t: 'T4', label: 'Participation · 100+',  reward: '50 ◈',     color: 'var(--ink-05)', bed: 'var(--bg-00)', dim: 'var(--line)' },
+    { t: 'T1', label: 'Elite · 2000+ pts',     reward: '2000 ◈ + ★', color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)' },
+    { t: 'T2', label: 'Senior · 500-1999 pts',  reward: '800 ◈',      color: 'var(--amber)',  bed: 'var(--amber-bed)',  dim: 'var(--amber-dim)' },
+    { t: 'T3', label: 'Operative · 100-499 pts',reward: '300 ◈',      color: 'var(--teal)',   bed: 'var(--teal-bed)',   dim: 'var(--teal-dim)' },
+    { t: 'T4', label: 'Recruit · 0-99 pts',     reward: '50 ◈',       color: 'var(--ink-05)', bed: 'var(--bg-00)',      dim: 'var(--line)' },
   ];
 
   return (
     <div className="scroll">
 
       <div className="instruction">
-        <div className="lbl">▸ SEASON 03 FINALE</div>
+        <div className="lbl">▸ SEASON {String(currentSeasonId).padStart(2, '0')} FINALE</div>
         <div className="body">
-          Победившая фракция получает <em>seasonal artifact</em> и <em>×1.10 perm buff</em> до конца Season 04. Личные награды зависят от твоего ранга в фракции.
+          {isSeasonEnded
+            ? 'Сезон завершён! Забери свои награды. Победившая фракция получает Concurrent Crown (×1.10 XP).'
+            : `До конца сезона ${daysRemaining} дн. Набирай contribution очки — чем выше ранг, тем лучше награда.`}
         </div>
       </div>
+
+      {/* Season ended claim button */}
+      {isSeasonEnded && currentFaction && (
+        <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--teal)', background: 'var(--teal-bed)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', color: 'var(--teal)', fontWeight: 700, textTransform: 'uppercase' as const, marginBottom: 6 }}>
+            ▣ SEASON COMPLETE · YOUR TIER: T{tier}
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-01)', marginBottom: 10 }}>
+            Reward ready: <b style={{ color: 'var(--teal)' }}>+{tierReward} ◈</b>
+            {tier === 1 && !hasCrown && <span style={{ color: 'var(--orchid)' }}> + Concurrent Crown ★</span>}
+          </div>
+          <button
+            className="btn btn-teal btn-sm"
+            onClick={claimSeasonReward}
+            style={{ width: '100%', justifyContent: 'center' }}
+          >
+            Claim Season Reward ›
+          </button>
+        </div>
+      )}
 
       {/* Personal Tier Rewards */}
       <div className="rail-card" style={{ marginTop: 14 }}>
@@ -601,27 +640,30 @@ const FactionsRight = () => {
             );
           })}
         </div>
-        {currentFaction && tier > 2 && (
+        {currentFaction && tier > 2 && !isSeasonEnded && (
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', marginTop: 8, textTransform: 'uppercase' as const, textAlign: 'center' as const }}>
-            CLIMB TO T2 FOR <b style={{ color: 'var(--ink-01)' }}>+{tier === 4 ? '750' : '500'} ◈</b>
+            CLIMB TO T{tier - 1} FOR <b style={{ color: 'var(--ink-01)' }}>+{getTierReward(tier - 1)} ◈</b>
           </div>
         )}
       </div>
 
       {/* Victory Artifact */}
-      <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--orchid)' }}>
-        <div className="rt"><span style={{ color: 'var(--orchid)' }}>★ FACTION VICTORY ARTIFACT</span></div>
+      <div className="rail-card" style={{ marginTop: 14, borderLeft: `3px solid ${hasCrown ? 'var(--orchid)' : 'var(--line)'}` }}>
+        <div className="rt">
+          <span style={{ color: hasCrown ? 'var(--orchid)' : 'var(--ink-04)' }}>★ FACTION VICTORY ARTIFACT</span>
+          {hasCrown && <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)' }}>OWNED</span>}
+        </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-          <div style={{ width: 46, height: 46, background: 'radial-gradient(circle, var(--orchid), var(--bg-01))', border: '1px solid var(--orchid)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 14px color-mix(in srgb, var(--amber-mid) 50%, transparent)', color: 'var(--ink-00)', flexShrink: 0 }}>
+          <div style={{ width: 46, height: 46, background: hasCrown ? 'radial-gradient(circle, var(--orchid), var(--bg-01))' : 'var(--bg-deepwell)', border: `1px solid ${hasCrown ? 'var(--orchid)' : 'var(--line)'}`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: hasCrown ? '0 0 14px color-mix(in srgb, var(--amber-mid) 50%, transparent)' : 'none', color: hasCrown ? 'var(--ink-00)' : 'var(--ink-05)', flexShrink: 0 }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M12 3 L14 9 L21 9 L15 13 L17 21 L12 17 L7 21 L9 13 L3 9 L10 9 Z"/>
             </svg>
           </div>
           <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 2 }}>Concurrent Crown</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--orchid)', textTransform: 'uppercase' as const }}>★ RARE · SEASONAL</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: hasCrown ? 'var(--ink-00)' : 'var(--ink-04)', marginBottom: 2 }}>Concurrent Crown</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: hasCrown ? 'var(--orchid)' : 'var(--ink-05)', textTransform: 'uppercase' as const }}>★ RARE · SEASONAL</div>
             <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45, marginTop: 6 }}>
-              Permanent <b style={{ color: 'var(--orchid)' }}>×1.10</b> XP. Для всех членов победившей фракции.
+              Permanent <b style={{ color: hasCrown ? 'var(--orchid)' : 'var(--ink-04)' }}>×1.10</b> XP. Для T1 членов победившей фракции.
             </div>
           </div>
         </div>
@@ -629,19 +671,28 @@ const FactionsRight = () => {
 
       {/* Faction History */}
       <div className="rail-card" style={{ marginTop: 14 }}>
-        <div className="rt"><span>FACTION HISTORY · S 01–02</span></div>
-        <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-          {[
-            { season: 'S 02', name: 'BE Brotherhood', color: 'var(--teal)' },
-            { season: 'S 01', name: 'FE Federation',  color: 'var(--amber)' },
-          ].map(row => (
-            <div key={row.season} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '5px 0' }}>
-              <span style={{ color: 'var(--ink-05)', fontWeight: 700 }}>{row.season}</span>
-              <span style={{ color: 'var(--ink-02)' }}>{row.name}</span>
-              <span style={{ color: row.color }}>★ won</span>
-            </div>
-          ))}
+        <div className="rt">
+          <span>FACTION HISTORY</span>
+          <span className="grow" />
+          <span className="pill">{seasonHistory.length}</span>
         </div>
+        {seasonHistory.length === 0 ? (
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>
+            No seasons completed yet
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
+            {(seasonHistory as import('../shared/store/types').SeasonHistoryEntry[]).slice(0, 5).map(row => (
+              <div key={row.seasonId} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '5px 0', borderBottom: '1px solid var(--line-soft)' }}>
+                <span style={{ color: 'var(--ink-05)', fontWeight: 700 }}>S{String(row.seasonId).padStart(2, '0')}</span>
+                <span style={{ color: 'var(--ink-02)' }}>{row.winnerFactionName}</span>
+                <span style={{ color: row.artifactAwarded ? 'var(--orchid)' : 'var(--teal)' }}>
+                  {row.artifactAwarded ? '★ crown' : `T${row.playerTier} · ${row.goldAwarded} ◈`}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* How it works */}

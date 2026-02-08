@@ -4,7 +4,9 @@ import type { Artifact, Skills, Company } from '../types';
 export const ARTIFACTS: Artifact[] = [
   { id: 'ring_of_wisdom', name: 'Ring of Wisdom', description: '+10% Global EXP', cost: 10, multiplier: 1.1, type: 'global', icon: '[RING]' },
   { id: 'js_scroll', name: 'Scroll of JS', description: '+20% JS EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'javascript', icon: '[SCROLL]' },
-  { id: 'react_crown', name: 'Crown of React', description: '+20% React EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'react', icon: '[CROWN]' }
+  { id: 'react_crown', name: 'Crown of React', description: '+20% React EXP', cost: 5, multiplier: 1.2, type: 'specific', targetCategory: 'react', icon: '[CROWN]' },
+  // Season Victory Artifact — awarded to T1 players in the winning faction
+  { id: 'concurrent_crown', name: 'Concurrent Crown', description: 'Season Victory: +10% Global EXP (permanent)', cost: 0, multiplier: 1.1, type: 'global', icon: '[★]' },
 ];
 
 export const DEFAULT_SKILLS: Skills = {

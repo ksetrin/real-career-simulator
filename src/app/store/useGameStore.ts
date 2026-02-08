@@ -120,6 +120,7 @@ export const useGameStoreImpl = create<GameState>()(
           setProblemEvaluation: player.setProblemEvaluation,
           certifyGrade: player.certifyGrade,
           setCurrentGrade: player.setCurrentGrade,
+          claimSeasonReward: player.claimSeasonReward,
           incrementBehavioralSessions: player.incrementBehavioralSessions,
           incrementSystemDesignSessions: player.incrementSystemDesignSessions,
           incrementSession: player.incrementSession,
@@ -204,6 +205,10 @@ export const useGameStoreImpl = create<GameState>()(
         if (merged.dailyPathCheckIn === undefined) merged.dailyPathCheckIn = false;
         if (typeof merged.dailyPathCheckInDate !== 'string') merged.dailyPathCheckInDate = '';
         if (!Array.isArray(merged.rejectedInterviews)) merged.rejectedInterviews = [];
+        if (typeof merged.currentSeasonId !== 'number') merged.currentSeasonId = 3;
+        if (typeof merged.seasonStartDate !== 'string') merged.seasonStartDate = '';
+        if (merged.seasonRewardClaimed === undefined) merged.seasonRewardClaimed = false;
+        if (!Array.isArray(merged.seasonHistory)) merged.seasonHistory = [];
 
         // Adaptive ELO migration
         if (typeof merged.playerElo !== 'number' || isNaN(merged.playerElo)) merged.playerElo = 1200;

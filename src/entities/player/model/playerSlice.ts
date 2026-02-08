@@ -1,6 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { Question, Evaluation, Offer, FactionId, GradeId } from '../../../shared/types';
-import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload, OnboardingStep } from '../../../shared/store/types';
+import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload, OnboardingStep, SeasonHistoryEntry } from '../../../shared/store/types';
 import { COMPANY_CERTIFIES_GRADE, GRADE_ORDER } from '../../../shared/constants/gradeSystem';
 import { STEP_ORDER } from '../lib/onboarding';
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
@@ -107,6 +107,11 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   // Wave 48: Factions
   faction: null,
   factionContribution: 0,
+  // Wave 8: Season System
+  currentSeasonId: 3,
+  seasonStartDate: '',
+  seasonRewardClaimed: false,
+  seasonHistory: [] as SeasonHistoryEntry[],
   // Wave 52: Learning Paths
   activeLearningPathId: null,
   learningPathProgress: {},
@@ -252,6 +257,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         crypto: s.crypto + cryptoBonus,
         gold: s.gold + pathGoldBonus,
         ...(needsPathCheckin ? { dailyPathCheckIn: true, dailyPathCheckInDate: today } : {}),
+        // Initialize season start date on first daily reset
+        ...(!(s.seasonStartDate as string) ? { seasonStartDate: today } : {}),
       };
     }),
 
@@ -548,6 +555,59 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         [problemId]: evalResult,
       },
     })),
+
+  // ── Season System ─────────────────────────────────────────────────────────
+
+  claimSeasonReward: () =>
+    set((state: BaseGameState) => {
+      const today = new Date().toISOString().split('T')[0];
+      const contrib = state.factionContribution;
+
+      // Map contribution → personal tier
+      const tier = contrib >= 2000 ? 1 : contrib >= 500 ? 2 : contrib >= 100 ? 3 : 4;
+      const goldAward = tier === 1 ? 2000 : tier === 2 ? 800 : tier === 3 ? 300 : 50;
+
+      // Determine winning faction: player wins T1, otherwise random
+      const FACTION_IDS: FactionId[] = ['frontend', 'backend', 'devops', 'fullstack'];
+      const FACTION_NAMES: Record<FactionId, string> = {
+        frontend: 'Frontend Federation',
+        backend:  'Backend Brotherhood',
+        devops:   'DevOps Division',
+        fullstack: 'Fullstack Freelancers',
+      };
+      const playerFaction = state.faction as FactionId | null;
+      const isElite = tier === 1 && !!playerFaction;
+      const winnerFaction: FactionId = isElite
+        ? playerFaction!
+        : FACTION_IDS.filter(f => f !== playerFaction)[
+            Math.floor(Math.random() * (playerFaction ? 3 : 4))
+          ] ?? 'frontend';
+
+      const playerWinsArtifact = isElite && winnerFaction === playerFaction;
+      const artifactId = 'concurrent_crown';
+
+      const historyEntry: SeasonHistoryEntry = {
+        seasonId:          state.currentSeasonId as number,
+        winnerFaction:     winnerFaction,
+        winnerFactionName: FACTION_NAMES[winnerFaction] ?? winnerFaction,
+        playerTier:        tier,
+        goldAwarded:       goldAward,
+        artifactAwarded:   playerWinsArtifact,
+        endDate:           today,
+      };
+
+      return {
+        gold:               state.gold + goldAward,
+        currentSeasonId:    (state.currentSeasonId as number) + 1,
+        seasonStartDate:    today,
+        seasonRewardClaimed: false,  // new season → reward not yet claimable
+        factionContribution: 0,
+        seasonHistory:      [historyEntry, ...(state.seasonHistory as SeasonHistoryEntry[])],
+        inventory:          playerWinsArtifact && !state.inventory.includes(artifactId)
+          ? [...state.inventory, artifactId]
+          : state.inventory,
+      };
+    }),
 
   // ── Grade System ───────────────────────────────────────────────────────────
 

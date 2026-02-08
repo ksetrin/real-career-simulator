@@ -60,6 +60,16 @@ export interface TrainingResultPayload {
   focusHistory: number[];
 }
 
+export interface SeasonHistoryEntry {
+  seasonId: number;
+  winnerFaction: string | null;
+  winnerFactionName: string;
+  playerTier: number;
+  goldAwarded: number;
+  artifactAwarded: boolean;
+  endDate: string;
+}
+
 export interface PlayerSlice {
   level: number;
   exp: number;
@@ -80,6 +90,11 @@ export interface PlayerSlice {
   // Wave 48: Factions
   faction: FactionId | null;
   factionContribution: number;
+  // Wave 8: Season System
+  currentSeasonId: number;
+  seasonStartDate: string;
+  seasonRewardClaimed: boolean;
+  seasonHistory: SeasonHistoryEntry[];
   // Wave 52: Learning Paths
   activeLearningPathId: string | null;
   learningPathProgress: Record<string, number>;
@@ -148,6 +163,7 @@ export interface PlayerSlice {
   totalPlaytimeMs: number;
   certifyGrade: (companyId: string) => void;
   setCurrentGrade: (grade: GradeId) => void;
+  claimSeasonReward: () => void;
   incrementBehavioralSessions: () => void;
   incrementSystemDesignSessions: () => void;
   /** Called on session end — increments sessionCount and accumulates playtime */
@@ -322,6 +338,7 @@ export interface GameStoreActions {
   setProblemEvaluation: PlayerSlice['setProblemEvaluation'];
   certifyGrade: PlayerSlice['certifyGrade'];
   setCurrentGrade: PlayerSlice['setCurrentGrade'];
+  claimSeasonReward: PlayerSlice['claimSeasonReward'];
   incrementBehavioralSessions: PlayerSlice['incrementBehavioralSessions'];
   incrementSystemDesignSessions: PlayerSlice['incrementSystemDesignSessions'];
   incrementSession: PlayerSlice['incrementSession'];

@@ -102,6 +102,8 @@ export const useGameStoreImpl = create<GameState>()(
           applyRefactorResult: archive.applyRefactorResult,
           scheduleReview: archive.scheduleReview,
           setMentorExplanationForArchive: archive.setMentorExplanationForArchive,
+          redrill: archive.redrill,
+          permanentlyMaster: archive.permanentlyMaster,
           setRaidState: raid.setRaidState,
           setRaidUserAnswer: raid.setRaidUserAnswer,
           startRaid: raid.startRaid,
@@ -110,6 +112,7 @@ export const useGameStoreImpl = create<GameState>()(
           beginRaidEvaluation: raid.beginRaidEvaluation,
           applyRaidResult: raid.applyRaidResult,
           claimRecoveryRefund: raid.claimRecoveryRefund,
+          rerollRaid: raid.rerollRaid,
           setOnboardingStep: onboarding.setOnboardingStep,
           setConceptMastery: player.setConceptMastery,
           setConceptExplanation: player.setConceptExplanation,
@@ -229,6 +232,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (typeof merged.sessionCount !== 'number') merged.sessionCount = 0;
         if (typeof merged.totalPlaytimeMs !== 'number') merged.totalPlaytimeMs = 0;
         if (merged.activeMockSession === undefined) merged.activeMockSession = null;
+        if (merged.raidRerolled === undefined) merged.raidRerolled = false;
 
         // Backward compat: existing players who already chose a faction graduate onboarding
         if (merged.faction && !merged.onboardingStep) {

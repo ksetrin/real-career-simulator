@@ -116,6 +116,35 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
         ? { ...state.selectedLog, details: { ...state.selectedLog.details, mentorExplanation: explanation } }
         : state.selectedLog
     })),
+
+  redrill: (logId: string) =>
+    set((state: BaseGameState) => {
+      const future30d = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+      const updated = state.archiveLogs.map(log =>
+        log.id === logId
+          ? { ...log, nextReviewDate: future30d, reviewInterval: 30 }
+          : log
+      );
+      return {
+        archiveLogs: updated,
+        selectedLog: state.selectedLog?.id === logId
+          ? { ...state.selectedLog, nextReviewDate: future30d, reviewInterval: 30 }
+          : state.selectedLog,
+      };
+    }),
+
+  permanentlyMaster: (logId: string) =>
+    set((state: BaseGameState) => {
+      const updated = state.archiveLogs.map(log =>
+        log.id === logId ? { ...log, permanentlyMastered: true } : log
+      );
+      return {
+        archiveLogs: updated,
+        selectedLog: state.selectedLog?.id === logId
+          ? { ...state.selectedLog, permanentlyMastered: true }
+          : state.selectedLog,
+      };
+    }),
 });
 
 export const selectReviewsDueToday = (archiveLogs: ArchiveEntry[]): ArchiveEntry[] => {

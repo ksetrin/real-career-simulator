@@ -35,6 +35,8 @@ const RefactorDrawer = ({
   const providerKeys    = useGameStore(s => s.providerKeys);
   const providers       = useGameStore(s => s.providers);
   const setMentorExplanationForArchive = useGameStore(s => s.actions.setMentorExplanationForArchive);
+  const redrill          = useGameStore(s => s.actions.redrill);
+  const permanentlyMaster = useGameStore(s => s.actions.permanentlyMaster);
 
   const handleGetExplanation = async () => {
     setIsFetchingExplanation(true);
@@ -306,6 +308,44 @@ const RefactorDrawer = ({
                 Reset
               </button>
             </div>
+          </div>
+        )}
+
+        {/* Re-drill / Master — available for mastered entries (score ≥ 90) */}
+        {log.score >= 90 && !log.permanentlyMastered && (
+          <div style={{
+            borderTop: '1px solid var(--bg-00)', paddingTop: 12,
+            display: 'flex', flexDirection: 'column', gap: 8,
+          }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.14em', color: 'var(--teal)', textTransform: 'uppercase' as const, marginBottom: 2 }}>
+              MASTERED · SRS CONTROLS
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button
+                className="btn btn-sm"
+                style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)', flex: 1, justifyContent: 'center' }}
+                onClick={() => { redrill(log.id); onClose(); }}
+                title="Отправить обратно в очередь повторений через 30 дней"
+              >
+                ↻ Re-drill (+30d)
+              </button>
+              <button
+                className="btn btn-sm"
+                style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)', flex: 1, justifyContent: 'center' }}
+                onClick={() => { permanentlyMaster(log.id); onClose(); }}
+                title="Пометить как навсегда освоенный — выйдет из ротации повторений"
+              >
+                ★ Master forever
+              </button>
+            </div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.04em', lineHeight: 1.4 }}>
+              Re-drill — снова в ротацию через 30 дней. Master — навсегда убрать из повторений.
+            </div>
+          </div>
+        )}
+        {log.permanentlyMastered && (
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--orchid)', letterSpacing: '0.1em', textAlign: 'center' as const, paddingTop: 8 }}>
+            ★ PERMANENTLY MASTERED · выведено из ротации
           </div>
         )}
 

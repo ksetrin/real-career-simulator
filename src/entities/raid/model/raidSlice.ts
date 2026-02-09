@@ -100,6 +100,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
   targetCompanyId: null,
   rolledOffer: null,
   rejectedInterviews: [] as RejectedInterview[],
+  raidRerolled: false,
 
   setRaidState: (state) => set({ raidState: state }),
 
@@ -124,6 +125,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
         raidState: 'active',
         raidTickets: state.raidTickets - 1,
         rolledOffer: null,
+        raidRerolled: false,
       };
     }),
 
@@ -146,6 +148,7 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
         raidState: 'active',
         gold: state.gold - entryCost,
         rolledOffer: null,
+        raidRerolled: false,
       };
     }),
 
@@ -251,6 +254,35 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
             : r,
         ),
         gold: state.gold + refundAmount,
+      };
+    }),
+
+  rerollRaid: () =>
+    set((state: BaseGameState) => {
+      const REROLL_COST = 250;
+      if (state.raidRerolled || state.raidState !== 'active' || state.gold < REROLL_COST) return {};
+      const companyId = state.targetCompanyId;
+      const company = companyId ? COMPANIES.find(c => c.id === companyId) : null;
+      let newQs: (typeof allQuestions)[number][];
+      if (company) {
+        newQs = allQuestions
+          .filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1)
+          .sort(() => 0.5 - Math.random())
+          .slice(0, company.questionsCount);
+        if (newQs.length === 0) newQs = allQuestions.slice(0, company.questionsCount);
+      } else {
+        newQs = allQuestions
+          .filter(q => q.minLevel >= 2)
+          .sort(() => 0.5 - Math.random())
+          .slice(0, state.raidQuestions.length);
+      }
+      return {
+        raidQuestions: newQs,
+        raidCurrentIdx: 0,
+        raidAnswers: [],
+        raidUserAnswer: '',
+        raidRerolled: true,
+        gold: state.gold - REROLL_COST,
       };
     }),
 });

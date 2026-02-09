@@ -209,6 +209,7 @@ const CareerLeft = () => {
 // Center — companies
 const CareerCenter = () => {
   const gold            = useGameStore(s => s.gold);
+  const level           = useGameStore(s => s.level);
   const raidTickets     = useGameStore(s => s.raidTickets);
   const startRaid       = useGameStore(s => s.actions.startRaid);
   const startCompanyRaid = useGameStore(s => s.actions.startCompanyRaid);
@@ -351,6 +352,9 @@ const CareerCenter = () => {
           // System design gate (BigTech only) — shown informationally; enforcement activates once SD mini-game ships
           const sdRequired         = company.systemDesignRequired ?? 0;
           const sdMet              = sdRequired === 0 || systemDesignSessionsCompleted >= sdRequired;
+          // Level gate — hard lock for prestige companies
+          const levelRequired      = company.requiredLevel ?? 0;
+          const levelLocked        = levelRequired > 0 && level < levelRequired;
           return (
             <div
               key={company.id}
@@ -369,11 +373,16 @@ const CareerCenter = () => {
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2, flexWrap: 'wrap' as const }}>
-                    <h2 style={{ margin: 0, fontSize: 16 }}>
+                    <h2 style={{ margin: 0, fontSize: 16, opacity: levelLocked ? 0.55 : 1 }}>
                       {company.name.split(' ')[0]}{' '}
                       <em>{company.name.split(' ').slice(1).join(' ')}</em>
                     </h2>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.14em', color: tierColor, background: tierBed, border: `1px solid ${tierDim}`, borderRadius: 3, padding: '2px 6px' }}>{tierLabel}</span>
+                    {levelLocked && (
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--rust)', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 3, padding: '2px 6px' }}>
+                        🔒 L{levelRequired}+
+                      </span>
+                    )}
                     {isCertified && (
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--teal)', background: 'var(--teal-bed)', border: '1px solid var(--teal-dim)', borderRadius: 3, padding: '2px 6px' }}>✓ CERTIFIED</span>
                     )}
@@ -395,7 +404,14 @@ const CareerCenter = () => {
               {isSelected && (
                 <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px dashed var(--amber-faint)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
                   <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    {canAfford ? (
+                    {levelLocked ? (
+                      <div className="verdict-box crit" style={{ marginTop: 0 }}>
+                        <div className="k">Level Gate</div>
+                        <div className="v rust" style={{ fontSize: 11 }}>
+                          Требуется уровень {levelRequired} · у тебя {level}
+                        </div>
+                      </div>
+                    ) : canAfford ? (
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
                         {effectiveCost === 0
                           ? <span style={{ color: 'var(--teal)' }}>Free entry</span>
@@ -409,7 +425,7 @@ const CareerCenter = () => {
                         <div className="v rust" style={{ fontSize: 11 }}>Need {effectiveCost} ◈ · have {gold} ◈</div>
                       </div>
                     )}
-                    {sdRequired > 0 && (
+                    {sdRequired > 0 && !levelLocked && (
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: sdMet ? 'var(--teal)' : 'var(--amber)' }}>
                         {sdMet
                           ? `✓ System Design · ${systemDesignSessionsCompleted}/${sdRequired} sessions`
@@ -419,11 +435,11 @@ const CareerCenter = () => {
                   </div>
                   <button
                     className="cta-jumbo"
-                    disabled={!canAfford}
+                    disabled={!canAfford || levelLocked}
                     onClick={e => { e.stopPropagation(); startCompanyRaid(company.id, effectiveCost); }}
-                    style={{ opacity: canAfford ? 1 : 0.4, flexShrink: 0 }}
+                    style={{ opacity: (canAfford && !levelLocked) ? 1 : 0.4, flexShrink: 0 }}
                   >
-                    Start Interview <span className="arrow">›</span>
+                    {levelLocked ? `🔒 L${levelRequired} Required` : 'Start Interview'} <span className="arrow">›</span>
                   </button>
                 </div>
               )}

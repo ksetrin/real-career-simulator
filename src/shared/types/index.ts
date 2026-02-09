@@ -64,6 +64,8 @@ export interface ArchiveEntry {
   reviewInterval?: number;
   reviewEaseFactor?: number;
   reviewStreak?: number;
+  /** If true, excluded from SRS queue — player has permanently mastered this topic */
+  permanentlyMastered?: boolean;
   details: {
     question?: string;
     answer?: string;
@@ -87,6 +89,8 @@ export interface Company {
   /** Optional: minimum system-design sessions required before this company certifies the grade.
    *  Enforcement UI is shown; actual blocking will activate once the SD mini-game is built. */
   systemDesignRequired?: number;
+  /** Optional: minimum player level required to enter this company interview. */
+  requiredLevel?: number;
 }
 
 export interface QuizOption {

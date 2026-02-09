@@ -12,12 +12,15 @@ export const RaidPage = () => {
   const raidResult      = useGameStore(s => s.raidResult);
   const targetCompanyId = useGameStore(s => s.targetCompanyId);
   const rolledOffer     = useGameStore(s => s.rolledOffer);
+  const raidRerolled    = useGameStore(s => s.raidRerolled);
+  const gold            = useGameStore(s => s.gold);
 
   const setRaidUserAnswer  = useGameStore(s => s.actions.setRaidUserAnswer);
   const setRaidState       = useGameStore(s => s.actions.setRaidState);
   const setCurrentView     = useGameStore(s => s.actions.setCurrentView);
   const setSelectedCategories = useGameStore(s => s.actions.setSelectedCategories);
   const equipOffer         = useGameStore(s => s.actions.equipOffer);
+  const rerollRaid         = useGameStore(s => s.actions.rerollRaid);
 
   const { submitRaidQuestion } = useSubmitRaid();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -84,6 +87,44 @@ export const RaidPage = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {/* Warning stripe */}
             <div className="warning-stripes" />
+
+            {/* Re-roll banner — only on first question, before first answer */}
+            {raidCurrentIdx === 0 && !raidRerolled && (
+              <div style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                background: 'var(--bg-01)', border: '1px solid var(--amber-faint)',
+                borderRadius: 'var(--r-md)', padding: '10px 16px', gap: 12,
+              }}>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.14em', color: 'var(--amber)', textTransform: 'uppercase' as const, marginBottom: 2 }}>
+                    RE-ROLL · ONE-TIME
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, color: 'var(--ink-03)' }}>
+                    Не нравятся вопросы? Замени набор за 250 ◈
+                  </div>
+                </div>
+                <button
+                  className="btn btn-sm"
+                  style={{
+                    color: gold >= 250 ? 'var(--amber)' : 'var(--ink-05)',
+                    borderColor: gold >= 250 ? 'var(--amber-dim)' : 'var(--line)',
+                    background: gold >= 250 ? 'var(--amber-bed)' : 'var(--bg-deepwell)',
+                    flexShrink: 0,
+                    opacity: gold >= 250 ? 1 : 0.5,
+                  }}
+                  disabled={gold < 250}
+                  onClick={rerollRaid}
+                >
+                  Re-roll · 250 ◈
+                </button>
+              </div>
+            )}
+
+            {raidRerolled && raidCurrentIdx === 0 && (
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.1em', textAlign: 'center' as const }}>
+                ✓ QUESTIONS REROLLED
+              </div>
+            )}
 
             <div style={{ display: 'flex', gap: 8 }}>
               <span className="pill-tag rust">{currentQ.topic}</span>

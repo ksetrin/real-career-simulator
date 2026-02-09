@@ -284,6 +284,10 @@ export interface ArchiveSlice {
   applyRefactorResult: (logId: string, score: number, userAnswer: string, feedback: string) => void;
   scheduleReview: (logId: string, score: number) => void;
   setMentorExplanationForArchive: (id: string, explanation: string) => void;
+  /** Schedule re-drill: push nextReviewDate 30 days out (for mastered entries ≥90) */
+  redrill: (logId: string) => void;
+  /** Mark entry as permanently mastered — excluded from SRS queue forever */
+  permanentlyMaster: (logId: string) => void;
 }
 
 export interface RaidResultPayload {
@@ -330,6 +334,10 @@ export interface RaidSlice {
   applyRaidResult: (payload: RaidResultPayload) => void;
   /** Award 50% entry-fee refund when all recovery questions have been passed */
   claimRecoveryRefund: (companyId: string) => void;
+  /** Whether questions have already been re-rolled for the current raid attempt */
+  raidRerolled: boolean;
+  /** Re-pick questions for the current company raid — costs 250 ◈, one-time per attempt */
+  rerollRaid: () => void;
 }
 
 export interface SkillsSlice {
@@ -429,6 +437,8 @@ export interface GameStoreActions {
   applyRefactorResult: ArchiveSlice['applyRefactorResult'];
   scheduleReview: ArchiveSlice['scheduleReview'];
   setMentorExplanationForArchive: ArchiveSlice['setMentorExplanationForArchive'];
+  redrill: ArchiveSlice['redrill'];
+  permanentlyMaster: ArchiveSlice['permanentlyMaster'];
   // raid
   setRaidState: RaidSlice['setRaidState'];
   setRaidUserAnswer: RaidSlice['setRaidUserAnswer'];
@@ -438,6 +448,7 @@ export interface GameStoreActions {
   beginRaidEvaluation: RaidSlice['beginRaidEvaluation'];
   applyRaidResult: RaidSlice['applyRaidResult'];
   claimRecoveryRefund: RaidSlice['claimRecoveryRefund'];
+  rerollRaid: RaidSlice['rerollRaid'];
   // onboarding
   setOnboardingStep: OnboardingSlice['setOnboardingStep'];
 }

@@ -67,4 +67,8 @@ export const COMPANIES: Company[] = [
   { id: 'fintech', name: 'FinTech Enterprise', cost: 20, difficulty: 3, questionsCount: 3, offerMultiplier: 1.5, icon: '[FINTECH]', description: 'Strict processes, high load. Middle certification: architectural trade-offs and feature ownership.' },
   { id: 'bigtech', name: 'Global BigTech', cost: 50, difficulty: 4, questionsCount: 4, offerMultiplier: 2.0, icon: '[BIGTECH]', systemDesignRequired: 2, description: 'Senior certification. Tests deep architectural knowledge, system design, and code review leadership.' },
   { id: 'lead_interview', name: 'Lead Interview', cost: 100, difficulty: 5, questionsCount: 5, offerMultiplier: 3.5, icon: '[LEAD]', description: 'Tech Lead certification. Cross-team impact, mentoring track, and engineering-wide standards.' },
+  // Wave 9: BigTech Expansion
+  { id: 'google', name: 'Google FAANG', cost: 80, difficulty: 5, questionsCount: 5, offerMultiplier: 2.5, icon: '[GOOG]', requiredLevel: 8, systemDesignRequired: 2, description: 'Algorithmic mastery and distributed systems at Google scale. Requires L8 and 2 system design sessions.' },
+  { id: 'meta', name: 'Meta Senior+', cost: 200, difficulty: 5, questionsCount: 5, offerMultiplier: 2.1, icon: '[META]', requiredLevel: 16, systemDesignRequired: 2, description: 'The hardest interview in the game. Social-graph systems, news-feed ranking, and cross-functional eng leadership. Requires L16.' },
+  { id: 'kaspersky', name: 'Kaspersky Security', cost: 60, difficulty: 4, questionsCount: 4, offerMultiplier: 1.8, icon: '[SEC]', requiredLevel: 11, description: 'Security specialization: XSS, CSRF, OWASP Top 10, network threats, and secure SDLC. Requires L11.' },
 ];

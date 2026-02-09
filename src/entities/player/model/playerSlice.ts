@@ -461,7 +461,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
 
   setActiveLearningPath: (id: string | null) => set({ activeLearningPathId: id }),
 
-  advanceLearningPath: (pathId: string) =>
+  advanceLearningPath: (pathId: string, isCapstone = false) =>
     set((state: BaseGameState) => {
       const today = getTodayDateStr();
       const lastDate = (state.lastPathActivityDates as Record<string, string>)[pathId] ?? '';
@@ -479,6 +479,21 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
           ? curStreak + 1                        // consecutive day → extend streak
           : 1;                                   // gap or first day → reset
 
+      // Capstone: +500 crypto + artifact roll
+      let newInventory = state.inventory as string[];
+      let cryptoBonus = 0;
+      let goldBonus = alreadyToday ? 0 : 50;
+      if (isCapstone) {
+        cryptoBonus = 500;
+        goldBonus += 50; // extra 50 gold on capstone
+        const ROLLABLE_ARTIFACTS = ['ring_of_wisdom', 'js_scroll', 'react_crown'];
+        const unowned = ROLLABLE_ARTIFACTS.filter(id => !newInventory.includes(id));
+        if (unowned.length > 0) {
+          const pick = unowned[Math.floor(Math.random() * unowned.length)];
+          newInventory = [...newInventory, pick];
+        }
+      }
+
       return {
         learningPathProgress: {
           ...state.learningPathProgress,
@@ -492,8 +507,9 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
           ...(state.lastPathActivityDates as Record<string, string>),
           [pathId]: today,
         },
-        // +50 gold bonus on first advance each day
-        gold: alreadyToday ? state.gold : state.gold + 50,
+        gold: state.gold + goldBonus,
+        crypto: state.crypto + cryptoBonus,
+        inventory: newInventory,
       };
     }),
 

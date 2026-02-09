@@ -48,12 +48,22 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
           </div>
           {currentMilestone ? (
             <>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 6 }}>
-                {currentMilestone.title}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)' }}>
+                  {currentMilestone.title}
+                </div>
+                {currentMilestone.capstone && (
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 7.5, fontWeight: 700, letterSpacing: '0.18em', color: 'var(--bg-00)', background: 'var(--amber)', padding: '2px 5px', borderRadius: 2 }}>★</span>
+                )}
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.06em', color: 'var(--ink-04)', marginBottom: 10, textTransform: 'uppercase' as const }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.06em', color: 'var(--ink-04)', marginBottom: currentMilestone.capstone ? 4 : 10, textTransform: 'uppercase' as const }}>
                 Score ≥ {currentMilestone.requiredScore} · +{currentMilestone.reward} ◈
               </div>
+              {currentMilestone.capstone && (
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--amber)', marginBottom: 8 }}>
+                  +500 ₿ · ARTIFACT ROLL
+                </div>
+              )}
               <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 4 }}>
                 {currentMilestone.categories.map(cat => (
                   <span key={cat} className="pill-tag" style={{ color: col?.color, borderColor: col?.dim, background: col?.bed }}>{cat}</span>
@@ -236,9 +246,11 @@ export const LearningPathsPage = () => {
     const milestone  = path.milestones[completed];
     if (milestone) { setSelectedCategories(milestone.categories); setCurrentView('arena'); }
   };
-  const handleMarkDone = () => {
+  const archiveLogs   = useGameStore(s => s.archiveLogs);
+
+  const handleMarkDone = (isCapstone = false) => {
     if (!activePath) return;
-    advanceLearningPath(activePath.id);
+    advanceLearningPath(activePath.id, isCapstone);
   };
 
   return (
@@ -314,39 +326,102 @@ export const LearningPathsPage = () => {
                 </div>
 
                 {/* Current milestone card */}
-                {activePath.milestones[activeCompleted] && (
-                  <div style={{ background: 'var(--bg-00)', border: `1px solid ${pathColor(activePath).dim}`, borderRadius: 'var(--r-sm)', padding: '12px 14px', marginBottom: 14 }}>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: pathColor(activePath).color, fontWeight: 700, marginBottom: 4 }}>
-                      ▸ NEXT MILESTONE · M{activeCompleted + 1}
+                {(() => {
+                  const m = activePath.milestones[activeCompleted];
+                  if (!m) return null;
+                  const isCapstone = !!m.capstone;
+                  // For capstone: check if player has a qualifying archive entry in this milestone's categories
+                  const capstoneQualified = isCapstone && archiveLogs.some(
+                    log => m.categories.includes(log.category ?? '') && log.score >= m.requiredScore
+                  );
+                  const col = pathColor(activePath);
+                  return (
+                    <div style={{
+                      background: isCapstone ? 'linear-gradient(135deg, var(--amber-bed) 0%, var(--bg-00) 100%)' : 'var(--bg-00)',
+                      border: `1px solid ${isCapstone ? 'var(--amber-dim)' : col.dim}`,
+                      borderRadius: 'var(--r-sm)',
+                      padding: '12px 14px',
+                      marginBottom: 14,
+                      position: 'relative' as const,
+                      overflow: 'hidden',
+                    }}>
+                      {isCapstone && (
+                        <div style={{ position: 'absolute' as const, top: 0, right: 0, background: 'var(--amber)', color: 'var(--bg-00)', fontFamily: 'var(--font-mono)', fontSize: 7.5, fontWeight: 700, letterSpacing: '0.18em', padding: '3px 8px', borderBottomLeftRadius: 'var(--r-sm)' }}>
+                          ★ CAPSTONE
+                        </div>
+                      )}
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: isCapstone ? 'var(--amber)' : col.color, fontWeight: 700, marginBottom: 4 }}>
+                        {isCapstone ? '▸ CAPSTONE EVENT · FINAL' : `▸ NEXT MILESTONE · M${activeCompleted + 1}`}
+                      </div>
+                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
+                        {m.title}
+                      </div>
+                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 8 }}>
+                        {m.description}
+                      </div>
+                      <div style={{ display: 'flex', gap: 12, fontFamily: 'var(--font-mono)', fontSize: 10, flexWrap: 'wrap' as const }}>
+                        <span style={{ color: 'var(--ink-04)' }}>Score ≥ <b style={{ color: 'var(--ink-01)' }}>{m.requiredScore}</b></span>
+                        <span style={{ color: 'var(--ink-04)' }}>Reward <b style={{ color: isCapstone ? 'var(--amber)' : col.color }}>+{m.reward} ◈</b></span>
+                        {isCapstone && <>
+                          <span style={{ color: 'var(--ink-04)' }}>Bonus <b style={{ color: 'var(--teal)' }}>+500 ₿</b></span>
+                          <span style={{ color: 'var(--ink-04)' }}>Artifact <b style={{ color: 'var(--orchid)' }}>Roll 🎲</b></span>
+                        </>}
+                      </div>
+                      {isCapstone && !capstoneQualified && (
+                        <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', letterSpacing: '0.06em' }}>
+                          ⚠ Нужно ответить на вопрос в Арене (score ≥ {m.requiredScore}) по теме: {m.categories.join(', ')}
+                        </div>
+                      )}
+                      {isCapstone && capstoneQualified && (
+                        <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--teal)', letterSpacing: '0.06em' }}>
+                          ✓ Арена-результат засчитан — можно получить Capstone
+                        </div>
+                      )}
                     </div>
-                    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
-                      {activePath.milestones[activeCompleted].title}
-                    </div>
-                    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 8 }}>
-                      {activePath.milestones[activeCompleted].description}
-                    </div>
-                    <div style={{ display: 'flex', gap: 12, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                      <span style={{ color: 'var(--ink-04)' }}>Score ≥ <b style={{ color: 'var(--ink-01)' }}>{activePath.milestones[activeCompleted].requiredScore}</b></span>
-                      <span style={{ color: 'var(--ink-04)' }}>Reward <b style={{ color: pathColor(activePath).color }}>+{activePath.milestones[activeCompleted].reward} ◈</b></span>
-                    </div>
-                  </div>
-                )}
+                  );
+                })()}
 
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' as const }}>
                   {activeCompleted < activePath.milestones.length ? (
-                    <>
-                      <button className="cta-jumbo" onClick={() => handleContinue(activePath)}>
-                        Continue to Arena <span className="arrow">›</span>
-                      </button>
-                      <button
-                        className="btn btn-sm"
-                        onClick={handleMarkDone}
-                        style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
-                        title="Mark today's milestone as done (+50 ◈ streak bonus)"
-                      >
-                        ✓ Mark Done · +50 ◈
-                      </button>
-                    </>
+                    (() => {
+                      const m = activePath.milestones[activeCompleted];
+                      const isCapstone = !!m?.capstone;
+                      const capstoneQualified = isCapstone && archiveLogs.some(
+                        log => (m?.categories ?? []).includes(log.category ?? '') && log.score >= (m?.requiredScore ?? 0)
+                      );
+                      return (
+                        <>
+                          <button className="cta-jumbo" onClick={() => handleContinue(activePath)}>
+                            {isCapstone ? 'Go to Arena for Capstone' : 'Continue to Arena'} <span className="arrow">›</span>
+                          </button>
+                          {isCapstone ? (
+                            <button
+                              className="btn btn-sm"
+                              onClick={() => handleMarkDone(true)}
+                              disabled={!capstoneQualified}
+                              style={{
+                                color: capstoneQualified ? 'var(--amber)' : 'var(--ink-05)',
+                                borderColor: capstoneQualified ? 'var(--amber-dim)' : 'var(--line)',
+                                background: capstoneQualified ? 'var(--amber-bed)' : 'var(--bg-02)',
+                                cursor: capstoneQualified ? 'pointer' : 'not-allowed',
+                              }}
+                              title={capstoneQualified ? 'Claim Capstone (+50 ◈, +500 ₿, artifact roll)' : 'Complete an Arena question first'}
+                            >
+                              ★ Claim Capstone
+                            </button>
+                          ) : (
+                            <button
+                              className="btn btn-sm"
+                              onClick={() => handleMarkDone(false)}
+                              style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
+                              title="Mark today's milestone as done (+50 ◈ streak bonus)"
+                            >
+                              ✓ Mark Done · +50 ◈
+                            </button>
+                          )}
+                        </>
+                      );
+                    })()
                   ) : (
                     <span className="stamp approved" style={{ fontSize: 9 }}>Path Complete</span>
                   )}

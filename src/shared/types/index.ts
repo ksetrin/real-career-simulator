@@ -165,6 +165,7 @@ export interface LearningMilestone {
   categories: string[];
   requiredScore: number;
   reward: number;
+  capstone?: boolean;
 }
 
 export interface TelemetryState {

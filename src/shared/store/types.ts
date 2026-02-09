@@ -121,7 +121,7 @@ export interface PlayerSlice {
   setFaction: (f: FactionId) => void;
   addFactionContribution: (points: number) => void;
   setActiveLearningPath: (id: string | null) => void;
-  advanceLearningPath: (pathId: string) => void;
+  advanceLearningPath: (pathId: string, isCapstone?: boolean) => void;
   // Concept Lab
   conceptMastery: Record<string, number>;
   setConceptMastery: (conceptId: string, score: number) => void;

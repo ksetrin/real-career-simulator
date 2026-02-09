@@ -168,6 +168,42 @@ export interface PlayerSlice {
   incrementSystemDesignSessions: () => void;
   /** Called on session end — increments sessionCount and accumulates playtime */
   incrementSession: (durationMs: number) => void;
+  // ── Mock Session Persistence ─────────────────────────────────────────────
+  /** Currently active mock session (null if no session in progress) */
+  activeMockSession: MockSession | null;
+  /** Start a new mock session — caller supplies pre-built session object */
+  startMockSession: (session: MockSession) => void;
+  /** Record answer + score for one question inside a round */
+  submitMockAnswer: (roundIdx: number, qIdx: number, answer: string, score: number, feedback: string) => void;
+  /** Clear the active session after report is viewed */
+  completeMockSession: () => void;
+  /** Clear the active session (abandon mid-run) */
+  abandonMockSession: () => void;
+}
+
+export type MockRoundType = 'hr' | 'technical' | 'system_design';
+
+export interface MockSessionQuestion {
+  questionId: string | number;
+  answer: string | null;
+  score: number | null;
+  feedback: string | null;
+}
+
+export interface MockRound {
+  type: MockRoundType;
+  status: 'pending' | 'active' | 'complete';
+  score: number | null;
+  questions: MockSessionQuestion[];
+}
+
+export interface MockSession {
+  id: string;
+  level: 'junior' | 'middle' | 'senior';
+  rounds: MockRound[];
+  startedAt: number;
+  currentRoundIdx: number;
+  currentQuestionIdx: number;
 }
 
 export interface PrPointsHistoryEntry { date: string; source: string; amount: number; }
@@ -342,6 +378,10 @@ export interface GameStoreActions {
   incrementBehavioralSessions: PlayerSlice['incrementBehavioralSessions'];
   incrementSystemDesignSessions: PlayerSlice['incrementSystemDesignSessions'];
   incrementSession: PlayerSlice['incrementSession'];
+  startMockSession: PlayerSlice['startMockSession'];
+  submitMockAnswer: PlayerSlice['submitMockAnswer'];
+  completeMockSession: PlayerSlice['completeMockSession'];
+  abandonMockSession: PlayerSlice['abandonMockSession'];
   // economy
   setGold: EconomySlice['setGold'];
   setCrypto: EconomySlice['setCrypto'];

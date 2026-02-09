@@ -373,6 +373,12 @@ const PreviewSalary = () => (
 
 const PR_TO_CRYPTO_RATE = 4;
 
+const STUDIO_ROUND_LABELS: Record<string, string> = {
+  hr: 'R1 · HR',
+  technical: 'R2 · TECHNICAL',
+  system_design: 'R3 · SYSTEM DESIGN',
+};
+
 const StudioLeft = () => {
   const archiveLogs      = useGameStore(s => s.archiveLogs);
   const raidState        = useGameStore(s => s.raidState);
@@ -382,8 +388,10 @@ const StudioLeft = () => {
   const exp              = useGameStore(s => s.exp);
   const prPoints         = useGameStore(s => s.prPoints);
   const prPointsHistory  = useGameStore(s => s.prPointsHistory);
+  const activeMockSession = useGameStore(s => s.activeMockSession);
   const addPrPoints      = useGameStore(s => s.actions.addPrPoints);
   const convertPrToCrypto = useGameStore(s => s.actions.convertPrToCrypto);
+  const setCurrentView   = useGameStore(s => s.actions.setCurrentView);
 
   const mockRuns   = archiveLogs.filter(l => l.type === 'raid');
   const mockScores = mockRuns.map(l => l.score);
@@ -406,7 +414,49 @@ const StudioLeft = () => {
 
   return (
     <div className="scroll">
-      {/* Active mock session */}
+      {/* Active Studio Mock session — resume banner */}
+      {activeMockSession && (
+        <div className="rail-card" style={{ borderLeft: '3px solid var(--amber)' }}>
+          <div className="rt">
+            <span style={{ color: 'var(--amber)' }}>▶ MOCK · PAUSED</span>
+            <span className="grow" />
+            <span className="pill amber">
+              {activeMockSession.level.toUpperCase()}
+            </span>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 8 }}>
+            {activeMockSession.rounds.map(r => (
+              <div
+                key={r.type}
+                style={{
+                  display: 'grid', gridTemplateColumns: '1fr auto', gap: 8,
+                  alignItems: 'center', padding: '5px 10px',
+                  background: r.status === 'complete' ? 'var(--teal-bed)' : r.status === 'active' ? 'var(--amber-bed)' : 'var(--bg-00)',
+                  border: `1px solid ${r.status === 'complete' ? 'var(--teal-dim)' : r.status === 'active' ? 'var(--amber-dim)' : 'var(--line)'}`,
+                  borderRadius: 'var(--r-sm)',
+                  fontFamily: 'var(--font-mono)', fontSize: 9.5,
+                }}
+              >
+                <span style={{ color: r.status === 'complete' ? 'var(--teal)' : r.status === 'active' ? 'var(--amber)' : 'var(--ink-05)', letterSpacing: '0.08em' }}>
+                  {STUDIO_ROUND_LABELS[r.type] ?? r.type}
+                </span>
+                <span style={{ color: r.status === 'complete' ? 'var(--teal)' : r.status === 'active' ? 'var(--amber)' : 'var(--ink-05)', fontWeight: 700 }}>
+                  {r.status === 'complete' ? `✓ ${r.score}%` : r.status === 'active' ? '▶' : '—'}
+                </span>
+              </div>
+            ))}
+          </div>
+          <button
+            className="btn btn-sm"
+            style={{ color: 'var(--amber)', borderColor: 'var(--amber-dim)', background: 'var(--amber-bed)', width: '100%', justifyContent: 'center' }}
+            onClick={() => setCurrentView('mock-interview')}
+          >
+            Resume Session ›
+          </button>
+        </div>
+      )}
+
+      {/* Active career interview (raid) session */}
       {(raidState === 'active' || raidState === 'evaluating') && (
         <div className="rail-card" style={{ borderLeft: '3px solid var(--amber)' }}>
           <div className="rt">

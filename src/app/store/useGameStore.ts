@@ -124,6 +124,10 @@ export const useGameStoreImpl = create<GameState>()(
           incrementBehavioralSessions: player.incrementBehavioralSessions,
           incrementSystemDesignSessions: player.incrementSystemDesignSessions,
           incrementSession: player.incrementSession,
+          startMockSession: player.startMockSession,
+          submitMockAnswer: player.submitMockAnswer,
+          completeMockSession: player.completeMockSession,
+          abandonMockSession: player.abandonMockSession,
         },
       } as GameState;
     },
@@ -224,6 +228,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (merged.roleLastChangedAt === undefined) merged.roleLastChangedAt = null;
         if (typeof merged.sessionCount !== 'number') merged.sessionCount = 0;
         if (typeof merged.totalPlaytimeMs !== 'number') merged.totalPlaytimeMs = 0;
+        if (merged.activeMockSession === undefined) merged.activeMockSession = null;
 
         // Backward compat: existing players who already chose a faction graduate onboarding
         if (merged.faction && !merged.onboardingStep) {

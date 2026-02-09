@@ -1,6 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { Question, Evaluation, Offer, FactionId, GradeId } from '../../../shared/types';
-import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload, OnboardingStep, SeasonHistoryEntry } from '../../../shared/store/types';
+import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload, OnboardingStep, SeasonHistoryEntry, MockSession } from '../../../shared/store/types';
 import { COMPANY_CERTIFIES_GRADE, GRADE_ORDER } from '../../../shared/constants/gradeSystem';
 import { STEP_ORDER } from '../lib/onboarding';
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
@@ -131,6 +131,8 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   // Session stats (Wave 7)
   sessionCount: 0,
   totalPlaytimeMs: 0,
+  // Mock session persistence (Wave 5)
+  activeMockSession: null as MockSession | null,
   // Adaptive ELO
   playerElo: 1200,
   questionElos: {} as Record<string, number>,
@@ -666,6 +668,56 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       sessionCount: (state.sessionCount ?? 0) + 1,
       totalPlaytimeMs: (state.totalPlaytimeMs ?? 0) + durationMs,
     })),
+
+  startMockSession: (session: MockSession) => set({ activeMockSession: session }),
+
+  submitMockAnswer: (roundIdx: number, qIdx: number, answer: string, score: number, feedback: string) =>
+    set((state: BaseGameState) => {
+      const s = state.activeMockSession;
+      if (!s) return {};
+
+      const rounds = s.rounds.map((r, ri) => {
+        if (ri !== roundIdx) return r;
+        const questions = r.questions.map((q, qi) =>
+          qi === qIdx ? { ...q, answer, score, feedback } : q,
+        );
+        // Check if all questions in this round are answered
+        const allDone = questions.every(q => q.score !== null);
+        const roundScore = allDone
+          ? Math.round(questions.reduce((sum, q) => sum + (q.score ?? 0), 0) / questions.length)
+          : r.score;
+        return {
+          ...r,
+          questions,
+          status: allDone ? 'complete' : r.status,
+          score: allDone ? roundScore : r.score,
+        } as typeof r;
+      });
+
+      // Advance to next round if current round is done
+      const currentRound = rounds[roundIdx];
+      let currentRoundIdx = s.currentRoundIdx;
+      let currentQuestionIdx = s.currentQuestionIdx;
+
+      if (currentRound.status === 'complete') {
+        const nextRoundIdx = roundIdx + 1;
+        if (nextRoundIdx < rounds.length) {
+          rounds[nextRoundIdx] = { ...rounds[nextRoundIdx], status: 'active' };
+          currentRoundIdx = nextRoundIdx;
+          currentQuestionIdx = 0;
+        }
+      } else {
+        currentQuestionIdx = qIdx + 1;
+      }
+
+      return {
+        activeMockSession: { ...s, rounds, currentRoundIdx, currentQuestionIdx },
+      };
+    }),
+
+  completeMockSession: () => set({ activeMockSession: null }),
+
+  abandonMockSession: () => set({ activeMockSession: null }),
 });
 
 export { selectTechDebt };

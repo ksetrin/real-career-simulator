@@ -7,6 +7,7 @@ import { getOrCreateDeviceId } from '../features/cloud-sync/hooks/useAutoBackup'
 import { fetchAutoBackup, fetchDailySnapshot } from '../features/cloud-sync/api/syncApi';
 import { VoiceSettingsSection } from '../features/voice-input/ui/VoiceSettingsSection';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
+import { FACTION_COLOR, FACTION_INITIAL } from '../shared/constants/factions';
 
 const inputStyle = {
   width: '100%', background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
@@ -94,6 +95,13 @@ const InterfaceTab = () => {
   const setSoundEnabled = useGameStore(s => s.actions.setSoundEnabled);
   const soundVolume = useGameStore(s => s.soundVolume);
   const setSoundVolume = useGameStore(s => s.actions.setSoundVolume);
+  const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
+  const setPressureModeEnabled = useGameStore(s => s.actions.setPressureModeEnabled);
+  const defaultSessionRounds = useGameStore(s => s.defaultSessionRounds);
+  const setDefaultSessionRounds = useGameStore(s => s.actions.setDefaultSessionRounds);
+  const faction = useGameStore(s => s.faction);
+  const activeLearningPathId = useGameStore(s => s.activeLearningPathId);
+  const setCurrentView = useGameStore(s => s.actions.setCurrentView);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -213,6 +221,99 @@ const InterfaceTab = () => {
             </div>
           </div>
         )}
+      </div>
+
+      {/* ── GAMEPLAY ───────────────────────────────── */}
+      <div className="rail-card">
+        <div className="rt"><span>GAMEPLAY</span></div>
+
+        {/* Pressure Mode */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 12 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Pressure Mode</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Скрывает оценку до завершения сессии · повышает фокусировку</div>
+          </div>
+          <button
+            onClick={() => setPressureModeEnabled(!pressureModeEnabled)}
+            className={`btn btn-sm ${pressureModeEnabled ? 'btn-rust' : 'btn-ghost'}`}
+            style={{ width: 90, justifyContent: 'center' }}
+          >
+            {pressureModeEnabled ? 'ON' : 'OFF'}
+          </button>
+        </div>
+
+        {/* Session Round Count */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 8 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Session Round Count</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Количество вопросов по умолчанию в одной сессии Арены</div>
+          </div>
+          <div style={{ display: 'flex', gap: 6 }}>
+            {([4, 8, 16] as const).map(n => (
+              <button
+                key={n}
+                onClick={() => setDefaultSessionRounds(n)}
+                className={`btn btn-sm`}
+                style={{
+                  background: defaultSessionRounds === n ? 'var(--amber-bed)' : 'transparent',
+                  borderColor: defaultSessionRounds === n ? 'var(--amber-dim)' : 'var(--line)',
+                  color: defaultSessionRounds === n ? 'var(--amber)' : 'var(--ink-03)',
+                  minWidth: 36,
+                }}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Active Faction */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 8 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Active Faction</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Текущая фракция влияет на пул вопросов и бонусы к опыту</div>
+          </div>
+          {faction ? (
+            <button
+              className="btn btn-ghost btn-sm"
+              onClick={() => setCurrentView('career')}
+              style={{
+                color: FACTION_COLOR[faction],
+                borderColor: FACTION_COLOR[faction],
+                fontFamily: 'var(--font-mono)',
+                fontSize: 10,
+                letterSpacing: '0.1em',
+              }}
+            >
+              [{FACTION_INITIAL[faction]}] {faction.toUpperCase()}
+            </button>
+          ) : (
+            <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('career')} style={{ opacity: 0.5, fontSize: 10 }}>
+              Не выбрана →
+            </button>
+          )}
+        </div>
+
+        {/* Active Learning Path */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 8 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Learning Path</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Активный путь обучения смещает пул вопросов в сторону нужных тем</div>
+          </div>
+          {activeLearningPathId ? (
+            <button
+              className="btn btn-ghost btn-sm"
+              onClick={() => setCurrentView('arena')}
+              style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', fontFamily: 'var(--font-mono)', fontSize: 10 }}
+            >
+              {activeLearningPathId}
+            </button>
+          ) : (
+            <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('arena')} style={{ opacity: 0.5, fontSize: 10 }}>
+              Не выбран →
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

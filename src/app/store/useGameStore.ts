@@ -93,6 +93,7 @@ export const useGameStoreImpl = create<GameState>()(
           setSoundEnabled: settings.setSoundEnabled,
           setSoundVolume: settings.setSoundVolume,
           setFontScale: settings.setFontScale,
+          setDefaultSessionRounds: settings.setDefaultSessionRounds,
           setSelectedLog: archive.setSelectedLog,
           addArchiveEntry: archive.addArchiveEntry,
           burnArchiveEntry: archive.burnArchiveEntry,

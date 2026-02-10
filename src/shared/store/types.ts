@@ -253,6 +253,7 @@ export interface SettingsSlice {
   soundEnabled: boolean;
   soundVolume: number;
   fontScale: 'normal' | 'large';
+  defaultSessionRounds: 4 | 8 | 16;
   setActiveProviders: (providers: string[]) => void;
   setProviderKey: (providerId: string, key: string) => void;
   addProvider: (provider: LLMProvider) => void;
@@ -269,6 +270,7 @@ export interface SettingsSlice {
   setSoundEnabled: (v: boolean) => void;
   setSoundVolume: (v: number) => void;
   setFontScale: (scale: 'normal' | 'large') => void;
+  setDefaultSessionRounds: (v: 4 | 8 | 16) => void;
 }
 
 export interface ArchiveSlice {
@@ -427,6 +429,7 @@ export interface GameStoreActions {
   setSoundEnabled: SettingsSlice['setSoundEnabled'];
   setSoundVolume: SettingsSlice['setSoundVolume'];
   setFontScale: SettingsSlice['setFontScale'];
+  setDefaultSessionRounds: SettingsSlice['setDefaultSessionRounds'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];
   addArchiveEntry: ArchiveSlice['addArchiveEntry'];

@@ -688,7 +688,8 @@ const ArenaCenter = ({
 // Main export — wires panels
 // ─────────────────────────────────────────────
 export const ArenaPage = () => {
-  const [totalRounds, setTotalRounds] = useState(8);
+  const defaultSessionRounds = useGameStore(s => s.defaultSessionRounds);
+  const [totalRounds, setTotalRounds] = useState<number>(() => defaultSessionRounds ?? 8);
   const [currentRound, setCurrentRound] = useState(1);
   const [sessionXP, setSessionXP] = useState(0);
   const [sessionFails, setSessionFails] = useState(0);

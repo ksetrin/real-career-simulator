@@ -142,6 +142,7 @@ export default function App() {
 
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return;
+      if (!useGameStore.getState().keyboardSoundEnabled) return;
       import('../shared/utils/soundEffects').then(({ sound }) => sound.playClick());
     };
 

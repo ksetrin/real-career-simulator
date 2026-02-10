@@ -252,6 +252,7 @@ export interface SettingsSlice {
   transformersModelDownloaded: boolean;
   soundEnabled: boolean;
   soundVolume: number;
+  keyboardSoundEnabled: boolean;
   fontScale: 'normal' | 'large';
   defaultSessionRounds: 4 | 8 | 16;
   setActiveProviders: (providers: string[]) => void;
@@ -269,6 +270,7 @@ export interface SettingsSlice {
   setTransformersModelDownloaded: (downloaded: boolean) => void;
   setSoundEnabled: (v: boolean) => void;
   setSoundVolume: (v: number) => void;
+  setKeyboardSoundEnabled: (v: boolean) => void;
   setFontScale: (scale: 'normal' | 'large') => void;
   setDefaultSessionRounds: (v: 4 | 8 | 16) => void;
 }
@@ -428,6 +430,7 @@ export interface GameStoreActions {
   setTransformersModelDownloaded: SettingsSlice['setTransformersModelDownloaded'];
   setSoundEnabled: SettingsSlice['setSoundEnabled'];
   setSoundVolume: SettingsSlice['setSoundVolume'];
+  setKeyboardSoundEnabled: SettingsSlice['setKeyboardSoundEnabled'];
   setFontScale: SettingsSlice['setFontScale'];
   setDefaultSessionRounds: SettingsSlice['setDefaultSessionRounds'];
   // archive

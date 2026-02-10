@@ -92,6 +92,7 @@ export const useGameStoreImpl = create<GameState>()(
           setTransformersModelDownloaded: settings.setTransformersModelDownloaded,
           setSoundEnabled: settings.setSoundEnabled,
           setSoundVolume: settings.setSoundVolume,
+          setKeyboardSoundEnabled: settings.setKeyboardSoundEnabled,
           setFontScale: settings.setFontScale,
           setDefaultSessionRounds: settings.setDefaultSessionRounds,
           setSelectedLog: archive.setSelectedLog,
@@ -248,6 +249,7 @@ export const useGameStoreImpl = create<GameState>()(
 
         if (merged.soundEnabled === undefined) merged.soundEnabled = true;
         if (merged.soundVolume === undefined) merged.soundVolume = 50;
+        if (merged.keyboardSoundEnabled === undefined) merged.keyboardSoundEnabled = true;
         if (merged.fontScale === undefined) merged.fontScale = 'normal';
 
         return merged;

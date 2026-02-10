@@ -95,6 +95,8 @@ const InterfaceTab = () => {
   const setSoundEnabled = useGameStore(s => s.actions.setSoundEnabled);
   const soundVolume = useGameStore(s => s.soundVolume);
   const setSoundVolume = useGameStore(s => s.actions.setSoundVolume);
+  const keyboardSoundEnabled = useGameStore(s => s.keyboardSoundEnabled);
+  const setKeyboardSoundEnabled = useGameStore(s => s.actions.setKeyboardSoundEnabled);
   const pressureModeEnabled = useGameStore(s => s.pressureModeEnabled);
   const setPressureModeEnabled = useGameStore(s => s.actions.setPressureModeEnabled);
   const defaultSessionRounds = useGameStore(s => s.defaultSessionRounds);
@@ -219,6 +221,23 @@ const InterfaceTab = () => {
                 style={{ width: '100%', accentColor: 'var(--teal)', cursor: 'pointer' }}
               />
             </div>
+          </div>
+        )}
+
+        {/* Keyboard Typing Sounds Toggle */}
+        {soundEnabled && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 10 }}>
+            <div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Keyboard Typing Sounds</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Play subtle mechanical click/keypress sounds when typing answers</div>
+            </div>
+            <button
+              onClick={() => setKeyboardSoundEnabled(!keyboardSoundEnabled)}
+              className={`btn btn-sm ${keyboardSoundEnabled ? 'btn-teal' : 'btn-ghost'}`}
+              style={{ width: 90, justifyContent: 'center' }}
+            >
+              {keyboardSoundEnabled ? 'ENABLED' : 'MUTED'}
+            </button>
           </div>
         )}
       </div>

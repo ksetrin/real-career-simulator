@@ -24,6 +24,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   transformersModelDownloaded: false,
   soundEnabled: true,
   soundVolume: 50,
+  keyboardSoundEnabled: true,
   fontScale: 'normal',
   defaultSessionRounds: 8,
 
@@ -60,6 +61,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   setTransformersModelDownloaded: (downloaded) => set({ transformersModelDownloaded: downloaded }),
   setSoundEnabled: (v) => set({ soundEnabled: v }),
   setSoundVolume: (v) => set({ soundVolume: v }),
+  setKeyboardSoundEnabled: (v) => set({ keyboardSoundEnabled: v }),
   setFontScale: (scale) => set({ fontScale: scale }),
   setDefaultSessionRounds: (v) => set({ defaultSessionRounds: v }),
 });

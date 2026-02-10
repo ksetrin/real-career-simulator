@@ -1259,3 +1259,64 @@ body[data-font-scale="large"] .instruction .body {
   color: var(--ink-04);
   font-style: italic;
 }
+
+/* ════════════════════════════════════════════════════════════════
+   12 · MARKDOWN TABLES STYLING
+   ════════════════════════════════════════════════════════════════ */
+.instruction .body table,
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  background: var(--bg-deepwell);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.instruction .body th,
+.markdown-body th {
+  background: var(--bg-02);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-strong);
+  border-right: 1px solid var(--line-soft);
+}
+
+.instruction .body td,
+.markdown-body td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  border-right: 1px solid var(--line-soft);
+  color: var(--ink-02);
+  font-size: 11.5px;
+  vertical-align: top;
+}
+
+.instruction .body tr:nth-child(even),
+.markdown-body tr:nth-child(even) {
+  background: color-mix(in srgb, var(--bg-03) 40%, transparent);
+}
+
+.instruction .body tr:hover,
+.markdown-body tr:hover {
+  background: color-mix(in srgb, var(--bg-03) 70%, transparent);
+}
+
+.instruction .body th:last-child,
+.instruction .body td:last-child,
+.markdown-body th:last-child,
+.markdown-body td:last-child {
+  border-right: none;
+}
+
+.instruction .body tr:last-child td,
+.markdown-body tr:last-child td {
+  border-bottom: none;
+}

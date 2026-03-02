@@ -145,7 +145,7 @@ export interface NarrativeScene {
   messages: NarrativeMessage[];
 }
 
-export type FactionId = 'frontend' | 'backend' | 'devops' | 'fullstack';
+export type FactionId = 'frontend' | 'backend' | 'devops' | 'fullstack' | 'demo';
 
 export interface FactionSeason {
   month: string;

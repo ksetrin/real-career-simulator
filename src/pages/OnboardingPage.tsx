@@ -38,6 +38,12 @@ const FACTIONS: FactionOption[] = [
     buffs: ['−15% стоимость входа в Career', '+5% шанс редкого рейда', 'Balanced pool — все треки'],
     color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)', initial: 'FS',
   },
+  {
+    id: 'demo', name: 'Senior Developer (Demo)', tagline: 'Максимально прокачанный демо-профиль',
+    categories: ['javascript', 'react', 'architecture', 'devops', 'databases', 'system_design'],
+    buffs: ['Начальный уровень: 18 (Senior)', 'Открыты все разделы и 9 ключевых навыков в Talent Matrix', 'Реалистичный лог ответов в Арене и прогресс в симуляции'],
+    color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)', initial: 'DEMO',
+  },
 ];
 
 export const OnboardingPage = () => {
@@ -74,7 +80,7 @@ export const OnboardingPage = () => {
       </div>
 
       {/* Faction grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16, width: '100%', maxWidth: 680 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16, width: '100%', maxWidth: 1000 }}>
         {FACTIONS.map(f => (
           <button
             key={f.id}

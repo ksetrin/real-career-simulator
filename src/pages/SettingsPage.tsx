@@ -666,6 +666,28 @@ const StorageTab = () => {
           </div>
         </div>
       )}
+
+      {/* Danger Zone: Clear Progress */}
+      <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)', marginTop: 8 }}>
+        <div className="rt"><span style={{ color: 'var(--rust)' }}>DANGER ZONE · PROTOCOL</span></div>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-03)', lineHeight: 1.7, marginBottom: 12 }}>
+          Очистить все сохраненные данные игры в браузере. Это действие необратимо и вернет вас на начальный экран выбора направления.
+        </p>
+        <button
+          className="btn btn-rust"
+          onClick={() => {
+            const confirmed = window.confirm("ВНИМАНИЕ: Вы уверены, что хотите полностью стереть свой игровой профиль и сбросить весь прогресс? Это действие необратимо!");
+            if (confirmed) {
+              localStorage.removeItem('iid_gamestate');
+              useGameStore.setState({ faction: null } as unknown as Parameters<typeof useGameStore.setState>[0]);
+              window.location.reload();
+            }
+          }}
+          style={{ width: '100%', justifyContent: 'center' }}
+        >
+          Reset Profile &amp; Start Over
+        </button>
+      </div>
     </div>
   );
 };

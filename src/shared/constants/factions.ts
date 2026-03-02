@@ -9,6 +9,7 @@ export const FACTION_CATS: Record<FactionId, string[]> = {
   backend:   ['node', 'databases', 'algorithms', 'architecture'],
   devops:    ['devops', 'security', 'databases'],
   fullstack: ['javascript', 'react', 'node', 'architecture'],
+  demo:      ['javascript', 'react', 'css', 'web_basics', 'typescript', 'node', 'databases', 'algorithms', 'architecture', 'devops', 'security'],
 };
 
 /**
@@ -19,6 +20,7 @@ export const FACTION_STUDIO_BUFF: Record<FactionId, { label: string; value: stri
   backend:   { label: 'Backend Brotherhood',  value: '×1.10 Mock ₿ за Backend вопросы' },
   devops:    { label: 'DevOps Division',       value: '×1.15 reward · pressure mode active' },
   fullstack: { label: 'Fullstack Freelancers', value: 'balanced pool — все треки равны' },
+  demo:      { label: 'Senior Developer',      value: 'все треки разблокированы и пройдены' },
 };
 
 /**
@@ -29,6 +31,7 @@ export const FACTION_COLOR: Record<FactionId, string> = {
   backend:  'var(--teal)',
   devops:   'var(--rust)',
   fullstack: 'var(--orchid)',
+  demo:      'var(--amber)',
 };
 
 /**
@@ -39,4 +42,5 @@ export const FACTION_INITIAL: Record<FactionId, string> = {
   backend:  'BE',
   devops:   'OPS',
   fullstack: 'FS',
+  demo:      'DEMO',
 };

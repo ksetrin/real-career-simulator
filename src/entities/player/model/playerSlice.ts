@@ -435,6 +435,257 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
 
   setFaction: (f: FactionId) => {
     set((state: BaseGameState) => {
+      if (f === 'demo') {
+        const demoCats = FACTION_CATS['demo'];
+        const referenceTime = Date.now();
+        return {
+          faction: 'demo',
+          selectedCategories: demoCats,
+          onboardingStep: 'graduated',
+          level: 18,
+          exp: 340,
+          streak: 5,
+          gold: 8500,
+          crypto: 420,
+          currentGrade: 'senior',
+          certifiedGrades: ['tech_internship', 'startup', 'fintech', 'bigtech'],
+          gradeUnlockedAt: {
+            tech_internship: referenceTime - 30 * 24 * 60 * 60 * 1000,
+            startup:         referenceTime - 20 * 24 * 60 * 60 * 1000,
+            fintech:         referenceTime - 10 * 24 * 60 * 60 * 1000,
+            bigtech:         referenceTime - 2 * 24 * 60 * 60 * 1000,
+          },
+          behavioralSessionsCompleted: 3,
+          systemDesignSessionsCompleted: 3,
+          unlockedSkills: [
+            'ats_optimization', 'headhunter_magnet', 'portfolio_architecture',
+            'small_talk', 'stress_tolerance', 'salary_negotiation',
+            'clean_architecture', 'system_design_mastery', 'performance_engineering'
+          ],
+          skillProgress: {
+            ats_optimization: 100,
+            headhunter_magnet: 100,
+            portfolio_architecture: 100,
+            small_talk: 100,
+            stress_tolerance: 100,
+            salary_negotiation: 100,
+            clean_architecture: 100,
+            system_design_mastery: 100,
+            performance_engineering: 100,
+          },
+          skills: {
+            javascript: { level: 8, exp: 200 },
+            react: { level: 8, exp: 150 },
+            react_native: { level: 6, exp: 100 },
+            architecture: { level: 7, exp: 300 },
+            web_basics: { level: 9, exp: 50 },
+            typescript: { level: 7, exp: 180 },
+            node: { level: 6, exp: 120 },
+            databases: { level: 6, exp: 140 },
+            algorithms: { level: 5, exp: 80 },
+            devops: { level: 6, exp: 110 }
+          },
+          inventory: ['ring_of_wisdom', 'js_scroll', 'react_crown'],
+          clearedQuestions: [
+            'js_001', 'js_002', 'js_003', 'js_004', 'js_005', 'js_006',
+            'react_001', 'react_002', 'react_003', 'react_004', 'react_005',
+            'arch_001', 'arch_002', 'arch_003', 'arch_004',
+            'web_001', 'web_002', 'web_003',
+            'ai_001', 'ai_002', 'ai_003',
+            'algo_001', 'algo_002', 'algo_003', 'algo_004',
+            'ts_001', 'ts_002', 'ts_003'
+          ],
+          conceptMastery: {
+            'jsx': 100,
+            'components-props': 100,
+            'state-usestate': 100,
+            'virtual-dom': 100,
+            'rerender-triggers': 100,
+            'useeffect': 100,
+            'context-api': 90,
+            'reconciliation': 85,
+            'react-fiber': 80,
+            'js-types-basic': 100,
+            'js-variables': 100,
+            'js-scope-closures': 100,
+            'js-this-context': 100,
+            'js-promises': 100,
+            'js-async-await': 100,
+            'js-event-loop-basic': 100,
+            'js-micro-macro-tasks': 95,
+            'ts-basics': 100,
+            'ts-types-interfaces': 100
+          },
+          problemCodes: {
+            'js_056': `function countShips(grid) {
+  const visited = Array.from({length: grid.length}, () => new Array(grid[0].length).fill(false));
+  let count = 0;
+  for (let r = 0; r < grid.length; r++) {
+    for (let c = 0; c < grid[0].length; c++) {
+      if (grid[r][c] === 1 && !visited[r][c]) {
+        count++;
+        dfs(grid, visited, r, c);
+      }
+    }
+  }
+  return count;
+}
+
+function dfs(grid, visited, r, c) {
+  if (r < 0 || r >= grid.length || c < 0 || c >= grid[0].length || visited[r][c] || grid[r][c] === 0) return;
+  visited[r][c] = true;
+  dfs(grid, visited, r+1, c);
+  dfs(grid, visited, r-1, c);
+  dfs(grid, visited, r, c+1);
+  dfs(grid, visited, r, c-1);
+}`,
+            'js_057': `class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.map = new Map();
+  }
+
+  get(key) {
+    if (!this.map.has(key)) return -1;
+    const val = this.map.get(key);
+    this.map.delete(key);
+    this.map.set(key, val);
+    return val;
+  }
+
+  put(key, value) {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      this.map.delete(this.map.keys().next().value);
+    }
+    this.map.set(key, value);
+  }
+}`
+          },
+          problemEvaluations: {
+            'js_056': {
+              score: 90,
+              feedback: 'Превосходное решение через классический DFS (flood fill). Сложность O(m*n) оптимальна.',
+              rubric: { correctness: 9, examples: 9, tradeoffs: 9, depth: 9 }
+            },
+            'js_057': {
+              score: 95,
+              feedback: 'Отличная и лаконичная реализация LRU Cache с использованием встроенных возможностей JS Map.',
+              rubric: { correctness: 10, examples: 9, tradeoffs: 9, depth: 10 }
+            }
+          },
+          archiveLogs: [
+            {
+              id: 'log_001',
+              questionId: 'js_001',
+              date: new Date(referenceTime - 25 * 24 * 60 * 60 * 1000).toISOString(),
+              type: 'concept',
+              title: 'Разница между var, let и const',
+              category: 'javascript',
+              score: 85,
+              refactored: true,
+              details: {
+                question: 'В чём разница между var, let и const?',
+                userAnswer: 'var имеет функциональную область видимости и подвержен hoisting. let и const имеют блочную область видимости и находятся в TDZ (Temporal Dead Zone) до объявления. const не позволяет переопределять ссылку на объект.',
+                feedback: 'Отличный структурированный ответ. Упомянуты области видимости, поднятие (hoisting) и TDZ.',
+                mentorExplanation: 'Идеально. TDZ — важный аспект при работе с let/const.',
+              }
+            },
+            {
+              id: 'log_002',
+              questionId: 'react_003',
+              date: new Date(referenceTime - 15 * 24 * 60 * 60 * 1000).toISOString(),
+              type: 'concept',
+              title: 'Как работает useState',
+              category: 'react',
+              score: 92,
+              refactored: false,
+              details: {
+                question: 'Как работает useState, почему нельзя мутировать state напрямую?',
+                userAnswer: 'useState возвращает кортеж из текущего значения и функции обновления. React сравнивает новое значение со старым по алгоритму Object.is. Мутация стейта напрямую ломает сравнение ссылок и компонент не перерендерится.',
+                feedback: 'Превосходное понимание процесса сверки и иммутабельности стейта.',
+                mentorExplanation: 'Иммутабельность является ключевым принципом в React.',
+              }
+            },
+            {
+              id: 'log_003',
+              questionId: 'algo_001',
+              date: new Date(referenceTime - 5 * 24 * 60 * 60 * 1000).toISOString(),
+              type: 'concept',
+              title: 'Big O нотация',
+              category: 'algorithms',
+              score: 78,
+              refactored: true,
+              details: {
+                question: 'Что такое Big O нотация? Объясните O(1), O(log n), O(n).',
+                userAnswer: 'Big O описывает асимптотическую сложность алгоритма по времени или памяти в худшем случае при стремлении входных данных к бесконечности. O(1) - константное время, O(log n) - логарифмическое (например, бинарный поиск), O(n) - линейное.',
+                feedback: 'Хорошее объяснение сложности. Приведены правильные примеры.',
+              }
+            },
+            {
+              id: 'raid_intern',
+              questionId: 'raid_intern_sec',
+              date: new Date(referenceTime - 30 * 24 * 60 * 60 * 1000).toISOString(),
+              type: 'raid',
+              title: 'Tech Internship Drive — Pass',
+              category: 'javascript',
+              score: 82,
+              refactored: false,
+              details: {
+                question: 'Рейд-испытание: Tech Internship',
+                userAnswer: 'Пройдены все этапы технического интервью начального уровня.',
+                feedback: 'Успешное прохождение интернатуры. Продемонстрированы базовые знания JavaScript.',
+              }
+            },
+            {
+              id: 'raid_junior',
+              questionId: 'raid_junior_sec',
+              date: new Date(referenceTime - 20 * 24 * 60 * 60 * 1000).toISOString(),
+              type: 'raid',
+              title: 'Local Startup — Certified Junior',
+              category: 'react',
+              score: 85,
+              refactored: false,
+              details: {
+                question: 'Рейд-испытание: Junior Developer Certification',
+                userAnswer: 'Успешное проектирование несложной клиентской части приложения.',
+                feedback: 'Подтверждена квалификация Junior. Уверенное владение React хуками и базовой версткой.',
+              }
+            },
+            {
+              id: 'raid_middle',
+              questionId: 'raid_middle_sec',
+              date: new Date(referenceTime - 10 * 24 * 60 * 60 * 1000).toISOString(),
+              type: 'raid',
+              title: 'FinTech Enterprise — Certified Middle',
+              category: 'architecture',
+              score: 88,
+              refactored: false,
+              details: {
+                question: 'Рейд-испытание: Middle Developer Certification',
+                userAnswer: 'Проектирование безопасной архитектуры данных и кэширования.',
+                feedback: 'Успешно защищена позиция Middle. Хорошее понимание архитектурных паттернов и кэширования.',
+              }
+            },
+            {
+              id: 'raid_senior',
+              questionId: 'raid_senior_sec',
+              date: new Date(referenceTime - 2 * 24 * 60 * 60 * 1000).toISOString(),
+              type: 'raid',
+              title: 'Global BigTech — Certified Senior',
+              category: 'system_design',
+              score: 91,
+              refactored: false,
+              details: {
+                question: 'Рейд-испытание: Senior Developer Certification',
+                userAnswer: 'Спроектирована отказоустойчивая распределенная система расчетов с репликацией данных.',
+                feedback: 'Блестящее прохождение Senior секции. Глубокое понимание масштабируемых систем и code-review.',
+              }
+            }
+          ]
+        };
+      }
+
       const isSwitch = state.faction && state.faction !== f;
       if (isSwitch && state.gold < 500) return {}; // Cannot afford switch
 
@@ -586,19 +837,20 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       const goldAward = tier === 1 ? 2000 : tier === 2 ? 800 : tier === 3 ? 300 : 50;
 
       // Determine winning faction: player wins T1, otherwise random
-      const FACTION_IDS: FactionId[] = ['frontend', 'backend', 'devops', 'fullstack'];
+      const FACTION_IDS: FactionId[] = ['frontend', 'backend', 'devops', 'fullstack', 'demo'];
       const FACTION_NAMES: Record<FactionId, string> = {
         frontend: 'Frontend Federation',
         backend:  'Backend Brotherhood',
         devops:   'DevOps Division',
         fullstack: 'Fullstack Freelancers',
+        demo:      'Senior Developer (Demo)',
       };
       const playerFaction = state.faction as FactionId | null;
       const isElite = tier === 1 && !!playerFaction;
       const winnerFaction: FactionId = isElite
         ? playerFaction!
         : FACTION_IDS.filter(f => f !== playerFaction)[
-            Math.floor(Math.random() * (playerFaction ? 3 : 4))
+            Math.floor(Math.random() * (playerFaction ? 4 : 5))
           ] ?? 'frontend';
 
       const playerWinsArtifact = isElite && winnerFaction === playerFaction;

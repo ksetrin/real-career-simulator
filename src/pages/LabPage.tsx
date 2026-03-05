@@ -17,6 +17,7 @@ import type { Question, QuizQuestion } from '../shared/types';
 import { useLabExplanation } from '../features/lab-explanation/model/useLabExplanation';
 import { useLabExam } from '../features/lab-explanation/model/useLabExam';
 import { useQuizExplanation } from '../features/lab-explanation/model/useQuizExplanation';
+import { useLabTts } from '../features/lab-explanation/model/useLabTts';
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 const TIER_META = {
@@ -172,6 +173,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
           error: examError, result: examResult, reset: resetExam } = useLabExam();
   const { explain: explainQuiz, explanation: quizExplanation,
           loading: quizExplLoading, reset: resetQuizExpl }         = useQuizExplanation();
+  const tts                                                        = useLabTts();
 
   const examQId = concept.questionIds[examAttempt % concept.questionIds.length];
   const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === examQId);
@@ -556,7 +558,67 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
                 {examResult.mentorExplanation && (
                   <div>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 8 }}>ОБЪЯСНЕНИЕ ОРАКУЛА</div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, gap: 8 }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>ОБЪЯСНЕНИЕ ОРАКУЛА</div>
+
+                      {/* TTS player controls */}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+                        <button
+                          onClick={() => tts.isActive ? tts.togglePause() : void tts.speakText(examResult.mentorExplanation ?? '')}
+                          disabled={tts.isLoading}
+                          title={tts.isPaused ? 'Продолжить' : tts.isPlaying ? 'Пауза' : 'Озвучить'}
+                          style={{
+                            appearance: 'none', background: 'none', cursor: tts.isLoading ? 'wait' : 'pointer',
+                            border: `1px solid ${tts.isActive ? 'var(--amber-dim)' : 'var(--line)'}`,
+                            borderRadius: 'var(--r-sm)', padding: '3px 7px',
+                            fontFamily: 'var(--font-mono)', fontSize: 9,
+                            color: tts.isActive ? 'var(--amber)' : tts.isLoading ? 'var(--ink-05)' : 'var(--ink-04)',
+                            opacity: tts.isLoading ? 0.5 : 1, transition: '120ms',
+                          }}
+                        >
+                          {tts.isLoading ? '◌' : tts.isPaused ? '▶' : tts.isPlaying ? '⏸' : '▶'}
+                        </button>
+
+                        {tts.isActive && (
+                          <button
+                            onClick={tts.stop}
+                            title="Остановить"
+                            style={{
+                              appearance: 'none', background: 'none', cursor: 'pointer',
+                              border: '1px solid var(--line)', borderRadius: 'var(--r-sm)',
+                              padding: '3px 7px', fontFamily: 'var(--font-mono)', fontSize: 9,
+                              color: 'var(--ink-04)', transition: '120ms',
+                            }}
+                          >
+                            ⏹
+                          </button>
+                        )}
+
+                        {([1, 1.5, 2] as const).map(r => (
+                          <button
+                            key={r}
+                            onClick={() => tts.setRate(r)}
+                            title={`Скорость ${r}×`}
+                            style={{
+                              appearance: 'none', background: tts.rate === r ? 'var(--bg-00)' : 'none',
+                              cursor: 'pointer',
+                              border: `1px solid ${tts.rate === r ? 'var(--teal-dim)' : 'var(--line)'}`,
+                              borderRadius: 'var(--r-sm)', padding: '3px 6px',
+                              fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.04em',
+                              color: tts.rate === r ? 'var(--teal)' : 'var(--ink-05)', transition: '120ms',
+                            }}
+                          >
+                            {r}×
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {tts.error && (
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--rust)', marginBottom: 6 }}>
+                        {tts.error}
+                      </div>
+                    )}
                     <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>{examResult.mentorExplanation}</ReactMarkdown>
                     </div>
@@ -645,7 +707,70 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
             {storedExplanation && (
               <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 10 }}>ОБЪЯСНЕНИЕ ОРАКУЛА</div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10, gap: 8 }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>ОБЪЯСНЕНИЕ ОРАКУЛА</div>
+
+                  {/* TTS player controls */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+                    {/* Play / Pause */}
+                    <button
+                      onClick={() => tts.isActive ? tts.togglePause() : void tts.speakText(storedExplanation)}
+                      disabled={tts.isLoading}
+                      title={tts.isPaused ? 'Продолжить' : tts.isPlaying ? 'Пауза' : 'Озвучить'}
+                      style={{
+                        appearance: 'none', background: 'none', cursor: tts.isLoading ? 'wait' : 'pointer',
+                        border: `1px solid ${tts.isActive ? 'var(--amber-dim)' : 'var(--line)'}`,
+                        borderRadius: 'var(--r-sm)', padding: '3px 7px',
+                        fontFamily: 'var(--font-mono)', fontSize: 9,
+                        color: tts.isActive ? 'var(--amber)' : tts.isLoading ? 'var(--ink-05)' : 'var(--ink-04)',
+                        opacity: tts.isLoading ? 0.5 : 1, transition: '120ms',
+                      }}
+                    >
+                      {tts.isLoading ? '◌' : tts.isPaused ? '▶' : tts.isPlaying ? '⏸' : '▶'}
+                    </button>
+
+                    {/* Stop */}
+                    {tts.isActive && (
+                      <button
+                        onClick={tts.stop}
+                        title="Остановить"
+                        style={{
+                          appearance: 'none', background: 'none', cursor: 'pointer',
+                          border: '1px solid var(--line)', borderRadius: 'var(--r-sm)',
+                          padding: '3px 7px', fontFamily: 'var(--font-mono)', fontSize: 9,
+                          color: 'var(--ink-04)', transition: '120ms',
+                        }}
+                      >
+                        ⏹
+                      </button>
+                    )}
+
+                    {/* Speed */}
+                    {([1, 1.5, 2] as const).map(r => (
+                      <button
+                        key={r}
+                        onClick={() => tts.setRate(r)}
+                        title={`Скорость ${r}×`}
+                        style={{
+                          appearance: 'none', background: tts.rate === r ? 'var(--bg-00)' : 'none',
+                          cursor: 'pointer',
+                          border: `1px solid ${tts.rate === r ? 'var(--teal-dim)' : 'var(--line)'}`,
+                          borderRadius: 'var(--r-sm)', padding: '3px 6px',
+                          fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.04em',
+                          color: tts.rate === r ? 'var(--teal)' : 'var(--ink-05)', transition: '120ms',
+                        }}
+                      >
+                        {r}×
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {tts.error && (
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--rust)', marginBottom: 6 }}>
+                    {tts.error}
+                  </div>
+                )}
                 <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>{storedExplanation}</ReactMarkdown>
                 </div>

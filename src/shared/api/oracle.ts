@@ -663,3 +663,66 @@ export const generateQuizExplanationWithOracle = async (
 
   throw new Error('All Oracle connections failed.');
 };
+
+// ── TTS Text Preprocessor ────────────────────────────────────────────────────
+// Converts markdown Oracle explanation into clean speakable prose using the
+// existing provider fallback chain. Costs ~100-300 tokens per call.
+
+const SYSTEM_PROMPT_TTS = `Ты — ассистент для подготовки текста к озвучиванию.
+
+ЗАДАЧА: Преобразуй переданный markdown-текст в чистый разговорный текст на русском языке, пригодный для синтеза речи.
+
+ПРАВИЛА:
+1. Убери весь markdown: **, *, ##, ###, _, > цитаты, горизонтальные линии ---.
+2. Блоки кода между \`\`\` — замени кратким описанием в скобках, например: (пример кода — объявление переменной).
+3. Инлайн-код в обратных кавычках — оставь текст, убери кавычки.
+4. Нумерованные списки (1. 2. 3.) → "Первое... Второе... Третье..."
+5. Маркированные списки (- •) → соединяй через запятую или "а также".
+6. Таблицы → перефразируй в связные предложения.
+7. Аббревиатуры (HTTP, TLS, API) — оставь как есть.
+8. Сохрани смысл и последовательность изложения полностью.
+9. Верни ТОЛЬКО готовый текст для озвучивания без каких-либо пояснений и комментариев.`;
+
+export const prepareTtsTextWithOracle = async (
+  markdownText: string,
+  activeProviders: string[],
+  providerKeys: Record<string, string>,
+  providers: LLMProvider[],
+): Promise<string> => {
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider   = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT_TTS },
+            { role: 'user',   content: markdownText },
+          ],
+          temperature: 0.2,
+          max_tokens: 2048,
+        }),
+      });
+
+      if (!response.ok) {
+        console.warn(`[Oracle TTS] Provider "${provider.name}" failed — HTTP ${response.status}. Trying next...`);
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      let content  = data.choices[0].message.content;
+      // Strip reasoning tags (Qwen / DeepSeek reasoning mode)
+      content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+      return content;
+    } catch (err) {
+      console.warn(`[Oracle TTS] Provider "${provider.name}" threw:`, err, '— Trying next...');
+    }
+  }
+
+  throw new Error('All Oracle connections failed for TTS preparation.');
+};

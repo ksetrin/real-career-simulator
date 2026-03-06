@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { LLMProvider } from '../shared/types';
 import { exportSave, importSave } from '../shared/utils/saveManager';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -104,6 +104,23 @@ const InterfaceTab = () => {
   const faction = useGameStore(s => s.faction);
   const activeLearningPathId = useGameStore(s => s.activeLearningPathId);
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
+  const ttsVoice = useGameStore(s => s.ttsVoice);
+  const setTtsVoice = useGameStore(s => s.actions.setTtsVoice);
+
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const updateVoices = () => {
+      setVoices(window.speechSynthesis.getVoices());
+    };
+    updateVoices();
+    window.speechSynthesis.addEventListener('voiceschanged', updateVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener('voiceschanged', updateVoices);
+    };
+  }, []);
+
+  const ruVoices = voices.filter(v => v.lang.toLowerCase().startsWith('ru') || v.lang.toLowerCase().startsWith('ru-'));
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -240,6 +257,63 @@ const InterfaceTab = () => {
             </button>
           </div>
         )}
+
+        {/* Oracle TTS Voice selection dropdown */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Oracle TTS Voice</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>
+                Голос озвучки ответов Оракула (Все доступные голоса системы)
+              </div>
+            </div>
+          </div>
+          <div style={{ position: 'relative', marginTop: 4 }}>
+            <select
+              value={ttsVoice}
+              onChange={e => setTtsVoice(e.target.value)}
+              style={{
+                width: '100%',
+                background: 'var(--bg-deepwell)',
+                border: '1px solid var(--line)',
+                borderRadius: 'var(--r-sm)',
+                padding: '8px 30px 8px 12px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: 11.5,
+                color: 'var(--ink-01)',
+                outline: 'none',
+                boxSizing: 'border-box',
+                transition: '100ms ease',
+                appearance: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              <option value="" style={{ background: 'var(--bg-deepwell)', color: 'var(--ink-01)' }}>
+                [Auto-select] Curated System Default
+              </option>
+              {ruVoices.map(v => (
+                <option key={v.name} value={v.name} style={{ background: 'var(--bg-deepwell)', color: 'var(--ink-01)' }}>
+                  {v.name} ({v.localService ? 'Local' : 'Cloud'})
+                </option>
+              ))}
+            </select>
+            <div style={{
+              position: 'absolute',
+              right: 12,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              pointerEvents: 'none',
+              fontFamily: 'var(--font-mono)',
+              fontSize: 9,
+              color: 'var(--ink-04)',
+            }}>
+              ▼
+            </div>
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, color: 'var(--ink-05)', lineHeight: 1.4 }}>
+            * Доступность голосов зависит от вашей операционной системы и браузера. Для macOS высококачественные голоса (например, улучшенные версии Милены или Сири) можно бесплатно скачать в настройках Универсального доступа системы.
+          </div>
+        </div>
       </div>
 
       {/* ── GAMEPLAY ───────────────────────────────── */}

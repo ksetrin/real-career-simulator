@@ -95,6 +95,7 @@ export const useGameStoreImpl = create<GameState>()(
           setKeyboardSoundEnabled: settings.setKeyboardSoundEnabled,
           setFontScale: settings.setFontScale,
           setDefaultSessionRounds: settings.setDefaultSessionRounds,
+          setTtsVoice: settings.setTtsVoice,
           setSelectedLog: archive.setSelectedLog,
           addArchiveEntry: archive.addArchiveEntry,
           burnArchiveEntry: archive.burnArchiveEntry,
@@ -251,6 +252,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (merged.soundVolume === undefined) merged.soundVolume = 50;
         if (merged.keyboardSoundEnabled === undefined) merged.keyboardSoundEnabled = true;
         if (merged.fontScale === undefined) merged.fontScale = 'normal';
+        if (merged.ttsVoice === undefined) merged.ttsVoice = '';
 
         return merged;
       },

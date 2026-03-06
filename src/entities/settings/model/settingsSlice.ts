@@ -27,6 +27,7 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   keyboardSoundEnabled: true,
   fontScale: 'normal',
   defaultSessionRounds: 8,
+  ttsVoice: '',
 
   setActiveProviders: (providers) => set({ activeProviders: providers }),
 
@@ -64,5 +65,6 @@ export const createSettingsSlice: StateCreator<BaseGameState, [], [], SettingsSl
   setKeyboardSoundEnabled: (v) => set({ keyboardSoundEnabled: v }),
   setFontScale: (scale) => set({ fontScale: scale }),
   setDefaultSessionRounds: (v) => set({ defaultSessionRounds: v }),
+  setTtsVoice: (v) => set({ ttsVoice: v }),
 });
 export type { SettingsSlice };

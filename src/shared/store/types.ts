@@ -255,6 +255,7 @@ export interface SettingsSlice {
   keyboardSoundEnabled: boolean;
   fontScale: 'normal' | 'large';
   defaultSessionRounds: 4 | 8 | 16;
+  ttsVoice: string;
   setActiveProviders: (providers: string[]) => void;
   setProviderKey: (providerId: string, key: string) => void;
   addProvider: (provider: LLMProvider) => void;
@@ -273,6 +274,7 @@ export interface SettingsSlice {
   setKeyboardSoundEnabled: (v: boolean) => void;
   setFontScale: (scale: 'normal' | 'large') => void;
   setDefaultSessionRounds: (v: 4 | 8 | 16) => void;
+  setTtsVoice: (voice: string) => void;
 }
 
 export interface ArchiveSlice {
@@ -433,6 +435,7 @@ export interface GameStoreActions {
   setKeyboardSoundEnabled: SettingsSlice['setKeyboardSoundEnabled'];
   setFontScale: SettingsSlice['setFontScale'];
   setDefaultSessionRounds: SettingsSlice['setDefaultSessionRounds'];
+  setTtsVoice: SettingsSlice['setTtsVoice'];
   // archive
   setSelectedLog: ArchiveSlice['setSelectedLog'];
   addArchiveEntry: ArchiveSlice['addArchiveEntry'];

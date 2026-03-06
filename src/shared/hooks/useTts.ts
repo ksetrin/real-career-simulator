@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
+import { useGameStore } from '../store/useGameStore';
 
 // ── Voice selection ───────────────────────────────────────────────────────────
 // Edit PREFERRED_VOICE_NAMES to try different voices.
@@ -22,8 +23,12 @@ const PREFERRED_VOICE_NAMES = [
   'Aleksandr',
 ];
 
-function getPreferredRussianVoice(): SpeechSynthesisVoice | null {
+function getPreferredRussianVoice(selectedVoiceName?: string): SpeechSynthesisVoice | null {
   const voices = window.speechSynthesis.getVoices();
+  if (selectedVoiceName) {
+    const chosen = voices.find(v => v.name === selectedVoiceName);
+    if (chosen) return chosen;
+  }
   for (const name of PREFERRED_VOICE_NAMES) {
     const v = voices.find(v => v.name.includes(name));
     if (v) return v;
@@ -80,10 +85,12 @@ export function useTts(): UseTtsReturn {
   const [error, setError] = useState<string | null>(null);
   const [rate, setRateState] = useState(1.0);
 
-  const chunksRef     = useRef<string[]>([]);
-  const rateRef       = useRef(1.0);
+  const ttsVoice = useGameStore(s => s.ttsVoice);
+
+  const chunksRef = useRef<string[]>([]);
+  const rateRef = useRef(1.0);
   const currentIdxRef = useRef(0);
-  const pausedIdxRef  = useRef(0);
+  const pausedIdxRef = useRef(0);
   // statusRef: source of truth for callbacks to avoid stale closures
   const statusRef = useRef<TtsStatus>('idle');
 
@@ -103,11 +110,11 @@ export function useTts(): UseTtsReturn {
       }
 
       const utterance = new SpeechSynthesisUtterance(chunksRef.current[idx]);
-      utterance.lang   = 'ru-RU';
-      utterance.rate   = rateRef.current;
-      utterance.pitch  = 1.0;
+      utterance.lang = 'ru-RU';
+      utterance.rate = rateRef.current;
+      utterance.pitch = 1.0;
       utterance.volume = 1.0;
-      const voice = getPreferredRussianVoice();
+      const voice = getPreferredRussianVoice(ttsVoice);
       if (voice) utterance.voice = voice;
 
       utterance.onend = () => {
@@ -121,7 +128,7 @@ export function useTts(): UseTtsReturn {
 
       window.speechSynthesis.speak(utterance);
     };
-  }, [setStatusSync]);
+  }, [setStatusSync, ttsVoice]);
 
   useEffect(() => () => { window.speechSynthesis.cancel(); }, []);
 

@@ -184,7 +184,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
     return [...raw].sort(() => Math.random() - 0.5);
   });
   const currentQuiz = conceptQuizzes[quizIdx];
-  const quizDone    = results.length > 0 && results.length === conceptQuizzes.length;
+  const quizDone    = conceptQuizzes.length > 0 && quizIdx === conceptQuizzes.length;
   const quizScore   = results.filter(Boolean).length;
 
   const statusLabel = mastery >= MASTERY_PRACTICED ? 'MASTERED' : mastery >= MASTERY_STUDIED ? 'STUDIED' : 'NOT STARTED';

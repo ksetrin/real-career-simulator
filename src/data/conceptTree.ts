@@ -5,6 +5,7 @@ export interface ConceptNode {
   category: string;
   requires: string[];
   questionIds: string[];
+  links?: string[];
   tier: 1 | 2 | 3 | 4;
 }
 
@@ -148,6 +149,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     category: 'react',
     requires: ['lifting-state'],
     questionIds: ['react_010'],
+    links: ['https://www.youtube.com/watch?v=ryYneS2SFso'],
     tier: 2,
   },
 
@@ -463,6 +465,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     category: 'javascript',
     requires: [],
     questionIds: ['js_001', 'js_085', 'js_113', 'js_074'],
+    links: ['https://www.youtube.com/watch?v=07FllcTRj84'],
     tier: 1,
   },
   {
@@ -520,6 +523,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     category: 'javascript',
     requires: ['js-functions-basic'],
     questionIds: ['js_013', 'js_059'],
+    links: ['https://www.youtube.com/watch?v=aFxQvCqrUC0', 'https://www.youtube.com/watch?v=cYx5ckAYhK8'],
     tier: 2,
   },
   {
@@ -2349,6 +2353,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     category: 'web_basics',
     requires: ['wb-http-basics'],
     questionIds: ['web_002', 'web_003', 'web_046', 'web_054', 'web_087', 'web_090', 'web_101'],
+    links: ['https://www.youtube.com/watch?v=_fEzV5IFtjE'],
     tier: 1,
   },
   {

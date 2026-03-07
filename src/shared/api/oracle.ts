@@ -465,6 +465,101 @@ export const teachConceptWithOracle = async (
   throw new Error('All Oracle connections failed.');
 };
 
+export type ExplanationAngle = 'scenario' | 'contrast';
+
+export const teachConceptAltAngleWithOracle = async (
+    conceptLabel: string,
+    conceptDescription: string,
+    question: string,
+    correctAnswer: string,
+    baseExplanation: string,
+    angle: ExplanationAngle,
+    activeProviders: string[],
+    providerKeys: Record<string, string>,
+    providers: LLMProvider[]
+): Promise<string> => {
+  const ALT_BASE_RULES = `ТЫ — Senior-инженер и строгий, но адекватный технический ментор. К тебе пришел коллега (Middle/Senior) для подготовки к собеседованию.
+Ему уже дали структурное объяснение концепта. Теперь он хочет взглянуть на тему С ДРУГОГО РАКУРСА, чтобы закрепить понимание.
+
+ГЛАВНЫЕ ПРАВИЛА:
+1. НЕ ПОВТОРЯЙ базовое объяснение. Ты видишь его в контексте — дай НОВЫЙ взгляд на ту же тему.
+2. КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО цитировать спецификации (ES2024 и т.д.) и использовать термины внутренних слотов движка ([[ThisBinding]], [[LexicalEnvironment]] и т.п.).
+3. Лаконично, плотно, без воды. Короткие абзацы. Никаких бытовых аналогий (пиццерий, коробок).
+4. **Жирным** — ключевые термины. Блоки кода — максимум 10 строк. Строго на русском языке.
+5. ОБЪЁМ: Максимум 150–250 слов + не более 1-2 блоков кода. Если не влезаешь — режь.
+6. Если для данной темы выбранный формат не ложится естественно — адаптируй под тему, сохранив ракурс. Не выдумывай искусственных примеров.`;
+
+  const ANGLE_PROMPTS: Record<ExplanationAngle, string> = {
+    scenario: `${ALT_BASE_RULES}
+
+РАКУРС: СЦЕНАРИЙ (Debug Story)
+ЗАДАЧА: Покажи реальную ситуацию, где эта тема "стреляет".
+- Начни с конкретного бага или проблемы: "Пишешь X — получаешь Y. Почему?"
+- Покажи сломанный код (3-5 строк).
+- Объясни, почему сломалось (1-2 предложения).
+- Покажи фикс и объясни, почему он работает.
+Формат: Проблема → Диагноз → Фикс.`,
+
+    contrast: `${ALT_BASE_RULES}
+
+РАКУРС: КОНТРАСТ (Spot the Difference)
+ЗАДАЧА: Покажи 2-3 похожих фрагмента кода с разным поведением.
+- Один блок кода с 2-4 вариантами вызова/использования, каждый с комментарием результата.
+- Под кодом — короткое (2-3 предложения) объяснение: почему при похожем синтаксисе результат разный.
+- Если тема не кодовая — используй формат "правильный vs ошибочный подход" с конкретными примерами.
+Цель: читатель должен увидеть паттерн и запомнить правило через контраст.`,
+  };
+
+  const contextBlock = correctAnswer
+      ? `\nЭталонный ответ (для контекста, НЕ пересказывай): ${correctAnswer}`
+      : '';
+  const userMsg = `Концепт: ${conceptLabel}\nОписание: ${conceptDescription}\nВопрос для практики: ${question}${contextBlock}\n\nБазовое объяснение (уже показано пользователю, НЕ повторяй):\n${baseExplanation}`;
+
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: ANGLE_PROMPTS[angle] },
+            { role: 'user', content: userMsg },
+          ],
+          temperature: 0.6,
+        }),
+      });
+
+      if (!response.ok) {
+        console.warn(`[Oracle] Provider "${provider.name}" failed alt-angle — HTTP ${response.status}. Trying next...`);
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      let content = data.choices[0].message.content;
+      content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return content;
+    } catch (err) {
+      console.warn(`[Oracle] Provider "${provider.name}" threw error on alt-angle:`, err, '— Trying next...');
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+    }
+  }
+
+  throw new Error('All Oracle connections failed.');
+};
+
 export const evaluateRaidWithOracle = async (
   questions: Question[],
   answers: string[],

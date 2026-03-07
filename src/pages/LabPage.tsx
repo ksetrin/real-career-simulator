@@ -18,6 +18,7 @@ import { useLabExplanation } from '../features/lab-explanation/model/useLabExpla
 import { useLabExam } from '../features/lab-explanation/model/useLabExam';
 import { useQuizExplanation } from '../features/lab-explanation/model/useQuizExplanation';
 import { useLabTts } from '../features/lab-explanation/model/useLabTts';
+import { useLabAltExplanation } from '../features/lab-explanation/model/useLabAltExplanation';
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 const TIER_META = {
@@ -174,6 +175,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   const { explain: explainQuiz, explanation: quizExplanation,
           loading: quizExplLoading, reset: resetQuizExpl }         = useQuizExplanation();
   const tts                                                        = useLabTts();
+  const { generateAngle, scenarioText, contrastText, scenarioLoading, contrastLoading, scenarioError, contrastError } = useLabAltExplanation();
 
   const examQId = concept.questionIds[examAttempt % concept.questionIds.length];
   const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === examQId);
@@ -773,6 +775,72 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 )}
                 <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>{storedExplanation}</ReactMarkdown>
+                </div>
+
+                {/* Alt-angle buttons */}
+                <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                  <button
+                    onClick={() => generateAngle('scenario', concept, primaryQ, storedExplanation)}
+                    disabled={scenarioLoading}
+                    className="btn btn-sm btn-ghost"
+                    style={{
+                      flex: 1,
+                      color: scenarioLoading ? 'var(--ink-05)' : 'var(--orchid)',
+                      borderColor: scenarioLoading ? 'var(--line)' : 'var(--orchid)',
+                      opacity: scenarioLoading ? 0.6 : 1,
+                    }}
+                  >
+                    {scenarioLoading ? 'Оракул думает...' : scenarioText ? 'Обновить сценарий' : 'Сценарий →'}
+                  </button>
+                  <button
+                    onClick={() => generateAngle('contrast', concept, primaryQ, storedExplanation)}
+                    disabled={contrastLoading}
+                    className="btn btn-sm btn-ghost"
+                    style={{
+                      flex: 1,
+                      color: contrastLoading ? 'var(--ink-05)' : 'var(--amber)',
+                      borderColor: contrastLoading ? 'var(--line)' : 'var(--amber)',
+                      opacity: contrastLoading ? 0.6 : 1,
+                    }}
+                  >
+                    {contrastLoading ? 'Оракул думает...' : contrastText ? 'Обновить контраст' : 'Контраст →'}
+                  </button>
+                </div>
+                {scenarioError && (
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', marginTop: 4 }}>{scenarioError}</div>
+                )}
+                {contrastError && (
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', marginTop: 4 }}>{contrastError}</div>
+                )}
+              </div>
+            )}
+
+            {/* Scenario explanation block */}
+            {scenarioText && (
+              <div>
+                <div style={{
+                  fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em',
+                  color: 'var(--orchid)', textTransform: 'uppercase', marginBottom: 10,
+                }}>
+                  СЦЕНАРИЙ · ДРУГОЙ РАКУРС
+                </div>
+                <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{scenarioText}</ReactMarkdown>
+                </div>
+              </div>
+            )}
+
+            {/* Contrast explanation block */}
+            {contrastText && (
+              <div>
+                <div style={{
+                  fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em',
+                  color: 'var(--amber)', textTransform: 'uppercase', marginBottom: 10,
+                }}>
+                  КОНТРАСТ · ДРУГОЙ РАКУРС
+                </div>
+                <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{contrastText}</ReactMarkdown>
                 </div>
               </div>
             )}

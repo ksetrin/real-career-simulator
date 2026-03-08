@@ -43,15 +43,13 @@ export const MockInterviewPage = () => {
   const currentRoundColor = currentRound ? ROUND_COLORS[currentRound.type] : 'var(--amber)';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+    <div className="mock-shell">
 
       {/* Header */}
-      <div style={{ padding: '14px 22px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>
-            MOCK INTERVIEW
-          </div>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 600, color: 'var(--ink-00)' }}>
+      <div className="mock-header">
+        <div className="title-block">
+          <div className="tag">MOCK INTERVIEW</div>
+          <div className="title">
             {phase === 'setup'
               ? activeMockSession ? 'Session paused' : 'Select level'
               : phase === 'active'
@@ -60,9 +58,7 @@ export const MockInterviewPage = () => {
           </div>
         </div>
         {phase === 'active' && (
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 700, color: timerColor, letterSpacing: '0.1em' }}>
-            {timeStr}
-          </span>
+          <span className="mock-timer" style={{ color: timerColor }}>{timeStr}</span>
         )}
         {phase === 'active' && (
           <button
@@ -76,9 +72,9 @@ export const MockInterviewPage = () => {
         <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')}>← Studio</button>
       </div>
 
-      {/* Round progress bar (shown when active or complete) */}
+      {/* Round progress bar */}
       {activeMockSession && (
-        <div style={{ display: 'flex', gap: 0, flexShrink: 0, borderBottom: '1px solid var(--bg-00)' }}>
+        <div className="mock-round-bar">
           {activeMockSession.rounds.map((r, i) => {
             const isCurrent = i === currentRoundIdx && phase === 'active';
             const isDone = r.status === 'complete';
@@ -87,37 +83,24 @@ export const MockInterviewPage = () => {
             return (
               <div
                 key={r.type}
-                style={{
-                  flex: r.questions.length,
-                  padding: '7px 12px',
-                  background: isDone ? `${col}18` : isCurrent ? `${col}10` : 'transparent',
-                  borderRight: i < activeMockSession.rounds.length - 1 ? '1px solid var(--bg-00)' : undefined,
-                  display: 'flex', alignItems: 'center', gap: 6,
-                }}
+                className="seg"
+                style={{ background: isDone ? `${col}18` : isCurrent ? `${col}10` : 'transparent' }}
               >
-                <div style={{
-                  width: 7, height: 7, borderRadius: '50%',
+                <div className="pip" style={{
                   background: isDone ? col : isCurrent ? col : 'var(--bg-deepwell)',
                   border: `1px solid ${isDone || isCurrent ? col : 'var(--line)'}`,
                   boxShadow: isCurrent ? `0 0 5px ${col}` : 'none',
-                  flexShrink: 0,
                 }} />
-                <span style={{
-                  fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase' as const,
-                  color: isDone ? col : isCurrent ? col : 'var(--ink-05)',
-                  fontWeight: isCurrent ? 700 : 400,
-                }}>
+                <span className="seg-label" style={{ color: isDone ? col : isCurrent ? col : 'var(--ink-05)', fontWeight: isCurrent ? 700 : 400 }}>
                   {ROUND_DISPLAY[r.type]}
                 </span>
                 {isDone && r.score !== null && (
-                  <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: r.score >= 80 ? 'var(--teal)' : r.score >= 65 ? 'var(--amber)' : 'var(--rust)' }}>
+                  <span className="seg-score" style={{ color: r.score >= 80 ? 'var(--teal)' : r.score >= 65 ? 'var(--amber)' : 'var(--rust)' }}>
                     {r.score}%
                   </span>
                 )}
                 {isPending && (
-                  <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.1em' }}>
-                    PENDING
-                  </span>
+                  <span className="seg-score" style={{ color: 'var(--ink-05)', fontSize: 8, letterSpacing: '0.1em' }}>PENDING</span>
                 )}
               </div>
             );
@@ -125,7 +108,7 @@ export const MockInterviewPage = () => {
         </div>
       )}
 
-      <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px' }}>
+      <div className="mock-body">
 
         {/* SETUP */}
         {phase === 'setup' && (
@@ -168,33 +151,26 @@ export const MockInterviewPage = () => {
             </div>
 
             {/* Level selector */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 20 }}>
+            <div className="level-grid">
               {LEVELS.map(l => (
                 <button
                   key={l.value}
+                  className={`level-card${level === l.value ? ' active' : ''}`}
                   onClick={() => setLevel(l.value)}
-                  style={{
-                    appearance: 'none', cursor: 'pointer', textAlign: 'left' as const,
-                    padding: '16px', borderRadius: 'var(--r-md)',
-                    background: level === l.value ? `${l.color}15` : 'var(--bg-00)',
-                    border: `1px solid ${level === l.value ? l.color : 'var(--line)'}`,
-                    transition: '100ms ease',
-                  }}
+                  style={{ '--accent-color': l.color } as React.CSSProperties}
                 >
-                  <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 600, color: level === l.value ? l.color : 'var(--ink-00)', marginBottom: 4 }}>{l.label}</div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)' }}>{l.desc}</div>
+                  <div className="lname" style={{ color: level === l.value ? l.color : 'var(--ink-00)' }}>{l.label}</div>
+                  <div className="ldesc">{l.desc}</div>
                 </button>
               ))}
             </div>
 
             {/* Round preview */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 20 }}>
+            <div className="round-preview">
               {(['hr', 'technical', 'system_design'] as MockRound['type'][]).map(type => (
-                <div key={type} style={{ background: 'var(--bg-00)', border: `1px solid var(--line)`, borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.16em', color: ROUND_COLORS[type], fontWeight: 700, textTransform: 'uppercase' as const, marginBottom: 4 }}>
-                    {ROUND_DISPLAY[type]}
-                  </div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>
+                <div key={type} className="rp">
+                  <div className="rp-tag" style={{ color: ROUND_COLORS[type] }}>{ROUND_DISPLAY[type]}</div>
+                  <div className="rp-desc">
                     {type === 'hr' ? '2 behavioral q' : type === 'technical' ? '3 technical q' : '2 system design q'}
                   </div>
                 </div>
@@ -241,19 +217,11 @@ export const MockInterviewPage = () => {
             </div>
 
             <textarea
+              className="q-answer"
               value={userAnswer}
               onChange={e => setUserAnswer(e.target.value)}
               placeholder="Your answer..."
               disabled={isAnalyzing}
-              style={{
-                minHeight: 140,
-                background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
-                borderRadius: 'var(--r-md)', padding: 14,
-                fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.55,
-                resize: 'vertical', outline: 'none',
-              }}
-              onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--amber-bed)'; }}
-              onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'none'; }}
             />
 
             {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}

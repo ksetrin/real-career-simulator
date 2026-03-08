@@ -287,29 +287,15 @@ export const MentorPage = () => {
 
         {/* Session head — only when reviewing */}
         {(phase === 'reviewing' || phase === 'evaluating') && activeItem && currentSubmission && (
-          <div style={{
-            padding: '16px 22px', borderBottom: '1px solid var(--bg-00)',
-            boxShadow: 'inset 0 -1px 0 var(--line-soft)',
-            background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 35%, transparent), var(--bg-deepwell))',
-            display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 16, alignItems: 'center',
-            flexShrink: 0,
-          }}>
-            <div style={{ width: 52, height: 52, background: 'radial-gradient(circle at 30% 30%, var(--line-strong), var(--bg-01))', border: '1px solid var(--teal-dim)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--ink-00)', boxShadow: 'inset 0 1px 0 var(--rivet), 0 0 12px color-mix(in srgb, var(--amber-mid) 40%, transparent)', flexShrink: 0 }}>
-              {activeItem.name[0]}
+          <div className="session-head">
+            <div className="av">{activeItem.name[0]}</div>
+            <div className="info">
+              <div className="kicker">▼ REVIEW IN PROGRESS · STUDENT</div>
+              <h1>{activeItem.name} · {activeItem.submission.category.charAt(0).toUpperCase() + activeItem.submission.category.slice(1)} · L {activeItem.level}</h1>
+              <div className="meta">SESSION {reviewCount + 1} · {phase === 'evaluating' ? 'Evaluating...' : 'In progress'}</div>
             </div>
-            <div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--teal)', fontWeight: 700, marginBottom: 4 }}>
-                ▼ REVIEW IN PROGRESS · STUDENT
-              </div>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 600, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>
-                {activeItem.name} · {activeItem.submission.category.charAt(0).toUpperCase() + activeItem.submission.category.slice(1)} · L {activeItem.level}
-              </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, marginTop: 4 }}>
-                SESSION {reviewCount + 1} · {phase === 'evaluating' ? 'Evaluating...' : 'In progress'}
-              </div>
-            </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.1em', textAlign: 'right' as const }}>
-              <div><b style={{ color: 'var(--ink-01)' }}>Round</b> <span style={{ color: 'var(--amber)' }}>{reviewCount + 1}</span></div>
+            <div className="meta-right">
+              <div><b>Round</b> <span style={{ color: 'var(--amber)' }}>{reviewCount + 1}</span></div>
               <div>Mentor xp · <b style={{ color: 'var(--amber)' }}>+{totalMentorXP}</b></div>
             </div>
           </div>
@@ -337,23 +323,21 @@ export const MentorPage = () => {
 
         {/* Reviewing — split layout */}
         {(phase === 'reviewing' || phase === 'evaluating') && currentSubmission && (
-          <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 340px', overflow: 'hidden', minHeight: 0 }}>
+          <div className="session-body">
 
             {/* Left: question + student answer */}
-            <div style={{ padding: '18px 22px', overflowY: 'auto', borderRight: '1px solid var(--bg-00)', boxShadow: '1px 0 0 var(--line-soft)' }}>
+            <div className="junior-answer">
 
               {/* Question prompt */}
-              <div style={{ background: 'var(--bg-00)', border: '1px solid var(--line)', borderLeft: '3px solid var(--amber)', borderRadius: 'var(--r-sm)', padding: '12px 14px', marginBottom: 14 }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 6 }}>▸ STUDENT WAS ASKED</div>
-                <div style={{ fontSize: 13.5, color: 'var(--ink-00)', lineHeight: 1.45 }}>{currentSubmission.question}</div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, marginTop: 8, paddingTop: 8, borderTop: '1px dashed var(--line)' }}>
-                  {currentSubmission.category.toUpperCase()} · {currentSubmission.difficulty.toUpperCase()}
-                </div>
+              <div className="qprompt">
+                <div className="lbl">▸ STUDENT WAS ASKED</div>
+                <div className="q">{currentSubmission.question}</div>
+                <div className="meta">{currentSubmission.category.toUpperCase()} · {currentSubmission.difficulty.toUpperCase()}</div>
               </div>
 
               {/* Student answer */}
-              <div style={{ padding: '14px 16px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 12, lineHeight: 1.7, color: 'var(--ink-03)', marginBottom: 14 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase' as const, color: 'var(--teal)', fontWeight: 700, marginBottom: 10, paddingBottom: 8, borderBottom: '1px dashed var(--line)' }}>
+              <div className="student-pane">
+                <div className="who">
                   <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'var(--amber-faint)', color: 'var(--ink-00)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 700, flexShrink: 0 }}>
                     {activeItem?.name[0]}
                   </div>
@@ -373,7 +357,7 @@ export const MentorPage = () => {
             </div>
 
             {/* Right: composer */}
-            <div style={{ padding: 18, display: 'flex', flexDirection: 'column' as const, background: 'var(--bg-01)', minHeight: 0, overflow: 'hidden' }}>
+            <div className="composer">
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 8, fontWeight: 700 }}>
                 <span style={{ width: 5, height: 5, borderRadius: '50%', background: 'var(--amber)', boxShadow: '0 0 4px var(--amber-glow)', animation: 'pulse-soft 1.6s ease-in-out infinite', flexShrink: 0 }} />
                 YOUR REVIEW

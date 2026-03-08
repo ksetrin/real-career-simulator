@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ARTIFACTS } from '../shared/constants';
 import { JUNIOR_BASE_PRODUCTION_RATE } from '../shared/constants/economy';
 import { useTavernTransaction } from '../features/tavern-transaction/model/useTavernTransaction';
@@ -14,20 +15,12 @@ const ShopRow = ({
   owned?:    boolean;
   onClick:   () => void;
 }) => (
-  <div style={{
-    display: 'grid', gridTemplateColumns: '1fr auto',
-    gap: 12, alignItems: 'center',
-    padding: '11px 14px',
-    background: 'var(--bg-00)',
-    border: '1px solid var(--line)',
-    borderRadius: 'var(--r-sm)',
-    marginBottom: 6,
-  }}>
+  <div className="shop-row">
     <div>
-      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 2 }}>{label}</div>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.04em' }}>{desc}</div>
+      <div className="sr-label">{label}</div>
+      <div className="sr-desc">{desc}</div>
     </div>
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
+    <div className="sr-ctl">
       {owned && <span className="pill-tag teal">Owned</span>}
       <button
         className={`btn btn-sm ${canAfford && !owned ? 'btn-amber' : 'btn-ghost'}`}
@@ -50,6 +43,8 @@ export const TavernPage = () => {
   const setCurrentView    = useGameStore(s => s.actions.setCurrentView);
   const raidTicketCost = 5;
   const passiveRate   = (juniorLevel * JUNIOR_BASE_PRODUCTION_RATE).toFixed(2);
+
+  const [showHelp, setShowHelp] = useState(false);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
@@ -90,26 +85,41 @@ export const TavernPage = () => {
 
       {/* Scrollable shop */}
       <div style={{ flex: 1, overflowY: 'auto', padding: '22px' }}>
-        <div className="instruction" style={{ marginBottom: 16 }}>
-          <div className="lbl">▸ How the Tavern Works</div>
-          <div className="body">
-            Трать <em>Gold ◈</em> на расходники, апгрейды команды и артефакты. <em>Focus Reset</em> восстанавливает EP, <em>Debt Forgiveness</em> списывает долг. <em>Artifacts</em> дают перманентный EXP-множитель.
+        <div className="instruction" style={{ marginBottom: 16, cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
+          <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
+            <span>{showHelp ? '▾' : '▸'} How the Tavern Works</span>
+            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
           </div>
+          {showHelp && (
+            <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
+              Трать <em>Gold ◈</em> на расходники, апгрейды команды и артефакты. <em>Focus Reset</em> восстанавливает EP, <em>Debt Forgiveness</em> списывает долг. <em>Artifacts</em> дают перманентный EXP-множитель.
+            </div>
+          )}
         </div>
 
-        {/* PR Points Exchange */}
-        {prPoints > 0 && (
-          <div className="rail-card" style={{ marginBottom: 20, borderLeft: '3px solid var(--orchid)' }}>
-            <div className="rt">
-              <span style={{ color: 'var(--orchid)' }}>◐ PR POINTS · EXCHANGE</span>
-              <span className="grow" />
-              <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)', fontWeight: 700 }}>
-                {prPoints} PR
-              </span>
-            </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.06em', marginBottom: 10 }}>
-              Earned in Studio tracks · 1 PR = {PR_TO_CRYPTO_RATE} ₿ Crypto
-            </div>
+        {/* PR Points Exchange (Always visible for Discovery) */}
+        <div 
+          className="rail-card" 
+          style={{ 
+            marginBottom: 20, 
+            borderLeft: '3px solid var(--orchid)',
+            opacity: prPoints === 0 ? 0.5 : 1,
+          }}
+        >
+          <div className="rt">
+            <span style={{ color: 'var(--orchid)' }}>◐ PR POINTS · EXCHANGE</span>
+            <span className="grow" />
+            <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)', fontWeight: 700 }}>
+              {prPoints} PR
+            </span>
+          </div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.06em', marginBottom: 10 }}>
+            {prPoints === 0
+              ? 'Earned in Studio tracks · 1 PR = 4 ₿ Crypto (Locked: No PR Points)'
+              : `Earned in Studio tracks · 1 PR = ${PR_TO_CRYPTO_RATE} ₿ Crypto`
+            }
+          </div>
+          {prPoints > 0 ? (
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' as const }}>
               {[10, 50, 100].filter(v => v <= prPoints).map(amount => (
                 <button
@@ -129,16 +139,20 @@ export const TavernPage = () => {
                 All {prPoints} PR → {prPoints * PR_TO_CRYPTO_RATE} ₿
               </button>
             </div>
-          </div>
-        )}
+          ) : (
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-05)', fontStyle: 'italic' }}>
+              No PR points available. Build custom engine engines in Sim Lab to earn PR points.
+            </div>
+          )}
+        </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24, alignContent: 'start' }}>
+        <div className="shop-grid">
 
           {/* Consumables */}
           <div>
-            <div className="t-eyebrow" style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-              Consumables
-              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+            <div className="shop-section-head">
+              <span>Consumables</span>
+              <div className="ln" />
             </div>
 
             <ShopRow
@@ -172,12 +186,12 @@ export const TavernPage = () => {
 
           {/* Team upgrade */}
           <div>
-            <div className="t-eyebrow" style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-              Team Upgrade
-              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+            <div className="shop-section-head">
+              <span>Team Upgrade</span>
+              <div className="ln" />
             </div>
 
-            <div className="rail-card" style={{ marginBottom: 8 }}>
+            <div className="upgrade-bar" style={{ marginBottom: 8 }}>
               <div className="rt"><span>JUNIOR TEAM · LVL {juniorLevel}</span></div>
               <div className="kv-grid" style={{ marginBottom: 10 }}>
                 <span className="k">Current rate</span>   <span className="v amber">{passiveRate} ◈/hr</span>
@@ -200,37 +214,24 @@ export const TavernPage = () => {
 
           {/* Artifacts */}
           <div style={{ gridColumn: '1 / -1' }}>
-            <div className="t-eyebrow" style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-              Artifacts · EXP Multipliers
-              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+            <div className="shop-section-head">
+              <span>Artifacts · EXP Multipliers</span>
+              <div className="ln" />
               <span className="pill-tag">Owned: {inventory.length}</span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 8 }}>
+            <div className="artifact-grid">
               {ARTIFACTS.map(artifact => {
                 const owned = inventory.includes(artifact.id);
                 return (
-                  <div key={artifact.id} style={{
-                    padding: '12px 14px',
-                    background: owned ? 'var(--amber-bed)' : 'var(--bg-00)',
-                    border: `1px solid ${owned ? 'var(--amber-faint)' : 'var(--line)'}`,
-                    borderRadius: 'var(--r-sm)',
-                    display: 'flex', gap: 10, alignItems: 'flex-start',
-                  }}>
-                    <div style={{
-                      width: 32, height: 32, borderRadius: 'var(--r-sm)',
-                      background: owned ? 'var(--amber-bed)' : 'var(--bg-03)',
-                      border: `1px solid ${owned ? 'var(--amber-dim)' : 'var(--line)'}`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      flexShrink: 0, fontFamily: 'var(--font-display)', fontSize: 12,
-                      color: owned ? 'var(--amber)' : 'var(--ink-04)',
-                    }}>
+                  <div key={artifact.id} className={`artifact-card${owned ? ' owned' : ''}`}>
+                    <div className="artifact-glyph">
                       {artifact.type === 'global' ? '◈' : artifact.targetCategory?.[0].toUpperCase() ?? '?'}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, fontWeight: 600, color: owned ? 'var(--amber)' : 'var(--ink-00)', marginBottom: 2 }}>
+                      <div className="art-name">
                         {artifact.name}
                       </div>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', marginBottom: 6 }}>
+                      <div className="art-effect">
                         {artifact.description}
                       </div>
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>

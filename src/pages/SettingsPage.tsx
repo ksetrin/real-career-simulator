@@ -53,24 +53,11 @@ const SettingsNav = ({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => 
         {TABS.map(tab => (
           <button
             key={tab.id}
+            className={`set-tab${active === tab.id ? ' on' : ''}`}
             onClick={() => onSelect(tab.id)}
-            style={{
-              width: '100%', textAlign: 'left' as const,
-              appearance: 'none', cursor: 'pointer',
-              padding: '10px 12px', marginBottom: 4,
-              background: active === tab.id ? 'var(--amber-bed)' : 'transparent',
-              border: `1px solid ${active === tab.id ? 'var(--amber-dim)' : 'transparent'}`,
-              borderRadius: 'var(--r-sm)',
-              borderLeft: `3px solid ${active === tab.id ? 'var(--amber)' : 'transparent'}`,
-              transition: '80ms ease',
-            }}
           >
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: active === tab.id ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 2 }}>
-              {tab.label}
-            </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>
-              {tab.sub}
-            </div>
+            <span className="t-name">{tab.label}</span>
+            <span className="t-sub">{tab.sub}</span>
           </button>
         ))}
       </div>
@@ -131,11 +118,11 @@ const InterfaceTab = () => {
 
       <div className="rail-card">
         <div className="rt"><span>SYSTEM THEME</span></div>
-        <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10, marginTop: 12 }}>
           <button
             onClick={() => setTheme('vault')}
             style={{
-              flex: 1, padding: '16px', appearance: 'none', cursor: 'pointer',
+              padding: '16px', appearance: 'none', cursor: 'pointer',
               background: theme === 'vault' ? 'var(--bg-02)' : 'var(--bg-deepwell)',
               border: `1px solid ${theme === 'vault' ? 'var(--amber)' : 'var(--line)'}`,
               borderRadius: 'var(--r-md)', textAlign: 'left',
@@ -150,7 +137,7 @@ const InterfaceTab = () => {
           <button
             onClick={() => setTheme('milky-way')}
             style={{
-              flex: 1, padding: '16px', appearance: 'none', cursor: 'pointer',
+              padding: '16px', appearance: 'none', cursor: 'pointer',
               background: theme === 'milky-way' ? 'var(--bg-02)' : 'var(--bg-deepwell)',
               border: `1px solid ${theme === 'milky-way' ? 'var(--teal)' : 'var(--line)'}`,
               borderRadius: 'var(--r-md)', textAlign: 'left',
@@ -163,9 +150,24 @@ const InterfaceTab = () => {
           </button>
 
           <button
+            onClick={() => setTheme('observatory-2')}
+            style={{
+              padding: '16px', appearance: 'none', cursor: 'pointer',
+              background: theme === 'observatory-2' ? 'var(--bg-02)' : 'var(--bg-deepwell)',
+              border: `1px solid ${theme === 'observatory-2' ? 'var(--teal)' : 'var(--line)'}`,
+              borderRadius: 'var(--r-md)', textAlign: 'left',
+              boxShadow: theme === 'observatory-2' ? '0 0 12px color-mix(in srgb, var(--teal) 35%, transparent)' : 'none',
+              transition: '100ms ease',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'observatory-2' ? 'var(--teal)' : 'var(--ink-01)', marginBottom: 4 }}>Observatory II</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Cool stellar nebula pools</div>
+          </button>
+
+          <button
             onClick={() => setTheme('bakelite')}
             style={{
-              flex: 1, padding: '16px', appearance: 'none', cursor: 'pointer',
+              padding: '16px', appearance: 'none', cursor: 'pointer',
               background: theme === 'bakelite' ? 'var(--bg-02)' : 'var(--bg-deepwell)',
               border: `1px solid ${theme === 'bakelite' ? 'var(--amber)' : 'var(--line)'}`,
               borderRadius: 'var(--r-md)', textAlign: 'left',
@@ -175,6 +177,21 @@ const InterfaceTab = () => {
           >
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'bakelite' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Executive Bakelite</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Pre-war corporate chic</div>
+          </button>
+
+          <button
+            onClick={() => setTheme('bakelite-2')}
+            style={{
+              padding: '16px', appearance: 'none', cursor: 'pointer',
+              background: theme === 'bakelite-2' ? 'var(--bg-02)' : 'var(--bg-deepwell)',
+              border: `1px solid ${theme === 'bakelite-2' ? 'var(--amber)' : 'var(--line)'}`,
+              borderRadius: 'var(--r-md)', textAlign: 'left',
+              boxShadow: theme === 'bakelite-2' ? '0 0 12px color-mix(in srgb, var(--amber) 35%, transparent)' : 'none',
+              transition: '100ms ease',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'bakelite-2' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Bakelite II</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Phosphor cathode glow</div>
           </button>
         </div>
       </div>

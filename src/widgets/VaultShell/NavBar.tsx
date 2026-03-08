@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useGameStore } from '../../shared/store/useGameStore';
-import { isFeatureUnlocked } from '../../entities/player/lib/onboarding';
+import { isFeatureUnlocked, getUnlockRequirementText } from '../../entities/player/lib/onboarding';
 import type { ViewType, ArchiveEntry } from '../../shared/types';
 
 interface NavItem {
@@ -25,7 +25,7 @@ const NAV_ITEMS: NavItem[] = [
 // Views that map to a specific nav tab (sub-views stay highlighted on their parent)
 const VIEW_TO_NAV: Partial<Record<ViewType, ViewType>> = {
   talents:              'matrix',
-  training:             'arena',
+  training:             'studio',
   'daily-challenge':    'arena',
   problems:             'studio',
   lab:                  'studio',
@@ -75,17 +75,25 @@ export const NavBar = () => {
     <nav className="navbar">
       {NAV_ITEMS.map(item => {
         const unlocked = isFeatureUnlocked(item.view, onboardingStep, totalExp);
+        const reqText = getUnlockRequirementText(item.view);
         return (
           <button
             key={item.view}
             className={`nav${activeNav === item.view ? ' on' : ''}`}
             onClick={() => unlocked && setCurrentView(item.view)}
-            style={unlocked ? undefined : { opacity: 0.3, cursor: 'not-allowed', filter: 'grayscale(0.6)' }}
-            title={unlocked ? undefined : 'Locked — complete onboarding to unlock'}
+            style={unlocked ? undefined : { opacity: 0.35, cursor: 'not-allowed', filter: 'grayscale(1)' }}
+            title={unlocked ? undefined : reqText}
           >
             <span className="num">{item.num}</span>
             {item.label}
-            {!unlocked && <span style={{ marginLeft: 4, fontSize: 9, opacity: 0.7, color: 'var(--rust)', fontFamily: 'var(--font-mono)' }}>⊘</span>}
+            {!unlocked && (
+              <span style={{ marginLeft: 6, display: 'inline-flex', alignItems: 'center', color: 'var(--rust)' }} title={reqText}>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline-block' }}>
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+            )}
             {item.view === 'archive' && techDebt > 0 && unlocked && (
               <span className="badge">{techDebt > 9 ? '9+' : techDebt}</span>
             )}
@@ -93,26 +101,26 @@ export const NavBar = () => {
         );
       })}
 
-      <div className="nav-meta" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+      <div className="nav-meta">
         {oracleState.status === 'idle' && (
           <>
-            <span className="dot teal live" style={{ width: 6, height: 6 }} />
-            <span style={{ color: 'var(--ink-04)', letterSpacing: '0.12em' }}>ORACLE · IDLE</span>
+            <span className="live" style={{ width: 6, height: 6, background: 'var(--teal)', borderRadius: '50%', boxShadow: '0 0 4px var(--teal)' }} />
+            <span style={{ color: 'var(--ink-04)' }}>ORACLE · IDLE</span>
           </>
         )}
         {oracleState.status === 'loading' && (
           <>
-            <span className="dot amber live" style={{ width: 6, height: 6 }} />
-            <span className="blink-amber" style={{ color: 'var(--amber)', letterSpacing: '0.12em' }}>EVAL · {oracleState.provider?.toUpperCase()}</span>
+            <span className="live" style={{ width: 6, height: 6, background: 'var(--amber)', borderRadius: '50%', boxShadow: '0 0 4px var(--amber)' }} />
+            <span className="blink-amber">EVAL · {oracleState.provider?.toUpperCase()}</span>
           </>
         )}
         {oracleState.status === 'fallback' && (
           <>
-            <span className="dot rust live" style={{ width: 6, height: 6 }} />
-            <span className="blink-rust" style={{ color: 'var(--rust)', letterSpacing: '0.12em', animation: 'blink 1.4s steps(2) infinite' }}>FALLBACK · {oracleState.nextProvider?.toUpperCase()}</span>
+            <span className="live" style={{ width: 6, height: 6, background: 'var(--rust)', borderRadius: '50%', boxShadow: '0 0 4px var(--rust)' }} />
+            <span style={{ color: 'var(--rust)', animation: 'blink 1.4s steps(2) infinite' }}>FALLBACK · {oracleState.nextProvider?.toUpperCase()}</span>
           </>
         )}
-        <span className="dot-sep" style={{ margin: '0 4px' }}>·</span>
+        <span className="dot-sep">·</span>
         <span>IID · OS</span>
       </div>
     </nav>

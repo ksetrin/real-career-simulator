@@ -5,6 +5,7 @@ import { ReadinessBar } from './ReadinessBar';
 
 interface GradeGateChecklistProps {
   readiness: GradeReadiness;
+  variant?: 'sidebar' | 'hero';
 }
 
 // ─── Internal atoms ───────────────────────────────────────────────────────────
@@ -44,19 +45,35 @@ const CheckRow: React.FC<{ met: boolean; label: string; detail?: string }> = ({
   </div>
 );
 
+// ─── Hero variant atoms ───────────────────────────────────────────────────────
+const HeroGateRow: React.FC<{
+  met: boolean;
+  label: React.ReactNode;
+  progress: number;
+  threshold: number;
+  valueDisplay: React.ReactNode;
+  state?: 'met' | 'miss' | 'soft' | 'gate';
+}> = ({ met, label, progress, threshold, valueDisplay, state }) => {
+  const s = state || (met ? 'met' : 'miss');
+  return (
+    <div className={`gate-row ${s}`}>
+      <span className="ic"></span>
+      <span className="gnm">{label}</span>
+      <div className="gtrack">
+        <div className={`gfill${s === 'miss' ? ' rust' : ''}`} style={{ width: `${Math.min(100, Math.max(0, progress))}%` }} />
+        {threshold > 0 && threshold < 100 && (
+          <div className="threshold" style={{ left: `${threshold}%` }} />
+        )}
+      </div>
+      <span className="gv">{valueDisplay}</span>
+    </div>
+  );
+};
+
+
 // ─── Main component ───────────────────────────────────────────────────────────
 
-/**
- * Detailed gate-requirement checklist for the CareerPage sidebar.
- *
- * Single .rail-card containing:
- *   1. Overall readiness bar
- *   2. Per-category coverage mini-bars for core categories
- *   3. Individual gate requirement checks
- *
- * Uses project design-system CSS variables and .rail-card class — no Tailwind.
- */
-export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readiness }) => {
+export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readiness, variant = 'sidebar' }) => {
   if (!readiness.gateConfig) return null;
   const { gateConfig } = readiness;
 
@@ -74,6 +91,109 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
       ? Math.round(activeSecondary.reduce((s, c) => s + c.averageScore, 0) / activeSecondary.length)
       : 0;
 
+  // ────────────────────────────────────────────────────────────────────────────
+  // HERO VARIANT (CareerPage Center Panel - Boss Raid checklist)
+  // ────────────────────────────────────────────────────────────────────────────
+  if (variant === 'hero') {
+    return (
+      <div className="ch-checklist">
+        <div className="h">
+          ▸ GRADE-GATE CHECKLIST · 
+          <b style={{ marginLeft: 4, color: readiness.allHardRequirementsMet ? 'var(--teal)' : 'var(--rust)' }}>
+            {readiness.allHardRequirementsMet ? 'ALL MET' : 'MISSING REQS'}
+          </b>
+        </div>
+        
+        {/* Core Coverage */}
+        <HeroGateRow 
+          met={readiness.coreCovMet}
+          label={<>Core coverage T{gateConfig.tier} <b>HARD</b></>}
+          progress={readiness.coreCategories.length > 0 ? (readiness.coreCategories.reduce((min, c) => Math.min(min, c.coverage), 1) * 100) : 0}
+          threshold={gateConfig.coreCoverage * 100}
+          valueDisplay={<>{Math.round(readiness.coreCategories.length > 0 ? readiness.coreCategories.reduce((min, c) => Math.min(min, c.coverage), 1) * 100 : 0)}<span className="req"> / {Math.round(gateConfig.coreCoverage * 100)}%</span></>}
+        />
+
+        {/* Secondary Coverage */}
+        {gateConfig.enforceSecondary && (
+          <HeroGateRow 
+            met={readiness.secondaryCovMet}
+            label={<>Secondary coverage <b>{gateConfig.enforceSecondary ? 'HARD' : 'SOFT'} · T-SHAPED</b></>}
+            progress={activeSecondary.length > 0 ? (activeSecondary.reduce((min, c) => Math.min(min, c.coverage), 1) * 100) : 0}
+            threshold={gateConfig.secondaryCoverage * 100}
+            state={readiness.secondaryCovMet ? 'met' : (gateConfig.enforceSecondary ? 'miss' : 'soft')}
+            valueDisplay={<>{Math.round(activeSecondary.length > 0 ? activeSecondary.reduce((min, c) => Math.min(min, c.coverage), 1) * 100 : 0)}<span className="req"> / {Math.round(gateConfig.secondaryCoverage * 100)}%</span></>}
+          />
+        )}
+
+        {/* Core Avg Score */}
+        <HeroGateRow 
+          met={readiness.avgScoreMet}
+          label={<>Avg score · core <b>HARD</b></>}
+          progress={avgCoreScore}
+          threshold={gateConfig.coreAvgScore}
+          valueDisplay={<>{avgCoreScore}<span className="req"> / {gateConfig.coreAvgScore}</span></>}
+        />
+
+        {/* Secondary Avg Score */}
+        {gateConfig.enforceSecondary && (
+          <HeroGateRow 
+            met={readiness.secondaryAvgMet}
+            label={<>Avg score · secondary <b>{gateConfig.enforceSecondary ? 'HARD' : 'SOFT'}</b></>}
+            progress={avgSecondaryScore}
+            threshold={gateConfig.secondaryAvgScore}
+            state={readiness.secondaryAvgMet ? 'met' : (gateConfig.enforceSecondary ? 'miss' : 'soft')}
+            valueDisplay={<>{avgSecondaryScore}<span className="req"> / {gateConfig.secondaryAvgScore}</span></>}
+          />
+        )}
+
+        {/* Problems Required */}
+        {gateConfig.problemsRequired > 0 && (
+          <HeroGateRow 
+            met={readiness.problemsMet}
+            label={<>Code tasks · T{Math.max(1, gateConfig.tier - 1)}-T{gateConfig.tier}</>}
+            progress={(readiness.currentProblems / gateConfig.problemsRequired) * 100}
+            threshold={100}
+            valueDisplay={<>{readiness.currentProblems}<span className="req"> / {gateConfig.problemsRequired}</span></>}
+          />
+        )}
+
+        {/* Refactors Required */}
+        {gateConfig.refactorsRequired > 0 && (
+          <HeroGateRow 
+            met={readiness.refactorsMet}
+            label={<>Refactors completed</>}
+            progress={(readiness.currentRefactors / gateConfig.refactorsRequired) * 100}
+            threshold={100}
+            valueDisplay={<>{readiness.currentRefactors}<span className="req"> / {gateConfig.refactorsRequired}</span></>}
+          />
+        )}
+
+        {/* Behavioral Required */}
+        {gateConfig.behavioralRequired > 0 && (
+          <HeroGateRow 
+            met={readiness.behavioralMet}
+            label={<>Behavioral STAR sessions</>}
+            progress={(readiness.currentBehavioral / gateConfig.behavioralRequired) * 100}
+            threshold={100}
+            valueDisplay={<>{readiness.currentBehavioral}<span className="req"> / {gateConfig.behavioralRequired}</span></>}
+          />
+        )}
+
+        {/* Tech Debt */}
+        <HeroGateRow 
+          met={readiness.techDebtMet}
+          label={<>Tech debt</>}
+          progress={gateConfig.techDebtMax > 0 ? (readiness.currentTechDebt / gateConfig.techDebtMax) * 100 : (readiness.currentTechDebt > 0 ? 100 : 0)}
+          threshold={gateConfig.techDebtMax > 0 ? 100 : 0}
+          valueDisplay={<>{readiness.currentTechDebt}<span className="req"> / &lt;{gateConfig.techDebtMax + 1}</span></>}
+        />
+      </div>
+    );
+  }
+
+  // ────────────────────────────────────────────────────────────────────────────
+  // SIDEBAR VARIANT (Current .rail-card design)
+  // ────────────────────────────────────────────────────────────────────────────
   return (
     <div className="rail-card">
       <div className="rt"><span>Gate Checklist</span></div>

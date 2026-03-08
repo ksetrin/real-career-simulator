@@ -6,16 +6,16 @@ export const SystemDesignPage = () => {
   const { components, placed, toggleComponent, rationale, setRationale, phase, result, submit, error } = useSystemDesign();
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
-      <div style={{ padding: '14px 22px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>SYSTEM DESIGN</div>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 600, color: 'var(--ink-00)' }}>Architecture Challenge</div>
+    <div className="layout" style={{ overflow: 'hidden', gridTemplateColumns: '1fr' }}>
+      <main className="panel center" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+
+        <div className="panel-head">
+          <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')} style={{ marginRight: 6 }}>← Studio</button>
+          <span className="label">System Design</span>
+          <span className="sub">· Architecture Challenge</span>
+          <span className="grow"></span>
+          <span className="pill-tag">{placed.length} components selected</span>
         </div>
-        <span style={{ flex: 1 }} />
-        <span className="pill-tag">{placed.length} components selected</span>
-        <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')}>← Studio</button>
-      </div>
 
       <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 16 }}>
         {phase === 'designing' && (
@@ -105,6 +105,7 @@ export const SystemDesignPage = () => {
           </>
         )}
       </div>
+      </main>
     </div>
   );
 };

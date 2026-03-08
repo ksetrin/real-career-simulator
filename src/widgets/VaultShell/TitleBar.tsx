@@ -2,6 +2,8 @@ import { useGameStore } from '../../shared/store/useGameStore';
 import { selectCurrentFocus } from '../../entities/economy/model/economySlice';
 import { selectTechDebt } from '../../entities/archive/model/archiveSlice';
 import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../../shared/constants/economy';
+import { FACTION_INITIAL, FACTION_COLOR } from '../../shared/constants/factions';
+import type { FactionId } from '../../shared/types';
 
 const GearIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
@@ -33,6 +35,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
   const setCurrentView  = useGameStore(s => s.actions.setCurrentView);
   const providers       = useGameStore(s => s.providers);
   const activeProviders = useGameStore(s => s.activeProviders);
+  const faction         = useGameStore(s => s.faction) as FactionId | null;
 
   const primaryProvider = providers.find(p => p.id === activeProviders[0]);
   const providerName    = primaryProvider ? primaryProvider.name : 'Oracle';
@@ -44,12 +47,30 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
     <header className="titlebar">
 
       {/* Brand */}
-      <div className="brand">
+      <div className="brand" onClick={() => setCurrentView('dashboard')} style={{ cursor: 'pointer' }}>
         <div className="brand-dial">
           <span className="glyph">⌬</span>
         </div>
         <div className="wordmark">
-          <div className="wordmark-top">IID · OS</div>
+          <div className="wordmark-top" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            IID · OS
+            {faction && (
+              <span style={{
+                fontSize: 8.5,
+                padding: '1px 5px',
+                borderRadius: 'var(--r-sm)',
+                background: `${FACTION_COLOR[faction]}20`,
+                border: `1px solid ${FACTION_COLOR[faction]}50`,
+                color: FACTION_COLOR[faction],
+                fontFamily: 'var(--font-mono)',
+                fontWeight: 700,
+                letterSpacing: '0.05em',
+                lineHeight: 1
+              }}>
+                {FACTION_INITIAL[faction] ?? faction.toUpperCase()}
+              </span>
+            )}
+          </div>
           <div className="wordmark-sub">interview defense terminal</div>
         </div>
       </div>
@@ -57,7 +78,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
       {/* Stat cells */}
       <div className="tb-stats">
         <div className="tb-cell">
-          <div className="key"><span className="dotmini" />Focus</div>
+          <div className="key"><span className="dotmini amber" />Focus</div>
           <div className="val amber">
             {currentFocus}<span className="u">/ {MAX_FOCUS_CAPACITY} ep</span>
           </div>
@@ -70,7 +91,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
         </div>
         <div className="tb-cell">
           <div className="key">
-            <span className="dotmini" style={{ background: 'var(--amber)', boxShadow: '0 0 4px var(--amber-glow)' }} />
+            <span className="dotmini amber" />
             Crypto ₿
           </div>
           <div className="val amber">{crypto.toLocaleString()}</div>
@@ -97,18 +118,8 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
         <button
           onClick={onHelpClick}
           title="Help & Encyclopedia"
-          style={{
-            width: 30, height: 30, borderRadius: 'var(--r-sm)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'var(--bg-03)', border: '1px solid var(--line)',
-            color: 'var(--ink-04)', cursor: 'pointer', transition: '100ms ease',
-            appearance: 'none',
-            fontSize: '14px',
-            fontWeight: 'bold',
-            marginRight: '-4px'
-          }}
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'var(--ink-01)'; (e.currentTarget as HTMLElement).style.background = 'var(--bg-04)'; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'var(--ink-04)'; (e.currentTarget as HTMLElement).style.background = 'var(--bg-03)'; }}
+          className="tb-icon-btn"
+          style={{ marginRight: '-4px' }}
         >
           ?
         </button>
@@ -116,15 +127,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
         <button
           onClick={() => setCurrentView('settings')}
           title="Settings"
-          style={{
-            width: 30, height: 30, borderRadius: 'var(--r-sm)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'var(--bg-03)', border: '1px solid var(--line)',
-            color: 'var(--ink-04)', cursor: 'pointer', transition: '100ms ease',
-            appearance: 'none',
-          }}
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'var(--ink-01)'; (e.currentTarget as HTMLElement).style.background = 'var(--bg-04)'; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'var(--ink-04)'; (e.currentTarget as HTMLElement).style.background = 'var(--bg-03)'; }}
+          className="tb-icon-btn"
         >
           <GearIcon />
         </button>

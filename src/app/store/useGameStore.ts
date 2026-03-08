@@ -238,13 +238,19 @@ export const useGameStoreImpl = create<GameState>()(
         if (merged.raidRerolled === undefined) merged.raidRerolled = false;
 
         // Backward compat: existing players who already chose a faction graduate onboarding
-        if (merged.faction && !merged.onboardingStep) {
-          merged.onboardingStep = 'graduated';
+        if (merged.faction) {
+          const totalLogs = Array.isArray(merged.archiveLogs) ? merged.archiveLogs.length : 0;
+          const lvl = typeof merged.level === 'number' ? merged.level : 1;
+          if (lvl >= 15) merged.onboardingStep = 'graduated';
+          else if (lvl >= 10) merged.onboardingStep = 'advanced';
+          else if (lvl >= 5) merged.onboardingStep = 'expanding';
+          else if (totalLogs >= 3) merged.onboardingStep = 'base-unlocked';
+          else merged.onboardingStep = 'arena-trial';
         } else if (!merged.onboardingStep) {
           merged.onboardingStep = 'faction-select';
         }
 
-        if (merged.theme !== 'vault' && merged.theme !== 'milky-way') {
+        if (!['vault', 'milky-way', 'bakelite', 'observatory-2', 'bakelite-2'].includes(merged.theme)) {
           merged.theme = 'vault';
         }
 

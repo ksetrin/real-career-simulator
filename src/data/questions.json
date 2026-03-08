@@ -4605,7 +4605,10 @@
     "id": "ts_004",
     "category": "typescript",
     "topic": "Дженерики (Generics)",
-    "question": "Что такое Generics? Зачем они нужны?"
+    "question": "Что такое Generics? Зачем они нужны?",
+    "links": [
+      "https://www.youtube.com/watch?v=2oJAXXjFhnI"
+    ]
   },
   {
     "id": "ts_005",
@@ -4659,7 +4662,10 @@
     "id": "ts_013",
     "category": "typescript",
     "topic": "Conditional Types",
-    "question": "Что такое Conditional Types? Как работает ключевое слово infer?"
+    "question": "Что такое Conditional Types? Как работает ключевое слово infer?",
+    "links": [
+      "https://www.youtube.com/watch?v=2oJAXXjFhnI"
+    ]
   },
   {
     "id": "ts_014",
@@ -4677,7 +4683,10 @@
     "id": "ts_016",
     "category": "typescript",
     "topic": "Ограничения Generics (extends, keyof)",
-    "question": "Как использовать extends для ограничения Generic-параметров?"
+    "question": "Как использовать extends для ограничения Generic-параметров?",
+    "links": [
+      "https://www.youtube.com/watch?v=2oJAXXjFhnI"
+    ]
   },
   {
     "id": "ts_017",

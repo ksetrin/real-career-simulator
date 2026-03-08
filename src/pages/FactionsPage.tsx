@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { FactionId } from '../shared/types';
@@ -115,6 +116,7 @@ const FactionsLeft = () => {
   const currentFaction      = useGameStore(s => s.faction);
   const factionContribution = useGameStore(s => s.factionContribution);
   const level               = useGameStore(s => s.level);
+  const [showHelp, setShowHelp] = useState(false);
 
   const def = FACTIONS.find(f => f.id === currentFaction);
   const rank = currentFaction ? getPlayerRank(factionContribution) : null;
@@ -123,11 +125,16 @@ const FactionsLeft = () => {
   if (!def || !currentFaction) {
     return (
       <div className="scroll">
-        <div className="instruction">
-          <div className="lbl">My · Faction</div>
-          <div className="body">
-            Выбери фракцию чтобы соревноваться в <em>сезонных рейтингах</em> и получать сезонные баффы.
+        <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
+          <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
+            <span>{showHelp ? '▾' : '▸'} My · Faction</span>
+            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
           </div>
+          {showHelp && (
+            <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
+              Выбери фракцию чтобы соревноваться в <em>сезонных рейтингах</em> и получать сезонные баффы.
+            </div>
+          )}
         </div>
         <div style={{ padding: '20px 14px', textAlign: 'center' as const, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.14em', textTransform: 'uppercase' as const }}>
           NO FACTION · JOIN TO COMPETE
@@ -232,21 +239,13 @@ const FactionsCenter = () => {
   const leadingFaction = factionTotals.reduce((a, b) => a.total > b.total ? a : b);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column' as const, height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+    <div className="fac-main">
 
       {/* Season header */}
-      <div style={{
-        padding: '20px 22px', borderBottom: '1px solid var(--bg-00)',
-        boxShadow: 'inset 0 -1px 0 var(--line-soft)',
-        background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 50%, transparent) 0%, var(--bg-deepwell) 100%)',
-        display: 'grid', gridTemplateColumns: '1fr auto auto auto', gap: 20, alignItems: 'center',
-        flexShrink: 0,
-      }}>
+      <div className="season-header">
         <div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>09 · FACTIONS</div>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>
-            Season <span style={{ color: 'var(--amber)', textShadow: '0 0 8px var(--amber-glow)' }}>03</span> · «Re-rendering Renaissance»
-          </div>
+          <div className="sub">09 · FACTIONS</div>
+          <h1>Season <em>03</em> · «Re-rendering Renaissance»</h1>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.08em' }}>
             Day 18 / 30 · winning faction → exclusive artifact + ×1.10 perm buff
           </div>
@@ -256,44 +255,43 @@ const FactionsCenter = () => {
           { k: 'Days left', v: '12 d', amber: true },
           { k: 'Prize pool', v: '1 ★ artifact', amber: true },
         ].map(stat => (
-          <div key={stat.k} style={{ fontFamily: 'var(--font-mono)', textAlign: 'center' as const }}>
-            <div style={{ fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-05)' }}>{stat.k}</div>
-            <div style={{ fontSize: 18, fontWeight: 700, color: stat.amber ? 'var(--amber)' : 'var(--ink-01)', fontVariantNumeric: 'tabular-nums', marginTop: 2 }}>{stat.v}</div>
+          <div key={stat.k} className="stat">
+            <div className="k">{stat.k}</div>
+            <div className={`v ${stat.amber ? 'amber' : ''}`}>{stat.v}</div>
           </div>
         ))}
       </div>
 
-      <div style={{ flex: 1, overflowY: 'auto', padding: 22 }}>
+      <div className="fac-scroll">
 
         {/* Season Race */}
-        <div style={{ marginBottom: 28 }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="fac-section">
+          <h2>
             <span>● SEASON RACE · LIVE</span>
-            <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
-            <span style={{ fontSize: 10, color: 'var(--ink-05)' }}>{leadingFaction.initial} LEADING</span>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 10, padding: 16, background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)' }}>
+            <div className="ln" />
+            <span className="stat">{leadingFaction.initial} LEADING</span>
+          </h2>
+          <div className="race">
             {factionTotals.map(f => {
               const barWidth = maxTotal > 0 ? (f.total / maxTotal) * 100 : 0;
               const isLeading = f.id === leadingFaction.id;
+              const clsSuffix = f.id === 'frontend' ? 'fe' : f.id === 'backend' ? 'be' : f.id === 'devops' ? 'ops' : 'full';
               return (
-                <div key={f.id} style={{ display: 'grid', gridTemplateColumns: '100px 1fr 80px', gap: 10, alignItems: 'center', fontFamily: 'var(--font-mono)' }}>
-                  <div style={{ fontSize: 10.5, letterSpacing: '0.1em', textTransform: 'uppercase' as const, fontWeight: 700, color: f.color }}>
+                <div key={f.id} className={`row ${clsSuffix}`}>
+                  <div className="nm">
                     {f.initial}{isLeading ? ' ✦' : ''}
                   </div>
-                  <div style={{ height: 22, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', position: 'relative' as const, overflow: 'hidden', boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.4)' }}>
-                    <div style={{
-                      height: '100%', width: `${barWidth}%`, borderRadius: 'var(--r-sm)',
-                      background: `linear-gradient(90deg, ${f.color}99, ${f.color})`,
-                      boxShadow: `0 0 12px ${f.color}60`,
-                      display: 'flex', alignItems: 'center', padding: '0 8px',
-                      fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.06em',
-                      color: 'var(--bg-01)', whiteSpace: 'nowrap' as const, overflow: 'hidden',
-                    }}>
-                      {f.name}
+                  <div className="bar-wrap">
+                    <div 
+                      className="fill" 
+                      style={{ 
+                        width: `${barWidth}%`,
+                      }}
+                    >
+                      <span style={{ color: 'var(--ink-00)' }}>{f.name}</span>
                     </div>
                   </div>
-                  <div style={{ fontSize: 12, fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--ink-01)', textAlign: 'right' as const }}>
+                  <div className="v">
                     {f.total.toLocaleString()}
                   </div>
                 </div>
@@ -302,81 +300,63 @@ const FactionsCenter = () => {
           </div>
         </div>
 
-        {/* Faction tiles */}
-        <div style={{ marginBottom: 28 }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+        {/* Faction roster tiles */}
+        <div className="fac-section">
+          <h2>
             <span>FACTIONS · ROSTER</span>
-            <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 14 }}>
+            <div className="ln" />
+          </h2>
+          <div className="fac-grid">
             {FACTIONS.map(faction => {
               const isMember = currentFaction === faction.id;
+              const clsSuffix = faction.id === 'frontend' ? 'fe' : faction.id === 'backend' ? 'be' : faction.id === 'devops' ? 'ops' : 'full';
               return (
                 <div
                   key={faction.id}
-                  className="corner-ticks"
-                  style={{
-                    position: 'relative' as const,
-                    background: isMember
-                      ? `linear-gradient(180deg, ${faction.bed} 0%, var(--bg-01) 100%)`
-                      : 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)',
-                    border: `1px solid ${isMember ? faction.dim : 'var(--line)'}`,
-                    borderRadius: 'var(--r-md)',
-                    padding: 18,
-                    overflow: 'hidden',
-                    boxShadow: isMember
-                      ? `0 0 0 1px ${faction.color}30, 0 0 24px ${faction.color}18, inset 0 1px 0 var(--bg-04)`
-                      : 'inset 0 1px 0 var(--bg-04), 0 2px 6px rgba(0,0,0,0.35)',
-                    transition: '140ms ease',
-                  }}
+                  className={`fac-tile corner-ticks ${clsSuffix}${isMember ? ' member' : ''}`}
                 >
-                  <div style={{ position: 'absolute' as const, top: 0, right: 0, width: 80, height: 80, background: `radial-gradient(circle at top right, ${faction.color} 0%, transparent 70%)`, opacity: isMember ? 0.25 : 0.12, pointerEvents: 'none' as const }} />
-
                   {/* Header */}
-                  <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginBottom: 10 }}>
-                    <div style={{
-                      width: 50, height: 50, borderRadius: 'var(--r-sm)', flexShrink: 0,
-                      background: `radial-gradient(circle at 35% 30%, ${faction.color}40, ${faction.bed})`,
-                      border: `1.5px solid ${faction.dim}`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      color: faction.color,
-                      boxShadow: isMember ? `0 0 16px ${faction.color}40` : 'none',
-                    }}>
+                  <div className="hd">
+                    <div className="crest">
                       <CrestIcon id={faction.id} size={24} />
                     </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: isMember ? faction.color : 'var(--ink-00)', marginBottom: 2 }}>{faction.name}</div>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: faction.color, opacity: 0.8, letterSpacing: '0.12em', textTransform: 'uppercase' as const }}>{faction.motto}</div>
+                    <div className="nm">
+                      <h3>{faction.name}</h3>
+                      <div className="motto">{faction.motto}</div>
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.04em', marginTop: 2, lineHeight: 1.4 }}>{faction.tagline}</div>
                     </div>
-                    {isMember && <span className="stamp approved" style={{ fontSize: 8, padding: '1px 5px', flexShrink: 0 }}>Member</span>}
+                    {isMember && <span className="ribbon approved">Member</span>}
                   </div>
 
                   {/* Stats grid */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3px 10px', padding: '8px 0', borderTop: '1px dashed var(--line)', borderBottom: '1px dashed var(--line)', marginBottom: 10, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                    <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>Avg level</span>
-                    <span style={{ color: 'var(--ink-01)', fontWeight: 700, textAlign: 'right' as const }}>12.4</span>
-                    <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>Season rank</span>
-                    <span style={{ color: isMember ? faction.color : 'var(--ink-01)', fontWeight: 700, textAlign: 'right' as const }}>
+                  <div className="stats">
+                    <span className="k">Avg level</span>
+                    <span className="v">12.4</span>
+                    <span className="k">Season rank</span>
+                    <span className="v">
                       #{FACTIONS.indexOf(faction) + 1}{isMember ? ' ✦' : ''}
                     </span>
                   </div>
 
                   {/* Buffs */}
-                  <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 3, marginBottom: 10 }}>
+                  <div className="buff-list">
                     {faction.buffs.map(b => (
-                      <div key={b.name} style={{ display: 'grid', gridTemplateColumns: '14px 1fr auto', gap: 8, alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                        <span style={{ color: faction.color, opacity: 0.85 }}>▣</span>
-                        <span style={{ color: 'var(--ink-03)', letterSpacing: '0.04em' }}>{b.name}</span>
-                        <span style={{ color: faction.color, fontWeight: 700 }}>{b.value}</span>
+                      <div key={b.name} className="b">
+                        <span className="ic">▣</span>
+                        <span className="nm">{b.name}</span>
+                        <span className="v">{b.value}</span>
                       </div>
                     ))}
                   </div>
 
                   {/* Categories */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 5, marginBottom: isMember ? 10 : 12 }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 5, marginBottom: isMember ? 12 : 14 }}>
                     {faction.categories.map(cat => (
-                      <span key={cat} className="pill-tag" style={isMember ? { color: faction.color, borderColor: `${faction.color}50`, background: faction.bed } : {}}>
+                      <span 
+                        key={cat} 
+                        className="pill-tag" 
+                        style={isMember ? { color: faction.color, borderColor: `${faction.color}50`, background: faction.bed } : {}}
+                      >
                         {cat}
                       </span>
                     ))}
@@ -384,7 +364,7 @@ const FactionsCenter = () => {
 
                   {/* Contribution track (member only) */}
                   {isMember && factionContribution > 0 && (
-                    <div style={{ marginBottom: 10 }}>
+                    <div style={{ marginBottom: 12 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', marginBottom: 4 }}>
                         <span>Season Contribution</span>
                         <span style={{ color: faction.color }}>{factionContribution} pts</span>
@@ -397,21 +377,23 @@ const FactionsCenter = () => {
 
                   {/* CTA */}
                   {!isMember && (
-                    <button 
-                      onClick={() => setFaction(faction.id)} 
-                      disabled={!!currentFaction && gold < 500}
-                      className="btn btn-sm" 
-                      style={{ 
-                        width: '100%', 
-                        justifyContent: 'center', 
-                        borderColor: faction.dim, 
-                        color: faction.color, 
-                        background: faction.bed,
-                        opacity: (currentFaction && gold < 500) ? 0.5 : 1
-                      }}
-                    >
-                      {currentFaction ? 'Switch for 500 ◈' : `Join ${faction.initial} ›`}
-                    </button>
+                    <div className="ft">
+                      <button 
+                        onClick={() => setFaction(faction.id)} 
+                        disabled={!!currentFaction && gold < 500}
+                        className="btn btn-sm" 
+                        style={{ 
+                          width: '100%', 
+                          justifyContent: 'center', 
+                          borderColor: faction.dim, 
+                          color: faction.color, 
+                          background: faction.bed,
+                          opacity: (currentFaction && gold < 500) ? 0.5 : 1
+                        }}
+                      >
+                        {currentFaction ? 'Switch for 500 ◈' : `Join ${faction.initial} ›`}
+                      </button>
+                    </div>
                   )}
                 </div>
               );
@@ -420,12 +402,12 @@ const FactionsCenter = () => {
         </div>
 
         {/* Solo Season Challenge */}
-        <div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="fac-section">
+          <h2>
             <span>SOLO · SEASON CHALLENGE</span>
-            <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
-            {currentFaction && <span style={{ fontSize: 10, color: 'var(--ink-05)' }}>SINGLE-PLAYER PROGRESSION</span>}
-          </div>
+            <div className="ln" />
+            {currentFaction && <span className="stat">SINGLE-PLAYER PROGRESSION</span>}
+          </h2>
 
           {/* Milestone tiers */}
           {(() => {
@@ -472,11 +454,11 @@ const FactionsCenter = () => {
                 )}
 
                 {/* Milestone table */}
-                <table style={{ width: '100%', borderCollapse: 'separate' as const, borderSpacing: 0, fontFamily: 'var(--font-mono)', fontSize: 11 }}>
+                <table className="lb-table">
                   <thead>
                     <tr>
                       {['Tier', 'Milestone', 'Threshold', 'Season Reward'].map(h => (
-                        <th key={h} style={{ background: 'var(--bg-00)', fontSize: 9, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' as const, color: 'var(--ink-05)', textAlign: 'left' as const, padding: '8px 14px', borderBottom: '1px solid var(--line)' }}>{h}</th>
+                        <th key={h}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -484,15 +466,15 @@ const FactionsCenter = () => {
                     {MILESTONES.slice().reverse().map(m => {
                       const isCurrent = m.label === currentMilestone.label && currentFaction;
                       return (
-                        <tr key={m.tier}>
-                          <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)', background: isCurrent ? m.bed : 'transparent', borderLeft: isCurrent ? `3px solid ${m.color}` : '3px solid transparent' }}>
+                        <tr key={m.tier} className={isCurrent ? 'me' : ''} style={isCurrent ? { background: m.bed } : undefined}>
+                          <td style={{ borderLeft: isCurrent ? `3px solid ${m.color}` : 'none' }}>
                             <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, color: isCurrent ? m.color : 'var(--ink-04)' }}>{m.tier}{isCurrent ? ' ✦ YOU' : ''}</span>
                           </td>
-                          <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)', background: isCurrent ? m.bed : 'transparent', color: isCurrent ? 'var(--ink-00)' : 'var(--ink-02)' }}>{m.label}</td>
-                          <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)', background: isCurrent ? m.bed : 'transparent', color: isCurrent ? m.color : 'var(--ink-04)', fontVariantNumeric: 'tabular-nums' as const }}>
+                          <td style={isCurrent ? { color: 'var(--ink-00)' } : undefined}>{m.label}</td>
+                          <td style={{ color: isCurrent ? m.color : 'var(--ink-04)', fontVariantNumeric: 'tabular-nums' as const }}>
                             {m.max ? `${m.min.toLocaleString()} – ${m.max.toLocaleString()} pts` : `${m.min.toLocaleString()}+ pts`}
                           </td>
-                          <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)', background: isCurrent ? m.bed : 'transparent', color: isCurrent ? m.color : 'var(--ink-04)' }}>
+                          <td style={isCurrent ? { color: m.color } : undefined}>
                             {m.tier === 'T1' ? '2000 ◈ + ★ artifact' : m.tier === 'T2' ? '800 ◈' : m.tier === 'T3' ? '300 ◈ + frame' : '50 ◈'}
                           </td>
                         </tr>
@@ -568,6 +550,7 @@ const FactionsRight = () => {
   const claimSeasonReward   = useGameStore(s => s.actions.claimSeasonReward);
   const inventory           = useGameStore(s => s.inventory);
 
+  const [showHelp, setShowHelp] = useState(false);
   const tier        = getSeasonTier(factionContribution);
   const tierReward  = getTierReward(tier);
 
@@ -592,13 +575,18 @@ const FactionsRight = () => {
   return (
     <div className="scroll">
 
-      <div className="instruction">
-        <div className="lbl">▸ SEASON {String(currentSeasonId).padStart(2, '0')} FINALE</div>
-        <div className="body">
-          {isSeasonEnded
-            ? 'Сезон завершён! Забери свои награды. Победившая фракция получает Concurrent Crown (×1.10 XP).'
-            : `До конца сезона ${daysRemaining} дн. Набирай contribution очки — чем выше ранг, тем лучше награда.`}
+      <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
+        <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
+          <span>{showHelp ? '▾' : '▸'} SEASON {String(currentSeasonId).padStart(2, '0')} FINALE</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
         </div>
+        {showHelp && (
+          <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
+            {isSeasonEnded
+              ? 'Сезон завершён! Забери свои награды. Победившая фракция получает Concurrent Crown (×1.10 XP).'
+              : `До конца сезона ${daysRemaining} дн. Набирай contribution очки — чем выше ранг, тем лучше награда.`}
+          </div>
+        )}
       </div>
 
       {/* Season ended claim button */}

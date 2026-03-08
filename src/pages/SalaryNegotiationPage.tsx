@@ -10,20 +10,18 @@ export const SalaryNegotiationPage = () => {
   } = useSalaryNegotiation();
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
-      <div style={{ padding: '14px 22px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>SALARY NEGOTIATION</div>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 600, color: 'var(--ink-00)' }}>
-            {phase === 'intro' ? 'Negotiation Simulator' : `Round ${round} / ${maxRounds}`}
-          </div>
+    <div className="layout" style={{ overflow: 'hidden', gridTemplateColumns: '1fr' }}>
+      <main className="panel center" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+
+        <div className="panel-head">
+          <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')} style={{ marginRight: 6 }}>← Studio</button>
+          <span className="label">Salary Negotiation</span>
+          <span className="sub">· {phase === 'intro' ? 'Simulator' : `Round ${round} / ${maxRounds}`}</span>
+          <span className="grow"></span>
+          {currentOffer != null && (
+            <span className="pill-tag amber">Current: {formatSalary(currentOffer)}</span>
+          )}
         </div>
-        <span style={{ flex: 1 }} />
-        {currentOffer != null && (
-          <span className="pill-tag amber">Current: {formatSalary(currentOffer)}</span>
-        )}
-        <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')}>← Studio</button>
-      </div>
 
       <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         {phase === 'intro' && (
@@ -113,6 +111,7 @@ export const SalaryNegotiationPage = () => {
           </div>
         )}
       </div>
+      </main>
     </div>
   );
 };

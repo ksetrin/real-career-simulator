@@ -241,7 +241,7 @@ const MatrixCenter = ({
       </div>
 
       {/* Canvas */}
-      <div style={{ overflow: 'auto', flex: 1, background: 'radial-gradient(75% 70% at 50% 45%, var(--bg-00) 0%, var(--bg-deepwell) 70%)' }}>
+      <div className="matrix-canvas">
         <div
           style={{
             position: 'relative',

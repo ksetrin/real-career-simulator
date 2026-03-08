@@ -216,12 +216,26 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   },
 
   applyTrainingResult: (payload) =>
-    set({
-      exp: payload.expAfter,
-      level: payload.levelAfter,
-      showLevelUp: payload.showLevelUp,
-      skills: payload.skills,
-      focusHistory: payload.focusHistory,
+    set((state: BaseGameState) => {
+      const level = payload.levelAfter;
+      let onboardingStep = state.onboardingStep;
+      if (onboardingStep !== 'faction-select') {
+        if (level >= 15 && STEP_ORDER.indexOf(onboardingStep) < STEP_ORDER.indexOf('graduated')) {
+          onboardingStep = 'graduated';
+        } else if (level >= 10 && STEP_ORDER.indexOf(onboardingStep) < STEP_ORDER.indexOf('advanced')) {
+          onboardingStep = 'advanced';
+        } else if (level >= 5 && STEP_ORDER.indexOf(onboardingStep) < STEP_ORDER.indexOf('expanding')) {
+          onboardingStep = 'expanding';
+        }
+      }
+      return {
+        exp: payload.expAfter,
+        level,
+        showLevelUp: payload.showLevelUp,
+        skills: payload.skills,
+        focusHistory: payload.focusHistory,
+        onboardingStep,
+      };
     }),
 
   checkDailyReset: () =>
@@ -806,7 +820,17 @@ function dfs(grid, visited, r, c) {
         level += 1;
         showLevelUp = true;
       }
-      return { exp, level, showLevelUp };
+      let onboardingStep = state.onboardingStep;
+      if (onboardingStep !== 'faction-select') {
+        if (level >= 15 && STEP_ORDER.indexOf(onboardingStep) < STEP_ORDER.indexOf('graduated')) {
+          onboardingStep = 'graduated';
+        } else if (level >= 10 && STEP_ORDER.indexOf(onboardingStep) < STEP_ORDER.indexOf('advanced')) {
+          onboardingStep = 'advanced';
+        } else if (level >= 5 && STEP_ORDER.indexOf(onboardingStep) < STEP_ORDER.indexOf('expanding')) {
+          onboardingStep = 'expanding';
+        }
+      }
+      return { exp, level, showLevelUp, onboardingStep };
     }),
 
   setProblemCode: (problemId, code) =>

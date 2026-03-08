@@ -120,7 +120,7 @@ const MainframeLeft = () => {
 // Section header helper
 // ─────────────────────────────────────────────
 const SectionHead = ({ color, label, sub }: { color: string; label: string; sub?: string }) => (
-  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color, marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+  <div className="section-head-mf" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color, marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
     <span>● {label}</span>
     <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg, ${color}40, transparent)` }} />
     {sub && <span style={{ color: 'var(--ink-05)', fontSize: 9 }}>{sub}</span>}
@@ -252,7 +252,7 @@ const MainframeCenter = () => {
   ];
 
   return (
-    <div style={{ flex: 1, overflowY: 'auto', padding: 22, background: 'var(--bg-deepwell)', minHeight: 0 }}>
+    <div className="main-scroll">
 
       {/* ── Core Telemetry ── */}
       <div style={{ marginBottom: 28 }}>
@@ -261,25 +261,25 @@ const MainframeCenter = () => {
           <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, var(--amber)40, transparent)' }} />
           <span style={{ color: 'var(--ink-05)', fontSize: 9 }}>UPDATED NOW</span>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
+        <div className="mf-tile-row">
           {TELEMETRY_TILES.map(tile => (
-            <div key={tile.k} style={{ background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '12px 14px' }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-05)', marginBottom: 4 }}>{tile.k}</div>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 24, fontWeight: 700, color: tile.color, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.015em', lineHeight: 1.1 }}>{tile.v}</div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-05)', marginTop: 2, textTransform: 'uppercase' as const }}>{tile.sub}</div>
+            <div key={tile.k} className="mf-tile">
+              <div className="k">{tile.k}</div>
+              <div className="v" style={{ color: tile.color }}>{tile.v}</div>
+              <div className="sub">{tile.sub}</div>
             </div>
           ))}
         </div>
       </div>
 
       {/* ── Weakness Radar + Provider Mix (2-col) ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 18, marginBottom: 28 }}>
+      <div className="mainframe-grid" style={{ marginBottom: 28 }}>
 
         {/* Radar */}
-        <div style={{ background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '18px 20px', boxShadow: 'inset 0 1px 0 var(--bg-04), 0 2px 6px rgba(0,0,0,0.35)' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="mf-card">
+          <div className="h">
             <span>● WEAKNESS · RADAR</span>
-            <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, var(--line))' }} />
+            <div className="grad-line" />
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10 }}>
             <svg viewBox="0 0 100 110" style={{ width: '100%', maxWidth: 220, height: 220, display: 'block', margin: '0 auto' }}>
@@ -311,10 +311,10 @@ const MainframeCenter = () => {
         </div>
 
         {/* Provider Mix */}
-        <div style={{ background: 'linear-gradient(180deg, var(--bg-02), var(--bg-01))', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', padding: '18px 20px', boxShadow: 'inset 0 1px 0 var(--bg-04), 0 2px 6px rgba(0,0,0,0.35)' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="mf-card">
+          <div className="h">
             <span>● PROVIDER MIX</span>
-            <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, transparent, var(--line))' }} />
+            <div className="grad-line" />
           </div>
 
           {!hasProviders ? (
@@ -466,6 +466,7 @@ const MainframeCenter = () => {
 // ─────────────────────────────────────────────
 const MainframeRight = () => {
   const [copied, setCopied] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
 
   const level              = useGameStore(s => s.level);
   const exp                = useGameStore(s => s.exp);
@@ -548,11 +549,17 @@ const MainframeRight = () => {
       </button>
 
       {/* How it works */}
-      <div className="instruction" style={{ marginTop: 14 }}>
-        <div className="lbl">▸ HOW EXPORT WORKS</div>
-        <div className="body">
-          Копирует <em>текстовый профиль</em> — скиллы, очки, streak, разблокированные умения. Вставь в LinkedIn/README или поделись с рекрутером.
+      {/* How it works */}
+      <div className="instruction" style={{ marginTop: 14, cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
+        <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
+          <span>{showHelp ? '▾' : '▸'} HOW EXPORT WORKS</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
         </div>
+        {showHelp && (
+          <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
+            Копирует <em>текстовый профиль</em> — скиллы, очки, streak, разблокированные умения. Вставь в LinkedIn/README или поделись с рекрутером.
+          </div>
+        )}
       </div>
 
       {/* PNG Export note */}

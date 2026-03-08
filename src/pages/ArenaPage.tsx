@@ -10,13 +10,13 @@ import { SKILLS_CONFIG } from '../entities/skills';
 import { useGameStore } from '../shared/store/useGameStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import { selectCurrentQuestion } from '../entities/player/model/playerSlice';
+import { FACTION_CATS } from '../shared/constants/factions';
 
 import { useEvaluateAnswer } from '../features/evaluate-answer/model/useEvaluateAnswer';
 import { FocusIndicator } from '../entities/economy/ui/FocusIndicator';
 import { CategorySelector } from '../features/toggle-category/ui/CategorySelector';
+import './arena.css';
 
-// ─────────────────────────────────────────────
-// Left panel — controls
 // ─────────────────────────────────────────────
 const ArenaLeft = ({
   totalRounds,
@@ -43,14 +43,14 @@ const ArenaLeft = ({
     : false;
 
   return (
-    <div className="scroll" style={{ padding: '12px 14px' }}>
+    <div className="scroll" style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
 
       {/* Session config */}
       <div className="rail-card">
         <div className="rt">
           <span>SESSION · ROUNDS</span>
           <span className="grow" />
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: currentRound > 1 ? 'var(--teal)' : 'var(--ink-04)' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)' }}>
             {currentRound}/{totalRounds}
           </span>
         </div>
@@ -79,13 +79,28 @@ const ArenaLeft = ({
       {/* Filter — Categories & Tiers */}
       <CategorySelector />
 
-      {/* Pressure mode — with warning-stripes when armed */}
-      <div className="rail-card" style={{ borderLeft: pressureModeEnabled ? '3px solid var(--rust)' : '3px solid transparent', padding: 0, overflow: 'hidden' }}>
+      {/* Target role mode */}
+      {activeRole && (
+        <div className="rail-card">
+          <div className="rt"><span>TARGET MODE</span><span className="grow" /></div>
+          <button
+            onClick={() => setSelectedCategories(isTargetModeActive ? [] : activeRole.categories)}
+            className={`btn btn-sm ${isTargetModeActive ? 'btn-amber' : 'btn-ghost'}`}
+            style={{ width: '100%', justifyContent: 'center', marginTop: 6 }}
+          >
+            {isTargetModeActive ? '★ ' : ''}{activeRole.label}
+            {isTargetModeActive ? ' · Active' : ' · Activate'}
+          </button>
+        </div>
+      )}
+
+      {/* Pressure mode */}
+      <div className="rail-card" style={{ borderLeft: pressureModeEnabled ? '3px solid var(--rust)' : '3px solid var(--line)', padding: 0, overflow: 'hidden' }}>
         {pressureModeEnabled && <div className="warning-stripes thin" />}
         <div style={{ padding: '11px 13px' }}>
           <div className="rt" style={{ marginBottom: 8 }}>
             <span style={{ color: pressureModeEnabled ? 'var(--rust)' : 'var(--ink-04)' }}>
-              {pressureModeEnabled ? 'PRESSURE MODE · ARMED · 60s' : 'PRESSURE MODE · OFF'}
+              {pressureModeEnabled ? 'PRESSURE MODE · ARMED' : 'PRESSURE MODE · OFF'}
             </span>
             <span className="grow" />
             <span className={`dot${pressureModeEnabled ? ' rust live' : ''}`} />
@@ -99,40 +114,24 @@ const ArenaLeft = ({
         </div>
       </div>
 
-      {/* Target role mode */}
-      {activeRole && (
-        <div className="rail-card">
-          <div className="rt"><span>TARGET MODE</span><span className="grow" /></div>
-          <button
-            onClick={() => setSelectedCategories(isTargetModeActive ? [] : activeRole.categories)}
-            className={`btn btn-sm ${isTargetModeActive ? 'btn-amber' : 'btn-ghost'}`}
-            style={{ width: '100%', justifyContent: 'center' }}
-          >
-            {isTargetModeActive ? '★ ' : ''}{activeRole.label}
-            {isTargetModeActive ? ' · Active' : ' · Activate'}
-          </button>
-        </div>
-      )}
-
       {/* Skip + Raid */}
       <button className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }} onClick={skipCurrentQuestion}>
         Skip question ›
       </button>
 
       {raidTickets > 0 ? (
-        <button className="btn btn-rust" style={{ width: '100%', justifyContent: 'center', marginTop: 4 }} onClick={startRaid}>
+        <button className="btn btn-rust" style={{ width: '100%', justifyContent: 'center' }} onClick={startRaid}>
           Boss Raid ({raidTickets} tkt available)
         </button>
       ) : (
         <button
           className="btn btn-ghost"
-          style={{ width: '100%', justifyContent: 'center', marginTop: 4, opacity: 0.6, fontSize: 11 }}
+          style={{ width: '100%', justifyContent: 'center', opacity: 0.6, fontSize: 11 }}
           onClick={() => setCurrentView('tavern')}
         >
           Boss Raid · Buy tickets in Tavern ›
         </button>
       )}
-
 
     </div>
   );
@@ -156,9 +155,9 @@ const ArenaRight = ({
     .reduce((acc, s) => acc + s.effect.value, 0);
 
   return (
-  <div className="scroll" style={{ padding: '12px 14px' }}>
+  <div className="scroll" style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
 
-    {/* Oracle status — shown only while idle or analyzing (hidden once result is ready) */}
+    {/* Oracle status */}
     {!evaluation && (
       <div className="rail-card">
         <div className="rt">
@@ -168,38 +167,32 @@ const ArenaRight = ({
         </div>
 
         {!isAnalyzing && !oracleError && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
             {[
-              { ts: '--', tag: 'SYS',  msg: 'Oracle · groq · llama-3.3-70b' },
+              { ts: '--', tag: 'SYS',  msg: 'Oracle · Groq · llama-3.3-70b' },
               { ts: '--', tag: 'SYS',  msg: 'Awaiting response deployment' },
               { ts: '--', tag: 'INFO', msg: 'Submit answer to begin analysis' },
             ].map((l, i) => (
               <div key={i} className="log sys" style={{ opacity: 0.6 }}>
-                <span className="ts">{l.ts}</span>
-                <span className="tag">{l.tag}</span>
-                <span className="msg">{l.msg}</span>
+                <span className="ts">{l.ts}</span><span className="tag">{l.tag}</span><span className="msg">{l.msg}</span>
               </div>
             ))}
           </div>
         )}
 
         {isAnalyzing && (
-          <div>
-            <div className="log sys" style={{ marginBottom: 4 }}>
-              <span className="ts">now</span>
-              <span className="tag">SYS</span>
-              <span className="msg" style={{ animation: 'blink 1.4s steps(2) infinite' }}>Parsing response tokens...</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
+            <div className="log sys">
+              <span className="ts">now</span><span className="tag">SYS</span><span className="msg" style={{ animation: 'blink 1.4s steps(2) infinite' }}>Parsing response tokens...</span>
             </div>
             <div className="log sys">
-              <span className="ts">···</span>
-              <span className="tag">EVAL</span>
-              <span className="msg" style={{ color: 'var(--amber)', animation: 'blink 1.4s steps(2) infinite' }}>Oracle analyzing response</span>
+              <span className="ts">···</span><span className="tag" style={{ color: 'var(--amber)' }}>EVAL</span><span className="msg" style={{ color: 'var(--amber)', animation: 'blink 1.4s steps(2) infinite' }}>Oracle analyzing response</span>
             </div>
           </div>
         )}
 
         {oracleError && (
-          <div className="verdict-box crit" style={{ marginTop: 4 }}>
+          <div className="verdict-box crit" style={{ marginTop: 8 }}>
             <div className="k">Error</div>
             <div className="v rust" style={{ fontSize: 11 }}>{oracleError}</div>
           </div>
@@ -215,27 +208,21 @@ const ArenaRight = ({
             <div className="rt">
               <span>RUBRIC · 4 DIMENSIONS</span>
               <span className="grow" />
-              <span className="dot" style={{ background: 'var(--teal)', width: 6, height: 6 }} />
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 16, fontWeight: 700, color: 'var(--teal)' }}>{evaluation.score}</span>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
+            <div className="rubric" style={{ marginTop: 8 }}>
               {[
-                { key: 'correctness', label: 'Точность',     weight: '35%', val: evaluation.rubric.correctness },
-                { key: 'examples',    label: 'Примеры',      weight: '25%', val: evaluation.rubric.examples },
-                { key: 'tradeoffs',   label: 'Компромиссы',  weight: '25%', val: evaluation.rubric.tradeoffs },
-                { key: 'depth',       label: 'Глубина',      weight: '15%', val: evaluation.rubric.depth },
+                { key: 'correctness', label: 'Точность',     val: evaluation.rubric.correctness },
+                { key: 'examples',    label: 'Примеры',      val: evaluation.rubric.examples },
+                { key: 'tradeoffs',   label: 'Компромиссы',  val: evaluation.rubric.tradeoffs },
+                { key: 'depth',       label: 'Глубина',      val: evaluation.rubric.depth },
               ].map(dim => {
                 const pct = dim.val;
-                const colorValue = pct >= 85 ? 'var(--teal)' : pct >= 70 ? 'var(--hazard)' : 'var(--rust)';
-                const colorDim   = pct >= 85 ? 'var(--teal-dim)' : pct >= 70 ? 'var(--amber-dim)' : 'var(--rust-dim)';
+                const status = pct >= 85 ? 'ok' : pct >= 70 ? 'warn' : 'crit';
                 return (
-                  <div key={dim.key} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9.5 }}>
-                      <span style={{ color: 'var(--ink-02)', fontWeight: 600 }}>{dim.label} <span style={{ color: 'var(--ink-05)', fontWeight: 400 }}>({dim.weight})</span></span>
-                      <span style={{ color: colorValue, fontWeight: 700 }}>{pct}%</span>
-                    </div>
-                    <div style={{ height: 8, background: 'var(--bg-deepwell)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', width: `${pct}%`, background: `linear-gradient(90deg, ${colorDim}, ${colorValue})`, transition: 'width 0.8s cubic-bezier(0.16, 1, 0.3, 1)' }} />
-                    </div>
+                  <div key={dim.key} className={`dim ${status}`}>
+                    <div className="nm"><span>{dim.label}</span><span className="v">{pct}%</span></div>
+                    <div className="bar"><div className="f" style={{ width: `${pct}%` }} /></div>
                   </div>
                 );
               })}
@@ -247,7 +234,7 @@ const ArenaRight = ({
         {expInfo && expInfo.multiplier > 1 && (
           <div className="rail-card">
             <div className="rt"><span>EXP BREAKDOWN</span></div>
-            <div className="kv-grid">
+            <div className="kv-grid" style={{ marginTop: 6 }}>
               <span className="k">Base</span><span className="v">{expInfo.baseExp} xp</span>
               {matrixExpBonus > 0 && (
                 <>
@@ -270,19 +257,17 @@ const ArenaRight = ({
 // Center — question + answer
 // ─────────────────────────────────────────────
 const ArenaCenter = ({
-  isAnalyzing, evaluation, oracleError, handleEvaluate, handleClaim, mentorExplanation,
-  isHintLoading, hintText, hintError, handleGetHint, handleIDontKnow,
+  isAnalyzing, evaluation, handleEvaluate, handleClaim, mentorExplanation,
+  isHintLoading, hintText, handleGetHint, handleIDontKnow,
   currentRound, totalRounds, sessionXP, sessionFails, showSessionSummary, onRestartSession,
 }: {
   isAnalyzing: boolean;
   evaluation: ReturnType<typeof useEvaluateAnswer>['evaluation'];
-  oracleError: string | null;
   handleEvaluate: () => void;
   handleClaim: () => void;
   mentorExplanation: string | null;
   isHintLoading: boolean;
   hintText: string | null;
-  hintError: string | null;
   handleGetHint: () => void;
   handleIDontKnow: () => void;
   currentRound: number;
@@ -357,329 +342,209 @@ const ArenaCenter = ({
     );
   }
 
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
+  if (showSessionSummary) {
+    return (
+      <div className="arena-main" style={{ justifyContent: 'center', alignItems: 'center', background: 'var(--bg-deepwell)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, padding: '40px 28px' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.2em', color: 'var(--teal)', fontWeight: 700 }}>SESSION COMPLETE</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 52, fontWeight: 700, color: 'var(--amber)', lineHeight: 1 }}>
+            {totalRounds}<span style={{ fontSize: 24, color: 'var(--ink-04)' }}>/{totalRounds}</span>
+          </div>
+          <div className="kv-grid" style={{ width: '100%', maxWidth: 260, gap: '6px 16px' }}>
+            <span className="k">Rounds</span><span className="v teal">{totalRounds}</span>
+            <span className="k">Session XP</span><span className="v amber">+{sessionXP}</span>
+            <span className="k">Fails</span>
+            <span className="v" style={{ color: sessionFails > 0 ? 'var(--rust)' : 'var(--teal)' }}>{sessionFails}</span>
+            <span className="k">Pass rate</span>
+            <span className="v">{Math.round(((totalRounds - sessionFails) / totalRounds) * 100)}%</span>
+          </div>
+          <button className="cta-jumbo" onClick={onRestartSession} style={{ marginTop: 8 }}>
+            New Session <span className="arrow">›</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
-      {/* qbar — question + meta */}
-      <div style={{
-        padding: '14px 22px 12px',
-        borderBottom: '1px solid var(--bg-00)',
-        boxShadow: 'inset 0 -1px 0 var(--line-soft)',
-        background: 'linear-gradient(180deg, var(--bg-01), var(--bg-deepwell))',
-        flexShrink: 0,
-      }}>
-        {/* Meta row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-          <span className="pill-tag amber">{currentQuestion?.topic ?? '—'}</span>
-          <span className="pill-tag">Tier {currentQuestion?.minLevel ?? '?'}</span>
-          {isCleared
-            ? <span className="stamp approved" style={{ fontSize: 8, padding: '1px 6px', transform: 'rotate(-2deg)' }}>Cleared</span>
-            : <span className="stamp" style={{ fontSize: 8, padding: '1px 6px', transform: 'rotate(-1deg)', color: 'var(--orchid)', borderColor: 'var(--orchid)' }}>First Clear +50</span>
-          }
-          <span style={{ flex: 1 }} />
-          {pressureModeEnabled && timeLeft !== null && (
-            <span style={{
-              fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700,
-              color: timeLeft <= 15 ? 'var(--rust)' : timeLeft <= 30 ? 'var(--hazard)' : 'var(--ink-03)',
-              letterSpacing: '0.12em',
-              animation: timeLeft <= 15 ? 'blink 0.8s steps(2) infinite' : undefined,
-            }}>
-              {timeLeft === 0 ? 'TIME UP' : `${timeLeft}s`}
-            </span>
+  return (
+    <div className="arena-main">
+
+      {/* ─── qbar ─── */}
+      <div className="qbar corner-ticks">
+        <div>
+          <div className="qmeta">
+            <span className="cat">▣ {currentQuestion?.topic ?? '—'}</span>
+            <span className="div">/</span>
+            <span>Q № {currentQuestion?.id ?? '—'} · L {currentQuestion?.minLevel ?? '?'}</span>
+            <span className="div">/</span>
+            <span>−1 ⚡ submit</span>
+            {!isCleared && (
+              <>
+                <span className="div">/</span>
+                <span style={{ color: 'var(--orchid)' }}>first clear · +50 ◈</span>
+              </>
+            )}
+          </div>
+          <div className="q">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{currentQuestion?.question ?? 'Loading...'}</ReactMarkdown>
+          </div>
+
+          {/* Hint button inside qbar below question text */}
+          {!evaluation && currentQuestion && (
+            <div style={{ marginTop: 12 }}>
+              {!hintText ? (
+                <button
+                  className="btn btn-xs btn-ghost"
+                  onClick={handleGetHint}
+                  disabled={isHintLoading || isAnalyzing}
+                  style={{
+                    fontFamily: 'var(--font-mono)', fontSize: 10,
+                    color: 'var(--amber)', borderColor: 'var(--amber-dim)', background: 'var(--amber-bed)',
+                    padding: '5px 10px', borderRadius: 'var(--r-sm)',
+                    opacity: (isHintLoading || isAnalyzing) ? 0.6 : 1,
+                  }}
+                >
+                  {isHintLoading ? (
+                    <><span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}><Icons.Spinner /></span> Думаем...</>
+                  ) : (
+                    <><Icons.Brain /> Получить подсказку</>
+                  )}
+                </button>
+              ) : (
+                <div style={{
+                  background: 'linear-gradient(90deg, color-mix(in srgb, var(--bg-01) 35%, transparent), var(--bg-02))',
+                  border: '1px solid var(--amber-faint)', borderLeft: '3px solid var(--amber)',
+                  borderRadius: 'var(--r-sm)', padding: '11px 14px',
+                  fontSize: 13, color: 'var(--ink-02)', lineHeight: 1.5,
+                  boxShadow: '0 0 12px var(--amber-glow)',
+                }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', fontWeight: 700, letterSpacing: '0.1em', marginBottom: 4 }}>
+                    <Icons.Brain /> НАВОДЯЩАЯ ПОДСКАЗКА
+                  </div>
+                  {hintText}
+                </div>
+              )}
+            </div>
           )}
         </div>
-
-        {/* Question text */}
-        <div style={{
-          fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 500,
-          lineHeight: 1.4, color: 'var(--ink-00)', letterSpacing: '-0.005em',
-          maxWidth: '80ch',
-        }}>
-          {currentQuestion?.question ?? 'Loading question...'}
-        </div>
-
-        {/* Hint Section */}
-        {!evaluation && currentQuestion && (
-          <div style={{ marginTop: 12 }}>
-            {!hintText ? (
-              <button
-                className="btn btn-xs btn-ghost"
-                onClick={handleGetHint}
-                disabled={isHintLoading || isAnalyzing}
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 10,
-                  color: 'var(--amber)',
-                  borderColor: 'var(--amber-dim)',
-                  background: 'var(--amber-bed)',
-                  padding: '5px 10px',
-                  borderRadius: 'var(--r-sm)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  cursor: 'pointer',
-                  opacity: (isHintLoading || isAnalyzing) ? 0.6 : 1,
-                }}
-              >
-                {isHintLoading ? (
-                  <>
-                    <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}><Icons.Spinner /></span>
-                    Думаем над подсказкой...
-                  </>
-                ) : (
-                  <><Icons.Brain /> Получить подсказку</>
-                )}
-              </button>
-            ) : (
-              <div style={{
-                background: 'linear-gradient(90deg, color-mix(in srgb, var(--bg-01) 35%, transparent), var(--bg-02))',
-                border: '1px solid var(--amber-faint)',
-                borderLeft: '3px solid var(--amber)',
-                borderRadius: 'var(--r-sm)',
-                padding: '11px 14px',
-                fontSize: 13,
-                color: 'var(--ink-02)',
-                lineHeight: 1.5,
-                boxShadow: '0 0 12px var(--amber-glow)',
-              }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', fontWeight: 700, letterSpacing: '0.1em', marginBottom: 4 }}>
-                  <Icons.Brain /> НАВОДЯЩАЯ ПОДСКАЗКА
-                </div>
-                {hintText}
-              </div>
-            )}
-            {hintError && (
-              <div style={{ color: 'var(--rust)', fontSize: 11, marginTop: 4 }}>
-                {hintError}
-              </div>
-            )}
-          </div>
-        )}
-
-        {pressureModeEnabled && <div className="warning-stripes thin" style={{ marginTop: 10, marginLeft: -22, marginRight: -22, opacity: 0.6 }} />}
-      </div>
-
-      {/* Session strip */}
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0,
-        padding: '5px 22px', borderBottom: '1px solid var(--line-soft)',
-        background: 'var(--bg-02)', fontFamily: 'var(--font-mono)', fontSize: 9.5,
-      }}>
-        <span style={{ color: 'var(--ink-05)' }}>ROUND</span>
-        <span style={{ color: 'var(--amber)', fontWeight: 700 }}>{currentRound}<span style={{ color: 'var(--ink-05)', fontWeight: 400 }}>/{totalRounds}</span></span>
-        <span style={{ color: 'var(--line-soft)' }}>·</span>
-        <span style={{ color: 'var(--ink-05)' }}>XP</span>
-        <span style={{ color: 'var(--teal)', fontWeight: 700 }}>+{sessionXP}</span>
-        {sessionFails > 0 && (
-          <><span style={{ color: 'var(--line-soft)' }}>·</span>
-          <span style={{ color: 'var(--rust)', fontWeight: 700 }}>FAILS {sessionFails}</span></>
-        )}
-        <span style={{ flex: 1 }} />
-        <div style={{ width: 56, height: 3, background: 'var(--bg-deepwell)', borderRadius: 2, overflow: 'hidden' }}>
-          <div style={{ height: '100%', width: `${((currentRound - 1) / totalRounds) * 100}%`, background: 'var(--teal)', transition: 'width 0.5s ease' }} />
+        <div className="stamps">
+          {pressureModeEnabled && timeLeft !== null && (
+            <span className={`stamp ${timeLeft <= 15 ? 'crit' : timeLeft <= 30 ? 'warn' : 'property'}`} style={{ animation: timeLeft <= 15 ? 'blink 0.8s steps(2) infinite' : undefined }}>
+              {timeLeft === 0 ? 'TIME UP' : `PRESSURE · 00:${timeLeft.toString().padStart(2, '0')}`}
+            </span>
+          )}
+          {isCleared && <span className="stamp approved">CLEARED</span>}
         </div>
       </div>
 
-      {/* Answer area */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0 }}>
-        {showSessionSummary ? (
-          /* Session complete overlay */
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 28px', gap: 24 }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.2em', color: 'var(--teal)', fontWeight: 700 }}>SESSION COMPLETE</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 52, fontWeight: 700, color: 'var(--amber)', lineHeight: 1 }}>
-              {totalRounds}<span style={{ fontSize: 24, color: 'var(--ink-04)' }}>/{totalRounds}</span>
+      {/* ─── Answer + Results Stage ─── */}
+      <div className="answer-stage" style={{ gridTemplateColumns: '1fr' }}>
+        
+        {/* Editor or Result feedback */}
+        {!evaluation ? (
+          <div className="editor" style={{ borderRight: 'none' }}>
+            <div className="editor-tab">
+              <span className="tab on">▣ TYPED</span>
+              <span className="tab">▷ VOICE</span>
+              <span className="grow" />
+              <span className="stat">{userAnswer.length} chars</span>
             </div>
-            <div className="kv-grid" style={{ width: '100%', maxWidth: 260, gap: '6px 16px' }}>
-              <span className="k">Rounds</span><span className="v teal">{totalRounds}</span>
-              <span className="k">Session XP</span><span className="v amber">+{sessionXP}</span>
-              <span className="k">Fails</span>
-              <span className="v" style={{ color: sessionFails > 0 ? 'var(--rust)' : 'var(--teal)' }}>{sessionFails}</span>
-              <span className="k">Pass rate</span>
-              <span className="v">{Math.round(((totalRounds - sessionFails) / totalRounds) * 100)}%</span>
-            </div>
-            <button className="cta-jumbo" onClick={onRestartSession} style={{ marginTop: 8 }}>
-              New Session <span className="arrow">›</span>
-            </button>
-          </div>
-        ) : !evaluation ? (
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 22px', gap: 12, overflow: 'auto' }}>
-
-            {/* Editor tab bar */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0 }}>
-              {[
-                { label: '▣ TYPED', active: true },
-                { label: '▷ VOICE', active: false },
-                { label: '{ } CODE', active: false },
-              ].map(tab => (
-                <div key={tab.label} style={{
-                  padding: '5px 10px',
-                  fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase' as const,
-                  color: tab.active ? 'var(--amber)' : 'var(--ink-05)',
-                  background: tab.active ? 'var(--amber-bed)' : 'transparent',
-                  border: `1px solid ${tab.active ? 'var(--amber-dim)' : 'transparent'}`,
-                  borderBottom: tab.active ? '1px solid var(--amber-dim)' : '1px solid var(--line)',
-                  borderRadius: tab.active ? 'var(--r-sm) var(--r-sm) 0 0' : 0,
-                  fontWeight: tab.active ? 700 : 400,
-                }}>
-                  {tab.label}
-                </div>
-              ))}
-              <div style={{ flex: 1, borderBottom: '1px solid var(--line)' }} />
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.06em', borderBottom: '1px solid var(--line)', padding: '5px 0' }}>
-                {userAnswer.length} ch
-              </div>
-            </div>
-
-            {/* Textarea + voice */}
+            
             <VoiceTextarea
               value={userAnswer}
               onChangeValue={setUserAnswer}
-              placeholder="Твой ответ..."
-              disabled={isAnalyzing}
-              containerStyle={{ flex: 1 }}
-              style={{ minHeight: 160 }}
-            />
-
-            {oracleError && (
-              <div className="verdict-box crit" style={{ flexShrink: 0 }}>
-                <div className="k">Error</div>
-                <div className="v" style={{ color: 'var(--rust)', fontSize: 12 }}>
-                  Oracle: {oracleError}
-                </div>
-              </div>
-            )}
-
-            {/* Submit + skip row */}
-            <div style={{ display: 'flex', gap: 10, flexShrink: 0 }}>
-              <button
-                className="btn btn-ghost btn-tall"
-                onClick={skipCurrentQuestion}
-                disabled={isAnalyzing || isHintLoading}
-                style={{ flexShrink: 0 }}
-              >
-                skip · −0.5 <Icons.Energy />
-              </button>
+              placeholder="Напишите ответ на русском или английском...
               
-              <button
-                className="btn btn-ghost btn-tall"
-                onClick={handleIDontKnow}
-                disabled={isAnalyzing || isHintLoading}
-                style={{
-                  flexShrink: 0,
-                  color: 'var(--rust)',
-                  borderColor: 'var(--rust-dim)',
-                  background: 'var(--rust-bed)',
-                  transition: '100ms ease',
-                  cursor: 'pointer',
-                  opacity: (isAnalyzing || isHintLoading) ? 0.6 : 1,
-                }}
-              >
-                <Icons.Help /> Я не знаю
-              </button>
-
-              <button
-                className="cta-jumbo"
-                onClick={handleEvaluate}
-                disabled={isAnalyzing || isHintLoading || !userAnswer.trim()}
-                style={{ flex: 1, justifyContent: 'center', opacity: (isAnalyzing || isHintLoading || !userAnswer.trim()) ? 0.4 : 1 }}
-              >
-                {isAnalyzing ? 'Oracle is analyzing...' : 'Submit to Oracle'}
-                {!isAnalyzing && <span className="arrow">›</span>}
-              </button>
+Советы:
+• Объясни концепт своими словами
+• Добавь конкретный пример кода или сценарий
+• Укажи trade-offs и альтернативы"
+              disabled={isAnalyzing}
+              containerStyle={{ flex: 1, display: 'flex', flexDirection: 'column' }}
+              style={{ flex: 1, minHeight: '100%', resize: 'none' }}
+              className="field vault-input"
+            />
+            
+            <div className="editor-actions">
+              <div className="meter">
+                <div className="row"><span className="dot" /><span>Oracle · Groq · llama-3.3-70b</span></div>
+              </div>
             </div>
           </div>
         ) : (
-          /* Result state — feedback + expert explanation in center */
-          <div style={{ flex: 1, overflowY: 'auto', padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-
-            {/* Score + verdict row */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexShrink: 0 }}>
-              <div
-                className={`score lg ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'ok' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'warn' : 'crit'}`}
-                style={{ fontSize: 48, minWidth: 88, padding: '10px 18px', flexShrink: 0 }}
-              >
+          <div style={{ flex: 1, overflowY: 'auto', padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 16, position: 'relative', zIndex: 2 }}>
+            {/* Score reveal */}
+            <div className="score-reveal" style={{ borderColor: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal-dim)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--amber-dim)' : 'var(--rust-dim)' }}>
+              <div className="kh" style={{ color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--amber)' : 'var(--rust)' }}>
+                ORACLE VERDICT
+              </div>
+              <div className="num" style={{ color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--amber)' : 'var(--rust)' }}>
                 {evaluation.score}
               </div>
-              <div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase' as const, fontWeight: 700,
-                  color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--hazard)' : 'var(--rust)',
-                  marginBottom: 6 }}>
-                  {evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'Excellent · Oracle Approved' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'Acceptable · Pass' : 'Failed · Answer Archived'}
-                </div>
-                <div style={{ display: 'flex', gap: 6 }}>
-                  {evaluation.score >= SCORE_PERFECT_THRESHOLD
-                    ? <span className="stamp approved" style={{ fontSize: 9 }}>Graded</span>
-                    : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
-                      ? <span className="stamp warn" style={{ fontSize: 9 }}>Pass</span>
-                      : <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', letterSpacing: '0.08em' }}>Saved to Archive · refactor for +10 ◈</span>
-                  }
-                </div>
+              <div className="tier" style={{ color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--amber)' : 'var(--rust)' }}>
+                {evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'EXCELLENT · APPROVED' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'ACCEPTABLE · PASS' : 'FAILED · ARCHIVED'}
               </div>
             </div>
 
-            {/* Your Answer */}
-            <div style={{
-              background: 'var(--bg-03)',
-              border: '1px solid var(--line)',
-              borderRadius: 'var(--r-md)',
-              padding: '14px 18px',
-              flexShrink: 0,
-            }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', fontWeight: 700, marginBottom: 8 }}>
-                ● YOUR ANSWER
-              </div>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13.5, color: 'var(--ink-02)', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
-                {userAnswer}
-              </div>
-            </div>
-
-            {/* Oracle Feedback — always visible, prominent */}
-            <div style={{
-              background: 'var(--bg-00)',
-              border: '1px solid var(--line)',
-              borderLeft: `3px solid ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--hazard)' : 'var(--rust)'}`,
-              borderRadius: 'var(--r-md)',
-              padding: '14px 18px',
-              flexShrink: 0,
-            }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', fontWeight: 700, marginBottom: 8 }}>
+            {/* Oracle Feedback */}
+            <div style={{ background: 'var(--bg-00)', border: '1px solid var(--line)', borderLeft: `3px solid ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--amber)' : 'var(--rust)'}`, borderRadius: 'var(--r-md)', padding: '14px 18px' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-04)', fontWeight: 700, marginBottom: 8 }}>
                 ● ORACLE FEEDBACK
               </div>
-              <div className="markdown-body" style={{ fontFamily: 'var(--font-sans)', fontSize: 15, color: 'var(--ink-01)', lineHeight: 1.65 }}>
+              <div className="markdown-body" style={{ fontFamily: 'var(--font-sans)', fontSize: 14.5, color: 'var(--ink-01)', lineHeight: 1.65 }}>
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{evaluation.feedback}</ReactMarkdown>
               </div>
             </div>
 
-            {/* Expert explanation — the main educational block */}
+            {/* Tech Lead Explanation */}
             {mentorExplanation && (
-              <div style={{
-                background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 25%, transparent), var(--bg-01))',
-                border: '1px solid var(--amber-faint)',
-                borderLeft: '3px solid var(--amber)',
-                borderRadius: 'var(--r-md)',
-                padding: '14px 18px',
-                flexShrink: 0,
-                boxShadow: '0 0 14px var(--amber-glow)',
-              }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 8 }}>
+              <div style={{ background: 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 25%, transparent), var(--bg-01))', border: '1px solid var(--amber-faint)', borderLeft: '3px solid var(--amber)', borderRadius: 'var(--r-md)', padding: '14px 18px', boxShadow: '0 0 14px var(--amber-glow)' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--amber)', fontWeight: 700, marginBottom: 8 }}>
                   ● TECH LEAD'S EXPLANATION
                 </div>
-                <div className="markdown-body" style={{ fontFamily: 'var(--font-sans)', fontSize: 14.5, color: 'var(--ink-02)', lineHeight: 1.7 }}>
+                <div className="markdown-body" style={{ fontFamily: 'var(--font-sans)', fontSize: 14, color: 'var(--ink-02)', lineHeight: 1.65 }}>
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>{mentorExplanation}</ReactMarkdown>
                 </div>
               </div>
             )}
-
-            {/* Claim */}
-            <button className="cta-jumbo" onClick={handleClaim} style={{ alignSelf: 'flex-start', flexShrink: 0 }}>
-              Claim EXP &amp; Next <span className="arrow">›</span>
-            </button>
           </div>
         )}
       </div>
 
-      {/* Oracle panel proxy — pass state to right */}
-      {/* State is passed via prop-drilling through ArenaPage */}
+      {/* ─── Bottom Action ─── */}
+      <div className="arena-action" style={{ gridTemplateColumns: !evaluation ? '1fr auto auto auto' : '1fr auto' }}>
+        <div className="progress">
+          <div className="pl">
+            <span>ROUND <b>{currentRound} / {totalRounds}</b></span>
+            <span>·</span>
+            <span>SESSION XP <b className="teal">+{sessionXP}</b></span>
+            {sessionFails > 0 && (
+              <><span>·</span><span className="rust" style={{ color: 'var(--rust)' }}>FAILS <b>{sessionFails}</b></span></>
+            )}
+          </div>
+          <div className="track" style={{ width: 200 }}><div className="fill" style={{ width: `${((currentRound - 1) / totalRounds) * 100}%` }} /></div>
+        </div>
+
+        {!evaluation ? (
+          <>
+            <button className="btn btn-ghost btn-tall" style={{ flexShrink: 0 }} onClick={skipCurrentQuestion} disabled={isAnalyzing || isHintLoading}>
+              skip · −0.5 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </button>
+            <button className="btn btn-tall" style={{ flexShrink: 0, color: 'var(--rust)', borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)' }} onClick={handleIDontKnow} disabled={isAnalyzing || isHintLoading}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+              Я не знаю
+            </button>
+            <button className="cta-jumbo" style={{ flex: 1, justifyContent: 'center' }} onClick={handleEvaluate} disabled={isAnalyzing || isHintLoading || !userAnswer.trim()}>
+              {isAnalyzing ? 'Oracle is analyzing...' : 'Submit to Oracle'} {!isAnalyzing && <span className="arrow">›</span>}
+            </button>
+          </>
+        ) : (
+          <button className="cta-jumbo" style={{ flex: 1, justifyContent: 'center' }} onClick={handleClaim}>
+            Claim EXP &amp; Next <span className="arrow">›</span>
+          </button>
+        )}
+      </div>
+
     </div>
   );
 };
@@ -695,6 +560,19 @@ export const ArenaPage = () => {
   const [sessionFails, setSessionFails] = useState(0);
   const [showSessionSummary, setShowSessionSummary] = useState(false);
 
+  const faction = useGameStore(s => s.faction);
+  const selectedCategories = useGameStore(s => s.selectedCategories);
+  const setSelectedCategories = useGameStore(s => s.actions.setSelectedCategories);
+
+  useEffect(() => {
+    if (faction && selectedCategories.length === 0) {
+      const cats = FACTION_CATS[faction as keyof typeof FACTION_CATS] ?? [];
+      if (cats.length > 0) {
+        setSelectedCategories(cats);
+      }
+    }
+  }, [faction, selectedCategories, setSelectedCategories]);
+
   const {
     isAnalyzing,
     evaluation,
@@ -704,7 +582,6 @@ export const ArenaPage = () => {
     handleClaim,
     isHintLoading,
     hintText,
-    hintError,
     handleGetHint,
     handleIDontKnow
   } = useEvaluateAnswer();
@@ -754,13 +631,11 @@ export const ArenaPage = () => {
       <ArenaCenter
         isAnalyzing={isAnalyzing}
         evaluation={evaluation}
-        oracleError={oracleError}
         handleEvaluate={handleEvaluate}
         handleClaim={handleClaimWithSession}
         mentorExplanation={mentorExplanation}
         isHintLoading={isHintLoading}
         hintText={hintText}
-        hintError={hintError}
         handleGetHint={handleGetHint}
         handleIDontKnow={handleIDontKnow}
         currentRound={currentRound}

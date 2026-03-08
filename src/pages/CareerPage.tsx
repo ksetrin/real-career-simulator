@@ -1,10 +1,9 @@
-import { Icons } from '../shared/ui/Icons';
 import { useEffect, useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { COMPANIES } from '../shared/constants';
 import questionsData from '../data/questions';
 import type { Question } from '../shared/types';
-import { COMPANY_CERTIFIES_GRADE } from '../shared/constants/gradeSystem';
+import { COMPANY_CERTIFIES_GRADE, GRADE_ORDER, GRADE_TIER } from '../shared/constants/gradeSystem';
 import { selectGradeReadiness, selectInterviewCostMultiplier } from '../entities/player/lib/gradeCalc';
 import { GradeGateChecklist } from '../entities/player/ui/GradeGateChecklist';
 import { GradeBadge } from '../entities/player/ui/GradeBadge';
@@ -42,24 +41,20 @@ const OfferCard = ({ offer, isActive, onEquip, onRemove }: {
   offer: Offer; isActive: boolean;
   onEquip: () => void; onRemove: () => void;
 }) => (
-  <div className="rail-card" style={{ borderLeft: `3px solid ${RARITY_COLOR[offer.rarity] ?? 'var(--line)'}`, marginBottom: 8 }}>
-    <div className="rt">
-      <span style={{ color: RARITY_COLOR[offer.rarity] ?? 'var(--ink-04)' }}>
-        {offer.rarity.toUpperCase()}
-      </span>
-      <span className="grow" />
-      {isActive && <span className="pill-tag teal">Active</span>}
+  <div className={`contract-card ${isActive ? 'equip' : ''} ${offer.rarity === 'Epic' || offer.rarity === 'Legendary' ? 'rare' : ''}`} style={isActive ? undefined : { borderLeftColor: RARITY_COLOR[offer.rarity] }}>
+    <div className="id">
+      {isActive ? '▣ EQUIPPED' : `▣ ${offer.rarity.toUpperCase()}`}
     </div>
-    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 8 }}>
-      {offer.companyName}
+    <div className="nm">
+      {offer.companyName.split(' ')[0]} <em>{offer.companyName.split(' ').slice(1).join(' ')}</em>
     </div>
-    <div className="kv-grid" style={{ marginBottom: 10 }}>
-      <span className="k">EXP mult</span>   <span className="v amber">×{offer.multipliers.exp.toFixed(2)}</span>
-      <span className="k">Gold mult</span>  <span className="v amber">×{offer.multipliers.gold.toFixed(2)}</span>
-      <span className="k">Debt /wk</span>   <span className={`v${offer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{offer.techDebtPenalty}</span>
+    <div className="effects">
+      <div className="e"><span className="k">XP</span><span className="v amber">×{offer.multipliers.exp.toFixed(2)}</span></div>
+      <div className="e"><span className="k">Gold</span><span className="v amber">×{offer.multipliers.gold.toFixed(2)}</span></div>
+      <div className="e"><span className="k">Debt</span><span className={`v${offer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{offer.techDebtPenalty}/wk</span></div>
     </div>
-    <div style={{ display: 'flex', gap: 6 }}>
-      {!isActive && <button className="btn btn-amber btn-sm" onClick={onEquip}>Equip</button>}
+    <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
+      {!isActive && <button className="btn btn-sm" onClick={onEquip}>Equip</button>}
       {isActive  && <button className="btn btn-ghost btn-sm" onClick={onRemove}>Unequip</button>}
       {!isActive && <button className="btn btn-rust btn-sm" onClick={onRemove}>Discard</button>}
     </div>
@@ -79,23 +74,19 @@ const CareerLeft = () => {
   const activeRejections = rejectedInterviews.filter(r => !r.refundClaimed);
 
   return (
-    <div className="scroll">
-      <div className="rail-card" style={{ marginBottom: 0 }}>
-        <div className="rt"><span>EMPLOYMENT STATUS</span></div>
+    <div className="scroll" style={{ padding: 0 }}>
+      <div className="left-sect">
+        <div className="h"><span>EMPLOYMENT STATUS</span></div>
         {activeOffer ? (
-          <>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--teal)', marginBottom: 4 }}>
-              Employed
+          <div className="contract-card equip">
+            <div className="id">▣ EQUIPPED</div>
+            <div className="nm">{activeOffer.companyName.split(' ')[0]} <em>{activeOffer.companyName.split(' ').slice(1).join(' ')}</em></div>
+            <div className="effects">
+              <div className="e"><span className="k">XP</span><span className="v amber">×{activeOffer.multipliers.exp.toFixed(2)}</span></div>
+              <div className="e"><span className="k">Gold</span><span className="v amber">×{activeOffer.multipliers.gold.toFixed(2)}</span></div>
+              <div className="e"><span className="k">Debt</span><span className={`v${activeOffer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{activeOffer.techDebtPenalty}/wk</span></div>
             </div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)', marginBottom: 6 }}>
-              {activeOffer.companyName}
-            </div>
-            <div className="kv-grid">
-              <span className="k">EXP</span>  <span className="v amber">×{activeOffer.multipliers.exp.toFixed(2)}</span>
-              <span className="k">Gold</span> <span className="v amber">×{activeOffer.multipliers.gold.toFixed(2)}</span>
-              <span className="k">Debt</span> <span className={`v${activeOffer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{activeOffer.techDebtPenalty}/wk</span>
-            </div>
-          </>
+          </div>
         ) : (
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-05)', letterSpacing: '0.06em', lineHeight: 1.5 }}>
             Freelancer · No active contract.<br/>
@@ -103,6 +94,23 @@ const CareerLeft = () => {
           </div>
         )}
       </div>
+
+      {offers.length > 0 && (
+        <div className="left-sect">
+          <div className="h">INVENTORY · {offers.length} STORED</div>
+          <div className="contracts-list">
+            {offers.map(o => (
+              <OfferCard
+                key={o.id}
+                offer={o}
+                isActive={activeOffer?.id === o.id}
+                onEquip={() => equipOffer(o.id)}
+                onRemove={() => removeOffer(o.id)}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ── Recovery Mode — one card per pending rejection ── */}
       {activeRejections.map(r => {
@@ -113,95 +121,57 @@ const CareerLeft = () => {
         const refundAmount = Math.floor(r.entryCost * 0.5);
 
         return (
-          <div
-            key={r.companyId}
-            className="rail-card"
-            style={{ marginTop: 14, borderLeft: '3px solid var(--rust)' }}
-          >
-            <div className="rt">
-              <span style={{ color: 'var(--rust)' }}>RECOVERY · POST-MORTEM</span>
-              <span className="grow" />
-              <span className="pill-tag" style={{ color: 'var(--rust)', borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)' }}>
-                REJECTED
-              </span>
-            </div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
-              {r.companyName}
-            </div>
-            <div className="kv-grid" style={{ marginBottom: 10 }}>
-              <span className="k">Score</span>
-              <span className="v rust">{r.score}</span>
-              <span className="k">Focus</span>
-              <span className="v" style={{ textTransform: 'uppercase' as const, letterSpacing: '0.06em' }}>{r.weakestCategory}</span>
-              <span className="k">Refund</span>
-              <span className="v teal">+{refundAmount} ◈</span>
-            </div>
-
-            {/* Progress tracker */}
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const, marginBottom: 6 }}>
-              RECOVERY QUESTIONS · {passedIds.length}/{r.recoveryQuestionIds.length}
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5, marginBottom: 10 }}>
-              {r.recoveryQuestionIds.map((qId, i) => {
-                const isPassed = archiveLogs.some(log => String(log.questionId) === qId && log.score >= 75);
-                const q        = allCareerQuestions.find(q => String(q.id) === qId);
-                const label    = q ? q.question.slice(0, 55) + (q.question.length > 55 ? '…' : '') : `Q-${qId}`;
-                return (
-                  <div key={qId} style={{ display: 'flex', alignItems: 'flex-start', gap: 7 }}>
-                    <div style={{
-                      flexShrink: 0, width: 16, height: 16, borderRadius: '50%', marginTop: 1,
-                      background: isPassed ? 'var(--teal)' : 'var(--bg-deepwell)',
-                      border: `1px solid ${isPassed ? 'var(--teal-dim)' : 'var(--line-soft)'}`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: 8, color: isPassed ? 'var(--bg-00)' : 'var(--ink-05)',
-                    }}>
-                      {isPassed ? '✓' : String(i + 1)}
-                    </div>
-                    <span style={{
-                      fontFamily: 'var(--font-mono)', fontSize: 9.5, lineHeight: 1.4,
-                      color: isPassed ? 'var(--teal)' : 'var(--ink-03)',
-                      letterSpacing: '0.02em',
-                    }}>
-                      {label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            {allPassed ? (
-              <button
-                className="btn btn-teal btn-sm"
-                onClick={() => claimRecoveryRefund(r.companyId)}
-                style={{ width: '100%', justifyContent: 'center' }}
-              >
-                Claim +{refundAmount} ◈ Refund ✓
-              </button>
-            ) : (
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.06em', lineHeight: 1.5 }}>
-                Ответь на все 3 вопроса с оценкой ≥ 75 в Арене чтобы получить возврат взноса.
+          <div key={r.companyId} className="left-sect">
+            <div className="h">RECOVERY · POST-MORTEM</div>
+            <div style={{ padding: '10px 12px', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: 'var(--rust)', fontWeight: 700, textTransform: 'uppercase', marginBottom: 6 }}>
+                ⚠ {r.companyName} · {r.score} · REJECTED
               </div>
-            )}
+              <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.4, marginBottom: 8 }}>
+                Не хватило {r.weakestCategory}. {r.recoveryQuestionIds.length} targeted recovery вопроса разблокированы — пройди их за {refundAmount} ◈ refund.
+              </div>
+
+              {/* Progress tracker */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 10 }}>
+                {r.recoveryQuestionIds.map((qId, i) => {
+                  const isPassed = archiveLogs.some(log => String(log.questionId) === qId && log.score >= 75);
+                  const q        = allCareerQuestions.find(q => String(q.id) === qId);
+                  const label    = q ? q.question.slice(0, 55) + (q.question.length > 55 ? '…' : '') : `Q-${qId}`;
+                  return (
+                    <div key={qId} style={{ display: 'flex', alignItems: 'flex-start', gap: 7 }}>
+                      <div style={{
+                        flexShrink: 0, width: 14, height: 14, borderRadius: '50%', marginTop: 1,
+                        background: isPassed ? 'var(--teal)' : 'var(--bg-deepwell)',
+                        border: `1px solid ${isPassed ? 'var(--teal-dim)' : 'var(--line-soft)'}`,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontSize: 8, color: isPassed ? 'var(--bg-00)' : 'var(--ink-05)', fontWeight: 700
+                      }}>
+                        {isPassed ? '✓' : String(i + 1)}
+                      </div>
+                      <span style={{
+                        fontFamily: 'var(--font-mono)', fontSize: 9.5, lineHeight: 1.4,
+                        color: isPassed ? 'var(--teal)' : 'var(--ink-03)',
+                        letterSpacing: '0.02em',
+                      }}>
+                        {label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <button
+                className="btn btn-rust btn-sm"
+                onClick={() => allPassed && claimRecoveryRefund(r.companyId)}
+                disabled={!allPassed}
+                style={{ width: '100%', justifyContent: 'center', opacity: allPassed ? 1 : 0.5 }}
+              >
+                {allPassed ? `Claim +${refundAmount} ◈ Refund ✓` : `Recovery: ${passedIds.length}/${r.recoveryQuestionIds.length} ›`}
+              </button>
+            </div>
           </div>
         );
       })}
-
-      {offers.length > 0 && (
-        <div style={{ marginTop: 14 }}>
-          <div className="t-eyebrow" style={{ marginBottom: 10 }}>
-            Offers in wallet ({offers.length})
-          </div>
-          {offers.map(o => (
-            <OfferCard
-              key={o.id}
-              offer={o}
-              isActive={activeOffer?.id === o.id}
-              onEquip={() => equipOffer(o.id)}
-              onRemove={() => removeOffer(o.id)}
-            />
-          ))}
-        </div>
-      )}
     </div>
   );
 };
@@ -211,9 +181,7 @@ const CareerCenter = () => {
   const gold            = useGameStore(s => s.gold);
   const level           = useGameStore(s => s.level);
   const raidTickets     = useGameStore(s => s.raidTickets);
-  const startRaid       = useGameStore(s => s.actions.startRaid);
   const startCompanyRaid = useGameStore(s => s.actions.startCompanyRaid);
-  const [activeId, setActiveId] = useState<string | null>(null);
 
   // Grade system
   const currentGrade               = useGameStore(s => s.currentGrade);
@@ -222,230 +190,254 @@ const CareerCenter = () => {
   const archiveLogs                = useGameStore(s => s.archiveLogs);
   const problemEvaluations         = useGameStore(s => s.problemEvaluations);
   const behavioralSessionsCompleted = useGameStore(s => s.behavioralSessionsCompleted);
-  const certifiedGrades                = useGameStore(s => s.certifiedGrades);
-  const systemDesignSessionsCompleted  = useGameStore(s => s.systemDesignSessionsCompleted);
 
   const readiness = selectGradeReadiness({
     currentGrade, targetRole, clearedQuestions, archiveLogs,
     problemEvaluations, behavioralSessionsCompleted,
   });
 
+  const nextCertCompanyId = Object.keys(COMPANY_CERTIFIES_GRADE).find(id => COMPANY_CERTIFIES_GRADE[id] === readiness.targetGrade);
+  const nextCertCompany = nextCertCompanyId ? COMPANIES.find(c => c.id === nextCertCompanyId) : null;
+  const costMultiplier = selectInterviewCostMultiplier(readiness.overall);
+
+  const [targetRoleName] = targetRole.split('-').map(s => s.toUpperCase());
+
+  // Split companies into grade gates and open market
+  const certCompanies = GRADE_ORDER.filter(g => g !== 'ungraded').map(g => Object.keys(COMPANY_CERTIFIES_GRADE).find(k => COMPANY_CERTIFIES_GRADE[k] === g)).map(id => COMPANIES.find(c => c.id === id)).filter(Boolean) as typeof COMPANIES;
+  const openMarketCompanies = COMPANIES.filter(c => !certCompanies.find(cc => cc.id === c.id));
+
   return (
-    <div style={{ flex: 1, overflowY: 'auto', padding: 22, background: 'var(--bg-deepwell)', minHeight: 0 }}>
+    <div className="career-main">
 
       {/* ── Career Header ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 16, alignItems: 'flex-start', marginBottom: 20 }}>
+      <div className="career-head">
         <div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 6, fontWeight: 700 }}>
-            05 · CAREER
-          </div>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 4 }}>
-            Career · Real Interviews
-          </div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const }}>
-            Вступительный взнос · средний балл ≥ <span style={{ color: 'var(--amber)' }}>80</span> → постоянный оффер-контракт
+          <h1>Career · Real Interviews <GradeBadge grade={currentGrade} roleId={targetRole} /></h1>
+          <div className="meta">
+            Грейд = подтверждённый уровень самостоятельности. Сертификация через <b>5 эталонных компаний</b> · вне их — <b>open market</b> для оффер-контрактов.
           </div>
         </div>
-        <div style={{ textAlign: 'right' as const, fontFamily: 'var(--font-mono)' }}>
-          <div style={{ fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'var(--ink-04)' }}>
-            Tickets
-          </div>
-          <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--orchid)', fontVariantNumeric: 'tabular-nums' as const }}>
-            {raidTickets} <Icons.Ticket />
+        <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-04)', textAlign: 'right' }}>
+            <div>Tickets <b style={{ color: 'var(--orchid)', fontSize: 18 }}>{raidTickets} 🎟</b></div>
+            <div style={{ fontSize: 8.5, color: 'var(--ink-05)' }}>+1 in 24h</div>
           </div>
         </div>
+        <a href="#cert" className="cta-jumbo" style={{ textDecoration: 'none' }}>Next Cert <span className="arrow">›</span></a>
       </div>
 
-      {/* ── Boss Raid Hero ── */}
-      <div style={{ marginBottom: 28 }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span>● BOSS RAID</span>
-          <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+      {/* ── GRADE LADDER STRIP ── */}
+      <div className="glad-wrap">
+        <div className="glh">
+          <span>▸ GRADE LADDER · CERTIFICATION PROGRESSION</span>
+          <span className="ln"></span>
+          <span className="role-pill">role <b>{targetRoleName}</b> · locked at {currentGrade}</span>
         </div>
-        <div style={{
-          display: 'grid', gridTemplateColumns: '1fr auto', gap: 20, alignItems: 'center',
-          background: `linear-gradient(135deg, color-mix(in srgb, var(--bg-01) 50%, transparent), var(--bg-01))`,
-          border: '1px solid var(--orchid-dim)',
-          borderRadius: 'var(--r-md)',
-          padding: '20px 24px',
-          boxShadow: '0 0 0 1px color-mix(in srgb, var(--amber-mid) 15%, transparent), inset 0 1px 0 var(--bg-04)',
-          overflow: 'hidden',
-          position: 'relative' as const,
-        }}>
-          <div style={{ position: 'absolute' as const, top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, var(--orchid), transparent)', opacity: 0.4 }} />
-          <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--orchid)', fontWeight: 700, marginBottom: 4 }}>
-              ▼ BOSS RAID · ROLL
-            </div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 8 }}>
-              Senior <em style={{ fontStyle: 'normal', color: 'var(--orchid)' }}>Crucible</em> · 3 вопроса
-            </div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.5, marginBottom: 16, maxWidth: 380 }}>
-              Три вопроса уровня Senior. Случайный оффер при успехе — rarity-roll зависит от уровня.
-            </div>
-            <div style={{ display: 'flex', gap: 20, fontFamily: 'var(--font-mono)', fontSize: 10, marginBottom: 16 }}>
-              {[
-                { k: 'cost',     v: '1 <Icons.Ticket />', color: 'var(--orchid)' },
-                { k: 'pass ≥',   v: '75',   color: 'var(--amber)' },
-                { k: 'reward',   v: 'offer', color: 'var(--teal)' },
-              ].map(s => (
-                <div key={s.k}>
-                  <div style={{ fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-05)' }}>{s.k}</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: s.color, fontVariantNumeric: 'tabular-nums' as const, marginTop: 2 }}>{s.v}</div>
+        <div className="glad">
+          <div className="rail"></div>
+          <div className="rail-fill" style={{ width: `${Math.min(100, Math.max(0, ((GRADE_TIER[currentGrade] - 1) / 4) * 100))}%` }}></div>
+
+          {GRADE_ORDER.filter(g => g !== 'ungraded').map((grade, idx) => {
+            const compId = Object.keys(COMPANY_CERTIFIES_GRADE).find(k => COMPANY_CERTIFIES_GRADE[k] === grade);
+            const comp = COMPANIES.find(c => c.id === compId);
+            
+            const isCert = GRADE_TIER[currentGrade] > GRADE_TIER[grade];
+            const isCurrent = currentGrade === grade;
+            const isNext = readiness.targetGrade === grade;
+            const isLocked = !isCert && !isCurrent && !isNext;
+
+            const stateClass = isCert ? 'cert' : isCurrent ? 'current' : isNext ? 'next' : 'locked';
+
+            return (
+              <div key={grade} className={`gnode ${stateClass}`}>
+                <div className="disc">
+                  {isCert ? '' : isNext ? '' : isLocked ? '' : grade[0].toUpperCase()}
+                  {isCurrent && <span className="num">{idx + 1}</span>}
                 </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', gap: 10 }}>
-              <button
-                className="btn btn-tall"
-                style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)', opacity: raidTickets > 0 ? 1 : 0.4 }}
-                disabled={raidTickets <= 0}
-                onClick={startRaid}
-              >
-                {raidTickets > 0 ? 'Enter Raid ›' : 'No tickets'}
-              </button>
-            </div>
-          </div>
-          {/* Rarity orb */}
-          <div style={{ display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 6 }}>
-            <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'radial-gradient(circle, var(--orchid) 0%, var(--bg-01) 70%)', border: '1px solid var(--orchid)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 24px color-mix(in srgb, var(--amber-mid) 40%, transparent)' }}>
-              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="var(--ink-00)" strokeWidth="1.5" strokeLinejoin="round">
-                <path d="M12 2 L14 9 L21 9 L15 13 L17 21 L12 17 L7 21 L9 13 L3 9 L10 9 Z"/>
-              </svg>
-            </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', color: 'var(--orchid)', textTransform: 'uppercase' as const }}>
-              RARITY ROLL
-            </div>
-          </div>
+                <div className="gn">{grade}</div>
+                <div className="gco">{comp?.name || 'Unknown'}</div>
+                <div className="gtier">diff {comp?.difficulty || idx + 1} · {comp?.questionsCount || 0} q · {comp?.cost || 0} ◈</div>
+                <div className="gdate">
+                  {isCert ? '✓ CERTIFIED' : isCurrent ? '★ CURRENT' : isNext ? `◌ READI ${readiness.overall}%` : `🔒 LOCKED`}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* ── Company Interviews ── */}
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
-        <span>COMPANY INTERVIEWS</span>
-        <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
-        <span style={{ fontSize: 10, color: 'var(--ink-05)' }}>AVG ≥ 80 → OFFER</span>
-      </div>
+      <div className="career-scroll">
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-        {COMPANIES.map(company => {
-          const isSelected = activeId === company.id;
-          const rarityLabel = company.offerMultiplier >= 3 ? 'Legendary' : company.offerMultiplier >= 2 ? 'Epic' : company.offerMultiplier >= 1.5 ? 'Rare' : 'Common';
+        {/* ── NEXT CERT HERO ── */}
+        {nextCertCompany && (
+          <div className="career-section" id="cert">
+            <h2><span>◌ NEXT CERTIFICATION · <span className="rust">{readiness.targetGrade.toUpperCase()}</span></span><span className="ln"></span><span className="stat">SOFT-GATE · APPLY ANYWAY ALLOWED</span></h2>
 
-          // Difficulty label covering all 5 tiers
-          const tierLabel =
-            company.difficulty >= 5 ? 'L+' :
-            company.difficulty >= 4 ? 'SR' :
-            company.difficulty >= 3 ? 'MID' :
-            company.difficulty >= 2 ? 'JR' : 'INT';
-          const tierColor = tierLabel === 'L+' ? 'var(--orchid)' : tierLabel === 'SR' ? 'var(--amber)' : 'var(--teal)';
-          const tierBed   = tierLabel === 'L+' ? 'var(--orchid-bed)' : tierLabel === 'SR' ? 'var(--amber-bed)' : 'var(--teal-bed)';
-          const tierDim   = tierLabel === 'L+' ? 'var(--orchid-dim)' : tierLabel === 'SR' ? 'var(--amber-dim)' : 'var(--teal-dim)';
-
-          // Grade certification
-          const isCertified        = certifiedGrades.includes(company.id);
-          const certifiesNextGrade = COMPANY_CERTIFIES_GRADE[company.id] === readiness.targetGrade;
-          const costMultiplier     = certifiesNextGrade ? selectInterviewCostMultiplier(readiness.overall) : 1.0;
-          const effectiveCost      = Math.ceil(company.cost * costMultiplier);
-          const canAfford          = gold >= effectiveCost;
-          const costAdjusted       = certifiesNextGrade && costMultiplier > 1.0 && company.cost > 0;
-          // System design gate (BigTech only) — shown informationally; enforcement activates once SD mini-game ships
-          const sdRequired         = company.systemDesignRequired ?? 0;
-          const sdMet              = sdRequired === 0 || systemDesignSessionsCompleted >= sdRequired;
-          // Level gate — hard lock for prestige companies
-          const levelRequired      = company.requiredLevel ?? 0;
-          const levelLocked        = levelRequired > 0 && level < levelRequired;
-          return (
-            <div
-              key={company.id}
-              onClick={() => setActiveId(isSelected ? null : company.id)}
-              className={`poster corner-ticks`}
-              style={{
-                cursor: 'pointer', transition: '120ms ease',
-                border: `1px solid ${isSelected ? 'var(--amber-dim)' : 'var(--amber-faint)'}`,
-                boxShadow: isSelected ? '0 0 0 1px var(--amber-faint), 0 0 24px var(--amber-glow), 0 4px 12px rgba(0,0,0,0.4)' : undefined,
-              }}
-            >
-              {/* Card header with logo + tier */}
-              <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginBottom: 8 }}>
-                <div style={{ width: 42, height: 42, borderRadius: 'var(--r-sm)', background: tierBed, border: `1px solid ${tierDim}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontSize: 18, color: tierColor, flexShrink: 0 }}>
-                  {company.name[0]}
+            <div className="cert-hero">
+              <div className="ch-top">
+                <div className="ch-logo">⛬</div>
+                <div className="ch-tt">
+                  <div className="kicker">▼ GRADE GATE · TIER {GRADE_TIER[readiness.targetGrade]} · DIFF {nextCertCompany.difficulty}</div>
+                  <h2>{readiness.targetGrade.charAt(0).toUpperCase() + readiness.targetGrade.slice(1)} <em>Certification</em> · {nextCertCompany.name}</h2>
+                  <div className="sub">{nextCertCompany.questionsCount} вопросов · {nextCertCompany.description}</div>
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2, flexWrap: 'wrap' as const }}>
-                    <h2 style={{ margin: 0, fontSize: 16, opacity: levelLocked ? 0.55 : 1 }}>
-                      {company.name.split(' ')[0]}{' '}
-                      <em>{company.name.split(' ').slice(1).join(' ')}</em>
-                    </h2>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.14em', color: tierColor, background: tierBed, border: `1px solid ${tierDim}`, borderRadius: 3, padding: '2px 6px' }}>{tierLabel}</span>
-                    {levelLocked && (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--rust)', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 3, padding: '2px 6px' }}>
-                        🔒 L{levelRequired}+
-                      </span>
-                    )}
-                    {isCertified && (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--teal)', background: 'var(--teal-bed)', border: '1px solid var(--teal-dim)', borderRadius: 3, padding: '2px 6px' }}>✓ CERTIFIED</span>
-                    )}
-                    {certifiesNextGrade && !isCertified && (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: 'var(--amber)', background: 'var(--amber-bed)', border: '1px solid var(--amber-dim)', borderRadius: 3, padding: '2px 6px' }}>NEXT CERT</span>
-                    )}
-                  </div>
-                  <div className="kicker" style={{ marginBottom: 0 }}>
-                    {'★'.repeat(Math.max(1, company.difficulty))} diff {company.difficulty}/5 · {company.questionsCount} q
+                <div className="ch-status">
+                  <div className="lbl">READINESS</div>
+                  <div className="v">{readiness.overall}<span className="u">%</span></div>
+                  <div className="verdict" style={{ background: readiness.overall >= 80 ? 'var(--teal-bed)' : readiness.overall >= 60 ? 'var(--hazard-bed)' : 'var(--rust-bed)', color: readiness.overall >= 80 ? 'var(--teal)' : readiness.overall >= 60 ? 'var(--hazard)' : 'var(--rust)', borderColor: readiness.overall >= 80 ? 'var(--teal-dim)' : readiness.overall >= 60 ? 'var(--hazard-dim)' : 'var(--rust-dim)' }}>
+                    {readiness.overall >= 80 ? 'HIGH CHANCE' : readiness.overall >= 60 ? 'RISKY' : 'LOW CHANCE'}
                   </div>
                 </div>
               </div>
-              <p style={{ marginTop: 0, marginBottom: 10 }}>{company.description}</p>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <span className="pill-tag amber">×{company.offerMultiplier} offer · {rarityLabel}</span>
-                <span className="pill-tag">{company.cost} ◈ entry fee</span>
-              </div>
 
-              {isSelected && (
-                <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px dashed var(--amber-faint)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    {levelLocked ? (
-                      <div className="verdict-box crit" style={{ marginTop: 0 }}>
-                        <div className="k">Level Gate</div>
-                        <div className="v rust" style={{ fontSize: 11 }}>
-                          Требуется уровень {levelRequired} · у тебя {level}
-                        </div>
-                      </div>
-                    ) : canAfford ? (
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
-                        {effectiveCost === 0
-                          ? <span style={{ color: 'var(--teal)' }}>Free entry</span>
-                          : <>Entry fee: <span style={{ color: costAdjusted ? 'var(--rust)' : 'var(--amber)' }}>{effectiveCost} ◈</span>
-                            {costAdjusted && <span style={{ color: 'var(--rust)', marginLeft: 4 }}>(readiness {readiness.overall}%)</span>}</>
-                        }
-                      </div>
-                    ) : (
-                      <div className="verdict-box crit" style={{ marginTop: 0 }}>
-                        <div className="k">Insufficient Gold</div>
-                        <div className="v rust" style={{ fontSize: 11 }}>Need {effectiveCost} ◈ · have {gold} ◈</div>
-                      </div>
-                    )}
-                    {sdRequired > 0 && !levelLocked && (
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: sdMet ? 'var(--teal)' : 'var(--amber)' }}>
-                        {sdMet
-                          ? `✓ System Design · ${systemDesignSessionsCompleted}/${sdRequired} sessions`
-                          : `◎ System Design · ${systemDesignSessionsCompleted}/${sdRequired} sessions (coming soon)`}
-                      </div>
-                    )}
+              <div className="ch-body">
+                <GradeGateChecklist readiness={readiness} variant="hero" />
+
+                <div className="ch-action">
+                  <div className="row">
+                    <span className="k">Entry fee</span>
+                    <span className="v">
+                      {costMultiplier > 1.0 && <span className="strike">{nextCertCompany.cost} ◈</span>}
+                      <span className={costMultiplier > 1.5 ? 'rust' : costMultiplier > 1.0 ? 'hazard' : 'teal'}>{Math.ceil(nextCertCompany.cost * costMultiplier)} ◈</span>
+                    </span>
                   </div>
-                  <button
-                    className="cta-jumbo"
-                    disabled={!canAfford || levelLocked}
-                    onClick={e => { e.stopPropagation(); startCompanyRaid(company.id, effectiveCost); }}
-                    style={{ opacity: (canAfford && !levelLocked) ? 1 : 0.4, flexShrink: 0 }}
-                  >
-                    {levelLocked ? `🔒 L${levelRequired} Required` : 'Start Interview'} <span className="arrow">›</span>
-                  </button>
+                  <div className="row">
+                    <span className="k">Multiplier · Readiness &lt; 60%</span>
+                    <span className={`v ${costMultiplier > 1.5 ? 'rust' : costMultiplier > 1.0 ? 'hazard' : 'teal'}`}>× {costMultiplier.toFixed(1)}</span>
+                  </div>
+                  <div className="row">
+                    <span className="k">Pass threshold</span>
+                    <span className="v teal">avg ≥ 80</span>
+                  </div>
+
+                  {!readiness.allHardRequirementsMet && (
+                    <div className="warn">
+                      <span className="wic">!</span>
+                      <div>
+                        <b>Missing hard requirements.</b><br/>
+                        You can still attempt the interview, but your chances are lower and the fee is multiplied.
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="btns">
+                    <button 
+                      className="btn btn-submit"
+                      disabled={gold < Math.ceil(nextCertCompany.cost * costMultiplier)}
+                      onClick={() => startCompanyRaid(nextCertCompany.id, Math.ceil(nextCertCompany.cost * costMultiplier))}
+                      style={{ width: '100%', opacity: gold < Math.ceil(nextCertCompany.cost * costMultiplier) ? 0.5 : 1 }}
+                    >
+                      {gold < Math.ceil(nextCertCompany.cost * costMultiplier) ? 'Insufficient Gold' : 'Submit & Enter Raid ›'}
+                    </button>
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
-          );
-        })}
+          </div>
+        )}
+
+        {/* ── CERTIFICATION PATH ── */}
+        <div className="career-section">
+          <h2><span>CERTIFICATION PATH · 5 GRADE GATES</span><span className="ln"></span><span className="stat">{GRADE_TIER[currentGrade] - 1} ✓ · 1 ◌ · {5 - Math.max(1, GRADE_TIER[currentGrade])} 🔒</span></h2>
+          <div className="cpath">
+            {certCompanies.map((comp) => {
+              const grade = COMPANY_CERTIFIES_GRADE[comp.id];
+              const isCertified = GRADE_TIER[currentGrade] > GRADE_TIER[grade];
+              const isCurrent = GRADE_TIER[currentGrade] === GRADE_TIER[grade];
+              const isNext = readiness.targetGrade === grade;
+
+              const stateClass = isCertified ? 'cert' : isCurrent ? 'cur' : isNext ? 'next' : 'lock';
+
+              return (
+                <div key={comp.id} className={`cpcard ${stateClass}`}>
+                  <div className="cph">
+                    <span className={`tn ${stateClass}`}>{grade[0].toUpperCase()}</span>
+                    <span>TIER {GRADE_TIER[grade]} · {grade.toUpperCase()}</span>
+                    <span className="grow"></span>
+                  </div>
+                  <div className="cnm">{comp.name}</div>
+                  <div className="cco">{comp.questionsCount} q · {comp.cost} ◈</div>
+                  <div className="cfee">
+                    {isCertified || isCurrent ? <span className="lb">certified</span> : isNext ? <span className="lb">readi {readiness.overall}%</span> : <span className="lb">locked</span>}
+                  </div>
+                  <span className="stamp-lite">
+                    {isCertified ? '✓ certified' : isCurrent ? '★ current' : isNext ? '◌ pending' : '🔒 locked'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ── OPEN MARKET ── */}
+        <div className="career-section">
+          <h2><span>● LIVE · OPEN MARKET INTRUSIONS</span><span className="ln"></span><span className="stat">OFFERS ONLY · NO GRADE CHANGE</span></h2>
+          <div className="company-grid">
+            {openMarketCompanies.map(comp => {
+              // Level gate — hard lock for prestige companies
+              const levelRequired = comp.requiredLevel ?? 0;
+              const levelLocked   = levelRequired > 0 && level < levelRequired;
+              const canAfford     = gold >= comp.cost;
+
+              // tier style logic
+              const tierLabel = comp.difficulty >= 5 ? 'L+' : comp.difficulty >= 4 ? 'SR' : comp.difficulty >= 3 ? 'MID' : comp.difficulty >= 2 ? 'JR' : 'INT';
+              const tierClass = tierLabel === 'L+' ? 'lvl-l' : tierLabel === 'SR' ? 'lvl-s' : tierLabel === 'MID' ? 'lvl-m' : 'lvl-j';
+
+              // Logo mapping
+              const logoText = comp.name[0];
+              let logoClass = '';
+              if (comp.name.toLowerCase().includes('google')) logoClass = 'google';
+              else if (comp.name.toLowerCase().includes('meta')) logoClass = 'meta';
+              else if (comp.name.toLowerCase().includes('yandex')) logoClass = 'yandex';
+              else if (comp.name.toLowerCase().includes('avito')) logoClass = 'avito';
+              else if (comp.name.toLowerCase().includes('sber')) logoClass = 'sber';
+              else if (comp.name.toLowerCase().includes('ozon')) logoClass = 'ozon';
+              else if (comp.name.toLowerCase().includes('kaspersky')) logoClass = 'kasp';
+              else if (comp.name.toLowerCase().includes('vk')) logoClass = 'vk';
+              else if (comp.name.toLowerCase().includes('t-bank')) logoClass = 't-bank';
+
+              return (
+                <article key={comp.id} className={`co ${levelLocked ? 'locked' : 'active'}`}>
+                  <div className="head">
+                    <div className={`logo ${logoClass}`}>{logoText}</div>
+                    <div className="nm">
+                      <h3>{comp.name}</h3>
+                      <div className="role">{tierLabel} · {comp.difficulty}/5 Diff</div>
+                    </div>
+                    <span className={`tier ${tierClass}`}>{tierLabel}</span>
+                  </div>
+                  <div className="readi">
+                    <span className="lb">READI</span>
+                    <div className="track teal" style={{ gridColumn: 'span 1' }}>
+                      <div className="fill" style={{ width: `${readiness.overall}%` }}></div>
+                    </div>
+                    <span className="v teal">{readiness.overall}</span>
+                  </div>
+                  <div className="grid">
+                    <span className="k">Questions</span><span className="v">{comp.questionsCount}</span>
+                    <span className="k">Entry</span><span className="v">{comp.cost} ◈</span>
+                    <span className="k">Offer · XP</span><span className="v amber">×{comp.offerMultiplier.toFixed(2)}</span>
+                    <span className="k">Level req</span><span className="v">{levelRequired > 0 ? `L ${levelRequired}` : 'None'}</span>
+                  </div>
+                  <div className="ft">
+                    <span className="cost">
+                      {levelLocked ? `requires L${levelRequired}` : `cost · 1 🎟 + ${comp.cost} ◈`}
+                    </span>
+                    <button 
+                      className="btn btn-teal"
+                      disabled={levelLocked || !canAfford || raidTickets <= 0}
+                      onClick={() => startCompanyRaid(comp.id, comp.cost)}
+                      style={{ opacity: (levelLocked || !canAfford || raidTickets <= 0) ? 0.5 : 1 }}
+                    >
+                      {levelLocked ? 'locked' : 'apply ›'}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
       </div>
     </div>
   );
@@ -460,27 +452,22 @@ const CareerRight = () => {
   const problemEvaluations         = useGameStore(s => s.problemEvaluations);
   const behavioralSessionsCompleted = useGameStore(s => s.behavioralSessionsCompleted);
 
+  const [showHelp, setShowHelp] = useState(false);
+
   const readiness = selectGradeReadiness({
     currentGrade, targetRole, clearedQuestions, archiveLogs,
     problemEvaluations, behavioralSessionsCompleted,
   });
 
   return (
-    <div className="scroll">
-      {/* Grade progress badge */}
-      <div style={{ marginBottom: 12 }}>
-        <GradeBadge grade={currentGrade} roleId={targetRole} />
-      </div>
-
+    <div className="scroll" style={{ padding: 0 }}>
       {/* Grade readiness checklist — self-contained rail-card, no outer wrapper */}
       {readiness.gateConfig && (
-        <div style={{ marginBottom: 14 }}>
-          <GradeGateChecklist readiness={readiness} />
-        </div>
+        <GradeGateChecklist readiness={readiness} variant="sidebar" />
       )}
 
       {/* Offer rarities */}
-      <div className="rail-card" style={{ marginTop: 8 }}>
+      <div className="rail-card" style={{ marginTop: 14 }}>
         <div className="rt"><span>OFFER RARITIES</span></div>
         <div className="kv-grid">
           <span className="k" style={{ color: 'var(--amber)' }}>Legendary</span><span className="v amber">×3.5 EXP</span>
@@ -490,18 +477,23 @@ const CareerRight = () => {
         </div>
       </div>
 
-      <div className="rail-card" style={{ marginTop: 8, borderLeft: '3px solid var(--rust)' }}>
+      <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--rust)' }}>
         <div className="rt"><span style={{ color: 'var(--rust)' }}>Debt Warning</span></div>
         <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.55 }}>
           Редкие офферы (Epic, Legendary) начисляют техдолг каждую неделю. Следи за балансом в Архиве.
         </div>
       </div>
 
-      <div className="instruction" style={{ marginTop: 8 }}>
-        <div className="lbl">Soft Gates</div>
-        <div className="body">
-          Низкая готовность увеличивает стоимость входа (<em>×1.5</em> при 60–79%, <em>×2.0</em> при &lt;60%). Кнопка никогда не блокируется.
+      <div className="instruction" style={{ margin: '14px 14px 0', cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
+        <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
+          <span>{showHelp ? '▾' : '▸'} Soft Gates</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
         </div>
+        {showHelp && (
+          <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
+            Низкая готовность увеличивает стоимость входа (<em>×1.5</em> при 60–79%, <em>×2.0</em> при &lt;60%). Кнопка никогда не блокируется.
+          </div>
+        )}
       </div>
     </div>
   );
@@ -512,7 +504,7 @@ export const CareerPage = () => {
   return (
     <PanelLayout
       leftLabel="Offers · Contracts"
-      rightLabel="Career · Guide"
+      rightLabel="Grade Readiness · Inspector"
       left={<CareerLeft />}
       right={<CareerRight />}
     >

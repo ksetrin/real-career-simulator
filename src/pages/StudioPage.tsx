@@ -7,12 +7,7 @@ import { computeReadiness, getTopWeaknesses } from '../entities/archive/lib/weak
 import type { ViewType } from '../shared/types';
 import type { ReactNode } from 'react';
 
-const FACTION_STUDIO_BUFF: Record<string, { label: string; value: string }> = {
-  frontend:  { label: 'Frontend Federation', value: '×1.10 PR Points в Live Code и Code Review' },
-  backend:   { label: 'Backend Brotherhood',  value: '×1.10 Mock ₿ за Backend вопросы' },
-  devops:    { label: 'DevOps Division',       value: '×1.15 reward · pressure mode active' },
-  fullstack: { label: 'Fullstack Freelancers', value: 'balanced pool — все треки равны' },
-};
+import { FACTION_STUDIO_BUFF } from '../shared/constants/factions';
 
 const s: CSSProperties = { display: 'block' };
 
@@ -81,49 +76,31 @@ interface Track {
 }
 
 const PreviewQuiz = () => (
-  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 5, padding: '0 14px' }}>
-    {['var(--teal)', 'var(--line)', 'var(--line)'].map((c, i) => (
-      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <div style={{ width: 10, height: 10, borderRadius: 2, border: `1px solid ${c}`, background: c !== 'var(--line)' ? 'var(--teal-bed)' : 'transparent', flexShrink: 0 }} />
-        <div style={{ height: 4, flex: 1, background: c !== 'var(--line)' ? 'var(--teal-bed)' : 'var(--line)', borderRadius: 2, opacity: c !== 'var(--line)' ? 1 : 0.5 }} />
-        {i === 0 && <span style={{ fontFamily: 'var(--font-mono)', fontSize: 7, color: 'var(--teal)', letterSpacing: '0.1em' }}>✓</span>}
-      </div>
-    ))}
+  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4, padding: '0 11px', width: '100%' }}>
+    <div className="mc-bar"><div className="mc-box chk">✓</div><div className="mc-line on" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--teal)', whiteSpace: 'nowrap' }}>CORRECT</span></div>
+    <div className="mc-bar"><div className="mc-box" /><div className="mc-line off" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', whiteSpace: 'nowrap' }}>SKIP</span></div>
+    <div className="mc-bar"><div className="mc-box" /><div className="mc-line off" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', whiteSpace: 'nowrap' }}>SKIP</span></div>
   </div>
 );
 
 const PreviewLab = () => (
-  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6, padding: '0 14px', overflow: 'hidden' }}>
-    {[
-      { label: 'JSX',         color: 'var(--teal)',   done: true  },
-      { label: 'useState',    color: 'var(--teal)',   done: true  },
-      { label: 'useEffect',   color: 'var(--amber)',  done: false },
-      { label: 'Fiber',       color: 'var(--orchid)', done: false },
-      { label: 'useCallback', color: 'var(--hazard)', done: false },
-    ].map((node, i) => (
-      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
-        <div style={{ padding: '2px 7px', border: `1px solid ${node.done ? node.color : 'var(--line)'}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 7, color: node.done ? node.color : 'var(--ink-05)', background: node.done ? `${node.color}15` : 'transparent', whiteSpace: 'nowrap', letterSpacing: '0.06em' }}>
-          {node.done ? '✓ ' : ''}{node.label}
-        </div>
-        {i < 4 && <span style={{ color: 'var(--ink-05)', fontSize: 8 }}>→</span>}
-      </div>
-    ))}
-  </div>
+  <>
+    <span className="tree-node m">PROTO</span>
+    <span className="tree-arrow">→</span>
+    <span className="tree-node m">SCOPE</span>
+    <span className="tree-arrow">→</span>
+    <span className="tree-node l">CLOSURE</span>
+    <span className="tree-arrow">→</span>
+    <span className="tree-node locked">FIBER</span>
+  </>
 );
 
 const PreviewProblems = () => (
-  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 14px', gap: 6, overflow: 'hidden' }}>
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9 }}>
-      <span style={{ color: 'var(--teal)' }}>✓ test_sum_positive</span>
-      <span style={{ color: 'var(--ink-04)' }}>0.1ms</span>
-    </div>
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9 }}>
-      <span style={{ color: 'var(--teal)' }}>✓ test_sum_negative</span>
-      <span style={{ color: 'var(--ink-04)' }}>0.2ms</span>
-    </div>
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9 }}>
-      <span style={{ color: 'var(--teal)' }}>✓ test_large_integers</span>
-      <span style={{ color: 'var(--ink-04)' }}>0.3ms</span>
+  <div style={{ padding: '0 11px', width: '100%' }}>
+    <div className="lc-prev">
+      <div><span className="fn">flatDeep</span>(arr, depth) {'{'}</div>
+      <div className="ok">  ✓ test_nested_3 — 0.02s</div>
+      <div className="ok">  ✓ test_empty — 0.00s</div>
     </div>
   </div>
 );
@@ -283,89 +260,61 @@ const LOCKED_TRACKS: LockedTrack[] = [
 
 // ── Preview visualizations per track ────────────────────────────────────────
 
-const PreviewMockInterview = ({ hasRuns }: { hasRuns: boolean }) => (
-  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', padding: '0 14px', gap: 4 }}>
-    {[
-      { l: 'R1 · HR',   done: hasRuns, now: false },
-      { l: 'R2 · TECH', done: false,   now: true  },
-      { l: 'R3 · SD',   done: false,   now: false },
-    ].map((seg, i) => (
-      <div key={i} style={{ flex: 1, height: 20, borderRadius: 3, position: 'relative', background: seg.done ? 'var(--teal-bed)' : seg.now ? 'var(--amber-bed)' : 'var(--bg-01)', border: `1px solid ${seg.done ? 'var(--teal-dim)' : seg.now ? 'var(--amber-dim)' : 'var(--line)'}` }}>
-        <div style={{ position: 'absolute', left: 4, top: 3, fontFamily: 'var(--font-mono)', fontSize: 8, color: seg.done ? 'var(--teal)' : seg.now ? 'var(--amber)' : 'var(--ink-05)', letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{seg.l}</div>
-      </div>
-    ))}
-  </div>
+const PreviewMockInterview = () => (
+  <>
+    <span className="rnd-chip r1">R1 · HR</span>
+    <span style={{ fontSize: 11, color: 'var(--ink-05)' }}>→</span>
+    <span className="rnd-chip r2">R2 · TECHNICAL</span>
+    <span style={{ fontSize: 11, color: 'var(--ink-05)' }}>→</span>
+    <span className="rnd-chip r3">R3 · SYS DESIGN</span>
+  </>
 );
 
 const PreviewCodeReview = () => (
-  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 14px', gap: 3, overflow: 'hidden' }}>
-    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, lineHeight: 1.5 }}>
-      <span style={{ color: 'var(--ink-05)', marginRight: 8 }}>01</span>
-      <span style={{ color: 'var(--orchid)' }}>function</span>
-      <span style={{ color: 'var(--teal)' }}> twoSum</span>
-      <span style={{ color: 'var(--ink-02)' }}>(nums, target) {'{'}</span>
-    </div>
-    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, lineHeight: 1.5 }}>
-      <span style={{ color: 'var(--ink-05)', marginRight: 8 }}>02</span>
-      <span style={{ color: 'var(--orchid)' }}>  const </span>
-      <span style={{ color: 'var(--ink-02)' }}>seen = </span>
-      <span style={{ color: 'var(--orchid)' }}>new </span>
-      <span style={{ color: 'var(--amber)' }}>Map</span>
-      <span style={{ color: 'var(--ink-02)' }}>();</span>
-    </div>
-    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, lineHeight: 1.5 }}>
-      <span style={{ color: 'var(--ink-05)', marginRight: 8 }}>03</span>
-      <span style={{ color: 'var(--orchid)' }}>  for </span>
-      <span style={{ color: 'var(--ink-02)' }}>(</span>
-      <span style={{ color: 'var(--orchid)' }}>let </span>
-      <span style={{ color: 'var(--teal)' }}>i</span>
-      <span style={{ color: 'var(--ink-04)' }}> = 0; ...</span>
+  <div style={{ padding: '0 11px', width: '100%' }}>
+    <div className="diff-prev">
+      <div className="del">- const x = data.filter(i =&gt; i)</div>
+      <div className="ins">+ const x = data.filter(Boolean)</div>
+      <div className="warn">⚠ no null-check on result</div>
     </div>
   </div>
 );
 
 const PreviewSystemDesign = () => (
-  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '0 14px' }}>
-    {[
-      { label: 'Client',  color: 'var(--amber-dim)' },
-      { label: 'API GW',  color: 'var(--teal-dim)'  },
-      { label: 'DB',      color: 'var(--orchid-dim)' },
-    ].map((box, i) => (
-      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <div style={{ padding: '4px 8px', border: `1px solid ${box.color}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-03)', letterSpacing: '0.08em', background: 'var(--bg-00)', whiteSpace: 'nowrap' }}>{box.label}</div>
-        {i < 2 && <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>}
-      </div>
-    ))}
-  </div>
+  <>
+    <span className="arch-chip">Client</span>
+    <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>
+    <span className="arch-chip">API GW</span>
+    <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>
+    <span className="arch-chip">Service</span>
+    <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>
+    <span className="arch-chip">DB</span>
+  </>
 );
 
 const PreviewBehavioral = () => (
-  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: 3, padding: 8 }}>
-    {[
-      { k: 'S', v: 'Situation', color: 'var(--teal)'   },
-      { k: 'T', v: 'Task',      color: 'var(--amber)'  },
-      { k: 'A', v: 'Action',    color: 'var(--orchid)' },
-      { k: 'R', v: 'Result',    color: 'var(--hazard)' },
-    ].map(cell => (
-      <div key={cell.k} style={{ display: 'flex', alignItems: 'center', gap: 5, background: 'var(--bg-00)', borderRadius: 2, padding: '2px 6px', border: '1px solid var(--line)' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: cell.color, letterSpacing: '0.1em' }}>{cell.k}</span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{cell.v}</span>
-      </div>
-    ))}
+  <div style={{ padding: '6px 10px', width: '100%' }}>
+    <div className="star-prev">
+      <div className="star-cell"><div className="k">S</div><div className="v">SITUATION</div></div>
+      <div className="star-cell"><div className="k">T</div><div className="v">TASK</div></div>
+      <div className="star-cell"><div className="k">A</div><div className="v">ACTION</div></div>
+      <div className="star-cell"><div className="k">R</div><div className="v">RESULT</div></div>
+    </div>
   </div>
 );
 
 const PreviewSalary = () => (
-  <div style={{ height: 64, background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '0 14px' }}>
-    <div style={{ textAlign: 'center' }}>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Their offer</div>
-      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-03)', letterSpacing: '-0.02em' }}>$140k</div>
+  <div className="offer-strip">
+    <div className="offer-block theirs">
+      <span className="ob-lbl">Their offer</span>
+      <span className="ob-val">$140k</span>
     </div>
-    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--hazard)', fontWeight: 700 }}>→</div>
-    <div style={{ textAlign: 'center' }}>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Your ask</div>
-      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--hazard)', letterSpacing: '-0.02em' }}>$175k</div>
+    <span style={{ fontSize: 14, color: 'var(--hazard)', fontWeight: 700 }}>→</span>
+    <div className="offer-block yours">
+      <span className="ob-lbl">Your ask</span>
+      <span className="ob-val">$175k</span>
     </div>
+    <span className="offer-delta">+$35k</span>
   </div>
 );
 
@@ -660,13 +609,6 @@ const StudioRight = () => {
   return (
     <div className="scroll">
 
-      <div className="instruction">
-        <div className="lbl">▸ How to use Studio</div>
-        <div className="body">
-          Studio — это <em>симуляции</em>, не Арена. Они <b>не сжигают</b> SRS-очередь и <b>не пишут</b> в Архив. Ошибся в Mock — Tech Debt не растёт.
-        </div>
-      </div>
-
       {/* Faction Buff */}
       {factionBuff && (
         <div className="rail-card" style={{ marginTop: 14 }}>
@@ -720,6 +662,35 @@ const StudioRight = () => {
   );
 };
 
+// ── Design metadata per track ─────────────────────────────────────────────────
+
+const TRACK_DESIGN: Record<string, {
+  cardColor: string; iconColor: string; btnClass: string; diffBadge: string; tagLabel: string;
+}> = {
+  'lab':                { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'easy',   tagLabel: 'DEPENDENCY TREE' },
+  'training':           { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'easy',   tagLabel: 'MULTI-CHOICE' },
+  'behavioral':         { cardColor: 'c-rust',   iconColor: 'rust',   btnClass: 'btn-rust-sm',   diffBadge: 'med',    tagLabel: 'STAR METHOD' },
+  'code-review':        { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'med',    tagLabel: 'DIFF ANALYSIS' },
+  'problems':           { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'hard',   tagLabel: 'JS / TS SANDBOX' },
+  'mock-interview':     { cardColor: 'c-amber',  iconColor: 'amber',  btnClass: 'btn-amber-sm',  diffBadge: 'hard',   tagLabel: '6 Q · TIMER' },
+  'system-design':      { cardColor: 'c-orchid', iconColor: 'orchid', btnClass: 'btn-orchid-sm', diffBadge: 'expert', tagLabel: 'ARCHITECTURE' },
+  'salary-negotiation': { cardColor: 'c-gold',   iconColor: 'gold',   btnClass: 'btn-gold-sm',   diffBadge: 'expert', tagLabel: 'OFFER STRATEGY' },
+};
+
+const renderPreview = (view: string) => {
+  switch (view) {
+    case 'lab':                return <PreviewLab />;
+    case 'training':           return <PreviewQuiz />;
+    case 'behavioral':         return <PreviewBehavioral />;
+    case 'code-review':        return <PreviewCodeReview />;
+    case 'problems':           return <PreviewProblems />;
+    case 'mock-interview':     return <PreviewMockInterview />;
+    case 'system-design':      return <PreviewSystemDesign />;
+    case 'salary-negotiation': return <PreviewSalary />;
+    default:                   return null;
+  }
+};
+
 // ── Main page ─────────────────────────────────────────────────────────────────
 
 export const StudioPage = () => {
@@ -732,213 +703,164 @@ export const StudioPage = () => {
 
   const mockRuns        = archiveLogs.filter(l => l.type === 'raid');
   const mockClearsCount = mockRuns.length;
+  const mockAvg         = mockRuns.length ? Math.round(mockRuns.reduce((a, b) => a + b.score, 0) / mockRuns.length) : 0;
+  const mockBest        = mockRuns.length ? Math.max(...mockRuns.map(r => r.score)) : 0;
+
+  const freeTracks    = TRACKS.slice(0, 5);
+  const premiumTracks = TRACKS.slice(5);
+
+  const renderCard = (track: Track, isMed = false) => {
+    const d = TRACK_DESIGN[track.view];
+    if (!d) return null;
+    const isUnlocked = totalExp >= track.requiredXp;
+    const isFree     = track.view === 'lab' || track.view === 'training';
+    const runs = track.view === 'mock-interview' ? mockRuns.length : 0;
+    const avg  = track.view === 'mock-interview' ? mockAvg : 0;
+    const best = track.view === 'mock-interview' ? mockBest : 0;
+
+    return (
+      <article
+        key={track.view}
+        className={`sl-card ${d.cardColor}${isMed ? ' med' : ''}${!isUnlocked ? ' locked' : ''}`}
+        onClick={isUnlocked ? () => setCurrentView(track.view) : undefined}
+      >
+        {!isUnlocked && (
+          <div className="lock-badge">
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            {track.requiredXp} XP
+          </div>
+        )}
+        <div className="sl-prev">
+          {renderPreview(track.view)}
+        </div>
+        <div className="sl-body">
+          <div className="sl-head">
+            <div className={`sl-icon ${d.iconColor}`}>{track.icon}</div>
+            <div className="sl-title-block">
+              <div className="sl-title">{track.label}</div>
+              <div className="sl-tags"><span className={`sl-tag ${d.iconColor}`}>{d.tagLabel}</span></div>
+            </div>
+          </div>
+          <div className="sl-desc">{track.desc}</div>
+          <div className="sl-stats">
+            <div className="sl-stat"><span className="k">RUNS</span><span className="v">{runs}</span></div>
+            {isMed ? (
+              <>
+                <div className="sl-stat"><span className="k">BEST</span><span className="v">{best > 0 ? best : '—'}</span></div>
+                <div className="sl-stat"><span className="k">AVG</span><span className="v">{avg > 0 ? avg : '—'}</span></div>
+              </>
+            ) : (
+              <div className="sl-stat"><span className="k">AVG</span><span className="v">{avg > 0 ? avg : '—'}</span></div>
+            )}
+            <div className="sl-stat"><span className="nd">{runs === 0 ? (isMed ? 'START YOUR FIRST' : 'NO DATA YET') : ''}</span></div>
+          </div>
+          <div className="sl-foot">
+            <div className="sl-cost">
+              {isFree ? <>COST <span className="free">FREE</span></> : <>COST {track.cost}</>}
+            </div>
+            <span className={`diff-badge ${d.diffBadge}`}>{d.diffBadge.toUpperCase()}</span>
+            {isUnlocked
+              ? <button className={d.btnClass} onClick={e => { e.stopPropagation(); setCurrentView(track.view); }}>{track.cta.toUpperCase()}</button>
+              : <div className="btn-dim-sm">LOCKED</div>
+            }
+          </div>
+        </div>
+      </article>
+    );
+  };
 
   return (
     <PanelLayout leftLabel="Studio · Session" left={<StudioLeft />} rightLabel="Studio · Notes" rightSub="tips" right={<StudioRight />}>
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+      <div className="sl-center">
 
-        {/* Page header */}
+        {/* Header */}
         <div style={{
           padding: '14px 22px',
-          borderBottom: '1px solid var(--line)',
+          borderBottom: '1px solid var(--seam)',
           background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
           flexShrink: 0,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--amber)', fontWeight: 700 }}>
-              03 · SIM LAB
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--orchid)', fontWeight: 700, letterSpacing: '0.08em' }}>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              {prPoints} PR pts
-            </div>
-          </div>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700 }}>
+            03 · SIM LAB
+          </span>
+          <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.1em' }}>
+            {TRACKS.filter(t => totalExp >= t.requiredXp).length} TRACKS ACTIVE
+          </span>
+          <div style={{ width: 1, height: 14, background: 'var(--line)', margin: '0 4px' }} />
+          <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--orchid)', fontWeight: 700, letterSpacing: '0.08em' }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            {prPoints} PR pts
+          </span>
         </div>
 
-        {/* Track grid */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '16px 22px 22px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
-            {TRACKS.map(track => {
-              const trackRuns = track.view === 'mock-interview' ? mockRuns : [];
-              const trackAvg  = trackRuns.length
-                ? Math.round(trackRuns.reduce((a, b) => a + b.score, 0) / trackRuns.length)
-                : 0;
+        <div className="sl-scroll">
 
-              const isUnlocked = totalExp >= track.requiredXp;
+          {/* Free tracks */}
+          <div className="sl-section-head">FREE · NO FOCUS COST</div>
+          <div className="sl-row-5">
+            {freeTracks.map(track => renderCard(track, false))}
+          </div>
 
+          {/* Premium tracks */}
+          <div className="sl-section-head">PREMIUM · FULL SIMULATION</div>
+          <div className="sl-row-3">
+            {premiumTracks.map(track => renderCard(track, true))}
+          </div>
+
+          {/* Coming soon / locked tracks */}
+          <div className="sl-locked-bar">
+            <div className="sl-locked-label">COMING SOON · LOCKED</div>
+          </div>
+          <div className="sl-row-3">
+            {LOCKED_TRACKS.map(lt => {
+              const metLevel  = level >= lt.reqLevel;
+              const metClears = mockClearsCount >= lt.reqMockClears;
+              const isReady   = metLevel && metClears;
+              const cc = lt.color === 'var(--orchid)' ? 'c-orchid' : lt.color === 'var(--teal)' ? 'c-teal' : 'c-amber';
+              const ic = lt.color === 'var(--orchid)' ? 'orchid' : lt.color === 'var(--teal)' ? 'teal' : 'amber';
               return (
-                <button
-                  key={track.view}
-                  disabled={!isUnlocked}
-                  onClick={() => setCurrentView(track.view)}
-                  style={{
-                    appearance: 'none', cursor: isUnlocked ? 'pointer' : 'not-allowed', textAlign: 'left',
-                    background: 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)',
-                    border: `1px solid ${isUnlocked ? 'var(--line)' : 'var(--bg-deepwell)'}`,
-                    borderRadius: 'var(--r-md)',
-                    padding: 20,
-                    display: 'flex', flexDirection: 'column',
-                    boxShadow: isUnlocked ? 'inset 0 1px 0 var(--bg-04), 0 2px 8px rgba(0,0,0,0.35)' : 'none',
-                    transition: '140ms ease',
-                    position: 'relative', overflow: 'hidden',
-                    opacity: isUnlocked ? 1 : 0.6,
-                  }}
-                  onMouseEnter={e => {
-                    if (!isUnlocked) return;
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.borderColor = track.color;
-                    el.style.transform = 'translateY(-2px)';
-                    el.style.boxShadow = `inset 0 1px 0 var(--bg-04), 0 0 0 1px ${track.color}40, 0 8px 22px rgba(0,0,0,0.4)`;
-                  }}
-                  onMouseLeave={e => {
-                    if (!isUnlocked) return;
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.borderColor = 'var(--line)';
-                    el.style.transform = 'translateY(0)';
-                    el.style.boxShadow = 'inset 0 1px 0 var(--bg-04), 0 2px 8px rgba(0,0,0,0.35)';
-                  }}
-                >
-                  {/* Preview visualization */}
-                  {track.view === 'lab'               && <PreviewLab />}
-                  {track.view === 'mock-interview'    && <PreviewMockInterview hasRuns={mockRuns.length > 0} />}
-                  {track.view === 'code-review'       && <PreviewCodeReview />}
-                  {track.view === 'problems'          && <PreviewProblems />}
-                  {track.view === 'system-design'     && <PreviewSystemDesign />}
-                  {track.view === 'behavioral'        && <PreviewBehavioral />}
-                  {track.view === 'salary-negotiation' && <PreviewSalary />}
-                  {track.view === 'training'          && <PreviewQuiz />}
-
-                  {/* Track header: glyph + title + badge */}
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 14 }}>
-                    <div style={{
-                      width: 52, height: 52, borderRadius: 'var(--r-md)',
-                      background: track.accent,
-                      border: `1px solid ${track.color}60`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      color: track.color, flexShrink: 0,
-                      boxShadow: `inset 0 1px 0 ${track.color}30`,
-                    }}>
-                      {track.icon}
-                    </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 17, fontWeight: 600, color: 'var(--ink-00)', letterSpacing: '-0.015em', lineHeight: 1.2, marginBottom: 6 }}>
-                        {track.label}
-                      </div>
-                      <span className="pill-tag" style={{ color: track.color, borderColor: `${track.color}60`, background: track.accent }}>
-                        {track.sub}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Description */}
-                  <div style={{ flex: 1, fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.55, marginBottom: 12 }}>
-                    {track.desc}
-                  </div>
-
-                  {/* Stats row */}
-                  <div style={{ display: 'flex', gap: 16, marginBottom: 14 }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>runs</span>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: 'var(--ink-02)' }}>
-                        {trackRuns.length > 0 ? trackRuns.length : '0'}
-                      </span>
-                    </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>avg score</span>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: trackAvg >= 80 ? 'var(--teal)' : trackAvg >= 60 ? 'var(--amber)' : trackAvg > 0 ? 'var(--rust)' : 'var(--ink-05)' }}>
-                        {trackAvg > 0 ? trackAvg : '—'}
-                      </span>
-                    </div>
-                    {trackRuns.length === 0 && (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 2, justifyContent: 'flex-end' }}>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>no data yet</span>
-                      </div>
+                <article key={lt.id} className={`sl-card ${cc} locked`}>
+                  <div className="lock-badge">
+                    {isReady ? '▣ READY' : (
+                      <><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> LOCKED</>
                     )}
                   </div>
-
-                  {/* Footer: cost + CTA */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--line)', paddingTop: 12 }}>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>
-                      {isUnlocked ? <>cost: <strong style={{ color: 'var(--ink-03)' }}>{track.cost}</strong></> : <>req: <strong style={{ color: 'var(--rust)' }}>{track.requiredXp} XP</strong></>}
+                  <div className="sl-prev">
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.14em' }}>
+                      {lt.rarity}
+                    </span>
+                  </div>
+                  <div className="sl-body">
+                    <div className="sl-head">
+                      <div className={`sl-icon ${ic}`}>{lt.icon}</div>
+                      <div className="sl-title-block">
+                        <div className="sl-title">{lt.label}</div>
+                        <div className="sl-tags">
+                          <span className={`sl-tag ${ic}`}>{lt.rarity}</span>
+                        </div>
+                      </div>
                     </div>
-                    <div className={`btn btn-sm ${isUnlocked ? 'btn-ghost' : ''}`} style={{ color: isUnlocked ? track.color : 'var(--ink-05)', borderColor: isUnlocked ? undefined : 'transparent' }}>
-                      {isUnlocked ? track.cta : 'Locked'}
+                    <div className="sl-desc">{lt.desc}</div>
+                    <div className="sl-reqs">
+                      <div className="sl-req">
+                        <span className="rk">LEVEL</span>
+                        <span className={metLevel ? 'rv' : 'rf'}>{metLevel ? `L${lt.reqLevel} ✓` : `L${level} / L${lt.reqLevel}`}</span>
+                      </div>
+                      <div className="sl-req">
+                        <span className="rk">MOCK CLEARS</span>
+                        <span className={metClears ? 'rv' : 'rf'}>{metClears ? `${lt.reqMockClears}× ✓` : `${mockClearsCount} / ${lt.reqMockClears}×`}</span>
+                      </div>
                     </div>
                   </div>
-                </button>
+                </article>
               );
             })}
           </div>
 
-          {/* Locked tracks — future goals */}
-          <div style={{ marginTop: 24 }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--ink-05)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span>COMING SOON · LOCKED</span>
-              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
-              {LOCKED_TRACKS.map(lt => {
-                const metLevel    = level >= lt.reqLevel;
-                const metClears   = mockClearsCount >= lt.reqMockClears;
-                const isFullyMet  = metLevel && metClears;
-                return (
-                  <div
-                    key={lt.id}
-                    style={{
-                      background: isFullyMet
-                        ? `linear-gradient(180deg, ${lt.color}18 0%, var(--bg-01) 100%)`
-                        : 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)',
-                      border: `1px solid ${isFullyMet ? lt.color + '60' : 'var(--bg-deepwell)'}`,
-                      borderRadius: 'var(--r-md)',
-                      padding: 20,
-                      opacity: isFullyMet ? 1 : 0.65,
-                      position: 'relative',
-                    }}
-                  >
-                    {/* Lock / unlock badge */}
-                    <div style={{ position: 'absolute', top: 12, right: 12, fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase', color: isFullyMet ? lt.color : 'var(--ink-05)', background: isFullyMet ? `${lt.color}20` : 'var(--bg-00)', border: `1px solid ${isFullyMet ? lt.color + '50' : 'var(--line)'}`, borderRadius: 'var(--r-sm)', padding: '2px 6px' }}>
-                      {isFullyMet ? '▣ READY' : '🔒 LOCKED'}
-                    </div>
-
-                    {/* Header */}
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 12 }}>
-                      <div style={{ width: 52, height: 52, borderRadius: 'var(--r-md)', background: 'var(--bg-00)', border: `1px solid ${isFullyMet ? lt.color + '60' : 'var(--line)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: isFullyMet ? lt.color : 'var(--ink-05)', flexShrink: 0 }}>
-                        {lt.icon}
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 600, color: isFullyMet ? 'var(--ink-00)' : 'var(--ink-04)', letterSpacing: '-0.015em', lineHeight: 1.2, marginBottom: 6 }}>
-                          {lt.label}
-                        </div>
-                        <span className="pill-tag" style={{ color: lt.rarityColor, borderColor: `${lt.rarityColor}50`, background: `${lt.rarityColor}12`, fontSize: 8 }}>
-                          {lt.sub}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div style={{ fontSize: 11.5, color: 'var(--ink-04)', lineHeight: 1.5, marginBottom: 12 }}>
-                      {lt.desc}
-                    </div>
-
-                    {/* Requirements */}
-                    <div style={{ borderTop: '1px solid var(--line)', paddingTop: 12, display: 'flex', flexDirection: 'column' as const, gap: 6 }}>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-05)', marginBottom: 2 }}>REQUIREMENTS</div>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '2px 10px', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                        <span style={{ color: metLevel ? 'var(--teal)' : 'var(--ink-04)' }}>Level {metLevel ? '✓' : `${level} / ${lt.reqLevel}`}</span>
-                        <span style={{ color: metLevel ? 'var(--teal)' : 'var(--rust)', fontWeight: 700 }}>L{lt.reqLevel}</span>
-                        <span style={{ color: metClears ? 'var(--teal)' : 'var(--ink-04)' }}>Mock clears {metClears ? '✓' : `${mockClearsCount} / ${lt.reqMockClears}`}</span>
-                        <span style={{ color: metClears ? 'var(--teal)' : 'var(--rust)', fontWeight: 700 }}>{lt.reqMockClears}×</span>
-                      </div>
-                      {isFullyMet && (
-                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: lt.color, letterSpacing: '0.08em', marginTop: 4 }}>
-                          ▸ Requirements met — track coming in a future update
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </div>
     </PanelLayout>

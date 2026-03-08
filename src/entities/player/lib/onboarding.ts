@@ -17,25 +17,40 @@ export const STEP_ORDER: OnboardingStep[] = [
  * Maps each view to the minimum onboarding step required to access it.
  * Views not listed here are always accessible.
  */
-const UNLOCK_AT: Partial<Record<ViewType, OnboardingStep>> = {
-  // Always open: dashboard, factions, mainframe (settings)
+export const UNLOCK_AT: Record<ViewType, OnboardingStep> = {
+  dashboard:          'arena-trial',
+  settings:           'arena-trial',
+  factions:           'arena-trial',
+
+  // arena-trial: chooses faction
   arena:              'arena-trial',
-  training:           'arena-trial',
+  'learning-paths':   'arena-trial',
+  matrix:             'arena-trial',
+  talents:            'arena-trial',
+
+  // base-unlocked: 3+ questions
+  archive:            'base-unlocked',
+  'daily-challenge':  'base-unlocked',
   studio:             'base-unlocked',
-  'mock-interview':   'base-unlocked',
-  'code-review':      'base-unlocked',
-  'system-design':    'base-unlocked',
-  behavioral:         'base-unlocked',
-  'salary-negotiation': 'base-unlocked',
-  matrix:             'base-unlocked',
+
+  // expanding: Level 5+
   career:             'expanding',
-  'learning-paths':   'expanding',
-  archive:            'expanding',
-  mentor:             'expanding',
+  training:           'expanding',
   review:             'expanding',
   tavern:             'expanding',
-  'daily-challenge':  'expanding',
+  mainframe:          'expanding',
   problems:           'expanding',
+  mentor:             'expanding',
+
+  // advanced: Level 10+
+  'mock-interview':   'advanced',
+  'code-review':      'advanced',
+  behavioral:         'advanced',
+
+  // graduated: Level 15+
+  'system-design':    'graduated',
+  'salary-negotiation': 'graduated',
+  lab:                'graduated',
 };
 
 export const XP_UNLOCKS: Partial<Record<ViewType, number>> = {
@@ -56,11 +71,14 @@ export const XP_UNLOCKS: Partial<Record<ViewType, number>> = {
   'learning-paths': 300,
 };
 
-/**
- * Returns true if the given view is accessible based on total EXP.
- */
-export function isFeatureUnlocked(view: ViewType, _currentStep: OnboardingStep, totalExp: number = 0): boolean {
-  return totalExp >= (XP_UNLOCKS[view] ?? 0);
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function isFeatureUnlocked(view: ViewType, currentStep: OnboardingStep, _totalExp?: number): boolean {
+  if (currentStep === 'faction-select') {
+    return false;
+  }
+  const req = UNLOCK_AT[view];
+  if (!req) return true;
+  return STEP_ORDER.indexOf(currentStep) >= STEP_ORDER.indexOf(req);
 }
 
 /**
@@ -68,4 +86,26 @@ export function isFeatureUnlocked(view: ViewType, _currentStep: OnboardingStep, 
  */
 export function getRequiredStep(view: ViewType): OnboardingStep | null {
   return UNLOCK_AT[view] ?? null;
+}
+
+/**
+ * Returns the localized Russian requirement text for a view.
+ */
+export function getUnlockRequirementText(view: ViewType): string {
+  const req = UNLOCK_AT[view];
+  if (!req) return '';
+  switch (req) {
+    case 'arena-trial':
+      return 'Требуется выбрать фракцию';
+    case 'base-unlocked':
+      return 'Требуется ответить на 3+ вопроса на Арене';
+    case 'expanding':
+      return 'Требуется Уровень 5 (Expanding)';
+    case 'advanced':
+      return 'Требуется Уровень 10 (Advanced)';
+    case 'graduated':
+      return 'Требуется Уровень 15 (Graduated)';
+    default:
+      return '';
+  }
 }

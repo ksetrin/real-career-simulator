@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { LEARNING_PATHS } from '../features/learning-paths/data/paths';
 import { PATH_POOL_BIASES } from '../shared/constants/learningPaths';
@@ -20,15 +21,21 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
   const streak = useGameStore(s => s.streak);
   const col = activePath ? pathColor(activePath) : null;
   const currentMilestone = activePath?.milestones[completed];
+  const [showHelp, setShowHelp] = useState(false);
 
   if (!activePath) {
     return (
       <div className="scroll">
-        <div className="instruction">
-          <div className="lbl">Active · Path</div>
-          <div className="body">
-            Нет активного пути. Выбери путь из библиотеки ниже — Арена начнёт смещать вопросы к теме курса.
+        <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
+          <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
+            <span>{showHelp ? '▾' : '▸'} Active · Path</span>
+            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
           </div>
+          {showHelp && (
+            <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
+              Нет активного пути. Выбери путь из библиотеки ниже — Арена начнёт смещать вопросы к теме курса.
+            </div>
+          )}
         </div>
         <div style={{ padding: '20px 14px', textAlign: 'center' as const, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.14em', textTransform: 'uppercase' as const }}>
           NO ACTIVE PATH
@@ -38,8 +45,8 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column' as const, height: '100%', overflow: 'hidden' }}>
-      <div style={{ flex: 1, overflowY: 'auto' }}>
+    <div className="paths-main">
+      <div className="paths-scroll">
 
         {/* Current milestone */}
         <div style={{ padding: 14, borderBottom: '1px solid var(--bg-00)', boxShadow: 'inset 0 -1px 0 var(--line-soft)' }}>
@@ -165,15 +172,21 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
     return sum + p.milestones.slice(0, done).reduce((s, m) => s + m.reward, 0);
   }, 0);
   const activePath = LEARNING_PATHS.find(p => p.milestones.length > (progressMap[p.id] ?? 0) && (progressMap[p.id] ?? 0) > 0);
+  const [showHelp, setShowHelp] = useState(false);
 
   return (
     <div className="scroll">
 
-      <div className="instruction">
-        <div className="lbl">▸ HOW PATHS WORK</div>
-        <div className="body">
-          Активный путь <em>смещает</em> пул вопросов на Арене в сторону темы курса. Прогресс сохраняется. <em>Только 1 path активен</em> одновременно.
+      <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
+        <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
+          <span>{showHelp ? '▾' : '▸'} HOW PATHS WORK</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
         </div>
+        {showHelp && (
+          <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
+            Активный путь <em>смещает</em> пул вопросов на Арене в сторону темы курса. Прогресс сохраняется. <em>Только 1 path активен</em> одновременно.
+          </div>
+        )}
       </div>
 
       {/* Oracle Recommends */}

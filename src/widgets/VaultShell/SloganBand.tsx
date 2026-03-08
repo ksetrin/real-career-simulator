@@ -35,7 +35,7 @@ export const SloganBand = () => {
   return (
     <div className="slogan-band">
       <span className="marker">▼ VAULT · OS</span>
-      <span>v 1.0</span>
+      <span>v 1.0 · career simulation terminal</span>
       <div className="grow">
         <div className="marquee">{marqueeContent}</div>
       </div>

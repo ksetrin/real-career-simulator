@@ -450,13 +450,20 @@ const ArchiveLeft = ({
     .sort(([, a], [, b]) => b - a)
     .slice(0, 5);
 
+  const [showHelp, setShowHelp] = useState(false);
+
   return (
     <div className="scroll" style={{ padding: '12px 14px' }}>
-      <div className="instruction">
-        <div className="lbl">▸ Archive & Tech Debt</div>
-        <div className="body">
-          Ответы с оценкой &lt; 90 становятся <em>Tech Debt</em> через 24h. Набери ≥ {TECH_DEBT_THRESHOLD} — Arena заморозит награды. <em>Refactor</em> (переписать ответ, ≥ 90 = +10 ◈) или <em>Amnesty</em> (списать 10 записей за 500 ₿).
+      <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
+        <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
+          <span>{showHelp ? '▾' : '▸'} Archive & Tech Debt</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
         </div>
+        {showHelp && (
+          <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
+            Ответы с оценкой &lt; 90 становятся <em>Tech Debt</em> через 24h. Набери ≥ {TECH_DEBT_THRESHOLD} — Arena заморозит награды. <em>Refactor</em> (переписать ответ, ≥ 90 = +10 ◈) или <em>Amnesty</em> (списать 10 записей за 500 ₿).
+          </div>
+        )}
       </div>
       {/* Action cards */}
       {actionCards.map(card => (
@@ -653,6 +660,89 @@ const ArchiveLeft = ({
 };
 
 // ─────────────────────────────────────────────
+// Archive right panel preview
+// ─────────────────────────────────────────────
+const ArchiveRightPreview = ({
+  log,
+  now,
+  onRefactorClick
+}: {
+  log: ArchiveEntry | null;
+  now: number;
+  onRefactorClick: () => void;
+}) => {
+  if (!log) {
+    return (
+      <div style={{ padding: 24, textAlign: 'center', color: 'var(--ink-05)', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.1em' }}>
+        NO LOG SELECTED
+      </div>
+    );
+  }
+
+  const ageMs   = now - new Date(log.date).getTime();
+  const ageDays = Math.floor(ageMs / 86400000);
+  const isDebt  = log.type !== 'raid' && ageDays > 0 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
+  const isRaid  = log.type === 'raid';
+
+  return (
+    <div style={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div className="rail-card" style={{ borderLeft: isDebt ? '3px solid var(--rust)' : log.refactored ? '3px solid var(--teal)' : '3px solid var(--amber)' }}>
+        <div className="rt">
+          <span style={{ color: isDebt ? 'var(--rust)' : log.refactored ? 'var(--teal)' : 'var(--amber)' }}>
+            {isDebt ? `⚠ DECAYING · -${ageDays}d` : log.refactored ? '✓ REFACTORED' : `RECORDED · -${ageDays}d`}
+          </span>
+          <span className="grow"></span>
+          {isDebt && <span className="pill rust" style={{ color: 'var(--rust)', borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)' }}>DEBT</span>}
+        </div>
+        <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-00)', lineHeight: 1.35, marginBottom: 8 }}>
+          {log.title || log.details.question || 'Unknown Topic'}
+        </div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase', marginBottom: 10 }}>
+          {log.category} · {new Date(log.date).toLocaleDateString()}
+        </div>
+        {!isRaid && (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '3px 10px', fontFamily: 'var(--font-mono)', fontSize: 10.5, padding: '8px 10px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+            <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Score</span><span style={{ color: log.score >= 90 ? 'var(--teal)' : log.score >= 75 ? 'var(--amber)' : 'var(--rust)', fontWeight: 700 }}>{log.score}</span>
+          </div>
+        )}
+      </div>
+
+      {log.details.feedback && (
+        <div className="rail-card">
+          <div className="rt"><span>ORACLE · FEEDBACK</span><span className="grow"></span></div>
+          <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.5, fontStyle: 'italic', whiteSpace: 'pre-wrap' }}>
+            «{log.details.feedback}»
+          </div>
+        </div>
+      )}
+
+      {log.details.userAnswer && (
+        <div className="rail-card">
+          <div className="rt"><span>YOUR ANSWER</span><span className="grow"></span></div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-04)', lineHeight: 1.5, padding: '8px 10px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', maxHeight: 160, overflowY: 'auto', whiteSpace: 'pre-wrap' }}>
+            {log.details.userAnswer}
+          </div>
+        </div>
+      )}
+
+      {!log.refactored && !isRaid && (
+        <div className="rail-card" style={{ borderLeft: '3px solid var(--teal)' }}>
+          <div className="rt"><span style={{ color: 'var(--teal)' }}>▣ REFACTOR · REWARD</span><span className="grow"></span></div>
+          <div style={{ display: 'flex', justifyContent: 'space-around', padding: '10px 0', fontFamily: 'var(--font-mono)', fontSize: 11, fontVariantNumeric: 'tabular-nums' }}>
+            <span>+<b style={{ color: 'var(--teal)' }}>10 ◈</b></span>
+            {isDebt && <span>−<b style={{ color: 'var(--teal)' }}>1 debt</b></span>}
+            <span>+<b style={{ color: 'var(--amber)' }}>EF</b></span>
+          </div>
+          <button className="btn btn-teal" style={{ width: '100%', justifyContent: 'center' }} onClick={onRefactorClick}>
+            refactor now · 1 ⚡ ›
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
 // Main export
 // ─────────────────────────────────────────────
 export const ArchivePage = () => {
@@ -664,7 +754,8 @@ export const ArchivePage = () => {
   const [filter, setFilter] = useState<'all' | 'debt' | 'refactored' | 'raids'>('all');
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
-  const [selectedLog, setSelectedLog] = useState<ArchiveEntry | null>(null);
+  const [previewLog, setPreviewLog] = useState<ArchiveEntry | null>(null);
+  const [refactoringLog, setRefactoringLog] = useState<ArchiveEntry | null>(null);
   const [rowConfirmBurnId, setRowConfirmBurnId] = useState<string | null>(null);
 
   const isDebtEntry = (l: ArchiveEntry) => {
@@ -693,7 +784,8 @@ export const ArchivePage = () => {
 
   const handleBurn = (id: string) => {
     burnArchiveEntry(id);
-    setSelectedLog(null);
+    setRefactoringLog(null);
+    setPreviewLog(null);
   };
 
   return (
@@ -709,23 +801,20 @@ export const ArchivePage = () => {
           onCategoryFilter={setCategoryFilter}
         />
       }
+      rightLabel="Log · Detail"
+      rightSub={previewLog ? `#${previewLog.id.slice(0, 5).toUpperCase()}` : undefined}
+      right={<ArchiveRightPreview log={previewLog} now={now} onRefactorClick={() => setRefactoringLog(previewLog)} />}
     >
       {/* Relative container so RefactorDrawer can overlay */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
+      <div className="archive-main" style={{ position: 'relative' }}>
 
         {/* Debt Rail */}
         <div
+          className="debt-rail"
           style={{
-            padding: '20px 22px',
-            borderBottom: '1px solid var(--bg-00)',
-            display: 'grid',
-            gridTemplateColumns: '1fr auto auto auto',
-            gap: 20,
-            alignItems: 'center',
             background: techDebt > 0
-              ? 'linear-gradient(180deg, color-mix(in srgb, var(--bg-01) 50%, transparent), var(--bg-deepwell))'
+              ? 'linear-gradient(180deg, oklch(0.18 0.030 28 / 0.5), var(--bg-deepwell))'
               : 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))',
-            flexShrink: 0,
           }}
         >
           <div>
@@ -964,14 +1053,16 @@ export const ArchivePage = () => {
                   return (
                     <tr
                       key={log.id}
-                      onClick={() => setSelectedLog(log)}
+                      onClick={() => setPreviewLog(log)}
                       style={{
                         cursor: 'pointer',
-                        background: log.refactored
-                          ? 'color-mix(in srgb, var(--bg-01) 20%, transparent)'
-                          : isDebt
-                            ? 'color-mix(in srgb, var(--bg-01) 30%, transparent)'
-                            : 'transparent',
+                        background: previewLog?.id === log.id
+                          ? 'var(--bg-02)'
+                          : log.refactored
+                            ? 'color-mix(in srgb, var(--bg-01) 20%, transparent)'
+                            : isDebt
+                              ? 'color-mix(in srgb, var(--bg-01) 30%, transparent)'
+                              : 'transparent',
                       }}
                     >
                       <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
@@ -1032,7 +1123,7 @@ export const ArchivePage = () => {
                         <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end' }}>
                           {!log.refactored && log.type !== 'raid' && (
                             <button
-                              onClick={(e) => { e.stopPropagation(); setSelectedLog(log); }}
+                              onClick={(e) => { e.stopPropagation(); setRefactoringLog(log); setPreviewLog(log); }}
                               className="btn btn-sm"
                               style={{
                                 fontSize: 9,
@@ -1091,11 +1182,11 @@ export const ArchivePage = () => {
         </div>
 
         {/* Refactor overlay drawer */}
-        {selectedLog && (
+        {refactoringLog && (
           <RefactorDrawer
-            log={archiveLogs.find(l => l.id === selectedLog.id) || selectedLog}
+            log={archiveLogs.find(l => l.id === refactoringLog.id) || refactoringLog}
             now={now}
-            onClose={() => setSelectedLog(null)}
+            onClose={() => setRefactoringLog(null)}
             onBurn={handleBurn}
           />
         )}

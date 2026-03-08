@@ -9,7 +9,7 @@ import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../shared/constants/eco
 import { getCurrentEvent, getDaysUntilNextEvent } from '../entities/player/lib/weeklyEvent';
 import { LEARNING_PATHS } from '../features/learning-paths/data/paths';
 import type { ViewType, ArchiveEntry } from '../shared/types';
-import { isFeatureUnlocked } from '../entities/player/lib/onboarding';
+import { isFeatureUnlocked, getUnlockRequirementText } from '../entities/player/lib/onboarding';
 import { LevelBadge } from '../entities/player/ui/LevelBadge';
 import { GradeProgressCard } from '../entities/player/ui/GradeProgressCard';
 
@@ -150,41 +150,47 @@ const COLOR_MAP: Record<string, { disc: string; border: string; glow: string; te
 };
 
 interface ModNodeProps {
-  label:    string;
-  sub:      string;
-  color:    string;
-  icon:     ReactNode;
-  badge?:   string | number;
-  top:      string;
-  left:     string;
-  size?:    number;
+  label:         string;
+  sub:           string;
+  color:         string;
+  icon:          ReactNode;
+  badge?:        string | number;
+  top:           string;
+  left:          string;
+  size?:         number;
   onClick:       () => void;
   onHoverStart?: () => void;
   onHoverEnd?:   () => void;
+  locked?:       boolean;
+  lockText?:     string;
 }
 
-const ModNode = ({ label, sub, color, icon, badge, top, left, size = 56, onClick, onHoverStart, onHoverEnd }: ModNodeProps) => {
+const ModNode = ({ label, sub, color, icon, badge, top, left, size = 56, onClick, onHoverStart, onHoverEnd, locked, lockText }: ModNodeProps) => {
   const c = COLOR_MAP[color] ?? COLOR_MAP[''];
   const isSmall = size < 50;
 
   return (
     <button
-      onClick={onClick}
+      onClick={locked ? undefined : onClick}
+      title={locked ? lockText : undefined}
       style={{
         position: 'absolute', top, left,
         transform: 'translate(-50%, -50%)',
-        appearance: 'none', background: 'none', border: 'none', cursor: 'pointer',
+        appearance: 'none', background: 'none', border: 'none', cursor: locked ? 'not-allowed' : 'pointer',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
         width: isSmall ? 70 : 88, padding: 0,
         transition: 'filter 140ms ease, transform 140ms ease',
+        filter: locked ? 'grayscale(1) opacity(0.35)' : 'none',
       }}
       onMouseEnter={e => {
+        if (locked) return;
         const el = e.currentTarget as HTMLElement;
         el.style.filter = 'brightness(1.18)';
         el.style.transform = `translate(-50%, -50%) scale(${isSmall ? 1.08 : 1.06})`;
         onHoverStart?.();
       }}
       onMouseLeave={e => {
+        if (locked) return;
         const el = e.currentTarget as HTMLElement;
         el.style.filter = 'none';
         el.style.transform = 'translate(-50%, -50%) scale(1)';
@@ -193,17 +199,26 @@ const ModNode = ({ label, sub, color, icon, badge, top, left, size = 56, onClick
     >
       <div style={{
         width: size, height: size,
-        background: c.disc,
-        border: `1px solid ${c.border}`,
+        background: locked ? 'var(--bg-01)' : c.disc,
+        border: `1px solid ${locked ? 'var(--line-strong)' : c.border}`,
         borderRadius: '50%',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        color: c.text, position: 'relative',
-        boxShadow: `inset 0 1px 0 var(--line-strong), 0 0 ${color ? '16px' : '6px'} ${c.glow}, 0 2px 6px rgba(0,0,0,0.5)`,
+        color: locked ? 'var(--ink-05)' : c.text, position: 'relative',
+        boxShadow: locked ? 'none' : `inset 0 1px 0 var(--line-strong), 0 0 ${color ? '16px' : '6px'} ${c.glow}, 0 2px 6px rgba(0,0,0,0.5)`,
       }}>
         <div style={{ position: 'absolute', inset: -5, borderRadius: '50%', border: '1px solid var(--line)', opacity: 0.6, pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', top: -2, left: '50%', width: 4, height: 4, background: 'var(--rivet)', borderRadius: '50%', transform: 'translateX(-50%)' }} />
-        {icon}
-        {badge !== undefined && (
+        {locked ? (
+          <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--rust)', opacity: 0.8 }}>
+            <svg width={isSmall ? 14 : 18} height={isSmall ? 14 : 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </span>
+        ) : (
+          icon
+        )}
+        {!locked && badge !== undefined && (
           <div style={{
             position: 'absolute', top: -2, right: 6,
             minWidth: 15, height: 15, padding: '0 3px',
@@ -221,17 +236,17 @@ const ModNode = ({ label, sub, color, icon, badge, top, left, size = 56, onClick
         marginTop: isSmall ? 5 : 8,
         fontFamily: 'var(--font-mono)', fontSize: isSmall ? 8.5 : 9.5, fontWeight: 700,
         letterSpacing: '0.16em', textTransform: 'uppercase' as const,
-        color: c.text, textAlign: 'center' as const, lineHeight: 1.2,
-        textShadow: color ? `0 0 4px ${c.glow}` : 'none',
+        color: locked ? 'var(--ink-04)' : c.text, textAlign: 'center' as const, lineHeight: 1.2,
+        textShadow: !locked && color ? `0 0 4px ${c.glow}` : 'none',
       }}>
         {label}
       </div>
       <div style={{
         marginTop: 2,
         fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.08em',
-        color: 'var(--ink-05)', textAlign: 'center' as const,
+        color: locked ? 'var(--ink-05)' : 'var(--ink-05)', textAlign: 'center' as const,
       }}>
-        {sub}
+        {locked ? 'LOCKED' : sub}
       </div>
     </button>
   );
@@ -491,33 +506,33 @@ const Constellation = () => {
           {/* Primary spokes — core (500,360) to each node (matching % positions × 1000,720) */}
           <g fill="none" opacity="0.6">
             {/* Arena  50%×1000=500, 21%×720=151 */}
-            {isFeatureUnlocked('arena', onboardingStep, totalExp) && <line x1="500" y1="360" x2="500" y2="151" style={{ stroke: 'var(--cx-spoke-hl)' }} strokeWidth="1.5" strokeDasharray="3 5" className={hoveredView === 'arena' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="500" y2="151" style={{ stroke: isFeatureUnlocked('arena', onboardingStep, totalExp) ? 'var(--cx-spoke-hl)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('arena', onboardingStep, totalExp) ? 1.5 : 1} strokeDasharray="3 5" className={isFeatureUnlocked('arena', onboardingStep, totalExp) && hoveredView === 'arena' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('arena', onboardingStep, totalExp) ? 1 : 0.22} />
             {/* Studio 68%×1000=680, 28%×720=202 */}
-            {isFeatureUnlocked('studio', onboardingStep, totalExp) && <line x1="500" y1="360" x2="680" y2="202" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'studio' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="680" y2="202" style={{ stroke: isFeatureUnlocked('studio', onboardingStep, totalExp) ? 'var(--cx-spoke-main)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('studio', onboardingStep, totalExp) ? 1.1 : 1} strokeDasharray="2 5" className={isFeatureUnlocked('studio', onboardingStep, totalExp) && hoveredView === 'studio' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('studio', onboardingStep, totalExp) ? 1 : 0.22} />
             {/* Career 80%×1000=800, 48%×720=346 */}
-            {isFeatureUnlocked('career', onboardingStep, totalExp) && <line x1="500" y1="360" x2="800" y2="346" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'career' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="800" y2="346" style={{ stroke: isFeatureUnlocked('career', onboardingStep, totalExp) ? 'var(--cx-spoke-main)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('career', onboardingStep, totalExp) ? 1.1 : 1} strokeDasharray="2 5" className={isFeatureUnlocked('career', onboardingStep, totalExp) && hoveredView === 'career' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('career', onboardingStep, totalExp) ? 1 : 0.22} />
             {/* Mainframe 78%×1000=780, 72%×720=518 */}
-            {isFeatureUnlocked('mainframe', onboardingStep, totalExp) && <line x1="500" y1="360" x2="780" y2="518" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mainframe' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="780" y2="518" style={{ stroke: isFeatureUnlocked('mainframe', onboardingStep, totalExp) ? 'var(--cx-spoke-main)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('mainframe', onboardingStep, totalExp) ? 1.1 : 1} strokeDasharray="2 5" className={isFeatureUnlocked('mainframe', onboardingStep, totalExp) && hoveredView === 'mainframe' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('mainframe', onboardingStep, totalExp) ? 1 : 0.22} />
             {/* Factions 62%×1000=620, 83%×720=598 */}
-            {isFeatureUnlocked('factions', onboardingStep, totalExp) && <line x1="500" y1="360" x2="620" y2="598" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'factions' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="620" y2="598" style={{ stroke: isFeatureUnlocked('factions', onboardingStep, totalExp) ? 'var(--cx-spoke-main)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('factions', onboardingStep, totalExp) ? 1.1 : 1} strokeDasharray="2 5" className={isFeatureUnlocked('factions', onboardingStep, totalExp) && hoveredView === 'factions' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('factions', onboardingStep, totalExp) ? 1 : 0.22} />
             {/* Mentor 38%×1000=380, 83%×720=598 */}
-            {isFeatureUnlocked('mentor', onboardingStep, totalExp) && <line x1="500" y1="360" x2="380" y2="598" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'mentor' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="380" y2="598" style={{ stroke: isFeatureUnlocked('mentor', onboardingStep, totalExp) ? 'var(--cx-spoke-main)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('mentor', onboardingStep, totalExp) ? 1.1 : 1} strokeDasharray="2 5" className={isFeatureUnlocked('mentor', onboardingStep, totalExp) && hoveredView === 'mentor' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('mentor', onboardingStep, totalExp) ? 1 : 0.22} />
             {/* Archive 22%×1000=220, 72%×720=518 */}
-            {isFeatureUnlocked('archive', onboardingStep, totalExp) && <line x1="500" y1="360" x2="220" y2="518" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'archive' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="220" y2="518" style={{ stroke: isFeatureUnlocked('archive', onboardingStep, totalExp) ? 'var(--cx-spoke-main)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('archive', onboardingStep, totalExp) ? 1.1 : 1} strokeDasharray="2 5" className={isFeatureUnlocked('archive', onboardingStep, totalExp) && hoveredView === 'archive' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('archive', onboardingStep, totalExp) ? 1 : 0.22} />
             {/* Paths 20%×1000=200, 48%×720=346 */}
-            {isFeatureUnlocked('learning-paths', onboardingStep, totalExp) && <line x1="500" y1="360" x2="200" y2="346" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'learning-paths' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="200" y2="346" style={{ stroke: isFeatureUnlocked('learning-paths', onboardingStep, totalExp) ? 'var(--cx-spoke-main)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('learning-paths', onboardingStep, totalExp) ? 1.1 : 1} strokeDasharray="2 5" className={isFeatureUnlocked('learning-paths', onboardingStep, totalExp) && hoveredView === 'learning-paths' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('learning-paths', onboardingStep, totalExp) ? 1 : 0.22} />
             {/* Matrix 32%×1000=320, 28%×720=202 */}
-            {isFeatureUnlocked('matrix', onboardingStep, totalExp) && <line x1="500" y1="360" x2="320" y2="202" style={{ stroke: 'var(--cx-spoke-main)' }} strokeWidth="1.1" strokeDasharray="2 5" className={hoveredView === 'matrix' ? 'flow' : 'flow-slow'}/>}
+            <line x1="500" y1="360" x2="320" y2="202" style={{ stroke: isFeatureUnlocked('matrix', onboardingStep, totalExp) ? 'var(--cx-spoke-main)' : 'var(--line)' }} strokeWidth={isFeatureUnlocked('matrix', onboardingStep, totalExp) ? 1.1 : 1} strokeDasharray="2 5" className={isFeatureUnlocked('matrix', onboardingStep, totalExp) && hoveredView === 'matrix' ? 'flow' : 'flow-slow'} opacity={isFeatureUnlocked('matrix', onboardingStep, totalExp) ? 1 : 0.22} />
           </g>
 
           {/* Secondary spokes (faint, to small nodes) */}
           <g fill="none" opacity="0.3" strokeDasharray="1 6">
             {/* Review 34%×1000=340, 10%×720=72 */}
-            {isFeatureUnlocked('review', onboardingStep, totalExp) && overdueCount > 0 && <line x1="500" y1="360" x2="340" y2="72" style={{ stroke: 'var(--cx-spoke-sec-1)' }} strokeWidth="0.8"/>}
+            <line x1="500" y1="360" x2="340" y2="72" style={{ stroke: isFeatureUnlocked('review', onboardingStep, totalExp) ? 'var(--cx-spoke-sec-1)' : 'var(--line)' }} strokeWidth="0.8" opacity={isFeatureUnlocked('review', onboardingStep, totalExp) ? 1 : 0.2} />
             {/* Training 66%×1000=660, 10%×720=72 */}
-            {isFeatureUnlocked('training', onboardingStep, totalExp) && <line x1="500" y1="360" x2="660" y2="72" style={{ stroke: 'var(--cx-spoke-sec-2)' }} strokeWidth="0.8"/>}
+            <line x1="500" y1="360" x2="660" y2="72" style={{ stroke: isFeatureUnlocked('training', onboardingStep, totalExp) ? 'var(--cx-spoke-sec-2)' : 'var(--line)' }} strokeWidth="0.8" opacity={isFeatureUnlocked('training', onboardingStep, totalExp) ? 1 : 0.2} />
             {/* Tavern 50%×1000=500, 94%×720=677 */}
-            {isFeatureUnlocked('tavern', onboardingStep, totalExp) && <line x1="500" y1="360" x2="500" y2="677" style={{ stroke: 'var(--cx-spoke-sec-3)' }} strokeWidth="0.8"/>}
+            <line x1="500" y1="360" x2="500" y2="677" style={{ stroke: isFeatureUnlocked('tavern', onboardingStep, totalExp) ? 'var(--cx-spoke-sec-3)' : 'var(--line)' }} strokeWidth="0.8" opacity={isFeatureUnlocked('tavern', onboardingStep, totalExp) ? 1 : 0.2} />
           </g>
 
           {/* Outer mesh */}
@@ -672,11 +687,14 @@ const Constellation = () => {
 
         {/* Primary nodes */}
         {primaryNodes.map(node => {
-          if (!isFeatureUnlocked(node.view, onboardingStep, totalExp)) return null;
+          const unlocked = isFeatureUnlocked(node.view, onboardingStep, totalExp);
+          const reqText = getUnlockRequirementText(node.view);
           return (
             <ModNode
               key={node.view}
               {...node}
+              locked={!unlocked}
+              lockText={reqText}
               onClick={() => setView(node.view)}
               onHoverStart={() => setHoveredView(node.view)}
               onHoverEnd={() => setHoveredView(null)}
@@ -686,12 +704,15 @@ const Constellation = () => {
 
         {/* Secondary nodes */}
         {secondaryNodes.map(node => {
-          if (!isFeatureUnlocked(node.view, onboardingStep, totalExp)) return null;
-          if (node.view === 'review' && overdueCount === 0) return null;
+          const unlocked = isFeatureUnlocked(node.view, onboardingStep, totalExp);
+          const reqText = getUnlockRequirementText(node.view);
+          if (node.view === 'review' && overdueCount === 0 && unlocked) return null;
           return (
             <ModNode
               key={node.view}
               {...node}
+              locked={!unlocked}
+              lockText={reqText}
               onClick={() => setView(node.view)}
               onHoverStart={() => setHoveredView(node.view)}
               onHoverEnd={() => setHoveredView(null)}

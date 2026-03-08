@@ -36,15 +36,15 @@ export const RaidPage = () => {
   if (raidState === 'inactive') return null;
 
   return (
-    <div className="layout" style={{ flex: 1, zIndex: 200, position: 'relative' }}>
-      
+    <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', flexDirection: 'column', background: 'var(--bg-00)', overflow: 'hidden' }}>
+
       {/* Vault grain overlay */}
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1,
         backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0 0.65  0 0 0 0.045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
         mixBlendMode: 'screen', opacity: 0.6,
       }} />
 
-      <main className="panel center" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 2 }}>
+      <main className="panel center" style={{ flex: 1, padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 2 }}>
         
         {/* Header bar */}
         <div className="panel-head" style={{ borderBottom: '1px solid var(--rust-dim)' }}>

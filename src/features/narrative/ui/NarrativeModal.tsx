@@ -1,4 +1,6 @@
+import { useRef, useEffect } from 'react';
 import type { NarrativeScene } from '../../../shared/types';
+import { sound } from '../../../shared/utils/soundEffects';
 
 interface NarrativeModalProps {
   scene: NarrativeScene;
@@ -9,129 +11,173 @@ interface NarrativeModalProps {
 }
 
 export const NarrativeModal = ({
-  scene,
-  currentMsgIndex,
-  advance,
-  close,
-  interpolate,
+  scene, currentMsgIndex, advance, close, interpolate,
 }: NarrativeModalProps) => {
   const visibleMessages = scene.messages.slice(0, currentMsgIndex + 1);
   const isLast = currentMsgIndex >= scene.messages.length - 1;
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => { sound.playLevelUp(); }, []);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [currentMsgIndex]);
 
   return (
     <div
       style={{
         position: 'fixed', inset: 0, zIndex: 9999,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        background: 'color-mix(in srgb, var(--bg-deepwell) 80%, transparent)', padding: 16
+        background: 'rgba(0,0,0,0.88)',
+        padding: 20,
       }}
       onClick={close}
     >
       <div
         style={{
-          width: '100%', maxWidth: '380px', background: 'var(--bg-deepwell)',
-          borderRadius: 'var(--r-lg)', border: '1px solid var(--line-soft)',
-          overflow: 'hidden', display: 'flex', flexDirection: 'column',
-          boxShadow: '0 0 40px rgba(0,0,0,0.5)'
+          width: '100%', maxWidth: 500,
+          background: 'var(--bg-deepwell)',
+          border: '1px solid var(--amber-dim)',
+          borderRadius: 'var(--r-md)',
+          overflow: 'hidden',
+          display: 'flex', flexDirection: 'column',
+          boxShadow: [
+            '0 0 0 1px var(--amber-faint)',
+            '0 0 60px color-mix(in srgb, var(--amber) 18%, transparent)',
+            '0 24px 48px rgba(0,0,0,0.6)',
+          ].join(', '),
         }}
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
         <div style={{
-          padding: '16px 20px', borderBottom: '1px solid var(--line-soft)',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between'
+          padding: '12px 16px',
+          background: 'var(--bg-02)',
+          borderBottom: '1px solid var(--amber-faint)',
+          display: 'flex', alignItems: 'center', gap: 14,
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 13, color: 'var(--amber)', fontFamily: 'var(--font-mono)' }}>▸</span>
-            <span style={{
-              fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
-              textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--ink-00)'
-            }}>
-              Разговор с ментором
-            </span>
+          {/* Level number */}
+          <div style={{
+            fontFamily: 'var(--font-display)', fontSize: 36,
+            color: 'var(--amber)', lineHeight: 1,
+            textShadow: '0 0 18px var(--amber-glow)',
+          }}>
+            {scene.level}
           </div>
+
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{
+              fontFamily: 'var(--font-mono)', fontSize: 7.5, letterSpacing: '0.22em',
+              textTransform: 'uppercase', color: 'var(--ink-05)', marginBottom: 3,
+            }}>
+              Level Reached · Incoming Transmission
+            </div>
+            <div style={{
+              fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.14em',
+              textTransform: 'uppercase', color: 'var(--amber)', fontWeight: 700,
+            }}>
+              ▼ Mentor Broadcast
+            </div>
+          </div>
+
           <button
             onClick={close}
-            className="btn btn-ghost"
-            style={{ width: 24, height: 24, padding: 0, fontSize: 12 }}
-            aria-label="Закрыть"
+            style={{
+              appearance: 'none', background: 'none', cursor: 'pointer',
+              border: '1px solid var(--line)', borderRadius: 'var(--r-sm)',
+              padding: '4px 8px', fontFamily: 'var(--font-mono)', fontSize: 10,
+              color: 'var(--ink-04)', flexShrink: 0,
+            }}
           >
             ✕
           </button>
         </div>
 
-        {/* Chat messages */}
-        <div style={{
-          flex: 1, overflowY: 'auto', padding: 16, maxHeight: 384,
-          display: 'flex', flexDirection: 'column', gap: 12
-        }}>
+        {/* Accent stripe */}
+        <div className="warning-stripes" />
+
+        {/* Messages */}
+        <div
+          ref={scrollRef}
+          style={{
+            padding: '18px 20px',
+            display: 'flex', flexDirection: 'column', gap: 18,
+            maxHeight: 360, overflowY: 'auto',
+          }}
+        >
           {visibleMessages.map((msg, i) => {
             const isMentor = msg.role === 'mentor';
-            return (
-              <div
-                key={i}
-                style={{
-                  display: 'flex', alignItems: 'flex-end', gap: 8,
-                  justifyContent: isMentor ? 'flex-start' : 'flex-end'
-                }}
-              >
-                {isMentor && (
+
+            return isMentor ? (
+              <div key={i}>
+                {/* Mentor label */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                   <div style={{
-                    flexShrink: 0, width: 32, height: 32, borderRadius: 16,
-                    background: 'var(--bg-03)', border: '1px solid var(--line-soft)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12,
-                    fontFamily: 'var(--font-mono)', fontWeight: 800, color: 'var(--amber)'
+                    width: 20, height: 20, borderRadius: 3, flexShrink: 0,
+                    background: 'var(--amber-bed)', border: '1px solid var(--amber-dim)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: 'var(--amber)',
                   }}>
                     M
                   </div>
-                )}
-                <div
-                  style={{
-                    maxWidth: '80%', padding: '10px 16px', borderRadius: 'var(--r-md)',
-                    fontSize: 14, lineHeight: 1.6, fontFamily: 'var(--font-sans)',
-                    border: isMentor ? '1px solid var(--line-soft)' : 'none',
-                    background: isMentor ? 'var(--bg-02)' : 'var(--teal-dim)',
-                    color: isMentor ? 'var(--ink-00)' : 'var(--teal)',
-                    borderBottomLeftRadius: isMentor ? 4 : 'var(--r-md)',
-                    borderBottomRightRadius: !isMentor ? 4 : 'var(--r-md)'
-                  }}
-                >
+                  <span style={{
+                    fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em',
+                    textTransform: 'uppercase', color: 'var(--amber)',
+                  }}>
+                    Oracle-Mentor
+                  </span>
+                  <div style={{ flex: 1, height: 1, background: 'var(--amber-faint)' }} />
+                </div>
+                {/* Mentor text */}
+                <div style={{
+                  fontSize: 14, color: 'var(--ink-00)', lineHeight: 1.72,
+                  fontFamily: 'var(--font-sans)',
+                }}>
                   {interpolate(msg.text)}
                 </div>
-                {!isMentor && (
-                  <div style={{
-                    flexShrink: 0, width: 32, height: 32, borderRadius: 16,
-                    background: 'var(--teal-bed)', border: '1px solid var(--teal-dim)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12,
-                    fontFamily: 'var(--font-mono)', fontWeight: 800, color: 'var(--teal)'
-                  }}>
-                    O
-                  </div>
-                )}
+              </div>
+            ) : (
+              <div key={i} style={{
+                paddingLeft: 14, marginLeft: 4,
+                borderLeft: '2px solid var(--teal-dim)',
+              }}>
+                {/* Operator label */}
+                <div style={{
+                  fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em',
+                  textTransform: 'uppercase', color: 'var(--teal)', marginBottom: 5,
+                }}>
+                  ▸ Operator
+                </div>
+                {/* Operator text */}
+                <div style={{
+                  fontSize: 13, color: 'var(--teal)', lineHeight: 1.6,
+                  fontFamily: 'var(--font-sans)', opacity: 0.85,
+                }}>
+                  {interpolate(msg.text)}
+                </div>
               </div>
             );
           })}
         </div>
 
-        {/* Action button */}
-        <div style={{ padding: 16, borderTop: '1px solid var(--line-soft)' }}>
-          {isLast ? (
-            <button
-              onClick={close}
-              className="btn btn-ghost"
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              Закрыть
-            </button>
-          ) : (
-            <button
-              onClick={advance}
-              className="btn btn-teal"
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              Далее →
-            </button>
-          )}
+        {/* Bottom stripe */}
+        <div className="warning-stripes" />
+
+        {/* Action */}
+        <div style={{
+          padding: '12px 16px',
+          background: 'var(--bg-02)',
+          borderTop: '1px solid var(--amber-faint)',
+        }}>
+          <button
+            onClick={isLast ? close : advance}
+            className="cta-jumbo"
+            style={{ width: '100%', justifyContent: 'center' }}
+          >
+            {isLast ? 'Принято ✓' : 'Продолжить'} <span className="arrow">›</span>
+          </button>
         </div>
       </div>
     </div>

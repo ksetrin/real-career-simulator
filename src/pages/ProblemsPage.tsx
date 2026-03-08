@@ -242,7 +242,7 @@ export const ProblemsPage = () => {
                 className="btn btn-ghost btn-sm"
                 onClick={() => setCurrentView("dashboard")}
               >
-                ← Vault
+                ← Back
               </button>
             </div>
 

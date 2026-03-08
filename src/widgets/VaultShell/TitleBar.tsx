@@ -1,4 +1,5 @@
 import { useGameStore } from '../../shared/store/useGameStore';
+import { RCSLogo } from './RCSLogo';
 import { selectCurrentFocus } from '../../entities/economy/model/economySlice';
 import { selectTechDebt } from '../../entities/archive/model/archiveSlice';
 import { MAX_FOCUS_CAPACITY, TECH_DEBT_THRESHOLD } from '../../shared/constants/economy';
@@ -53,7 +54,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
         </div>
         <div className="wordmark">
           <div className="wordmark-top" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            IID · OS
+            <RCSLogo />
             {faction && (
               <span style={{
                 fontSize: 8.5,
@@ -71,7 +72,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
               </span>
             )}
           </div>
-          <div className="wordmark-sub">interview defense terminal</div>
+          <div className="wordmark-sub">real career simulator</div>
         </div>
       </div>
 

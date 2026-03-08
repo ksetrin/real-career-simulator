@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -84,12 +84,13 @@ interface DetailProps {
   storedExplanation: string | undefined;
   onMark: (score: number) => void;
   onNext?: () => void;
-  rewardFlash?: RewardFlash | null;
+  tab: Tab;
+  setTab: (t: Tab) => void;
+  quizCount: number;
 }
 
-const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanation, onMark, onNext, rewardFlash }: DetailProps) => {
+const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanation, onMark, onNext, tab, setTab, quizCount }: DetailProps) => {
   const [userInput, setUserInput]       = useState('');
-  const [tab, setTab]                   = useState<Tab>('study');
   const [quizIdx, setQuizIdx]           = useState(0);
   const [selectedOpts, setSelectedOpts] = useState<Set<string>>(new Set());
   const [showAnswer, setShowAnswer]     = useState(false);
@@ -163,57 +164,8 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
     }
   }, [primaryQ, examAnswer, examEval, onMark]);
 
-  const TABS: { id: Tab; label: string; color: string }[] = [
-    { id: 'study', label: 'Изучение',              color: 'var(--teal)'   },
-    { id: 'quiz',  label: `Квиз · ${conceptQuizzes.length}`, color: 'var(--orchid)' },
-    { id: 'exam',  label: 'Экзамен',               color: 'var(--amber)'  },
-  ];
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-
-      {/* Header */}
-      <div className="detail-head">
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="detail-breadcrumb">
-            {(TECH_LABELS[concept.category] ?? concept.category).toUpperCase()} · TIER {concept.tier} · {tier.label}
-          </div>
-          <div className="detail-title">{concept.label}</div>
-          <div className="detail-subtitle">{concept.description}</div>
-          {rewardFlash && (
-            <div style={{
-              marginTop: 8, padding: '5px 10px', borderRadius: 'var(--r-sm)',
-              background: 'var(--bg-deepwell)', border: '1px solid var(--teal-dim)',
-              display: 'flex', gap: 14, alignItems: 'center',
-              fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.08em',
-            }}>
-              <span style={{ color: 'var(--teal)', opacity: 0.7, fontSize: 8 }}>ПОЛУЧЕНО</span>
-              {rewardFlash.exp  > 0 && <span style={{ color: 'var(--teal)' }}>+{rewardFlash.exp} XP</span>}
-              {rewardFlash.gold > 0 && <span style={{ color: 'var(--amber)' }}>+{rewardFlash.gold} gold</span>}
-              {rewardFlash.crypto > 0 && <span style={{ color: 'var(--orchid)' }}>+{rewardFlash.crypto} crypto</span>}
-            </div>
-          )}
-        </div>
-        <div className={`readiness-badge${mastery >= MASTERY_PRACTICED ? ' done' : mastery >= MASTERY_STUDIED ? ' studying' : ''}`}>
-          {mastery >= MASTERY_PRACTICED ? 'MASTERED ✓' : mastery >= MASTERY_STUDIED ? '#ИЗУЧЕНИЕ' : 'NOT STARTED'}
-        </div>
-      </div>
-
-      {/* Tab bar */}
-      {unlocked && (
-        <div className="detail-tabs">
-          {TABS.map(t => (
-            <button
-              key={t.id}
-              className={`detail-tab${tab === t.id ? ' on' : ''}`}
-              onClick={() => setTab(t.id)}
-              style={{ color: tab === t.id ? t.color : undefined, borderBottomColor: tab === t.id ? t.color : undefined }}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      )}
 
       {/* Scrollable content */}
       <div className="detail-scroll">
@@ -760,7 +712,10 @@ export const LabPage = () => {
   const dailyConceptsDate       = useGameStore(s => s.dailyConceptsDate as string);
 
   const [rewardFlash, setRewardFlash] = useState<RewardFlash | null>(null);
+  const [activeTab, setActiveTab]     = useState<Tab>('study');
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => { setActiveTab('study'); }, [selectedId]);
 
   // Quick Review state
   const [qrActive, setQrActive]       = useState(false);
@@ -837,6 +792,11 @@ export const LabPage = () => {
   };
 
   const nextConceptId = selected ? getNextConceptId(selected.id) : null;
+
+  const quizCount = selected
+    ? allQuizzes.filter(q => selected.questionIds.some(qId => q.id.startsWith(`${qId}_quiz_`))).length
+    : 0;
+  const selectedUnlocked = selected ? isConceptUnlocked(selected, conceptMastery) : false;
 
   const startQuickReview = () => {
     setQrQueue(buildQuickReviewQueue(concepts, conceptMastery));
@@ -1032,7 +992,7 @@ export const LabPage = () => {
           })}
         </div>
 
-        {/* Detail panel — takes remaining width */}
+        {/* Detail panel — center content */}
         <div className="concept-detail">
           {selected ? (
             <ConceptDetail
@@ -1044,7 +1004,9 @@ export const LabPage = () => {
               storedExplanation={conceptExplanations[selected.id]}
               onMark={score => handleMark(selected.id, selected.tier, conceptMastery[selected.id] ?? 0, score)}
               onNext={nextConceptId ? () => setSelectedId(nextConceptId) : undefined}
-              rewardFlash={rewardFlash}
+              tab={activeTab}
+              setTab={setActiveTab}
+              quizCount={quizCount}
             />
           ) : (
             <div className="empty-state">
@@ -1054,6 +1016,61 @@ export const LabPage = () => {
                 ○ доступен · ◉ изучен · ✓ освоен<br />
                 ⊘ заблокирован — нужны пред.
               </div>
+            </div>
+          )}
+        </div>
+
+        {/* Right panel — concept info + tabs */}
+        <div className="concept-info">
+          {selected ? (
+            <>
+              <div className="detail-head">
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="detail-breadcrumb">
+                    {(TECH_LABELS[selected.category] ?? selected.category).toUpperCase()} · TIER {selected.tier} · {TIER_META[selected.tier].label.toUpperCase()}
+                  </div>
+                  <div className="detail-title">{selected.label}</div>
+                  <div className="detail-subtitle">{selected.description}</div>
+                  {rewardFlash && (
+                    <div style={{
+                      marginTop: 8, padding: '5px 10px', borderRadius: 'var(--r-sm)',
+                      background: 'var(--bg-deepwell)', border: '1px solid var(--teal-dim)',
+                      display: 'flex', gap: 14, alignItems: 'center',
+                      fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.08em',
+                    }}>
+                      <span style={{ color: 'var(--teal)', opacity: 0.7, fontSize: 8 }}>ПОЛУЧЕНО</span>
+                      {rewardFlash.exp  > 0 && <span style={{ color: 'var(--teal)' }}>+{rewardFlash.exp} XP</span>}
+                      {rewardFlash.gold > 0 && <span style={{ color: 'var(--amber)' }}>+{rewardFlash.gold} gold</span>}
+                      {rewardFlash.crypto > 0 && <span style={{ color: 'var(--orchid)' }}>+{rewardFlash.crypto} crypto</span>}
+                    </div>
+                  )}
+                </div>
+                <div className={`readiness-badge${(conceptMastery[selected.id] ?? 0) >= MASTERY_PRACTICED ? ' done' : (conceptMastery[selected.id] ?? 0) >= MASTERY_STUDIED ? ' studying' : ''}`}>
+                  {(conceptMastery[selected.id] ?? 0) >= MASTERY_PRACTICED ? 'MASTERED ✓' : (conceptMastery[selected.id] ?? 0) >= MASTERY_STUDIED ? '#ИЗУЧЕНИЕ' : 'NOT STARTED'}
+                </div>
+              </div>
+              {selectedUnlocked && (
+                <div className="detail-tabs">
+                  {([
+                    { id: 'study' as Tab, label: 'Изучение',            color: 'var(--teal)' },
+                    { id: 'quiz'  as Tab, label: `Квиз · ${quizCount}`, color: 'var(--orchid)' },
+                    { id: 'exam'  as Tab, label: 'Экзамен',             color: 'var(--amber)' },
+                  ]).map(t => (
+                    <button
+                      key={t.id}
+                      className={`detail-tab${activeTab === t.id ? ' on' : ''}`}
+                      onClick={() => setActiveTab(t.id)}
+                      style={{ color: activeTab === t.id ? t.color : undefined, borderBottomColor: activeTab === t.id ? t.color : undefined }}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="concept-info-empty">
+              ⊘<br />Выбери концепт<br />из дерева
             </div>
           )}
         </div>

@@ -5,13 +5,45 @@ import { PATH_POOL_BIASES } from '../shared/constants/learningPaths';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { LearningPath } from '../shared/types';
 
-// Pick a color per path based on first category
-const pathColor = (path: LearningPath) => {
+const pathVariant = (path: LearningPath): string => {
   const cat = path.milestones[0]?.categories[0] ?? '';
-  if (cat === 'css' || cat === 'react' || cat === 'javascript' || cat === 'typescript') return { color: 'var(--amber)', bed: 'var(--amber-bed)', dim: 'var(--amber-dim)' };
-  if (cat === 'architecture' || cat === 'algorithms' || cat === 'databases') return { color: 'var(--teal)', bed: 'var(--teal-bed)', dim: 'var(--teal-dim)' };
-  if (cat === 'devops') return { color: 'var(--rust)', bed: 'var(--rust-bed)', dim: 'var(--rust-dim)' };
-  return { color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)' };
+  if (cat === 'css' || cat === 'react' || cat === 'javascript' || cat === 'typescript') return 'amber';
+  if (cat === 'architecture' || cat === 'algorithms' || cat === 'databases') return 'teal';
+  if (cat === 'devops') return 'rust';
+  return 'orchid';
+};
+
+const pathColor = (path: LearningPath) => {
+  const v = pathVariant(path);
+  if (v === 'amber')  return { color: 'var(--amber)',  bed: 'var(--amber-bed)',  dim: 'var(--amber-dim)'  };
+  if (v === 'rust')   return { color: 'var(--rust)',   bed: 'var(--rust-bed)',   dim: 'var(--rust-dim)'   };
+  if (v === 'orchid') return { color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)' };
+  return { color: 'var(--teal)', bed: 'var(--teal-bed)', dim: 'var(--teal-dim)' };
+};
+
+const PathIcon = ({ variant }: { variant: string }) => {
+  if (variant === 'amber') return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M3 13 L8 8 L13 13 L21 5"/><path d="M16 5 H21 V10"/>
+    </svg>
+  );
+  if (variant === 'rust') return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <circle cx="12" cy="8" r="3"/><path d="M5 21 C5 16 8 14 12 14 C16 14 19 16 19 21"/>
+    </svg>
+  );
+  if (variant === 'orchid') return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M12 2 L14 9 L21 9 L15 13 L17 21 L12 17 L7 21 L9 13 L3 9 L10 9 Z"/>
+    </svg>
+  );
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <rect x="2" y="4" width="7" height="6" rx="1"/><rect x="15" y="4" width="7" height="6" rx="1"/>
+      <rect x="2" y="14" width="7" height="6" rx="1"/><rect x="15" y="14" width="7" height="6" rx="1"/>
+      <path d="M9 7 H15 M9 17 H15"/>
+    </svg>
+  );
 };
 
 // ─────────────────────────────────────────────
@@ -45,117 +77,96 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
   }
 
   return (
-    <div className="paths-main">
-      <div className="paths-scroll">
-
-        {/* Current milestone */}
-        <div style={{ padding: 14, borderBottom: '1px solid var(--bg-00)', boxShadow: 'inset 0 -1px 0 var(--line-soft)' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: col?.color ?? 'var(--ink-04)', marginBottom: 8 }}>
-            TODAY · MILESTONE {completed + 1} / {activePath.milestones.length}
-          </div>
-          {currentMilestone ? (
-            <>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)' }}>
-                  {currentMilestone.title}
-                </div>
-                {currentMilestone.capstone && (
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 7.5, fontWeight: 700, letterSpacing: '0.18em', color: 'var(--bg-00)', background: 'var(--amber)', padding: '2px 5px', borderRadius: 2 }}>★</span>
-                )}
-              </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.06em', color: 'var(--ink-04)', marginBottom: currentMilestone.capstone ? 4 : 10, textTransform: 'uppercase' as const }}>
-                Score ≥ {currentMilestone.requiredScore} · +{currentMilestone.reward} ◈
+    <div className="scroll">
+      <div className="left-sect">
+        <div className="h">
+          <span>TODAY · M {completed + 1} / {activePath.milestones.length}</span>
+        </div>
+        {currentMilestone ? (
+          <>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)' }}>
+                {currentMilestone.title}
               </div>
               {currentMilestone.capstone && (
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--amber)', marginBottom: 8 }}>
-                  +500 ₿ · ARTIFACT ROLL
-                </div>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 7.5, fontWeight: 700, letterSpacing: '0.18em', color: 'var(--bg-00)', background: 'var(--amber)', padding: '2px 5px', borderRadius: 2 }}>★</span>
               )}
-              <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 4 }}>
-                {currentMilestone.categories.map(cat => (
-                  <span key={cat} className="pill-tag" style={{ color: col?.color, borderColor: col?.dim, background: col?.bed }}>{cat}</span>
-                ))}
-              </div>
-            </>
-          ) : (
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--teal)', letterSpacing: '0.08em' }}>
-              ALL MILESTONES COMPLETE ✓
             </div>
-          )}
-        </div>
-
-        {/* Path Buff */}
-        <div style={{ padding: 14, borderBottom: '1px solid var(--bg-00)', boxShadow: 'inset 0 -1px 0 var(--line-soft)' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 8 }}>
-            PATH BUFF · ACTIVE
-          </div>
-          <div style={{ background: 'var(--bg-00)', border: `1px solid ${col?.dim ?? 'var(--teal-dim)'}`, borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: col?.color ?? 'var(--teal)', fontWeight: 700, textTransform: 'uppercase' as const, marginBottom: 6 }}>
-              ▣ ARENA POOL BIAS · ACTIVE
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.06em', color: 'var(--ink-04)', marginBottom: 6, textTransform: 'uppercase' as const }}>
+              Score ≥ {currentMilestone.requiredScore} · +{currentMilestone.reward} ◈
             </div>
-            {activePath && PATH_POOL_BIASES[activePath.id] ? (
-              <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 3, fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
-                {Object.entries(PATH_POOL_BIASES[activePath.id]).map(([cat, mult]) => (
-                  <div key={cat} style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>{cat}</span>
-                    <span style={{ color: col?.color ?? 'var(--teal)', fontWeight: 700 }}>×{mult.toFixed(1)}</span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>
-                No bias data
+            {currentMilestone.capstone && (
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--amber)', marginBottom: 8 }}>
+                +500 ₿ · ARTIFACT ROLL
               </div>
             )}
+            <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 4 }}>
+              {currentMilestone.categories.map(cat => (
+                <span key={cat} className="pill-tag" style={{ color: col?.color, borderColor: col?.dim, background: col?.bed }}>{cat}</span>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--teal)', letterSpacing: '0.08em' }}>
+            ALL MILESTONES COMPLETE ✓
+          </div>
+        )}
+      </div>
+
+      <div className="left-sect">
+        <div className="h">PATH BUFF · ACTIVE</div>
+        <div style={{ background: 'var(--bg-00)', border: `1px solid ${col?.dim ?? 'var(--teal-dim)'}`, borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: col?.color ?? 'var(--teal)', fontWeight: 700, textTransform: 'uppercase' as const, marginBottom: 6 }}>
+            ▣ ARENA POOL BIAS · ACTIVE
+          </div>
+          {activePath && PATH_POOL_BIASES[activePath.id] ? (
+            <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 3, fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
+              {Object.entries(PATH_POOL_BIASES[activePath.id]).map(([cat, mult]) => (
+                <div key={cat} style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>{cat}</span>
+                  <span style={{ color: col?.color ?? 'var(--teal)', fontWeight: 700 }}>×{mult.toFixed(1)}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>No bias data</div>
+          )}
+        </div>
+      </div>
+
+      <div className="left-sect">
+        <div className="h">STREAK · PATH</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 6 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 36, color: col?.color ?? 'var(--teal)', textShadow: `0 0 10px ${col?.color ?? 'var(--teal)'}60`, lineHeight: 1 }}>
+            {pathStreak}
+          </div>
+          <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
+            <div style={{ marginBottom: 2 }}>CONSECUTIVE DAYS</div>
+            <div style={{ color: pathStreak > 0 ? 'var(--teal)' : 'var(--ink-05)' }}>+50 ◈ / DAY</div>
           </div>
         </div>
+        <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' as const }}>
+          {Array.from({ length: Math.max(7, pathStreak + 1) }, (_, i) => (
+            <div key={i} style={{
+              width: 7, height: 7, borderRadius: '50%',
+              background: i < pathStreak ? (col?.color ?? 'var(--teal)') : 'var(--bg-deepwell)',
+              border: `1px solid ${i < pathStreak ? (col?.dim ?? 'var(--teal-dim)') : 'var(--line-soft)'}`,
+              boxShadow: i === pathStreak - 1 && pathStreak > 0 ? `0 0 5px ${col?.color ?? 'var(--teal)'}` : 'none',
+            }} />
+          ))}
+        </div>
+      </div>
 
-        {/* Path Streak */}
-        <div style={{ padding: 14, borderBottom: '1px solid var(--bg-00)' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: col?.color ?? 'var(--teal)', marginBottom: 8 }}>
-            STREAK · PATH
+      <div className="left-sect" style={{ borderBottom: 'none' }}>
+        <div className="h">STREAK · DAILY</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: 'var(--teal)', textShadow: '0 0 8px color-mix(in srgb, var(--amber-mid) 40%, transparent)', lineHeight: 1 }}>
+            {streak}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 6 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 40, color: col?.color ?? 'var(--teal)', textShadow: `0 0 10px ${col?.color ?? 'var(--teal)'}60`, lineHeight: 1 }}>
-              {pathStreak}
-            </div>
-            <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
-              <div style={{ marginBottom: 2 }}>CONSECUTIVE DAYS</div>
-              <div style={{ color: pathStreak > 0 ? 'var(--teal)' : 'var(--ink-05)' }}>+50 ◈ / DAY</div>
-            </div>
-          </div>
-          {/* Mini pip track */}
-          <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' as const }}>
-            {Array.from({ length: Math.max(7, pathStreak + 1) }, (_, i) => (
-              <div
-                key={i}
-                style={{
-                  width: 7, height: 7,
-                  borderRadius: '50%',
-                  background: i < pathStreak ? (col?.color ?? 'var(--teal)') : 'var(--bg-deepwell)',
-                  border: `1px solid ${i < pathStreak ? (col?.dim ?? 'var(--teal-dim)') : 'var(--line-soft)'}`,
-                  boxShadow: i === pathStreak - 1 && pathStreak > 0 ? `0 0 5px ${col?.color ?? 'var(--teal)'}` : 'none',
-                }}
-              />
-            ))}
+          <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
+            CONSECUTIVE DAYS
           </div>
         </div>
-
-        {/* Global daily streak */}
-        <div style={{ padding: 14 }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 8 }}>
-            STREAK · DAILY
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: 'var(--teal)', textShadow: '0 0 8px color-mix(in srgb, var(--amber-mid) 40%, transparent)', lineHeight: 1 }}>
-              {streak}
-            </div>
-            <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
-              <div>CONSECUTIVE DAYS</div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   );
@@ -176,7 +187,6 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
 
   return (
     <div className="scroll">
-
       <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
         <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
           <span>{showHelp ? '▾' : '▸'} HOW PATHS WORK</span>
@@ -189,17 +199,15 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
         )}
       </div>
 
-      {/* Oracle Recommends */}
       {activePath && (
         <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--amber)' }}>
-          <div className="rt"><span style={{ color: 'var(--amber)' }}>▸ NEXT UP</span></div>
+          <div className="rt"><span style={{ color: 'var(--amber)' }}>▸ ORACLE RECOMMENDS</span></div>
           <div style={{ fontSize: 12, color: 'var(--ink-01)', lineHeight: 1.45 }}>
             После текущего пути попробуй другие темы — слабые категории ограничивают оффер-ранги.
           </div>
         </div>
       )}
 
-      {/* Completed paths */}
       <div className="rail-card" style={{ marginTop: 14 }}>
         <div className="rt">
           <span>COMPLETED · LIFETIME</span>
@@ -222,7 +230,6 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
         )}
       </div>
 
-      {/* Earned milestones */}
       <div className="rail-card" style={{ marginTop: 14 }}>
         <div className="rt"><span>EARNED · MILESTONES</span></div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4px 10px', fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
@@ -232,7 +239,6 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
           <span style={{ color: 'var(--amber)', fontWeight: 700 }}>+{totalBonusGold}</span>
         </div>
       </div>
-
     </div>
   );
 };
@@ -259,7 +265,7 @@ export const LearningPathsPage = () => {
     const milestone  = path.milestones[completed];
     if (milestone) { setSelectedCategories(milestone.categories); setCurrentView('arena'); }
   };
-  const archiveLogs   = useGameStore(s => s.archiveLogs);
+  const archiveLogs = useGameStore(s => s.archiveLogs);
 
   const handleMarkDone = (isCapstone = false) => {
     if (!activePath) return;
@@ -275,269 +281,225 @@ export const LearningPathsPage = () => {
       left={<PathsLeft activePath={activePath} completed={activeCompleted} pathStreak={activeStreak} />}
       right={<PathsRight progressMap={learningPathProgress} />}
     >
-      <div style={{ display: 'flex', flexDirection: 'column' as const, height: '100%', overflow: 'hidden', background: 'var(--bg-deepwell)' }}>
+      <div className="paths-main">
 
-        {/* Header */}
-        <div style={{ padding: '16px 22px', borderBottom: '1px solid var(--bg-00)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'grid', gridTemplateColumns: '1fr auto', gap: 16, alignItems: 'center' }}>
+        {/* ── Header ── */}
+        <div className="paths-head">
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>07 · PATHS</div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>Learning Paths</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const, marginTop: 2 }}>
-              структурированные курсы · реальные milestone-награды · <span style={{ color: 'var(--amber)' }}>active path</span> двигает Арену
-            </div>
+            <h1>Learning Paths</h1>
+            <div className="meta">структурированные курсы · реальные milestone-награды · <em>active path</em> двигает Арену</div>
           </div>
+          <button className="btn btn-ghost btn-tall" onClick={() => {
+            document.querySelector('.paths-scroll')?.scrollTo({ top: 9999, behavior: 'smooth' });
+          }}>
+            Browse Path Library ›
+          </button>
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: 22 }}>
+        <div className="paths-scroll">
 
           {/* ── Active Path Detail ── */}
-          {activePath && (
-            <div style={{ marginBottom: 30 }}>
-              {/* Active path hero card */}
-              <div style={{
-                position: 'relative' as const,
-                background: `linear-gradient(180deg, ${pathColor(activePath).bed} 0%, var(--bg-01) 100%)`,
-                border: `1px solid ${pathColor(activePath).dim}`,
-                borderRadius: 'var(--r-md)',
-                padding: '18px 20px',
-                marginBottom: 14,
-                overflow: 'hidden',
-                boxShadow: `0 0 0 1px ${pathColor(activePath).color}20, inset 0 1px 0 var(--bg-04)`,
-              }}>
-                <div style={{ position: 'absolute' as const, top: 0, right: 0, width: 100, height: 100, background: `radial-gradient(circle at top right, ${pathColor(activePath).color} 0%, transparent 70%)`, opacity: 0.15, pointerEvents: 'none' as const }} />
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: pathColor(activePath).color, fontWeight: 700, marginBottom: 4 }}>
-                  ▼ ACTIVE · IN PROGRESS
-                </div>
-                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 8 }}>
-                  {activePath.title}
-                </div>
-                <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.5, marginBottom: 16 }}>
-                  {activePath.description}
-                </div>
+          {activePath && (() => {
+            const col = pathColor(activePath);
+            return (
+              <section style={{ marginBottom: 30 }}>
+                <div className="active-path-detail" style={{ borderColor: col.dim, background: `linear-gradient(180deg, color-mix(in srgb, ${col.color} 12%, transparent) 0%, var(--bg-01) 100%)`, boxShadow: `0 0 24px color-mix(in srgb, ${col.color} 15%, transparent)` }}>
+                  <div className="kicker" style={{ color: col.color }}>▼ ACTIVE · IN PROGRESS</div>
+                  <h2>{activePath.title}</h2>
+                  <p className="sub">{activePath.description}</p>
 
-                {/* Milestone timeline */}
-                <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 14, overflowX: 'auto' as const, paddingBottom: 4 }}>
-                  {activePath.milestones.map((m, i) => {
-                    const done    = i < activeCompleted;
-                    const current = i === activeCompleted;
-                    return (
-                      <div key={m.id} style={{ display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 4, flexShrink: 0 }}>
-                        <div style={{
-                          width: current ? 14 : 10, height: current ? 14 : 10,
-                          borderRadius: '50%',
-                          background: done ? pathColor(activePath).color : current ? pathColor(activePath).color : 'var(--line-soft)',
-                          border: `1px solid ${done || current ? pathColor(activePath).dim : 'var(--line)'}`,
-                          boxShadow: current ? `0 0 8px ${pathColor(activePath).color}` : 'none',
-                          transition: '120ms ease',
-                        }} />
-                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 7.5, letterSpacing: '0.1em', color: current ? pathColor(activePath).color : done ? 'var(--ink-04)' : 'var(--ink-05)', textTransform: 'uppercase' as const, whiteSpace: 'nowrap' as const }}>
-                          M{i + 1}
+                  {/* Milestone pip track */}
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 14, overflowX: 'auto' as const, paddingBottom: 4, borderTop: `1px dashed ${col.dim}`, borderBottom: `1px dashed ${col.dim}`, padding: '12px 0 14px', position: 'relative' as const }}>
+                    <div style={{ position: 'absolute' as const, left: 0, right: 0, top: '50%', height: 2, background: 'var(--well)', borderRadius: 99 }} />
+                    {activePath.milestones.map((m, i) => {
+                      const done    = i < activeCompleted;
+                      const current = i === activeCompleted;
+                      return (
+                        <div key={m.id} style={{ display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 4, flexShrink: 0, position: 'relative' as const, zIndex: 1 }}>
+                          <div style={{
+                            width: current ? 14 : 10, height: current ? 14 : 10,
+                            borderRadius: '50%',
+                            background: done ? col.color : current ? 'var(--amber)' : 'oklch(0.18 0.03 192)',
+                            border: `2px solid var(--bg-deepwell)`,
+                            boxShadow: done ? `0 0 0 1px ${col.dim}` : current ? '0 0 0 1px var(--amber-faint), 0 0 12px var(--amber-glow)' : '0 0 0 1px var(--line)',
+                            transition: '120ms ease',
+                          }} />
+                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 7.5, letterSpacing: '0.1em', color: current ? 'var(--amber)' : done ? col.color : 'var(--ink-05)', textTransform: 'uppercase' as const, whiteSpace: 'nowrap' as const }}>
+                            M{i + 1}
+                          </div>
                         </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Current milestone card */}
+                  {(() => {
+                    const m = activePath.milestones[activeCompleted];
+                    if (!m) return null;
+                    const isCapstone = !!m.capstone;
+                    const capstoneQualified = isCapstone && archiveLogs.some(
+                      log => m.categories.includes(log.category ?? '') && log.score >= m.requiredScore
+                    );
+                    return (
+                      <div className={`ms${isCapstone ? ' now' : ''}`} style={{ marginBottom: 14 }}>
+                        {isCapstone && (
+                          <div style={{ position: 'absolute' as const, top: 0, right: 0, background: 'var(--amber)', color: 'var(--bg-00)', fontFamily: 'var(--font-mono)', fontSize: 7.5, fontWeight: 700, letterSpacing: '0.18em', padding: '3px 8px', borderBottomLeftRadius: 'var(--r-sm)' }}>
+                            ★ CAPSTONE
+                          </div>
+                        )}
+                        <div className="k">{isCapstone ? '▸ CAPSTONE EVENT · FINAL' : `▸ NEXT MILESTONE · M${activeCompleted + 1}`}</div>
+                        <div className="nm">{m.title}</div>
+                        <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 8 }}>{m.description}</div>
+                        <div className="rew">
+                          Score ≥ <b>{m.requiredScore}</b> · Reward <b>{m.reward} ◈</b>
+                          {isCapstone && <> · Bonus <b style={{ color: 'var(--teal)' }}>+500 ₿</b> · Artifact <b style={{ color: 'var(--orchid)' }}>Roll 🎲</b></>}
+                        </div>
+                        {isCapstone && !capstoneQualified && (
+                          <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', letterSpacing: '0.06em' }}>
+                            ⚠ Нужно ответить на вопрос в Арене (score ≥ {m.requiredScore}) по теме: {m.categories.join(', ')}
+                          </div>
+                        )}
+                        {isCapstone && capstoneQualified && (
+                          <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--teal)', letterSpacing: '0.06em' }}>
+                            ✓ Арена-результат засчитан — можно получить Capstone
+                          </div>
+                        )}
                       </div>
                     );
-                  })}
-                </div>
+                  })()}
 
-                {/* Current milestone card */}
-                {(() => {
-                  const m = activePath.milestones[activeCompleted];
-                  if (!m) return null;
-                  const isCapstone = !!m.capstone;
-                  // For capstone: check if player has a qualifying archive entry in this milestone's categories
-                  const capstoneQualified = isCapstone && archiveLogs.some(
-                    log => m.categories.includes(log.category ?? '') && log.score >= m.requiredScore
-                  );
-                  const col = pathColor(activePath);
-                  return (
-                    <div style={{
-                      background: isCapstone ? 'linear-gradient(135deg, var(--amber-bed) 0%, var(--bg-00) 100%)' : 'var(--bg-00)',
-                      border: `1px solid ${isCapstone ? 'var(--amber-dim)' : col.dim}`,
-                      borderRadius: 'var(--r-sm)',
-                      padding: '12px 14px',
-                      marginBottom: 14,
-                      position: 'relative' as const,
-                      overflow: 'hidden',
-                    }}>
-                      {isCapstone && (
-                        <div style={{ position: 'absolute' as const, top: 0, right: 0, background: 'var(--amber)', color: 'var(--bg-00)', fontFamily: 'var(--font-mono)', fontSize: 7.5, fontWeight: 700, letterSpacing: '0.18em', padding: '3px 8px', borderBottomLeftRadius: 'var(--r-sm)' }}>
-                          ★ CAPSTONE
-                        </div>
-                      )}
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: isCapstone ? 'var(--amber)' : col.color, fontWeight: 700, marginBottom: 4 }}>
-                        {isCapstone ? '▸ CAPSTONE EVENT · FINAL' : `▸ NEXT MILESTONE · M${activeCompleted + 1}`}
-                      </div>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
-                        {m.title}
-                      </div>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 8 }}>
-                        {m.description}
-                      </div>
-                      <div style={{ display: 'flex', gap: 12, fontFamily: 'var(--font-mono)', fontSize: 10, flexWrap: 'wrap' as const }}>
-                        <span style={{ color: 'var(--ink-04)' }}>Score ≥ <b style={{ color: 'var(--ink-01)' }}>{m.requiredScore}</b></span>
-                        <span style={{ color: 'var(--ink-04)' }}>Reward <b style={{ color: isCapstone ? 'var(--amber)' : col.color }}>+{m.reward} ◈</b></span>
-                        {isCapstone && <>
-                          <span style={{ color: 'var(--ink-04)' }}>Bonus <b style={{ color: 'var(--teal)' }}>+500 ₿</b></span>
-                          <span style={{ color: 'var(--ink-04)' }}>Artifact <b style={{ color: 'var(--orchid)' }}>Roll 🎲</b></span>
-                        </>}
-                      </div>
-                      {isCapstone && !capstoneQualified && (
-                        <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', letterSpacing: '0.06em' }}>
-                          ⚠ Нужно ответить на вопрос в Арене (score ≥ {m.requiredScore}) по теме: {m.categories.join(', ')}
-                        </div>
-                      )}
-                      {isCapstone && capstoneQualified && (
-                        <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--teal)', letterSpacing: '0.06em' }}>
-                          ✓ Арена-результат засчитан — можно получить Capstone
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()}
-
-                <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' as const }}>
-                  {activeCompleted < activePath.milestones.length ? (
-                    (() => {
-                      const m = activePath.milestones[activeCompleted];
-                      const isCapstone = !!m?.capstone;
-                      const capstoneQualified = isCapstone && archiveLogs.some(
-                        log => (m?.categories ?? []).includes(log.category ?? '') && log.score >= (m?.requiredScore ?? 0)
-                      );
-                      return (
-                        <>
-                          <button className="cta-jumbo" onClick={() => handleContinue(activePath)}>
-                            {isCapstone ? 'Go to Arena for Capstone' : 'Continue to Arena'} <span className="arrow">›</span>
-                          </button>
-                          {isCapstone ? (
-                            <button
-                              className="btn btn-sm"
-                              onClick={() => handleMarkDone(true)}
-                              disabled={!capstoneQualified}
-                              style={{
-                                color: capstoneQualified ? 'var(--amber)' : 'var(--ink-05)',
-                                borderColor: capstoneQualified ? 'var(--amber-dim)' : 'var(--line)',
-                                background: capstoneQualified ? 'var(--amber-bed)' : 'var(--bg-02)',
-                                cursor: capstoneQualified ? 'pointer' : 'not-allowed',
-                              }}
-                              title={capstoneQualified ? 'Claim Capstone (+50 ◈, +500 ₿, artifact roll)' : 'Complete an Arena question first'}
-                            >
-                              ★ Claim Capstone
+                  {/* CTA buttons */}
+                  <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' as const }}>
+                    {activeCompleted < activePath.milestones.length ? (
+                      (() => {
+                        const m = activePath.milestones[activeCompleted];
+                        const isCapstone = !!m?.capstone;
+                        const capstoneQualified = isCapstone && archiveLogs.some(
+                          log => (m?.categories ?? []).includes(log.category ?? '') && log.score >= (m?.requiredScore ?? 0)
+                        );
+                        return (
+                          <>
+                            <button className="cta-jumbo" onClick={() => handleContinue(activePath)}>
+                              {isCapstone ? 'Go to Arena for Capstone' : 'Continue to Arena'} <span className="arrow">›</span>
                             </button>
-                          ) : (
-                            <button
-                              className="btn btn-sm"
-                              onClick={() => handleMarkDone(false)}
-                              style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
-                              title="Mark today's milestone as done (+50 ◈ streak bonus)"
-                            >
-                              ✓ Mark Done · +50 ◈
-                            </button>
-                          )}
-                        </>
-                      );
-                    })()
-                  ) : (
-                    <span className="stamp approved" style={{ fontSize: 9 }}>Path Complete</span>
-                  )}
+                            {isCapstone ? (
+                              <button
+                                className="btn btn-sm"
+                                onClick={() => handleMarkDone(true)}
+                                disabled={!capstoneQualified}
+                                style={{
+                                  color: capstoneQualified ? 'var(--amber)' : 'var(--ink-05)',
+                                  borderColor: capstoneQualified ? 'var(--amber-dim)' : 'var(--line)',
+                                  background: capstoneQualified ? 'var(--amber-bed)' : 'var(--bg-02)',
+                                  cursor: capstoneQualified ? 'pointer' : 'not-allowed',
+                                }}
+                              >
+                                ★ Claim Capstone
+                              </button>
+                            ) : (
+                              <button
+                                className="btn btn-sm"
+                                onClick={() => handleMarkDone(false)}
+                                style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
+                              >
+                                ✓ Mark Done · +50 ◈
+                              </button>
+                            )}
+                          </>
+                        );
+                      })()
+                    ) : (
+                      <span className="stamp approved" style={{ fontSize: 9 }}>Path Complete</span>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </div>
-          )}
+              </section>
+            );
+          })()}
 
           {/* ── Path Library ── */}
-          <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <section>
+            <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
               <span>PATH LIBRARY</span>
-              <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
+              <span style={{ flex: 1, height: 1, background: 'var(--line)', display: 'block' }} />
               <span style={{ fontSize: 10, color: 'var(--ink-05)' }}>SWITCH = RESET PROGRESS</span>
-            </div>
+            </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 14 }}>
-              {LEARNING_PATHS.map(path => {
+            <div className="path-list">
+              {LEARNING_PATHS.map((path, idx) => {
                 const completed  = learningPathProgress[path.id] ?? 0;
                 const isActive   = activeLearningPathId === path.id;
                 const isFinished = completed >= path.milestones.length;
                 const pct        = path.milestones.length > 0 ? Math.round((completed / path.milestones.length) * 100) : 0;
                 const totalReward = path.milestones.reduce((s, m) => s + m.reward, 0);
+                const variant    = pathVariant(path);
                 const col        = pathColor(path);
 
-                return (
-                  <div
-                    key={path.id}
-                    style={{
-                      position: 'relative' as const,
-                      background: isActive
-                        ? `linear-gradient(180deg, ${col.bed} 0%, var(--bg-01) 100%)`
-                        : 'linear-gradient(180deg, var(--bg-02) 0%, var(--bg-01) 100%)',
-                      border: `1px solid ${isActive ? col.dim : 'var(--line)'}`,
-                      borderRadius: 'var(--r-md)',
-                      padding: '18px 20px 16px',
-                      overflow: 'hidden',
-                      boxShadow: isActive
-                        ? `0 0 0 1px ${col.color}30, 0 0 24px ${col.color}18, inset 0 1px 0 var(--bg-04)`
-                        : 'inset 0 1px 0 var(--bg-04), 0 2px 6px rgba(0,0,0,0.35)',
-                      transition: '140ms ease',
-                    }}
-                  >
-                    <div style={{ position: 'absolute' as const, top: 0, right: 0, width: 80, height: 80, background: `radial-gradient(circle at top right, ${col.color} 0%, transparent 70%)`, opacity: isActive ? 0.2 : 0.1, pointerEvents: 'none' as const }} />
+                const cardClass = [
+                  'path-card',
+                  variant === 'teal' ? '' : variant,
+                  isActive ? 'on' : '',
+                ].filter(Boolean).join(' ');
 
-                    {/* Header */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: isActive ? col.color : 'var(--ink-00)' }}>{path.title}</div>
-                      <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
-                        {isActive && <span className="pill-tag" style={{ color: col.color, borderColor: col.dim, background: col.bed }}>Active</span>}
-                        {isFinished && <span className="stamp approved" style={{ fontSize: 8 }}>Done</span>}
+                return (
+                  <article key={path.id} className={cardClass}>
+                    <div className="hd">
+                      <div className="icn"><PathIcon variant={variant} /></div>
+                      <div className="nm">
+                        <h3>{path.title}</h3>
+                        <div className="id">PATH {String(idx + 1).padStart(2, '0')} · {path.duration.toUpperCase()}</div>
                       </div>
                     </div>
 
-                    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 12, lineHeight: 1.5 }}>
-                      {path.description}
+                    <div className="desc">{path.description}</div>
+
+                    <div className="meta-row">
+                      <div className="st">
+                        <span className="k">Duration</span>
+                        <span className="v">{path.duration}</span>
+                      </div>
+                      <div className="st">
+                        <span className="k">Progress</span>
+                        <span className={`v${isActive ? ' teal' : ''}`}>{completed} / {path.milestones.length}</span>
+                      </div>
+                      <div className="st">
+                        <span className="k">Reward</span>
+                        <span className="v amber">{totalReward} ◈</span>
+                      </div>
                     </div>
 
-                    {/* Week pips */}
-                    <div style={{ display: 'flex', gap: 3, marginBottom: 6, flexWrap: 'wrap' as const }}>
-                      {path.milestones.map((m, i) => (
-                        <div key={m.id} style={{ width: 8, height: 8, borderRadius: 2, background: i < completed ? col.color : i === completed ? col.color : 'var(--bg-02)', border: `1px solid ${i < completed || i === completed ? col.dim : 'var(--line)'}`, boxShadow: i === completed ? `0 0 4px ${col.color}` : 'none', transition: '100ms ease' }} />
+                    <div className="weeks">
+                      {path.milestones.map((_, i) => (
+                        <div key={i} className={`w${i < completed ? ' done' : i === completed && !isFinished ? ' now' : ''}`} />
                       ))}
                     </div>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-05)', marginBottom: 10 }}>
-                      {path.milestones.length} milestones · {pct}% done
-                    </div>
+                    <div className="week-label">{path.milestones.length} milestones · {pct}% done</div>
 
-                    {/* Stats */}
-                    <div className="kv-grid" style={{ marginBottom: 10 }}>
-                      <span className="k">Duration</span>     <span className="v">{path.duration}</span>
-                      <span className="k">Progress</span>     <span className={`v${isActive ? ` teal` : ''}`}>{completed} / {path.milestones.length}</span>
-                      <span className="k">Total reward</span> <span className="v amber">{totalReward} ◈</span>
-                    </div>
-
-                    {/* Progress track */}
-                    <div className="track teal" style={{ marginBottom: 10 }}>
-                      <div className="fill" style={{ width: `${pct}%`, background: col.color, boxShadow: `0 0 6px ${col.color}60` }} />
-                    </div>
-
-                    {/* CTA */}
-                    <div style={{ display: 'flex', gap: 8 }}>
+                    <div className="ft">
+                      <span className="cost">
+                        {isFinished ? 'completed' : isActive ? 'active path' : completed > 0 ? 'in progress' : 'free · start anytime'}
+                      </span>
                       {!isActive && !isFinished && (
                         <button
                           className="btn btn-sm"
                           style={{ color: col.color, borderColor: col.dim, background: col.bed }}
                           onClick={() => handleStart(path)}
                         >
-                          {completed > 0 ? 'Switch to path' : 'Start path ›'}
+                          {completed > 0 ? 'Switch ›' : 'Start ›'}
                         </button>
                       )}
                       {isActive && !isFinished && (
                         <button className="btn btn-teal btn-sm" onClick={() => handleContinue(path)}>
-                          Continue to Arena ›
+                          Continue ›
                         </button>
                       )}
-                      {isFinished && <span className="stamp approved" style={{ fontSize: 9 }}>Completed</span>}
+                      {isFinished && <span className="stamp approved" style={{ fontSize: 8 }}>Done</span>}
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
-          </div>
+          </section>
 
         </div>
       </div>

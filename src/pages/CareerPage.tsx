@@ -54,7 +54,7 @@ const OfferCard = ({ offer, isActive, onEquip, onRemove }: {
       <div className="e"><span className="k">Debt</span><span className={`v${offer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{offer.techDebtPenalty}/wk</span></div>
     </div>
     <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
-      {!isActive && <button className="btn btn-sm" onClick={onEquip}>Equip</button>}
+      {!isActive && <button className="btn btn-amber btn-sm" onClick={onEquip}>Equip</button>}
       {isActive  && <button className="btn btn-ghost btn-sm" onClick={onRemove}>Unequip</button>}
       {!isActive && <button className="btn btn-rust btn-sm" onClick={onRemove}>Discard</button>}
     </div>

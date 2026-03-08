@@ -84,7 +84,6 @@ export const NavBar = () => {
             style={unlocked ? undefined : { opacity: 0.35, cursor: 'not-allowed', filter: 'grayscale(1)' }}
             title={unlocked ? undefined : reqText}
           >
-            <span className="num">{item.num}</span>
             {item.label}
             {!unlocked && (
               <span style={{ marginLeft: 6, display: 'inline-flex', alignItems: 'center', color: 'var(--rust)' }} title={reqText}>
@@ -121,7 +120,7 @@ export const NavBar = () => {
           </>
         )}
         <span className="dot-sep">·</span>
-        <span>IID · OS</span>
+        <span>RCS</span>
       </div>
     </nav>
   );

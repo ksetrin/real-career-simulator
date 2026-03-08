@@ -868,80 +868,27 @@ export const ArchivePage = () => {
           </div>
 
           {([
-            { k: 'Total logs', v: archiveLogs.length, color: undefined },
-            { k: 'Refactored', v: archiveLogs.filter(l => l.refactored).length, color: 'var(--teal)' },
-            { k: 'In debt',    v: techDebt, color: techDebt > 0 ? 'var(--rust)' : 'var(--teal)' },
+            { k: 'Total logs', v: archiveLogs.length, cls: '' },
+            { k: 'Refactored', v: archiveLogs.filter(l => l.refactored).length, cls: 'teal' },
+            { k: 'In debt',    v: techDebt, cls: techDebt > 0 ? 'rust' : 'teal' },
           ] as const).map(stat => (
-            <div
-              key={stat.k}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                fontFamily: 'var(--font-mono)',
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 9,
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ink-05)',
-                }}
-              >
-                {stat.k}
-              </div>
-              <div
-                style={{
-                  fontSize: 18,
-                  fontWeight: 700,
-                  color: stat.color ?? 'var(--ink-01)',
-                  marginTop: 2,
-                  fontVariantNumeric: 'tabular-nums',
-                }}
-              >
-                {stat.v}
-              </div>
+            <div key={stat.k} className="stat">
+              <span className="k">{stat.k}</span>
+              <span className={`v${stat.cls ? ` ${stat.cls}` : ''}`}>{stat.v}</span>
             </div>
           ))}
         </div>
 
         {/* Filter Strip */}
-        <div
-          style={{
-            display: 'flex',
-            gap: 8,
-            padding: '10px 22px',
-            borderBottom: '1px solid var(--bg-00)',
-            alignItems: 'center',
-            background: 'var(--bg-01)',
-            flexShrink: 0,
-            flexWrap: 'wrap' as const,
-          }}
-        >
-          {/* Search input */}
-          <div style={{ position: 'relative' as const, display: 'flex', alignItems: 'center' }}>
-            <svg style={{ position: 'absolute' as const, left: 8, color: 'var(--ink-05)', flexShrink: 0 }} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <div className="filters">
+          <div className="search">
+            <svg className="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
             </svg>
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="search · category · keyword"
-              style={{
-                paddingLeft: 26, paddingRight: 10, paddingTop: 5, paddingBottom: 5,
-                background: 'var(--bg-00)',
-                border: '1px solid var(--line)',
-                borderRadius: 'var(--r-sm)',
-                fontFamily: 'var(--font-mono)',
-                fontSize: 10,
-                color: 'var(--ink-02)',
-                letterSpacing: '0.04em',
-                outline: 'none',
-                width: 200,
-              }}
-              onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; }}
-              onBlur={e => { e.target.style.borderColor = 'var(--line)'; }}
             />
           </div>
           {(['all', 'debt', 'refactored', 'raids'] as const).map(f => (
@@ -969,53 +916,16 @@ export const ArchivePage = () => {
             </button>
           )}
           <div style={{ flex: 1 }} />
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 9.5,
-              color: 'var(--ink-04)',
-              letterSpacing: '0.1em',
-            }}
-          >
-            {filteredLogs.length} entries
-          </div>
+          <span className="stat-pill">{filteredLogs.length} entries</span>
         </div>
 
         {/* Log Table */}
-        <div style={{ flex: 1, overflow: 'auto' }}>
-          <table
-            style={{
-              width: '100%',
-              borderCollapse: 'separate',
-              borderSpacing: 0,
-              fontFamily: 'var(--font-sans)',
-              fontSize: 12.5,
-            }}
-          >
+        <div className="tbl-wrap">
+          <table className="tbl">
             <thead>
               <tr>
                 {['Age', 'Topic', 'Category', 'Score', 'Status', 'Actions'].map(h => (
-                  <th
-                    key={h}
-                    style={{
-                      position: 'sticky',
-                      top: 0,
-                      zIndex: 2,
-                      background: 'var(--bg-01)',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 9,
-                      fontWeight: 700,
-                      letterSpacing: '0.18em',
-                      textTransform: 'uppercase',
-                      color: 'var(--ink-04)',
-                      textAlign: 'left',
-                      padding: '9px 14px',
-                      borderBottom: '1px solid var(--line)',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {h}
-                  </th>
+                  <th key={h}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -1041,74 +951,33 @@ export const ArchivePage = () => {
                   const ageMs   = Date.now() - new Date(log.date).getTime();
                   const ageDays = Math.floor(ageMs / 86400000);
                   const ageHours = Math.floor(ageMs / 3600000);
-                  const isDebt  = isDebtEntry(log);
-                  const ageColor = isDebt
-                    ? 'var(--rust)'
-                    : ageMs > 86400000 && log.score < SCORE_PERFECT_THRESHOLD
-                      ? 'var(--hazard)'
-                      : 'var(--ink-03)';
+                  const isDebt    = isDebtEntry(log);
                   const ageText   = ageDays > 0 ? `-${ageDays}d` : `-${ageHours}h`;
                   const scoreColor = log.score >= SCORE_PERFECT_THRESHOLD ? 'ok' : log.score >= 75 ? 'warn' : 'crit';
+                  const ageClass  = isDebt ? 'decay' : ageMs > 86400000 && log.score < SCORE_PERFECT_THRESHOLD ? 'warn' : 'ok';
 
                   return (
                     <tr
                       key={log.id}
                       onClick={() => setPreviewLog(log)}
-                      style={{
-                        cursor: 'pointer',
-                        background: previewLog?.id === log.id
-                          ? 'var(--bg-02)'
-                          : log.refactored
-                            ? 'color-mix(in srgb, var(--bg-01) 20%, transparent)'
-                            : isDebt
-                              ? 'color-mix(in srgb, var(--bg-01) 30%, transparent)'
-                              : 'transparent',
-                      }}
+                      className={isDebt ? 'decayed' : ''}
+                      style={{ cursor: 'pointer', background: previewLog?.id === log.id ? 'var(--bg-02)' : undefined }}
                     >
-                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
-                        <span
-                          style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: 11,
-                            fontWeight: 700,
-                            fontVariantNumeric: 'tabular-nums',
-                            color: ageColor,
-                          }}
-                        >
-                          {ageText}
-                        </span>
-                      </td>
-                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)', maxWidth: 200 }}>
+                      <td><span className={`age ${ageClass}`}>{ageText}</span></td>
+                      <td style={{ maxWidth: 200 }}>
                         <div
+                          className="nm"
                           style={{
-                            fontWeight: 500,
-                            color: log.refactored ? 'var(--ink-04)' : 'var(--ink-01)',
                             textDecoration: log.refactored ? 'line-through' : 'none',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap',
+                            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                           }}
                         >
                           {log.title || log.details.question?.slice(0, 50) || '—'}
                         </div>
                       </td>
-                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
-                        <span
-                          style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: 9.5,
-                            letterSpacing: '0.1em',
-                            color: 'var(--ink-04)',
-                            textTransform: 'uppercase',
-                          }}
-                        >
-                          {log.category ?? '—'}
-                        </span>
-                      </td>
-                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
-                        <span className={`score sm ${scoreColor}`}>{log.score}</span>
-                      </td>
-                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
+                      <td><span className="cat">{log.category ?? '—'}</span></td>
+                      <td><span className={`score-cell ${scoreColor}`}>{log.score}</span></td>
+                      <td>
                         {log.refactored ? (
                           <span className="stamp approved" style={{ fontSize: 8, padding: '1px 5px' }}>Refactored</span>
                         ) : isDebt ? (
@@ -1119,57 +988,23 @@ export const ArchivePage = () => {
                           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)' }}>Clean</span>
                         )}
                       </td>
-                      <td style={{ padding: '10px 14px', borderBottom: '1px solid var(--line-soft)' }}>
-                        <div style={{ display: 'flex', gap: 4, justifyContent: 'flex-end' }}>
+                      <td>
+                        <div className="actions">
                           {!log.refactored && log.type !== 'raid' && (
                             <button
                               onClick={(e) => { e.stopPropagation(); setRefactoringLog(log); setPreviewLog(log); }}
-                              className="btn btn-sm"
-                              style={{
-                                fontSize: 9,
-                                padding: '3px 8px',
-                                color: 'var(--teal)',
-                                borderColor: 'var(--teal-dim)',
-                                background: 'var(--teal-bed)',
-                              }}
+                              className="btn-mini teal"
                             >
                               Refactor
                             </button>
                           )}
                           {rowConfirmBurnId === log.id ? (
                             <>
-                              <button
-                                onClick={(e) => { e.stopPropagation(); handleBurn(log.id); }}
-                                className="btn btn-sm"
-                                style={{
-                                  fontSize: 9, padding: '3px 8px', color: 'var(--rust)',
-                                  borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)',
-                                }}
-                              >
-                                Sure?
-                              </button>
-                              <button
-                                onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(null); }}
-                                className="btn btn-sm btn-ghost"
-                                style={{ fontSize: 9, padding: '3px 8px' }}
-                              >
-                                X
-                              </button>
+                              <button onClick={(e) => { e.stopPropagation(); handleBurn(log.id); }} className="btn-mini rust">Sure?</button>
+                              <button onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(null); }} className="btn-mini">✕</button>
                             </>
                           ) : (
-                            <button
-                              onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(log.id); }}
-                              className="btn btn-sm"
-                              style={{
-                                fontSize: 9,
-                                padding: '3px 8px',
-                                color: 'var(--rust)',
-                                borderColor: 'var(--rust-dim)',
-                                background: 'var(--rust-bed)',
-                              }}
-                            >
-                              Burn
-                            </button>
+                            <button onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(log.id); }} className="btn-mini rust">Burn</button>
                           )}
                         </div>
                       </td>

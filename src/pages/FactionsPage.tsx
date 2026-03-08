@@ -224,11 +224,20 @@ const FactionsLeft = () => {
 // ─────────────────────────────────────────────
 // Center — Season Race + Faction Grid + Leaderboard
 // ─────────────────────────────────────────────
+const SEASON_DURATION_DAYS = 30;
+
 const FactionsCenter = () => {
   const currentFaction      = useGameStore(s => s.faction);
   const factionContribution = useGameStore(s => s.factionContribution);
   const setFaction          = useGameStore(s => s.actions.setFaction);
   const gold                = useGameStore(s => s.gold);
+  const seasonStartDate     = useGameStore(s => s.seasonStartDate);
+
+  const daysRemaining = (() => {
+    if (!seasonStartDate) return SEASON_DURATION_DAYS;
+    const elapsed = Math.floor((Date.now() - new Date(seasonStartDate).getTime()) / (1000 * 60 * 60 * 24));
+    return Math.max(0, SEASON_DURATION_DAYS - elapsed);
+  })();
 
   // Compute faction race totals: base + player contribution if member
   const factionTotals = FACTIONS.map(f => ({
@@ -251,8 +260,7 @@ const FactionsCenter = () => {
           </div>
         </div>
         {[
-          { k: 'Active', v: '2 184' },
-          { k: 'Days left', v: '12 d', amber: true },
+          { k: 'Days left', v: `${daysRemaining} d`, amber: true },
           { k: 'Prize pool', v: '1 ★ artifact', amber: true },
         ].map(stat => (
           <div key={stat.k} className="stat">
@@ -529,8 +537,6 @@ const FactionsCenter = () => {
     </div>
   );
 };
-
-const SEASON_DURATION_DAYS = 30;
 
 const getSeasonTier = (contrib: number) =>
   contrib >= 2000 ? 1 : contrib >= 500 ? 2 : contrib >= 100 ? 3 : 4;

@@ -17,13 +17,13 @@ export const SloganBand = () => {
 
   const marqueeContent = (
     <>
-      <b>Interview Defense Corp.</b>
+      <b>Real Career Simulator</b>
       <span>·</span>
       {event && <><b>{event.name.toUpperCase()}</b> · {event.description}<span>·</span></>}
       {streak > 0 && <>Streak day {streak} — keep deploying<span>·</span></>}
       <b>«A better engineer, today.»</b>
       <span>·</span>
-      <b>Interview Defense Corp.</b>
+      <b>Real Career Simulator</b>
       <span>·</span>
       {event && <><b>{event.name.toUpperCase()}</b> · {event.description}<span>·</span></>}
       {streak > 0 && <>Streak day {streak} — keep deploying<span>·</span></>}
@@ -34,8 +34,8 @@ export const SloganBand = () => {
 
   return (
     <div className="slogan-band">
-      <span className="marker">▼ VAULT · OS</span>
-      <span>v 1.0 · career simulation terminal</span>
+      <span className="marker">▼ RCS</span>
+      <span>v 1.0 · real career simulator</span>
       <div className="grow">
         <div className="marquee">{marqueeContent}</div>
       </div>

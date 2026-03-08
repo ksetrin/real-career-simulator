@@ -510,7 +510,7 @@ const MainframeRight = () => {
         marginBottom: 14,
       }}>
         <div style={{ fontFamily: 'var(--font-display)', fontSize: 12, letterSpacing: '0.14em', color: 'var(--amber)', textAlign: 'center' as const, marginBottom: 8, textShadow: '0 0 6px var(--amber-glow)' }}>
-          VAULT · OS · PROFILE
+          RCS · PROFILE
         </div>
         <div style={{ textAlign: 'center' as const, fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.01em', marginBottom: 2 }}>
           L {level}{prestige > 0 ? ` · ★ ${prestige}` : ''}

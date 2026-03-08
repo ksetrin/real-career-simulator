@@ -61,7 +61,7 @@ export default function App() {
   const incrementSession         = useGameStore(s => s.actions.incrementSession);
 
   const narrative = useNarrative(level, gold, streak);
-  const helpData = HELP_CONTENT[currentView] || { title: 'Vault OS', sections: [] };
+  const helpData = HELP_CONTENT[currentView] || { title: 'RCS', sections: [] };
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

@@ -110,9 +110,9 @@ export function initializeFS() {
     categories: ['javascript', 'react', 'architecture', 'devops', 'databases', 'system_design'],
     buffs: ['Начальный уровень: 18 (Senior)', 'Открыты все разделы и 9 ключевых навыков в Talent Matrix', 'Реалистичный лог ответов в Арене и прогресс в симуляции'],
     color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)', glow: 'var(--orchid)', initial: 'DEMO',
-    terminalLang: 'VAULT OS PROFILE JSON',
+    terminalLang: 'RCS PROFILE JSON',
     terminalCode: `{
-  "sys": "Vault OS v3.0.0-PRO",
+  "sys": "RCS v3.0.0-PRO",
   "faction": "Senior Developer (Demo Mode)",
   "level": 18,
   "achievements": "9 Core Talents Unlocked",
@@ -134,7 +134,7 @@ export const OnboardingPage = () => {
       
       {/* Top Banner */}
       <div className="slogan-band">
-        <span className="marker">▼ VAULT · OS · BOOT SEQUENCE</span>
+        <span className="marker">▼ RCS · BOOT SEQUENCE</span>
         <span>INITIAL SETUP</span>
         <div className="grow"></div>
         <span>AWAITING INPUT</span>
@@ -146,7 +146,7 @@ export const OnboardingPage = () => {
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: 30, flexShrink: 0 }}>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: 24, color: 'var(--amber)', textShadow: '0 0 16px var(--amber-glow)', letterSpacing: '0.1em', marginBottom: 4 }}>
-              ⌬ VAULT · OS · BOOT SEQUENCE
+              ⌬ RCS · SETUP
             </div>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.02em', marginBottom: 6 }}>
               Выберите специализацию для старта системы

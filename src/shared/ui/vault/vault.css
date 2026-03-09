@@ -747,7 +747,7 @@ body::after {
    ──────────────────────────────────────────────── */
 .shell {
   position: relative; z-index: 3;
-  height: 100vh; width: 100vw;
+  height: 100vh; height: 100dvh; width: 100vw;
   display: grid;
   grid-template-rows: 24px 56px 30px 1fr 22px;
 }
@@ -5266,5 +5266,35 @@ body[data-font-scale="large"] .instruction .body {
 .cat-divider .ln { flex: 1; height: 1px; background: var(--line-soft); }
 .cat-divider.hard { color: var(--rust); }
 .cat-divider.hard .ln { background: var(--rust-bed); }
+
+/* ── Mobile (≤560px) — iPhone 15 Pro and similar ── */
+@media (max-width: 560px) {
+  /* Career head: stack columns vertically */
+  .career-head {
+    grid-template-columns: 1fr;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .career-head h1 { font-size: 18px; gap: 8px; }
+  .career-head .cta-jumbo { width: 100%; justify-content: center; }
+
+  /* Grade ladder: smaller discs */
+  .glad-wrap { padding: 10px 12px 12px; }
+  .gnode .disc { width: 44px; height: 44px; font-size: 15px; }
+  .gnode .disc::before { inset: -4px; }
+  .glad .rail { top: 22px; }
+  .glad .rail-fill { top: 21px; }
+  .gnode.cert .disc::after { width: 14px; height: 14px; font-size: 8px; bottom: -2px; right: -2px; }
+
+  /* Factions: race table wraps */
+  .race .row { flex-wrap: wrap; gap: 4px; }
+
+  /* Reduce horizontal padding on content areas */
+  .scroll { padding: 12px 12px; }
+  .problem-pane { padding: 12px 12px; }
+
+  /* Slogan band: hide version text on tiny screens */
+  .slogan-band > span:nth-child(2) { display: none; }
+}
 
 @keyframes spin-slow { to { transform: rotate(360deg); } }

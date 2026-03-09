@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -86,10 +86,9 @@ interface DetailProps {
   onNext?: () => void;
   tab: Tab;
   setTab: (t: Tab) => void;
-  quizCount: number;
 }
 
-const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanation, onMark, onNext, tab, setTab, quizCount }: DetailProps) => {
+const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanation, onMark, onNext, tab, setTab }: DetailProps) => {
   const [userInput, setUserInput]       = useState('');
   const [quizIdx, setQuizIdx]           = useState(0);
   const [selectedOpts, setSelectedOpts] = useState<Set<string>>(new Set());
@@ -712,10 +711,10 @@ export const LabPage = () => {
   const dailyConceptsDate       = useGameStore(s => s.dailyConceptsDate as string);
 
   const [rewardFlash, setRewardFlash] = useState<RewardFlash | null>(null);
-  const [activeTab, setActiveTab]     = useState<Tab>('study');
+  const [tabState, setTabState] = useState<{ id: string | null; tab: Tab }>({ id: null, tab: 'study' });
+  const activeTab   = tabState.id === selectedId ? tabState.tab : 'study';
+  const setActiveTab = (tab: Tab) => setTabState({ id: selectedId, tab });
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => { setActiveTab('study'); }, [selectedId]);
 
   // Quick Review state
   const [qrActive, setQrActive]       = useState(false);
@@ -1006,7 +1005,6 @@ export const LabPage = () => {
               onNext={nextConceptId ? () => setSelectedId(nextConceptId) : undefined}
               tab={activeTab}
               setTab={setActiveTab}
-              quizCount={quizCount}
             />
           ) : (
             <div className="empty-state">

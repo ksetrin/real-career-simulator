@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { FactionId } from '../shared/types';
@@ -225,6 +225,7 @@ const FactionsLeft = () => {
 // Center — Season Race + Faction Grid + Leaderboard
 // ─────────────────────────────────────────────
 const SEASON_DURATION_DAYS = 30;
+const NOW_MS = Date.now();
 
 const FactionsCenter = () => {
   const currentFaction      = useGameStore(s => s.faction);
@@ -233,11 +234,11 @@ const FactionsCenter = () => {
   const gold                = useGameStore(s => s.gold);
   const seasonStartDate     = useGameStore(s => s.seasonStartDate);
 
-  const daysRemaining = (() => {
+  const daysRemaining = useMemo(() => {
     if (!seasonStartDate) return SEASON_DURATION_DAYS;
-    const elapsed = Math.floor((Date.now() - new Date(seasonStartDate).getTime()) / (1000 * 60 * 60 * 24));
+    const elapsed = Math.floor((NOW_MS - new Date(seasonStartDate).getTime()) / (1000 * 60 * 60 * 24));
     return Math.max(0, SEASON_DURATION_DAYS - elapsed);
-  })();
+  }, [seasonStartDate]);
 
   // Compute faction race totals: base + player contribution if member
   const factionTotals = FACTIONS.map(f => ({

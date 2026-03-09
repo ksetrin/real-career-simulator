@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { sound } from '../shared/utils/soundEffects';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
 import { SKILLS_CONFIG, selectSkillEffects, type SkillNode } from '../entities/skills';
@@ -504,7 +505,7 @@ const MatrixRight = ({
       );
       const passed = result.score >= 80;
       setGradeResult({ score: result.score, feedback: result.feedback || 'No feedback.', passed });
-      if (passed) unlockSkill(skill.id);
+      if (passed) { unlockSkill(skill.id); sound.playUnlock(); }
     } catch {
       setGradeError('All Oracle connections failed. Check provider settings or use QA bypass.');
     } finally {
@@ -515,6 +516,7 @@ const MatrixRight = ({
   const handleQABypass = () => {
     if (!skill) return;
     unlockSkill(skill.id);
+    sound.playUnlock();
     setGradeResult({ score: 100, feedback: '[QA BYPASS] Unlocked instantly.', passed: true });
   };
 

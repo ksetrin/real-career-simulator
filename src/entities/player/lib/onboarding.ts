@@ -20,27 +20,27 @@ export const STEP_ORDER: OnboardingStep[] = [
 export const UNLOCK_AT: Record<ViewType, OnboardingStep> = {
   dashboard:          'arena-trial',
   settings:           'arena-trial',
-  factions:           'arena-trial',
 
-  // arena-trial: chooses faction
+  // arena-trial: first steps after faction select
   arena:              'arena-trial',
+  'daily-challenge':  'arena-trial',
   'learning-paths':   'arena-trial',
-  matrix:             'arena-trial',
-  talents:            'arena-trial',
+  training:           'arena-trial',
 
-  // base-unlocked: 3+ questions
+  // base-unlocked: 3+ questions answered
   archive:            'base-unlocked',
-  'daily-challenge':  'base-unlocked',
-  studio:             'base-unlocked',
+  studio:             'arena-trial',
 
   // expanding: Level 5+
   career:             'expanding',
-  training:           'expanding',
+  mentor:             'expanding',
   review:             'expanding',
   tavern:             'expanding',
   mainframe:          'expanding',
   problems:           'expanding',
-  mentor:             'expanding',
+  factions:           'expanding',
+  matrix:             'expanding',
+  talents:            'expanding',
 
   // advanced: Level 10+
   'mock-interview':   'advanced',

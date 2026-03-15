@@ -12,21 +12,21 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { num: '01', label: 'Dashboard',  view: 'dashboard' },
   { num: '02', label: 'Arena',      view: 'arena' },
-  { num: '03', label: 'Sim Lab',     view: 'studio' },
-  { num: '04', label: 'Matrix',     view: 'matrix' },
-  { num: '05', label: 'Career',     view: 'career' },
+  { num: '03', label: 'Daily',      view: 'daily-challenge' },
+  { num: '04', label: 'Training',   view: 'training' },
+  { num: '05', label: 'Paths',      view: 'learning-paths' },
   { num: '06', label: 'Archive',    view: 'archive' },
-  { num: '07', label: 'Paths',      view: 'learning-paths' },
-  { num: '08', label: 'Mentor',     view: 'mentor' },
-  { num: '09', label: 'Factions',   view: 'factions' },
-  { num: '10', label: 'Mainframe',  view: 'mainframe' },
+  { num: '07', label: 'Sim Lab',    view: 'studio' },
+  { num: '08', label: 'Matrix',     view: 'matrix' },
+  { num: '09', label: 'Career',     view: 'career' },
+  { num: '10', label: 'Mentor',     view: 'mentor' },
+  { num: '11', label: 'Factions',   view: 'factions' },
+  { num: '12', label: 'Mainframe',  view: 'mainframe' },
 ];
 
 // Views that map to a specific nav tab (sub-views stay highlighted on their parent)
 const VIEW_TO_NAV: Partial<Record<ViewType, ViewType>> = {
   talents:              'matrix',
-  training:             'studio',
-  'daily-challenge':    'arena',
   problems:             'studio',
   lab:                  'studio',
   'mock-interview':     'studio',

@@ -13,6 +13,7 @@ import {
 import type { Evaluation } from '../../../shared/types';
 import questionsData from '../../../data/questions';
 import type { Question } from '../../../shared/types';
+import { LEARNING_PATHS } from '../../learning-paths/data/paths';
 
 export const useDailyChallenge = () => {
   const dailyChallengeDate = useGameStore(s => s.dailyChallengeDate);
@@ -22,6 +23,8 @@ export const useDailyChallenge = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
+  const activeLearningPathId = useGameStore(s => s.activeLearningPathId);
+  const learningPathProgress = useGameStore(s => s.learningPathProgress);
 
   const completeDailyChallenge = useGameStore(s => s.actions.completeDailyChallenge);
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
@@ -36,9 +39,18 @@ export const useDailyChallenge = () => {
     checkDailyChallengeReset();
   }, [checkDailyChallengeReset]);
 
+  // Derive milestone categories from active learning path
+  const activePath = activeLearningPathId
+    ? LEARNING_PATHS.find(p => p.id === activeLearningPathId)
+    : null;
+  const milestoneIdx = activeLearningPathId
+    ? (learningPathProgress[activeLearningPathId] ?? 0)
+    : 0;
+  const milestoneCategories = activePath?.milestones[milestoneIdx]?.categories ?? [];
+
   const today = getTodayDateStr();
   const allQuestions = questionsData as Question[];
-  const question = getQuestionOfTheDay(today, allQuestions);
+  const question = getQuestionOfTheDay(today, allQuestions, milestoneCategories.length > 0 ? milestoneCategories : undefined);
 
   const isBonus = isWithinBonusWindow() && !dailyChallengeCompleted;
   const goldReward = isBonus ? DAILY_CHALLENGE_BONUS_GOLD : DAILY_CHALLENGE_STANDARD_GOLD;
@@ -75,6 +87,7 @@ export const useDailyChallenge = () => {
 
   return {
     question,
+    milestoneCategories,
     isCompleted: dailyChallengeCompleted,
     challengeDate: dailyChallengeDate,
     streak: dailyChallengeStreak,

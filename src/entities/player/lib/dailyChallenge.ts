@@ -13,9 +13,13 @@ const hashDate = (dateStr: string, total: number): number => {
 export const getTodayDateStr = (): string =>
   new Date().toISOString().split('T')[0];
 
-export const getQuestionOfTheDay = (dateStr: string, questions: Question[]): Question | null => {
+export const getQuestionOfTheDay = (dateStr: string, questions: Question[], categories?: string[]): Question | null => {
   if (questions.length === 0) return null;
-  return questions[hashDate(dateStr, questions.length)];
+  const pool = categories && categories.length > 0
+    ? questions.filter(q => categories.includes(q.category))
+    : questions;
+  const finalPool = pool.length > 0 ? pool : questions;
+  return finalPool[hashDate(dateStr, finalPool.length)];
 };
 
 export const isWithinBonusWindow = (): boolean =>

@@ -1,22 +1,96 @@
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import { useState, useMemo } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useDailyChallenge } from '../features/daily-challenge/model/useDailyChallenge';
-import { SCORE_PERFECT_THRESHOLD } from '../shared/constants/economy';
+import { AnswerPanel } from '../features/answer-session';
+import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
+import type { QuizQuestion } from '../shared/types';
+import quizData from '../data/quiz';
+import { getTodayDateStr } from '../entities/player/lib/dailyChallenge';
+
+const allQuizzes = quizData as QuizQuestion[];
+const QUIZ_COUNT = 3;
+
+function hashDate(dateStr: string, total: number): number {
+  let h = 0;
+  for (const c of dateStr) h = ((h * 31) + c.charCodeAt(0)) | 0;
+  return Math.abs(h) % total;
+}
+
+function pickDailyQuizzes(dateStr: string, pool: QuizQuestion[], count: number): QuizQuestion[] {
+  if (pool.length === 0) return [];
+  const result: QuizQuestion[] = [];
+  const used = new Set<number>();
+  let seed = hashDate(dateStr, pool.length);
+  for (let i = 0; i < count && result.length < pool.length; i++) {
+    while (used.has(seed)) seed = (seed + 1) % pool.length;
+    used.add(seed);
+    result.push(pool[seed]);
+    seed = (seed * 7 + 13) % pool.length;
+  }
+  return result;
+}
 
 export const DailyChallengePage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
 
   const {
-    question, isCompleted, streak, isBonus, goldReward,
+    question, milestoneCategories,
+    isCompleted, streak, isBonus, goldReward,
     isAnalyzing, evaluation, error,
     userAnswer, setUserAnswer, handleEvaluate, handleClaim,
   } = useDailyChallenge();
 
+  const [phase, setPhase]             = useState<'quiz' | 'open'>('quiz');
+  const [quizIndex, setQuizIndex]     = useState(0);
+  const [quizSelected, setQuizSelected] = useState<string[]>([]);
+  const [quizVerified, setQuizVerified] = useState(false);
+  const [quizCorrect, setQuizCorrect] = useState(0);
+
+  const today = getTodayDateStr();
+
+  const quizPool = useMemo(() => {
+    const filtered = milestoneCategories.length > 0
+      ? allQuizzes.filter(q => milestoneCategories.includes(q.category))
+      : allQuizzes;
+    return pickDailyQuizzes(today, filtered.length > 0 ? filtered : allQuizzes, QUIZ_COUNT);
+  }, [today, milestoneCategories]);
+
+  const currentQuiz = quizPool[quizIndex] ?? null;
+  const isLastQuiz  = quizIndex === quizPool.length - 1;
+  const isQuizSummary = isLastQuiz && quizVerified;
+
+  const handleOptionToggle = (id: string) => {
+    if (quizVerified || !currentQuiz) return;
+    if (currentQuiz.multiSelect) {
+      setQuizSelected(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+    } else {
+      setQuizSelected([id]);
+    }
+  };
+
+  const handleVerify = () => {
+    if (!currentQuiz || quizSelected.length === 0) return;
+    const correct = currentQuiz.options.filter(o => o.isCorrect).map(o => o.id);
+    const isRight = correct.every(id => quizSelected.includes(id)) && quizSelected.every(id => correct.includes(id));
+    setQuizVerified(true);
+    if (isRight) setQuizCorrect(p => p + 1);
+  };
+
+  const handleNext = () => {
+    if (!isLastQuiz) {
+      setQuizIndex(i => i + 1);
+      setQuizSelected([]);
+      setQuizVerified(false);
+    }
+  };
+
+  const currentStep = phase === 'quiz' ? quizIndex : QUIZ_COUNT;
+  const steps = [...Array.from({ length: QUIZ_COUNT }, (_, i) => `Quiz ${i + 1}`), 'Challenge'];
+
   if (isCompleted) {
     return (
-      <div className="layout">
-        <main className="panel center" style={{ alignItems: 'center', justifyContent: 'center', gap: 20, textAlign: 'center' }}>
+      <PanelLayout>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, textAlign: 'center', height: '100%' }}>
           <div className="brand" style={{ flexDirection: 'column', gap: 16 }}>
             <div className="brand-dial" style={{ width: 64, height: 64 }}><span className="glyph t-display" style={{ fontSize: 32 }}>✓</span></div>
             <div className="wordmark" style={{ textAlign: 'center' }}>
@@ -24,111 +98,148 @@ export const DailyChallengePage = () => {
               <div className="wordmark-sub">Challenge Conquered</div>
             </div>
           </div>
-          
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 10 }}>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
             {streak > 0 && <span className="pill-tag amber">{streak} DAY STREAK</span>}
           </div>
-          
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.04em', maxWidth: 300, lineHeight: 1.6, marginTop: 10 }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.04em', maxWidth: 300, lineHeight: 1.6 }}>
             Return tomorrow for the next challenge. No Focus consumed.
           </div>
-          
-          <button className="cta-jumbo" style={{ marginTop: 20, padding: '0 30px' }} onClick={() => setCurrentView('dashboard')}>
+          <button className="cta-jumbo" style={{ padding: '0 30px' }} onClick={() => setCurrentView('dashboard')}>
             Return to Vault <span className="arrow">›</span>
           </button>
-        </main>
-      </div>
+        </div>
+      </PanelLayout>
     );
   }
 
   if (!question) return null;
 
   return (
-    <div className="layout">
-      <main className="panel center" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-        
+    <PanelLayout>
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
+
         {/* Header */}
         <div className="panel-head">
-          <button className="btn btn-ghost btn-sm" style={{ marginRight: 6 }} onClick={() => setCurrentView('dashboard')}>← Vault</button>
           <span className="label">Daily Challenge</span>
           {isBonus && <span className="sub" style={{ color: 'var(--amber)' }}>Bonus +{goldReward} ◈</span>}
-          <span className="grow"></span>
+          <span className="grow" />
           <div className="hd-stats">
             <div className="hd-stat"><span className="sl">Streak</span><span className="sv amber">{streak}</span></div>
-            <div className="hd-stat"><span className="sl">Category</span><span className="sv">{question.category}</span></div>
           </div>
         </div>
 
-        <div className="quiz-layout">
-          {/* Question card */}
-          <div className="q-card">
-            <div className="q-card-head">
-              <div className="q-meta">
-                <span className="q-disc-b">{question.category.toUpperCase()}</span>
-                <span className="q-tier-b">DAILY</span>
+        {/* Progress bar */}
+        <div style={{ display: 'flex', gap: 6, padding: '10px 20px', borderBottom: '1px solid var(--line-soft)', background: 'var(--bg-deepwell)', flexShrink: 0 }}>
+          {steps.map((label, idx) => {
+            const isActive = idx === currentStep;
+            const isDone = idx < currentStep || (phase === 'open' && idx < QUIZ_COUNT);
+            return (
+              <div key={label} style={{
+                fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.08em',
+                padding: '3px 10px', borderRadius: 99,
+                background: isActive ? 'var(--orchid)' : isDone ? 'var(--bg-04)' : 'var(--bg-02)',
+                color: isActive ? 'var(--bg-deepwell)' : isDone ? 'var(--ink-03)' : 'var(--ink-05)',
+                border: `1px solid ${isActive ? 'var(--orchid)' : 'var(--line)'}`,
+                fontWeight: isActive ? 700 : 400,
+                transition: 'all 200ms ease',
+              }}>
+                {isDone && !isActive ? '✓ ' : ''}{label}
               </div>
-              <div className="q-text" style={{ fontSize: 16 }}>
-                {question.question}
-              </div>
-            </div>
+            );
+          })}
+        </div>
 
-            <div style={{ padding: '0 24px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-              {!evaluation ? (
-                <>
-                  <textarea
-                    value={userAnswer}
-                    onChange={e => setUserAnswer(e.target.value)}
-                    placeholder="Formulate your answer..."
-                    className="vault-input"
-                    style={{
-                      width: '100%', minHeight: 180,
-                      background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
-                      borderRadius: 'var(--r-md)', padding: 14,
-                      fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.55,
-                      resize: 'vertical', outline: 'none', transition: 'all 200ms ease'
-                    }}
-                    onFocus={e => { e.target.style.borderColor = 'var(--orchid-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--orchid-bed)'; }}
-                    onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'none'; }}
-                  />
-                  {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
-                  
-                  <div className="q-footer" style={{ padding: '16px 0 0', borderTop: '1px solid var(--line-soft)' }}>
+        <div className="quiz-layout" style={{ flex: 1 }}>
+
+          {/* Quiz phase */}
+          {phase === 'quiz' && quizPool.length > 0 && currentQuiz && (
+            <div className="q-card">
+              <div className="q-card-head">
+                <div className="q-meta">
+                  <span className="q-disc-b">{currentQuiz.category?.toUpperCase()}</span>
+                  <span className="q-tier-b">QUIZ {quizIndex + 1}/{QUIZ_COUNT}</span>
+                </div>
+                <div className="q-text">{currentQuiz.question}</div>
+              </div>
+
+              <div style={{ padding: '16px 24px 24px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {currentQuiz.options.map((opt, i) => {
+                  const isSelected = quizSelected.includes(opt.id);
+                  const isCorrect  = quizVerified && opt.isCorrect;
+                  const isWrong    = quizVerified && isSelected && !opt.isCorrect;
+                  return (
                     <button
-                      className="btn btn-orchid"
-                      onClick={handleEvaluate}
-                      disabled={isAnalyzing || !userAnswer.trim()}
-                      style={{ padding: '0 24px', opacity: (isAnalyzing || !userAnswer.trim()) ? 0.4 : 1 }}
+                      key={opt.id}
+                      onClick={() => handleOptionToggle(opt.id)}
+                      style={{
+                        appearance: 'none', cursor: quizVerified ? 'default' : 'pointer',
+                        textAlign: 'left', padding: '10px 14px', borderRadius: 'var(--r-sm)',
+                        border: `1px solid ${isCorrect ? 'var(--teal)' : isWrong ? 'var(--rust)' : isSelected ? 'var(--orchid-dim)' : 'var(--line)'}`,
+                        background: isCorrect ? 'var(--teal-bed)' : isWrong ? 'var(--rust-bed)' : isSelected ? 'var(--orchid-bed)' : 'var(--bg-02)',
+                        color: isCorrect ? 'var(--teal)' : isWrong ? 'var(--rust)' : 'var(--ink-01)',
+                        fontFamily: 'var(--font-sans)', fontSize: 13, lineHeight: 1.4,
+                        transition: 'all 150ms ease',
+                        display: 'flex', gap: 10, alignItems: 'flex-start',
+                      }}
                     >
-                      {isAnalyzing ? 'ANALYZING...' : 'SUBMIT ANSWER ›'}
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', flexShrink: 0, marginTop: 1 }}>
+                        {['A','B','C','D'][i]}
+                      </span>
+                      {opt.text}
                     </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className={`verdict-box${evaluation.score >= SCORE_PERFECT_THRESHOLD ? '' : ' crit'}`}>
-                    <div className="pct" style={{ color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= 75 ? 'var(--hazard)' : 'var(--rust)' }}>
-                      {evaluation.score}
+                  );
+                })}
+
+                <div className="q-footer" style={{ padding: '12px 0 0', borderTop: '1px solid var(--line-soft)', marginTop: 4 }}>
+                  {!quizVerified ? (
+                    <button className="btn btn-orchid" onClick={handleVerify} disabled={quizSelected.length === 0} style={{ padding: '0 20px', opacity: quizSelected.length === 0 ? 0.4 : 1 }}>
+                      CHECK ›
+                    </button>
+                  ) : isQuizSummary ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: quizCorrect >= 2 ? 'var(--teal)' : 'var(--hazard)' }}>
+                        {quizCorrect}/{QUIZ_COUNT} правильно
+                      </span>
+                      <button className="btn btn-teal" onClick={() => setPhase('open')} style={{ padding: '0 20px' }}>
+                        Continue to Challenge ›
+                      </button>
                     </div>
-                    <div className="v" style={{ fontSize: 12 }}>{evaluation.feedback}</div>
-                  </div>
-                  {evaluation.mentorExplanation && (
-                    <div className="instruction" style={{ margin: '10px 0' }}>
-                      <div className="lbl">Tech Lead's Note</div>
-                      <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{evaluation.mentorExplanation}</ReactMarkdown></div>
-                    </div>
+                  ) : (
+                    <button className="btn btn-ghost" onClick={handleNext} style={{ padding: '0 20px' }}>
+                      Next ›
+                    </button>
                   )}
-                  
-                  <div className="q-footer" style={{ padding: '16px 0 0', borderTop: '1px solid var(--line-soft)' }}>
-                    <button className="btn btn-teal" onClick={handleClaim} style={{ padding: '0 24px' }}>
-                      CLAIM REWARD ›
-                    </button>
-                  </div>
-                </>
-              )}
+                </div>
+              </div>
             </div>
-          </div>
+          )}
+
+          {/* Open question phase */}
+          {(phase === 'open' || quizPool.length === 0) && (
+            <div className="q-card">
+              <div className="q-card-head">
+                <div className="q-meta">
+                  <span className="q-disc-b">{question.category.toUpperCase()}</span>
+                  <span className="q-tier-b">DAILY</span>
+                </div>
+                <div className="q-text" style={{ fontSize: 16 }}>{question.question}</div>
+              </div>
+              <div style={{ padding: '0 24px 24px' }}>
+                <AnswerPanel
+                  userAnswer={userAnswer}
+                  onAnswerChange={setUserAnswer}
+                  onSubmit={handleEvaluate}
+                  isAnalyzing={isAnalyzing}
+                  evaluation={evaluation}
+                  error={error}
+                  onClaim={handleClaim}
+                />
+              </div>
+            </div>
+          )}
+
         </div>
-      </main>
-    </div>
+      </div>
+    </PanelLayout>
   );
 };

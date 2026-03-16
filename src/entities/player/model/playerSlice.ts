@@ -23,6 +23,7 @@ const allQuestions = questionsData as Question[];
 
 import { FACTION_CATS } from '../../../shared/constants/factions';
 import { PATH_POOL_BIASES } from '../../../shared/constants/learningPaths';
+import { CONCEPT_TREE, MASTERY_PRACTICED } from '../../../data/conceptTree';
 
 export const selectAvailableQuestions = (state: { level: number; selectedCategories?: string[]; selectedTiers?: number[]; faction?: string | null }): Question[] => {
   const lvl = typeof state.level === 'number' && !isNaN(state.level) && state.level >= 1 ? state.level : 1;
@@ -191,6 +192,25 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
           : state.questionLastAnswered,
       };
     });
+    // Arena → Concept Tree: update mastery for concepts linked to this question
+    const questionId = String(payload.entry.questionId ?? '');
+    if (questionId) {
+      const linkedConcepts = CONCEPT_TREE.filter(c => c.questionIds.includes(questionId));
+      if (linkedConcepts.length > 0) {
+        const score = payload.entry.score ?? 0;
+        const masteryGain = score >= 85 ? MASTERY_PRACTICED + 10
+          : score >= 70 ? MASTERY_PRACTICED
+          : score >= 50 ? 30
+          : 15;
+        const currentMastery = get().conceptMastery as Record<string, number>;
+        const updated: Record<string, number> = {};
+        for (const c of linkedConcepts) {
+          updated[c.id] = Math.max(currentMastery[c.id] ?? 0, masteryGain);
+        }
+        set({ conceptMastery: { ...currentMastery, ...updated } });
+      }
+    }
+
     // Onboarding: auto-advance after answering 3+ questions
     const state = get();
     const totalLogs = state.archiveLogs.length;

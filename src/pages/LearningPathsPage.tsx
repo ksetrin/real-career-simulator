@@ -4,6 +4,7 @@ import { LEARNING_PATHS } from '../features/learning-paths/data/paths';
 import { PATH_POOL_BIASES } from '../shared/constants/learningPaths';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { LearningPath } from '../shared/types';
+import { CONCEPT_TREE, MASTERY_PRACTICED } from '../data/conceptTree';
 
 const pathVariant = (path: LearningPath): string => {
   const cat = path.milestones[0]?.categories[0] ?? '';
@@ -247,23 +248,34 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
 // Main
 // ─────────────────────────────────────────────
 export const LearningPathsPage = () => {
-  const activeLearningPathId  = useGameStore(s => s.activeLearningPathId);
-  const learningPathProgress  = useGameStore(s => s.learningPathProgress);
-  const pathStreaks            = useGameStore(s => s.pathStreaks);
-  const setActiveLearningPath = useGameStore(s => s.actions.setActiveLearningPath);
-  const advanceLearningPath   = useGameStore(s => s.actions.advanceLearningPath);
-  const setSelectedCategories = useGameStore(s => s.actions.setSelectedCategories);
-  const setCurrentView        = useGameStore(s => s.actions.setCurrentView);
+  const activeLearningPathId    = useGameStore(s => s.activeLearningPathId);
+  const learningPathProgress    = useGameStore(s => s.learningPathProgress);
+  const pathStreaks              = useGameStore(s => s.pathStreaks);
+  const conceptMastery          = useGameStore(s => s.conceptMastery) as Record<string, number>;
+  const setActiveLearningPath   = useGameStore(s => s.actions.setActiveLearningPath);
+  const advanceLearningPath     = useGameStore(s => s.actions.advanceLearningPath);
+  const setSelectedCategories   = useGameStore(s => s.actions.setSelectedCategories);
+  const setCurrentView          = useGameStore(s => s.actions.setCurrentView);
+  const setPendingLabCategory   = useGameStore(s => s.actions.setPendingLabCategory);
+
+  const getConceptProgress = (categories: string[], tier?: number) => {
+    const concepts = CONCEPT_TREE.filter(c =>
+      categories.includes(c.category) && (tier === undefined || c.tier === tier)
+    );
+    if (!concepts.length) return { mastered: 0, total: 0, avg: 0 };
+    const mastered = concepts.filter(c => (conceptMastery[c.id] ?? 0) >= MASTERY_PRACTICED).length;
+    const avg = concepts.reduce((s, c) => s + (conceptMastery[c.id] ?? 0), 0) / concepts.length;
+    return { mastered, total: concepts.length, avg: Math.round(avg) };
+  };
 
   const activePath      = LEARNING_PATHS.find(p => p.id === activeLearningPathId) ?? null;
   const activeCompleted = activePath ? (learningPathProgress[activePath.id] ?? 0) : 0;
   const activeStreak    = activePath ? (pathStreaks[activePath.id] ?? 0) : 0;
 
   const handleStart    = (path: LearningPath) => setActiveLearningPath(path.id);
-  const handleContinue = (path: LearningPath) => {
-    const completed  = learningPathProgress[path.id] ?? 0;
-    const milestone  = path.milestones[completed];
-    if (milestone) { setSelectedCategories(milestone.categories); setCurrentView('arena'); }
+  const handleGoToConceptTree = (categories: string[]) => {
+    setPendingLabCategory(categories[0] ?? null);
+    setCurrentView('studio');
   };
   const archiveLogs = useGameStore(s => s.archiveLogs);
 
@@ -308,24 +320,48 @@ export const LearningPathsPage = () => {
                   <h2>{activePath.title}</h2>
                   <p className="sub">{activePath.description}</p>
 
+                  {/* How it works */}
+                  <div style={{ display: 'flex', gap: 6, marginBottom: 14, flexWrap: 'wrap' as const }}>
+                    {[
+                      { n: '1', text: 'Нажми «Practice in Arena»', sub: 'Арена уже настроена на тему пути' },
+                      { n: '2', text: 'Ответь с оценкой ≥ требуемой', sub: 'Score засчитывается автоматически' },
+                      { n: '3', text: 'Вернись и нажми «Mark Done»', sub: 'Получи награду и перейди к следующему' },
+                    ].map(step => (
+                      <div key={step.n} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '7px 10px', flex: '1 1 140px' }}>
+                        <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, color: col.color, lineHeight: 1, flexShrink: 0 }}>{step.n}</span>
+                        <div>
+                          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11, fontWeight: 600, color: 'var(--ink-01)', lineHeight: 1.3 }}>{step.text}</div>
+                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.04em', marginTop: 2 }}>{step.sub}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
                   {/* Milestone pip track */}
-                  <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 14, overflowX: 'auto' as const, paddingBottom: 4, borderTop: `1px dashed ${col.dim}`, borderBottom: `1px dashed ${col.dim}`, padding: '12px 0 14px', position: 'relative' as const }}>
-                    <div style={{ position: 'absolute' as const, left: 0, right: 0, top: '50%', height: 2, background: 'var(--well)', borderRadius: 99 }} />
+                  <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', overflowX: 'auto' as const, padding: '14px 0 16px', borderTop: `1px dashed ${col.dim}`, borderBottom: `1px dashed ${col.dim}`, position: 'relative' as const }}>
+                    <div style={{ position: 'absolute' as const, left: 0, right: 0, top: 23, height: 2, background: 'var(--well)', borderRadius: 99 }} />
                     {activePath.milestones.map((m, i) => {
                       const done    = i < activeCompleted;
                       const current = i === activeCompleted;
                       return (
-                        <div key={m.id} style={{ display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 4, flexShrink: 0, position: 'relative' as const, zIndex: 1 }}>
+                        <div key={m.id} style={{ display: 'flex', flexDirection: 'column' as const, alignItems: 'center', gap: 5, flexShrink: 0, position: 'relative' as const, zIndex: 1, maxWidth: 72 }}>
                           <div style={{
-                            width: current ? 14 : 10, height: current ? 14 : 10,
+                            width: current ? 16 : 10, height: current ? 16 : 10,
                             borderRadius: '50%',
                             background: done ? col.color : current ? 'var(--amber)' : 'oklch(0.18 0.03 192)',
                             border: `2px solid var(--bg-deepwell)`,
                             boxShadow: done ? `0 0 0 1px ${col.dim}` : current ? '0 0 0 1px var(--amber-faint), 0 0 12px var(--amber-glow)' : '0 0 0 1px var(--line)',
                             transition: '120ms ease',
+                            flexShrink: 0,
                           }} />
-                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 7.5, letterSpacing: '0.1em', color: current ? 'var(--amber)' : done ? col.color : 'var(--ink-05)', textTransform: 'uppercase' as const, whiteSpace: 'nowrap' as const }}>
-                            M{i + 1}
+                          <div style={{
+                            fontFamily: 'var(--font-mono)', fontSize: 7.5, letterSpacing: '0.06em',
+                            color: current ? 'var(--amber)' : done ? col.color : 'var(--ink-05)',
+                            textAlign: 'center' as const,
+                            lineHeight: 1.3,
+                            fontWeight: current ? 700 : 400,
+                          }}>
+                            {done ? '✓' : current ? '▸' : `${i + 1}`} {m.title}
                           </div>
                         </div>
                       );
@@ -374,36 +410,63 @@ export const LearningPathsPage = () => {
                       (() => {
                         const m = activePath.milestones[activeCompleted];
                         const isCapstone = !!m?.capstone;
-                        const capstoneQualified = isCapstone && archiveLogs.some(
-                          log => (m?.categories ?? []).includes(log.category ?? '') && log.score >= (m?.requiredScore ?? 0)
+                        const cats = m?.categories ?? [];
+                        const progress = getConceptProgress(cats, m?.tier);
+                        // Qualified via Concept Tree mastery OR Arena score
+                        const conceptQualified = progress.total > 0 && progress.avg >= (m?.requiredScore ?? 70);
+                        const arenaQualified = archiveLogs.some(
+                          log => cats.includes(log.category ?? '') && log.score >= (m?.requiredScore ?? 70)
                         );
+                        const milestoneQualified = conceptQualified || arenaQualified;
                         return (
                           <>
-                            <button className="cta-jumbo" onClick={() => handleContinue(activePath)}>
-                              {isCapstone ? 'Go to Arena for Capstone' : 'Continue to Arena'} <span className="arrow">›</span>
+                            <div style={{ display: 'flex', gap: 8, width: '100%', flexWrap: 'wrap' as const }}>
+                              <button className="cta-jumbo" onClick={() => handleGoToConceptTree(cats)} style={{ flex: '1 1 auto' }}>
+                                {isCapstone ? '★ Concept Tree · Capstone' : `Учить в Concept Tree · ${cats[0]}`} <span className="arrow">›</span>
+                              </button>
+                              {isCapstone && (
+                                <button className="btn btn-sm btn-ghost" onClick={() => { setSelectedCategories(cats); setCurrentView('arena'); }}>
+                                  Arena ›
+                                </button>
+                              )}
+                            </div>
+
+                            {/* Concept mastery progress */}
+                            {progress.total > 0 && (
+                              <div style={{ width: '100%', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '8px 12px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
+                                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
+                                    Concept Tree · {cats.join(', ')}
+                                  </span>
+                                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: conceptQualified ? 'var(--teal)' : col.color, fontWeight: 700 }}>
+                                    {progress.mastered}/{progress.total} освоено · avg {progress.avg}%
+                                  </span>
+                                </div>
+                                <div style={{ height: 4, background: 'var(--bg-04)', borderRadius: 99, overflow: 'hidden' }}>
+                                  <div style={{ height: '100%', width: `${(progress.mastered / progress.total) * 100}%`, background: conceptQualified ? 'var(--teal)' : col.color, borderRadius: 99, transition: 'width 400ms ease' }} />
+                                </div>
+                              </div>
+                            )}
+
+                            <button
+                              className="btn btn-sm"
+                              onClick={() => handleMarkDone(isCapstone)}
+                              disabled={!milestoneQualified}
+                              title={!milestoneQualified ? `Изучи концепты в Concept Tree (avg ≥ ${m?.requiredScore}%) или ответь в Арене` : undefined}
+                              style={{
+                                color: milestoneQualified ? (isCapstone ? 'var(--amber)' : 'var(--teal)') : 'var(--ink-05)',
+                                borderColor: milestoneQualified ? (isCapstone ? 'var(--amber-dim)' : 'var(--teal-dim)') : 'var(--line)',
+                                background: milestoneQualified ? (isCapstone ? 'var(--amber-bed)' : 'var(--teal-bed)') : 'var(--bg-02)',
+                                cursor: milestoneQualified ? 'pointer' : 'not-allowed',
+                              }}
+                            >
+                              {isCapstone ? '★ Claim Capstone' : `✓ Mark Done · +${m?.reward ?? 50} ◈`}
                             </button>
-                            {isCapstone ? (
-                              <button
-                                className="btn btn-sm"
-                                onClick={() => handleMarkDone(true)}
-                                disabled={!capstoneQualified}
-                                style={{
-                                  color: capstoneQualified ? 'var(--amber)' : 'var(--ink-05)',
-                                  borderColor: capstoneQualified ? 'var(--amber-dim)' : 'var(--line)',
-                                  background: capstoneQualified ? 'var(--amber-bed)' : 'var(--bg-02)',
-                                  cursor: capstoneQualified ? 'pointer' : 'not-allowed',
-                                }}
-                              >
-                                ★ Claim Capstone
-                              </button>
-                            ) : (
-                              <button
-                                className="btn btn-sm"
-                                onClick={() => handleMarkDone(false)}
-                                style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
-                              >
-                                ✓ Mark Done · +50 ◈
-                              </button>
+                            {!milestoneQualified && (
+                              <div style={{ width: '100%', fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
+                                ⚠ Изучи <b style={{ color: col.color }}>{cats.join(', ')}</b> в Concept Tree до avg ≥ {m?.requiredScore}%
+                                {' '}или ответь в Арене с оценкой ≥ {m?.requiredScore}
+                              </div>
                             )}
                           </>
                         );

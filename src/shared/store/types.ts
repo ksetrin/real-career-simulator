@@ -28,7 +28,9 @@ export interface OnboardingSlice {
 
 export interface AppSlice {
   currentView: ViewType;
+  pendingLabCategory: string | null;
   setCurrentView: (view: ViewType) => void;
+  setPendingLabCategory: (cat: string | null) => void;
 }
 
 export interface ArenaSlice {
@@ -356,6 +358,7 @@ export interface SkillsSlice {
 export interface GameStoreActions {
   // app
   setCurrentView: AppSlice['setCurrentView'];
+  setPendingLabCategory: AppSlice['setPendingLabCategory'];
   // skills
   unlockSkill: SkillsSlice['unlockSkill'];
   contributeToSkill: SkillsSlice['contributeToSkill'];

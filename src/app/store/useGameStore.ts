@@ -38,6 +38,7 @@ export const useGameStoreImpl = create<GameState>()(
         ...onboarding,
         actions: {
           setCurrentView: app.setCurrentView,
+          setPendingLabCategory: app.setPendingLabCategory,
           unlockSkill: skills.unlockSkill,
           contributeToSkill: skills.contributeToSkill,
           setUserAnswer: arena.setUserAnswer,

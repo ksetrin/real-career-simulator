@@ -158,6 +158,7 @@ export interface LearningPath {
   title: string;
   description: string;
   duration: string;
+  factionId?: string;
   icon: import('react').ReactNode;
   milestones: LearningMilestone[];
 }
@@ -167,6 +168,7 @@ export interface LearningMilestone {
   title: string;
   description: string;
   categories: string[];
+  tier?: number;
   requiredScore: number;
   reward: number;
   capstone?: boolean;

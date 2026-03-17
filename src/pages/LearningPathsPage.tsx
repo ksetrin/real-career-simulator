@@ -552,7 +552,7 @@ export const LearningPathsPage = () => {
                         </button>
                       )}
                       {isActive && !isFinished && (
-                        <button className="btn btn-teal btn-sm" onClick={() => handleContinue(path)}>
+                        <button className="btn btn-teal btn-sm" onClick={() => handleStart(path)}>
                           Continue ›
                         </button>
                       )}

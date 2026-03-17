@@ -755,8 +755,14 @@ const StorageTab = () => {
           onClick={() => {
             const confirmed = window.confirm("ВНИМАНИЕ: Вы уверены, что хотите полностью стереть свой игровой профиль и сбросить весь прогресс? Это действие необратимо!");
             if (confirmed) {
+              // App.tsx registers a beforeunload listener on mount that calls incrementSession()
+              // which triggers Zustand persist to re-save state after our removeItem.
+              // We register our cleanup AFTER App's listener (FIFO order), so it runs last
+              // and removes whatever persist may have written back.
+              window.addEventListener('beforeunload', () => {
+                localStorage.removeItem('iid_gamestate');
+              });
               localStorage.removeItem('iid_gamestate');
-              useGameStore.setState({ faction: null } as unknown as Parameters<typeof useGameStore.setState>[0]);
               window.location.reload();
             }
           }}

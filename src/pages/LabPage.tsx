@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -690,8 +690,22 @@ function buildQuickReviewQueue(
 // ── Main page ─────────────────────────────────────────────────────────────────
 
 export const LabPage = () => {
+  const pendingLabCategory    = useGameStore(s => s.pendingLabCategory);
+  const setPendingLabCategory = useGameStore(s => s.actions.setPendingLabCategory);
+
   const [selectedId, setSelectedId]     = useState<string | null>(null);
-  const [selectedTech, setSelectedTech] = useState<string>(AVAILABLE_TECHS[0] ?? 'react');
+  const [selectedTech, setSelectedTech] = useState<string>(() => {
+    if (pendingLabCategory && AVAILABLE_TECHS.includes(pendingLabCategory)) return pendingLabCategory;
+    return AVAILABLE_TECHS[0] ?? 'react';
+  });
+
+  // Apply pending category once on mount, then clear it
+  useEffect(() => {
+    if (pendingLabCategory && AVAILABLE_TECHS.includes(pendingLabCategory)) {
+      setPendingLabCategory(null);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleTechChange = (tech: string) => {
     setSelectedTech(tech);

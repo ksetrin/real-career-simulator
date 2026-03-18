@@ -596,18 +596,6 @@ function dfs(grid, visited, r, c) {
   }
 }`
           },
-          problemEvaluations: {
-            'js_056': {
-              score: 90,
-              feedback: 'Превосходное решение через классический DFS (flood fill). Сложность O(m*n) оптимальна.',
-              rubric: { correctness: 9, examples: 9, tradeoffs: 9, depth: 9 }
-            },
-            'js_057': {
-              score: 95,
-              feedback: 'Отличная и лаконичная реализация LRU Cache с использованием встроенных возможностей JS Map.',
-              rubric: { correctness: 10, examples: 9, tradeoffs: 9, depth: 10 }
-            }
-          },
           archiveLogs: [
             {
               id: 'log_001',
@@ -810,16 +798,6 @@ function dfs(grid, visited, r, c) {
 
   setCurrentQuestionId: (id: string | null) => set({ currentQuestionId: id }),
 
-  conceptExplanations: {},
-
-  setConceptExplanation: (conceptId: string, explanation: string) =>
-    set((state: BaseGameState) => ({
-      conceptExplanations: {
-        ...(state.conceptExplanations as Record<string, string>),
-        [conceptId]: explanation,
-      },
-    })),
-
   incrementDailyConcepts: () =>
     set((state: BaseGameState) => {
       const today = getTodayDateStr();
@@ -858,14 +836,6 @@ function dfs(grid, visited, r, c) {
       problemCodes: {
         ...state.problemCodes,
         [problemId]: code,
-      },
-    })),
-
-  setProblemEvaluation: (problemId, evalResult) =>
-    set((state: BaseGameState) => ({
-      problemEvaluations: {
-        ...state.problemEvaluations,
-        [problemId]: evalResult,
       },
     })),
 

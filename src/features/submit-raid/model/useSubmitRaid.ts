@@ -1,4 +1,5 @@
 import { useGameStore } from '../../../shared/store/useGameStore';
+import { useSessionStore } from '../../../shared/store/useSessionStore';
 import { evaluateRaidWithOracle } from '../../../shared/api/oracle';
 import type { ArchiveEntry, Offer } from '../../../shared/types';
 import { generateOffer } from '../../../entities/raid/model/raidSlice';
@@ -92,6 +93,7 @@ export const useSubmitRaid = () => {
         offers: newOffers,
         rolledOffer: rolled,
       });
+      useSessionStore.getState().setRaidResult(result);
       recordTelemetry(result.providerId, result.tokens, result.score);
     } catch {
       setRaidState('inactive');

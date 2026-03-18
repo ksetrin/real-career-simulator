@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
+import { useSessionStore } from '../../../shared/store/useSessionStore';
 import { teachConceptWithOracle } from '../../../shared/api/oracle';
 import type { ConceptNode } from '../../../data/conceptTree';
 import type { Question } from '../../../shared/types';
@@ -11,7 +12,7 @@ export function useLabExplanation() {
   const activeProviders       = useGameStore(s => s.activeProviders);
   const providerKeys          = useGameStore(s => s.providerKeys);
   const providers             = useGameStore(s => s.providers);
-  const setConceptExplanation = useGameStore(s => s.actions.setConceptExplanation);
+  const setConceptExplanation = useSessionStore(s => s.setConceptExplanation);
 
   const generate = useCallback(async (
     concept: ConceptNode,

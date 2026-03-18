@@ -36,10 +36,8 @@ export interface AppSlice {
 export interface ArenaSlice {
   userAnswer: string;
   showLevelUp: boolean;
-  mentorExplanation: string | null;
   setUserAnswer: (ans: string | ((prev: string) => string)) => void;
   setShowLevelUp: (show: boolean) => void;
-  setMentorExplanation: (expl: string | null) => void;
 }
 
 export interface EvaluationResultPayload {
@@ -127,8 +125,6 @@ export interface PlayerSlice {
   // Concept Lab
   conceptMastery: Record<string, number>;
   setConceptMastery: (conceptId: string, score: number) => void;
-  conceptExplanations: Record<string, string>;
-  setConceptExplanation: (conceptId: string, explanation: string) => void;
   setCurrentQuestionId: (id: string | null) => void;
   dailyConceptsStudied: number;
   dailyConceptsDate: string;
@@ -136,9 +132,7 @@ export interface PlayerSlice {
   addExp: (amount: number) => void;
   // Sim Lab persistent problems
   problemCodes: Record<string, string>;
-  problemEvaluations: Record<string, Evaluation | null>;
   setProblemCode: (problemId: string, code: string) => void;
-  setProblemEvaluation: (problemId: string, evalResult: Evaluation | null) => void;
   // ── Adaptive ELO ──────────────────────────────────────────────────────────
   /** Player's personal ELO rating (starts at 1200). Used for adaptive question selection. */
   playerElo: number;
@@ -289,7 +283,7 @@ export interface ArchiveSlice {
   refactorArchiveEntry: (id: string) => void;
   forgiveTechDebt: () => void;
   recordTelemetry: (providerId: string | undefined, rawTokens: number | undefined, score: number) => void;
-  applyRefactorResult: (logId: string, score: number, userAnswer: string, feedback: string) => void;
+  applyRefactorResult: (logId: string, score: number, userAnswer: string) => void;
   scheduleReview: (logId: string, score: number) => void;
   setMentorExplanationForArchive: (id: string, explanation: string) => void;
   /** Schedule re-drill: push nextReviewDate 30 days out (for mastered entries ≥90) */
@@ -326,7 +320,6 @@ export interface RaidSlice {
   raidQuestions: Question[];
   raidAnswers: string[];
   raidCurrentIdx: number;
-  raidResult: Evaluation | null;
   raidUserAnswer: string;
   targetCompanyId: string | null;
   rolledOffer: Offer | null;
@@ -365,7 +358,6 @@ export interface GameStoreActions {
   // arena
   setUserAnswer: ArenaSlice['setUserAnswer'];
   setShowLevelUp: ArenaSlice['setShowLevelUp'];
-  setMentorExplanation: ArenaSlice['setMentorExplanation'];
   // player
   setInventory: PlayerSlice['setInventory'];
   applyEvaluationResult: PlayerSlice['applyEvaluationResult'];
@@ -383,12 +375,10 @@ export interface GameStoreActions {
   advanceLearningPath: PlayerSlice['advanceLearningPath'];
   markNarrativeSeen: PlayerSlice['markNarrativeSeen'];
   setConceptMastery: PlayerSlice['setConceptMastery'];
-  setConceptExplanation: PlayerSlice['setConceptExplanation'];
   setCurrentQuestionId: PlayerSlice['setCurrentQuestionId'];
   incrementDailyConcepts: PlayerSlice['incrementDailyConcepts'];
   addExp: PlayerSlice['addExp'];
   setProblemCode: PlayerSlice['setProblemCode'];
-  setProblemEvaluation: PlayerSlice['setProblemEvaluation'];
   certifyGrade: PlayerSlice['certifyGrade'];
   setCurrentGrade: PlayerSlice['setCurrentGrade'];
   claimSeasonReward: PlayerSlice['claimSeasonReward'];

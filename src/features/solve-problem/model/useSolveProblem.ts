@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
+import { useSessionStore } from '../../../shared/store/useSessionStore';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
 import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
 import type { Evaluation, Question } from '../../../shared/types';
@@ -128,9 +129,8 @@ export const useSolveProblem = () => {
   const [error, setError] = useState<string | null>(null);
 
   const problemCodes = useGameStore(s => s.problemCodes);
-  const problemEvaluations = useGameStore(s => s.problemEvaluations);
+  const problemEvaluations = useSessionStore(s => s.problemEvaluations);
   const setProblemCode = useGameStore(s => s.actions.setProblemCode);
-  const setProblemEvaluation = useGameStore(s => s.actions.setProblemEvaluation);
 
   const currentFocus = useGameStore(selectCurrentFocus);
   const activeProviders = useGameStore(s => s.activeProviders);
@@ -138,6 +138,7 @@ export const useSolveProblem = () => {
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
 
+  const setProblemEvaluation = useSessionStore(s => s.setProblemEvaluation);
   const consumeFocus = useGameStore(s => s.actions.consumeFocus);
   const addGold = useGameStore(s => s.actions.addGold);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);

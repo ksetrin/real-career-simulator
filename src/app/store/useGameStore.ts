@@ -43,7 +43,6 @@ export const useGameStoreImpl = create<GameState>()(
           contributeToSkill: skills.contributeToSkill,
           setUserAnswer: arena.setUserAnswer,
           setShowLevelUp: arena.setShowLevelUp,
-          setMentorExplanation: arena.setMentorExplanation,
           setInventory: player.setInventory,
           applyEvaluationResult: player.applyEvaluationResult,
           applyTrainingResult: player.applyTrainingResult,
@@ -119,12 +118,10 @@ export const useGameStoreImpl = create<GameState>()(
           rerollRaid: raid.rerollRaid,
           setOnboardingStep: onboarding.setOnboardingStep,
           setConceptMastery: player.setConceptMastery,
-          setConceptExplanation: player.setConceptExplanation,
           setCurrentQuestionId: player.setCurrentQuestionId,
           incrementDailyConcepts: player.incrementDailyConcepts,
           addExp: player.addExp,
           setProblemCode: player.setProblemCode,
-          setProblemEvaluation: player.setProblemEvaluation,
           certifyGrade: player.certifyGrade,
           setCurrentGrade: player.setCurrentGrade,
           claimSeasonReward: player.claimSeasonReward,
@@ -180,7 +177,7 @@ export const useGameStoreImpl = create<GameState>()(
         if (Array.isArray(merged.offers) && merged.offers.length > 0 && typeof merged.offers[0] === 'string') {
           const legacyOfferIds = merged.offers as unknown as string[];
           const migratedOffers: Offer[] = [];
-          
+
           legacyOfferIds.forEach(offerId => {
             const company = COMPANIES.find(c => c.id === offerId);
             if (company) {
@@ -196,7 +193,7 @@ export const useGameStoreImpl = create<GameState>()(
               });
             }
           });
-          
+
           merged.offers = migratedOffers;
         }
 

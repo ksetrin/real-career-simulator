@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD, TECH_DEBT_THRESHOLD } from '../shared/constants/economy';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
+import { useSessionStore } from '../shared/store/useSessionStore';
 import { useRefactorArchive } from '../features/refactor-archive/model/useRefactorArchive';
 import { generateDeepLearningWithOracle } from '../shared/api/oracle';
 import type { ArchiveEntry } from '../shared/types';
@@ -34,18 +35,21 @@ const RefactorDrawer = ({
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys    = useGameStore(s => s.providerKeys);
   const providers       = useGameStore(s => s.providers);
-  const setMentorExplanationForArchive = useGameStore(s => s.actions.setMentorExplanationForArchive);
+  const setArchiveExplanation = useSessionStore(s => s.setArchiveExplanation);
+  const archiveExplanations = useSessionStore(s => s.archiveExplanations);
   const redrill          = useGameStore(s => s.actions.redrill);
   const permanentlyMaster = useGameStore(s => s.actions.permanentlyMaster);
+
+  const sessionExplanation = archiveExplanations[log.id] || log.details.mentorExplanation;
 
   const handleGetExplanation = async () => {
     setIsFetchingExplanation(true);
     setExplanationError(null);
     try {
       const qText = log.details.question || log.title || '';
-      const aText = log.details.answer || '';
+      const aText = log.details.userAnswer || log.details.answer || '';
       const expl = await generateDeepLearningWithOracle(qText, aText, activeProviders, providerKeys, providers);
-      setMentorExplanationForArchive(log.id, expl);
+      setArchiveExplanation(log.id, expl);
     } catch (err) {
       setExplanationError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -162,7 +166,7 @@ const RefactorDrawer = ({
           </div>
         )}
 
-        {log.details.mentorExplanation ? (
+        {sessionExplanation ? (
           <div className="instruction">
             <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>Tech Lead's Note</span>
@@ -183,7 +187,7 @@ const RefactorDrawer = ({
                 )}
               </button>
             </div>
-            <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{log.details.mentorExplanation}</ReactMarkdown></div>
+            <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{sessionExplanation}</ReactMarkdown></div>
           </div>
         ) : (
           <div style={{ marginTop: 4 }}>

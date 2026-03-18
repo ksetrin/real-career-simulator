@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
+import { useSessionStore } from '../shared/store/useSessionStore';
 import { COMPANIES } from '../shared/constants';
 import questionsData from '../data/questions';
 import type { Question } from '../shared/types';
@@ -188,7 +189,7 @@ const CareerCenter = () => {
   const targetRole                 = useGameStore(s => s.targetRole);
   const clearedQuestions           = useGameStore(s => s.clearedQuestions);
   const archiveLogs                = useGameStore(s => s.archiveLogs);
-  const problemEvaluations         = useGameStore(s => s.problemEvaluations);
+  const problemEvaluations         = useSessionStore(s => s.problemEvaluations);
   const behavioralSessionsCompleted = useGameStore(s => s.behavioralSessionsCompleted);
 
   const readiness = selectGradeReadiness({
@@ -449,7 +450,7 @@ const CareerRight = () => {
   const targetRole                 = useGameStore(s => s.targetRole);
   const clearedQuestions           = useGameStore(s => s.clearedQuestions);
   const archiveLogs                = useGameStore(s => s.archiveLogs);
-  const problemEvaluations         = useGameStore(s => s.problemEvaluations);
+  const problemEvaluations         = useSessionStore(s => s.problemEvaluations);
   const behavioralSessionsCompleted = useGameStore(s => s.behavioralSessionsCompleted);
 
   const [showHelp, setShowHelp] = useState(false);

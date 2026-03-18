@@ -8,6 +8,7 @@ import { SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/c
 import { ROLES } from '../shared/constants/roles';
 import { SKILLS_CONFIG } from '../entities/skills';
 import { useGameStore } from '../shared/store/useGameStore';
+import { useSessionStore } from '../shared/store/useSessionStore';
 import { selectCurrentFocus } from '../entities/economy/model/economySlice';
 import { selectCurrentQuestion } from '../entities/player/model/playerSlice';
 import { FACTION_CATS } from '../shared/constants/factions';
@@ -586,7 +587,7 @@ export const ArenaPage = () => {
     handleIDontKnow
   } = useEvaluateAnswer();
   
-  const mentorExplanation = useGameStore(s => s.mentorExplanation);
+  const mentorExplanation = useSessionStore(s => s.mentorExplanation);
 
   const handleClaimWithSession = () => {
     const xpGained = expInfo?.finalExp ?? 0;

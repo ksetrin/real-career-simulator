@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
+import { useSessionStore } from '../../../shared/store/useSessionStore';
 import { selectCurrentQuestion, selectExpInfo } from '../../../entities/player/model/playerSlice';
 import { selectSkillEffects } from '../../../entities/skills';
 import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
@@ -84,7 +85,7 @@ export const useEvaluateAnswer = () => {
         unlockedSkills
       );
       setEvaluation(result);
-      const setMentorExplanation = useGameStore.getState().actions.setMentorExplanation;
+      const setMentorExplanation = useSessionStore.getState().setMentorExplanation;
       setMentorExplanation(result.mentorExplanation || null);
       recordTelemetry(result.providerId, result.tokens, result.score);
 
@@ -286,7 +287,7 @@ export const useEvaluateAnswer = () => {
     };
 
     setEvaluation(mockEval);
-    const setMentorExplanation = useGameStore.getState().actions.setMentorExplanation;
+    const setMentorExplanation = useSessionStore.getState().setMentorExplanation;
     setMentorExplanation(explanation);
     setIsAnalyzing(false);
   };

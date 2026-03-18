@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
+import { useSessionStore } from '../shared/store/useSessionStore';
 import {
   CONCEPT_TREE,
   MASTERY_STUDIED,
@@ -713,7 +714,7 @@ export const LabPage = () => {
   };
 
   const conceptMastery        = useGameStore(s => s.conceptMastery as Record<string, number>);
-  const conceptExplanations   = useGameStore(s => s.conceptExplanations as Record<string, string>);
+  const conceptExplanations   = useSessionStore(s => s.conceptExplanations as Record<string, string>);
   const setConceptMastery       = useGameStore(s => s.actions.setConceptMastery);
   const setCurrentView          = useGameStore(s => s.actions.setCurrentView);
   const addExp                  = useGameStore(s => s.actions.addExp);
@@ -953,23 +954,6 @@ export const LabPage = () => {
         </div>
       )}
 
-      {/* Title + counters */}
-      <div className="tree-headbar">
-        <div className="tree-title-block">
-          <div className="tree-title">Дерево концептов · {TECH_LABELS[selectedTech] ?? selectedTech}</div>
-          <div className="tree-sub">автор: oracle · разложил зависимости</div>
-        </div>
-        <div className="tree-counters">
-          <div className="tree-ctr">
-            <span className="cn teal" style={{ color: todayCount >= DAILY_GOAL ? 'var(--teal)' : 'var(--orchid)' }}>{Math.min(todayCount, DAILY_GOAL)}/{DAILY_GOAL}</span>
-            <span className="cl">Сегодня</span>
-          </div>
-          <div className="tree-ctr"><span className="cn amber">{totalStudied}</span><span className="cl">Изучено</span></div>
-          <div className="tree-ctr"><span className="cn teal">{totalMastered}</span><span className="cl">Освоено</span></div>
-          <div className="tree-ctr"><span className="cn">{concepts.length}</span><span className="cl">Всего</span></div>
-        </div>
-      </div>
-
       {/* Body: tree + detail panel */}
       <div className="concept-body">
 
@@ -1007,6 +991,24 @@ export const LabPage = () => {
 
         {/* Detail panel — center content */}
         <div className="concept-detail">
+          {selectedUnlocked && selected && (
+            <div className="detail-tabs">
+              {([
+                { id: 'study' as Tab, label: 'Изучение',            color: 'var(--teal)' },
+                { id: 'quiz'  as Tab, label: `Квиз · ${quizCount}`, color: 'var(--orchid)' },
+                { id: 'exam'  as Tab, label: 'Экзамен',             color: 'var(--amber)' },
+              ]).map(t => (
+                <button
+                  key={t.id}
+                  className={`detail-tab${activeTab === t.id ? ' on' : ''}`}
+                  onClick={() => setActiveTab(t.id)}
+                  style={{ color: activeTab === t.id ? t.color : undefined, borderBottomColor: activeTab === t.id ? t.color : undefined }}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          )}
           {selected ? (
             <ConceptDetail
               key={selected.id}
@@ -1034,6 +1036,36 @@ export const LabPage = () => {
 
         {/* Right panel — concept info + tabs */}
         <div className="concept-info">
+          {/* General info moved from top header */}
+          <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--line)', background: 'var(--bg-01)', flexShrink: 0 }}>
+            <div className="tree-title" style={{ fontSize: 14, marginBottom: 4, lineHeight: 1.3 }}>Дерево концептов<br/>{TECH_LABELS[selectedTech] ?? selectedTech}</div>
+            <div className="tree-sub" style={{ marginBottom: 14, fontSize: 9 }}>автор: oracle · разложил зависимости</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 8px' }}>
+              <div className="tree-ctr">
+                <span className="cn teal" style={{ color: todayCount >= DAILY_GOAL ? 'var(--teal)' : 'var(--orchid)' }}>{Math.min(todayCount, DAILY_GOAL)}/{DAILY_GOAL}</span>
+                <span className="cl">Сегодня</span>
+              </div>
+              <div className="tree-ctr"><span className="cn amber">{totalStudied}</span><span className="cl">Изучено</span></div>
+              <div className="tree-ctr"><span className="cn teal">{totalMastered}</span><span className="cl">Освоено</span></div>
+              <div className="tree-ctr"><span className="cn">{concepts.length}</span><span className="cl">Всего</span></div>
+            </div>
+          </div>
+
+          {/* Oracle Evaluation Criteria Note */}
+          <div style={{ padding: '14px 20px', background: 'var(--bg-deepwell)', borderBottom: '1px solid var(--line)', flexShrink: 0 }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--amber)', textTransform: 'uppercase', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              Критерии оценки
+            </div>
+            <div style={{ fontSize: 11, color: 'var(--ink-03)', lineHeight: 1.45 }}>
+              Оракул оценивает <b>понимание</b>, а не заученные термины. Практический пример ценится выше академической полноты. Опечатки от распознавания голоса игнорируются.
+            </div>
+          </div>
+
           {selected ? (
             <>
               <div className="detail-head">
@@ -1061,27 +1093,9 @@ export const LabPage = () => {
                   {(conceptMastery[selected.id] ?? 0) >= MASTERY_PRACTICED ? 'MASTERED ✓' : (conceptMastery[selected.id] ?? 0) >= MASTERY_STUDIED ? '#ИЗУЧЕНИЕ' : 'NOT STARTED'}
                 </div>
               </div>
-              {selectedUnlocked && (
-                <div className="detail-tabs">
-                  {([
-                    { id: 'study' as Tab, label: 'Изучение',            color: 'var(--teal)' },
-                    { id: 'quiz'  as Tab, label: `Квиз · ${quizCount}`, color: 'var(--orchid)' },
-                    { id: 'exam'  as Tab, label: 'Экзамен',             color: 'var(--amber)' },
-                  ]).map(t => (
-                    <button
-                      key={t.id}
-                      className={`detail-tab${activeTab === t.id ? ' on' : ''}`}
-                      onClick={() => setActiveTab(t.id)}
-                      style={{ color: activeTab === t.id ? t.color : undefined, borderBottomColor: activeTab === t.id ? t.color : undefined }}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-              )}
             </>
           ) : (
-            <div className="concept-info-empty">
+            <div className="concept-info-empty" style={{ flex: 1 }}>
               ⊘<br />Выбери концепт<br />из дерева
             </div>
           )}

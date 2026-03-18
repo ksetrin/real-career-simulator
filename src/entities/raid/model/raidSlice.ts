@@ -95,7 +95,6 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
   raidQuestions: [],
   raidAnswers: [],
   raidCurrentIdx: 0,
-  raidResult: null,
   raidUserAnswer: '',
   targetCompanyId: null,
   rolledOffer: null,
@@ -167,17 +166,27 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
     const companyId = get().targetCompanyId;
     const raidQs    = get().raidQuestions;
 
-    set((state: BaseGameState) => ({
-      raidResult: payload.result,
-      raidState: 'result',
-      raidAnswers: payload.raidAnswers,
-      archiveLogs: [payload.entry, ...state.archiveLogs],
-      exp: payload.exp,
-      level: payload.level,
-      gold: payload.gold,
-      offers: payload.offers,
-      rolledOffer: payload.rolledOffer,
-    }));
+    set((state: BaseGameState) => {
+      const cleanEntry = {
+        ...payload.entry,
+        details: {
+          ...payload.entry.details,
+          feedback: undefined,
+          mentorExplanation: undefined,
+        }
+      };
+      
+      return {
+        raidState: 'result',
+        raidAnswers: payload.raidAnswers,
+        archiveLogs: [cleanEntry, ...state.archiveLogs],
+        exp: payload.exp,
+        level: payload.level,
+        gold: payload.gold,
+        offers: payload.offers,
+        rolledOffer: payload.rolledOffer,
+      };
+    });
 
     // Certify grade when a company interview passes the score threshold
     if (companyId && payload.result.score >= RAID_WIN_SCORE_THRESHOLD) {

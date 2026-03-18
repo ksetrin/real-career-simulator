@@ -43,9 +43,20 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
   setSelectedLog: (log) => set({ selectedLog: log }),
 
   addArchiveEntry: (entry) =>
-    set((state: BaseGameState) => ({
-      archiveLogs: [...state.archiveLogs, entry],
-    })),
+    set((state: BaseGameState) => {
+      // Strip LLM explanations before saving to avoid blowing up localStorage
+      const cleanEntry = {
+        ...entry,
+        details: {
+          ...entry.details,
+          feedback: undefined,
+          mentorExplanation: undefined,
+        }
+      };
+      return {
+        archiveLogs: [...state.archiveLogs, cleanEntry],
+      };
+    }),
 
   burnArchiveEntry: (id) =>
     set((state: BaseGameState) => ({
@@ -77,11 +88,11 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
     }));
   },
 
-  applyRefactorResult: (logId, score, userAnswer, feedback) =>
+  applyRefactorResult: (logId, score, userAnswer) =>
     set((state: BaseGameState) => ({
       archiveLogs: state.archiveLogs.map(item =>
         item.id === logId
-          ? { ...item, refactored: true, score, details: { ...item.details, userAnswer, feedback } }
+          ? { ...item, refactored: true, score, details: { ...item.details, userAnswer, feedback: undefined } }
           : item,
       ),
     })),

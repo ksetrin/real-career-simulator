@@ -39,7 +39,7 @@ export const useRefactorArchive = () => {
       recordTelemetry(result.providerId, result.tokens, result.score);
 
       if (result.score >= SCORE_ACCEPTABLE_THRESHOLD) {
-        applyRefactorResult(logId, result.score, newAnswer, result.feedback ?? '');
+        applyRefactorResult(logId, result.score, newAnswer);
         addGold(REFACTOR_GOLD_REWARD);
       }
     } catch {

@@ -2,6 +2,7 @@ import { Icons } from '../shared/ui/Icons';
 import { useRef, useEffect } from 'react';
 import { COMPANIES } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
+import { useSessionStore } from '../shared/store/useSessionStore';
 import { useSubmitRaid } from '../features/submit-raid/model/useSubmitRaid';
 
 export const RaidPage = () => {
@@ -9,7 +10,7 @@ export const RaidPage = () => {
   const raidQuestions   = useGameStore(s => s.raidQuestions);
   const raidCurrentIdx  = useGameStore(s => s.raidCurrentIdx);
   const raidUserAnswer  = useGameStore(s => s.raidUserAnswer);
-  const raidResult      = useGameStore(s => s.raidResult);
+  const raidResult      = useSessionStore(s => s.raidResult);
   const targetCompanyId = useGameStore(s => s.targetCompanyId);
   const rolledOffer     = useGameStore(s => s.rolledOffer);
   const raidRerolled    = useGameStore(s => s.raidRerolled);

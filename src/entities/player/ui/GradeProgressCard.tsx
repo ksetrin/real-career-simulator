@@ -1,5 +1,6 @@
 import React from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
+import { useSessionStore } from '../../../shared/store/useSessionStore';
 import { selectGradeReadiness } from '../lib/gradeCalc';
 import { GRADE_LABELS } from '../../../shared/constants/gradeSystem';
 import { CATEGORY_LABELS } from '../../../shared/constants';
@@ -22,7 +23,7 @@ export const GradeProgressCard: React.FC = () => {
   const targetRole                 = useGameStore((s) => s.targetRole);
   const clearedQuestions           = useGameStore((s) => s.clearedQuestions);
   const archiveLogs                = useGameStore((s) => s.archiveLogs);
-  const problemEvaluations         = useGameStore((s) => s.problemEvaluations);
+  const problemEvaluations         = useSessionStore((s) => s.problemEvaluations);
   const behavioralSessionsCompleted = useGameStore((s) => s.behavioralSessionsCompleted);
 
   const readiness = selectGradeReadiness({

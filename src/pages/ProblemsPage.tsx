@@ -2,6 +2,7 @@ import { useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useGameStore } from "../shared/store/useGameStore";
+import { useSessionStore } from "../shared/store/useSessionStore";
 import { useSolveProblem } from "../features/solve-problem/model/useSolveProblem";
 import { MAX_FOCUS_CAPACITY } from "../shared/constants/economy";
 
@@ -70,7 +71,7 @@ const highlightCode = (code: string) => {
 
 export const ProblemsPage = () => {
   const setCurrentView = useGameStore((s) => s.actions.setCurrentView);
-  const problemEvaluations = useGameStore((s) => s.problemEvaluations);
+  const problemEvaluations = useSessionStore((s) => s.problemEvaluations);
 
   const {
     problem,

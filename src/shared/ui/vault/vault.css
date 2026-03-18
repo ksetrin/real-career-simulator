@@ -906,7 +906,7 @@ body::after {
 .tb-op .tag .rank { font-family: var(--font-mono); font-size: 8.5px; color: var(--ink-04); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
 .tb-op .badge-id {
   width: 30px; height: 30px;
-  background: radial-gradient(circle at 30% 30%, oklch(0.55 0.04 55), oklch(0.25 0.025 55));
+  background: radial-gradient(circle at 30% 30%, var(--bg-04), var(--bg-02));
   border: 1px solid var(--rivet);
   border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
@@ -2150,10 +2150,10 @@ body[data-font-scale="large"] .instruction .body {
   justify-content: center;
   text-shadow: 0 0 4px var(--amber-glow);
 }
-.lb-table .op .av.fe { background: oklch(0.30 0.06 75); color: oklch(0.96 0.10 75); }
-.lb-table .op .av.be { background: oklch(0.30 0.06 192); color: oklch(0.96 0.06 192); }
-.lb-table .op .av.ops { background: oklch(0.30 0.06 30); color: oklch(0.96 0.06 30); }
-.lb-table .op .av.full { background: oklch(0.30 0.06 320); color: oklch(0.96 0.06 320); }
+.lb-table .op .av.fe { background: var(--amber-bed); color: var(--amber); }
+.lb-table .op .av.be { background: var(--teal-bed); color: var(--teal); }
+.lb-table .op .av.ops { background: var(--rust-bed); color: var(--rust); }
+.lb-table .op .av.full { background: var(--orchid-bed); color: var(--orchid); }
 .lb-table .contrib {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -2399,8 +2399,8 @@ body[data-font-scale="large"] .instruction .body {
   box-shadow: 0 0 6px var(--teal);
 }
 .prov-row .nm .dot.anthropic {
-  background: oklch(0.65 0.13 30);
-  box-shadow: 0 0 6px oklch(0.65 0.13 30);
+  background: var(--rust);
+  box-shadow: 0 0 6px var(--rust);
 }
 .prov-row .nm .dot.openrouter {
   background: var(--orchid);
@@ -2438,7 +2438,7 @@ body[data-font-scale="large"] .instruction .body {
   background: var(--teal);
 }
 .prov-bar .f.anthropic {
-  background: oklch(0.65 0.13 30);
+  background: var(--rust);
 }
 .prov-bar .f.openrouter {
   background: var(--orchid);
@@ -2523,13 +2523,13 @@ body[data-font-scale="large"] .instruction .body {
   flex-shrink: 0;
 }
 .ach.earned .ic {
-  background: oklch(0.30 0.06 75);
+  background: var(--amber-bed);
   border-color: var(--amber-dim);
   color: var(--amber);
   text-shadow: 0 0 4px var(--amber-glow);
 }
 .ach.earned.rare .ic {
-  background: oklch(0.30 0.06 320);
+  background: var(--orchid-bed);
   color: var(--orchid);
   border-color: var(--orchid-dim);
 }
@@ -2918,16 +2918,16 @@ body[data-font-scale="large"] .instruction .body {
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-display);
   font-size: 18px;
-  background: oklch(0.20 0.02 55);
+  background: var(--bg-02);
   border: 1.5px solid var(--line-strong);
   color: var(--ink-04);
-  box-shadow: inset 0 1px 0 oklch(0.35 0.02 55), 0 2px 6px var(--shadow-deep);
+  box-shadow: inset 0 1px 0 var(--bg-04), 0 2px 6px var(--shadow-deep);
   position: relative;
 }
-.gnode.cert .disc    { background: radial-gradient(circle at 35% 30%, oklch(0.40 0.08 192), oklch(0.22 0.04 192)); border-color: var(--teal-dim); color: var(--teal); }
-.gnode.current .disc { background: radial-gradient(circle at 35% 30%, oklch(0.55 0.14 76), oklch(0.30 0.07 70)); border-color: var(--amber); color: oklch(0.16 0.04 55); box-shadow: inset 0 1px 0 oklch(0.95 0.10 75 / 0.5), 0 0 0 1px var(--amber-faint), 0 0 22px var(--amber-glow), 0 2px 6px var(--shadow-deep); animation: pulse-soft 3.4s ease-in-out infinite; }
-.gnode.next .disc    { background: radial-gradient(circle at 35% 30%, oklch(0.32 0.07 28), oklch(0.20 0.04 28)); border-color: var(--rust-dim); border-style: dashed; color: var(--rust); }
-.gnode.locked .disc  { background: oklch(0.16 0.018 55); border-color: var(--line); border-style: dotted; color: var(--ink-05); }
+.gnode.cert .disc    { background: radial-gradient(circle at 35% 30%, var(--teal-dim), var(--teal-bed)); border-color: var(--teal-dim); color: var(--teal); }
+.gnode.current .disc { background: radial-gradient(circle at 35% 30%, var(--amber), var(--amber-dim)); border-color: var(--amber); color: var(--ink-00); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--bg-04) 50%, transparent), 0 0 0 1px var(--amber-faint), 0 0 22px var(--amber-glow), 0 2px 6px var(--shadow-deep); animation: pulse-soft 3.4s ease-in-out infinite; }
+.gnode.next .disc    { background: radial-gradient(circle at 35% 30%, var(--rust-dim), var(--rust-bed)); border-color: var(--rust-dim); border-style: dashed; color: var(--rust); }
+.gnode.locked .disc  { background: var(--bg-deepwell); border-color: var(--line); border-style: dotted; color: var(--ink-05); }
 .gnode .gn  { margin-top: 10px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-01); }
 .gnode.cert .gn    { color: var(--teal); }
 .gnode.current .gn { color: var(--amber); text-shadow: 0 0 6px var(--amber-glow); }
@@ -3025,8 +3025,8 @@ body[data-font-scale="large"] .instruction .body {
   vertical-align: middle;
   color: var(--ink-02);
 }
-.tbl tbody tr:hover td { background: oklch(0.17 0.020 55); }
-.tbl tbody tr.decayed td { background: oklch(0.17 0.03 28 / 0.3); }
+.tbl tbody tr:hover td { background: var(--bg-01); }
+.tbl tbody tr.decayed td { background: color-mix(in srgb, var(--rust-bed) 30%, transparent); }
 .tbl .age { font-family: var(--font-mono); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tbl .age.decay { color: var(--rust); }
 .tbl .age.warn  { color: var(--hazard); }
@@ -3237,11 +3237,11 @@ body[data-font-scale="large"] .instruction .body {
   transform: translateY(-1px);
   box-shadow: 0 6px 20px var(--shadow);
 }
-.sl-card.c-teal   { border-color: oklch(0.28 0.040 192); }
-.sl-card.c-amber  { border-color: oklch(0.34 0.065 75); }
-.sl-card.c-orchid { border-color: oklch(0.30 0.058 320); }
-.sl-card.c-rust   { border-color: oklch(0.31 0.075 28); }
-.sl-card.c-gold   { border-color: oklch(0.38 0.085 65); }
+.sl-card.c-teal   { border-color: var(--teal-dim); }
+.sl-card.c-amber  { border-color: var(--amber-dim); }
+.sl-card.c-orchid { border-color: var(--orchid-dim); }
+.sl-card.c-rust   { border-color: var(--rust-dim); }
+.sl-card.c-gold   { border-color: var(--amber-dim); }
 
 .sl-prev {
   height: 52px;
@@ -4507,10 +4507,10 @@ body[data-font-scale="large"] .instruction .body {
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-display);
   font-size: 18px;
-  background: oklch(0.20 0.02 55);
+  background: var(--bg-02);
   border: 1.5px solid var(--line-strong);
   color: var(--ink-04);
-  box-shadow: inset 0 1px 0 oklch(0.35 0.02 55), 0 2px 6px var(--shadow-deep);
+  box-shadow: inset 0 1px 0 var(--bg-04), 0 2px 6px var(--shadow-deep);
   position: relative;
 }
 .gnode .disc::before {
@@ -4532,10 +4532,10 @@ body[data-font-scale="large"] .instruction .body {
 }
 
 .gnode.cert .disc {
-  background: radial-gradient(circle at 35% 30%, oklch(0.40 0.08 192), oklch(0.22 0.04 192));
+  background: radial-gradient(circle at 35% 30%, var(--teal-dim), var(--teal-bed));
   border-color: var(--teal-dim);
   color: var(--teal);
-  text-shadow: 0 0 8px oklch(0.75 0.10 192 / 0.6);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--teal) 60%, transparent);
 }
 .gnode.cert .disc::after {
   content: "✓";
@@ -4550,12 +4550,12 @@ body[data-font-scale="large"] .instruction .body {
   box-shadow: 0 0 8px oklch(0.75 0.10 192 / 0.5);
 }
 .gnode.current .disc {
-  background: radial-gradient(circle at 35% 30%, oklch(0.55 0.14 76), oklch(0.30 0.07 70));
+  background: radial-gradient(circle at 35% 30%, var(--amber), var(--amber-dim));
   border-color: var(--amber);
-  color: oklch(0.16 0.04 55);
-  text-shadow: 0 1px 0 oklch(0.95 0.10 75 / 0.4);
+  color: var(--ink-00);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--bg-04) 40%, transparent);
   box-shadow:
-    inset 0 1px 0 oklch(0.95 0.10 75 / 0.5),
+    inset 0 1px 0 color-mix(in srgb, var(--bg-04) 50%, transparent),
     0 0 0 1px var(--amber-faint),
     0 0 22px var(--amber-glow),
     0 2px 6px var(--shadow-deep);
@@ -4567,7 +4567,7 @@ body[data-font-scale="large"] .instruction .body {
   animation: spin-slow 40s linear infinite;
 }
 .gnode.next .disc {
-  background: radial-gradient(circle at 35% 30%, oklch(0.32 0.07 28), oklch(0.20 0.04 28));
+  background: radial-gradient(circle at 35% 30%, var(--rust-dim), var(--rust-bed));
   border-color: var(--rust-dim);
   border-style: dashed;
   color: var(--rust);
@@ -4582,10 +4582,10 @@ body[data-font-scale="large"] .instruction .body {
   border-radius: 50%;
   width: 16px; height: 16px;
   display: inline-flex; align-items: center; justify-content: center;
-  text-shadow: 0 0 6px oklch(0.65 0.17 28 / 0.5);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--rust) 50%, transparent);
 }
 .gnode.locked .disc {
-  background: oklch(0.16 0.018 55);
+  background: var(--bg-deepwell);
   border-color: var(--line);
   border-style: dotted;
   color: var(--ink-05);
@@ -4657,9 +4657,9 @@ body[data-font-scale="large"] .instruction .body {
     repeating-linear-gradient(
       0deg,
       transparent 0 23px,
-      oklch(0.65 0.17 28 / 0.04) 23px 24px
+      color-mix(in srgb, var(--rust) 4%, transparent) 23px 24px
     ),
-    linear-gradient(180deg, oklch(0.20 0.04 28 / 0.5), oklch(0.13 0.02 30 / 0.5));
+    linear-gradient(180deg, color-mix(in srgb, var(--rust-bed) 50%, transparent), color-mix(in srgb, var(--bg-deepwell) 50%, transparent));
   border: 1px solid var(--rust-dim);
   border-radius: var(--r-md);
   padding: 0;
@@ -4688,17 +4688,17 @@ body[data-font-scale="large"] .instruction .body {
 }
 .cert-hero .ch-logo {
   width: 54px; height: 54px;
-  background: linear-gradient(180deg, oklch(0.42 0.16 28), oklch(0.22 0.08 28));
+  background: linear-gradient(180deg, var(--rust-dim), var(--rust-bed));
   border: 1px solid var(--rust);
   border-radius: var(--r-sm);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-display);
   font-size: 22px;
-  color: oklch(0.95 0.10 60);
-  text-shadow: 0 0 12px oklch(0.65 0.17 28 / 0.6);
+  color: var(--bg-01);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--rust) 60%, transparent);
   box-shadow:
-    inset 0 1px 0 oklch(0.55 0.16 28),
-    0 0 16px oklch(0.65 0.17 28 / 0.4);
+    inset 0 1px 0 var(--rust),
+    0 0 16px color-mix(in srgb, var(--rust) 40%, transparent);
 }
 .cert-hero .ch-tt .kicker {
   font-family: var(--font-display);
@@ -4843,7 +4843,7 @@ body[data-font-scale="large"] .instruction .body {
 .cert-hero .ch-action {
   padding: 14px 18px;
   display: flex; flex-direction: column; gap: 10px;
-  background: oklch(0.10 0.018 55 / 0.4);
+  background: color-mix(in srgb, var(--bg-deepwell) 60%, transparent);
 }
 .cert-hero .ch-action .row {
   display: grid;
@@ -4882,13 +4882,13 @@ body[data-font-scale="large"] .instruction .body {
 .cert-hero .ch-action .btns { display: flex; gap: 8px; margin-top: 2px; }
 .cert-hero .ch-action .btns .btn { flex: 1; justify-content: center; }
 .cert-hero .ch-action .btn-submit {
-  background: linear-gradient(180deg, oklch(0.62 0.16 28), oklch(0.42 0.13 28));
+  background: linear-gradient(180deg, var(--rust-dim), var(--rust-bed));
   border: 1px solid var(--rust);
-  color: oklch(0.96 0.05 30);
-  text-shadow: 0 0 6px oklch(0.65 0.17 28 / 0.5);
+  color: var(--bg-01);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--rust) 50%, transparent);
   font-weight: 700;
   height: 36px;
-  box-shadow: inset 0 1px 0 oklch(0.75 0.16 28 / 0.5), 0 0 14px oklch(0.65 0.17 28 / 0.4);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rust) 50%, transparent), 0 0 14px color-mix(in srgb, var(--rust) 40%, transparent);
 }
 .cert-hero .ch-action .btn-submit:hover { filter: brightness(1.08); }
 
@@ -4905,7 +4905,7 @@ body[data-font-scale="large"] .instruction .body {
   padding: 11px 12px 12px;
   position: relative;
   display: flex; flex-direction: column; gap: 7px;
-  box-shadow: inset 0 1px 0 oklch(0.32 0.022 55);
+  box-shadow: inset 0 1px 0 var(--bg-04);
 }
 .cpcard .cph {
   display: flex; align-items: center; gap: 8px;
@@ -4917,7 +4917,7 @@ body[data-font-scale="large"] .instruction .body {
 .cpcard .cph .tn {
   width: 18px; height: 18px;
   border-radius: 50%;
-  background: oklch(0.18 0.02 55);
+  background: var(--bg-01);
   border: 1px solid var(--line);
   display: inline-flex; align-items: center; justify-content: center;
   font-family: var(--font-display); font-size: 9px;
@@ -5012,18 +5012,18 @@ body[data-font-scale="large"] .instruction .body {
   font-size: 15px;
   color: var(--amber);
   flex-shrink: 0;
-  box-shadow: inset 0 1px 0 oklch(0.32 0.030 55);
+  box-shadow: inset 0 1px 0 var(--bg-04);
   text-shadow: 0 0 6px var(--amber-glow);
 }
-.co .logo.t-bank { background: oklch(0.20 0.05 90); color: var(--hazard); text-shadow: 0 0 6px oklch(0.78 0.17 90 / 0.4); border-color: oklch(0.45 0.10 90); }
-.co .logo.yandex { background: oklch(0.20 0.04 30); color: var(--rust); border-color: var(--rust-dim); text-shadow: 0 0 6px oklch(0.65 0.17 28 / 0.5); }
-.co .logo.avito { background: oklch(0.20 0.06 145); color: oklch(0.78 0.17 145); border-color: oklch(0.45 0.10 145); }
-.co .logo.sber  { background: oklch(0.20 0.06 145); color: oklch(0.78 0.17 145); border-color: oklch(0.45 0.10 145); }
-.co .logo.ozon  { background: oklch(0.20 0.04 320); color: var(--orchid); border-color: var(--orchid-dim); }
-.co .logo.vk    { background: oklch(0.20 0.04 240); color: oklch(0.78 0.13 240); border-color: oklch(0.45 0.10 240); }
-.co .logo.kasp  { background: oklch(0.20 0.06 30); color: var(--rust); border-color: var(--rust-dim); }
-.co .logo.meta  { background: oklch(0.20 0.04 240); color: oklch(0.78 0.13 240); border-color: oklch(0.45 0.10 240); }
-.co .logo.google{ background: oklch(0.20 0.04 75);  color: var(--amber); border-color: var(--amber-dim); }
+.co .logo.t-bank { background: color-mix(in srgb, var(--hazard-bed) 70%, transparent); color: var(--hazard); text-shadow: 0 0 6px color-mix(in srgb, var(--hazard) 40%, transparent); border-color: var(--hazard-dim); }
+.co .logo.yandex { background: var(--rust-bed); color: var(--rust); border-color: var(--rust-dim); text-shadow: 0 0 6px color-mix(in srgb, var(--rust) 50%, transparent); }
+.co .logo.avito { background: var(--teal-bed); color: var(--teal); border-color: var(--teal-dim); }
+.co .logo.sber  { background: var(--teal-bed); color: var(--teal); border-color: var(--teal-dim); }
+.co .logo.ozon  { background: var(--orchid-bed); color: var(--orchid); border-color: var(--orchid-dim); }
+.co .logo.vk    { background: var(--amber-bed); color: var(--amber); border-color: var(--amber-dim); }
+.co .logo.kasp  { background: var(--rust-bed); color: var(--rust); border-color: var(--rust-dim); }
+.co .logo.meta  { background: var(--amber-bed); color: var(--amber); border-color: var(--amber-dim); }
+.co .logo.google{ background: var(--amber-bed);  color: var(--amber); border-color: var(--amber-dim); }
 .co .nm { flex: 1; }
 .co .nm h3 {
   margin: 0 0 3px;

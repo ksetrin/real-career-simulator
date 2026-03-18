@@ -168,7 +168,7 @@
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer;
   position: relative;
-  box-shadow: inset 0 1px 0 var(--rust-dim), 0 0 12px oklch(0.65 0.17 28 / 0.4);
+  box-shadow: inset 0 1px 0 var(--rust-dim), 0 0 12px color-mix(in srgb, var(--rust) 40%, transparent);
 }
 .mic-btn.on { animation: pulse-soft 1.2s ease-in-out infinite; }
 
@@ -385,7 +385,7 @@
   color: var(--amber);
   text-shadow: 0 0 4px var(--amber-glow);
 }
-.srs .card.overdue .age { color: var(--rust); text-shadow: 0 0 4px oklch(0.65 0.17 28 / 0.5); }
+.srs .card.overdue .age { color: var(--rust); text-shadow: 0 0 4px color-mix(in srgb, var(--rust) 50%, transparent); }
 .srs .card .nm { font-size: 12px; font-weight: 500; color: var(--ink-01); }
 .srs .card .stk {
   font-family: var(--font-mono);
@@ -400,7 +400,7 @@
 
 /* daily challenge mini-ticket */
 .daily-mini {
-  background: linear-gradient(180deg, oklch(0.20 0.05 320 / 0.5) 0%, var(--bg-02) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--orchid-dim) 30%, transparent) 0%, var(--bg-02) 100%);
   border: 1px solid var(--orchid-dim);
   border-radius: var(--r-sm);
   padding: 10px 12px;
@@ -421,7 +421,7 @@
   margin-bottom: 6px;
   display: flex; align-items: center; gap: 6px;
 }
-.daily-mini .dh .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orchid); box-shadow: 0 0 4px oklch(0.68 0.13 320 / 0.6); }
+.daily-mini .dh .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orchid); box-shadow: 0 0 4px color-mix(in srgb, var(--orchid) 60%, transparent); }
 .daily-mini .q { font-size: 11px; color: var(--ink-01); line-height: 1.4; margin-bottom: 8px; }
 .daily-mini .ft {
   font-family: var(--font-mono);

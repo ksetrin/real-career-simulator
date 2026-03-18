@@ -207,7 +207,6 @@ export const useGameStoreImpl = create<GameState>()(
         if (!Array.isArray(merged.seenNarrativeScenes)) merged.seenNarrativeScenes = [];
         if (typeof merged.lastPlayedAt !== 'number' || isNaN(merged.lastPlayedAt)) merged.lastPlayedAt = 0;
         if (!merged.problemCodes) merged.problemCodes = {};
-        if (!merged.problemEvaluations) merged.problemEvaluations = {};
         if (!merged.pathStreaks || typeof merged.pathStreaks !== 'object') merged.pathStreaks = {};
         if (!merged.lastPathActivityDates || typeof merged.lastPathActivityDates !== 'object') merged.lastPathActivityDates = {};
         if (merged.dailyPathCheckIn === undefined) merged.dailyPathCheckIn = false;

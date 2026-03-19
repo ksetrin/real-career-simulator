@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { LLMProvider } from '../shared/types';
-import { exportSave, importSave } from '../shared/utils/saveManager';
+import { exportSave, importSave, exportSettings, importSettings } from '../shared/utils/saveManager';
 import { useGameStore } from '../shared/store/useGameStore';
 import { CloudSyncManager } from '../features/cloud-sync/ui/CloudSyncManager';
 import { getOrCreateDeviceId } from '../features/cloud-sync/hooks/useAutoBackup';
@@ -567,6 +567,45 @@ const StorageTab = () => {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const currentSave = exportSave();
 
+  const [importSettingsStr, setImportSettingsStr] = useState('');
+  const [copySettingsLabel, setCopySettingsLabel] = useState('Copy Settings');
+  const settingsFileInputRef = React.useRef<HTMLInputElement>(null);
+  const currentSettingsStr = exportSettings();
+
+  const handleCopySettings = () => {
+    navigator.clipboard.writeText(currentSettingsStr);
+    setCopySettingsLabel('Copied!');
+    setTimeout(() => setCopySettingsLabel('Copy Settings'), 2000);
+  };
+
+  const handleDownloadSettings = () => {
+    const blob = new Blob([currentSettingsStr], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `iid-settings-${new Date().toISOString().split('T')[0]}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleSettingsFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const content = (ev.target?.result as string)?.trim();
+      if (content) setImportSettingsStr(content);
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleImportSettings = () => {
+    if (importSettingsStr.trim()) {
+      importSettings(importSettingsStr);
+    }
+  };
+
   const usedBytes = getStorageUsedBytes();
   const usedMB    = usedBytes / 1024 / 1024;
   const pct       = Math.min(100, (usedBytes / LS_LIMIT_BYTES) * 100);
@@ -711,6 +750,50 @@ const StorageTab = () => {
               {restoreStatus === 'loading' ? 'Loading...' : restoreStatus === 'fail' ? 'Not found' : 'Restore'}
             </button>
           </form>
+        </div>
+      </div>
+
+      {/* Settings Only Export & Import Card */}
+      <div className="rail-card" style={{ borderLeft: '3px solid var(--teal)' }}>
+        <div className="rt"><span style={{ color: 'var(--teal)' }}>EXPORT / IMPORT SYSTEM SETTINGS ONLY</span></div>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-03)', lineHeight: 1.7, marginBottom: 12 }}>
+          Экспорт и импорт только системных настроек (Оракулы, API-ключи, аудио, масштаб шрифта, темы). Игровой прогресс (валюта, навыки, квизы, лаборатории) при этом НЕ затрагивается.
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 10 }}>
+          <textarea
+            readOnly
+            value={currentSettingsStr}
+            placeholder="Exported settings string will appear here..."
+            style={{ ...inputStyle, height: 60, resize: 'none', fontSize: 10, color: 'var(--ink-04)' }}
+          />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+            <button className="btn btn-ghost" onClick={handleCopySettings} style={{ justifyContent: 'center', fontSize: 9.5 }}>
+              {copySettingsLabel}
+            </button>
+            <button className="btn btn-ghost" onClick={handleDownloadSettings} style={{ justifyContent: 'center', fontSize: 9.5 }}>
+              Download Settings File
+            </button>
+          </div>
+        </div>
+        <div style={{ borderTop: '1px dashed var(--line-soft)', paddingTop: 12 }}>
+          <input ref={settingsFileInputRef} type="file" accept=".txt" onChange={handleSettingsFileUpload} style={{ display: 'none' }} />
+          <button className="btn btn-ghost" onClick={() => settingsFileInputRef.current?.click()} style={{ width: '100%', justifyContent: 'center', marginBottom: 8, borderStyle: 'dashed', fontSize: 9.5 }}>
+            Upload Settings from File
+          </button>
+          <textarea
+            value={importSettingsStr}
+            onChange={e => setImportSettingsStr(e.target.value)}
+            placeholder="Paste Base64 settings string here..."
+            style={{ ...inputStyle, height: 60, resize: 'none', marginBottom: 8, fontSize: 10 }}
+          />
+          <button
+            className="btn btn-teal"
+            onClick={handleImportSettings}
+            disabled={!importSettingsStr.trim()}
+            style={{ width: '100%', justifyContent: 'center', opacity: importSettingsStr.trim() ? 1 : 0.4 }}
+          >
+            Import Settings Only
+          </button>
         </div>
       </div>
 

@@ -125,6 +125,9 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   lastPlayedAt: 0,
   // Concept Lab
   conceptMastery: {},
+  conceptSelfAssessments: {},
+  conceptQuizStates: {},
+  conceptExamResults: {},
   dailyConceptsStudied: 0,
   dailyConceptsDate: '',
   problemCodes: {},
@@ -601,7 +604,7 @@ function dfs(grid, visited, r, c) {
               id: 'log_001',
               questionId: 'js_001',
               date: new Date(referenceTime - 25 * 24 * 60 * 60 * 1000).toISOString(),
-              type: 'concept',
+              type: 'legendary',
               title: 'Разница между var, let и const',
               category: 'javascript',
               score: 85,
@@ -617,7 +620,7 @@ function dfs(grid, visited, r, c) {
               id: 'log_002',
               questionId: 'react_003',
               date: new Date(referenceTime - 15 * 24 * 60 * 60 * 1000).toISOString(),
-              type: 'concept',
+              type: 'legendary',
               title: 'Как работает useState',
               category: 'react',
               score: 92,
@@ -633,7 +636,7 @@ function dfs(grid, visited, r, c) {
               id: 'log_003',
               questionId: 'algo_001',
               date: new Date(referenceTime - 5 * 24 * 60 * 60 * 1000).toISOString(),
-              type: 'concept',
+              type: 'legendary',
               title: 'Big O нотация',
               category: 'algorithms',
               score: 78,
@@ -795,6 +798,48 @@ function dfs(grid, visited, r, c) {
         [conceptId]: Math.max((state.conceptMastery as Record<string, number>)[conceptId] ?? 0, score),
       },
     })),
+
+  setConceptSelfAssessment: (conceptId: string, text: string) =>
+    set((state: BaseGameState) => ({
+      conceptSelfAssessments: {
+        ...state.conceptSelfAssessments,
+        [conceptId]: text,
+      },
+    })),
+
+  setConceptQuizState: (conceptId: string, quizState: {
+    questionIds: string[];
+    quizIdx: number;
+    results: boolean[];
+    selectedOpts: string[];
+    showAnswer: boolean;
+  }) =>
+    set((state: BaseGameState) => ({
+      conceptQuizStates: {
+        ...state.conceptQuizStates,
+        [conceptId]: quizState,
+      },
+    })),
+
+  setConceptExamResult: (conceptId: string, result: {
+    userAnswer: string;
+    score: number;
+    feedback: string;
+    mentorExplanation: string;
+  }) =>
+    set((state: BaseGameState) => ({
+      conceptExamResults: {
+        ...state.conceptExamResults,
+        [conceptId]: result,
+      },
+    })),
+
+  resetConceptExamResult: (conceptId: string) =>
+    set((state: BaseGameState) => {
+      const copy = { ...state.conceptExamResults };
+      delete copy[conceptId];
+      return { conceptExamResults: copy };
+    }),
 
   setCurrentQuestionId: (id: string | null) => set({ currentQuestionId: id }),
 

@@ -124,7 +124,36 @@ export interface PlayerSlice {
   advanceLearningPath: (pathId: string, isCapstone?: boolean) => void;
   // Concept Lab
   conceptMastery: Record<string, number>;
+  conceptSelfAssessments: Record<string, string>;
+  conceptQuizStates: Record<string, {
+    questionIds: string[];
+    quizIdx: number;
+    results: boolean[];
+    selectedOpts: string[];
+    showAnswer: boolean;
+  }>;
+  conceptExamResults: Record<string, {
+    userAnswer: string;
+    score: number;
+    feedback: string;
+    mentorExplanation: string;
+  }>;
   setConceptMastery: (conceptId: string, score: number) => void;
+  setConceptSelfAssessment: (conceptId: string, text: string) => void;
+  setConceptQuizState: (conceptId: string, state: {
+    questionIds: string[];
+    quizIdx: number;
+    results: boolean[];
+    selectedOpts: string[];
+    showAnswer: boolean;
+  }) => void;
+  setConceptExamResult: (conceptId: string, result: {
+    userAnswer: string;
+    score: number;
+    feedback: string;
+    mentorExplanation: string;
+  }) => void;
+  resetConceptExamResult: (conceptId: string) => void;
   setCurrentQuestionId: (id: string | null) => void;
   dailyConceptsStudied: number;
   dailyConceptsDate: string;
@@ -375,6 +404,10 @@ export interface GameStoreActions {
   advanceLearningPath: PlayerSlice['advanceLearningPath'];
   markNarrativeSeen: PlayerSlice['markNarrativeSeen'];
   setConceptMastery: PlayerSlice['setConceptMastery'];
+  setConceptSelfAssessment: PlayerSlice['setConceptSelfAssessment'];
+  setConceptQuizState: PlayerSlice['setConceptQuizState'];
+  setConceptExamResult: PlayerSlice['setConceptExamResult'];
+  resetConceptExamResult: PlayerSlice['resetConceptExamResult'];
   setCurrentQuestionId: PlayerSlice['setCurrentQuestionId'];
   incrementDailyConcepts: PlayerSlice['incrementDailyConcepts'];
   addExp: PlayerSlice['addExp'];

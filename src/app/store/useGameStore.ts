@@ -118,6 +118,10 @@ export const useGameStoreImpl = create<GameState>()(
           rerollRaid: raid.rerollRaid,
           setOnboardingStep: onboarding.setOnboardingStep,
           setConceptMastery: player.setConceptMastery,
+          setConceptSelfAssessment: player.setConceptSelfAssessment,
+          setConceptQuizState: player.setConceptQuizState,
+          setConceptExamResult: player.setConceptExamResult,
+          resetConceptExamResult: player.resetConceptExamResult,
           setCurrentQuestionId: player.setCurrentQuestionId,
           incrementDailyConcepts: player.incrementDailyConcepts,
           addExp: player.addExp,
@@ -207,6 +211,9 @@ export const useGameStoreImpl = create<GameState>()(
         if (!Array.isArray(merged.seenNarrativeScenes)) merged.seenNarrativeScenes = [];
         if (typeof merged.lastPlayedAt !== 'number' || isNaN(merged.lastPlayedAt)) merged.lastPlayedAt = 0;
         if (!merged.problemCodes) merged.problemCodes = {};
+        if (!merged.conceptSelfAssessments || typeof merged.conceptSelfAssessments !== 'object') merged.conceptSelfAssessments = {};
+        if (!merged.conceptQuizStates || typeof merged.conceptQuizStates !== 'object') merged.conceptQuizStates = {};
+        if (!merged.conceptExamResults || typeof merged.conceptExamResults !== 'object') merged.conceptExamResults = {};
         if (!merged.pathStreaks || typeof merged.pathStreaks !== 'object') merged.pathStreaks = {};
         if (!merged.lastPathActivityDates || typeof merged.lastPathActivityDates !== 'object') merged.lastPathActivityDates = {};
         if (merged.dailyPathCheckIn === undefined) merged.dailyPathCheckIn = false;

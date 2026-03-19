@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
@@ -13,7 +13,6 @@ import {
 } from '../data/conceptTree';
 import allQuestions from '../data/questions';
 import allQuizzes from '../data/quiz';
-import { calcSM2 } from '../entities/archive/lib/sm2';
 import type { Question, QuizQuestion } from '../shared/types';
 import { useLabExplanation } from '../features/lab-explanation/model/useLabExplanation';
 import { useLabExam } from '../features/lab-explanation/model/useLabExam';
@@ -90,18 +89,22 @@ interface DetailProps {
 }
 
 const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanation, onMark, onNext, tab, setTab }: DetailProps) => {
-  const [userInput, setUserInput]       = useState('');
-  const [quizIdx, setQuizIdx]           = useState(0);
-  const [selectedOpts, setSelectedOpts] = useState<Set<string>>(new Set());
-  const [showAnswer, setShowAnswer]     = useState(false);
-  const [results, setResults]           = useState<boolean[]>([]);
+  // Store values for persistence
+  const userInput = useGameStore(s => s.conceptSelfAssessments[concept.id] ?? '');
+  const setConceptSelfAssessment = useGameStore(s => s.actions.setConceptSelfAssessment);
+
+  const quizState = useGameStore(s => s.conceptQuizStates[concept.id]);
+  const setConceptQuizState = useGameStore(s => s.actions.setConceptQuizState);
+
+  const examResult = useGameStore(s => s.conceptExamResults[concept.id]);
+
   const [examAnswer, setExamAnswer]     = useState('');
   const [examAttempt, setExamAttempt]   = useState(0);
 
   const tier = TIER_META[concept.tier];
   const { generate, loading, error }                          = useLabExplanation();
   const { evaluate: examEval, loading: examLoading,
-          error: examError, result: examResult, reset: resetExam } = useLabExam();
+          error: examError, reset: resetExam } = useLabExam();
   const { explain: explainQuiz, explanation: quizExplanation,
           loading: quizExplLoading, reset: resetQuizExpl }         = useQuizExplanation();
   const tts                                                        = useLabTts();
@@ -109,12 +112,32 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
   const examQId = concept.questionIds[examAttempt % concept.questionIds.length];
   const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === examQId);
-  const [conceptQuizzes] = useState<QuizQuestion[]>(() => {
-    const raw = allQuizzes.filter(q =>
+
+  // Retrieve/initialize shuffled quiz questions list stable to store
+  const rawQuizzes = useMemo(() => {
+    return allQuizzes.filter(q =>
       concept.questionIds.some(qId => q.id.startsWith(`${qId}_quiz_`))
     );
-    return [...raw].sort(() => Math.random() - 0.5);
-  });
+  }, [concept]);
+
+  const conceptQuizzes = useMemo(() => {
+    if (!quizState || !quizState.questionIds || quizState.questionIds.length === 0) {
+      // Create a stable randomized order
+      // eslint-disable-next-line react-hooks/purity
+      const shuffled = [...rawQuizzes].sort(() => Math.random() - 0.5);
+      return shuffled;
+    }
+    return quizState.questionIds
+      .map(id => rawQuizzes.find(q => q.id === id))
+      .filter(Boolean) as QuizQuestion[];
+  }, [rawQuizzes, quizState]);
+
+  const quizIdx = quizState?.quizIdx ?? 0;
+  const results = quizState?.results ?? [];
+  const showAnswer = quizState?.showAnswer ?? false;
+  const selectedOptsList = useMemo(() => quizState?.selectedOpts ?? [], [quizState?.selectedOpts]);
+  const selectedOpts = useMemo(() => new Set<string>(selectedOptsList), [selectedOptsList]);
+
   const currentQuiz = conceptQuizzes[quizIdx];
   const quizDone    = conceptQuizzes.length > 0 && quizIdx === conceptQuizzes.length;
   const quizScore   = results.filter(Boolean).length;
@@ -122,10 +145,24 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
   const handleOptionToggle = (optId: string, multi: boolean) => {
     if (showAnswer) return;
-    setSelectedOpts(prev => {
-      const next = multi ? new Set(prev) : new Set<string>();
-      if (prev.has(optId) && multi) next.delete(optId); else next.add(optId);
-      return next;
+    const nextOpts = [...selectedOptsList];
+    if (multi) {
+      const idx = nextOpts.indexOf(optId);
+      if (idx !== -1) {
+        nextOpts.splice(idx, 1);
+      } else {
+        nextOpts.push(optId);
+      }
+    } else {
+      nextOpts.length = 0;
+      nextOpts.push(optId);
+    }
+    setConceptQuizState(concept.id, {
+      questionIds: conceptQuizzes.map(q => q.id),
+      quizIdx,
+      results,
+      selectedOpts: nextOpts,
+      showAnswer,
     });
   };
 
@@ -133,28 +170,42 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
     if (selectedOpts.size === 0 || !currentQuiz) return;
     const correctIds = new Set(currentQuiz.options.filter(o => o.isCorrect).map(o => o.id));
     const isCorrect  = selectedOpts.size === correctIds.size && [...selectedOpts].every(id => correctIds.has(id));
-    setResults(prev => [...prev, isCorrect]);
-    setShowAnswer(true);
+    setConceptQuizState(concept.id, {
+      questionIds: conceptQuizzes.map(q => q.id),
+      quizIdx,
+      results: [...results, isCorrect],
+      selectedOpts: selectedOptsList,
+      showAnswer: true,
+    });
   };
 
   const handleNext = () => {
-    setSelectedOpts(new Set());
-    setShowAnswer(false);
     resetQuizExpl();
-    setQuizIdx(i => i + 1);
+    setConceptQuizState(concept.id, {
+      questionIds: conceptQuizzes.map(q => q.id),
+      quizIdx: quizIdx + 1,
+      results,
+      selectedOpts: [],
+      showAnswer: false,
+    });
   };
 
   const handleRestart = () => {
-    setQuizIdx(0);
-    setSelectedOpts(new Set());
-    setShowAnswer(false);
-    setResults([]);
     resetQuizExpl();
+    const shuffled = [...rawQuizzes].sort(() => Math.random() - 0.5);
+    setConceptQuizState(concept.id, {
+      questionIds: shuffled.map(q => q.id),
+      quizIdx: 0,
+      results: [],
+      selectedOpts: [],
+      showAnswer: false,
+    });
   };
 
   const handleExamSubmit = useCallback(async () => {
     if (!primaryQ || !examAnswer.trim()) return;
     const ev = await examEval(
+      concept.id,
       primaryQ.question,
       (primaryQ as unknown as Record<string, string>)['answer'] ?? '',
       examAnswer,
@@ -162,7 +213,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
     if (ev && ev.score >= 55) {
       onMark(MASTERY_PRACTICED);
     }
-  }, [primaryQ, examAnswer, examEval, onMark]);
+  }, [concept.id, primaryQ, examAnswer, examEval, onMark]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
@@ -494,7 +545,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button
                     className="btn btn-sm btn-ghost"
-                    onClick={() => { resetExam(); setExamAnswer(''); setExamAttempt(a => a + 1); }}
+                    onClick={() => { resetExam(concept.id); setExamAnswer(''); setExamAttempt(a => a + 1); }}
                     style={{ flex: 1 }}
                   >
                     Попробовать снова
@@ -548,7 +599,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
               </span>
               <VoiceTextarea
                 value={userInput}
-                onChangeValue={setUserInput}
+                onChangeValue={text => setConceptSelfAssessment(concept.id, text)}
                 placeholder="Я знаю что... / Не уверен в... / Совсем не понимаю..."
                 rows={3}
                 style={{
@@ -720,7 +771,6 @@ export const LabPage = () => {
   const addExp                  = useGameStore(s => s.actions.addExp);
   const addGold                 = useGameStore(s => s.actions.addGold);
   const addCrypto               = useGameStore(s => s.actions.addCrypto);
-  const addArchiveEntry         = useGameStore(s => s.actions.addArchiveEntry);
   const incrementDailyConcepts  = useGameStore(s => s.actions.incrementDailyConcepts);
   const dailyConceptsStudied    = useGameStore(s => s.dailyConceptsStudied as number);
   const dailyConceptsDate       = useGameStore(s => s.dailyConceptsDate as string);
@@ -747,28 +797,6 @@ export const LabPage = () => {
     let exp = 0, gold = 0, crypto = 0;
     if (newScore >= MASTERY_PRACTICED && currentMastery < MASTERY_PRACTICED) {
       exp = tier * 50; gold = tier * 100; crypto = tier * 5;
-
-      const concept = CONCEPT_TREE.find(c => c.id === conceptId);
-      if (concept) {
-        const practiceQ = allQuestions.find(q => String(q.id) === concept.questionIds[0]);
-        const sm2 = calcSM2(75);
-        addArchiveEntry({
-          id: `concept_${conceptId}_${Date.now()}`,
-          date: new Date().toISOString(),
-          type: 'concept',
-          title: concept.label,
-          category: concept.category,
-          score: 75,
-          details: {
-            question: practiceQ?.question ?? concept.description,
-            answer: (practiceQ as unknown as Record<string, string>)?.['answer'] ?? '',
-          },
-          nextReviewDate: sm2.nextReviewDate,
-          reviewInterval: sm2.interval,
-          reviewEaseFactor: sm2.easeFactor,
-          reviewStreak: sm2.reviewStreak,
-        });
-      }
     } else if (newScore >= MASTERY_STUDIED && currentMastery < MASTERY_STUDIED) {
       exp = tier * 25; gold = tier * 50;
     }
@@ -782,7 +810,7 @@ export const LabPage = () => {
       setRewardFlash({ exp, gold, crypto });
       flashTimer.current = setTimeout(() => setRewardFlash(null), 2500);
     }
-  }, [setConceptMastery, addExp, addGold, addCrypto, addArchiveEntry, incrementDailyConcepts]);
+  }, [setConceptMastery, addExp, addGold, addCrypto, incrementDailyConcepts]);
 
   const DAILY_GOAL = 3;
   const todayStr   = new Date().toISOString().split('T')[0];

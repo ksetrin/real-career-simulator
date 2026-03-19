@@ -711,20 +711,20 @@ const ArchiveRightPreview = ({
         )}
       </div>
 
-      {log.details.feedback && (
-        <div className="rail-card">
-          <div className="rt"><span>ORACLE · FEEDBACK</span><span className="grow"></span></div>
-          <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.5, fontStyle: 'italic', whiteSpace: 'pre-wrap' }}>
-            «{log.details.feedback}»
-          </div>
-        </div>
-      )}
-
       {log.details.userAnswer && (
         <div className="rail-card">
           <div className="rt"><span>YOUR ANSWER</span><span className="grow"></span></div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-04)', lineHeight: 1.5, padding: '8px 10px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', maxHeight: 160, overflowY: 'auto', whiteSpace: 'pre-wrap' }}>
             {log.details.userAnswer}
+          </div>
+        </div>
+      )}
+
+      {log.details.feedback && (
+        <div className="rail-card">
+          <div className="rt"><span>ORACLE · FEEDBACK</span><span className="grow"></span></div>
+          <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.5, fontStyle: 'italic', whiteSpace: 'pre-wrap', maxHeight: 180, overflowY: 'auto' }}>
+            «{log.details.feedback}»
           </div>
         </div>
       )}
@@ -750,7 +750,7 @@ const ArchiveRightPreview = ({
 // Main export
 // ─────────────────────────────────────────────
 export const ArchivePage = () => {
-  const archiveLogs       = useGameStore(s => s.archiveLogs);
+  const archiveLogs       = useGameStore(s => s.archiveLogs).filter(log => log.type !== 'concept');
   const burnArchiveEntry  = useGameStore(s => s.actions.burnArchiveEntry);
   const forgiveTechDebt   = useGameStore(s => s.actions.forgiveTechDebt);
 

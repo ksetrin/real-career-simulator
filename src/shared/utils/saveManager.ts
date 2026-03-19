@@ -83,7 +83,7 @@ export const exportSettings = (): string => {
   const settingsData: Record<string, unknown> = {};
   settingsKeys.forEach(key => {
     if (key in state) {
-      settingsData[key] = (state as Record<string, unknown>)[key];
+      settingsData[key] = (state as unknown as Record<string, unknown>)[key];
     }
   });
 

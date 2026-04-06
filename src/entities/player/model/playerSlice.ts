@@ -13,7 +13,7 @@ import {
   CRYPTO_STREAK_7_BONUS,
   CRYPTO_DAILY_CHALLENGE_REWARD,
 } from '../../../shared/constants/economy';
-import questionsData from '../../../data/questions';
+import questionsData from '../../../data/questions/index';
 import { selectTechDebt } from '../../archive/model/archiveSlice';
 import { selectSkillEffects } from '../../skills/model/skillsSlice';
 import { getTodayDateStr } from '../lib/dailyChallenge';

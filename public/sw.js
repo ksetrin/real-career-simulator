@@ -1,5 +1,5 @@
-const CACHE = 'iid-v1';
-const SHELL = ['/', '/index.html'];
+const CACHE = 'iid-v2';
+const SHELL = ['./', 'index.html'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
@@ -26,7 +26,8 @@ self.addEventListener('fetch', e => {
     caches.match(request).then(cached => {
       const networkFetch = fetch(request).then(response => {
         if (response && response.status === 200 && response.type === 'basic') {
-          caches.open(CACHE).then(c => c.put(request, response.clone()));
+          const responseToCache = response.clone();
+          caches.open(CACHE).then(c => c.put(request, responseToCache));
         }
         return response;
       });

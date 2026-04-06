@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 
 // ─── Mock questions.json — deterministic, isolated from real data ─────────────
 // frontend core: javascript(4), typescript(2), react(2), css(2), web_basics(2), performance(2)
-vi.mock('../../../data/questions', () => ({
+vi.mock('../../../data/questions/index', () => ({
   default: [
     { id: 'js-1', category: 'javascript',  minLevel: 1, tier: 1, question: 'Q', answer: 'A' },
     { id: 'js-2', category: 'javascript',  minLevel: 1, tier: 1, question: 'Q', answer: 'A' },

@@ -3512,6 +3512,27 @@ body[data-font-scale="large"] .instruction .body {
 .hd-stat .sl { font-family: var(--font-mono); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-05); }
 .hd-stat .sv { font-family: var(--font-sans); font-size: 17px; font-weight: 700; color: var(--ink-00); line-height: 1; }
 
+/* ── QuizCard entity (unified quiz component) ── */
+.quiz-card { background: var(--bg-00); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; display: flex; flex-direction: column; }
+.quiz-card-head { padding: 20px 24px; border-bottom: 1px solid var(--line-soft); }
+.quiz-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.quiz-badge-index { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; background: var(--orchid-bed); border: 1px solid var(--orchid-dim); color: var(--orchid); }
+.quiz-badge-category { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; background: var(--teal-bed); border: 1px solid var(--teal-dim); color: var(--teal); }
+.quiz-question-text { font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--ink-00); line-height: 1.5; }
+.quiz-options { padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 8px; }
+.quiz-option-btn { appearance: none; border: 1px solid var(--line); background: var(--bg-02); color: var(--ink-01); padding: 10px 14px; border-radius: var(--r-sm); font-family: var(--font-sans); font-size: 13px; line-height: 1.4; text-align: left; cursor: pointer; transition: all 150ms ease; display: flex; gap: 10px; align-items: flex-start; width: 100%; }
+.quiz-option-btn:hover:not(:disabled) { background: var(--bg-03); color: var(--ink-00); border-color: var(--line-strong); }
+.quiz-option-btn.selected { border-color: var(--orchid); background: var(--orchid-bed); color: var(--ink-00); }
+.quiz-option-btn.correct { border-color: var(--teal); background: var(--teal-bed); color: var(--teal); }
+.quiz-option-btn.wrong { border-color: var(--rust); background: var(--rust-bed); color: var(--rust); }
+.quiz-option-btn.dimmed { opacity: .4; border-color: var(--line-soft); background: var(--bg-01); color: var(--ink-05); }
+.quiz-option-marker { font-family: var(--font-mono); font-size: 11px; color: var(--ink-04); flex-shrink: 0; margin-top: 1px; }
+.quiz-feedback-banner { font-family: var(--font-mono); font-size: 9px; padding: 7px 10px; border-radius: var(--r-sm); letter-spacing: .06em; background: var(--bg-01); border: 1px solid var(--line); margin-bottom: 8px; }
+.quiz-feedback-banner.correct { color: var(--teal); border-color: var(--teal-dim); background: var(--teal-bed); }
+.quiz-feedback-banner.wrong { color: var(--rust); border-color: var(--rust-dim); background: var(--rust-bed); }
+.quiz-explanation-box { padding: 8px 12px; background: var(--bg-deepwell); border: 1px solid var(--orchid-dim); border-radius: var(--r-sm); font-size: 12px; color: var(--ink-02); line-height: 1.65; margin-bottom: 8px; }
+.quiz-footer { padding: 12px 0 0; border-top: 1px solid var(--line-soft); margin-top: 4px; display: flex; align-items: center; gap: 12px; width: 100%; }
+
 /* ══ 20. SIM — BEHAVIORAL (BehavioralPage) ══════════════════════════════════ */
 .star-layout { flex: 1; display: grid; grid-template-columns: 280px 1fr; overflow: hidden; min-height: 0; }
 .star-sidebar { background: var(--bg-deepwell); border-right: 1px solid var(--seam); overflow-y: auto; display: flex; flex-direction: column; }

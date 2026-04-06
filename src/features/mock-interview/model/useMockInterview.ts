@@ -3,7 +3,7 @@ import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
 import type { Question } from '../../../shared/types';
 import type { MockSession, MockRound } from '../../../shared/store/types';
-import questionsData from '../../../data/questions';
+import questionsData from '../../../data/questions/index';
 
 const ALL_QUESTIONS = questionsData as Question[];
 const SESSION_SECONDS = 20 * 60; // 20 minutes

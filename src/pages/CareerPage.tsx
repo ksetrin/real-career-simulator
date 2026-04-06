@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSessionStore } from '../shared/store/useSessionStore';
 import { COMPANIES } from '../shared/constants';
-import questionsData from '../data/questions';
+import questionsData from '../data/questions/index';
 import type { Question } from '../shared/types';
 import { COMPANY_CERTIFIES_GRADE, GRADE_ORDER, GRADE_TIER } from '../shared/constants/gradeSystem';
 import { selectGradeReadiness, selectInterviewCostMultiplier } from '../entities/player/lib/gradeCalc';

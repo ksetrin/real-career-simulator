@@ -11,7 +11,7 @@ import {
   DAILY_CHALLENGE_STANDARD_GOLD,
 } from '../../../shared/constants/economy';
 import type { Evaluation } from '../../../shared/types';
-import questionsData from '../../../data/questions';
+import questionsData from '../../../data/questions/index';
 import type { Question } from '../../../shared/types';
 import { LEARNING_PATHS } from '../../learning-paths/data/paths';
 

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import type { Question } from '../../../shared/types';
-import allQuestionsData from '../../../data/questions';
+import allQuestionsData from '../../../data/questions/index';
 import { useToggleCategory } from '../model/useToggleCategory';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { TIER_UNLOCK_EVERY_N_LEVELS } from '../../../shared/constants/economy';

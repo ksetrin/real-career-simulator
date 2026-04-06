@@ -6,6 +6,8 @@ import { useTrainingClaim } from '../features/training-claim/model/useTrainingCl
 import { MAX_FOCUS_CAPACITY, TIER_UNLOCK_EVERY_N_LEVELS } from '../shared/constants/economy';
 import { CategorySelector } from '../features/toggle-category/ui/CategorySelector';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
+import { QuizCard, checkQuizCorrectness } from '../entities/quiz';
+import { useQuizExplanation } from '../features/lab-explanation/model/useQuizExplanation';
 import './training.css';
 
 const allQuizzes = quizData as QuizQuestion[];
@@ -16,6 +18,8 @@ export const TrainingPage = () => {
   const selectedTiers       = useGameStore(s => s.selectedTiers);
   const level               = useGameStore(s => s.level);
   const { currentFocus, claimTraining } = useTrainingClaim();
+
+  const { explain, explanation, loading: explaining, reset: resetExplanation, error: explainError } = useQuizExplanation();
 
   const getRandomQuiz = useCallback((): QuizQuestion | null => {
     const allowedTier = Math.floor((level - 1) / TIER_UNLOCK_EVERY_N_LEVELS) + 1;
@@ -46,9 +50,10 @@ export const TrainingPage = () => {
   // Let's rely on the user to press 'Skip/Next' or answer.
 
   const loadRandomQuiz = useCallback(() => {
+    resetExplanation();
     setCurrentQuiz(getRandomQuiz());
     setSelectedOptionIds([]); setIsVerified(false); setIsCorrect(false);
-  }, [getRandomQuiz]);
+  }, [getRandomQuiz, resetExplanation]);
 
   const handleOptionToggle = (id: string) => {
     if (isVerified || !currentQuiz) return;
@@ -61,8 +66,7 @@ export const TrainingPage = () => {
 
   const verifyAnswer = () => {
     if (!currentQuiz || selectedOptionIds.length === 0) return;
-    const correct = currentQuiz.options.filter(o => o.isCorrect).map(o => o.id);
-    const correctGuess = correct.every(id => selectedOptionIds.includes(id)) && selectedOptionIds.every(id => correct.includes(id));
+    const correctGuess = checkQuizCorrectness(currentQuiz, selectedOptionIds);
     setIsCorrect(correctGuess);
     setIsVerified(true);
     setSessionTotal(prev => prev + 1);
@@ -74,8 +78,6 @@ export const TrainingPage = () => {
     claimTraining(isCorrect, currentQuiz.category);
     loadRandomQuiz();
   };
-
-  const MARKERS = ['A', 'B', 'C', 'D'];
 
   const accuracy = sessionTotal > 0 ? Math.round((sessionCorrect / sessionTotal) * 100) : 0;
 
@@ -157,69 +159,32 @@ export const TrainingPage = () => {
               </div>
             ) : (
               <>
-                <div className="q-card">
-                  {/* Question header */}
-                  <div className="q-card-head">
-                    <div className="q-meta">
-                      <span className="q-disc-b">{currentQuiz?.category ?? '—'}</span>
-                      <span className="q-tier-b">T {currentQuiz?.minLevel ?? '?'}</span>
-                    </div>
-                    <div className="q-text">{currentQuiz?.question ?? 'Loading...'}</div>
-                  </div>
-
-                  {/* Options */}
-                  <div className="q-options">
-                    {currentQuiz?.options.map((option, idx) => {
-                      const selected = selectedOptionIds.includes(option.id);
-                      let cls = 'q-option';
-                      if (isVerified) {
-                        cls += ' answered';
-                        if (option.isCorrect) cls += ' correct';
-                        else if (selected) cls += ' wrong';
-                      } else if (selected) {
-                        cls += ' selected';
-                      }
-                      return (
-                        <button key={option.id} className={cls} onClick={() => handleOptionToggle(option.id)}>
-                          <span className="opt-marker">{MARKERS[idx] ?? idx}</span>
-                          <span>{option.text}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Feedback */}
-                  {isVerified && (
-                    <div className={`feedback-box show ${isCorrect ? 'c' : 'w'}`}>
-                      <div className={`fb-tag ${isCorrect ? 'c' : 'w'}`}>{isCorrect ? '✓ ПРАВИЛЬНО' : '✗ НЕВЕРНО'}</div>
-                      {!isCorrect && (
-                        <div className="fb-text">Верный ответ: {currentQuiz?.options.filter(o => o.isCorrect).map(o => o.text).join(', ')}</div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Footer actions */}
-                  <div className="q-footer">
-                    {!isVerified ? (
-                      <button
-                        className="cta-jumbo"
-                        onClick={verifyAnswer}
-                        disabled={selectedOptionIds.length === 0}
-                        style={{ opacity: selectedOptionIds.length === 0 ? 0.4 : 1 }}
-                      >
-                        Check Answer <span className="arrow">›</span>
+                {currentQuiz && (
+                  <QuizCard
+                    question={currentQuiz}
+                    selectedOptionIds={selectedOptionIds}
+                    isVerified={isVerified}
+                    isCorrect={isCorrect}
+                    explanation={explanation}
+                    isExplaining={explaining}
+                    explanationError={explainError}
+                    onOptionToggle={handleOptionToggle}
+                    onVerify={verifyAnswer}
+                    onExplain={() => {
+                      const wrongText = currentQuiz.options.filter(o => selectedOptionIds.includes(o.id)).map(o => o.text).join(', ');
+                      const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+                      explain(currentQuiz.question, wrongText, correctText);
+                    }}
+                    onNext={handleNext}
+                    nextButtonText="Next Question ›"
+                    categoryLabel={currentQuiz.category}
+                    footerExtra={
+                      <button className="btn btn-ghost btn-sm" onClick={loadRandomQuiz} style={{ color: 'var(--ink-05)', fontSize: 10, marginLeft: 'auto' }}>
+                        SKIP
                       </button>
-                    ) : (
-                      <button className="cta-jumbo" onClick={handleNext}>
-                        Next Question <span className="arrow">›</span>
-                      </button>
-                    )}
-                    <span style={{ flex: 1 }} />
-                    <button className="btn btn-ghost btn-sm" onClick={loadRandomQuiz} style={{ color: 'var(--ink-05)', fontSize: 10 }}>
-                      SKIP
-                    </button>
-                  </div>
-                </div>
+                    }
+                  />
+                )}
               </>
             )}
           </div>

@@ -6,6 +6,8 @@ import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import type { QuizQuestion } from '../shared/types';
 import quizData from '../data/quiz';
 import { getTodayDateStr } from '../entities/player/lib/dailyChallenge';
+import { QuizCard, checkQuizCorrectness } from '../entities/quiz';
+import { useQuizExplanation } from '../features/lab-explanation/model/useQuizExplanation';
 
 const allQuizzes = quizData as QuizQuestion[];
 const QUIZ_COUNT = 3;
@@ -40,6 +42,8 @@ export const DailyChallengePage = () => {
     userAnswer, setUserAnswer, handleEvaluate, handleClaim,
   } = useDailyChallenge();
 
+  const { explain, explanation, loading: explaining, reset: resetExplanation, error: explainError } = useQuizExplanation();
+
   const [phase, setPhase]             = useState<'quiz' | 'open'>('quiz');
   const [quizIndex, setQuizIndex]     = useState(0);
   const [quizSelected, setQuizSelected] = useState<string[]>([]);
@@ -70,13 +74,13 @@ export const DailyChallengePage = () => {
 
   const handleVerify = () => {
     if (!currentQuiz || quizSelected.length === 0) return;
-    const correct = currentQuiz.options.filter(o => o.isCorrect).map(o => o.id);
-    const isRight = correct.every(id => quizSelected.includes(id)) && quizSelected.every(id => correct.includes(id));
+    const isRight = checkQuizCorrectness(currentQuiz, quizSelected);
     setQuizVerified(true);
     if (isRight) setQuizCorrect(p => p + 1);
   };
 
   const handleNext = () => {
+    resetExplanation();
     if (!isLastQuiz) {
       setQuizIndex(i => i + 1);
       setQuizSelected([]);
@@ -153,65 +157,34 @@ export const DailyChallengePage = () => {
 
           {/* Quiz phase */}
           {phase === 'quiz' && quizPool.length > 0 && currentQuiz && (
-            <div className="q-card">
-              <div className="q-card-head">
-                <div className="q-meta">
-                  <span className="q-disc-b">{currentQuiz.category?.toUpperCase()}</span>
-                  <span className="q-tier-b">QUIZ {quizIndex + 1}/{QUIZ_COUNT}</span>
-                </div>
-                <div className="q-text">{currentQuiz.question}</div>
-              </div>
-
-              <div style={{ padding: '16px 24px 24px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {currentQuiz.options.map((opt, i) => {
-                  const isSelected = quizSelected.includes(opt.id);
-                  const isCorrect  = quizVerified && opt.isCorrect;
-                  const isWrong    = quizVerified && isSelected && !opt.isCorrect;
-                  return (
-                    <button
-                      key={opt.id}
-                      onClick={() => handleOptionToggle(opt.id)}
-                      style={{
-                        appearance: 'none', cursor: quizVerified ? 'default' : 'pointer',
-                        textAlign: 'left', padding: '10px 14px', borderRadius: 'var(--r-sm)',
-                        border: `1px solid ${isCorrect ? 'var(--teal)' : isWrong ? 'var(--rust)' : isSelected ? 'var(--orchid-dim)' : 'var(--line)'}`,
-                        background: isCorrect ? 'var(--teal-bed)' : isWrong ? 'var(--rust-bed)' : isSelected ? 'var(--orchid-bed)' : 'var(--bg-02)',
-                        color: isCorrect ? 'var(--teal)' : isWrong ? 'var(--rust)' : 'var(--ink-01)',
-                        fontFamily: 'var(--font-sans)', fontSize: 13, lineHeight: 1.4,
-                        transition: 'all 150ms ease',
-                        display: 'flex', gap: 10, alignItems: 'flex-start',
-                      }}
-                    >
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', flexShrink: 0, marginTop: 1 }}>
-                        {['A','B','C','D'][i]}
-                      </span>
-                      {opt.text}
-                    </button>
-                  );
-                })}
-
-                <div className="q-footer" style={{ padding: '12px 0 0', borderTop: '1px solid var(--line-soft)', marginTop: 4 }}>
-                  {!quizVerified ? (
-                    <button className="btn btn-orchid" onClick={handleVerify} disabled={quizSelected.length === 0} style={{ padding: '0 20px', opacity: quizSelected.length === 0 ? 0.4 : 1 }}>
-                      CHECK ›
-                    </button>
-                  ) : isQuizSummary ? (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%' }}>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: quizCorrect >= 2 ? 'var(--teal)' : 'var(--hazard)' }}>
-                        {quizCorrect}/{QUIZ_COUNT} правильно
-                      </span>
-                      <button className="btn btn-teal" onClick={() => setPhase('open')} style={{ padding: '0 20px' }}>
-                        Continue to Challenge ›
-                      </button>
-                    </div>
-                  ) : (
-                    <button className="btn btn-ghost" onClick={handleNext} style={{ padding: '0 20px' }}>
-                      Next ›
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
+            <QuizCard
+              question={currentQuiz}
+              selectedOptionIds={quizSelected}
+              isVerified={quizVerified}
+              isCorrect={checkQuizCorrectness(currentQuiz, quizSelected)}
+              explanation={explanation}
+              isExplaining={explaining}
+              explanationError={explainError}
+              onOptionToggle={handleOptionToggle}
+              onVerify={handleVerify}
+              onExplain={() => {
+                const wrongText = currentQuiz.options.filter(o => quizSelected.includes(o.id)).map(o => o.text).join(', ');
+                const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+                explain(currentQuiz.question, wrongText, correctText);
+              }}
+              onNext={isLastQuiz ? () => { resetExplanation(); setPhase('open'); } : handleNext}
+              nextButtonText={isLastQuiz ? 'Continue to Challenge ›' : 'Next ›'}
+              currentIndex={quizIndex + 1}
+              totalQuestions={QUIZ_COUNT}
+              categoryLabel={currentQuiz.category}
+              footerExtra={
+                isQuizSummary ? (
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: quizCorrect >= 2 ? 'var(--teal)' : 'var(--hazard)', marginLeft: 'auto' }}>
+                    {quizCorrect}/{QUIZ_COUNT} правильно
+                  </span>
+                ) : undefined
+              }
+            />
           )}
 
           {/* Open question phase */}

@@ -6,7 +6,7 @@ import {
   type GradeGateConfig,
 } from '../../../shared/constants/gradeSystem';
 import { SCORE_ACCEPTABLE_THRESHOLD } from '../../../shared/constants/economy';
-import questionsData from '../../../data/questions';
+import questionsData from '../../../data/questions/index';
 import type { Question } from '../../../shared/types';
 
 const allQuestions = questionsData as Question[];

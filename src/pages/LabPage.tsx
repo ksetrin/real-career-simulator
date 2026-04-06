@@ -11,7 +11,7 @@ import {
   getConceptsByCategory,
   type ConceptNode,
 } from '../data/conceptTree';
-import allQuestions from '../data/questions';
+import allQuestions from '../data/questions/index';
 import allQuizzes from '../data/quiz';
 import type { Question, QuizQuestion } from '../shared/types';
 import { useLabExplanation } from '../features/lab-explanation/model/useLabExplanation';
@@ -20,6 +20,7 @@ import { useQuizExplanation } from '../features/lab-explanation/model/useQuizExp
 import { useLabTts } from '../features/lab-explanation/model/useLabTts';
 import { useLabAltExplanation } from '../features/lab-explanation/model/useLabAltExplanation';
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
+import { QuizCard } from '../entities/quiz';
 
 const TIER_META = {
   1: { label: 'Foundation',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
@@ -277,114 +278,26 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 )}
               </>
             ) : currentQuiz ? (
-              /* Active quiz question */
-              <>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>
-                    ВОПРОС {quizIdx + 1} / {conceptQuizzes.length}
-                  </div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)' }}>
-                    {results.filter(Boolean).length}/{results.length} верно
-                  </div>
-                </div>
-
-                <div style={{ fontSize: 13, color: 'var(--ink-01)', lineHeight: 1.65, fontWeight: 500 }}>
-                  {currentQuiz.question}
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                  {currentQuiz.options.map(opt => {
-                    const sel  = selectedOpts.has(opt.id);
-                    let bg     = sel ? 'var(--bg-00)' : 'var(--bg-deepwell)';
-                    let border = sel ? 'var(--orchid)' : 'var(--line)';
-                    let color  = sel ? 'var(--ink-00)' : 'var(--ink-02)';
-                    if (showAnswer) {
-                      if (opt.isCorrect)      { bg = 'var(--bg-00)'; border = 'var(--teal)';  color = 'var(--teal)'; }
-                      else if (sel)            { bg = 'var(--bg-00)';  border = 'var(--rust)';  color = 'var(--rust)'; }
-                      else                     { color = 'var(--ink-05)'; border = 'var(--bg-01)'; }
-                    }
-                    return (
-                      <button
-                        key={opt.id}
-                        disabled={showAnswer}
-                        onClick={() => handleOptionToggle(opt.id, currentQuiz.multiSelect)}
-                        style={{
-                          appearance: 'none', textAlign: 'left', cursor: showAnswer ? 'default' : 'pointer',
-                          padding: '9px 12px', borderRadius: 'var(--r-sm)',
-                          background: bg, border: `1px solid ${border}`, color,
-                          fontSize: 12, lineHeight: 1.5, transition: '120ms ease',
-                        }}
-                      >
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, marginRight: 8, opacity: 0.5, textTransform: 'uppercase' }}>{opt.id}</span>
-                        {opt.text}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {showAnswer ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <div style={{
-                      fontFamily: 'var(--font-mono)', fontSize: 9, padding: '7px 10px',
-                      borderRadius: 'var(--r-sm)', letterSpacing: '0.06em',
-                      background: 'var(--bg-00)',
-                      color: results.at(-1) ? 'var(--teal)' : 'var(--rust)',
-                      border: `1px solid ${results.at(-1) ? 'var(--teal-dim)' : 'var(--amber-faint)'}`,
-                    }}>
-                      {results.at(-1) ? '✓ Верно' : '✗ Неверно — правильные выделены зелёным'}
-                    </div>
-
-                    {!results.at(-1) && (
-                      <>
-                        {!quizExplanation && (
-                          <button
-                            className="btn btn-sm btn-ghost"
-                            disabled={quizExplLoading}
-                            onClick={() => {
-                              const wrongText   = currentQuiz.options.filter(o => selectedOpts.has(o.id)).map(o => o.text).join(', ');
-                              const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
-                              explainQuiz(currentQuiz.question, wrongText, correctText);
-                            }}
-                            style={{ color: 'var(--orchid)', borderColor: 'var(--orchid)', opacity: quizExplLoading ? 0.6 : 1 }}
-                          >
-                            {quizExplLoading ? 'Оракул объясняет...' : 'Почему неверно? →'}
-                          </button>
-                        )}
-                        {quizExplanation && (
-                          <div style={{
-                            padding: '8px 12px',
-                            background: 'var(--bg-deepwell)',
-                            border: '1px solid var(--orchid-dim, #6b3fa030)',
-                            borderRadius: 'var(--r-sm)',
-                            fontSize: 12,
-                            color: 'var(--ink-02)',
-                            lineHeight: 1.65,
-                          }}>
-                            {quizExplanation}
-                          </div>
-                        )}
-                      </>
-                    )}
-
-                    <button
-                      className="btn btn-sm"
-                      onClick={handleNext}
-                      style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)' }}
-                    >
-                      {quizIdx < conceptQuizzes.length - 1 ? 'Следующий вопрос →' : 'Завершить квиз →'}
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    className="btn btn-sm"
-                    disabled={selectedOpts.size === 0}
-                    onClick={handleCheck}
-                    style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)', opacity: selectedOpts.size === 0 ? 0.4 : 1 }}
-                  >
-                    Проверить
-                  </button>
-                )}
-              </>
+              <QuizCard
+                question={currentQuiz}
+                selectedOptionIds={selectedOptsList}
+                isVerified={showAnswer}
+                isCorrect={results[quizIdx]}
+                explanation={quizExplanation}
+                isExplaining={quizExplLoading}
+                onOptionToggle={(optId) => handleOptionToggle(optId, currentQuiz.multiSelect)}
+                onVerify={handleCheck}
+                onExplain={() => {
+                  const wrongText   = currentQuiz.options.filter(o => selectedOpts.has(o.id)).map(o => o.text).join(', ');
+                  const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+                  explainQuiz(currentQuiz.question, wrongText, correctText);
+                }}
+                onNext={handleNext}
+                currentIndex={quizIdx + 1}
+                totalQuestions={conceptQuizzes.length}
+                categoryLabel={TECH_LABELS[concept.category] || concept.category}
+                nextButtonText={quizIdx < conceptQuizzes.length - 1 ? 'Следующий вопрос →' : 'Завершить квиз →'}
+              />
             ) : null}
           </div>
 

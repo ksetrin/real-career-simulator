@@ -3,7 +3,7 @@ import type { Question, Offer, OfferRarity } from '../../../shared/types';
 import type { BaseGameState, RaidSlice, RejectedInterview } from '../../../shared/store/types';
 import { COMPANIES } from '../../../shared/constants';
 import { RAID_WIN_SCORE_THRESHOLD } from '../../../shared/constants/economy';
-import questionsData from '../../../data/questions';
+import questionsData from '../../../data/questions/index';
 
 const allQuestions = questionsData as Question[];
 

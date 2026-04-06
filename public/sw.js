@@ -1,4 +1,4 @@
-const CACHE = 'iid-v2';
+const CACHE = 'iid-v3';
 const SHELL = ['./', 'index.html'];
 
 self.addEventListener('install', e => {

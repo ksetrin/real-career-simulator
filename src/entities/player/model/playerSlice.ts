@@ -105,6 +105,9 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   dailyChallengeCompleted: false,
   dailyChallengeStreak: 0,
   dailyChallengeLastDate: '',
+  dailyQuizProgress: null,
+  pendingArenaEvaluation: null,
+  dailyChallengeEvaluation: null,
   // Wave 48: Factions
   faction: null,
   factionContribution: 0,
@@ -436,6 +439,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         dailyChallengeCompleted: true,
         dailyChallengeStreak: newStreak,
         dailyChallengeLastDate: today,
+        dailyChallengeEvaluation: null,
         gold: state.gold + goldReward,
         crypto: state.crypto + CRYPTO_DAILY_CHALLENGE_REWARD,
       };
@@ -447,6 +451,40 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
       if (state.dailyChallengeDate === today) return {};
       return { dailyChallengeDate: today, dailyChallengeCompleted: false };
     }),
+
+  saveDailyQuizAnswer: (index, selectedIds, isCorrect) =>
+    set((state: BaseGameState) => {
+      const today = getTodayDateStr();
+      const current = state.dailyQuizProgress;
+      const isToday = current?.date === today;
+      const answers = isToday ? [...current!.answers] : [null, null, null];
+      answers[index] = { selectedIds, isCorrect };
+      return {
+        dailyQuizProgress: {
+          date: today,
+          answers,
+          phase: (isToday ? current!.phase : 'quiz') as 'quiz' | 'open',
+        },
+      };
+    }),
+
+  setDailyChallengePhase: (phase) =>
+    set((state: BaseGameState) => {
+      const today = getTodayDateStr();
+      const current = state.dailyQuizProgress;
+      const isToday = current?.date === today;
+      return {
+        dailyQuizProgress: {
+          date: today,
+          answers: isToday ? current!.answers : [],
+          phase,
+        },
+      };
+    }),
+
+  setPendingArenaEvaluation: (data) => set({ pendingArenaEvaluation: data }),
+
+  setDailyChallengeEvaluation: (evaluation) => set({ dailyChallengeEvaluation: evaluation }),
 
   performPrestige: () =>
     set((state: BaseGameState) => ({

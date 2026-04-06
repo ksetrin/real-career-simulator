@@ -37,7 +37,6 @@ import { getCurrentEvent } from '../../../entities/player/lib/weeklyEvent';
 
 export const useEvaluateAnswer = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isHintLoading, setIsHintLoading] = useState(false);
   const [hintText, setHintText] = useState<string | null>(null);
@@ -47,12 +46,27 @@ export const useEvaluateAnswer = () => {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
+  const pendingArenaEvaluation = useGameStore(s => s.pendingArenaEvaluation);
+  const setPendingArenaEvaluation = useGameStore(s => s.actions.setPendingArenaEvaluation);
   const exp = useGameStore(s => s.exp);
   const level = useGameStore(s => s.level);
   const skills = useGameStore(s => s.skills);
   const clearedQuestions = useGameStore(s => s.clearedQuestions);
   const focusHistory = useGameStore(s => s.focusHistory);
   const currentQuestionId = useGameStore(s => s.currentQuestionId);
+
+  const [evaluation, setEvaluationLocal] = useState<Evaluation | null>(() =>
+    (pendingArenaEvaluation?.questionId === currentQuestionId && currentQuestionId !== null)
+      ? pendingArenaEvaluation!.evaluation
+      : null
+  );
+
+  const setEvaluation = (e: Evaluation | null) => {
+    setEvaluationLocal(e);
+    if (e === null) {
+      setPendingArenaEvaluation(null);
+    }
+  };
   const inventory = useGameStore(s => s.inventory);
   const activeOffer = useGameStore(s => s.activeOffer);
   const archiveLogs = useGameStore(s => s.archiveLogs);
@@ -84,7 +98,8 @@ export const useEvaluateAnswer = () => {
         providers,
         unlockedSkills
       );
-      setEvaluation(result);
+      setEvaluationLocal(result);
+      if (currentQuestionId) setPendingArenaEvaluation({ questionId: currentQuestionId, evaluation: result });
       const setMentorExplanation = useSessionStore.getState().setMentorExplanation;
       setMentorExplanation(result.mentorExplanation || null);
       recordTelemetry(result.providerId, result.tokens, result.score);
@@ -226,7 +241,8 @@ export const useEvaluateAnswer = () => {
       focusHistory: newFocusHistory,
     });
 
-    setEvaluation(null);
+    setEvaluationLocal(null);
+    setPendingArenaEvaluation(null);
   };
 
   useEffect(() => {
@@ -286,7 +302,8 @@ export const useEvaluateAnswer = () => {
       providerId: 'local/oracle'
     };
 
-    setEvaluation(mockEval);
+    setEvaluationLocal(mockEval);
+    if (currentQuestionId) setPendingArenaEvaluation({ questionId: currentQuestionId, evaluation: mockEval });
     const setMentorExplanation = useSessionStore.getState().setMentorExplanation;
     setMentorExplanation(explanation);
     setIsAnalyzing(false);

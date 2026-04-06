@@ -204,6 +204,18 @@ export interface PlayerSlice {
   completeMockSession: () => void;
   /** Clear the active session (abandon mid-run) */
   abandonMockSession: () => void;
+  // Anti-cheat: persist in-progress evaluation/quiz state across refresh
+  dailyQuizProgress: {
+    date: string;
+    answers: Array<{ selectedIds: string[]; isCorrect: boolean } | null>;
+    phase: 'quiz' | 'open';
+  } | null;
+  pendingArenaEvaluation: { questionId: string; evaluation: Evaluation } | null;
+  dailyChallengeEvaluation: Evaluation | null;
+  saveDailyQuizAnswer: (index: number, selectedIds: string[], isCorrect: boolean) => void;
+  setDailyChallengePhase: (phase: 'quiz' | 'open') => void;
+  setPendingArenaEvaluation: (data: { questionId: string; evaluation: Evaluation } | null) => void;
+  setDailyChallengeEvaluation: (evaluation: Evaluation | null) => void;
 }
 
 export type MockRoundType = 'hr' | 'technical' | 'system_design';
@@ -486,6 +498,11 @@ export interface GameStoreActions {
   rerollRaid: RaidSlice['rerollRaid'];
   // onboarding
   setOnboardingStep: OnboardingSlice['setOnboardingStep'];
+  // anti-cheat
+  saveDailyQuizAnswer: PlayerSlice['saveDailyQuizAnswer'];
+  setDailyChallengePhase: PlayerSlice['setDailyChallengePhase'];
+  setPendingArenaEvaluation: PlayerSlice['setPendingArenaEvaluation'];
+  setDailyChallengeEvaluation: PlayerSlice['setDailyChallengeEvaluation'];
 }
 
 export type BaseGameState = AppSlice & ArenaSlice & PlayerSlice & EconomySlice & SettingsSlice & ArchiveSlice & RaidSlice & SkillsSlice & OnboardingSlice;

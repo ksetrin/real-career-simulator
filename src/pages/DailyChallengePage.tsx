@@ -34,6 +34,9 @@ function pickDailyQuizzes(dateStr: string, pool: QuizQuestion[], count: number):
 
 export const DailyChallengePage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
+  const dailyQuizProgress = useGameStore(s => s.dailyQuizProgress);
+  const saveDailyQuizAnswer = useGameStore(s => s.actions.saveDailyQuizAnswer);
+  const setDailyChallengePhase = useGameStore(s => s.actions.setDailyChallengePhase);
 
   const {
     question, milestoneCategories,
@@ -44,13 +47,24 @@ export const DailyChallengePage = () => {
 
   const { explain, explanation, loading: explaining, reset: resetExplanation, error: explainError } = useQuizExplanation();
 
-  const [phase, setPhase]             = useState<'quiz' | 'open'>('quiz');
-  const [quizIndex, setQuizIndex]     = useState(0);
-  const [quizSelected, setQuizSelected] = useState<string[]>([]);
-  const [quizVerified, setQuizVerified] = useState(false);
-  const [quizCorrect, setQuizCorrect] = useState(0);
-
   const today = getTodayDateStr();
+  const todayProgress = dailyQuizProgress?.date === today ? dailyQuizProgress : null;
+
+  const [quizIndex, setQuizIndex] = useState<number>(() => {
+    if (!todayProgress) return 0;
+    const firstNull = todayProgress.answers.findIndex(a => a === null);
+    return firstNull === -1 ? Math.max(0, todayProgress.answers.length - 1) : firstNull;
+  });
+  const [quizSelected, setQuizSelected] = useState<string[]>([]);
+
+  // Derived from persisted store — cannot be reset by refresh
+  const phase = todayProgress?.phase ?? 'quiz';
+  const quizVerified = (todayProgress?.answers[quizIndex] ?? null) !== null;
+  const quizCorrect = todayProgress?.answers.filter(a => a?.isCorrect).length ?? 0;
+  // When quiz already verified restore stored selection for display; otherwise use local
+  const displaySelectedIds = quizVerified
+    ? (todayProgress?.answers[quizIndex]?.selectedIds ?? [])
+    : quizSelected;
 
   const quizPool = useMemo(() => {
     const filtered = milestoneCategories.length > 0
@@ -73,10 +87,9 @@ export const DailyChallengePage = () => {
   };
 
   const handleVerify = () => {
-    if (!currentQuiz || quizSelected.length === 0) return;
+    if (!currentQuiz || quizSelected.length === 0 || quizVerified) return;
     const isRight = checkQuizCorrectness(currentQuiz, quizSelected);
-    setQuizVerified(true);
-    if (isRight) setQuizCorrect(p => p + 1);
+    saveDailyQuizAnswer(quizIndex, quizSelected, isRight);
   };
 
   const handleNext = () => {
@@ -84,7 +97,6 @@ export const DailyChallengePage = () => {
     if (!isLastQuiz) {
       setQuizIndex(i => i + 1);
       setQuizSelected([]);
-      setQuizVerified(false);
     }
   };
 
@@ -159,20 +171,20 @@ export const DailyChallengePage = () => {
           {phase === 'quiz' && quizPool.length > 0 && currentQuiz && (
             <QuizCard
               question={currentQuiz}
-              selectedOptionIds={quizSelected}
+              selectedOptionIds={displaySelectedIds}
               isVerified={quizVerified}
-              isCorrect={checkQuizCorrectness(currentQuiz, quizSelected)}
+              isCorrect={todayProgress?.answers[quizIndex]?.isCorrect ?? false}
               explanation={explanation}
               isExplaining={explaining}
               explanationError={explainError}
               onOptionToggle={handleOptionToggle}
               onVerify={handleVerify}
               onExplain={() => {
-                const wrongText = currentQuiz.options.filter(o => quizSelected.includes(o.id)).map(o => o.text).join(', ');
+                const wrongText = currentQuiz.options.filter(o => displaySelectedIds.includes(o.id)).map(o => o.text).join(', ');
                 const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
                 explain(currentQuiz.question, wrongText, correctText);
               }}
-              onNext={isLastQuiz ? () => { resetExplanation(); setPhase('open'); } : handleNext}
+              onNext={isLastQuiz ? () => { resetExplanation(); setDailyChallengePhase('open'); } : handleNext}
               nextButtonText={isLastQuiz ? 'Continue to Challenge ›' : 'Next ›'}
               currentIndex={quizIndex + 1}
               totalQuestions={QUIZ_COUNT}

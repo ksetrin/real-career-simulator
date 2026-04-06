@@ -136,6 +136,10 @@ export const useGameStoreImpl = create<GameState>()(
           submitMockAnswer: player.submitMockAnswer,
           completeMockSession: player.completeMockSession,
           abandonMockSession: player.abandonMockSession,
+          saveDailyQuizAnswer: player.saveDailyQuizAnswer,
+          setDailyChallengePhase: player.setDailyChallengePhase,
+          setPendingArenaEvaluation: player.setPendingArenaEvaluation,
+          setDailyChallengeEvaluation: player.setDailyChallengeEvaluation,
         },
       } as GameState;
     },
@@ -223,6 +227,9 @@ export const useGameStoreImpl = create<GameState>()(
         if (typeof merged.seasonStartDate !== 'string') merged.seasonStartDate = '';
         if (merged.seasonRewardClaimed === undefined) merged.seasonRewardClaimed = false;
         if (!Array.isArray(merged.seasonHistory)) merged.seasonHistory = [];
+        if (merged.dailyQuizProgress === undefined) merged.dailyQuizProgress = null;
+        if (merged.pendingArenaEvaluation === undefined) merged.pendingArenaEvaluation = null;
+        if (merged.dailyChallengeEvaluation === undefined) merged.dailyChallengeEvaluation = null;
 
         // Adaptive ELO migration
         if (typeof merged.playerElo !== 'number' || isNaN(merged.playerElo)) merged.playerElo = 1200;

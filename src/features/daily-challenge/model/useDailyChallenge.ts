@@ -29,11 +29,21 @@ export const useDailyChallenge = () => {
   const completeDailyChallenge = useGameStore(s => s.actions.completeDailyChallenge);
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
+  const dailyChallengeEvaluation = useGameStore(s => s.dailyChallengeEvaluation);
+  const setDailyChallengeEvaluationAction = useGameStore(s => s.actions.setDailyChallengeEvaluation);
 
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
+  const [evaluationLocal, setEvaluationLocal] = useState<Evaluation | null>(
+    () => (dailyChallengeCompleted ? null : dailyChallengeEvaluation)
+  );
   const [error, setError] = useState<string | null>(null);
   const [userAnswer, setUserAnswer] = useState('');
+
+  const evaluation = evaluationLocal;
+  const setEvaluation = (e: Evaluation | null) => {
+    setEvaluationLocal(e);
+    setDailyChallengeEvaluationAction(e);
+  };
 
   useEffect(() => {
     checkDailyChallengeReset();
@@ -81,7 +91,8 @@ export const useDailyChallenge = () => {
   const handleClaim = () => {
     if (!evaluation) return;
     completeDailyChallenge(goldReward);
-    setEvaluation(null);
+    setEvaluationLocal(null);
+    setDailyChallengeEvaluationAction(null);
     setUserAnswer('');
   };
 

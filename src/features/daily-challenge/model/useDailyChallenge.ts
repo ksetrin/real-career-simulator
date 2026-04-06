@@ -29,13 +29,13 @@ export const useDailyChallenge = () => {
   const completeDailyChallenge = useGameStore(s => s.actions.completeDailyChallenge);
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
-  const dailyChallengeEvaluation = useGameStore(s => s.dailyChallengeEvaluation);
   const setDailyChallengeEvaluationAction = useGameStore(s => s.actions.setDailyChallengeEvaluation);
 
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [evaluationLocal, setEvaluationLocal] = useState<Evaluation | null>(
-    () => (dailyChallengeCompleted ? null : dailyChallengeEvaluation)
-  );
+  const [evaluationLocal, setEvaluationLocal] = useState<Evaluation | null>(() => {
+    const state = useGameStore.getState();
+    return state.dailyChallengeCompleted ? null : (state.dailyChallengeEvaluation ?? null);
+  });
   const [error, setError] = useState<string | null>(null);
   const [userAnswer, setUserAnswer] = useState('');
 

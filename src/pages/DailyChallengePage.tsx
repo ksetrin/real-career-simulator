@@ -51,9 +51,12 @@ export const DailyChallengePage = () => {
   const todayProgress = dailyQuizProgress?.date === today ? dailyQuizProgress : null;
 
   const [quizIndex, setQuizIndex] = useState<number>(() => {
-    if (!todayProgress) return 0;
-    const firstNull = todayProgress.answers.findIndex(a => a === null);
-    return firstNull === -1 ? Math.max(0, todayProgress.answers.length - 1) : firstNull;
+    const state = useGameStore.getState();
+    const today = getTodayDateStr();
+    const progress = state.dailyQuizProgress?.date === today ? state.dailyQuizProgress : null;
+    if (!progress) return 0;
+    const firstNull = progress.answers.findIndex(a => a === null);
+    return firstNull === -1 ? Math.max(0, progress.answers.length - 1) : firstNull;
   });
   const [quizSelected, setQuizSelected] = useState<string[]>([]);
 

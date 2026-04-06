@@ -46,7 +46,6 @@ export const useEvaluateAnswer = () => {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
-  const pendingArenaEvaluation = useGameStore(s => s.pendingArenaEvaluation);
   const setPendingArenaEvaluation = useGameStore(s => s.actions.setPendingArenaEvaluation);
   const exp = useGameStore(s => s.exp);
   const level = useGameStore(s => s.level);
@@ -55,11 +54,13 @@ export const useEvaluateAnswer = () => {
   const focusHistory = useGameStore(s => s.focusHistory);
   const currentQuestionId = useGameStore(s => s.currentQuestionId);
 
-  const [evaluation, setEvaluationLocal] = useState<Evaluation | null>(() =>
-    (pendingArenaEvaluation?.questionId === currentQuestionId && currentQuestionId !== null)
-      ? pendingArenaEvaluation!.evaluation
-      : null
-  );
+  const [evaluation, setEvaluationLocal] = useState<Evaluation | null>(() => {
+    // Direct state read bypasses React render cycle — store is always hydrated at this point
+    const state = useGameStore.getState();
+    const pending = state.pendingArenaEvaluation;
+    const qId = state.currentQuestionId;
+    return (pending?.questionId === qId && qId !== null) ? pending.evaluation : null;
+  });
 
   const setEvaluation = (e: Evaluation | null) => {
     setEvaluationLocal(e);

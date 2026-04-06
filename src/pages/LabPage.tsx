@@ -247,7 +247,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 }}>
                   {quizScore}/{conceptQuizzes.length}
                 </div>
-                <div style={{ fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.55 }}>
+                <div style={{ fontSize: 13, color: 'var(--ink-03)', lineHeight: 1.55 }}>
                   {quizScore === conceptQuizzes.length
                     ? 'Все ответы верны.'
                     : quizScore >= Math.ceil(conceptQuizzes.length * 0.7)
@@ -380,7 +380,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 {examResult.feedback && (
                   <div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>РАЗБОР ОТВЕТА</div>
-                    <div style={{ fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                    <div style={{ fontSize: 14, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
                       {examResult.feedback}
                     </div>
                   </div>
@@ -449,7 +449,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                         {tts.error}
                       </div>
                     )}
-                    <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
+                    <div className="markdown-body" style={{ fontSize: 14, lineHeight: 1.75, color: 'var(--ink-01)' }}>
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>{examResult.mentorExplanation}</ReactMarkdown>
                     </div>
                   </div>
@@ -519,7 +519,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                   width: '100%', boxSizing: 'border-box', resize: 'vertical', minHeight: 72,
                   background: 'var(--bg-00)', border: '1px solid var(--line)',
                   borderRadius: 'var(--r-sm)', color: 'var(--ink-01)',
-                  fontFamily: 'var(--font-sans)', fontSize: 12.5,
+                  fontFamily: 'var(--font-sans)', fontSize: 13,
                   padding: '12px 14px', outline: 'none', transition: '80ms',
                 }}
               />
@@ -562,7 +562,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 </div>
                 {tts.error && <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--rust)', marginBottom: 6 }}>{tts.error}</div>}
                 <div className="expl-body">
-                  <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
+                  <div className="markdown-body" style={{ fontSize: 14, lineHeight: 1.75, color: 'var(--ink-01)' }}>
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{storedExplanation}</ReactMarkdown>
                   </div>
                 </div>
@@ -584,7 +584,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
               <div>
                 <span className="section-label" style={{ marginTop: 0, color: 'var(--orchid)' }}>СЦЕНАРИЙ · ДРУГОЙ РАКУРС</span>
                 <div className="expl-body">
-                  <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
+                  <div className="markdown-body" style={{ fontSize: 14, lineHeight: 1.75, color: 'var(--ink-01)' }}>
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{scenarioText}</ReactMarkdown>
                   </div>
                 </div>
@@ -595,7 +595,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
               <div>
                 <span className="section-label" style={{ marginTop: 0, color: 'var(--amber)' }}>КОНТРАСТ · ДРУГОЙ РАКУРС</span>
                 <div className="expl-body">
-                  <div className="markdown-body" style={{ fontSize: 12.5, lineHeight: 1.75, color: 'var(--ink-01)' }}>
+                  <div className="markdown-body" style={{ fontSize: 14, lineHeight: 1.75, color: 'var(--ink-01)' }}>
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{contrastText}</ReactMarkdown>
                   </div>
                 </div>

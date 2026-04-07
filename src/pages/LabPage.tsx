@@ -20,7 +20,7 @@ import { useQuizExplanation } from '../features/lab-explanation/model/useQuizExp
 import { useLabTts } from '../features/lab-explanation/model/useLabTts';
 import { useLabAltExplanation } from '../features/lab-explanation/model/useLabAltExplanation';
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
-import { QuizCard } from '../entities/quiz';
+import { QuizCard, checkQuizCorrectness } from '../entities/quiz';
 
 const TIER_META = {
   1: { label: 'Foundation',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
@@ -169,8 +169,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
   const handleCheck = () => {
     if (selectedOpts.size === 0 || !currentQuiz) return;
-    const correctIds = new Set(currentQuiz.options.filter(o => o.isCorrect).map(o => o.id));
-    const isCorrect  = selectedOpts.size === correctIds.size && [...selectedOpts].every(id => correctIds.has(id));
+    const isCorrect = checkQuizCorrectness(currentQuiz, selectedOptsList);
     setConceptQuizState(concept.id, {
       questionIds: conceptQuizzes.map(q => q.id),
       quizIdx,
@@ -695,12 +694,13 @@ export const LabPage = () => {
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Quick Review state
-  const [qrActive, setQrActive]       = useState(false);
-  const [qrQueue, setQrQueue]         = useState<QuizQuestion[]>([]);
-  const [qrIdx, setQrIdx]             = useState(0);
-  const [qrCorrect, setQrCorrect]     = useState(0);
-  const [qrSelected, setQrSelected]   = useState<Set<string>>(new Set());
+  const [qrActive, setQrActive]         = useState(false);
+  const [qrQueue, setQrQueue]           = useState<QuizQuestion[]>([]);
+  const [qrIdx, setQrIdx]               = useState(0);
+  const [qrCorrect, setQrCorrect]       = useState(0);
+  const [qrSelected, setQrSelected]     = useState<string[]>([]);
   const [qrShowAnswer, setQrShowAnswer] = useState(false);
+  const [qrIsCorrect, setQrIsCorrect]   = useState(false);
 
   const handleMark = useCallback((conceptId: string, tier: number, currentMastery: number, newScore: number) => {
     setConceptMastery(conceptId, newScore);
@@ -756,7 +756,7 @@ export const LabPage = () => {
   const startQuickReview = () => {
     setQrQueue(buildQuickReviewQueue(concepts, conceptMastery));
     setQrIdx(0); setQrCorrect(0);
-    setQrSelected(new Set()); setQrShowAnswer(false);
+    setQrSelected([]); setQrShowAnswer(false); setQrIsCorrect(false);
     setQrActive(true);
   };
 
@@ -764,16 +764,17 @@ export const LabPage = () => {
   const qrDone    = qrQueue.length > 0 && qrIdx >= qrQueue.length;
 
   const qrCheck = () => {
-    if (!qrCurrent || qrSelected.size === 0) return;
-    const correctIds = new Set(qrCurrent.options.filter(o => o.isCorrect).map(o => o.id));
-    const isOk = qrSelected.size === correctIds.size && [...qrSelected].every(id => correctIds.has(id));
+    if (!qrCurrent || qrSelected.length === 0) return;
+    const isOk = checkQuizCorrectness(qrCurrent, qrSelected);
     if (isOk) setQrCorrect(n => n + 1);
+    setQrIsCorrect(isOk);
     setQrShowAnswer(true);
   };
 
   const qrNext = () => {
-    setQrSelected(new Set());
+    setQrSelected([]);
     setQrShowAnswer(false);
+    setQrIsCorrect(false);
     setQrIdx(i => i + 1);
   };
 
@@ -829,56 +830,27 @@ export const LabPage = () => {
                 </button>
               </>
             ) : qrCurrent ? (
-              <>
-                <div style={{ fontSize: 14, color: 'var(--ink-01)', lineHeight: 1.65, fontWeight: 500, padding: '12px 14px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
-                  {qrCurrent.question}
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-                  {qrCurrent.options.map(opt => {
-                    const sel = qrSelected.has(opt.id);
-                    let bg = sel ? 'var(--bg-00)' : 'var(--bg-deepwell)';
-                    let border = sel ? 'var(--orchid)' : 'var(--line)';
-                    let color = sel ? 'var(--ink-00)' : 'var(--ink-02)';
-                    if (qrShowAnswer) {
-                      if (opt.isCorrect)   { bg = 'var(--bg-00)'; border = 'var(--teal)';  color = 'var(--teal)'; }
-                      else if (sel)        { bg = 'var(--bg-00)'; border = 'var(--rust)';  color = 'var(--rust)'; }
-                      else                 { color = 'var(--ink-05)'; border = 'var(--bg-01)'; }
-                    }
-                    return (
-                      <button
-                        key={opt.id}
-                        disabled={qrShowAnswer}
-                        onClick={() => {
-                          if (qrShowAnswer) return;
-                          setQrSelected(prev => {
-                            const next = qrCurrent.multiSelect ? new Set(prev) : new Set<string>();
-                            if (prev.has(opt.id) && qrCurrent.multiSelect) next.delete(opt.id); else next.add(opt.id);
-                            return next;
-                          });
-                        }}
-                        style={{ appearance: 'none', textAlign: 'left', cursor: qrShowAnswer ? 'default' : 'pointer', padding: '10px 13px', borderRadius: 'var(--r-sm)', background: bg, border: `1px solid ${border}`, color, fontSize: 13, lineHeight: 1.5, transition: '120ms ease' }}
-                      >
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, marginRight: 8, opacity: 0.5 }}>{opt.id}</span>
-                        {opt.text}
-                      </button>
-                    );
-                  })}
-                </div>
-                {qrShowAnswer ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, padding: '7px 10px', borderRadius: 'var(--r-sm)', color: qrCurrent.options.filter(o => qrSelected.has(o.id)).every(o => o.isCorrect) && qrSelected.size === qrCurrent.options.filter(o => o.isCorrect).length ? 'var(--teal)' : 'var(--rust)', border: `1px solid var(--line)` }}>
-                      {qrCurrent.options.filter(o => qrSelected.has(o.id)).every(o => o.isCorrect) && qrSelected.size === qrCurrent.options.filter(o => o.isCorrect).length ? '✓ Верно' : '✗ Неверно'}
-                    </div>
-                    <button className="btn btn-sm" onClick={qrNext} style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)' }}>
-                      {qrIdx < qrQueue.length - 1 ? 'Следующий →' : 'Завершить →'}
-                    </button>
-                  </div>
-                ) : (
-                  <button className="btn btn-sm" disabled={qrSelected.size === 0} onClick={qrCheck} style={{ borderColor: 'var(--orchid)', color: 'var(--orchid)', opacity: qrSelected.size === 0 ? 0.4 : 1 }}>
-                    Проверить
-                  </button>
-                )}
-              </>
+              <QuizCard
+                question={qrCurrent}
+                selectedOptionIds={qrSelected}
+                isVerified={qrShowAnswer}
+                isCorrect={qrIsCorrect}
+                explanation={null}
+                isExplaining={false}
+                onOptionToggle={(id) => {
+                  if (qrShowAnswer) return;
+                  if (qrCurrent.multiSelect) {
+                    setQrSelected(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+                  } else {
+                    setQrSelected([id]);
+                  }
+                }}
+                onVerify={qrCheck}
+                onNext={qrNext}
+                nextButtonText={qrIdx < qrQueue.length - 1 ? 'Следующий →' : 'Завершить →'}
+                currentIndex={qrIdx + 1}
+                totalQuestions={qrQueue.length}
+              />
             ) : null}
           </div>
         </div>

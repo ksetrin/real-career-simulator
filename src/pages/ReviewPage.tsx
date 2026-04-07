@@ -1,10 +1,8 @@
 import { useEffect } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSpacedRepetition } from '../features/spaced-repetition/model/useSpacedRepetition';
 import { LONG_TERM_STREAK } from '../entities/archive/lib/sm2';
-import { SCORE_PERFECT_THRESHOLD } from '../shared/constants/economy';
+import { EvaluationResult } from '../entities/evaluation';
 
 export const ReviewPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
@@ -144,26 +142,11 @@ export const ReviewPage = () => {
                   </div>
                 </>
               ) : (
-                <>
-                  <div className={`verdict-box${evaluation.score >= SCORE_PERFECT_THRESHOLD ? '' : ' crit'}`}>
-                    <div className="pct" style={{ color: evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= 75 ? 'var(--hazard)' : 'var(--rust)' }}>
-                      {evaluation.score}
-                    </div>
-                    <div className="v" style={{ fontSize: 12 }}>{evaluation.feedback}</div>
-                  </div>
-                  {evaluation.mentorExplanation && (
-                    <div className="instruction" style={{ margin: '10px 0' }}>
-                      <div className="lbl">Tech Lead's Note</div>
-                      <div className="body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{evaluation.mentorExplanation}</ReactMarkdown></div>
-                    </div>
-                  )}
-                  
-                  <div className="q-footer" style={{ padding: '16px 0 0', borderTop: '1px solid var(--line-soft)' }}>
-                    <button className="btn btn-teal" onClick={handleClaim} style={{ padding: '0 24px' }}>
-                      NEXT REVIEW ›
-                    </button>
-                  </div>
-                </>
+                <EvaluationResult
+                  evaluation={evaluation}
+                  onClaim={handleClaim}
+                  claimLabel="NEXT REVIEW ›"
+                />
               )}
             </div>
           </div>

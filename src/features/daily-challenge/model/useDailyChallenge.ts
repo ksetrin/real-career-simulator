@@ -13,7 +13,7 @@ import {
 import type { Evaluation } from '../../../shared/types';
 import questionsData from '../../../data/questions/index';
 import type { Question } from '../../../shared/types';
-import { LEARNING_PATHS } from '../../learning-paths/data/paths';
+import { LEARNING_PATHS } from '../../../data/learningPaths';
 
 export const useDailyChallenge = () => {
   const dailyChallengeDate = useGameStore(s => s.dailyChallengeDate);

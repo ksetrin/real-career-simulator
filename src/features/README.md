@@ -25,6 +25,7 @@ src/features/
 | `submit-raid` | `useSubmitRaid` | `RaidPage` |
 | `training-claim` | `useTrainingClaim` | `TrainingPage` |
 | `toggle-category` | (CategorySelector UI) | `TrainingPage` |
+| `skill-challenge` | `useSkillChallenge` | `TalentsPage` (MatrixRight) |
 
 ## TypeScript Requirements
 

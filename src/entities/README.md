@@ -29,6 +29,8 @@ Not every domain requires all three subdirectories. Create only what is needed.
 | `raid` | `raidState`, `raidQuestions`, `raidAnswers`, `raidCurrentIdx`, `raidResult`, `raidUserAnswer`, `targetCompanyId` | — | — |
 | `arena` | `userAnswer`, `showLevelUp`, `mentorExplanation` | — | — |
 | `app` | `currentView` | — | — |
+| `quiz` | — (no slice) | `checkQuizCorrectness` | `QuizCard` |
+| `evaluation` | — (no slice) | — | `EvaluationResult` — canonical score/feedback/claim display |
 
 ## TypeScript Requirements for Slices
 

@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { sound } from '../shared/utils/soundEffects';
 import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useGameStore } from '../shared/store/useGameStore';
 import { SKILLS_CONFIG, selectSkillEffects, type SkillNode } from '../entities/skills';
-import { evaluateWithOracle } from '../shared/api/oracle';
 import { CATEGORY_LABELS } from '../shared/constants';
+import { useSkillChallenge } from '../features/skill-challenge/model/useSkillChallenge';
 
 // ─────────────────────────────────────────────
 // Branch color mapping (vault tokens)
@@ -474,51 +473,23 @@ const MatrixRight = ({
   availability:   Availability;
   unlockedSkills: string[];
 }) => {
-  const gold               = useGameStore(s => s.gold);
-  const level              = useGameStore(s => s.level);
-  const skills             = useGameStore(s => s.skills);
-  const skillProgress      = useGameStore(s => s.skillProgress);
-  const activeProviders    = useGameStore(s => s.activeProviders);
-  const providerKeys       = useGameStore(s => s.providerKeys);
-  const providers          = useGameStore(s => s.providers);
-  const unlockSkill        = useGameStore(s => s.actions.unlockSkill);
-  const contributeToSkill  = useGameStore(s => s.actions.contributeToSkill);
+  const gold              = useGameStore(s => s.gold);
+  const level             = useGameStore(s => s.level);
+  const skills            = useGameStore(s => s.skills);
+  const skillProgress     = useGameStore(s => s.skillProgress);
+  const contributeToSkill = useGameStore(s => s.actions.contributeToSkill);
 
-  const [tab,             setTab]             = useState<'theory' | 'challenge'>('theory');
-  const [contributeAmt,   setContributeAmt]   = useState<string>('');
-  const [userAnswer,  setUserAnswer]  = useState('');
-  const [isGrading,   setIsGrading]   = useState(false);
-  const [gradeResult, setGradeResult] = useState<{ score: number; feedback: string; passed: boolean } | null>(null);
-  const [gradeError,  setGradeError]  = useState<string | null>(null);
+  const [tab,           setTab]           = useState<'theory' | 'challenge'>('theory');
+  const [contributeAmt, setContributeAmt] = useState<string>('');
 
-  // Reset state when skill changes
-  const resetChallenge = () => { setUserAnswer(''); setGradeResult(null); setGradeError(null); setIsGrading(false); setTab('theory'); };
+  const {
+    userAnswer, setUserAnswer,
+    isGrading, gradeResult, gradeError,
+    reset: resetChallengeState,
+    handleGrade, handleQABypass,
+  } = useSkillChallenge(skill);
 
-  const handleGrade = async () => {
-    if (!skill || !userAnswer.trim()) return;
-    setIsGrading(true); setGradeError(null); setGradeResult(null);
-    try {
-      const result = await evaluateWithOracle(
-        skill.curriculum.challengeQuestion,
-        'An elegant, technically sound engineering solution explaining core concepts clearly.',
-        userAnswer, activeProviders, providerKeys, providers,
-      );
-      const passed = result.score >= 80;
-      setGradeResult({ score: result.score, feedback: result.feedback || 'No feedback.', passed });
-      if (passed) { unlockSkill(skill.id); sound.playUnlock(); }
-    } catch {
-      setGradeError('All Oracle connections failed. Check provider settings or use QA bypass.');
-    } finally {
-      setIsGrading(false);
-    }
-  };
-
-  const handleQABypass = () => {
-    if (!skill) return;
-    unlockSkill(skill.id);
-    sound.playUnlock();
-    setGradeResult({ score: 100, feedback: '[QA BYPASS] Unlocked instantly.', passed: true });
-  };
+  const resetChallenge = () => { resetChallengeState(); setTab('theory'); };
 
   if (!skill) {
     return (

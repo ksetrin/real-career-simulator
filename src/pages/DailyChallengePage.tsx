@@ -210,7 +210,7 @@ export const DailyChallengePage = () => {
                   <span className="q-disc-b">{question.category.toUpperCase()}</span>
                   <span className="q-tier-b">DAILY</span>
                 </div>
-                <div className="q-text" style={{ fontSize: 16 }}>{question.question}</div>
+                <div className="q-text">{question.question}</div>
               </div>
               <div style={{ padding: '0 24px 24px' }}>
                 <AnswerPanel

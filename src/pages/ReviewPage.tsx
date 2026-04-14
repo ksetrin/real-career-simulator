@@ -105,7 +105,7 @@ export const ReviewPage = () => {
                 <span className="q-disc-b">{currentEntry.category?.toUpperCase() ?? 'REVIEW'}</span>
                 <span className="q-tier-b" style={{ color: 'var(--amber)' }}>LAST {currentEntry.score}</span>
               </div>
-              <div className="q-text" style={{ fontSize: 16 }}>
+              <div className="q-text">
                 {currentEntry.details.question}
               </div>
             </div>

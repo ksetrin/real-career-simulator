@@ -126,7 +126,7 @@ export const RaidPage = () => {
                     <span className="q-disc-b">{currentQ.topic.toUpperCase()}</span>
                     <span className="q-tier-b">TIER {currentQ.minLevel}</span>
                   </div>
-                  <div className="q-text" style={{ fontSize: 18 }}>
+                  <div className="q-text">
                     {currentQ.question}
                   </div>
                 </div>

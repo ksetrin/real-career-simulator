@@ -9,8 +9,9 @@ A widget reads data from the store, maps it to props, and passes those props dow
 
 | File | Description |
 |---|---|
+| `VaultShell/VaultShell.tsx` | Primary application shell. Wraps all page content; composes NavBar, TitleBar, StatusBar, SloganBand, PanelLayout, RCSLogo sub-components. Accepts `onHelpClick`. |
 | `Header.tsx` | Global top bar. Reads `level`, `exp`, `crystals` from store; renders via `LevelBadge` and `CurrencyDisplay`. |
-| `NetworkMonitor.tsx` | Oracle connection status badge. Listens to the `oracle-status` browser custom event; delegates rendering to `ProviderBadge`. |
+| `HelpDrawer.tsx` | Slide-in contextual help panel. Receives help content for the current view and renders it as an overlay. |
 | `SettingsModal.tsx` | LLM provider configuration modal. Reads and writes settings slice state. |
 | `LevelUpModal.tsx` | Level-up celebration overlay. Reads `showLevelUp` and `level` from store. |
 | `ViewHeader.tsx` | Reusable in-page header with back button. Accepts `title` and `onBack` as props. Pure presentational. |

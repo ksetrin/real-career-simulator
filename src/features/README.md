@@ -12,20 +12,42 @@ src/features/
     model/
       use<FeatureName>.ts    The feature hook. Single export.
     ui/                      Optional. UI components owned by this feature (not reusable across domains).
+    lib/                     Optional. Pure utility functions scoped to this feature.
+    data/                    Optional. Static reference data owned by this feature.
 ```
 
 ## Existing Features
 
 | Directory | Hook | Consuming layer |
 |---|---|---|
-| `evaluate-answer` | `useEvaluateAnswer` | `ArenaPage` |
-| `refactor-archive` | `useRefactorArchive` | `ArchivePage` |
-| `tavern-transaction` | `useTavernTransaction` | `TavernPage` |
-| `claim-idle-rewards` | `useClaimIdleRewards` | `DashboardPage` |
-| `submit-raid` | `useSubmitRaid` | `RaidPage` |
-| `training-claim` | `useTrainingClaim` | `TrainingPage` |
-| `toggle-category` | (CategorySelector UI) | `TrainingPage` |
-| `skill-challenge` | `useSkillChallenge` | `TalentsPage` (MatrixRight) |
+| `answer-session` | — (AnswerPanel UI) | ArenaPage, ReviewPage, ProblemsPage |
+| `behavioral` | `useBehavioral` | BehavioralPage |
+| `claim-idle-rewards` | `useClaimIdleRewards` | DashboardPage |
+| `cloud-sync` | `useCloudSync` | App (global, mounted unconditionally) |
+| `code-review` | `useCodeReview` | CodeReviewPage |
+| `daily-challenge` | `useDailyChallenge` | DailyChallengePage |
+| `evaluate-answer` | `useEvaluateAnswer` | ArenaPage |
+| `interview-journal` | — (SessionJournal UI) | MockInterviewPage |
+| `lab-explanation` | `useLabExplanation` | LabPage |
+| `learning-paths` | — (data re-export shim for `LEARNING_PATHS`) | LearningPathsPage |
+| `mentor` | `useMentor` | MentorPage |
+| `mock-interview` | `useMockInterview` | MockInterviewPage |
+| `narrative` | `useNarrative` | App (global, drives story events) |
+| `portfolio-export` | — (lib + PortfolioModal UI) | ArchivePage |
+| `prestige` | — (PrestigeSection UI) | MainframePage |
+| `refactor-archive` | `useRefactorArchive` | ArchivePage |
+| `salary-negotiation` | `useSalaryNegotiation` | SalaryNegotiationPage |
+| `skill-challenge` | `useSkillChallenge` | TalentsPage (MatrixRight) |
+| `solve-problem` | `useSolveProblem` | ProblemsPage |
+| `spaced-repetition` | `useSpacedRepetition` | ReviewPage |
+| `submit-raid` | `useSubmitRaid` | RaidPage |
+| `system-design` | `useSystemDesign` | SystemDesignPage |
+| `tavern-transaction` | `useTavernTransaction` | TavernPage |
+| `toggle-category` | `useToggleCategory` | TrainingPage |
+| `training-claim` | `useTrainingClaim` | TrainingPage |
+| `voice-input` | `useVoiceInput` | VoiceTextarea (answer-session) |
+| `weakness-radar` | — (WeaknessRadar UI) | not yet integrated |
+| `weekly-event` | — (EventBanner UI) | not yet integrated |
 
 ## TypeScript Requirements
 

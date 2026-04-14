@@ -11,13 +11,28 @@ Pages are "thin orchestrators": they subscribe to store state and delegate rende
 |---|---|---|
 | `DashboardPage.tsx` | `DashboardPage` | `'dashboard'` |
 | `ArenaPage.tsx` | `ArenaPage` | `'arena'` |
-| `ArchivePage.tsx` | `ArchivePage` | `'archive'` |
+| `StudioPage.tsx` | `StudioPage` | `'studio'` |
+| `TalentsPage.tsx` | `TalentsPage` | `'talents'` (also `'matrix'`) |
 | `TavernPage.tsx` | `TavernPage` | `'tavern'` |
 | `CareerPage.tsx` | `CareerPage` | `'career'` |
 | `TrainingPage.tsx` | `TrainingPage` | `'training'` |
-| `TalentsPage.tsx` | `TalentsPage` | `'talents'` |
 | `MainframePage.tsx` | `MainframePage` | `'mainframe'` |
-| `RaidPage.tsx` | `RaidPage` | `'mainframe'` (overlay, not routed via ViewType) |
+| `ArchivePage.tsx` | `ArchivePage` | `'archive'` |
+| `ReviewPage.tsx` | `ReviewPage` | `'review'` |
+| `DailyChallengePage.tsx` | `DailyChallengePage` | `'daily-challenge'` |
+| `ProblemsPage.tsx` | `ProblemsPage` | `'problems'` |
+| `MockInterviewPage.tsx` | `MockInterviewPage` | `'mock-interview'` |
+| `SystemDesignPage.tsx` | `SystemDesignPage` | `'system-design'` |
+| `CodeReviewPage.tsx` | `CodeReviewPage` | `'code-review'` |
+| `BehavioralPage.tsx` | `BehavioralPage` | `'behavioral'` |
+| `SalaryNegotiationPage.tsx` | `SalaryNegotiationPage` | `'salary-negotiation'` |
+| `FactionsPage.tsx` | `FactionsPage` | `'factions'` |
+| `LearningPathsPage.tsx` | `LearningPathsPage` | `'learning-paths'` |
+| `MentorPage.tsx` | `MentorPage` | `'mentor'` |
+| `SettingsPage.tsx` | `SettingsPage` | `'settings'` |
+| `LabPage.tsx` | `LabPage` | `'lab'` |
+| `RaidPage.tsx` | `RaidPage` | overlay — rendered when `raidState !== 'inactive'`, bypasses ViewType router |
+| `OnboardingPage.tsx` | `OnboardingPage` | conditional — rendered before ViewType router when onboarding is incomplete |
 
 New pages follow the `<Name>Page.tsx` / `<Name>Page` pattern.
 

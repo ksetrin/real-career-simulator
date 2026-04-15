@@ -685,7 +685,7 @@ const ArchiveRightPreview = ({
 
   const ageMs   = now - new Date(log.date).getTime();
   const ageDays = Math.floor(ageMs / 86400000);
-  const isDebt  = log.type !== 'raid' && ageDays > 0 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
+  const isDebt  = log.type !== 'raid' && log.type !== 'daily' && ageDays > 0 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   const isRaid  = log.type === 'raid';
 
   return (
@@ -763,7 +763,7 @@ export const ArchivePage = () => {
   const [rowConfirmBurnId, setRowConfirmBurnId] = useState<string | null>(null);
 
   const isDebtEntry = (l: ArchiveEntry) => {
-    if (l.type === 'raid') return false;
+    if (l.type === 'raid' || l.type === 'daily') return false;
     const ageMs = now - new Date(l.date).getTime();
     return ageMs > 86_400_000 && l.score < SCORE_PERFECT_THRESHOLD && !l.refactored;
   };
@@ -994,7 +994,7 @@ export const ArchivePage = () => {
                       </td>
                       <td>
                         <div className="actions">
-                          {!log.refactored && log.type !== 'raid' && (
+                          {!log.refactored && log.type !== 'raid' && log.type !== 'daily' && (
                             <button
                               onClick={(e) => { e.stopPropagation(); setRefactoringLog(log); setPreviewLog(log); }}
                               className="btn-mini teal"

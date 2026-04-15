@@ -71,7 +71,7 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
   forgiveTechDebt: () =>
     set((state: BaseGameState) => {
       const toRemove = state.archiveLogs
-        .filter(log => log.type !== 'raid' && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored)
+        .filter(log => log.type !== 'raid' && log.type !== 'daily' && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored)
         .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
         .slice(0, TECH_DEBT_FORGIVENESS_COUNT);
       const removeIds = new Set(toRemove.map(log => log.id));

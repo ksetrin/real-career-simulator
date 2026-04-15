@@ -131,6 +131,7 @@ export interface PlayerSlice {
     results: boolean[];
     selectedOpts: string[];
     showAnswer: boolean;
+    answersHistory?: string[][];
   }>;
   conceptExamResults: Record<string, {
     userAnswer: string;
@@ -146,6 +147,7 @@ export interface PlayerSlice {
     results: boolean[];
     selectedOpts: string[];
     showAnswer: boolean;
+    answersHistory?: string[][];
   }) => void;
   setConceptExamResult: (conceptId: string, result: {
     userAnswer: string;

@@ -138,6 +138,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   const showAnswer = quizState?.showAnswer ?? false;
   const selectedOptsList = useMemo(() => quizState?.selectedOpts ?? [], [quizState?.selectedOpts]);
   const selectedOpts = useMemo(() => new Set<string>(selectedOptsList), [selectedOptsList]);
+  const answersHistory = quizState?.answersHistory ?? [];
 
   const currentQuiz = conceptQuizzes[quizIdx];
   const quizDone    = conceptQuizzes.length > 0 && quizIdx === conceptQuizzes.length;
@@ -164,6 +165,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
       results,
       selectedOpts: nextOpts,
       showAnswer,
+      answersHistory,
     });
   };
 
@@ -176,6 +178,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
       results: [...results, isCorrect],
       selectedOpts: selectedOptsList,
       showAnswer: true,
+      answersHistory: [...answersHistory, selectedOptsList],
     });
   };
 
@@ -187,6 +190,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
       results,
       selectedOpts: [],
       showAnswer: false,
+      answersHistory,
     });
   };
 
@@ -199,6 +203,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
       results: [],
       selectedOpts: [],
       showAnswer: false,
+      answersHistory: [],
     });
   };
 
@@ -253,6 +258,47 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                     ? 'Хороший результат — концепт в целом понятен.'
                     : 'Перечитай объяснение Оракула и попробуй снова.'}
                 </div>
+                {/* Per-question breakdown */}
+                {answersHistory.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>РАЗБОР ОТВЕТОВ</div>
+                    {conceptQuizzes.map((q, i) => {
+                      const selected = answersHistory[i] ?? [];
+                      const isOk = results[i];
+                      return (
+                        <div key={q.id} style={{
+                          border: `1px solid ${isOk ? 'var(--teal-dim)' : 'var(--rust-dim)'}`,
+                          borderRadius: 'var(--r-sm)',
+                          padding: '10px 12px',
+                          background: 'var(--bg-deepwell)',
+                        }}>
+                          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--ink-01)', marginBottom: 6, lineHeight: 1.45 }}>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: isOk ? 'var(--teal)' : 'var(--rust)', marginRight: 6 }}>{isOk ? '✓' : '✕'}</span>
+                            {q.question}
+                          </div>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                            {q.options.map(opt => {
+                              const wasSelected = selected.includes(opt.id);
+                              if (!wasSelected && !opt.isCorrect) return null;
+                              return (
+                                <div key={opt.id} style={{
+                                  fontFamily: 'var(--font-mono)', fontSize: 9, lineHeight: 1.4,
+                                  color: opt.isCorrect ? 'var(--teal)' : 'var(--rust)',
+                                }}>
+                                  {wasSelected ? (opt.isCorrect ? '✓ ' : '✕ ') : '→ '}
+                                  {opt.text}
+                                  {!wasSelected && opt.isCorrect && (
+                                    <span style={{ color: 'var(--ink-05)', marginLeft: 6 }}>(правильный)</span>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
                 {quizScore === conceptQuizzes.length && mastery < MASTERY_PRACTICED && (
                   <button className="btn btn-sm" onClick={() => onMark(MASTERY_PRACTICED)} style={{ borderColor: 'var(--teal)', color: 'var(--teal)' }}>
                     Отметить как освоено · +70
@@ -373,6 +419,15 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                     fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.08em',
                   }}>
                     ✓ Interview-Ready — ответ засчитан
+                  </div>
+                )}
+
+                {examResult.userAnswer && (
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>ВАШ ОТВЕТ</div>
+                    <div style={{ fontSize: 13, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', whiteSpace: 'pre-wrap' }}>
+                      {examResult.userAnswer}
+                    </div>
                   </div>
                 )}
 

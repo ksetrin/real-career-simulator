@@ -851,6 +851,7 @@ function dfs(grid, visited, r, c) {
     results: boolean[];
     selectedOpts: string[];
     showAnswer: boolean;
+    answersHistory?: string[][];
   }) =>
     set((state: BaseGameState) => ({
       conceptQuizStates: {

@@ -115,6 +115,7 @@ export const useBehavioral = () => {
   const providers = useGameStore(s => s.providers);
   const addGold = useGameStore(s => s.actions.addGold);
   const unlockSkill = useGameStore(s => s.actions.unlockSkill);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const currentQuestion = BEHAVIORAL_QUESTIONS[questionIdx];
 
@@ -148,6 +149,19 @@ export const useBehavioral = () => {
         providers,
       );
       setEvalResult(res);
+      addArchiveEntry({
+        id: `behavioral-${Date.now()}`,
+        date: new Date().toISOString(),
+        type: 'behavioral',
+        title: currentQuestion.length > 70 ? currentQuestion.slice(0, 70) + '…' : currentQuestion,
+        category: 'Behavioral',
+        score: res.score,
+        details: {
+          question: currentQuestion,
+          userAnswer: `S: ${situation}\n\nT: ${task}\n\nA: ${action}\n\nR: ${resultText}`,
+          feedback: res.feedback,
+        },
+      });
       if (res.score >= 85) {
         addGold(20);
         unlockSkill('behavioral_expert');

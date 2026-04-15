@@ -76,6 +76,7 @@ export const useSystemDesign = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const addGold = useGameStore(s => s.actions.addGold);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const toggleComponent = useCallback((id: string) => {
     setPlaced(prev =>
@@ -91,6 +92,19 @@ export const useSystemDesign = () => {
       const userContent = `Компоненты системы: ${placed.join(', ')}\n\nОбоснование (CAP, bottlenecks, SPOF): ${rationale}`;
       const res = await callOracle(userContent, activeProviders, providerKeys, providers);
       setResult(res);
+      const componentSummary = placed.slice(0, 4).join(', ') + (placed.length > 4 ? '…' : '');
+      addArchiveEntry({
+        id: `sysdesign-${Date.now()}`,
+        date: new Date().toISOString(),
+        type: 'system-design',
+        title: `System Design — ${componentSummary}`,
+        category: 'System Design',
+        score: res.score,
+        details: {
+          userAnswer: `Components: ${placed.join(', ')}\n\nRationale: ${rationale}`,
+          feedback: res.feedback,
+        },
+      });
       if (res.score >= 85) {
         addGold(30);
         setArchitectureTokens(prev => prev + 20);

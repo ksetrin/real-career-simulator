@@ -13,7 +13,7 @@ export const selectTechDebt = (state: {
 }): number => {
   const now = Date.now();
   const baseTechDebt = state.archiveLogs.filter(log => {
-    if (log.type === 'raid' || log.type === 'concept') return false;
+    if (log.type === 'raid' || log.type === 'concept' || log.type === 'daily') return false;
     const ageMs = now - new Date(log.date).getTime();
     return ageMs > 24 * 60 * 60 * 1000 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   }).length;
@@ -44,12 +44,12 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
 
   addArchiveEntry: (entry) =>
     set((state: BaseGameState) => {
-      // Strip LLM explanations before saving to avoid blowing up localStorage
+      // Strip only long mentor explanations (1k-5k chars) to keep localStorage lean.
+      // Keep feedback (200-600 chars) — users need it to see where they went wrong.
       const cleanEntry = {
         ...entry,
         details: {
           ...entry.details,
-          feedback: undefined,
           mentorExplanation: undefined,
         }
       };

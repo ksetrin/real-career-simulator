@@ -166,6 +166,7 @@ export const useCodeReview = () => {
   const providers = useGameStore(s => s.providers);
   const addGold = useGameStore(s => s.actions.addGold);
   const unlockSkill = useGameStore(s => s.actions.unlockSkill);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const currentPR = PR_SNIPPETS[currentPRIdx];
 
@@ -185,6 +186,19 @@ export const useCodeReview = () => {
     try {
       const res = await callOracle(currentPR, userReview, activeProviders, providerKeys, providers);
       setResult(res);
+      addArchiveEntry({
+        id: `codereview-${Date.now()}`,
+        date: new Date().toISOString(),
+        type: 'code-review',
+        title: currentPR.title,
+        category: 'Code Review',
+        score: res.score,
+        details: {
+          question: currentPR.title,
+          userAnswer: userReview,
+          feedback: res.feedback,
+        },
+      });
       if (res.score >= 85) {
         addGold(10);
         unlockSkill('code_reviewer');

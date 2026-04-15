@@ -173,7 +173,7 @@ export const useBehavioral = () => {
       setError('Oracle connection failed.');
       setPhase('answering');
     }
-  }, [canSubmit, currentQuestion, situation, task, action, resultText, activeProviders, providerKeys, providers, addGold, unlockSkill]);
+  }, [canSubmit, currentQuestion, situation, task, action, resultText, activeProviders, providerKeys, providers, addGold, unlockSkill, addArchiveEntry]);
 
   const reset = useCallback(() => {
     setSituation('');

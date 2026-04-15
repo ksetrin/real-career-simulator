@@ -117,7 +117,7 @@ export const useSystemDesign = () => {
       setError('Oracle connection failed.');
       setPhase('designing');
     }
-  }, [placed, rationale, activeProviders, providerKeys, providers, addGold]);
+  }, [placed, rationale, activeProviders, providerKeys, providers, addGold, addArchiveEntry]);
 
   const reset = useCallback(() => {
     setPlaced([]);

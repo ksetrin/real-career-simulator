@@ -30,6 +30,7 @@ export const useDailyChallenge = () => {
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
   const setDailyChallengeEvaluationAction = useGameStore(s => s.actions.setDailyChallengeEvaluation);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [evaluationLocal, setEvaluationLocal] = useState<Evaluation | null>(() => {
@@ -90,6 +91,23 @@ export const useDailyChallenge = () => {
 
   const handleClaim = () => {
     if (!evaluation) return;
+    if (question && userAnswer.trim()) {
+      addArchiveEntry({
+        id: `daily-${Date.now()}`,
+        date: new Date().toISOString(),
+        type: 'daily',
+        title: question.question.length > 70 ? question.question.slice(0, 70) + '…' : question.question,
+        category: question.category ?? 'Daily',
+        score: evaluation.score,
+        rubric: evaluation.rubric,
+        details: {
+          question: question.question,
+          answer: question.answer,
+          userAnswer,
+          feedback: evaluation.feedback,
+        },
+      });
+    }
     completeDailyChallenge(goldReward);
     setEvaluationLocal(null);
     setDailyChallengeEvaluationAction(null);

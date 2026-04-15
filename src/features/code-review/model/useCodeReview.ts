@@ -210,7 +210,7 @@ export const useCodeReview = () => {
       setError('Oracle connection failed.');
       setPhase('reviewing');
     }
-  }, [currentPR, userReview, activeProviders, providerKeys, providers, addGold, unlockSkill]);
+  }, [currentPR, userReview, activeProviders, providerKeys, providers, addGold, unlockSkill, addArchiveEntry]);
 
   const reset = useCallback(() => {
     setUserReview('');

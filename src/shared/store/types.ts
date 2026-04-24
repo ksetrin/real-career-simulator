@@ -168,6 +168,8 @@ export interface PlayerSlice {
     score: number;
     feedback: string;
   }) => void;
+  conceptSelfAssessmentHistory: Record<string, Array<{ date: string; text: string }>>;
+  addConceptSelfAssessmentHistoryEntry: (conceptId: string, entry: { date: string; text: string }) => void;
   setCurrentQuestionId: (id: string | null) => void;
   dailyConceptsStudied: number;
   dailyConceptsDate: string;
@@ -513,6 +515,7 @@ export interface GameStoreActions {
   // onboarding
   setOnboardingStep: OnboardingSlice['setOnboardingStep'];
   addConceptExamHistoryEntry: PlayerSlice['addConceptExamHistoryEntry'];
+  addConceptSelfAssessmentHistoryEntry: PlayerSlice['addConceptSelfAssessmentHistoryEntry'];
   // anti-cheat
   saveDailyQuizAnswer: PlayerSlice['saveDailyQuizAnswer'];
   setDailyChallengePhase: PlayerSlice['setDailyChallengePhase'];

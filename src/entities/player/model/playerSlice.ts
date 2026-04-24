@@ -132,6 +132,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   conceptQuizStates: {},
   conceptExamResults: {},
   conceptExamHistory: {},
+  conceptSelfAssessmentHistory: {},
   dailyConceptsStudied: 0,
   dailyConceptsDate: '',
   problemCodes: {},
@@ -891,6 +892,14 @@ function dfs(grid, visited, r, c) {
       conceptExamHistory: {
         ...state.conceptExamHistory,
         [conceptId]: [...((state.conceptExamHistory as Record<string, typeof entry[]>)[conceptId] ?? []), entry],
+      },
+    })),
+
+  addConceptSelfAssessmentHistoryEntry: (conceptId: string, entry: { date: string; text: string }) =>
+    set((state: BaseGameState) => ({
+      conceptSelfAssessmentHistory: {
+        ...(state.conceptSelfAssessmentHistory as Record<string, typeof entry[]>),
+        [conceptId]: [...((state.conceptSelfAssessmentHistory as Record<string, typeof entry[]>)[conceptId] ?? []), entry],
       },
     })),
 

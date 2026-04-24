@@ -136,6 +136,8 @@ export const useGameStoreImpl = create<GameState>()(
           submitMockAnswer: player.submitMockAnswer,
           completeMockSession: player.completeMockSession,
           abandonMockSession: player.abandonMockSession,
+          addConceptExamHistoryEntry: player.addConceptExamHistoryEntry,
+          addConceptSelfAssessmentHistoryEntry: player.addConceptSelfAssessmentHistoryEntry,
           saveDailyQuizAnswer: player.saveDailyQuizAnswer,
           setDailyChallengePhase: player.setDailyChallengePhase,
           setPendingArenaEvaluation: player.setPendingArenaEvaluation,

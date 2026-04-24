@@ -93,6 +93,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   // Store values for persistence
   const userInput = useGameStore(s => s.conceptSelfAssessments[concept.id] ?? '');
   const setConceptSelfAssessment = useGameStore(s => s.actions.setConceptSelfAssessment);
+  const addConceptSelfAssessmentHistoryEntry = useGameStore(s => s.actions.addConceptSelfAssessmentHistoryEntry);
 
   const quizState = useGameStore(s => s.conceptQuizStates[concept.id]);
   const setConceptQuizState = useGameStore(s => s.actions.setConceptQuizState);
@@ -591,6 +592,11 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
               <VoiceTextarea
                 value={userInput}
                 onChangeValue={text => setConceptSelfAssessment(concept.id, text)}
+                onBlur={() => {
+                  if (userInput.trim()) {
+                    addConceptSelfAssessmentHistoryEntry(concept.id, { date: new Date().toISOString(), text: userInput });
+                  }
+                }}
                 placeholder="Я знаю что... / Не уверен в... / Совсем не понимаю..."
                 rows={3}
                 style={{

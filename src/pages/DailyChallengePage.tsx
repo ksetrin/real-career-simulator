@@ -37,6 +37,7 @@ export const DailyChallengePage = () => {
   const dailyQuizProgress = useGameStore(s => s.dailyQuizProgress);
   const saveDailyQuizAnswer = useGameStore(s => s.actions.saveDailyQuizAnswer);
   const setDailyChallengePhase = useGameStore(s => s.actions.setDailyChallengePhase);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const {
     question, milestoneCategories,
@@ -93,6 +94,24 @@ export const DailyChallengePage = () => {
     if (!currentQuiz || quizSelected.length === 0 || quizVerified) return;
     const isRight = checkQuizCorrectness(currentQuiz, quizSelected);
     saveDailyQuizAnswer(quizIndex, quizSelected, isRight);
+    const selectedText = quizSelected
+      .map(id => currentQuiz.options.find(o => o.id === id)?.text ?? id)
+      .join(', ');
+    const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+    addArchiveEntry({
+      id: `daily-quiz-${today}-${quizIndex}`,
+      date: new Date().toISOString(),
+      type: 'daily',
+      title: currentQuiz.question.length > 70 ? currentQuiz.question.slice(0, 70) + '…' : currentQuiz.question,
+      category: currentQuiz.category ?? 'Daily',
+      score: isRight ? 100 : 0,
+      details: {
+        question: currentQuiz.question,
+        userAnswer: selectedText,
+        answer: correctText,
+        feedback: isRight ? 'Верно' : `Правильный ответ: ${correctText}`,
+      },
+    });
   };
 
   const handleNext = () => {

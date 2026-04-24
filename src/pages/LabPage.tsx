@@ -762,6 +762,7 @@ export const LabPage = () => {
   const addExp                  = useGameStore(s => s.actions.addExp);
   const addGold                 = useGameStore(s => s.actions.addGold);
   const addCrypto               = useGameStore(s => s.actions.addCrypto);
+  const addArchiveEntryQR       = useGameStore(s => s.actions.addArchiveEntry);
   const incrementDailyConcepts  = useGameStore(s => s.actions.incrementDailyConcepts);
   const dailyConceptsStudied    = useGameStore(s => s.dailyConceptsStudied as number);
   const dailyConceptsDate       = useGameStore(s => s.dailyConceptsDate as string);
@@ -848,6 +849,24 @@ export const LabPage = () => {
     if (isOk) setQrCorrect(n => n + 1);
     setQrIsCorrect(isOk);
     setQrShowAnswer(true);
+    const selectedText = qrSelected
+      .map(id => qrCurrent.options.find(o => o.id === id)?.text ?? id)
+      .join(', ');
+    const correctText = qrCurrent.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+    addArchiveEntryQR({
+      id: `qr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      date: new Date().toISOString(),
+      type: 'training',
+      title: qrCurrent.question.length > 70 ? qrCurrent.question.slice(0, 70) + '…' : qrCurrent.question,
+      category: qrCurrent.category || 'Quick Review',
+      score: isOk ? 100 : 0,
+      details: {
+        question: qrCurrent.question,
+        userAnswer: selectedText,
+        answer: correctText,
+        feedback: isOk ? 'Верно' : `Правильный ответ: ${correctText}`,
+      },
+    });
   };
 
   const qrNext = () => {

@@ -17,6 +17,7 @@ export const TrainingPage = () => {
   const selectedCategories  = useGameStore(s => s.selectedCategories);
   const selectedTiers       = useGameStore(s => s.selectedTiers);
   const level               = useGameStore(s => s.level);
+  const addArchiveEntry     = useGameStore(s => s.actions.addArchiveEntry);
   const { currentFocus, claimTraining } = useTrainingClaim();
 
   const { explain, explanation, loading: explaining, reset: resetExplanation, error: explainError } = useQuizExplanation();
@@ -71,6 +72,24 @@ export const TrainingPage = () => {
     setIsVerified(true);
     setSessionTotal(prev => prev + 1);
     if (correctGuess) setSessionCorrect(prev => prev + 1);
+    const userAnswerText = selectedOptionIds
+      .map(id => currentQuiz.options.find(o => o.id === id)?.text ?? id)
+      .join(', ');
+    const correctAnswerText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+    addArchiveEntry({
+      id: `training-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      date: new Date().toISOString(),
+      type: 'training',
+      title: currentQuiz.question.length > 70 ? currentQuiz.question.slice(0, 70) + '…' : currentQuiz.question,
+      category: currentQuiz.category || currentQuiz.id.split('-')[0] || 'Training',
+      score: correctGuess ? 100 : 0,
+      details: {
+        question: currentQuiz.question,
+        userAnswer: userAnswerText,
+        answer: correctAnswerText,
+        feedback: correctGuess ? 'Верно' : `Правильный ответ: ${correctAnswerText}`,
+      },
+    });
   };
 
   const handleNext = () => {

@@ -12,6 +12,7 @@ export function useLabExam() {
 
   const setConceptExamResult = useGameStore(s => s.actions.setConceptExamResult);
   const resetConceptExamResult = useGameStore(s => s.actions.resetConceptExamResult);
+  const addConceptExamHistoryEntry = useGameStore(s => s.actions.addConceptExamHistoryEntry);
 
   const evaluate = useCallback(async (
     conceptId: string,
@@ -36,6 +37,12 @@ export function useLabExam() {
         feedback: evaluation.feedback,
         mentorExplanation: evaluation.mentorExplanation ?? '',
       });
+      addConceptExamHistoryEntry(conceptId, {
+        date: new Date().toISOString(),
+        userAnswer,
+        score: evaluation.score,
+        feedback: evaluation.feedback,
+      });
       return evaluation;
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Oracle connection failed');
@@ -43,7 +50,7 @@ export function useLabExam() {
     } finally {
       setLoading(false);
     }
-  }, [activeProviders, providerKeys, providers, setConceptExamResult]);
+  }, [activeProviders, providerKeys, providers, setConceptExamResult, addConceptExamHistoryEntry]);
 
   const reset = useCallback((conceptId: string) => {
     resetConceptExamResult(conceptId);

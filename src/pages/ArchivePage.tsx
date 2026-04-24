@@ -685,7 +685,7 @@ const ArchiveRightPreview = ({
 
   const ageMs   = now - new Date(log.date).getTime();
   const ageDays = Math.floor(ageMs / 86400000);
-  const isDebt  = log.type !== 'raid' && log.type !== 'daily' && ageDays > 0 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
+  const isDebt  = log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && ageDays > 0 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   const isRaid  = log.type === 'raid';
 
   return (
@@ -755,7 +755,7 @@ export const ArchivePage = () => {
   const forgiveTechDebt   = useGameStore(s => s.actions.forgiveTechDebt);
 
   const [now] = useState(() => Date.now());
-  const [filter, setFilter] = useState<'all' | 'debt' | 'refactored' | 'raids'>('all');
+  const [filter, setFilter] = useState<'all' | 'debt' | 'refactored' | 'raids' | 'training' | 'studio' | 'daily'>('all');
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [previewLog, setPreviewLog] = useState<ArchiveEntry | null>(null);
@@ -763,7 +763,7 @@ export const ArchivePage = () => {
   const [rowConfirmBurnId, setRowConfirmBurnId] = useState<string | null>(null);
 
   const isDebtEntry = (l: ArchiveEntry) => {
-    if (l.type === 'raid' || l.type === 'daily') return false;
+    if (l.type === 'raid' || l.type === 'daily' || l.type === 'training' || l.type === 'salary-negotiation') return false;
     const ageMs = now - new Date(l.date).getTime();
     return ageMs > 86_400_000 && l.score < SCORE_PERFECT_THRESHOLD && !l.refactored;
   };
@@ -773,7 +773,10 @@ export const ArchivePage = () => {
   const filteredLogs = archiveLogs.filter(l => {
     if (filter === 'debt')       { if (!isDebtEntry(l)) return false; }
     else if (filter === 'refactored') { if (!l.refactored) return false; }
-    else if (filter === 'raids') { if (l.type !== 'raid') return false; }
+    else if (filter === 'raids')    { if (l.type !== 'raid') return false; }
+    else if (filter === 'training') { if (l.type !== 'training') return false; }
+    else if (filter === 'daily')    { if (l.type !== 'daily') return false; }
+    else if (filter === 'studio')   { if (!(['behavioral', 'system-design', 'code-review', 'salary-negotiation'] as string[]).includes(l.type)) return false; }
     if (categoryFilter && (l.category ?? 'unknown') !== categoryFilter) return false;
     if (search) {
       const s = search.toLowerCase();
@@ -895,19 +898,21 @@ export const ArchivePage = () => {
               placeholder="search · category · keyword"
             />
           </div>
-          {(['all', 'debt', 'refactored', 'raids'] as const).map(f => (
+          {([
+            ['all',       `All (${archiveLogs.length})`],
+            ['debt',      `Debt (${techDebt})`],
+            ['refactored', `Refactored (${archiveLogs.filter(l => l.refactored).length})`],
+            ['raids',     `Raids (${archiveLogs.filter(l => l.type === 'raid').length})`],
+            ['training',  `Training (${archiveLogs.filter(l => l.type === 'training').length})`],
+            ['studio',    `Studio (${archiveLogs.filter(l => ['behavioral', 'system-design', 'code-review', 'salary-negotiation'].includes(l.type)).length})`],
+            ['daily',     `Daily (${archiveLogs.filter(l => l.type === 'daily').length})`],
+          ] as const).map(([f, label]) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
               className={`btn btn-sm ${filter === f ? 'btn-amber' : 'btn-ghost'}`}
             >
-              {f === 'all'
-                ? `All (${archiveLogs.length})`
-                : f === 'debt'
-                  ? `Debt (${techDebt})`
-                  : f === 'refactored'
-                    ? `Refactored (${archiveLogs.filter(l => l.refactored).length})`
-                    : `Raids (${archiveLogs.filter(l => l.type === 'raid').length})`}
+              {label}
             </button>
           ))}
           {categoryFilter && (
@@ -994,7 +999,7 @@ export const ArchivePage = () => {
                       </td>
                       <td>
                         <div className="actions">
-                          {!log.refactored && log.type !== 'raid' && log.type !== 'daily' && (
+                          {!log.refactored && log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && (
                             <button
                               onClick={(e) => { e.stopPropagation(); setRefactoringLog(log); setPreviewLog(log); }}
                               className="btn-mini teal"

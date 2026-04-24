@@ -29,6 +29,7 @@ export function useSalaryNegotiation() {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const addGold = useGameStore(s => s.actions.addGold);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const [state, setState] = useState<NegotiationState>({
     phase: 'intro',
@@ -141,6 +142,21 @@ export function useSalaryNegotiation() {
         const isLast = accepted || nextRound > MAX_ROUNDS;
 
         if (isLast) {
+          const maxOff = Math.floor(snap.initialOffer * 1.35);
+          const maxGain = maxOff - snap.initialOffer;
+          const negScore = maxGain > 0 ? Math.min(100, Math.max(0, Math.round((newOffer - snap.initialOffer) / maxGain * 100))) : 0;
+          addArchiveEntry({
+            id: `salneg-${Date.now()}`,
+            date: new Date().toISOString(),
+            type: 'salary-negotiation',
+            title: 'Salary Negotiation',
+            category: 'Salary Negotiation',
+            score: negScore,
+            details: {
+              userAnswer: nextHistory.filter(m => m.role === 'player').map(m => m.text).join('\n\n'),
+              feedback: `Начальный: ${formatSalary(snap.initialOffer)} → Итоговый: ${formatSalary(newOffer)}`,
+            },
+          });
           const bonus = Math.min(50, Math.floor((newOffer - snap.initialOffer) / 10_000));
           if (bonus > 0) addGold(bonus);
           setState(s => ({
@@ -176,20 +192,37 @@ export function useSalaryNegotiation() {
       isLoading: false,
       error: 'Oracle connection failed. Try again.',
     }));
-  }, [state, activeProviders, providerKeys, providers, addGold]);
+  }, [state, activeProviders, providerKeys, providers, addGold, addArchiveEntry]);
 
   const acceptOffer = useCallback(() => {
-    setState(s => {
-      const bonus = Math.min(50, Math.floor((s.currentOffer - s.initialOffer) / 10_000));
-      if (bonus > 0) addGold(bonus);
-      return {
-        ...s,
-        phase: 'result',
-        finalOffer: s.currentOffer,
-        history: [...s.history, { role: 'player', text: 'Принимаю оффер!' }],
-      };
+    const maxOff = Math.floor(state.initialOffer * 1.35);
+    const maxGain = maxOff - state.initialOffer;
+    const negScore = maxGain > 0 ? Math.min(100, Math.max(0, Math.round((state.currentOffer - state.initialOffer) / maxGain * 100))) : 0;
+    const finalHistory: Array<{ role: 'hr' | 'player'; text: string }> = [
+      ...state.history,
+      { role: 'player', text: 'Принимаю оффер!' },
+    ];
+    addArchiveEntry({
+      id: `salneg-${Date.now()}`,
+      date: new Date().toISOString(),
+      type: 'salary-negotiation',
+      title: 'Salary Negotiation',
+      category: 'Salary Negotiation',
+      score: negScore,
+      details: {
+        userAnswer: finalHistory.filter(m => m.role === 'player').map(m => m.text).join('\n\n'),
+        feedback: `Начальный: ${formatSalary(state.initialOffer)} → Итоговый: ${formatSalary(state.currentOffer)}`,
+      },
     });
-  }, [addGold]);
+    const bonus = Math.min(50, Math.floor((state.currentOffer - state.initialOffer) / 10_000));
+    if (bonus > 0) addGold(bonus);
+    setState(s => ({
+      ...s,
+      phase: 'result',
+      finalOffer: s.currentOffer,
+      history: finalHistory,
+    }));
+  }, [state, addGold, addArchiveEntry]);
 
   const resetNegotiation = useCallback(() => {
     setState({

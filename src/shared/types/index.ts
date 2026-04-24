@@ -49,7 +49,7 @@ export interface ArchiveEntry {
   /** Tier of the question at time of answer — used for grade coverage tracking */
   minLevel?: number;
   date: string;
-  type: 'legendary' | 'raid' | 'concept' | 'behavioral' | 'system-design' | 'code-review' | 'daily';
+  type: 'legendary' | 'raid' | 'concept' | 'behavioral' | 'system-design' | 'code-review' | 'daily' | 'training' | 'salary-negotiation';
   title: string;
   category?: string;
   score: number;

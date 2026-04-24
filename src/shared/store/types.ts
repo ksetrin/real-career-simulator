@@ -139,6 +139,12 @@ export interface PlayerSlice {
     feedback: string;
     mentorExplanation: string;
   }>;
+  conceptExamHistory: Record<string, Array<{
+    date: string;
+    userAnswer: string;
+    score: number;
+    feedback: string;
+  }>>;
   setConceptMastery: (conceptId: string, score: number) => void;
   setConceptSelfAssessment: (conceptId: string, text: string) => void;
   setConceptQuizState: (conceptId: string, state: {
@@ -156,6 +162,12 @@ export interface PlayerSlice {
     mentorExplanation: string;
   }) => void;
   resetConceptExamResult: (conceptId: string) => void;
+  addConceptExamHistoryEntry: (conceptId: string, entry: {
+    date: string;
+    userAnswer: string;
+    score: number;
+    feedback: string;
+  }) => void;
   setCurrentQuestionId: (id: string | null) => void;
   dailyConceptsStudied: number;
   dailyConceptsDate: string;
@@ -500,6 +512,7 @@ export interface GameStoreActions {
   rerollRaid: RaidSlice['rerollRaid'];
   // onboarding
   setOnboardingStep: OnboardingSlice['setOnboardingStep'];
+  addConceptExamHistoryEntry: PlayerSlice['addConceptExamHistoryEntry'];
   // anti-cheat
   saveDailyQuizAnswer: PlayerSlice['saveDailyQuizAnswer'];
   setDailyChallengePhase: PlayerSlice['setDailyChallengePhase'];

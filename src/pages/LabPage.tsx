@@ -96,6 +96,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
   const quizState = useGameStore(s => s.conceptQuizStates[concept.id]);
   const setConceptQuizState = useGameStore(s => s.actions.setConceptQuizState);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const examResult = useGameStore(s => s.conceptExamResults[concept.id]);
 
@@ -184,6 +185,29 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
   const handleNext = () => {
     resetQuizExpl();
+    const isLastQuestion = quizIdx === conceptQuizzes.length - 1;
+    if (isLastQuestion && results.length === conceptQuizzes.length) {
+      const score = Math.round(results.filter(Boolean).length / results.length * 100);
+      const summary = conceptQuizzes.map((q, i) => {
+        const sel = (answersHistory[i] ?? [])
+          .map(id => q.options.find(o => o.id === id)?.text ?? id)
+          .join(', ');
+        const ok = results[i];
+        return `${ok ? '✓' : '✕'} ${sel}${!ok ? ` → ${q.options.filter(o => o.isCorrect).map(o => o.text).join(', ')}` : ''}`;
+      }).join('\n');
+      addArchiveEntry({
+        id: `cquiz-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        date: new Date().toISOString(),
+        type: 'training',
+        title: `${concept.label} Quiz`,
+        category: TECH_LABELS[concept.category] || concept.category,
+        score,
+        details: {
+          question: concept.label,
+          userAnswer: summary,
+        },
+      });
+    }
     setConceptQuizState(concept.id, {
       questionIds: conceptQuizzes.map(q => q.id),
       quizIdx: quizIdx + 1,

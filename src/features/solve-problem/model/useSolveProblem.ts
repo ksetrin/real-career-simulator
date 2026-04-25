@@ -142,6 +142,7 @@ export const useSolveProblem = () => {
   const consumeFocus = useGameStore(s => s.actions.consumeFocus);
   const addGold = useGameStore(s => s.actions.addGold);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const [consoleOutput, setConsoleOutput] = useState<string[] | null>(null);
   const [testResults, setTestResults] = useState<TestResult[] | null>(null);
@@ -316,8 +317,21 @@ export const useSolveProblem = () => {
     const eventMultiplier = getCurrentEvent().cryptoMultiplier;
     const finalReward = baseReward > 0 ? Math.round(baseReward * eventMultiplier) : 0;
     if (finalReward > 0) addGold(finalReward);
+    addArchiveEntry({
+      id: `problem-${String(problem.id)}-${Date.now()}`,
+      date: new Date().toISOString(),
+      type: 'training',
+      title: problem.topic || problem.question.slice(0, 60),
+      category: problem.category,
+      score: evaluation.score,
+      details: {
+        question: problem.question,
+        userAnswer: userCode,
+        feedback: evaluation.feedback,
+      },
+    });
     nextProblem();
-  }, [evaluation, addGold, nextProblem]);
+  }, [evaluation, addGold, addArchiveEntry, problem, userCode, nextProblem]);
 
   return {
     problem,

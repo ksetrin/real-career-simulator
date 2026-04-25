@@ -13,7 +13,7 @@ export const selectTechDebt = (state: {
 }): number => {
   const now = Date.now();
   const baseTechDebt = state.archiveLogs.filter(log => {
-    if (log.type === 'raid' || log.type === 'concept' || log.type === 'daily' || log.type === 'training' || log.type === 'salary-negotiation') return false;
+    if (log.type === 'raid' || log.type === 'concept' || log.type === 'daily' || log.type === 'training' || log.type === 'salary-negotiation' || log.type === 'mock-interview' || log.type === 'mentor') return false;
     const ageMs = now - new Date(log.date).getTime();
     return ageMs > 24 * 60 * 60 * 1000 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   }).length;
@@ -71,7 +71,7 @@ export const createArchiveSlice: StateCreator<BaseGameState, [], [], ArchiveSlic
   forgiveTechDebt: () =>
     set((state: BaseGameState) => {
       const toRemove = state.archiveLogs
-        .filter(log => log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored)
+        .filter(log => log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && log.type !== 'mock-interview' && log.type !== 'mentor' && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored)
         .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
         .slice(0, TECH_DEBT_FORGIVENESS_COUNT);
       const removeIds = new Set(toRemove.map(log => log.id));

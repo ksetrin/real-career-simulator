@@ -84,6 +84,7 @@ export const useMockInterview = () => {
   const addGold               = useGameStore(s => s.actions.addGold);
   const recordTelemetry       = useGameStore(s => s.actions.recordTelemetry);
   const addPrPoints           = useGameStore(s => s.actions.addPrPoints);
+  const addArchiveEntry       = useGameStore(s => s.actions.addArchiveEntry);
 
   const isActive  = !!activeMockSession;
   const allRoundsDone = activeMockSession?.rounds.every(r => r.status === 'complete') ?? false;
@@ -167,6 +168,19 @@ export const useMockInterview = () => {
       );
       recordTelemetry(result.providerId, result.tokens, result.score);
       submitMockAnswer(currentRoundIdx, currentQuestionIdx, userAnswer, result.score, result.feedback);
+      addArchiveEntry({
+        id: `mock-${Date.now()}`,
+        date: new Date().toISOString(),
+        type: 'mock-interview',
+        title: currentQuestion.question.length > 70 ? currentQuestion.question.slice(0, 70) + '…' : currentQuestion.question,
+        category: currentQuestion.category,
+        score: result.score,
+        details: {
+          question: currentQuestion.question,
+          userAnswer,
+          feedback: result.feedback,
+        },
+      });
       setUserAnswer('');
 
       // Check if session is now fully complete (after this submission)

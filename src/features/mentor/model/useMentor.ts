@@ -31,6 +31,7 @@ export const useMentor = () => {
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
   const addGold = useGameStore(s => s.actions.addGold);
   const unlockSkill = useGameStore(s => s.actions.unlockSkill);
+  const addArchiveEntry = useGameStore(s => s.actions.addArchiveEntry);
 
   const loadNext = useCallback(() => {
     setCurrentSubmission(pickRandom());
@@ -108,12 +109,25 @@ export const useMentor = () => {
         addGold(10);
       }
 
+      addArchiveEntry({
+        id: `mentor-${Date.now()}`,
+        date: new Date().toISOString(),
+        type: 'mentor',
+        title: currentSubmission.question.length > 70 ? currentSubmission.question.slice(0, 70) + '…' : currentSubmission.question,
+        category: currentSubmission.category,
+        score: clampedScore,
+        details: {
+          question: currentSubmission.question,
+          userAnswer: mentorFeedback,
+          feedback: mentorResult.feedback,
+        },
+      });
       setPhase('result');
     } catch {
       setError('Не удалось подключиться к Oracle. Проверь настройки провайдера.');
       setPhase('reviewing');
     }
-  }, [currentSubmission, mentorFeedback, phase, activeProviders, providerKeys, providers, unlockedSkills, addGold, unlockSkill]);
+  }, [currentSubmission, mentorFeedback, phase, activeProviders, providerKeys, providers, unlockedSkills, addGold, unlockSkill, addArchiveEntry]);
 
   const reset = useCallback(() => {
     setPhase('idle');

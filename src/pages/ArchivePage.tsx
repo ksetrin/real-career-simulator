@@ -59,7 +59,7 @@ const RefactorDrawer = ({
 
   const ageMs = now - new Date(log.date).getTime();
   const isOld = ageMs > 86_400_000;
-  const isDebt = log.type !== 'raid' && isOld && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
+  const isDebt = log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && log.type !== 'mock-interview' && log.type !== 'mentor' && isOld && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   const canRefactor = isDebt && !log.refactored;
 
   const handleRefactorSubmit = () => {
@@ -685,7 +685,7 @@ const ArchiveRightPreview = ({
 
   const ageMs   = now - new Date(log.date).getTime();
   const ageDays = Math.floor(ageMs / 86400000);
-  const isDebt  = log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && ageDays > 0 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
+  const isDebt  = log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && log.type !== 'mock-interview' && log.type !== 'mentor' && ageDays > 0 && log.score < SCORE_PERFECT_THRESHOLD && !log.refactored;
   const isRaid  = log.type === 'raid';
 
   return (
@@ -755,7 +755,7 @@ export const ArchivePage = () => {
   const forgiveTechDebt   = useGameStore(s => s.actions.forgiveTechDebt);
 
   const [now] = useState(() => Date.now());
-  const [filter, setFilter] = useState<'all' | 'debt' | 'refactored' | 'raids' | 'training' | 'studio' | 'daily'>('all');
+  const [filter, setFilter] = useState<'all' | 'debt' | 'refactored' | 'raids' | 'training' | 'studio' | 'daily' | 'mock-interview'>('all');
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [previewLog, setPreviewLog] = useState<ArchiveEntry | null>(null);
@@ -763,7 +763,7 @@ export const ArchivePage = () => {
   const [rowConfirmBurnId, setRowConfirmBurnId] = useState<string | null>(null);
 
   const isDebtEntry = (l: ArchiveEntry) => {
-    if (l.type === 'raid' || l.type === 'daily' || l.type === 'training' || l.type === 'salary-negotiation') return false;
+    if (l.type === 'raid' || l.type === 'daily' || l.type === 'training' || l.type === 'salary-negotiation' || l.type === 'mock-interview' || l.type === 'mentor') return false;
     const ageMs = now - new Date(l.date).getTime();
     return ageMs > 86_400_000 && l.score < SCORE_PERFECT_THRESHOLD && !l.refactored;
   };
@@ -776,7 +776,8 @@ export const ArchivePage = () => {
     else if (filter === 'raids')    { if (l.type !== 'raid') return false; }
     else if (filter === 'training') { if (l.type !== 'training') return false; }
     else if (filter === 'daily')    { if (l.type !== 'daily') return false; }
-    else if (filter === 'studio')   { if (!(['behavioral', 'system-design', 'code-review', 'salary-negotiation'] as string[]).includes(l.type)) return false; }
+    else if (filter === 'mock-interview') { if (l.type !== 'mock-interview') return false; }
+    else if (filter === 'studio')   { if (!(['behavioral', 'system-design', 'code-review', 'salary-negotiation', 'mentor'] as string[]).includes(l.type)) return false; }
     if (categoryFilter && (l.category ?? 'unknown') !== categoryFilter) return false;
     if (search) {
       const s = search.toLowerCase();
@@ -903,9 +904,10 @@ export const ArchivePage = () => {
             ['debt',      `Debt (${techDebt})`],
             ['refactored', `Refactored (${archiveLogs.filter(l => l.refactored).length})`],
             ['raids',     `Raids (${archiveLogs.filter(l => l.type === 'raid').length})`],
-            ['training',  `Training (${archiveLogs.filter(l => l.type === 'training').length})`],
-            ['studio',    `Studio (${archiveLogs.filter(l => ['behavioral', 'system-design', 'code-review', 'salary-negotiation'].includes(l.type)).length})`],
-            ['daily',     `Daily (${archiveLogs.filter(l => l.type === 'daily').length})`],
+            ['training',       `Training (${archiveLogs.filter(l => l.type === 'training').length})`],
+            ['studio',         `Studio (${archiveLogs.filter(l => ['behavioral', 'system-design', 'code-review', 'salary-negotiation', 'mentor'].includes(l.type)).length})`],
+            ['daily',          `Daily (${archiveLogs.filter(l => l.type === 'daily').length})`],
+            ['mock-interview', `Mock (${archiveLogs.filter(l => l.type === 'mock-interview').length})`],
           ] as const).map(([f, label]) => (
             <button
               key={f}
@@ -999,7 +1001,7 @@ export const ArchivePage = () => {
                       </td>
                       <td>
                         <div className="actions">
-                          {!log.refactored && log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && (
+                          {!log.refactored && log.type !== 'raid' && log.type !== 'daily' && log.type !== 'training' && log.type !== 'salary-negotiation' && log.type !== 'mock-interview' && log.type !== 'mentor' && (
                             <button
                               onClick={(e) => { e.stopPropagation(); setRefactoringLog(log); setPreviewLog(log); }}
                               className="btn-mini teal"

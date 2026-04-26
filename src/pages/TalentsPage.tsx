@@ -725,7 +725,7 @@ const MatrixRight = ({
                   <div className="v" style={{ fontSize: 12, lineHeight: 1.5 }}>{gradeResult.feedback}</div>
                   {gradeResult.passed && <div style={{ marginTop: 8 }}><span className="stamp approved" style={{ fontSize: 9 }}>Skill Unlocked</span></div>}
                   {!gradeResult.passed && (
-                    <button className="btn btn-ghost btn-sm" onClick={() => { setGradeResult(null); setUserAnswer(''); }} style={{ marginTop: 8 }}>
+                    <button className="btn btn-ghost btn-sm" onClick={() => { resetChallengeState(); }} style={{ marginTop: 8 }}>
                       Try Again
                     </button>
                   )}

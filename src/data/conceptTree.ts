@@ -474,7 +474,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     description: 'Разница между == и ===, undefined и null, особенности работы с NaN',
     category: 'javascript',
     requires: [],
-    questionIds: ['js_003', 'js_004', 'js_006'],
+    questionIds: ['js_004', 'js_003', 'js_006'],
     tier: 1,
   },
   {

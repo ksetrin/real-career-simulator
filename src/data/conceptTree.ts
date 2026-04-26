@@ -455,7 +455,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     description: 'Разница между примитивами и ссылочными типами, работа оператора typeof',
     category: 'javascript',
     requires: [],
-    questionIds: ['js_002', 'js_005', 'js_027', 'js_076'],
+    questionIds: ['js_002', 'js_076', 'js_005', 'js_027'],
     tier: 1,
   },
   {

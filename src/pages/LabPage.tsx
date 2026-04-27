@@ -94,6 +94,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   const userInput = useGameStore(s => s.conceptSelfAssessments[concept.id] ?? '');
   const setConceptSelfAssessment = useGameStore(s => s.actions.setConceptSelfAssessment);
   const addConceptSelfAssessmentHistoryEntry = useGameStore(s => s.actions.addConceptSelfAssessmentHistoryEntry);
+  const selfHistory = useGameStore(s => (s.conceptSelfAssessmentHistory as Record<string, Array<{date: string; text: string}>>)[concept.id] ?? []);
 
   const quizState = useGameStore(s => s.conceptQuizStates[concept.id]);
   const setConceptQuizState = useGameStore(s => s.actions.setConceptQuizState);
@@ -607,6 +608,23 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                   padding: '12px 14px', outline: 'none', transition: '80ms',
                 }}
               />
+              {selfHistory.length > 0 && (
+                <div style={{ marginTop: 8 }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.12em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 4 }}>
+                    ИСТОРИЯ · ЧТО ВЫ ЗНАЛИ
+                  </div>
+                  {[...selfHistory].reverse().slice(0, 5).map((entry, i) => (
+                    <div key={i} style={{ display: 'flex', gap: 8, padding: '4px 0', borderTop: '1px dashed var(--line-soft)', alignItems: 'flex-start' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', flexShrink: 0, marginTop: 1 }}>
+                        {new Date(entry.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}
+                      </span>
+                      <span style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--ink-04)', lineHeight: 1.4 }}>
+                        {entry.text.length > 120 ? entry.text.slice(0, 120) + '…' : entry.text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
               <button
                 className="update-btn"
                 onClick={() => generate(concept, primaryQ, userInput)}

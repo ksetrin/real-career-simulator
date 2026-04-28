@@ -94,7 +94,8 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
   const userInput = useGameStore(s => s.conceptSelfAssessments[concept.id] ?? '');
   const setConceptSelfAssessment = useGameStore(s => s.actions.setConceptSelfAssessment);
   const addConceptSelfAssessmentHistoryEntry = useGameStore(s => s.actions.addConceptSelfAssessmentHistoryEntry);
-  const selfHistory = useGameStore(s => (s.conceptSelfAssessmentHistory as Record<string, Array<{date: string; text: string}>>)[concept.id] ?? []);
+  const selfHistoryRaw = useGameStore(s => (s.conceptSelfAssessmentHistory as Record<string, Array<{date: string; text: string}>> | undefined)?.[concept.id]);
+  const selfHistory = selfHistoryRaw ?? [];
 
   const quizState = useGameStore(s => s.conceptQuizStates[concept.id]);
   const setConceptQuizState = useGameStore(s => s.actions.setConceptQuizState);

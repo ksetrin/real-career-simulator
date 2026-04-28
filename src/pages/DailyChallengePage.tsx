@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useDailyChallenge } from '../features/daily-challenge/model/useDailyChallenge';
 import { AnswerPanel } from '../features/answer-session';

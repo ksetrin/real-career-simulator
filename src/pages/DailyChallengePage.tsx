@@ -125,24 +125,111 @@ export const DailyChallengePage = () => {
   const currentStep = phase === 'quiz' ? quizIndex : QUIZ_COUNT;
   const steps = [...Array.from({ length: QUIZ_COUNT }, (_, i) => `Quiz ${i + 1}`), 'Challenge'];
 
+  const [countdown, setCountdown] = useState('');
+  useEffect(() => {
+    if (!isCompleted) return;
+    const tick = () => {
+      const now = new Date();
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0);
+      const diff = midnight.getTime() - now.getTime();
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      setCountdown(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`);
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [isCompleted]);
+
   if (isCompleted) {
+    const quizTotal = QUIZ_COUNT;
+    const qCorrect = todayProgress?.answers.filter(a => a?.isCorrect).length ?? 0;
     return (
       <PanelLayout>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, textAlign: 'center', height: '100%' }}>
-          <div className="brand" style={{ flexDirection: 'column', gap: 16 }}>
-            <div className="brand-dial" style={{ width: 64, height: 64 }}><span className="glyph t-display" style={{ fontSize: 32 }}>✓</span></div>
-            <div className="wordmark" style={{ textAlign: 'center' }}>
-              <div className="wordmark-top t-display" style={{ fontSize: 24 }}>Daily Complete</div>
-              <div className="wordmark-sub">Challenge Conquered</div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', padding: '0 24px', gap: 0 }}>
+
+          {/* Glow ring + checkmark */}
+          <div style={{ position: 'relative', width: 80, height: 80, marginBottom: 24 }}>
+            <div style={{
+              position: 'absolute', inset: 0, borderRadius: '50%',
+              background: 'radial-gradient(circle, color-mix(in srgb, var(--teal) 25%, transparent) 0%, transparent 70%)',
+              animation: 'pulse-soft 2s ease-in-out infinite',
+            }} />
+            <div style={{
+              width: 80, height: 80, borderRadius: '50%',
+              border: '2px solid var(--teal)',
+              background: 'var(--teal-bed)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: '0 0 20px color-mix(in srgb, var(--teal) 40%, transparent)',
+            }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 32, color: 'var(--teal)', lineHeight: 1 }}>✓</span>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
-            {streak > 0 && <span className="pill-tag amber">{streak} DAY STREAK</span>}
+
+          {/* Title */}
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, letterSpacing: '0.12em', color: 'var(--ink-00)', textAlign: 'center', lineHeight: 1 }}>
+            DAILY COMPLETE
           </div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.04em', maxWidth: 300, lineHeight: 1.6 }}>
-            Return tomorrow for the next challenge. No Focus consumed.
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.3em', color: 'var(--teal)', textTransform: 'uppercase', marginTop: 6, marginBottom: 28 }}>
+            Challenge Conquered
           </div>
-          <button className="cta-jumbo" style={{ padding: '0 30px' }} onClick={() => setCurrentView('dashboard')}>
+
+          {/* Stats row */}
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginBottom: 28, flexWrap: 'wrap' }}>
+            {streak > 0 && (
+              <div style={{
+                background: 'var(--amber-bed)', border: '1px solid var(--amber-dim)',
+                borderRadius: 'var(--r-sm)', padding: '8px 16px', textAlign: 'center',
+              }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--amber)', lineHeight: 1 }}>{streak}</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--amber)', marginTop: 3 }}>DAY STREAK</div>
+              </div>
+            )}
+            <div style={{
+              background: 'var(--teal-bed)', border: '1px solid var(--teal-dim)',
+              borderRadius: 'var(--r-sm)', padding: '8px 16px', textAlign: 'center',
+            }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--teal)', lineHeight: 1 }}>{qCorrect}<span style={{ fontSize: 13, opacity: 0.6 }}>/{quizTotal}</span></div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--teal)', marginTop: 3 }}>QUIZ SCORE</div>
+            </div>
+            {goldReward > 0 && (
+              <div style={{
+                background: 'var(--bg-02)', border: '1px solid var(--line)',
+                borderRadius: 'var(--r-sm)', padding: '8px 16px', textAlign: 'center',
+              }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--ink-00)', lineHeight: 1 }}>+{goldReward}</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--ink-04)', marginTop: 3 }}>◈ EARNED</div>
+              </div>
+            )}
+          </div>
+
+          {/* Countdown */}
+          <div style={{
+            background: 'var(--bg-01)', border: '1px solid var(--line)',
+            borderRadius: 'var(--r-md)', padding: '16px 32px',
+            textAlign: 'center', marginBottom: 28, minWidth: 220,
+          }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', color: 'var(--ink-05)', marginBottom: 8, textTransform: 'uppercase' }}>
+              Next Challenge In
+            </div>
+            <div style={{
+              fontFamily: 'var(--font-display)', fontSize: 36, letterSpacing: '0.06em',
+              color: 'var(--orchid)', lineHeight: 1,
+              textShadow: '0 0 16px color-mix(in srgb, var(--orchid) 50%, transparent)',
+              fontVariantNumeric: 'tabular-nums',
+            }}>
+              {countdown}
+            </div>
+          </div>
+
+          {/* Footer hint */}
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em', textAlign: 'center', marginBottom: 20 }}>
+            No Focus consumed · Results saved to Archive
+          </div>
+
+          <button className="cta-jumbo" style={{ padding: '0 40px' }} onClick={() => setCurrentView('dashboard')}>
             Return to Vault <span className="arrow">›</span>
           </button>
         </div>

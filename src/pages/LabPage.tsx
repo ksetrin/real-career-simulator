@@ -22,6 +22,11 @@ import { useLabAltExplanation } from '../features/lab-explanation/model/useLabAl
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 import { QuizCard, checkQuizCorrectness } from '../entities/quiz';
 
+function getYouTubeId(url: string): string | null {
+  const m = url.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
 const TIER_META = {
   1: { label: 'Foundation',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
   2: { label: 'Core',         color: 'var(--amber)',  dim: 'var(--amber-dim)'  },
@@ -581,6 +586,29 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
               <div>
                 <span className="section-label" style={{ marginTop: 0 }}>ВОПРОС ДЛЯ ПРАКТИКИ</span>
                 <div className="practice-q">{primaryQ.question}</div>
+              </div>
+            )}
+
+            {concept.links && concept.links.some(l => getYouTubeId(l)) && (
+              <div>
+                <span className="section-label" style={{ marginTop: 0 }}>ВИДЕО</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {concept.links.map((url, i) => {
+                    const vid = getYouTubeId(url);
+                    if (!vid) return null;
+                    return (
+                      <div key={i} style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', borderRadius: 'var(--r-sm)', overflow: 'hidden', border: '1px solid var(--line)' }}>
+                        <iframe
+                          src={`https://www.youtube.com/embed/${vid}`}
+                          title={`video-${i}`}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             )}
 

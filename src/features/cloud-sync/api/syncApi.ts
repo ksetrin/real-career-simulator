@@ -2,6 +2,11 @@ import { initializeApp, getApp, getApps } from 'firebase/app';
 import { getFirestore, doc, setDoc, getDoc, onSnapshot, serverTimestamp, Firestore } from 'firebase/firestore';
 import { exportSave } from '../../../shared/utils/saveManager';
 
+const isLocalhost = typeof window !== 'undefined' && (
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1'
+);
+
 const firebaseConfig = {
   apiKey: "AIzaSyC7UPeJ2rt6BkXuCN34dx2CoEN5KS7lJMQ",
   authDomain: "idle-interview-defense.firebaseapp.com",
@@ -25,6 +30,7 @@ export const initializeFirebase = (): Firestore => {
  * Pushes the current local Base64 state to saves/BACKUP_{deviceId} for auto-backup recovery.
  */
 export const pushAutoBackup = async (deviceId: string): Promise<void> => {
+  if (isLocalhost) return;
   try {
     const firestoreDb = initializeFirebase();
     const data = exportSave();
@@ -41,6 +47,7 @@ export const pushAutoBackup = async (deviceId: string): Promise<void> => {
  * Fetches a backup from saves/BACKUP_{deviceId}. Returns the Base64 save string or null.
  */
 export const fetchAutoBackup = async (deviceId: string): Promise<string | null> => {
+  if (isLocalhost) return null;
   try {
     const firestoreDb = initializeFirebase();
     const snapshot = await getDoc(doc(firestoreDb, 'saves', `BACKUP_${deviceId}`));
@@ -58,6 +65,7 @@ export const fetchAutoBackup = async (deviceId: string): Promise<string | null> 
  * snapshot is older than 48h — so this collection holds a stable "two-day-old" save.
  */
 export const pushDailySnapshot = async (deviceId: string): Promise<void> => {
+  if (isLocalhost) return;
   try {
     const firestoreDb = initializeFirebase();
     const data = exportSave();
@@ -74,6 +82,7 @@ export const pushDailySnapshot = async (deviceId: string): Promise<void> => {
  * Fetches a rolling snapshot from saves/SNAPSHOT_{deviceId}. Returns the Base64 save string or null.
  */
 export const fetchDailySnapshot = async (deviceId: string): Promise<string | null> => {
+  if (isLocalhost) return null;
   try {
     const firestoreDb = initializeFirebase();
     const snapshot = await getDoc(doc(firestoreDb, 'saves', `SNAPSHOT_${deviceId}`));
@@ -90,6 +99,7 @@ export const fetchDailySnapshot = async (deviceId: string): Promise<string | nul
  * Pushes the current local Base64 state to the Firestore document saves/{syncCode}.
  */
 export const pushState = async (syncCode: string): Promise<void> => {
+  if (isLocalhost) return;
   try {
     const firestoreDb = initializeFirebase();
     const data = exportSave();
@@ -114,6 +124,7 @@ export const listenState = (
   syncCode: string,
   onUpdate: (cloudData: string) => void
 ): (() => void) => {
+  if (isLocalhost) return () => {};
   try {
     const firestoreDb = initializeFirebase();
     const saveDocRef = doc(firestoreDb, 'saves', syncCode);

@@ -13,6 +13,18 @@ const HALLUCINATION_PATTERNS = [
   /фоновая музыка/i,
   /background music/i,
   /soft music/i,
+  // Whisper silence hallucinations — short filler phrases generated for empty/near-silent audio
+  /^\s*thank you[.!,]?\s*$/i,
+  /^\s*thanks[.!,]?\s*$/i,
+  /^\s*okay[.!,]?\s*$/i,
+  /^\s*ok[.!,]?\s*$/i,
+  /^\s*you[.!,]?\s*$/i,
+  /^\s*bye[.!,]?\s*$/i,
+  /^\s*goodbye[.!,]?\s*$/i,
+  /^\s*hmm+[.!,]?\s*$/i,
+  /^\s*uh+[.!,]?\s*$/i,
+  /^\s*um+[.!,]?\s*$/i,
+  /^\s*[.…,!?]+\s*$/,
 ];
 
 export const isHallucination = (text: string): boolean => {

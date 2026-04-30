@@ -622,11 +622,6 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
               <VoiceTextarea
                 value={userInput}
                 onChangeValue={text => setConceptSelfAssessment(concept.id, text)}
-                onBlur={() => {
-                  if (userInput.trim()) {
-                    addConceptSelfAssessmentHistoryEntry(concept.id, { date: new Date().toISOString(), text: userInput });
-                  }
-                }}
                 placeholder="Я знаю что... / Не уверен в... / Совсем не понимаю..."
                 rows={3}
                 style={{
@@ -656,7 +651,12 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
               )}
               <button
                 className="update-btn"
-                onClick={() => generate(concept, primaryQ, userInput)}
+                onClick={() => {
+                  if (userInput.trim()) {
+                    addConceptSelfAssessmentHistoryEntry(concept.id, { date: new Date().toISOString(), text: userInput });
+                  }
+                  generate(concept, primaryQ, userInput);
+                }}
                 disabled={loading}
                 style={{ borderColor: tier.dim, color: tier.color, background: `color-mix(in srgb, ${tier.color} 10%, transparent)`, opacity: loading ? 0.6 : 1 }}
               >

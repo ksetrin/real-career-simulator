@@ -58,8 +58,8 @@ class SoundEffects {
     if (!this.ctx) return;
     try {
       const t = this.ctx.currentTime;
-      this.osc('square', 1200, 280, 0.05, 0.001, t, 0.012);
-      this.osc('sine',   150,  55,  0.07, 0.001, t, 0.028);
+      this.osc('square', 1200, 280, 0.03, 0.001, t, 0.012);
+      this.osc('sine',   150,  55,  0.04, 0.001, t, 0.028);
     } catch { /* silent */ }
   }
 
@@ -74,10 +74,10 @@ class SoundEffects {
       const step  = 0.075;
       notes.forEach((freq, i) => {
         const isLast = i === notes.length - 1;
-        this.osc('triangle', freq, freq, 0.18, 0.001, t + i * step, isLast ? 0.32 : step + 0.01);
+        this.osc('triangle', freq, freq, 0.10, 0.001, t + i * step, isLast ? 0.22 : step + 0.01);
       });
       // Warm sine pad underneath final note for richness
-      this.osc('sine', 523.25, 523.25, 0.04, 0.001, t + 3 * step, 0.35);
+      this.osc('sine', 523.25, 523.25, 0.02, 0.001, t + 3 * step, 0.25);
     } catch { /* silent */ }
   }
 
@@ -88,8 +88,8 @@ class SoundEffects {
     if (!this.ctx) return;
     try {
       const t = this.ctx.currentTime;
-      this.osc('sawtooth', 220, 90, 0.22, 0.001, t,        0.19, 'lin');
-      this.osc('sawtooth', 165, 65, 0.18, 0.001, t + 0.12, 0.19, 'lin');
+      this.osc('sawtooth', 220, 90, 0.12, 0.001, t,        0.15, 'lin');
+      this.osc('sawtooth', 165, 65, 0.09, 0.001, t + 0.10, 0.15, 'lin');
     } catch { /* silent */ }
   }
 
@@ -101,9 +101,9 @@ class SoundEffects {
     try {
       const t = this.ctx.currentTime;
       // Root sweep
-      this.osc('sine', 180, 900,  0.07, 0.001, t, 0.45);
+      this.osc('sine', 180, 900,  0.04, 0.001, t, 0.35);
       // Fifth above (×1.5)
-      this.osc('sine', 270, 1350, 0.03, 0.001, t, 0.45);
+      this.osc('sine', 270, 1350, 0.02, 0.001, t, 0.35);
     } catch { /* silent */ }
   }
 
@@ -117,12 +117,12 @@ class SoundEffects {
       const arp  = [392, 494, 587, 784, 988]; // G4 B4 D5 G5 B5
       const step = 0.065;
       arp.forEach((freq, i) => {
-        this.osc('sine', freq, freq, 0.20, 0.001, t + i * step, step + 0.04);
+        this.osc('sine', freq, freq, 0.11, 0.001, t + i * step, step + 0.04);
       });
       // Held triad: G4 + D5 + G5
       const chordStart = t + arp.length * step + 0.02;
-      [[392, 0.12], [587, 0.09], [784, 0.07]].forEach(([freq, gain]) => {
-        this.osc('sine', freq as number, freq as number, gain as number, 0.001, chordStart, 0.55);
+      [[392, 0.06], [587, 0.05], [784, 0.04]].forEach(([freq, gain]) => {
+        this.osc('sine', freq as number, freq as number, gain as number, 0.001, chordStart, 0.40);
       });
     } catch { /* silent */ }
   }
@@ -134,8 +134,8 @@ class SoundEffects {
     if (!this.ctx) return;
     try {
       const t = this.ctx.currentTime;
-      this.osc('sine', 800,  800,  0.14, 0.001, t,        0.10);
-      this.osc('sine', 1200, 1200, 0.10, 0.001, t + 0.07, 0.22);
+      this.osc('sine', 800,  800,  0.08, 0.001, t,        0.10);
+      this.osc('sine', 1200, 1200, 0.06, 0.001, t + 0.07, 0.18);
     } catch { /* silent */ }
   }
 }

@@ -562,6 +562,73 @@ export const teachConceptAltAngleWithOracle = async (
   throw new Error('All Oracle connections failed.');
 };
 
+export const askConceptFollowUpWithOracle = async (
+  conceptLabel: string,
+  originalExplanation: string,
+  followUpQuestion: string,
+  activeProviders: string[],
+  providerKeys: Record<string, string>,
+  providers: LLMProvider[]
+): Promise<string> => {
+  const SYSTEM_PROMPT = `ТЫ — Senior-инженер и технический ментор. Ты уже дал объяснение концепта коллеге. Теперь он задаёт уточняющий вопрос.
+
+ПРАВИЛА:
+1. Отвечай строго на заданный вопрос — не повторяй всё объяснение заново.
+2. Лаконично и плотно, без воды. Максимум 100–150 слов.
+3. Если нужен пример кода — не более 6 строк.
+4. Строго на русском языке.`;
+
+  const userMsg = `Концепт: ${conceptLabel}
+
+Твоё объяснение, которое ты уже дал:
+${originalExplanation}
+
+Уточняющий вопрос разработчика: ${followUpQuestion}`;
+
+  for (let i = 0; i < activeProviders.length; i++) {
+    const providerId = activeProviders[i];
+    const provider = providers.find(p => p.id === providerId);
+    if (!provider) continue;
+
+    try {
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'loading', provider: provider.name } }));
+      const response = await fetch(provider.baseUrl, {
+        method: 'POST',
+        headers: buildHeaders(provider, providerKeys),
+        body: JSON.stringify({
+          model: provider.defaultModel,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            { role: 'user', content: userMsg },
+          ],
+          temperature: 0.5,
+        }),
+      });
+
+      if (!response.ok) {
+        const nextProviderId = activeProviders[i + 1];
+        const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+        window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+        continue;
+      }
+
+      const data = (await response.json()) as OracleResponse;
+      let content = data.choices[0].message.content;
+      content = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'idle' } }));
+      return content;
+    } catch (err) {
+      console.warn(`[Oracle] Provider "${provider.name}" failed follow-up:`, err);
+      const nextProviderId = activeProviders[i + 1];
+      const nextProvider = nextProviderId ? providers.find(p => p.id === nextProviderId)?.name : 'None';
+      window.dispatchEvent(new CustomEvent('oracle-status', { detail: { status: 'fallback', failedProvider: provider.name, nextProvider } }));
+    }
+  }
+
+  throw new Error('All Oracle connections failed.');
+};
+
 export const evaluateRaidWithOracle = async (
   questions: Question[],
   answers: string[],

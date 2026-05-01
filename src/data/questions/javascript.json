@@ -117,7 +117,8 @@
     "category": "javascript",
     "minLevel": 2,
     "question": "Что такое Promise? Какие состояния он имеет и как работает цепочка .then()?",
-    "answer": "Promise — объект, представляющий асинхронную операцию. Состояния: pending (ожидание), fulfilled (выполнен), rejected (отклонён) — меняются только один раз. .then(onFulfilled, onRejected) возвращает новый Promise: возвращаемое значение из обработчика становится результатом следующего. .catch(fn) — аналог .then(null, fn). .finally(fn) выполняется в любом случае, не меняет результат. Промисы решают callback hell и гарантируют асинхронность обработчиков."
+    "answer": "Promise — объект, представляющий асинхронную операцию. Состояния: pending (ожидание), fulfilled (выполнен), rejected (отклонён) — меняются только один раз. .then(onFulfilled, onRejected) возвращает новый Promise: возвращаемое значение из обработчика становится результатом следующего. .catch(fn) — аналог .then(null, fn). .finally(fn) выполняется в любом случае, не меняет результат. Промисы решают callback hell и гарантируют асинхронность обработчиков.",
+    "links": ["https://www.youtube.com/watch?v=8COR8k0ww5k"]
   },
   {
     "id": "js_016",
@@ -317,7 +318,8 @@
     "category": "javascript",
     "minLevel": 4,
     "question": "Что такое AbortController и как его использовать для отмены fetch-запросов?",
-    "answer": "AbortController — API для отмены асинхронных операций. controller = new AbortController(), сигнал controller.signal передаётся в fetch: fetch(url, { signal: controller.signal }). При вызове controller.abort() fetch отклоняет промис с AbortError. Паттерн в React useEffect: const controller = new AbortController(); fetch(url, { signal: controller.signal }).catch(e => { if (e.name !== 'AbortError') handleError(e); }); return () => controller.abort(). Это решает race condition при быстрой смене зависимостей. Работает также с XMLHttpRequest, ReadableStream."
+    "answer": "AbortController — API для отмены асинхронных операций. controller = new AbortController(), сигнал controller.signal передаётся в fetch: fetch(url, { signal: controller.signal }). При вызове controller.abort() fetch отклоняет промис с AbortError. Паттерн в React useEffect: const controller = new AbortController(); fetch(url, { signal: controller.signal }).catch(e => { if (e.name !== 'AbortError') handleError(e); }); return () => controller.abort(). Это решает race condition при быстрой смене зависимостей. Работает также с XMLHttpRequest, ReadableStream.",
+    "links": ["https://www.youtube.com/watch?v=cwToXW32tbA"]
   },
   {
     "id": "js_047",
@@ -725,7 +727,8 @@
     "category": "javascript",
     "minLevel": 3,
     "question": "Как реализовать простой Event Emitter (Observer pattern) с методами on, off и emit?",
-    "answer": "Event Emitter — это объект, позволяющий подписываться на события и вызывать колбэки при их возникновении. Реализация: 1. Хранить список слушателей (listeners) в виде объекта, где ключ — имя события, а значение — массив функций. 2. Метод `on(event, callback)`: добавляет callback в массив для данного события. 3. Метод `off(event, callback)`: удаляет конкретный callback из массива события. 4. Метод `emit(event, ...args)`: проходит по массиву слушателей события и вызывает каждый с переданными аргументами. Важно обрабатывать случаи, когда событие еще не зарегистрировано (создавать пустой массив). Для поддержки multiple listeners и отписки конкретного слушателя нужно хранить массивы, а не одну функцию."
+    "answer": "Event Emitter — это объект, позволяющий подписываться на события и вызывать колбэки при их возникновении. Реализация: 1. Хранить список слушателей (listeners) в виде объекта, где ключ — имя события, а значение — массив функций. 2. Метод `on(event, callback)`: добавляет callback в массив для данного события. 3. Метод `off(event, callback)`: удаляет конкретный callback из массива события. 4. Метод `emit(event, ...args)`: проходит по массиву слушателей события и вызывает каждый с переданными аргументами. Важно обрабатывать случаи, когда событие еще не зарегистрировано (создавать пустой массив). Для поддержки multiple listeners и отписки конкретного слушателя нужно хранить массивы, а не одну функцию.",
+    "links": ["https://www.youtube.com/watch?v=8uouGwuNTcM"]
   },
   {
     "id": "js_098",

@@ -39,6 +39,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: [],
     questionIds: ['react_001'],
     tier: 1,
+    links: ['https://www.youtube.com/watch?v=aXLIuywDiwU']
   },
   {
     id: 'components-props',
@@ -66,6 +67,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['components-props'],
     questionIds: ['react_004'],
     tier: 1,
+    links: ['https://www.youtube.com/watch?v=gb-93KcTRFo', 'https://www.youtube.com/watch?v=Ph4OW2zszL4']
   },
 
   // ── TIER 2 · Core Hooks ───────────────────────────────────────────────────
@@ -506,6 +508,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['js-functions-basic'],
     questionIds: ['js_008', 'js_010', 'js_061', 'js_081', 'js_111', 'js_114', 'js_052'],
     tier: 2,
+    links: ["https://www.youtube.com/watch?v=4j0F3o4bwdY"]
   },
   {
     id: 'js-arrow-functions',
@@ -573,6 +576,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['js-this-context'],
     questionIds: ['js_011', 'js_117'],
     tier: 3,
+    links: ["https://www.youtube.com/watch?v=FidfO29sIuc"]
   },
   {
     id: 'js-event-loop-basic',
@@ -591,6 +595,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['js-event-loop-basic'],
     questionIds: ['js_015', 'js_090', 'js_104', 'js_022'],
     tier: 3,
+    links: ['https://www.youtube.com/watch?v=Fk2hYsaApQM', 'https://www.youtube.com/watch?v=S-2ywJqD0Yk']
   },
   {
     id: 'js-async-await',
@@ -600,6 +605,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['js-promises'],
     questionIds: ['js_016', 'js_093', 'js_118', 'js_053'],
     tier: 3,
+    links: ["https://www.youtube.com/watch?v=jbqr-04NLZ0"]
   },
   {
     id: 'js-map-set',
@@ -618,6 +624,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['js-prototypes'],
     questionIds: ['js_120', 'js_121', 'js_123', 'js_107'],
     tier: 3,
+    links: ["https://www.youtube.com/watch?v=P2D647LZWAk"]
   },
   {
     id: 'js-debounce-throttle',
@@ -648,6 +655,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['js-promises'],
     questionIds: ['js_021', 'js_041', 'js_058', 'js_062', 'js_070', 'js_072', 'js_083', 'js_109', 'js_122', 'js_054'],
     tier: 4,
+    links: ["https://www.youtube.com/watch?v=a0FDGbofzYA"]
   },
   {
     id: 'js-v8-internals',
@@ -666,6 +674,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['js-scope-closures'],
     questionIds: ['js_032', 'js_047', 'js_097', 'js_050'],
     tier: 4,
+    links: ['https://www.youtube.com/watch?v=8uouGwuNTcM']
   },
   {
     id: 'js-meta-programming',
@@ -723,6 +732,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['ts-basics'],
     questionIds: ['ts_003', 'ts_037', 'ts_041', 'ts_063'],
     tier: 1,
+    links: ['https://www.youtube.com/watch?v=hGdx0hpZsvs']
   },
   {
     id: 'ts-special-types',
@@ -1158,6 +1168,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['arch-fsd'],
     questionIds: ['arch_009', 'arch_032', 'arch_038', 'arch_042', 'arch_053', 'arch_061', 'arch_065'],
     tier: 4,
+    links: ["https://www.youtube.com/watch?v=u7-Pxs04rnI", "https://www.youtube.com/watch?v=L09HFuD6T8Y"]
   },
   {
     id: 'arch-module-federation',
@@ -2364,6 +2375,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: [],
     questionIds: ['web_005', 'web_031', 'web_077', 'web_092'],
     tier: 1,
+    links: ['https://www.youtube.com/watch?v=gJ8eap7dx4Y']
   },
   {
     id: 'wb-semantic-html',
@@ -2598,6 +2610,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['wb-state-data'],
     questionIds: ['web_082'],
     tier: 4,
+    links: ["https://www.youtube.com/watch?v=u7-Pxs04rnI", "https://www.youtube.com/watch?v=L09HFuD6T8Y"]
   },
   {
     id: 'wb-bundlers',

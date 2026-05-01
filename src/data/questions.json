@@ -1977,7 +1977,8 @@
     "id": "js_046",
     "category": "javascript",
     "topic": "AbortController",
-    "question": "Что такое AbortController и как его использовать для отмены fetch-запросов?"
+    "question": "Что такое AbortController и как его использовать для отмены fetch-запросов?",
+    "links": ["https://www.youtube.com/watch?v=cwToXW32tbA"]
   },
   {
     "id": "js_047",

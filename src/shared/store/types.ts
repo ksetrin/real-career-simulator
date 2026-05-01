@@ -138,6 +138,7 @@ export interface PlayerSlice {
     score: number;
     feedback: string;
     mentorExplanation: string;
+    rubric?: { correctness: number; examples: number; tradeoffs: number; depth: number };
   }>;
   conceptExamHistory: Record<string, Array<{
     date: string;
@@ -160,6 +161,7 @@ export interface PlayerSlice {
     score: number;
     feedback: string;
     mentorExplanation: string;
+    rubric?: { correctness: number; examples: number; tradeoffs: number; depth: number };
   }) => void;
   resetConceptExamResult: (conceptId: string) => void;
   addConceptExamHistoryEntry: (conceptId: string, entry: {

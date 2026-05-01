@@ -458,6 +458,32 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>/100</div>
                 </div>
 
+                {examResult.rubric && (
+                  <div className="rail-card">
+                    <div className="rt">
+                      <span>RUBRIC · 4 DIMENSIONS</span>
+                      <span className="grow" />
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 16, fontWeight: 700, color: 'var(--teal)' }}>{examResult.score}</span>
+                    </div>
+                    <div className="rubric" style={{ marginTop: 8 }}>
+                      {[
+                        { key: 'correctness', label: 'Точность',    val: examResult.rubric.correctness },
+                        { key: 'examples',    label: 'Примеры',     val: examResult.rubric.examples },
+                        { key: 'tradeoffs',   label: 'Компромиссы', val: examResult.rubric.tradeoffs },
+                        { key: 'depth',       label: 'Глубина',     val: examResult.rubric.depth },
+                      ].map(dim => {
+                        const status = dim.val >= 85 ? 'ok' : dim.val >= 70 ? 'warn' : 'crit';
+                        return (
+                          <div key={dim.key} className={`dim ${status}`}>
+                            <div className="nm"><span>{dim.label}</span><span className="v">{dim.val}%</span></div>
+                            <div className="bar"><div className="f" style={{ width: `${dim.val}%` }} /></div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {examResult.score >= 55 && (
                   <div style={{
                     padding: '8px 12px', borderRadius: 'var(--r-sm)',

@@ -37,6 +37,7 @@ export function useLabExam() {
         score: evaluation.score,
         feedback: evaluation.feedback,
         mentorExplanation: evaluation.mentorExplanation ?? '',
+        rubric: evaluation.rubric,
       });
       addConceptExamHistoryEntry(conceptId, {
         date: new Date().toISOString(),

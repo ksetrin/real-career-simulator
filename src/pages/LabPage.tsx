@@ -120,7 +120,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
           loading: quizExplLoading, reset: resetQuizExpl }         = useQuizExplanation();
   const tts                                                        = useLabTts();
   const { generateAngle, scenarioText, contrastText, scenarioLoading, contrastLoading, scenarioError, contrastError } = useLabAltExplanation();
-  const { messages: followUpMessages, input: followUpInput, setInput: setFollowUpInput, loading: followUpLoading, error: followUpError, ask: askFollowUp, reset: resetFollowUp } = useLabFollowUp();
+  const { input: followUpInput, setInput: setFollowUpInput, loading: followUpLoading, error: followUpError, ask: askFollowUp, reset: resetFollowUp } = useLabFollowUp();
 
   useEffect(() => {
     resetFollowUp();
@@ -129,10 +129,8 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
   const handleFollowUp = useCallback(async () => {
     if (!followUpInput.trim() || !storedExplanation) return;
-    const q = followUpInput.trim();
-    setFollowUpInput('');
-    await askFollowUp(concept.label, storedExplanation, q);
-  }, [followUpInput, storedExplanation, askFollowUp, concept.label, setFollowUpInput]);
+    await askFollowUp(concept.id, concept.label, storedExplanation, followUpInput.trim(), userInput);
+  }, [followUpInput, storedExplanation, askFollowUp, concept.id, concept.label, userInput]);
 
   const examQId = concept.questionIds[examAttempt % concept.questionIds.length];
   const primaryQ: Question | undefined = allQuestions.find(q => String(q.id) === examQId);
@@ -751,45 +749,28 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
                 <div style={{ marginTop: 14, borderTop: '1px solid var(--line)', paddingTop: 12 }}>
                   <span className="section-label" style={{ marginTop: 0 }}>УТОЧНЯЮЩИЙ ВОПРОС</span>
-                  {followUpMessages.map((msg, i) => (
-                    <div key={i} style={{ marginBottom: 12, borderLeft: '2px solid var(--teal-dim)', paddingLeft: 10 }}>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', marginBottom: 4, letterSpacing: '0.04em' }}>— {msg.question}</div>
-                      <div className="markdown-body" style={{ fontSize: 13, lineHeight: 1.65, color: 'var(--ink-02)' }}>
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.answer}</ReactMarkdown>
-                      </div>
-                    </div>
-                  ))}
-                  <div style={{ display: 'flex', gap: 6, marginTop: 8, alignItems: 'flex-end' }}>
-                    <textarea
-                      value={followUpInput}
-                      onChange={e => setFollowUpInput(e.target.value)}
-                      onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void handleFollowUp(); } }}
-                      placeholder="Что непонятно из объяснения?"
-                      rows={2}
-                      style={{
-                        flex: 1, boxSizing: 'border-box', resize: 'none',
-                        background: 'var(--bg-00)', border: '1px solid var(--line)',
-                        borderRadius: 'var(--r-sm)', color: 'var(--ink-01)',
-                        fontFamily: 'var(--font-sans)', fontSize: 12,
-                        padding: '8px 10px', outline: 'none',
-                      }}
-                    />
-                    <button
-                      onClick={() => void handleFollowUp()}
-                      disabled={followUpLoading || !followUpInput.trim()}
-                      style={{
-                        appearance: 'none', background: 'none', cursor: followUpLoading || !followUpInput.trim() ? 'default' : 'pointer',
-                        border: '1px solid var(--teal-dim)', borderRadius: 'var(--r-sm)',
-                        padding: '0 12px', height: 56, minWidth: 40,
-                        fontFamily: 'var(--font-mono)', fontSize: 13,
-                        color: followUpLoading || !followUpInput.trim() ? 'var(--ink-05)' : 'var(--teal)',
-                        opacity: followUpLoading || !followUpInput.trim() ? 0.5 : 1,
-                        transition: '120ms', flexShrink: 0,
-                      }}
-                    >
-                      {followUpLoading ? '◌' : '→'}
-                    </button>
-                  </div>
+                  <textarea
+                    value={followUpInput}
+                    onChange={e => setFollowUpInput(e.target.value)}
+                    onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void handleFollowUp(); } }}
+                    placeholder="Что непонятно из объяснения?"
+                    rows={2}
+                    style={{
+                      width: '100%', boxSizing: 'border-box', resize: 'none',
+                      background: 'var(--bg-00)', border: '1px solid var(--line)',
+                      borderRadius: 'var(--r-sm)', color: 'var(--ink-01)',
+                      fontFamily: 'var(--font-sans)', fontSize: 12,
+                      padding: '8px 10px', outline: 'none',
+                    }}
+                  />
+                  <button
+                    onClick={() => void handleFollowUp()}
+                    disabled={followUpLoading || !followUpInput.trim()}
+                    className="update-btn"
+                    style={{ marginTop: 6, borderColor: 'var(--teal-dim)', color: followUpLoading || !followUpInput.trim() ? 'var(--ink-05)' : 'var(--teal)', opacity: followUpLoading || !followUpInput.trim() ? 0.5 : 1 }}
+                  >
+                    {followUpLoading ? 'Оракул думает...' : 'Уточнить у Оракула'}
+                  </button>
                   {followUpError && <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', marginTop: 6 }}>{followUpError}</div>}
                 </div>
               </div>

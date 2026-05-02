@@ -3,7 +3,8 @@ import { useGameStore } from '../../../shared/store/useGameStore';
 import { askConceptFollowUpWithOracle } from '../../../shared/api/oracle';
 
 export function useLabFollowUp() {
-  const [input, setInput] = useState('');
+  const [input, setInput]   = useState('');
+  const [answer, setAnswer] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,7 +24,7 @@ export function useLabFollowUp() {
     setLoading(true);
     setError(null);
     try {
-      const answer = await askConceptFollowUpWithOracle(
+      const oracleAnswer = await askConceptFollowUpWithOracle(
         conceptLabel,
         originalExplanation,
         question,
@@ -32,9 +33,10 @@ export function useLabFollowUp() {
         providers,
       );
       const appended = currentSelfAssessment.trim()
-        ? `${currentSelfAssessment}\n\n— ${question}\n${answer}`
-        : `— ${question}\n${answer}`;
+        ? `${currentSelfAssessment}\n\n— ${question}`
+        : `— ${question}`;
       setConceptSelfAssessment(conceptId, appended);
+      setAnswer(oracleAnswer);
       setInput('');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Oracle connection failed');
@@ -45,8 +47,9 @@ export function useLabFollowUp() {
 
   const reset = useCallback(() => {
     setInput('');
+    setAnswer('');
     setError(null);
   }, []);
 
-  return { input, setInput, loading, error, ask, reset };
+  return { input, setInput, answer, loading, error, ask, reset };
 }

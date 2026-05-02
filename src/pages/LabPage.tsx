@@ -120,7 +120,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
           loading: quizExplLoading, reset: resetQuizExpl }         = useQuizExplanation();
   const tts                                                        = useLabTts();
   const { generateAngle, scenarioText, contrastText, scenarioLoading, contrastLoading, scenarioError, contrastError } = useLabAltExplanation();
-  const { input: followUpInput, setInput: setFollowUpInput, loading: followUpLoading, error: followUpError, ask: askFollowUp, reset: resetFollowUp } = useLabFollowUp();
+  const { input: followUpInput, setInput: setFollowUpInput, answer: followUpAnswer, loading: followUpLoading, error: followUpError, ask: askFollowUp, reset: resetFollowUp } = useLabFollowUp();
 
   useEffect(() => {
     resetFollowUp();
@@ -772,6 +772,14 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                     {followUpLoading ? 'Оракул думает...' : 'Уточнить у Оракула'}
                   </button>
                   {followUpError && <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', marginTop: 6 }}>{followUpError}</div>}
+                  {followUpAnswer && (
+                    <div style={{ marginTop: 10, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--teal-dim)', borderRadius: 'var(--r-sm)' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', color: 'var(--teal)', textTransform: 'uppercase', marginBottom: 6 }}>ОТВЕТ ОРАКУЛА</div>
+                      <div className="markdown-body" style={{ fontSize: 13, lineHeight: 1.65, color: 'var(--ink-01)' }}>
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>{followUpAnswer}</ReactMarkdown>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

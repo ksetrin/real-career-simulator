@@ -256,7 +256,6 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
     const ev = await examEval(
       concept.id,
       primaryQ.question,
-      (primaryQ as unknown as Record<string, string>)['answer'] ?? '',
       examAnswer,
     );
     if (ev && ev.score >= 55) {

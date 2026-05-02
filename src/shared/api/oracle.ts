@@ -210,7 +210,6 @@ const SYSTEM_PROMPT_LAB_EXAM = `
 
 export const evaluateLabExamWithOracle = async (
   question: string,
-  correctAnswer: string,
   userAnswer: string,
   activeProviders: string[],
   providerKeys: Record<string, string>,

@@ -18,7 +18,6 @@ export function useLabExam() {
   const evaluate = useCallback(async (
     conceptId: string,
     question: string,
-    correctAnswer: string,
     userAnswer: string,
   ) => {
     setLoading(true);
@@ -26,7 +25,6 @@ export function useLabExam() {
     try {
       const evaluation = await evaluateLabExamWithOracle(
         question,
-        correctAnswer,
         userAnswer,
         activeProviders,
         providerKeys,

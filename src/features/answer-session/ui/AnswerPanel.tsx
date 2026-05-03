@@ -26,7 +26,7 @@ export const AnswerPanel = ({
   claimLabel = 'CLAIM REWARD ›',
 }: AnswerPanelProps) => {
   if (evaluation) {
-    return <EvaluationResult evaluation={evaluation} onClaim={onClaim} claimLabel={claimLabel} />;
+    return <EvaluationResult evaluation={evaluation} onClaim={onClaim} claimLabel={claimLabel} userAnswer={userAnswer} />;
   }
 
   return (

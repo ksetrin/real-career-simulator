@@ -7,18 +7,28 @@ interface EvaluationResultProps {
   evaluation: Evaluation;
   onClaim: () => void;
   claimLabel?: string;
+  userAnswer?: string;
 }
 
 export const EvaluationResult = ({
   evaluation,
   onClaim,
   claimLabel = 'CLAIM REWARD ›',
+  userAnswer,
 }: EvaluationResultProps) => {
   const isPerfect    = evaluation.score >= SCORE_PERFECT_THRESHOLD;
   const isAcceptable = evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {userAnswer && (
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>ВАШ ОТВЕТ</div>
+          <div style={{ fontSize: 13, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', whiteSpace: 'pre-wrap' }}>
+            {userAnswer}
+          </div>
+        </div>
+      )}
       <div className={`verdict-box${isPerfect ? '' : ' crit'}`}>
         <div
           className="pct"

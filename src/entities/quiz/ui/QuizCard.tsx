@@ -185,25 +185,39 @@ export const QuizCard: React.FC<QuizCardProps> = ({
         )}
 
         {!isVerified && (
-          <div className="quiz-footer" style={{ borderTop: 'none', padding: 0 }}>
-            {onDontKnow && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div className="quiz-footer" style={{ borderTop: 'none', padding: 0 }}>
               <button
-                className="btn btn-ghost btn-sm"
-                onClick={onDontKnow}
-                style={{ color: 'var(--ink-04)', borderColor: 'var(--line)' }}
+                className="btn btn-amber"
+                disabled={!hasSelected}
+                onClick={onVerify}
+                style={{ opacity: hasSelected ? 1 : 0.4 }}
               >
-                Я не знаю
+                Verify Answer ›
               </button>
+              {footerExtra}
+            </div>
+            {onDontKnow && (
+              <div style={{ textAlign: 'center' }}>
+                <button
+                  onClick={onDontKnow}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 10,
+                    color: 'var(--ink-05)',
+                    letterSpacing: '0.08em',
+                    padding: '4px 8px',
+                    textDecoration: 'underline',
+                    textDecorationStyle: 'dotted',
+                  }}
+                >
+                  Я не знаю — показать ответ
+                </button>
+              </div>
             )}
-            <button
-              className="btn btn-amber"
-              disabled={!hasSelected}
-              onClick={onVerify}
-              style={{ opacity: hasSelected ? 1 : 0.4 }}
-            >
-              Verify Answer ›
-            </button>
-            {footerExtra}
           </div>
         )}
       </div>

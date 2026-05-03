@@ -127,6 +127,7 @@ export const useDailyChallenge = () => {
     error,
     userAnswer,
     setUserAnswer,
+    setEvaluation,
     handleEvaluate,
     handleClaim,
   };

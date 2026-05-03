@@ -43,7 +43,7 @@ export const DailyChallengePage = () => {
     question, milestoneCategories,
     isCompleted, streak, isBonus, goldReward,
     isAnalyzing, evaluation, error,
-    userAnswer, setUserAnswer, handleEvaluate, handleClaim,
+    userAnswer, setUserAnswer, setEvaluation, handleEvaluate, handleClaim,
   } = useDailyChallenge();
 
   const { explain, explanation, loading: explaining, reset: resetExplanation, error: explainError } = useQuizExplanation();
@@ -111,6 +111,16 @@ export const DailyChallengePage = () => {
         answer: correctText,
         feedback: isRight ? 'Верно' : `Правильный ответ: ${correctText}`,
       },
+    });
+  };
+
+  const handleDontKnowChallenge = () => {
+    if (!question || evaluation || isAnalyzing) return;
+    setUserAnswer('Я не знаю');
+    setEvaluation({
+      score: 0,
+      feedback: 'Вопрос пропущен.',
+      mentorExplanation: question.answer,
     });
   };
 
@@ -350,6 +360,27 @@ export const DailyChallengePage = () => {
                   error={error}
                   onClaim={handleClaim}
                 />
+                {!evaluation && !isAnalyzing && (
+                  <div style={{ textAlign: 'center', marginTop: 12 }}>
+                    <button
+                      onClick={handleDontKnowChallenge}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        cursor: 'pointer',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 10,
+                        color: 'var(--ink-05)',
+                        letterSpacing: '0.08em',
+                        padding: '4px 8px',
+                        textDecoration: 'underline',
+                        textDecorationStyle: 'dotted',
+                      }}
+                    >
+                      Я не знаю — показать ответ
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           )}

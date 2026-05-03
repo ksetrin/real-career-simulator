@@ -12,6 +12,7 @@ interface QuizCardProps {
   onOptionToggle: (optionId: string) => void;
   onVerify: () => void;
   onExplain?: () => void;
+  onDontKnow?: () => void;
   onNext: () => void;
   nextButtonText?: string;
   currentIndex?: number;
@@ -31,6 +32,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({
   onOptionToggle,
   onVerify,
   onExplain,
+  onDontKnow,
   onNext,
   nextButtonText = 'Next ›',
   currentIndex,
@@ -180,6 +182,15 @@ export const QuizCard: React.FC<QuizCardProps> = ({
 
         {!isVerified && (
           <div className="quiz-footer" style={{ borderTop: 'none', padding: 0 }}>
+            {onDontKnow && (
+              <button
+                className="btn btn-ghost btn-sm"
+                onClick={onDontKnow}
+                style={{ color: 'var(--ink-04)', borderColor: 'var(--line)' }}
+              >
+                Я не знаю
+              </button>
+            )}
             <button
               className="btn btn-amber"
               disabled={!hasSelected}

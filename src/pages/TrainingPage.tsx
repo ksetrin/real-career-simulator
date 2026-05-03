@@ -92,6 +92,29 @@ export const TrainingPage = () => {
     });
   };
 
+  const handleDontKnow = () => {
+    if (!currentQuiz || isVerified) return;
+    const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+    setIsVerified(true);
+    setIsCorrect(false);
+    setSessionTotal(prev => prev + 1);
+    addArchiveEntry({
+      id: `training-${Date.now()}-skip`,
+      date: new Date().toISOString(),
+      type: 'training',
+      title: currentQuiz.question.length > 70 ? currentQuiz.question.slice(0, 70) + '…' : currentQuiz.question,
+      category: currentQuiz.category || currentQuiz.id.split('-')[0] || 'Training',
+      score: 0,
+      details: {
+        question: currentQuiz.question,
+        userAnswer: 'Я не знаю',
+        answer: correctText,
+        feedback: `Правильный ответ: ${correctText}`,
+      },
+    });
+    explain(currentQuiz.question, '', correctText);
+  };
+
   const handleNext = () => {
     if (!currentQuiz) return;
     claimTraining(isCorrect, currentQuiz.category);
@@ -189,6 +212,7 @@ export const TrainingPage = () => {
                     explanationError={explainError}
                     onOptionToggle={handleOptionToggle}
                     onVerify={verifyAnswer}
+                    onDontKnow={handleDontKnow}
                     onExplain={() => {
                       const wrongText = currentQuiz.options.filter(o => selectedOptionIds.includes(o.id)).map(o => o.text).join(', ');
                       const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');

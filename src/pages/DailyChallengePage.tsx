@@ -114,6 +114,27 @@ export const DailyChallengePage = () => {
     });
   };
 
+  const handleDontKnow = () => {
+    if (!currentQuiz || quizVerified) return;
+    const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');
+    saveDailyQuizAnswer(quizIndex, [], false);
+    addArchiveEntry({
+      id: `daily-quiz-${today}-${quizIndex}-skip`,
+      date: new Date().toISOString(),
+      type: 'daily',
+      title: currentQuiz.question.length > 70 ? currentQuiz.question.slice(0, 70) + '…' : currentQuiz.question,
+      category: currentQuiz.category ?? 'Daily',
+      score: 0,
+      details: {
+        question: currentQuiz.question,
+        userAnswer: 'Я не знаю',
+        answer: correctText,
+        feedback: `Правильный ответ: ${correctText}`,
+      },
+    });
+    explain(currentQuiz.question, '', correctText);
+  };
+
   const handleNext = () => {
     resetExplanation();
     if (!isLastQuiz) {
@@ -288,6 +309,7 @@ export const DailyChallengePage = () => {
               explanationError={explainError}
               onOptionToggle={handleOptionToggle}
               onVerify={handleVerify}
+              onDontKnow={handleDontKnow}
               onExplain={() => {
                 const wrongText = currentQuiz.options.filter(o => displaySelectedIds.includes(o.id)).map(o => o.text).join(', ');
                 const correctText = currentQuiz.options.filter(o => o.isCorrect).map(o => o.text).join(', ');

@@ -503,8 +503,8 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                 {examResult.feedback && (
                   <div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>РАЗБОР ОТВЕТА</div>
-                    <div style={{ fontSize: 14, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
-                      {examResult.feedback}
+                    <div className="markdown-body" style={{ fontSize: 14, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{examResult.feedback}</ReactMarkdown>
                     </div>
                   </div>
                 )}

@@ -487,6 +487,16 @@ const ArenaCenter = ({
               </div>
             </div>
 
+            {/* User Answer */}
+            {userAnswer && (
+              <div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.15em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 6 }}>ВАШ ОТВЕТ</div>
+                <div style={{ fontSize: 13, color: 'var(--ink-02)', lineHeight: 1.65, padding: '10px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', whiteSpace: 'pre-wrap' }}>
+                  {userAnswer}
+                </div>
+              </div>
+            )}
+
             {/* Oracle Feedback */}
             <div style={{ background: 'var(--bg-00)', border: '1px solid var(--line)', borderLeft: `3px solid ${evaluation.score >= SCORE_PERFECT_THRESHOLD ? 'var(--teal)' : evaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? 'var(--amber)' : 'var(--rust)'}`, borderRadius: 'var(--r-md)', padding: '14px 18px' }}>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-04)', fontWeight: 700, marginBottom: 8 }}>

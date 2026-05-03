@@ -1,4 +1,6 @@
 import React from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import type { QuizQuestion } from '../../../shared/types';
 
 interface QuizCardProps {
@@ -164,7 +166,9 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                     >
                       Tech Lead's Explanation
                     </div>
-                    {explanation}
+                    <div className="markdown-body" style={{ fontSize: 13, lineHeight: 1.65 }}>
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{explanation}</ReactMarkdown>
+                    </div>
                   </div>
                 )}
               </>

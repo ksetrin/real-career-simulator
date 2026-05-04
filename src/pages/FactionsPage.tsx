@@ -56,6 +56,18 @@ const FACTIONS: FactionDef[] = [
     ],
   },
   {
+    id: 'data_engineering', name: 'Data Engineering (DE)', tagline: 'Airflow, Spark, Kafka — pipeline architects',
+    motto: '«DATA MUST FLOW»',
+    color: 'var(--emerald)', bed: 'var(--emerald-bed)', dim: 'var(--emerald-dim)', faint: 'color-mix(in srgb, var(--emerald) 15%, transparent)',
+    initial: 'DE', baseScore: 28000,
+    categories: ['data_engineering', 'databases', 'algorithms', 'architecture'],
+    buffs: [
+      { name: 'DE Arena crystals', value: '×1.15' },
+      { name: 'DE/SQL pool', value: '+30%' },
+      { name: 'Data Pipeline log', value: 'enabled' },
+    ],
+  },
+  {
     id: 'fullstack', name: 'Fullstack Freelancers', tagline: 'Generalist coders — they do it all',
     motto: '«SHIP IT YESTERDAY»',
     color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)', faint: 'color-mix(in srgb, var(--amber-mid) 15%, transparent)',
@@ -98,6 +110,13 @@ const CrestIcon = ({ id, size = 28 }: { id: FactionId; size?: number }) => {
     <svg {...s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
       <path d="M12 2 V6 M12 18 V22 M5 5 L7 7 M17 17 L19 19 M5 19 L7 17 M17 7 L19 5 M2 12 H6 M18 12 H22"/>
       <circle cx="12" cy="12" r="3"/>
+    </svg>
+  );
+  if (id === 'data_engineering') return (
+    <svg {...s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <ellipse cx="12" cy="5" rx="7" ry="3"/>
+      <path d="M5 5 V19 C5 20.6 8.1 22 12 22 C15.9 22 19 20.6 19 19 V5"/>
+      <path d="M5 12 C5 13.6 8.1 15 12 15 C15.9 15 19 13.6 19 12"/>
     </svg>
   );
   return (
@@ -284,7 +303,7 @@ const FactionsCenter = () => {
             {factionTotals.map(f => {
               const barWidth = maxTotal > 0 ? (f.total / maxTotal) * 100 : 0;
               const isLeading = f.id === leadingFaction.id;
-              const clsSuffix = f.id === 'frontend' ? 'fe' : f.id === 'backend' ? 'be' : f.id === 'devops' ? 'ops' : 'full';
+              const clsSuffix = f.id === 'frontend' ? 'fe' : f.id === 'backend' ? 'be' : f.id === 'devops' ? 'ops' : f.id === 'data_engineering' ? 'de' : 'full';
               return (
                 <div key={f.id} className={`row ${clsSuffix}`}>
                   <div className="nm">
@@ -318,7 +337,7 @@ const FactionsCenter = () => {
           <div className="fac-grid">
             {FACTIONS.map(faction => {
               const isMember = currentFaction === faction.id;
-              const clsSuffix = faction.id === 'frontend' ? 'fe' : faction.id === 'backend' ? 'be' : faction.id === 'devops' ? 'ops' : 'full';
+              const clsSuffix = faction.id === 'frontend' ? 'fe' : faction.id === 'backend' ? 'be' : faction.id === 'devops' ? 'ops' : faction.id === 'data_engineering' ? 'de' : 'full';
               return (
                 <div
                   key={faction.id}

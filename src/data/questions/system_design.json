@@ -198,5 +198,53 @@
     "minLevel": 3,
     "question": "Пользователь сообщает, что страница грузится 5 секунд с белым экраном. Какие шаги вы предпримете для диагностики? На что будете смотреть в первую очередь?",
     "answer": "1. **Reproduction**: Попросить пользователя предоставить URL, скриншоты, информацию об устройстве и браузере. Попробовать воспроизвести локально.\n2. **DevTools - Network**: Проверить вкладку Network. Есть ли долго выполняющиеся запросы (XHR/Fetch)? Большой ли размер бандла (JS/CSS)? Есть ли ошибки 4xx/5xx? Блокирует ли загрузка критических ресурсов?\n3. **DevTools - Performance**: Записать профиль производительности. Посмотреть таймлайн: где были блокировки? Выполнялись ли тяжелые синхронные вычисления? Как долго длился Layout/Paint?\n4. **Console**: Проверить наличие ошибок JavaScript, которые могли остановить выполнение скрипта.\n5. **Lighthouse**: Запустить аудит производительности.\n\n**Типичные причины**: \n- Большой JS бандл (медленный парсинг/компиляция).\n- Долгий TTFB (Time to First Byte) от сервера.\n- Синхронные тяжелые вычисления в основном потоке.\n- Блокирующий CSS."
+  },
+  {
+    "id": "sd_050",
+    "topic": "Архитектура Greenfield: Real-time vs Batch",
+    "category": "system_design",
+    "minLevel": 4,
+    "question": "Как спроектировать архитектуру для Greenfield проекта с требованиями: регуляторная отчетность, управленческие дашборды, real-time метрики в мобильном приложении?",
+    "answer": "1. Источник: CDC (Change Data Capture) или стриминг (Kafka) для минимизации нагрузки на прод. 2. Сырой слой: Object Storage (S3) или Kafka для буферизации. 3. Обработка: Stream processing (Flink/Spark Streaming) для real-time; Batch (Airflow/DBT) для регуляторной отчетности. 4. Хранилище: Колоночная БД (ClickHouse/Snowflake) для аналитики. Materialized Views или AggregatingMergeTree для near-real-time. 5. Витрины: Pre-aggregated wide tables для BI (Superset/PowerBI), REST API/Gateway для мобильного приложения. 6. DQ: Слой проверок на каждом этапе. 7. Масштабирование: Разделение compute/store, партиционирование по дате/ключу. Критично: избегать прямых запросов к источнику, обеспечить идемпотентность пайплайнов, использовать TTL для сырых данных, кэшировать тяжелые агрегации."
+  },
+  {
+    "id": "sd_051",
+    "topic": "Lakehouse архитектура (Bronze, Silver, Gold)",
+    "category": "system_design",
+    "minLevel": 3,
+    "question": "Что такое архитектура Lakehouse? Опишите слои Bronze, Silver, Gold.",
+    "answer": "Lakehouse — гибридная архитектура, объединяющая гибкость Data Lake (дешевое хранение в объектных хранилищах S3/HDFS) и надежность/управление Data Warehouse (транзакции, ACID, схемы). Слои: Bronze (Raw) — сырые данные в исходном виде, полная историчность, минимальная обработка. Silver (Cleaned) — очищенные, отфильтрованные, объединенные данные, нормализованные типы, устранение дублей, готовность к аналитике. Gold (Curated) — витрины данных, агрегированные по бизнес-логике, оптимизированные для BI и ML. Подход обеспечивает прозрачность (audit trail), переиспользование данных и отказ от «болота» через метаданные и data quality."
+  },
+  {
+    "id": "sd_052",
+    "topic": "Architecture: Lambda vs Kappa",
+    "category": "system_design",
+    "minLevel": 4,
+    "question": "Чем отличается архитектура Lambda от Kappa? Когда что применять?",
+    "answer": "Lambda: разделение на batch-слой (история, точность) и speed-слой (real-time, задержка). Сложность поддержки двух конвейеров, риск рассинхронизации результатов. Kappa: единый стриминговый пайплайн (Kafka/Flink). История воссоздается путем перепроигры сообщения с начала. Проще, единая логика, но требует хранения истории и ресурсов для backfill. Выбор: Lambda — когда нужны разные SLA для batch/stream и зрелая batch-инфраструктура. Kappa — когда приоритет real-time, упрощение архитектуры, доступен мощный stream-процессор."
+  },
+  {
+    "id": "sd_053",
+    "topic": "Architecture: Data Mesh vs Centralized Platform",
+    "category": "system_design",
+    "minLevel": 4,
+    "question": "В чем разница между Data Mesh и централизованной Data Platform? Когда что применять?",
+    "answer": "Централизованная платформа: единая команда владеет инфраструктурой, пайплайнами, витринами. Плюсы: контроль качества, безопасность, стандартизация. Минусы: bottleneck, медленный delivery, «сложность на уровне домена». Data Mesh: децентрализованная архитектура, доменные команды владеют данными как продуктами (Data Products), федеративное вычисление, self-serve infrastructure. Плюсы: масштабируемость, скорость, ответственность за качество. Минусы: сложность governance, риск дублирования, требует зрелости. Выбор: Centralized для стартапов/малых команд, Mesh для крупных компаний с множеством независимых доменов."
+  },
+  {
+    "id": "sd_054",
+    "topic": "Architecture: CAP theorem for distributed DBs",
+    "category": "system_design",
+    "minLevel": 4,
+    "question": "Как теорема CAP применима к распределенным базам данных? Как ClickHouse/Greenplum обходят ограничения?",
+    "answer": "CAP: Consistency, Availability, Partition tolerance. В распределенных системах при сетевом разделении (P) можно выбрать только C или A. OLTP (PostgreSQL/MySQL) → CP (сильная консистентность, доступность падает при split). OLAP/NewSQL (ClickHouse/Cassandra) → AP или CA с eventual consistency. ClickHouse: CP в рамках реплик, но при async-replication возможна потеря данных (AP倾向). Greenplum: CP, но master node — single point of failure (решается standby). Modern stacks используют: 1. Quorum-based replication. 2. Idempotent writes. 3. DDL/DML separation. 4. Read replicas для availability. Выбор зависит от SLA бизнеса."
+  },
+  {
+    "id": "sd_055",
+    "topic": "Architecture: Microservices vs Monolith for data platforms",
+    "category": "system_design",
+    "minLevel": 4,
+    "question": "Когда стоит использовать микросервисную архитектуру для платформы данных, а когда монолит?",
+    "answer": "Микросервисы: независимое масштабирование, отказоустойчивость, технология-аgnostic, сложная deployment/monitoring. Подходят для: крупных компаний, множества команд, разных SLA, high-availability требований. Монолит: простота разработки, дебагга, транзакций, деплоя. Подходят для: стартапов, малых/средних команд, homogenous stack, fast iteration. В Data Engineering: часто гибридный подход (monolith for orchestration/ingestion, microservices for ML/feature store). Критичны: API contracts, distributed tracing, centralized logging, service mesh. Избегать premature microservices."
   }
 ]

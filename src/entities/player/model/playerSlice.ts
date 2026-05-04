@@ -960,21 +960,21 @@ function dfs(grid, visited, r, c) {
       const goldAward = tier === 1 ? 2000 : tier === 2 ? 800 : tier === 3 ? 300 : 50;
 
       // Determine winning faction: player wins T1, otherwise random
-      const FACTION_IDS: FactionId[] = ['frontend', 'backend', 'devops', 'fullstack', 'demo'];
+      const FACTION_IDS: FactionId[] = ['frontend', 'backend', 'devops', 'data_engineering', 'fullstack', 'demo'];
       const FACTION_NAMES: Record<FactionId, string> = {
         frontend: 'Frontend Federation',
         backend:  'Backend Brotherhood',
         devops:   'DevOps Division',
+        data_engineering: 'Data Engineering (DE)',
         fullstack: 'Fullstack Freelancers',
         demo:      'Senior Developer (Demo)',
       };
       const playerFaction = state.faction as FactionId | null;
       const isElite = tier === 1 && !!playerFaction;
+      const otherFactions = FACTION_IDS.filter(f => f !== playerFaction);
       const winnerFaction: FactionId = isElite
         ? playerFaction!
-        : FACTION_IDS.filter(f => f !== playerFaction)[
-            Math.floor(Math.random() * (playerFaction ? 4 : 5))
-          ] ?? 'frontend';
+        : otherFactions[Math.floor(Math.random() * otherFactions.length)] ?? 'frontend';
 
       const playerWinsArtifact = isElite && winnerFaction === playerFaction;
       const artifactId = 'concurrent_crown';

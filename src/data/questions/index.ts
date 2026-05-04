@@ -19,6 +19,7 @@ import opsQuestions from './devops.json';
 import vueQuestions from './vue.json';
 import nextQuestions from './next.json';
 import secQuestions from './security.json';
+import dataEngineeringQuestions from './data_engineering.json';
 
 const allQuestions: Question[] = [
   ...(jsQuestions as Question[]),
@@ -40,6 +41,7 @@ const allQuestions: Question[] = [
   ...(vueQuestions as Question[]),
   ...(nextQuestions as Question[]),
   ...(secQuestions as Question[]),
+  ...(dataEngineeringQuestions as Question[]),
 ];
 
 export default allQuestions;

@@ -40,6 +40,10 @@
   --teal-dim:    oklch(0.485 0.080 192);
   --teal-bed:    oklch(0.250 0.040 192);
 
+  --emerald:     oklch(0.745 0.105 150);
+  --emerald-dim: oklch(0.485 0.080 150);
+  --emerald-bed: oklch(0.250 0.040 150);
+
   --rust:        oklch(0.655 0.165 28);
   --rust-dim:    oklch(0.460 0.130 28);
   --rust-bed:    oklch(0.260 0.060 28);
@@ -182,6 +186,10 @@ html[data-theme="milky-way"] {
   --teal:        oklch(0.550 0.160 210);
   --teal-dim:    oklch(0.650 0.120 210);
   --teal-bed:    oklch(0.960 0.040 210);
+
+  --emerald:     oklch(0.550 0.160 150);
+  --emerald-dim: oklch(0.650 0.120 150);
+  --emerald-bed: oklch(0.960 0.040 150);
 
   --rust:        oklch(0.550 0.200 25);
   --rust-dim:    oklch(0.650 0.140 25);
@@ -395,6 +403,10 @@ html[data-theme="bakelite"] {
   --teal-dim:    oklch(0.580 0.080 174);
   --teal-bed:    oklch(0.930 0.030 172);
 
+  --emerald:     oklch(0.480 0.095 150);
+  --emerald-dim: oklch(0.580 0.080 150);
+  --emerald-bed: oklch(0.930 0.030 150);
+
   --rust:        oklch(0.500 0.160 30);
   --rust-dim:    oklch(0.600 0.120 32);
   --rust-bed:    oklch(0.930 0.050 36);
@@ -544,6 +556,10 @@ html[data-theme="observatory-2"] {
   --teal:        oklch(0.800 0.110 168);
   --teal-dim:    oklch(0.520 0.085 172);
   --teal-bed:    oklch(0.250 0.045 176);
+
+  --emerald:     oklch(0.800 0.110 150);
+  --emerald-dim: oklch(0.520 0.085 150);
+  --emerald-bed: oklch(0.250 0.045 150);
 
   --rust:        oklch(0.660 0.165 25);
   --rust-dim:    oklch(0.470 0.130 25);
@@ -1948,6 +1964,7 @@ body[data-font-scale="large"] .instruction .body {
 .fac-tile.be { color: var(--teal); }
 .fac-tile.ops { color: var(--rust); }
 .fac-tile.full { color: var(--orchid); }
+.fac-tile.de { color: var(--emerald); }
 .fac-tile .hd {
   display: flex;
   gap: 12px;
@@ -2207,6 +2224,7 @@ body[data-font-scale="large"] .instruction .body {
 .race .row.be .nm { color: var(--teal); }
 .race .row.ops .nm { color: var(--rust); }
 .race .row.full .nm { color: var(--orchid); }
+.race .row.de .nm { color: var(--emerald); }
 .race .row .bar-wrap {
   height: 22px;
   background: var(--bg-deepwell);
@@ -2232,6 +2250,7 @@ body[data-font-scale="large"] .instruction .body {
 .race .row.be .bar-wrap .fill { background: linear-gradient(90deg, oklch(0.55 0.10 192), var(--teal)); box-shadow: 0 0 12px oklch(0.75 0.10 192 / 0.5); }
 .race .row.ops .bar-wrap .fill { background: linear-gradient(90deg, oklch(0.55 0.16 28), var(--rust)); box-shadow: 0 0 12px oklch(0.65 0.17 28 / 0.5); }
 .race .row.full .bar-wrap .fill { background: linear-gradient(90deg, oklch(0.55 0.13 320), var(--orchid)); box-shadow: 0 0 12px oklch(0.68 0.13 320 / 0.5); }
+.race .row.de .bar-wrap .fill { background: linear-gradient(90deg, oklch(0.55 0.10 150), var(--emerald)); box-shadow: 0 0 12px oklch(0.70 0.12 150 / 0.5); }
 .race .row .v {
   font-size: 12px;
   font-weight: 700;

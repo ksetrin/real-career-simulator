@@ -84,6 +84,26 @@ pipeline:
     - "k8s_frequency +30%"`
   },
   {
+    id: 'data_engineering',
+    name: 'Data Engineering (DE)',
+    tagline: 'Airflow, Spark, Kafka, DWH',
+    categories: ['data_engineering', 'databases', 'algorithms', 'architecture'],
+    buffs: ['×1.15 Crystals за Architecture и DB', '+30% DE/SQL вопросов', 'Расширенный лог Data Pipeline'],
+    color: 'var(--emerald)', bed: 'var(--emerald-bed)', dim: 'var(--emerald-dim)', glow: 'var(--emerald)', initial: 'DE',
+    terminalLang: 'PYTHON / SQL',
+    terminalCode: `# Specialized Pool: Data pipelines & ETL
+from airflow import DAG
+from airflow.operators.python import PythonOperator
+
+with DAG('data_engineering_pipeline') as dag:
+    extract = PythonOperator(
+        task_id='extract_from_source',
+        python_callable=fetch_arena_questions
+    )
+    # Buffs active: +30% DE/SQL
+    sys.boost("de_arena_pass")`
+  },
+  {
     id: 'fullstack',
     name: 'Fullstack Freelancers',
     tagline: 'Всё и сразу — FE + BE + Architecture',
@@ -215,7 +235,7 @@ export const OnboardingPage = () => {
                 <div className="fac-grid" style={{ gridTemplateColumns: '1fr', gap: 10 }}>
                   {FACTIONS.map(f => {
                     const isSelected = f.id === activeId;
-                    const tileClass = f.id === 'frontend' ? 'fe' : f.id === 'backend' ? 'be' : f.id === 'devops' ? 'ops' : 'full';
+                    const tileClass = f.id === 'frontend' ? 'fe' : f.id === 'backend' ? 'be' : f.id === 'devops' ? 'ops' : f.id === 'data_engineering' ? 'de' : 'full';
                     return (
                       <button
                         key={f.id}

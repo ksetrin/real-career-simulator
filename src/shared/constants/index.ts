@@ -14,7 +14,8 @@ export const DEFAULT_SKILLS: Skills = {
   react: { level: 1, exp: 0 },
   react_native: { level: 1, exp: 0 },
   architecture: { level: 1, exp: 0 },
-  web_basics: { level: 1, exp: 0 }
+  web_basics: { level: 1, exp: 0 },
+  data_engineering: { level: 1, exp: 0 }
 };
 
 export const CATEGORY_LABELS: Record<string, string> = {
@@ -36,7 +37,8 @@ export const CATEGORY_LABELS: Record<string, string> = {
   devops: 'DevOps & CI/CD',
   vue: 'Vue.js',
   next: 'Next.js & SSR',
-  security: 'Web Security'
+  security: 'Web Security',
+  data_engineering: 'Data Engineering'
 };
 
 export const CATEGORY_GRADIENTS: Record<string, string> = {
@@ -58,7 +60,8 @@ export const CATEGORY_GRADIENTS: Record<string, string> = {
   devops: 'from-slate-500 to-slate-700',
   vue: 'from-emerald-500 to-emerald-700',
   next: 'from-neutral-700 to-neutral-900',
-  security: 'from-orange-500 to-orange-700'
+  security: 'from-orange-500 to-orange-700',
+  data_engineering: 'from-lime-500 to-lime-700'
 };
 
 export const COMPANIES: Company[] = [

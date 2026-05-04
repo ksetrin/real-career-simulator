@@ -19,6 +19,7 @@ import testQuiz from './testing.json';
 import tsQuiz from './typescript.json';
 import vueQuiz from './vue.json';
 import webQuiz from './web_basics.json';
+import dataEngineeringQuiz from './data_engineering.json';
 
 const allQuizzes: QuizQuestion[] = [
   ...(aiQuiz as QuizQuestion[]),
@@ -40,6 +41,7 @@ const allQuizzes: QuizQuestion[] = [
   ...(tsQuiz as QuizQuestion[]),
   ...(vueQuiz as QuizQuestion[]),
   ...(webQuiz as QuizQuestion[]),
+  ...(dataEngineeringQuiz as QuizQuestion[]),
 ];
 
 export default allQuizzes;

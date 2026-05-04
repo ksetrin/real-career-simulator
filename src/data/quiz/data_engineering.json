@@ -1,0 +1,1655 @@
+[
+  {
+    "id": "de_019_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой компонент Airflow отвечает за запуск и выполнение задач (tasks)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Scheduler",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Webserver",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Executor",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Metadata Database",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_020_quiz_1",
+    "category": "data_engineering",
+    "question": "Что из перечисленного является трансформацией (Transformation) в Apache Spark, а не действием (Action)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "count()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "collect()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "map()",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "show()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_016_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой тип схемы данных характерен для классического DWH (Data Warehouse) и имеет форму 'Звезды'?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Data Vault",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Star Schema",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Snowflake Schema",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "3NF (Third Normal Form)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_024_quiz_1",
+    "category": "data_engineering",
+    "question": "В Kafka, как называется концепция логического разделения топика на части для обеспечения масштабируемости?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Replica",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Broker",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Partition",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Consumer Group",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_004_quiz_1",
+    "category": "data_engineering",
+    "question": "К какому классу СУБД относится ClickHouse?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Строковая СУБД (Row-oriented)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Колоночная СУБД (Column-oriented)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Документоориентированная СУБД (Document-oriented)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Графовая СУБД (Graph-oriented)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_010_quiz_1",
+    "category": "data_engineering",
+    "question": "Какая оконная функция в SQL позволяет пронумеровать строки в рамках партиции без пропусков значений, даже если есть одинаковые элементы?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "RANK()",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "DENSE_RANK()",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "ROW_NUMBER()",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "NTILE()",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_023_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой компонент экосистемы Hadoop отвечает за распределенное хранение файлов?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "YARN",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "MapReduce",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "HDFS",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Hive",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_018_quiz_1",
+    "category": "data_engineering",
+    "question": "Как расшифровывается аббревиатура ELT?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Extract, Load, Transform",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Extract, Limit, Transform",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Execute, Load, Test",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Export, Load, Transfer",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_082_quiz_1",
+    "category": "data_engineering",
+    "question": "Какая проблема возникает в Spark, когда данные распределены по партициям крайне неравномерно?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Memory Leak",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Data Skew (Перекос данных)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Deadlock",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "OOM (Out Of Memory) на драйвере",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 4
+  },
+  {
+    "id": "de_005_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой популярный открытый формат файлов используется в Data Lake для эффективного колоночного хранения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "CSV",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "JSON",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Parquet",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "XML",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_019_quiz_2",
+    "category": "data_engineering",
+    "question": "Что такое XCom в Airflow?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Тип оператора для внешних запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Механизм обмена небольшими сообщениями между тасками",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Плагин для мониторинга",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Формат хранения логов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_011_quiz_1",
+    "category": "data_engineering",
+    "question": "Чем отличается LEFT JOIN от INNER JOIN?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "LEFT JOIN возвращает только совпадающие строки",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "INNER JOIN возвращает все строки из левой таблицы",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "LEFT JOIN возвращает все строки из левой таблицы, а для несовпадающих подставляет NULL",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Нет отличий, это синонимы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 1
+  },
+  {
+    "id": "de_017_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой тип медленно меняющегося измерения (SCD) сохраняет всю историю изменений, добавляя новые строки для каждой версии записи?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SCD Type 1",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "SCD Type 2",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "SCD Type 3",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SCD Type 6",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_084_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой тип Executor'а в Airflow позволяет масштабировать выполнение задач на несколько рабочих узлов (worker nodes) с использованием брокера сообщений?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "LocalExecutor",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "SequentialExecutor",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "CeleryExecutor",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "DebugExecutor",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_058_quiz_1",
+    "category": "data_engineering",
+    "question": "Какая функция в Spark позволяет оптимизировать выполнение джоинов большой и маленькой таблицы, избегая полного shuffle?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Sort Merge Join",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Broadcast Hash Join",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Shuffle Hash Join",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Nested Loop Join",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_024_quiz_2",
+    "category": "data_engineering",
+    "question": "Как называется параметр в Kafka, который определяет, сколько времени или до какого объема данные будут храниться в топике?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Replication Factor",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Retention Policy",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Partition Limit",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Offset Commit",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_065_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой движок таблиц в ClickHouse используется для автоматического удаления дубликатов по ключу сортировки (в фоновом режиме)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "MergeTree",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ReplacingMergeTree",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "SummingMergeTree",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "CollapsingMergeTree",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_033_quiz_1",
+    "category": "data_engineering",
+    "question": "Какая технология (формат) привносит ACID-транзакции и возможности 'time travel' в Data Lake?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Parquet",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ORC",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Avro",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Delta Lake",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_012_quiz_1",
+    "category": "data_engineering",
+    "question": "Что возвращает оператор UNION ALL по сравнению с UNION?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сортирует результаты",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Возвращает дубликаты",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Удаляет дубликаты",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Объединяет столбцы, а не строки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 1
+  },
+  {
+    "id": "de_076_quiz_1",
+    "category": "data_engineering",
+    "question": "В Python, какое ключевое слово используется для создания функции-генератора?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "return",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "yield",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "generate",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "next",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_023_quiz_2",
+    "category": "data_engineering",
+    "question": "Какую роль выполняет YARN в экосистеме Hadoop?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Хранение файлов (File System)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Управление ресурсами кластера (Resource Manager)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "SQL-движок",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Брокер очередей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_034_quiz_1",
+    "category": "data_engineering",
+    "question": "В методологии Data Vault, какой тип таблиц хранит связи (отношения) между бизнес-сущностями?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Hub",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Satellite",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Link",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Bridge",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 4
+  },
+  {
+    "id": "de_021_quiz_1",
+    "category": "data_engineering",
+    "question": "Что происходит при операции 'Shuffle' в Spark?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Запись данных на диск в HDFS",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Очистка кэша RDD",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Перераспределение данных между партициями и узлами кластера",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Сжатие файлов в формат Parquet",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_053_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой сенсор в Airflow используется для ожидания завершения задачи в ДРУГОМ (внешнем) DAG?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "HttpSensor",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "ExternalTaskSensor",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "FileSensor",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "TimeSensor",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_047_quiz_1",
+    "category": "data_engineering",
+    "question": "Как Kafka определяет, какому Consumer из Consumer Group отправить сообщение?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Broadcasting всем консьюмерам",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "По Round-Robin среди консьюмеров",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Каждая партиция привязывается ровно к одному консьюмеру в группе",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "По приоритету (Priority queue)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 4
+  },
+  {
+    "id": "de_010_quiz_2",
+    "category": "data_engineering",
+    "question": "Что делает оконная функция NTILE(4)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Возвращает 4 максимальных значения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Разбивает строки партиции на 4 примерно равные группы (квартили)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сдвигает окно на 4 строки назад",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Вычисляет среднее по 4 строкам",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_005_quiz_2",
+    "category": "data_engineering",
+    "question": "Для чего используется формат Avro в инженерии данных?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Для выполнения сложных аналитических SQL запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Как замена CSS",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Для строкового хранения данных с упором на сериализацию и эволюцию схемы",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Для кэширования in-memory",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_029_quiz_1",
+    "category": "data_engineering",
+    "question": "В чем заключается проблема Global Interpreter Lock (GIL) в CPython?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ограничивает доступ к базам данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Не позволяет исполнять несколько потоков (threads) Python-кода одновременно",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Запрещает использовать библиотеки на C",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Блокирует сетевые запросы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_025_quiz_1",
+    "category": "data_engineering",
+    "question": "Что такое 'primary index' (первичный индекс) в MergeTree таблицах ClickHouse?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "B-Tree индекс, как в PostgreSQL",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Разреженный (sparse) индекс, хранящий ключи для каждого N-го блока строк (granule)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Хэш-индекс для быстрого поиска по одному значению",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Полнотекстовый инвертированный индекс",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_016_quiz_2",
+    "category": "data_engineering",
+    "question": "Что такое Surrogate Key (суррогатный ключ) в DWH?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Уникальный бизнес-идентификатор из источника (например, ИНН)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Автогенерируемый ключ (обычно sequence/UUID), не имеющий бизнес-смысла",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Внешний ключ для связи с таблицей фактов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Составной ключ из нескольких полей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_043_quiz_1",
+    "category": "data_engineering",
+    "question": "Что такое catchup=False в параметрах DAG'а Airflow?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Останавливает DAG при первой ошибке",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Запрещает Airflow запускать пропущенные запуски (DAG Runs) за прошлые даты",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Отключает XCom",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Запрещает использование сенсоров",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_074_quiz_1",
+    "category": "data_engineering",
+    "question": "Что такое 'Idempotency' (Идемпотентность) в контексте Data Pipelines?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Свойство пайплайна выполняться очень быстро",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Свойство, при котором многократный запуск пайплайна с одними параметрами дает тот же результат, что и один запуск",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое масштабирование ресурсов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Кэширование промежуточных данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_051_quiz_1",
+    "category": "data_engineering",
+    "question": "В Spark 3.x появилась функция AQE. Что это такое?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Advanced Query Engine",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Adaptive Query Execution",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Automated Queue Engine",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Asynchronous Query Execution",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 4
+  },
+  {
+    "id": "de_001_quiz_1",
+    "category": "data_engineering",
+    "question": "Что вернет запрос 'SELECT COUNT(column_name) FROM table', если в колонке есть NULL значения?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Вызовет ошибку",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Посчитает все строки, включая NULL",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Посчитает только строки с NOT NULL значениями",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Вернет 0",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_026_quiz_1",
+    "category": "data_engineering",
+    "question": "Как MPP (Massively Parallel Processing) СУБД вроде Greenplum обрабатывают JOIN больших таблиц, если данные не лежат на одном узле (co-located)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Используют Broadcast или Redistribute (Shuffle) движение данных (Motion) между узлами",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Скачивают все данные на Master-узел и джоинят там",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Выдают ошибку OutOfMemory",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Делают Nested Loop через сеть для каждой строки",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_047_quiz_2",
+    "category": "data_engineering",
+    "question": "Что такое 'Consumer Offset' в Kafka?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Смещение часового пояса сервера",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Позиция (номер) последнего прочитанного и подтвержденного сообщения консьюмером в партиции",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Размер сообщения в байтах",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ключ партиционирования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 4
+  },
+  {
+    "id": "de_059_quiz_1",
+    "category": "data_engineering",
+    "question": "Какую роль выполняет ClickHouse Keeper (или ZooKeeper) в кластере ClickHouse?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Балансировка HTTP запросов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Хранение самих данных вместо дисков",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Синхронизация метаданных для репликации (ReplicatedMergeTree) и распределенных DDL",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Визуализация графиков (BI-инструмент)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 4
+  },
+  {
+    "id": "de_014_quiz_1",
+    "category": "data_engineering",
+    "question": "Что такое CTE (Common Table Expression)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Формат сериализации таблиц",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Временная именованная результирующая выборка, создаваемая с помощью конструкции WITH",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Способ создания колоночных индексов",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Материализованное представление на диске",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_084_quiz_2",
+    "category": "data_engineering",
+    "question": "Что произойдет, если в Airflow задача с BranchPythonOperator вернет список из нескольких task_id?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ошибка выполнения",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Выполнится только первый task_id из списка",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Airflow запустит все задачи из списка параллельно",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Задачи будут выполнены последовательно",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_017_quiz_2",
+    "category": "data_engineering",
+    "question": "К какому типу SCD (Slowly Changing Dimension) относится подход, при котором старое значение просто перезаписывается новым (история не сохраняется)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SCD Type 1",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "SCD Type 2",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "SCD Type 3",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "SCD Type 4",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_020_quiz_2",
+    "category": "data_engineering",
+    "question": "Чем отличается RDD от DataFrame в Spark?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "RDD работает только на одном узле",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "DataFrame имеет строгую схему и оптимизируется через Catalyst Optimizer",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "DataFrame не поддерживает Python",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "RDD быстрее для аналитических SQL запросов",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_024_quiz_3",
+    "category": "data_engineering",
+    "question": "Что гарантирует установка параметра acks=all в Kafka Producer?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Высокую пропускную способность (throughput)",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "То, что сообщение будет записано на лидер партиции и все in-sync реплики (ISR) подтвердят запись",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Exactly-once семантику",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Сжатие сообщения",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_018_quiz_2",
+    "category": "data_engineering",
+    "question": "В чем главное отличие ELT от ETL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ELT требует меньше дискового пространства",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "В ELT трансформация (T) происходит ДО загрузки данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "В ELT трансформация происходит ВНУТРИ целевого хранилища (после загрузки)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "ELT используется только для неструктурированных данных",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_027_quiz_1",
+    "category": "data_engineering",
+    "question": "В Python, какая временная сложность (Big O) вставки элемента в конец списка (list.append)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "O(1) в среднем",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "O(N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "O(log N)",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "O(N^2)",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 1
+  },
+  {
+    "id": "de_058_quiz_2",
+    "category": "data_engineering",
+    "question": "Что такое 'Broadcast Variable' в Spark?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Переменная, которую могут менять все воркеры одновременно",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Глобальный счетчик ошибок",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Переменная только для чтения, которая кэшируется на каждом узле кластера (worker node)",
+        "isCorrect": true
+      },
+      {
+        "id": "o4",
+        "text": "Случайный генератор чисел для партиционирования",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_067_quiz_1",
+    "category": "data_engineering",
+    "question": "Какую проблему решает SCD Type 2 (Slowly Changing Dimension)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Быстрое удаление старых данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сохранение историчности изменений: старая строка помечается как неактивная, и добавляется новая строка с новыми данными",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Сжатие колоночных данных",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Автоматическое создание внешних ключей",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_001_quiz_2",
+    "category": "data_engineering",
+    "question": "Что вернет запрос 'SELECT 1 / 0' в PostgreSQL?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "NULL",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "0",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Infinity",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ошибку 'division by zero'",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_047_quiz_3",
+    "category": "data_engineering",
+    "question": "Что такое 'Log Compaction' в Kafka?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Сжатие данных алгоритмом gzip",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Механизм, при котором Kafka сохраняет только последнее известное значение для каждого ключа в топике, удаляя старые версии",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматическое удаление топиков без консьюмеров",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Отправка логов Kafka в Elasticsearch",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 4
+  },
+  {
+    "id": "de_066_quiz_1",
+    "category": "data_engineering",
+    "question": "Что делает XCom в Airflow?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Ускоряет парсинг DAG'ов",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Позволяет задачам (Tasks) обмениваться небольшими сообщениями/данными",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Запускает внешние скрипты на bash",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Удаляет старые логи из базы",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_033_quiz_2",
+    "category": "data_engineering",
+    "question": "Какая проблема решается технологиями Data Lakehouse (например, Apache Iceberg)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Медленная скорость записи на SSD",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Отсутствие ACID-транзакций, мутации данных (UPDATE/DELETE) и 'time travel' в традиционных озерах данных (Data Lakes)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Необходимость использования NoSQL вместо SQL",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Ограничения на количество файлов в папке",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_065_quiz_2",
+    "category": "data_engineering",
+    "question": "Как в ClickHouse реализовано обновление данных (UPDATE)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Как в PostgreSQL: транзакционно с блокировкой строк",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "С помощью тяжелой фоновой мутации (ALTER TABLE ... UPDATE), которая переписывает целые файлы (parts)",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "ClickHouse вообще не поддерживает UPDATE",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "С помощью MVCC и vacuum",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_023_quiz_3",
+    "category": "data_engineering",
+    "question": "Что произойдет с файлом в HDFS, если один из DataNode выйдет из строя?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Файл будет навсегда утерян",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "NameNode автоматически перераспределит реплики потерянных блоков на другие доступные DataNode",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "HDFS перейдет в режим Read-Only",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Весь кластер будет перезагружен",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_069_quiz_1",
+    "category": "data_engineering",
+    "question": "Какой декоратор в Python используется для кеширования результатов вызова функции (memoization)?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "@staticmethod",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "@classmethod",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "@property",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "@functools.lru_cache",
+        "isCorrect": true
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_010_quiz_3",
+    "category": "data_engineering",
+    "question": "Что вернет оператор ROLLUP в секции GROUP BY?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Отсортирует данные по убыванию",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Сгенерирует подытоги (subtotals) и общий итог (grand total) для иерархии группируемых колонок",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Удалит все NULL значения из групп",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Объединит все колонки в одну строку",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 2
+  },
+  {
+    "id": "de_046_quiz_1",
+    "category": "data_engineering",
+    "question": "Что такое Data Skew (перекос данных) в распределенных системах?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Когда серверы находятся в разных часовых поясах",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Ситуация, когда данные распределены по узлам или партициям крайне неравномерно, из-за чего один узел перегружен, а другие простаивают",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Ошибка сериализации данных в формат JSON",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Использование разных типов данных в одной колонке",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_044_quiz_1",
+    "category": "data_engineering",
+    "question": "Какую проблему решает использование Repartition() по сравнению с Coalesce() в Spark?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Repartition позволяет УВЕЛИЧИТЬ количество партиций с полным shuffle, тогда как coalesce только уменьшает партиции без полного shuffle",
+        "isCorrect": true
+      },
+      {
+        "id": "o2",
+        "text": "Repartition выполняет данные in-memory, coalesce на диске",
+        "isCorrect": false
+      },
+      {
+        "id": "o3",
+        "text": "Repartition удаляет дубликаты, coalesce оставляет их",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Они полностью идентичны",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  },
+  {
+    "id": "de_060_quiz_1",
+    "category": "data_engineering",
+    "question": "Что делает параметр 'depends_on_past=True' в Airflow?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Удаляет прошлые успешные запуски",
+        "isCorrect": false
+      },
+      {
+        "id": "o2",
+        "text": "Таска запустится только в том случае, если ТА ЖЕ САМАЯ таска в предыдущем (логическом) запуске DAG'а завершилась успешно",
+        "isCorrect": true
+      },
+      {
+        "id": "o3",
+        "text": "Автоматически ставит прошлую дату",
+        "isCorrect": false
+      },
+      {
+        "id": "o4",
+        "text": "Игнорирует ошибки в прошлом",
+        "isCorrect": false
+      }
+    ],
+    "multiSelect": false,
+    "minLevel": 3
+  }
+]

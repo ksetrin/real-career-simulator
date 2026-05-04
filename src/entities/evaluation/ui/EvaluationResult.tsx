@@ -42,7 +42,11 @@ export const EvaluationResult = ({
         >
           {evaluation.score}
         </div>
-        <div className="v" style={{ fontSize: 12 }}>{evaluation.feedback}</div>
+        <div className="v" style={{ fontSize: 13, lineHeight: 1.6, padding: '12px 16px' }}>
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            {evaluation.feedback}
+          </ReactMarkdown>
+        </div>
       </div>
 
       {evaluation.mentorExplanation && (

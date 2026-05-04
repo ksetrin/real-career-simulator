@@ -146,6 +146,7 @@ export const ReviewPage = () => {
                   evaluation={evaluation}
                   onClaim={handleClaim}
                   claimLabel="NEXT REVIEW ›"
+                  userAnswer={userAnswer}
                 />
               )}
             </div>

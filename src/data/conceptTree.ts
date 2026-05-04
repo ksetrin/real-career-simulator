@@ -134,6 +134,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['state-usestate'],
     questionIds: ['react_009'],
     tier: 2,
+    links: ['https://www.youtube.com/watch?v=O6rtFhbiFwA']
   },
   {
     id: 'forms',
@@ -151,7 +152,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     category: 'react',
     requires: ['lifting-state'],
     questionIds: ['react_010'],
-    links: ['https://www.youtube.com/watch?v=ryYneS2SFso'],
+    links: ['https://www.youtube.com/watch?v=zmAL9revylc'],
     tier: 2,
   },
 
@@ -1168,7 +1169,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     requires: ['arch-fsd'],
     questionIds: ['arch_009', 'arch_032', 'arch_038', 'arch_042', 'arch_053', 'arch_061', 'arch_065'],
     tier: 4,
-    links: ["https://www.youtube.com/watch?v=u7-Pxs04rnI", "https://www.youtube.com/watch?v=L09HFuD6T8Y"]
+    links: ["https://www.youtube.com/watch?v=u7-Pxs04rnI", "https://www.youtube.com/watch?v=L09HFuD6T8Y", "https://www.youtube.com/watch?v=QqADVhqE6w8"]
   },
   {
     id: 'arch-module-federation',

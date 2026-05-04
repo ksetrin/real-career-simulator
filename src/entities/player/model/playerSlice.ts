@@ -108,6 +108,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
   dailyQuizProgress: null,
   pendingArenaEvaluation: null,
   dailyChallengeEvaluation: null,
+  dailyChallengeUserAnswer: '',
   // Wave 48: Factions
   faction: null,
   factionContribution: 0,
@@ -442,6 +443,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
         dailyChallengeStreak: newStreak,
         dailyChallengeLastDate: today,
         dailyChallengeEvaluation: null,
+        dailyChallengeUserAnswer: '',
         gold: state.gold + goldReward,
         crypto: state.crypto + CRYPTO_DAILY_CHALLENGE_REWARD,
       };
@@ -486,7 +488,7 @@ export const createPlayerSlice: StateCreator<BaseGameState, [], [], PlayerSlice>
 
   setPendingArenaEvaluation: (data) => set({ pendingArenaEvaluation: data }),
 
-  setDailyChallengeEvaluation: (evaluation) => set({ dailyChallengeEvaluation: evaluation }),
+  setDailyChallengeEvaluation: (evaluation, userAnswer = '') => set({ dailyChallengeEvaluation: evaluation, dailyChallengeUserAnswer: userAnswer }),
 
   performPrestige: () =>
     set((state: BaseGameState) => ({

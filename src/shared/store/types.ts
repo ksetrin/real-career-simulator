@@ -230,10 +230,11 @@ export interface PlayerSlice {
   } | null;
   pendingArenaEvaluation: { questionId: string; evaluation: Evaluation } | null;
   dailyChallengeEvaluation: Evaluation | null;
+  dailyChallengeUserAnswer: string;
   saveDailyQuizAnswer: (index: number, selectedIds: string[], isCorrect: boolean) => void;
   setDailyChallengePhase: (phase: 'quiz' | 'open') => void;
   setPendingArenaEvaluation: (data: { questionId: string; evaluation: Evaluation } | null) => void;
-  setDailyChallengeEvaluation: (evaluation: Evaluation | null) => void;
+  setDailyChallengeEvaluation: (evaluation: Evaluation | null, userAnswer?: string) => void;
 }
 
 export type MockRoundType = 'hr' | 'technical' | 'system_design';

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
-import { evaluateWithOracle } from '../../../shared/api/oracle';
+import { evaluateWithOracle, generateDetailedExplanationWithOracle } from '../../../shared/api/oracle';
 import {
   getTodayDateStr,
   getQuestionOfTheDay,
@@ -38,12 +38,15 @@ export const useDailyChallenge = () => {
     return state.dailyChallengeCompleted ? null : (state.dailyChallengeEvaluation ?? null);
   });
   const [error, setError] = useState<string | null>(null);
-  const [userAnswer, setUserAnswer] = useState('');
+  const [userAnswer, setUserAnswer] = useState(() => {
+    const state = useGameStore.getState();
+    return state.dailyChallengeCompleted ? '' : state.dailyChallengeUserAnswer;
+  });
 
   const evaluation = evaluationLocal;
-  const setEvaluation = (e: Evaluation | null) => {
+  const setEvaluation = (e: Evaluation | null, answer: string = '') => {
     setEvaluationLocal(e);
-    setDailyChallengeEvaluationAction(e);
+    setDailyChallengeEvaluationAction(e, answer);
   };
 
   useEffect(() => {
@@ -80,13 +83,42 @@ export const useDailyChallenge = () => {
         providers,
         unlockedSkills,
       );
-      setEvaluation(result);
+      setEvaluation(result, userAnswer);
       recordTelemetry(result.providerId, result.tokens, result.score);
     } catch {
       setError('All Oracle connections failed. Configure a provider in Settings.');
     } finally {
       setIsAnalyzing(false);
     }
+  };
+
+  const handleDontKnowChallenge = async () => {
+    if (!question || evaluation || isAnalyzing) return;
+    setIsAnalyzing(true);
+    setError(null);
+    setUserAnswer('Я не знаю');
+
+    let explanation: string;
+    try {
+      explanation = await generateDetailedExplanationWithOracle(
+        question.question,
+        question.answer,
+        activeProviders,
+        providerKeys,
+        providers
+      );
+    } catch (err) {
+      console.warn('[useDailyChallenge] Failed to get explanation from Oracle:', err);
+      explanation = `### Подробный разбор темы:\n\n${question.answer}\n\n*(Получено из локальной базы знаний из-за отсутствия подключения к Oracle)*`;
+    }
+
+    setEvaluation({
+      score: 0,
+      feedback: "Вы выбрали вариант 'Я не знаю'. Вопрос отправлен в ваш архив и добавлен в очередь интервального повторения (Tech Debt). Внимательно изучите разбор темы ниже, чтобы ответить правильно в следующий раз!",
+      mentorExplanation: explanation,
+    }, 'Я не знаю');
+    
+    setIsAnalyzing(false);
   };
 
   const handleClaim = () => {
@@ -110,7 +142,7 @@ export const useDailyChallenge = () => {
     }
     completeDailyChallenge(goldReward);
     setEvaluationLocal(null);
-    setDailyChallengeEvaluationAction(null);
+    setDailyChallengeEvaluationAction(null, '');
     setUserAnswer('');
   };
 
@@ -130,5 +162,6 @@ export const useDailyChallenge = () => {
     setEvaluation,
     handleEvaluate,
     handleClaim,
+    handleDontKnowChallenge,
   };
 };

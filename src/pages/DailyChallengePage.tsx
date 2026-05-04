@@ -43,7 +43,7 @@ export const DailyChallengePage = () => {
     question, milestoneCategories,
     isCompleted, streak, isBonus, goldReward,
     isAnalyzing, evaluation, error,
-    userAnswer, setUserAnswer, setEvaluation, handleEvaluate, handleClaim,
+    userAnswer, setUserAnswer, handleEvaluate, handleClaim, handleDontKnowChallenge,
   } = useDailyChallenge();
 
   const { explain, explanation, loading: explaining, reset: resetExplanation, error: explainError } = useQuizExplanation();
@@ -114,15 +114,6 @@ export const DailyChallengePage = () => {
     });
   };
 
-  const handleDontKnowChallenge = () => {
-    if (!question || evaluation || isAnalyzing) return;
-    setUserAnswer('Я не знаю');
-    setEvaluation({
-      score: 0,
-      feedback: 'Вопрос пропущен.',
-      mentorExplanation: question.answer,
-    });
-  };
 
   const handleDontKnow = () => {
     if (!currentQuiz || quizVerified) return;

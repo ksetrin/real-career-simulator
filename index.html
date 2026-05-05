@@ -16,6 +16,15 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Resolve a pending profile reset before any app code (Zustand persist,
+      // session listeners) runs — sidesteps the beforeunload/visibilitychange
+      // race that made the in-app reset require multiple clicks.
+      if (localStorage.getItem('iid_reset_pending')) {
+        localStorage.removeItem('iid_gamestate');
+        localStorage.removeItem('iid_reset_pending');
+      }
+    </script>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

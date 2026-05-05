@@ -100,12 +100,14 @@ export default function App() {
       const dur = Date.now() - sessionStart;
       if (dur > 10_000) incrementSession(dur); // ignore accidental sub-10s reloads
     };
-    window.addEventListener('beforeunload', endSession);
-    document.addEventListener('visibilitychange', () => {
+    const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') endSession();
-    });
+    };
+    window.addEventListener('beforeunload', endSession);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       window.removeEventListener('beforeunload', endSession);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

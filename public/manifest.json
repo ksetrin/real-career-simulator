@@ -1,6 +1,6 @@
 {
-  "name": "Idle Interview Defense",
-  "short_name": "IID",
+  "name": "Real Career Simulator",
+  "short_name": "RCS",
   "description": "The gamified IT interview simulator — answer real questions, beat tech debt, get offers.",
   "start_url": "./",
   "display": "standalone",

@@ -7,7 +7,7 @@ export default defineConfig(({ command }) => ({
   plugins: [
     react(),
   ],
-  base: command === 'build' ? '/idle-interview-defense/' : '/',
+  base: command === 'build' ? '/real-career-simulator/' : '/',
   optimizeDeps: {
     exclude: ['@huggingface/transformers'],
   },

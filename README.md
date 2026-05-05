@@ -1,4 +1,4 @@
-# Idle Interview Defense — Architecture Reference
+# Real Career Simulator — Architecture Reference
 
 ## Project Identity
 

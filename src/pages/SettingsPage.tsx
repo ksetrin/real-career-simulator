@@ -175,8 +175,8 @@ const InterfaceTab = () => {
               transition: '100ms ease',
             }}
           >
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'bakelite' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Executive Bakelite</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Pre-war corporate chic</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'bakelite' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Verdant Atrium</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Warm sage reading room</div>
           </button>
 
         </div>

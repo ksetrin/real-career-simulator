@@ -132,7 +132,7 @@
    LIGHTING GUIDE:
    · vault        — 🌙 Вечер/ночь   · тёмный amber CRT · комнатный свет
    · milky-way    — ☀️ Утро/день    · чисто белый      · яркий дневной свет
-   · bakelite     — 🌤 Переходная   · тёплый кремовый  · рассеянный свет
+   · bakelite     — 🌿 Verdant Atrium · тёплый шалфейный · мягкий зелёный день
    · observatory-2 — ✦ Cosmos dark  · холодный синий   · ночной режим
 
    ════════════════════════════════════════════════════════════════ */
@@ -366,159 +366,209 @@ html[data-theme="milky-way"] .field {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   2 · EXECUTIVE BAKELITE  ·  🌤 warm cream · transitional
+   2 · VERDANT ATRIUM  ·  🌿 warm sage · cozy green daylight
+   A soft, restful light theme: linen-sage paper, fresh leaf-green
+   accent, gentle coral warmth. No yellow, no brown — easy on the eye.
    ═══════════════════════════════════════════════════════════════ */
 html[data-theme="bakelite"] {
-  /* depth — warm golden cream, mid-brightness */
-  --bg-00:       oklch(0.850 0.040 80);
-  --bg-01:       oklch(0.880 0.030 80);
-  --bg-02:       oklch(0.920 0.020 85);
-  --bg-03:       oklch(0.950 0.010 85);
-  --bg-04:       oklch(0.980 0.010 85);
-  --bg-deepwell: oklch(0.820 0.050 75);
+  /* depth — clean neutral paper. Surfaces are white/near-white with only
+     a hair of warmth (NO green tint on the canvas). Green is an accent,
+     not a wash. Page is a hair darker than cards for quiet depth. */
+  --bg-00:       oklch(0.979 0.003 150);  /* page — soft neutral off-white */
+  --bg-01:       oklch(0.991 0.002 150);  /* raised surface — near white */
+  --bg-02:       oklch(1.000 0.000 0);    /* cards / reading — pure white */
+  --bg-03:       oklch(0.967 0.004 150);  /* recessed */
+  --bg-04:       oklch(0.949 0.005 150);  /* deeper well */
+  --bg-deepwell: oklch(0.962 0.004 150);
 
-  /* hairlines */
-  --line-soft:   oklch(0.800 0.040 80);
-  --line:        oklch(0.700 0.060 70);
-  --line-strong: oklch(0.600 0.080 65);
-  --rivet:       oklch(0.520 0.100 68);
+  /* hairlines — neutral light grey */
+  --line-soft:   oklch(0.930 0.004 150);
+  --line:        oklch(0.894 0.006 150);
+  --line-strong: oklch(0.822 0.009 150);
+  --rivet:       oklch(0.732 0.013 150);
 
-  /* ink — warm dark cocoa */
-  --ink-00: oklch(0.150 0.030 45);
-  --ink-01: oklch(0.230 0.040 46);
-  --ink-02: oklch(0.320 0.048 48);
-  --ink-03: oklch(0.430 0.046 50);
-  --ink-04: oklch(0.530 0.042 52);
-  --ink-05: oklch(0.630 0.038 56);
+  /* ink — neutral charcoal (clean reading, no green cast) */
+  --ink-00: oklch(0.215 0.007 160);
+  --ink-01: oklch(0.285 0.008 160);
+  --ink-02: oklch(0.380 0.008 162);
+  --ink-03: oklch(0.470 0.007 165);
+  --ink-04: oklch(0.558 0.006 168);
+  --ink-05: oklch(0.638 0.005 170);
 
-  /* accent — deep burnished amber / honey-gold */
-  --amber:       oklch(0.570 0.168 70);
-  --amber-mid:   oklch(0.620 0.155 72);
-  --amber-dim:   oklch(0.700 0.128 74);
-  --amber-faint: oklch(0.820 0.080 80);
-  --amber-bed:   oklch(0.938 0.042 84);
-  --amber-glow:  oklch(0.570 0.168 70 / 0.20);
+  /* accent — rich, expressive leaf-green (primary; replaces amber slot).
+     Deep + saturated so it reads with real contrast on white. */
+  --amber:       oklch(0.512 0.165 152);
+  --amber-mid:   oklch(0.578 0.152 152);
+  --amber-dim:   oklch(0.688 0.114 151);
+  --amber-faint: oklch(0.836 0.072 150);
+  --amber-bed:   oklch(0.944 0.046 150);
+  --amber-glow:  oklch(0.512 0.165 152 / 0.20);
 
-  --teal:        oklch(0.480 0.095 172);
-  --teal-dim:    oklch(0.580 0.080 174);
-  --teal-bed:    oklch(0.930 0.030 172);
+  --teal:        oklch(0.520 0.092 196);
+  --teal-dim:    oklch(0.620 0.076 196);
+  --teal-bed:    oklch(0.946 0.028 196);
 
-  --emerald:     oklch(0.480 0.095 150);
-  --emerald-dim: oklch(0.580 0.080 150);
-  --emerald-bed: oklch(0.930 0.030 150);
+  --emerald:     oklch(0.520 0.140 152);
+  --emerald-dim: oklch(0.625 0.112 152);
+  --emerald-bed: oklch(0.946 0.040 152);
 
-  --rust:        oklch(0.500 0.160 30);
-  --rust-dim:    oklch(0.600 0.120 32);
-  --rust-bed:    oklch(0.930 0.050 36);
+  --rust:        oklch(0.545 0.162 30);
+  --rust-dim:    oklch(0.640 0.128 30);
+  --rust-bed:    oklch(0.950 0.034 30);
 
-  --hazard:      oklch(0.520 0.130 88);
-  --hazard-bed:  oklch(0.930 0.065 90);
+  /* warning — warm coral (deliberately NOT yellow) */
+  --hazard:      oklch(0.620 0.150 46);
+  --hazard-bed:  oklch(0.952 0.044 46);
 
-  --orchid:      oklch(0.470 0.130 335);
-  --orchid-dim:  oklch(0.570 0.100 332);
-  --orchid-bed:  oklch(0.930 0.048 330);
+  --orchid:      oklch(0.530 0.138 330);
+  --orchid-dim:  oklch(0.630 0.108 330);
+  --orchid-bed:  oklch(0.948 0.038 330);
 
-  /* material · structural */
-  --seam:        oklch(0.700 0.048 68);
-  --edge:        oklch(0.768 0.034 72);
-  --well:        oklch(0.836 0.038 78);
-  --well-2:      oklch(0.808 0.044 74);
-  --bevel:       oklch(0.992 0.010 88);
-  --bevel-lo:    oklch(0.958 0.018 84);
-  --bevel-hi:    oklch(1 0 0);
-  --chrome-hi:   oklch(0.918 0.022 82);
-  --chrome-lo:   oklch(0.896 0.026 80);
-  --shadow-soft: oklch(0.44 0.06 62 / 0.10);
-  --shadow:      oklch(0.40 0.07 60 / 0.16);
-  --shadow-deep: oklch(0.34 0.07 58 / 0.24);
-  --glass:       oklch(0.898 0.026 82 / 0.88);
-  --glass-2:     oklch(0.878 0.030 80 / 0.76);
+  /* material · structural — neutral light */
+  --seam:        oklch(0.910 0.005 150);
+  --edge:        oklch(0.938 0.004 150);
+  --well:        oklch(0.972 0.004 150);
+  --well-2:      oklch(0.987 0.003 150);
+  --bevel:       oklch(0.832 0.008 150);
+  --bevel-lo:    oklch(0.882 0.006 150);
+  --bevel-hi:    oklch(0.752 0.011 150);
+  --chrome-hi:   oklch(0.998 0.002 150);
+  --chrome-lo:   oklch(0.991 0.003 150);
+  --shadow-soft: oklch(0.28 0.012 160 / 0.06);
+  --shadow:      oklch(0.24 0.014 160 / 0.10);
+  --shadow-deep: oklch(0.20 0.016 160 / 0.16);
+  --glass:       oklch(0.991 0.003 150 / 0.92);
+  --glass-2:     oklch(0.974 0.004 150 / 0.80);
 
-  /* accent material — burnished amber / polished brass */
+  /* accent material — rich leaf-green */
   --accent:         var(--amber);
-  --accent-bright:  oklch(0.820 0.130 78);
-  --accent-deep:    oklch(0.450 0.155 66);
-  --accent-edge:    oklch(0.510 0.148 68);
-  --accent-ink:     oklch(0.972 0.016 88);
-  --accent-tint:    oklch(0.620 0.148 72);
-  --accent-mid2:    oklch(0.560 0.158 70);
-  --accent-shade:   oklch(0.385 0.132 64);
-  --accent-gloss:   oklch(0.968 0.066 84 / 0.52);
-  --accent-shade-2: oklch(0.325 0.092 64 / 0.40);
+  --accent-bright:  oklch(0.720 0.135 151);
+  --accent-deep:    oklch(0.428 0.150 153);
+  --accent-edge:    oklch(0.388 0.135 153);
+  --accent-ink:     oklch(0.990 0.012 150);
+  --accent-tint:    oklch(0.642 0.135 151);
+  --accent-mid2:    oklch(0.552 0.155 152);
+  --accent-shade:   oklch(0.332 0.115 153);
+  --accent-gloss:   oklch(0.950 0.060 150 / 0.50);
+  --accent-shade-2: oklch(0.308 0.070 152 / 0.16);
 
-  /* ambient — warm golden lamp pool */
-  --ambient-warm:  oklch(0.868 0.088 82 / 0.34);
-  --ambient-cool:  oklch(0.842 0.040 68 / 0.12);
-  --scanline:      oklch(0.44 0.05 62 / 0.012);
+  /* ambient — barely-there; the canvas stays clean white */
+  --ambient-warm:  oklch(0.930 0.040 150 / 0.10);
+  --ambient-cool:  oklch(0.930 0.020 200 / 0.05);
+  --scanline:      oklch(0.30 0.01 160 / 0.006);
 
-  /* Constellation widget — warm parchment mode */
-  --cx-bg-1:          oklch(0.88 0.030 80);
-  --cx-bg-2:          oklch(0.82 0.050 75);
+  /* Constellation widget — clean daylight, green only in the glows */
+  --cx-bg-1:          oklch(0.968 0.005 150);
+  --cx-bg-2:          oklch(0.986 0.003 150);
   --cx-bg-3:          var(--bg-deepwell);
-  --cx-bg-glare-1:    oklch(0.95 0.08 70 / 0.30);
-  --cx-bg-glare-2:    oklch(0.90 0.04 40 / 0.20);
-  --cx-grid-scan:     oklch(0.5 0.1 40 / 0.04);
-  --cx-grid-line:     oklch(0.80 0.050 75);
-  --cx-mesh-ring:     oklch(0.70 0.060 70);
-  --cx-mesh-meridian: oklch(0.75 0.050 75);
-  --cx-halo-inner:    oklch(0.90 0.14 70);
-  --cx-halo-outer:    oklch(0.80 0.10 75);
-  --cx-hatch-rust:    oklch(0.55 0.12 25);
-  --cx-nebula-cold:   oklch(0.85 0.06 180);
-  --cx-nebula-warm:   oklch(0.85 0.08 35);
-  --cx-nebula-amber:  oklch(0.88 0.12 70);
-  --cx-spoke-hl:      oklch(0.60 0.16 70);
-  --cx-spoke-main:    oklch(0.65 0.08 75);
-  --cx-spoke-sec-1:   oklch(0.55 0.12 340);
-  --cx-spoke-sec-2:   oklch(0.75 0.06 75);
-  --cx-spoke-sec-3:   oklch(0.60 0.16 70);
-  --cx-star-1:        oklch(0.65 0.08 75);
-  --cx-star-2:        oklch(0.75 0.06 75);
-  --cx-star-3:        oklch(0.55 0.12 70);
-  --cx-star-4:        oklch(0.80 0.04 75);
-  --cx-coord-text:    oklch(0.65 0.06 75);
-  --cx-debt-text:     oklch(0.45 0.14 25);
-  --cx-core-line-1:   oklch(0.60 0.16 70);
-  --cx-core-line-2:   oklch(0.55 0.10 180);
-  --cx-sphere-1:      oklch(0.92 0.10 75);
-  --cx-sphere-2:      oklch(0.75 0.14 70);
-  --cx-sphere-3:      oklch(0.55 0.18 65);
-  --cx-sphere-sh-1:   oklch(0.65 0.18 70 / 0.30);
-  --cx-sphere-sh-2:   oklch(0.65 0.18 70 / 0.15);
-  --cx-sphere-dash:   oklch(0.65 0.18 70 / 0.40);
-  --cx-sphere-in:     oklch(0.95 0.12 75);
+  --cx-bg-glare-1:    oklch(0.88 0.06 150 / 0.22);
+  --cx-bg-glare-2:    oklch(0.86 0.05 150 / 0.18);
+  --cx-grid-scan:     oklch(0.30 0.02 160 / 0.014);
+  --cx-grid-line:     oklch(0.926 0.005 150);
+  --cx-mesh-ring:     oklch(0.892 0.006 150);
+  --cx-mesh-meridian: oklch(0.910 0.005 150);
+  --cx-halo-inner:    oklch(0.86 0.09 150);
+  --cx-halo-outer:    oklch(0.95 0.04 150);
+  --cx-hatch-rust:    oklch(0.60 0.15 30);
+  --cx-nebula-cold:   oklch(0.90 0.06 196);
+  --cx-nebula-warm:   oklch(0.92 0.05 46);
+  --cx-nebula-amber:  oklch(0.95 0.035 150);
+  --cx-spoke-hl:      oklch(0.54 0.13 150);
+  --cx-spoke-main:    oklch(0.68 0.09 150);
+  --cx-spoke-sec-1:   oklch(0.62 0.12 330);
+  --cx-spoke-sec-2:   oklch(0.74 0.05 150);
+  --cx-spoke-sec-3:   oklch(0.60 0.14 46);
+  --cx-star-1:        oklch(0.74 0.03 150);
+  --cx-star-2:        oklch(0.84 0.015 150);
+  --cx-star-3:        oklch(0.64 0.05 150);
+  --cx-star-4:        oklch(0.89 0.012 150);
+  --cx-coord-text:    oklch(0.62 0.04 150);
+  --cx-debt-text:     oklch(0.55 0.15 30);
+  --cx-core-line-1:   oklch(0.58 0.14 150);
+  --cx-core-line-2:   oklch(0.55 0.10 196);
+  --cx-sphere-1:      oklch(0.90 0.07 150);
+  --cx-sphere-2:      oklch(0.74 0.12 150);
+  --cx-sphere-3:      oklch(0.54 0.15 152);
+  --cx-sphere-sh-1:   oklch(0.58 0.15 150 / 0.18);
+  --cx-sphere-sh-2:   oklch(0.55 0.12 150 / 0.10);
+  --cx-sphere-dash:   oklch(0.68 0.12 150 / 0.35);
+  --cx-sphere-in:     oklch(0.95 0.05 150);
   --cx-sphere-pip:    oklch(1 0 0);
-  --cx-synapse-1:     oklch(0.60 0.16 70);
-  --cx-synapse-1-sh:  oklch(0.60 0.16 70 / 0.50);
-  --cx-synapse-2:     oklch(0.55 0.10 180);
-  --cx-synapse-2-sh:  oklch(0.55 0.10 180 / 0.50);
+  --cx-synapse-1:     oklch(0.55 0.14 150);
+  --cx-synapse-1-sh:  oklch(0.55 0.14 150 / 0.35);
+  --cx-synapse-2:     oklch(0.55 0.10 196);
+  --cx-synapse-2-sh:  oklch(0.55 0.10 196 / 0.40);
 }
 
-/* chrome bars — warm golden ivory */
+/* chrome bars — crisp clean white */
 html[data-theme="bakelite"] .navbar {
-  background: linear-gradient(180deg, oklch(0.922 0.024 82), oklch(0.904 0.026 80));
+  background: linear-gradient(180deg, oklch(1 0 0), oklch(0.990 0.003 150));
 }
 html[data-theme="bakelite"] .statusbar {
-  background: linear-gradient(180deg, oklch(0.904 0.026 80), oklch(0.882 0.030 78));
+  background: linear-gradient(180deg, oklch(0.992 0.003 150), oklch(0.980 0.004 150));
 }
-/* dial — burnished amber knob */
-html[data-theme="bakelite"] .brand-dial .glyph { color: oklch(0.972 0.016 88); text-shadow: 0 1px 1px oklch(0.32 0.10 62 / 0.55); }
-html[data-theme="bakelite"] .brand-dial::after  { background: oklch(0.358 0.108 64); }
+/* dial — light leaf-green ring, readable on soft paper */
+html[data-theme="bakelite"] .brand-dial .glyph { color: oklch(0.988 0.012 145); text-shadow: none; }
+html[data-theme="bakelite"] .brand-dial::after  { background: oklch(0.862 0.022 145); }
 
-/* no neon glow on warm paper */
+/* no neon glow on soft daylight paper */
 html[data-theme="bakelite"] .wordmark-top,
 html[data-theme="bakelite"] .nav.on,
 html[data-theme="bakelite"] .tb-cell .val.amber,
 html[data-theme="bakelite"] .slogan-band .marker,
 html[data-theme="bakelite"] .directives .body em { text-shadow: none; }
 
-/* bakelite texture: warm lamp pool top-centre + amber paper vignette */
+/* atrium texture: clean white canvas with the faintest green breath in
+   the top-right corner only — keeps the page bright and readable */
 html[data-theme="bakelite"] body::before {
   background:
-    radial-gradient(54% 44% at 50% -6%,  oklch(0.92 0.090 84 / 0.40), transparent 60%),
-    radial-gradient(68% 58% at 100% 104%, oklch(0.76 0.100 72 / 0.16), transparent 62%),
-    radial-gradient(120% 110% at 50% 50%, transparent 58%, oklch(0.56 0.080 66 / 0.08) 100%);
+    radial-gradient(70% 50% at 100% 0%, oklch(0.92 0.060 150 / 0.10), transparent 58%),
+    radial-gradient(80% 56% at 50% -10%, oklch(1 0 0 / 0.40), transparent 55%);
 }
+
+/* ── Verdant Atrium · readability ─────────────────────────────
+   White cards float on the sage desk: give them a crisp hairline
+   + soft lift so content reads cleanly off white, not off the tint. */
+html[data-theme="bakelite"] .rail-card,
+html[data-theme="bakelite"] .track-card,
+html[data-theme="bakelite"] .path-card,
+html[data-theme="bakelite"] .co,
+html[data-theme="bakelite"] .contract-card {
+  border-color: oklch(0.908 0.005 150);
+  box-shadow:
+    0 1px 3px oklch(0.28 0.012 160 / 0.06),
+    inset 0 1px 0 oklch(1 0 0 / 0.9);
+}
+/* Answer field — clean white input */
+html[data-theme="bakelite"] .field {
+  background: oklch(1 0 0);
+  color: var(--ink-01);
+  border-color: oklch(0.906 0.005 150);
+}
+
+/* Jumbo CTA — single-hue green lever (amber-mid→rust would read green→red here) */
+html[data-theme="bakelite"] .cta-jumbo {
+  background: linear-gradient(180deg, var(--amber-mid) 0%, var(--accent-deep) 100%);
+  border-color: var(--accent-edge);
+  color: var(--accent-ink);
+}
+
+/* Light/ghost green buttons: deeper text + crisper border, no green glow
+   (the soft text-shadow fuzzes green on a white surface and kills contrast) */
+html[data-theme="bakelite"] .btn-amber,
+html[data-theme="bakelite"] .btn-amber-sm {
+  color: var(--accent-deep);
+  border-color: var(--amber-dim);
+  text-shadow: none;
+}
+html[data-theme="bakelite"] .btn-amber:hover {
+  background: var(--amber-bed);
+  color: var(--accent-edge);
+  border-color: var(--amber);
+}
+/* Active nav tab + amber values: drop the glow so the green stays sharp */
+html[data-theme="bakelite"] .nav.on,
+html[data-theme="bakelite"] .btn-amber { text-shadow: none; }
 
 /* ═══════════════════════════════════════════════════════════════
    3 · OBSERVATORY II  ·  ✦ cosmic dark · cold steel · hyper-precise
@@ -689,11 +739,11 @@ html[data-theme="milky-way"] .fx-overlay {
     radial-gradient(130% 120% at 50% 50%, transparent 74%, oklch(0.60 0.05 260 / 0.06) 100%);
 }
 
-/* Bakelite — warm vignette only */
+/* Verdant Atrium — clean: minimal neutral vignette, no green wash */
 html[data-theme="bakelite"] .fx-overlay {
   display: block;
   background:
-    radial-gradient(135% 125% at 50% 46%, transparent 60%, oklch(0.55 0.05 62 / 0.10) 100%);
+    radial-gradient(130% 120% at 50% 50%, transparent 82%, oklch(0.55 0.02 160 / 0.035) 100%);
 }
 
 /* Observatory II — fine laser reticle grid + crosshair + vignette */

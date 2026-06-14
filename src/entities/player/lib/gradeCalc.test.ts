@@ -490,3 +490,30 @@ describe('selectGradeReadiness — overall composite score', () => {
     expect(withRefactors.overall - withoutRefactors.overall).toBe(5);
   });
 });
+
+// ─── demonstrated-mastery shortcut (additive) ─────────────────────────────────
+
+describe('selectGradeReadiness — demonstrated mastery satisfies coverage/quality', () => {
+  it('a proven target-grade answer marks the category covered without clearing every question', () => {
+    const r = selectGradeReadiness({
+      ...base,
+      clearedQuestions: [], // no questions "cleared"
+      archiveLogs: [
+        makeLog({ category: 'javascript', score: 80, demonstratedGrade: 'intern' }),
+      ],
+    });
+    const js = r.coreCategories.find((c) => c.category === 'javascript')!;
+    expect(js.coverageMet).toBe(true);
+    expect(js.avgScoreMet).toBe(true);
+  });
+
+  it('an answer below the target grade does NOT shortcut coverage', () => {
+    // target is intern (tier 1); demonstratedGrade missing → no proof
+    const r = selectGradeReadiness({
+      ...base,
+      archiveLogs: [makeLog({ category: 'javascript', score: 80 })],
+    });
+    const js = r.coreCategories.find((c) => c.category === 'javascript')!;
+    expect(js.coverageMet).toBe(false);
+  });
+});

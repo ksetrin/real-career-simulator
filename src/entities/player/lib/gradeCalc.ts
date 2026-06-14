@@ -3,8 +3,10 @@ import { ROLES } from '../../../shared/constants/roles';
 import {
   GRADE_GATES,
   GRADE_ORDER,
+  GRADE_TIER,
   type GradeGateConfig,
 } from '../../../shared/constants/gradeSystem';
+import { categoryProvenTier } from './topicMastery';
 import { SCORE_ACCEPTABLE_THRESHOLD } from '../../../shared/constants/economy';
 import questionsData from '../../../data/questions/index';
 import type { Question } from '../../../shared/types';
@@ -86,6 +88,7 @@ function computeCategoryReadiness(
   archiveLogs: ArchiveEntry[],
   requiredCoverage: number,
   requiredAvgScore: number,
+  targetTier: number,
 ): CategoryGradeReadiness {
   const tierQuestions = allQuestions.filter(
     (q) => q.category === category && (q.minLevel ?? q.tier ?? 1) === tier,
@@ -95,7 +98,7 @@ function computeCategoryReadiness(
     totalQuestions > 0
       ? tierQuestions.filter((q) => clearedQuestions.includes(String(q.id))).length
       : 0;
-  const coverage = totalQuestions > 0 ? clearedCount / totalQuestions : 0;
+  const rawCoverage = totalQuestions > 0 ? clearedCount / totalQuestions : 0;
 
   const categoryLogs = archiveLogs.filter(
     (e) => e.category === category && e.type === 'legendary',
@@ -107,6 +110,12 @@ function computeCategoryReadiness(
         )
       : 0;
 
+  // Demonstrated-mastery shortcut: proving the target-grade level on a topic
+  // satisfies its coverage AND quality gate — you don't have to grind every
+  // question. Additive (only ever helps); no demonstratedGrade → no effect.
+  const proven = categoryProvenTier(archiveLogs, category) >= targetTier;
+  const coverage = proven ? Math.max(rawCoverage, requiredCoverage) : rawCoverage;
+
   return {
     category,
     tier,
@@ -114,8 +123,8 @@ function computeCategoryReadiness(
     averageScore,
     totalQuestions,
     clearedCount,
-    coverageMet: coverage >= requiredCoverage,
-    avgScoreMet: totalQuestions === 0 || averageScore >= requiredAvgScore,
+    coverageMet: proven || coverage >= requiredCoverage,
+    avgScoreMet: proven || totalQuestions === 0 || averageScore >= requiredAvgScore,
   };
 }
 
@@ -175,6 +184,7 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
   const secondaryCategories = role?.secondaryCategories ?? [];
 
   const { tier } = gateConfig;
+  const targetTier = GRADE_TIER[targetGrade];
 
   // Compute per-category readiness
   const coreReadiness = coreCategories.map((cat) =>
@@ -185,6 +195,7 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
       state.archiveLogs,
       gateConfig.coreCoverage,
       gateConfig.coreAvgScore,
+      targetTier,
     ),
   );
   const secondaryReadiness = secondaryCategories.map((cat) =>
@@ -195,6 +206,7 @@ export const selectGradeReadiness = (state: GradeReadinessInput): GradeReadiness
       state.archiveLogs,
       gateConfig.secondaryCoverage,
       gateConfig.secondaryAvgScore,
+      targetTier,
     ),
   );
 

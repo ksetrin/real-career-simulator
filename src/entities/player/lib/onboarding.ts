@@ -30,14 +30,15 @@ export const UNLOCK_AT: Record<ViewType, OnboardingStep> = {
   // base-unlocked: 3+ questions answered
   archive:            'base-unlocked',
   studio:             'arena-trial',
+  // Required to earn the first rank (Intern) — must be reachable before Level 5
+  career:             'base-unlocked',
+  problems:           'base-unlocked',
 
   // expanding: Level 5+
-  career:             'expanding',
   mentor:             'expanding',
   review:             'expanding',
   tavern:             'expanding',
   mainframe:          'expanding',
-  problems:           'expanding',
   factions:           'expanding',
   matrix:             'expanding',
   talents:            'expanding',

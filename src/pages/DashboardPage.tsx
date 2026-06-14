@@ -12,6 +12,8 @@ import type { ViewType, ArchiveEntry } from '../shared/types';
 import { isFeatureUnlocked, getUnlockRequirementText } from '../entities/player/lib/onboarding';
 import { LevelBadge } from '../entities/player/ui/LevelBadge';
 import { GradeProgressCard } from '../entities/player/ui/GradeProgressCard';
+import { TopicMasteryCard } from '../entities/player/ui/TopicMasteryCard';
+import { RankRoadmap } from '../entities/player/ui/RankRoadmap';
 
 // ─────────────────────────────────────────────
 // Directive logic — smart "what to do now"
@@ -282,6 +284,11 @@ const DashboardLeft = () => {
       {/* Career Grade Progress */}
       <div style={{ marginBottom: 16 }}>
         <GradeProgressCard />
+      </div>
+
+      {/* Proven topic mastery */}
+      <div style={{ marginBottom: 16 }}>
+        <TopicMasteryCard />
       </div>
 
       {/* Directive */}
@@ -741,6 +748,8 @@ const DashboardCenter = () => {
         <span className="pill-tag amber">Oracle · Groq</span>
         <span className="pill-tag teal">12 modules</span>
       </div>
+
+      <RankRoadmap onNavigate={setView} />
 
       <Constellation />
 

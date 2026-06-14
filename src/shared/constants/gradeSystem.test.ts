@@ -9,7 +9,82 @@ import {
   READINESS_THRESHOLD_MID,
   READINESS_COST_MULTIPLIER_MID,
   READINESS_COST_MULTIPLIER_LOW,
+  getTargetGrade,
+  GRADE_EVAL_CALIBRATION,
+  GRADE_PASS_THRESHOLD,
+  GRADE_REWARDS,
 } from './gradeSystem';
+
+// ─── getTargetGrade ───────────────────────────────────────────────────────────
+
+describe('getTargetGrade', () => {
+  it('maps each grade to the next rank in the ladder', () => {
+    expect(getTargetGrade('ungraded')).toBe('intern');
+    expect(getTargetGrade('intern')).toBe('junior');
+    expect(getTargetGrade('junior')).toBe('middle');
+    expect(getTargetGrade('middle')).toBe('senior');
+    expect(getTargetGrade('senior')).toBe('techlead');
+  });
+
+  it('caps at techlead (top of ladder)', () => {
+    expect(getTargetGrade('techlead')).toBe('techlead');
+  });
+});
+
+// ─── GRADE_EVAL_CALIBRATION ───────────────────────────────────────────────────
+
+describe('GRADE_EVAL_CALIBRATION', () => {
+  it('has non-empty calibration text for every real target grade', () => {
+    for (const g of ['intern', 'junior', 'middle', 'senior', 'techlead'] as const) {
+      expect(GRADE_EVAL_CALIBRATION[g].length).toBeGreaterThan(0);
+    }
+  });
+
+  it('ungraded is never a target — its calibration is empty', () => {
+    expect(GRADE_EVAL_CALIBRATION.ungraded).toBe('');
+  });
+});
+
+// ─── GRADE_PASS_THRESHOLD ─────────────────────────────────────────────────────
+
+describe('GRADE_PASS_THRESHOLD', () => {
+  it('rises monotonically with rank', () => {
+    expect(GRADE_PASS_THRESHOLD.intern).toBeLessThan(GRADE_PASS_THRESHOLD.junior);
+    expect(GRADE_PASS_THRESHOLD.junior).toBeLessThan(GRADE_PASS_THRESHOLD.middle);
+    expect(GRADE_PASS_THRESHOLD.middle).toBeLessThan(GRADE_PASS_THRESHOLD.senior);
+    expect(GRADE_PASS_THRESHOLD.senior).toBeLessThan(GRADE_PASS_THRESHOLD.techlead);
+  });
+});
+
+// ─── GRADE_REWARDS (carrot / story spine) ─────────────────────────────────────
+
+describe('GRADE_REWARDS', () => {
+  it('has a reward entry for every grade', () => {
+    GRADE_ORDER.forEach(grade => {
+      expect(GRADE_REWARDS[grade]).toBeDefined();
+      expect(typeof GRADE_REWARDS[grade].headline).toBe('string');
+      expect(GRADE_REWARDS[grade].headline.length).toBeGreaterThan(0);
+    });
+  });
+
+  it('ungraded grants no certification reward (it is the start state)', () => {
+    expect(GRADE_REWARDS.ungraded.certGold).toBe(0);
+    expect(GRADE_REWARDS.ungraded.unlocks).toEqual([]);
+  });
+
+  it('certification gold rises with rank — climbing pays off more', () => {
+    expect(GRADE_REWARDS.intern.certGold).toBeLessThan(GRADE_REWARDS.junior.certGold);
+    expect(GRADE_REWARDS.junior.certGold).toBeLessThan(GRADE_REWARDS.middle.certGold);
+    expect(GRADE_REWARDS.middle.certGold).toBeLessThan(GRADE_REWARDS.senior.certGold);
+    expect(GRADE_REWARDS.senior.certGold).toBeLessThan(GRADE_REWARDS.techlead.certGold);
+  });
+
+  it('every real rank lists concrete unlocks (visible carrots)', () => {
+    (['intern', 'junior', 'middle', 'senior', 'techlead'] as const).forEach(grade => {
+      expect(GRADE_REWARDS[grade].unlocks.length).toBeGreaterThan(0);
+    });
+  });
+});
 
 // ─── GRADE_ORDER ──────────────────────────────────────────────────────────────
 

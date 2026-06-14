@@ -30,7 +30,7 @@ import {
   EXP_MULTIPLIER_AT_GRADE,
   EXP_MULTIPLIER_BELOW_GRADE,
 } from '../../../shared/constants/economy';
-import { GRADE_TIER } from '../../../shared/constants/gradeSystem';
+import { GRADE_TIER, getTargetGrade } from '../../../shared/constants/gradeSystem';
 import type { Evaluation, ArchiveEntry } from '../../../shared/types';
 import { getInitialSM2 } from '../../../entities/archive/lib/sm2';
 import { getCurrentEvent } from '../../../entities/player/lib/weeklyEvent';
@@ -97,7 +97,8 @@ export const useEvaluateAnswer = () => {
         activeProviders,
         providerKeys,
         providers,
-        unlockedSkills
+        unlockedSkills,
+        getTargetGrade(currentGrade)
       );
       setEvaluationLocal(result);
       if (currentQuestionId) setPendingArenaEvaluation({ questionId: currentQuestionId, evaluation: result });
@@ -167,6 +168,7 @@ export const useEvaluateAnswer = () => {
       category: currentQuestion.category,
       score: evaluation.score,
       ...(evaluation.rubric && { rubric: evaluation.rubric }),
+      ...(evaluation.demonstratedGrade && { demonstratedGrade: evaluation.demonstratedGrade }),
       ...(initialSM2 && {
         nextReviewDate: initialSM2.nextReviewDate,
         reviewInterval: initialSM2.interval,

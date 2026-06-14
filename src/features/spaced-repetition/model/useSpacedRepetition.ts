@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { selectReviewsDueToday } from '../../../entities/archive/model/archiveSlice';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
+import { getTargetGrade } from '../../../shared/constants/gradeSystem';
 import type { ArchiveEntry, Evaluation } from '../../../shared/types';
 
 export const useSpacedRepetition = () => {
@@ -10,6 +11,7 @@ export const useSpacedRepetition = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
+  const currentGrade = useGameStore(s => s.currentGrade);
   const scheduleReview = useGameStore(s => s.actions.scheduleReview);
   const recordTelemetry = useGameStore(s => s.actions.recordTelemetry);
 
@@ -49,6 +51,7 @@ export const useSpacedRepetition = () => {
         providerKeys,
         providers,
         unlockedSkills,
+        getTargetGrade(currentGrade),
       );
       setEvaluation(result);
       recordTelemetry(result.providerId, result.tokens, result.score);

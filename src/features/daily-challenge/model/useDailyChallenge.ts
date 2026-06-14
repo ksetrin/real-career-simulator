@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateWithOracle, generateDetailedExplanationWithOracle } from '../../../shared/api/oracle';
+import { getTargetGrade } from '../../../shared/constants/gradeSystem';
 import {
   getTodayDateStr,
   getQuestionOfTheDay,
@@ -23,6 +24,7 @@ export const useDailyChallenge = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
+  const currentGrade = useGameStore(s => s.currentGrade);
   const activeLearningPathId = useGameStore(s => s.activeLearningPathId);
   const learningPathProgress = useGameStore(s => s.learningPathProgress);
 
@@ -82,6 +84,7 @@ export const useDailyChallenge = () => {
         providerKeys,
         providers,
         unlockedSkills,
+        getTargetGrade(currentGrade),
       );
       setEvaluation(result, userAnswer);
       recordTelemetry(result.providerId, result.tokens, result.score);

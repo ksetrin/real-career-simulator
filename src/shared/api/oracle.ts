@@ -1,13 +1,19 @@
-import type { Evaluation, Question, LLMProvider } from '../types';
+import type { Evaluation, Question, LLMProvider, GradeId } from '../types';
 import { extractJSONFromLLMResponse } from './parser';
+import { GRADE_LABELS, GRADE_EVAL_CALIBRATION } from '../constants/gradeSystem';
 
-const SYSTEM_PROMPT_ARENA = `
-Ты — Senior-инженер на техническом собеседовании. Твоя задача — объективно оценить знания опытного инженера.
+const buildArenaPrompt = (targetGrade: GradeId): string => {
+  const gradeLabel = GRADE_LABELS[targetGrade];
+  const calibration = GRADE_EVAL_CALIBRATION[targetGrade] || GRADE_EVAL_CALIBRATION.senior;
+  return `
+Ты — технический интервьюер. Кандидат претендует на уровень ${gradeLabel}. Оценивай строго по планке ЭТОГО уровня — не выше и не ниже.
 
 ВХОДНЫЕ ДАННЫЕ:
 Вопрос: {question}
 Справочный контекст: {answer}
 Ответ кандидата: {user_answer}
+
+${calibration}
 
 ФОРМАТ ОТВЕТА: Только валидный JSON без маркдауна и тегов.
 {
@@ -15,9 +21,13 @@ const SYSTEM_PROMPT_ARENA = `
   "examples": number,
   "tradeoffs": number,
   "depth": number,
+  "level": "intern" | "junior" | "middle" | "senior" | "techlead",
   "evaluation": "разбор",
   "mentorExplanation": "строка"
 }
+
+ПОЛЕ "level" — ПРОДЕМОНСТРИРОВАННЫЙ УРОВЕНЬ:
+Это объективная оценка того, НА КАКОМ ГРЕЙДЕ ответил кандидат по ЭТОМУ ответу, независимо от того, на какой уровень он претендует. Даже базовый вопрос можно раскрыть на уровне intern (назвал суть), junior (суть + пример), middle (+ компромиссы и поведение в коде) или senior (+ глубина под капотом). Ставь честно: если ответ глубже планки ${gradeLabel} — поставь level выше; если слабее — ниже.
 
 КАК ИСПОЛЬЗОВАТЬ СПРАВОЧНЫЙ КОНТЕКСТ:
 Справочный контекст — это не чеклист и не золотой стандарт. Используй его чтобы понять тип и скоуп вопроса:
@@ -30,6 +40,7 @@ const SYSTEM_PROMPT_ARENA = `
 - examples (Примеры): Приведены ли конкретные практические примеры применения, типы данных, сценарии использования.
 - tradeoffs (Компромиссы): Разобраны ли плюсы и минусы подходов, компромиссы, влияние на архитектуру/производительность, сравнение с альтернативами.
 - depth (Глубина): Раскрыта ли тема на низком уровне (под капотом, движки, рендеринг, выделение памяти, системные детали), терминологическая полнота.
+ВАЖНО: рубрики examples/tradeoffs/depth — это ожидания СЕНЬОР-бара. Применяй к ним послабления из «ПЛАНКА ОЦЕНКИ» выше для уровня ${gradeLabel}: то, что не требуется на этом ранге, не должно занижать балл.
 
 АДАПТАЦИЯ К ТИПУ ВОПРОСА:
 Если вопрос фактический (определение, перечисление, «что такое X», «какие бывают Y») — примеры и компромиссы не входят в ожидаемый ответ.
@@ -39,10 +50,12 @@ const SYSTEM_PROMPT_ARENA = `
 ПРАВИЛА ДЛЯ evaluation (Анализ ответа):
 1. Сделай разбор ответа кандидата конструктивным и обучающим.
 2. СТРОГИЕ ЗАПРЕТЫ НА КРИТИКУ ОПЕЧАТОК: Категорически запрещено делать замечания по поводу опечаток, орфографических ошибок, пунктуации или фонетических неточностей распознавания речи (например, "копомнентам", "реактор" вместо "React"). Оценивай исключительно ТЕХНИЧЕСКУЮ суть.
-3. Раздели разбор на три блока, разделяя двойным переносом строки (\n\n):
+3. Раздели разбор на РОВНО ТРИ блока, разделяя двойным переносом строки (\n\n):
    - **ЧТО ХОРОШО**\nОтметь, какие технические концепции кандидат понял и описал верно.
-   - **ЧТО УПУЩЕНО/ОШИБОЧНО**\nТолько реальные технические пробелы или ошибки в контексте именно этого вопроса. Не упоминай темы, которые вопрос не затрагивает.
-   - **КАК УЛУЧШИТЬ**\nКонкретные рекомендации для идеального ответа на именно этот вопрос.
+   - Второй блок зависит от того, дотянул ли ответ до планки уровня ${gradeLabel}:
+     · Если для уровня ${gradeLabel} ответа достаточно → заголовок «**✓ ЗАЧЁТ НА УРОВЕНЬ ${gradeLabel.toUpperCase()}**» и кратко подтверди, что ключевое названо верно. НЕ выдумывай несуществующие пробелы.
+     · Если есть реальные пробелы именно для уровня ${gradeLabel} → заголовок «**ЧТО ДОТЯНУТЬ ДЛЯ ${gradeLabel.toUpperCase()}**» и перечисли ТОЛЬКО их (в рамках именно этого вопроса).
+   - **↑ ШАГ К СЛЕДУЮЩЕМУ УРОВНЮ**\nНеобязательный ориентир для роста: что можно добавить, чтобы расти выше. Это НЕ требование и НЕ провал текущего уровня. Если тема не предполагает большего — так и напиши, что для текущего ранга достаточно.
 4. Оценивай инженерную мысль и логику. Не снижай баллы за формулировки своими словами, если техническая суть передана верно.
 
 ПРАВИЛА ДЛЯ mentorExplanation (Теоретическая справка):
@@ -50,13 +63,21 @@ const SYSTEM_PROMPT_ARENA = `
 2. СТРОГИЕ ЗАПРЕТЫ: Никаких бытовых аналогий (пиццерии, светофоры). Только системные (FPS, конвейеры, пакеты данных, очередь, пропускная способность).
 3. ГЛУБИНА: Говори на уровне движка (V8, React Fiber), выделения памяти, сетевых протоколов. Объясни, как это работает под капотом и почему это критично для фронтенда (performance, UX).
 `;
+};
 
-const SYSTEM_PROMPT_RAID =
-  'Ты — Техлид. Оцени мок-интервью кандидата. Кандидат отвечает голосом через Speech-to-Text. ' +
-  'Строго игнорируй фонетические ошибки распознавания (например, \'реактор\' вместо \'React\'), ' +
-  'опечатки и отсутствие пунктуации. Оценивай исключительно техническую суть. ' +
-  'Кандидат ответил на несколько вопросов. Оцени его общие знания от 0 до 100 и дай один общий жесткий фидбек. ' +
-  'Верни ТОЛЬКО JSON: {"score": number, "feedback": "текст"}.';
+const buildRaidPrompt = (targetGrade: GradeId): string => {
+  const gradeLabel = GRADE_LABELS[targetGrade];
+  const calibration = GRADE_EVAL_CALIBRATION[targetGrade] || GRADE_EVAL_CALIBRATION.senior;
+  return (
+    `Ты — технический интервьюер. Это собеседование на уровень ${gradeLabel}. Оценивай строго по планке ЭТОГО уровня — не выше.\n` +
+    `${calibration}\n` +
+    'Кандидат отвечает голосом через Speech-to-Text. Строго игнорируй фонетические ошибки распознавания ' +
+    "(например, 'реактор' вместо 'React'), опечатки и отсутствие пунктуации. Оценивай исключительно техническую суть. " +
+    `Кандидат ответил на несколько вопросов. Оцени его общие знания для уровня ${gradeLabel} от 0 до 100 и дай один общий честный фидбек: ` +
+    `что подтверждает уровень ${gradeLabel} и чего не хватило именно для этого уровня. ` +
+    'Верни ТОЛЬКО JSON: {"score": number, "feedback": "текст"}.'
+  );
+};
 
 function buildHeaders(provider: LLMProvider, providerKeys: Record<string, string>): Record<string, string> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
@@ -77,6 +98,8 @@ interface OracleResponse {
   };
 }
 
+const VALID_GRADES: GradeId[] = ['ungraded', 'intern', 'junior', 'middle', 'senior', 'techlead'];
+
 function parseOracleResponse(content: string): Evaluation {
   const json = extractJSONFromLLMResponse(content) as Record<string, unknown>;
 
@@ -88,6 +111,12 @@ function parseOracleResponse(content: string): Evaluation {
   }
 
   const mentorExplanation = typeof json['mentorExplanation'] === 'string' ? json['mentorExplanation'] : undefined;
+
+  // Demonstrated level: the rank the answer actually shows (independent of pass bar)
+  const rawLevel = typeof json['level'] === 'string' ? json['level'].trim().toLowerCase() : '';
+  const demonstratedGrade = (VALID_GRADES as string[]).includes(rawLevel)
+    ? (rawLevel as GradeId)
+    : undefined;
 
   // Detect whether LLM returned rubric fields (Arena prompt) or flat score (Raid/Lab prompt).
   // If no rubric fields are present, fall back to json['score'] to avoid always returning 0.
@@ -103,12 +132,12 @@ function parseOracleResponse(content: string): Evaluation {
     const tradeoffs   = typeof json['tradeoffs']   === 'number' ? json['tradeoffs']   : 0;
     const depth       = typeof json['depth']       === 'number' ? json['depth']       : 0;
     const score = Math.round(correctness * 0.35 + examples * 0.25 + tradeoffs * 0.25 + depth * 0.15);
-    return { score, feedback, mentorExplanation, rubric: { correctness, examples, tradeoffs, depth } };
+    return { score, feedback, mentorExplanation, demonstratedGrade, rubric: { correctness, examples, tradeoffs, depth } };
   }
 
   // Flat-score path — Raid and Lab Exam prompts return {"score": number, "feedback": "..."}
   const score = typeof json['score'] === 'number' ? json['score'] : 0;
-  return { score, feedback, mentorExplanation };
+  return { score, feedback, mentorExplanation, demonstratedGrade };
 }
 
 export const evaluateWithOracle = async (
@@ -118,8 +147,10 @@ export const evaluateWithOracle = async (
   activeProviders: string[],
   providerKeys: Record<string, string>,
   providers: LLMProvider[],
-  unlockedSkills: string[] = []
+  unlockedSkills: string[] = [],
+  targetGrade: GradeId = 'senior'
 ): Promise<Evaluation> => {
+  const arenaPrompt = buildArenaPrompt(targetGrade);
   for (let i = 0; i < activeProviders.length; i++) {
     const providerId = activeProviders[i];
     const provider = providers.find(p => p.id === providerId);
@@ -138,9 +169,9 @@ export const evaluateWithOracle = async (
               content: (() => {
                 const hasSmallTalk = unlockedSkills.includes('small_talk');
                 const hasExecPresence = unlockedSkills.includes('executive_presence');
-                if (hasExecPresence) return `${SYSTEM_PROMPT_ARENA}\n\nIMPORTANT PERKS ACTIVE: The candidate has "Executive Presence" (Tier 4). Be moderately more lenient — if their answer captures the engineering substance correctly, award up to +10 to +15 bonus points (do not exceed 100).`;
-                if (hasSmallTalk) return `${SYSTEM_PROMPT_ARENA}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their answer is conceptually correct but lacks absolute precision, award them an extra +5 to +10 points (do not exceed 100).`;
-                return SYSTEM_PROMPT_ARENA;
+                if (hasExecPresence) return `${arenaPrompt}\n\nIMPORTANT PERKS ACTIVE: The candidate has "Executive Presence" (Tier 4). Be moderately more lenient — if their answer captures the engineering substance correctly, award up to +10 to +15 bonus points (do not exceed 100).`;
+                if (hasSmallTalk) return `${arenaPrompt}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their answer is conceptually correct but lacks absolute precision, award them an extra +5 to +10 points (do not exceed 100).`;
+                return arenaPrompt;
               })(),
             },
             { role: 'user', content: `Вопрос: ${question}\nСправочный контекст: ${correctAnswer}\nОтвет кандидата: ${userAnswer}` }
@@ -175,20 +206,28 @@ export const evaluateWithOracle = async (
   throw new Error('All Oracle connections failed.');
 };
 
-const SYSTEM_PROMPT_LAB_EXAM = `
-Ты — Senior-инженер на техническом собеседовании. Оцени ответ кандидата.
+const buildLabExamPrompt = (targetGrade: GradeId): string => {
+  const gradeLabel = GRADE_LABELS[targetGrade];
+  const calibration = GRADE_EVAL_CALIBRATION[targetGrade] || GRADE_EVAL_CALIBRATION.senior;
+  return `
+Ты — технический интервьюер. Кандидат претендует на уровень ${gradeLabel}. Оцени ответ строго по планке ЭТОГО уровня — не выше.
 
 ЦЕЛЬ: Оценить понимание темы исходя из своих технических знаний. Не используй внешние эталоны — опирайся на то, что является правильным ответом на данный вопрос.
+
+${calibration}
 
 ФОРМАТ ОТВЕТА: Только валидный JSON без маркдауна и тегов.
 {
   "score": number,
+  "level": "intern" | "junior" | "middle" | "senior" | "techlead",
   "feedback": "разбор",
   "mentorExplanation": "строка"
 }
 
+ПОЛЕ "level" — ПРОДЕМОНСТРИРОВАННЫЙ УРОВЕНЬ: на каком грейде кандидат раскрыл тему по ЭТОМУ ответу, независимо от целевого ${gradeLabel}. intern = назвал суть; junior = суть + пример; middle = + компромиссы/поведение в коде; senior = + глубина под капотом. Ставь честно.
+
 КАК ВЫСТАВЛЯТЬ БАЛЛ (0–100):
-Балл отражает только то, насколько верно и полно кандидат ответил на конкретный вопрос.
+Балл отражает то, насколько верно и полно кандидат ответил для уровня ${gradeLabel}.
 
 - Для фактических вопросов (перечисление, определение, «что такое X», «какие бывают Y»):
   Основа оценки — правильность и полнота перечисленного. Отсутствие примеров кода и обсуждения компромиссов НЕ снижает балл.
@@ -197,19 +236,20 @@ const SYSTEM_PROMPT_LAB_EXAM = `
 - Для архитектурных вопросов и вопросов про выбор подхода:
   Засчитывай любой технически обоснованный подход. Не штрафуй за альтернативное валидное решение.
 
-ПРАВИЛА ДЛЯ feedback:
-1. Раздели разбор на три блока, разделяя двойным переносом строки (\n\n):
-   - **ЧТО ХОРОШО**\nЧто кандидат сказал верно и по делу.
-   - **ЧТО УПУЩЕНО/ОШИБОЧНО**\nТолько реальные пробелы или ошибки в контексте именно этого вопроса. Не упоминай темы, которые вопрос не затрагивает.
-   - **КАК УЛУЧШИТЬ**\nЧто конкретно добавить или уточнить.
-2. НЕ снижай балл за опечатки, орфографию или фонетические артефакты речи (STT).
-3. Оценивай инженерную мысль, а не формулировки.
+ПРАВИЛА ДЛЯ feedback (РОВНО ТРИ блока через двойной перенос строки \n\n):
+1. **ЧТО ХОРОШО**\nЧто кандидат сказал верно и по делу.
+2. Второй блок зависит от того, дотянул ли ответ до планки уровня ${gradeLabel}:
+   · Достаточно для ${gradeLabel} → «**✓ ЗАЧЁТ НА УРОВЕНЬ ${gradeLabel.toUpperCase()}**» + краткое подтверждение. Не выдумывай несуществующие пробелы.
+   · Есть реальные пробелы для ${gradeLabel} → «**ЧТО ДОТЯНУТЬ ДЛЯ ${gradeLabel.toUpperCase()}**» + только они.
+3. **↑ ШАГ К СЛЕДУЮЩЕМУ УРОВНЮ**\nНеобязательный ориентир для роста, а НЕ требование текущего уровня.
+4. НЕ снижай балл за опечатки, орфографию или фонетические артефакты речи (STT). Оценивай инженерную мысль, а не формулировки.
 
 ПРАВИЛА ДЛЯ mentorExplanation:
 Технический разбор концепта на уровне движка/рантайма. Markdown, русский язык, без бытовых аналогий.
 
-ПОРОГИ ЗАЧЁТА (для контекста): ≥55 = сдано, ≥80 = отлично. НЕ занижай без причины.
+НЕ занижай балл без реальной фактической ошибки.
 `;
+};
 
 export const evaluateLabExamWithOracle = async (
   question: string,
@@ -217,6 +257,7 @@ export const evaluateLabExamWithOracle = async (
   activeProviders: string[],
   providerKeys: Record<string, string>,
   providers: LLMProvider[],
+  targetGrade: GradeId = 'senior',
 ): Promise<Evaluation> => {
   for (let i = 0; i < activeProviders.length; i++) {
     const providerId = activeProviders[i];
@@ -231,7 +272,7 @@ export const evaluateLabExamWithOracle = async (
         body: JSON.stringify({
           model: provider.defaultModel,
           messages: [
-            { role: 'system', content: SYSTEM_PROMPT_LAB_EXAM },
+            { role: 'system', content: buildLabExamPrompt(targetGrade) },
             { role: 'user', content: `Вопрос: ${question}\nОтвет кандидата: ${userAnswer}` },
           ],
           temperature: 0.3,
@@ -652,8 +693,10 @@ export const evaluateRaidWithOracle = async (
   activeProviders: string[],
   providerKeys: Record<string, string>,
   providers: LLMProvider[],
-  unlockedSkills: string[] = []
+  unlockedSkills: string[] = [],
+  targetGrade: GradeId = 'senior'
 ): Promise<Evaluation> => {
+  const raidPrompt = buildRaidPrompt(targetGrade);
   const batchPrompt = questions
     .map((q, i) => `Q${i + 1}: ${q.question}\nAns${i + 1}: ${answers[i]}`)
     .join('\n\n');
@@ -676,9 +719,9 @@ export const evaluateRaidWithOracle = async (
               content: (() => {
                 const hasSmallTalk = unlockedSkills.includes('small_talk');
                 const hasExecPresence = unlockedSkills.includes('executive_presence');
-                if (hasExecPresence) return `${SYSTEM_PROMPT_RAID}\n\nIMPORTANT PERKS ACTIVE: The candidate has "Executive Presence" (Tier 4). Be moderately more lenient — if transcribed answers show technical substance, award up to +10 to +15 bonus points (do not exceed 100).`;
-                if (hasSmallTalk) return `${SYSTEM_PROMPT_RAID}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their transcribed answers are slightly rough but they understand the technical substance, award them an extra +5 to +10 points (do not exceed 100).`;
-                return SYSTEM_PROMPT_RAID;
+                if (hasExecPresence) return `${raidPrompt}\n\nIMPORTANT PERKS ACTIVE: The candidate has "Executive Presence" (Tier 4). Be moderately more lenient — if transcribed answers show technical substance, award up to +10 to +15 bonus points (do not exceed 100).`;
+                if (hasSmallTalk) return `${raidPrompt}\n\nIMPORTANT PERK ACTIVE: The candidate has the "Small Talk" perk. Be slightly more lenient in your scoring. If their transcribed answers are slightly rough but they understand the technical substance, award them an extra +5 to +10 points (do not exceed 100).`;
+                return raidPrompt;
               })(),
             },
             { role: 'user', content: batchPrompt }

@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateLabExamWithOracle } from '../../../shared/api/oracle';
+import { getTargetGrade } from '../../../shared/constants/gradeSystem';
 
 export function useLabExam() {
   const [loading, setLoading] = useState(false);
@@ -9,6 +10,7 @@ export function useLabExam() {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys    = useGameStore(s => s.providerKeys);
   const providers       = useGameStore(s => s.providers);
+  const currentGrade    = useGameStore(s => s.currentGrade);
 
   const setConceptExamResult = useGameStore(s => s.actions.setConceptExamResult);
   const resetConceptExamResult = useGameStore(s => s.actions.resetConceptExamResult);
@@ -29,6 +31,7 @@ export function useLabExam() {
         activeProviders,
         providerKeys,
         providers,
+        getTargetGrade(currentGrade),
       );
       setConceptExamResult(conceptId, {
         userAnswer,
@@ -50,6 +53,7 @@ export function useLabExam() {
         title: question.length > 70 ? question.slice(0, 70) + '…' : question,
         category: conceptId,
         score: evaluation.score,
+        ...(evaluation.demonstratedGrade && { demonstratedGrade: evaluation.demonstratedGrade }),
         details: {
           question,
           userAnswer,
@@ -63,7 +67,7 @@ export function useLabExam() {
     } finally {
       setLoading(false);
     }
-  }, [activeProviders, providerKeys, providers, setConceptExamResult, addConceptExamHistoryEntry, addArchiveEntry]);
+  }, [activeProviders, providerKeys, providers, currentGrade, setConceptExamResult, addConceptExamHistoryEntry, addArchiveEntry]);
 
   const reset = useCallback((conceptId: string) => {
     resetConceptExamResult(conceptId);

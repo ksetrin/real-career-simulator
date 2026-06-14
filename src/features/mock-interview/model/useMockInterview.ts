@@ -165,6 +165,7 @@ export const useMockInterview = () => {
         providerKeys,
         providers,
         unlockedSkills,
+        activeMockSession.level,
       );
       recordTelemetry(result.providerId, result.tokens, result.score);
       submitMockAnswer(currentRoundIdx, currentQuestionIdx, userAnswer, result.score, result.feedback);

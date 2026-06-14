@@ -20,6 +20,8 @@ export interface Evaluation {
     tradeoffs: number;
     depth: number;
   };
+  /** The rank level this answer actually demonstrates — independent of the pass bar. */
+  demonstratedGrade?: GradeId;
 }
 
 export interface SkillData {
@@ -60,6 +62,8 @@ export interface ArchiveEntry {
     tradeoffs: number;
     depth: number;
   };
+  /** The rank level this answer demonstrated, as judged by the Oracle. */
+  demonstratedGrade?: GradeId;
   nextReviewDate?: string;
   reviewInterval?: number;
   reviewEaseFactor?: number;

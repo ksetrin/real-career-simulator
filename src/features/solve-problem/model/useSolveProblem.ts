@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { useSessionStore } from '../../../shared/store/useSessionStore';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
+import { getTargetGrade } from '../../../shared/constants/gradeSystem';
 import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
 import type { Evaluation, Question } from '../../../shared/types';
 import problemsData from '../../../data/problems';
@@ -137,6 +138,7 @@ export const useSolveProblem = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
+  const currentGrade = useGameStore(s => s.currentGrade);
 
   const setProblemEvaluation = useSessionStore(s => s.setProblemEvaluation);
   const consumeFocus = useGameStore(s => s.actions.consumeFocus);
@@ -191,6 +193,7 @@ export const useSolveProblem = () => {
         providerKeys,
         providers,
         unlockedSkills,
+        getTargetGrade(currentGrade),
       );
       setEvaluation(result);
       setProblemEvaluation(String(problem.id), result);

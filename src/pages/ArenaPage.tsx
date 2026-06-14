@@ -6,6 +6,7 @@ import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 import { SCORE_PERFECT_THRESHOLD, SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
 import { ROLES } from '../shared/constants/roles';
+import { GRADE_LABELS } from '../shared/constants/gradeSystem';
 import { SKILLS_CONFIG } from '../entities/skills';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSessionStore } from '../shared/store/useSessionStore';
@@ -211,6 +212,15 @@ const ArenaRight = ({
               <span className="grow" />
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 16, fontWeight: 700, color: 'var(--teal)' }}>{evaluation.score}</span>
             </div>
+            {evaluation.demonstratedGrade && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8, padding: '6px 10px', background: 'var(--bg-00)', border: '1px solid var(--line-soft)', borderRadius: 'var(--r-sm)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-05)' }}>Уровень ответа</span>
+                <span className="grow" style={{ flex: 1 }} />
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--amber)' }}>
+                  {GRADE_LABELS[evaluation.demonstratedGrade].toUpperCase()}
+                </span>
+              </div>
+            )}
             <div className="rubric" style={{ marginTop: 8 }}>
               {[
                 { key: 'correctness', label: 'Точность',     val: evaluation.rubric.correctness },

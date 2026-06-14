@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
+import { getTargetGrade } from '../../../shared/constants/gradeSystem';
 import { SCORE_ACCEPTABLE_THRESHOLD, REFACTOR_GOLD_REWARD } from '../../../shared/constants/economy';
 import type { Evaluation, ArchiveEntry } from '../../../shared/types';
 
@@ -13,6 +14,7 @@ export const useRefactorArchive = () => {
   const activeProviders = useGameStore(s => s.activeProviders);
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
+  const currentGrade = useGameStore(s => s.currentGrade);
 
   const applyRefactorResult = useGameStore(s => s.actions.applyRefactorResult);
   const addGold = useGameStore(s => s.actions.addGold);
@@ -34,6 +36,8 @@ export const useRefactorArchive = () => {
         activeProviders,
         providerKeys,
         providers,
+        [],
+        getTargetGrade(currentGrade),
       );
       setRefactorEvaluation(result);
       recordTelemetry(result.providerId, result.tokens, result.score);

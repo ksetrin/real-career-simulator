@@ -1,6 +1,7 @@
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { useSessionStore } from '../../../shared/store/useSessionStore';
 import { evaluateRaidWithOracle } from '../../../shared/api/oracle';
+import { COMPANY_CERTIFIES_GRADE, getTargetGrade } from '../../../shared/constants/gradeSystem';
 import type { ArchiveEntry, Offer } from '../../../shared/types';
 import { generateOffer } from '../../../entities/raid/model/raidSlice';
 import { selectSkillEffects } from '../../../entities/skills/model/skillsSlice';
@@ -26,6 +27,7 @@ export const useSubmitRaid = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
+  const currentGrade = useGameStore(s => s.currentGrade);
 
   const advanceRaid = useGameStore(s => s.actions.advanceRaid);
   const beginRaidEvaluation = useGameStore(s => s.actions.beginRaidEvaluation);
@@ -43,6 +45,11 @@ export const useSubmitRaid = () => {
 
     beginRaidEvaluation(newAnswers);
 
+    // Certification raids are judged at the grade the company certifies;
+    // open-market raids use the player's next target grade.
+    const raidTargetGrade =
+      (targetCompanyId && COMPANY_CERTIFIES_GRADE[targetCompanyId]) || getTargetGrade(currentGrade);
+
     try {
       const result = await evaluateRaidWithOracle(
         raidQuestions,
@@ -50,7 +57,8 @@ export const useSubmitRaid = () => {
         activeProviders,
         providerKeys,
         providers,
-        unlockedSkills
+        unlockedSkills,
+        raidTargetGrade
       );
 
       const entry: ArchiveEntry = {

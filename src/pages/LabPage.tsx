@@ -13,7 +13,8 @@ import {
 } from '../data/conceptTree';
 import allQuestions from '../data/questions/index';
 import allQuizzes from '../data/quiz';
-import type { Question, QuizQuestion } from '../shared/types';
+import type { Question, QuizQuestion, ArchiveEntry } from '../shared/types';
+import { SCORE_ACCEPTABLE_THRESHOLD } from '../shared/constants/economy';
 import { useLabExplanation } from '../features/lab-explanation/model/useLabExplanation';
 import { useLabExam } from '../features/lab-explanation/model/useLabExam';
 import { useQuizExplanation } from '../features/lab-explanation/model/useQuizExplanation';
@@ -93,9 +94,13 @@ interface DetailProps {
   onNext?: () => void;
   tab: Tab;
   setTab: (t: Tab) => void;
+  /** True when the player has already passed this concept on the Arena */
+  proven: boolean;
+  /** Launch this concept's question on the Arena to prove it */
+  onProve: () => void;
 }
 
-const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanation, onMark, onNext, tab, setTab }: DetailProps) => {
+const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanation, onMark, onNext, tab, setTab, proven, onProve }: DetailProps) => {
   // Store values for persistence
   const userInput = useGameStore(s => s.conceptSelfAssessments[concept.id] ?? '');
   const setConceptSelfAssessment = useGameStore(s => s.actions.setConceptSelfAssessment);
@@ -259,7 +264,9 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
       examAnswer,
     );
     if (ev && ev.score >= 55) {
-      onMark(MASTERY_PRACTICED);
+      // Lab exam is open-book preparation → grants "studied", not "mastered".
+      // True mastery is earned by proving the concept on the Arena.
+      onMark(MASTERY_STUDIED);
     }
   }, [concept.id, primaryQ, examAnswer, examEval, onMark]);
 
@@ -342,14 +349,14 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
                     })}
                   </div>
                 )}
-                {quizScore === conceptQuizzes.length && mastery < MASTERY_PRACTICED && (
-                  <button className="btn btn-sm" onClick={() => onMark(MASTERY_PRACTICED)} style={{ borderColor: 'var(--teal)', color: 'var(--teal)' }}>
-                    Отметить как освоено · +70
-                  </button>
-                )}
-                {quizScore >= Math.ceil(conceptQuizzes.length * 0.7) && quizScore < conceptQuizzes.length && mastery < MASTERY_STUDIED && (
+                {quizScore >= Math.ceil(conceptQuizzes.length * 0.7) && mastery < MASTERY_STUDIED && (
                   <button className="btn btn-sm" onClick={() => onMark(MASTERY_STUDIED)} style={{ borderColor: 'var(--amber)', color: 'var(--amber)' }}>
                     Отметить как изучено · +30
+                  </button>
+                )}
+                {quizScore === conceptQuizzes.length && mastery >= MASTERY_STUDIED && !proven && (
+                  <button className="btn btn-sm" onClick={onProve} style={{ borderColor: 'var(--teal)', color: 'var(--teal)' }}>
+                    Готов? Докажи на Арене →
                   </button>
                 )}
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -812,23 +819,20 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
       {/* Actions — only in study tab */}
       {unlocked && tab === 'study' && (
         <div className="detail-actions">
-          {mastery >= MASTERY_PRACTICED ? (
+          {proven ? (
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.1em' }}>
-              ✓ MASTERED
+              ✓ ДОКАЗАНО НА АРЕНЕ
             </div>
           ) : storedExplanation ? (
-            <>
-              {mastery < MASTERY_STUDIED && (
-                <button className="act-btn primary" onClick={() => onMark(MASTERY_STUDIED)} style={{ flex: 1 }}>
-                  ИЗУЧИЛ(А) · +30
-                </button>
-              )}
-              {mastery >= MASTERY_STUDIED && (
-                <button className="act-btn" onClick={() => onMark(MASTERY_PRACTICED)} style={{ flex: 1, borderColor: 'var(--teal-dim)', color: 'var(--teal)', background: 'color-mix(in srgb, var(--teal) 10%, transparent)' }}>
-                  ОСВОИЛ(А) · +70
-                </button>
-              )}
-            </>
+            mastery < MASTERY_STUDIED ? (
+              <button className="act-btn primary" onClick={() => onMark(MASTERY_STUDIED)} style={{ flex: 1 }}>
+                ИЗУЧИЛ(А) · +30
+              </button>
+            ) : (
+              <button className="act-btn" onClick={onProve} style={{ flex: 1, borderColor: 'var(--teal-dim)', color: 'var(--teal)', background: 'color-mix(in srgb, var(--teal) 10%, transparent)' }}>
+                Докажи на Арене → (1 вопрос, твой уровень)
+              </button>
+            )
           ) : (
             <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>
               Получи объяснение от Оракула чтобы отметить прогресс
@@ -839,6 +843,18 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
     </div>
   );
 };
+
+// ── Proven check: a concept is truly mastered only by passing it on the Arena ─
+// (closed-book). Concept Tree is preparation; the Arena is the proof.
+function isConceptProven(concept: ConceptNode, archiveLogs: ArchiveEntry[]): boolean {
+  return archiveLogs.some(
+    (e) =>
+      e.type === 'legendary' &&
+      e.questionId != null &&
+      concept.questionIds.includes(String(e.questionId)) &&
+      e.score >= SCORE_ACCEPTABLE_THRESHOLD,
+  );
+}
 
 // ── Quick Review queue builder (module-level to avoid render purity checks) ───
 
@@ -884,6 +900,26 @@ export const LabPage = () => {
   const conceptExplanations   = useSessionStore(s => s.conceptExplanations as Record<string, string>);
   const setConceptMastery       = useGameStore(s => s.actions.setConceptMastery);
   const setCurrentView          = useGameStore(s => s.actions.setCurrentView);
+  const setCurrentQuestionId    = useGameStore(s => s.actions.setCurrentQuestionId);
+  const archiveLogs             = useGameStore(s => s.archiveLogs);
+
+  // Launch a concept's question on the Arena to prove it (closed-book, your level).
+  const launchConceptOnArena = useCallback((concept: ConceptNode) => {
+    const qId = concept.questionIds[0];
+    if (qId) setCurrentQuestionId(String(qId));
+    setCurrentView('arena');
+  }, [setCurrentQuestionId, setCurrentView]);
+
+  // Keep the tree's "mastered" state in sync with Arena proof (no extra rewards —
+  // the Arena already paid out; this just reflects the truth in the Lab).
+  useEffect(() => {
+    for (const c of CONCEPT_TREE) {
+      if ((conceptMastery[c.id] ?? 0) < MASTERY_PRACTICED && isConceptProven(c, archiveLogs)) {
+        setConceptMastery(c.id, MASTERY_PRACTICED);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [archiveLogs]);
   const addExp                  = useGameStore(s => s.actions.addExp);
   const addGold                 = useGameStore(s => s.actions.addGold);
   const addCrypto               = useGameStore(s => s.actions.addCrypto);
@@ -1001,6 +1037,11 @@ export const LabPage = () => {
     setQrIdx(i => i + 1);
   };
 
+  // Concepts studied here but never proven on the Arena → the "stop studying" signal.
+  const studiedNotProven = CONCEPT_TREE.filter(
+    (c) => (conceptMastery[c.id] ?? 0) >= MASTERY_STUDIED && !isConceptProven(c, archiveLogs),
+  );
+
   return (
     <div className="layout" style={{ overflow: 'hidden', gridTemplateColumns: '1fr' }}>
       <main className="panel center" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', position: 'relative' }}>
@@ -1009,7 +1050,7 @@ export const LabPage = () => {
         <div className="panel-head">
           <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')} style={{ marginRight: 6 }}>← Studio</button>
           <span className="label">Concept Tree</span>
-          <span className="sub">· зависимости · oracle · прогресс</span>
+          <span className="sub">· подготовка · докажи на Арене</span>
           <span className="grow"></span>
           {totalMastered > 0 && (
             <button className="btn btn-ghost btn-sm" onClick={startQuickReview} style={{ fontSize: 9, letterSpacing: '.1em', color: 'var(--teal)', borderColor: 'var(--teal-dim)' }}>
@@ -1017,6 +1058,19 @@ export const LabPage = () => {
             </button>
           )}
         </div>
+
+        {/* "Stop studying — go prove" signal: Concept Tree is prep, not rank progress */}
+        {studiedNotProven.length >= 2 && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 20px', background: 'var(--amber-bed)', borderBottom: '1px solid var(--amber-dim)', flexShrink: 0 }}>
+            <div style={{ flex: 1, fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.4 }}>
+              <strong style={{ color: 'var(--amber)' }}>Подготовлено {studiedNotProven.length} тем — но не доказано.</strong>{' '}
+              Concept Tree — это подготовка, а не прогресс ранга. Грейд растёт, когда ты доказываешь знания на Арене.
+            </div>
+            <button className="btn btn-amber btn-sm" style={{ flexShrink: 0 }} onClick={() => launchConceptOnArena(studiedNotProven[0])}>
+              Доказать «{studiedNotProven[0].label}» →
+            </button>
+          </div>
+        )}
 
       {/* Quick Review Overlay */}
       {qrActive && (
@@ -1157,6 +1211,8 @@ export const LabPage = () => {
               onNext={nextConceptId ? () => setSelectedId(nextConceptId) : undefined}
               tab={activeTab}
               setTab={setActiveTab}
+              proven={isConceptProven(selected, archiveLogs)}
+              onProve={() => launchConceptOnArena(selected)}
             />
           ) : (
             <div className="empty-state">

@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand';
 import type { Question, Evaluation, Offer, FactionId, GradeId } from '../../../shared/types';
 import type { BaseGameState, PlayerSlice, EvaluationResultPayload, TrainingResultPayload, OnboardingStep, SeasonHistoryEntry, MockSession } from '../../../shared/store/types';
-import { COMPANY_CERTIFIES_GRADE, GRADE_ORDER } from '../../../shared/constants/gradeSystem';
+import { COMPANY_CERTIFIES_GRADE, GRADE_ORDER, GRADE_REWARDS } from '../../../shared/constants/gradeSystem';
 import { STEP_ORDER } from '../lib/onboarding';
 import { DEFAULT_SKILLS, ARTIFACTS } from '../../../shared/constants';
 import {
@@ -1023,6 +1023,9 @@ function dfs(grid, visited, r, c) {
       currentGrade: targetGrade,
       certifiedGrades: [...state.certifiedGrades, companyId],
       gradeUnlockedAt: { ...state.gradeUnlockedAt, [targetGrade]: Date.now() },
+      // Hand over the rank-up reward + trigger the celebration overlay.
+      gold: state.gold + (GRADE_REWARDS[targetGrade]?.certGold ?? 0),
+      rankUpGrade: targetGrade,
     });
   },
 

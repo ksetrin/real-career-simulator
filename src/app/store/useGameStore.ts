@@ -43,6 +43,7 @@ export const useGameStoreImpl = create<GameState>()(
           contributeToSkill: skills.contributeToSkill,
           setUserAnswer: arena.setUserAnswer,
           setShowLevelUp: arena.setShowLevelUp,
+          setRankUpGrade: arena.setRankUpGrade,
           setInventory: player.setInventory,
           applyEvaluationResult: player.applyEvaluationResult,
           applyTrainingResult: player.applyTrainingResult,

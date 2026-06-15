@@ -36,8 +36,11 @@ export interface AppSlice {
 export interface ArenaSlice {
   userAnswer: string;
   showLevelUp: boolean;
+  /** Grade just certified — drives the rank-up celebration overlay. null = hidden. */
+  rankUpGrade: GradeId | null;
   setUserAnswer: (ans: string | ((prev: string) => string)) => void;
   setShowLevelUp: (show: boolean) => void;
+  setRankUpGrade: (grade: GradeId | null) => void;
 }
 
 export interface EvaluationResultPayload {
@@ -418,6 +421,7 @@ export interface GameStoreActions {
   // arena
   setUserAnswer: ArenaSlice['setUserAnswer'];
   setShowLevelUp: ArenaSlice['setShowLevelUp'];
+  setRankUpGrade: ArenaSlice['setRankUpGrade'];
   // player
   setInventory: PlayerSlice['setInventory'];
   applyEvaluationResult: PlayerSlice['applyEvaluationResult'];

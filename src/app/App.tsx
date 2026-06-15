@@ -6,6 +6,7 @@ import { VaultShell } from '../widgets/VaultShell/VaultShell';
 registerGameStore(useGameStoreImpl);
 
 import { LevelUpModal }          from '../widgets/LevelUpModal';
+import { RankUpModal }           from '../widgets/RankUpModal';
 import { HelpDrawer }            from '../widgets/HelpDrawer';
 import { HELP_CONTENT }          from '../data/helpContent';
 import { DashboardPage }         from '../pages/DashboardPage';
@@ -52,10 +53,12 @@ export default function App() {
   const streak       = useGameStore(s => s.streak);
   const theme        = useGameStore(s => s.theme);
   const showLevelUp  = useGameStore(s => s.showLevelUp);
+  const rankUpGrade  = useGameStore(s => s.rankUpGrade);
   const fontScale    = useGameStore(s => s.fontScale);
   const soundEnabled = useGameStore(s => s.soundEnabled);
   const soundVolume  = useGameStore(s => s.soundVolume);
   const setShowLevelUp           = useGameStore(s => s.actions.setShowLevelUp);
+  const setRankUpGrade           = useGameStore(s => s.actions.setRankUpGrade);
   const checkDailyReset          = useGameStore(s => s.actions.checkDailyReset);
   const checkDailyChallengeReset = useGameStore(s => s.actions.checkDailyChallengeReset);
   const incrementSession         = useGameStore(s => s.actions.incrementSession);
@@ -224,6 +227,10 @@ export default function App() {
         level={level}
         show={showLevelUp}
         onClose={() => setShowLevelUp(false)}
+      />
+      <RankUpModal
+        grade={rankUpGrade}
+        onClose={() => setRankUpGrade(null)}
       />
       <HelpDrawer 
         isOpen={showHelp} 

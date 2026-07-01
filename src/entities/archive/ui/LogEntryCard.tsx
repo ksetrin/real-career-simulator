@@ -61,9 +61,9 @@ export const LogEntryCard = ({ log, rotting, onSelect, onBurn }: LogEntryCardPro
           onClick={(e) => { e.stopPropagation(); onBurn(e, log); }}
           className="btn btn-ghost btn-sm"
           style={{ padding: '0 8px', height: 24, fontSize: 9, color: 'var(--rust)' }}
-          title="Burn permanently"
+          title="Сжечь навсегда"
         >
-          Burn
+          Сжечь
         </button>
       </div>
     </div>
@@ -78,7 +78,7 @@ export const LogEntryCard = ({ log, rotting, onSelect, onBurn }: LogEntryCardPro
             fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
             textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--amber)'
           }}>
-            Tech Lead's Note Included
+            Есть заметка Tech Lead
           </span>
         </div>
         <p style={{

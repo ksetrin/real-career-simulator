@@ -13,7 +13,7 @@ interface EvaluationResultProps {
 export const EvaluationResult = ({
   evaluation,
   onClaim,
-  claimLabel = 'CLAIM REWARD ›',
+  claimLabel = 'ЗАБРАТЬ НАГРАДУ ›',
   userAnswer,
 }: EvaluationResultProps) => {
   const isPerfect    = evaluation.score >= SCORE_PERFECT_THRESHOLD;
@@ -51,7 +51,7 @@ export const EvaluationResult = ({
 
       {evaluation.mentorExplanation && (
         <div className="instruction" style={{ margin: '10px 0' }}>
-          <div className="lbl">Tech Lead's Note</div>
+          <div className="lbl">Заметка Tech Lead</div>
           <div className="body">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {evaluation.mentorExplanation}

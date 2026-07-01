@@ -37,7 +37,7 @@ export const LevelBadge = ({ level }: LevelBadgeProps) => {
       </div>
       <div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', fontWeight: 700, marginBottom: 4 }}>
-          OPERATOR STATUS
+          СТАТУС ОПЕРАТОРА
         </div>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 600, color: 'var(--teal)', letterSpacing: '0.05em', textTransform: 'uppercase' as const }}>
           {statusText}

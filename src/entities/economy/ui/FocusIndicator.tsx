@@ -29,7 +29,7 @@ export const FocusIndicator = ({
         fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 800,
         color: 'var(--rust)', marginBottom: 8, letterSpacing: '0.02em', textTransform: 'uppercase'
       }}>
-        Out of Focus Capacity
+        Фокус исчерпан
       </h3>
       <p style={{
         fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-03)',
@@ -45,7 +45,7 @@ export const FocusIndicator = ({
           className="btn btn-ghost"
           style={{ width: '100%', justifyContent: 'space-between', padding: '12px 16px', opacity: crypto < CRYPTO_FOCUS_RESTORE_ONE ? 0.4 : 1 }}
         >
-          <span>Restore 1 Focus</span>
+          <span>Восстановить 1 Фокус</span>
           <span style={{ color: 'var(--amber)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>- {CRYPTO_FOCUS_RESTORE_ONE} ₿</span>
         </button>
         
@@ -55,7 +55,7 @@ export const FocusIndicator = ({
           className="btn btn-ghost"
           style={{ width: '100%', justifyContent: 'space-between', padding: '12px 16px', opacity: crypto < CRYPTO_FOCUS_RESTORE_ALL ? 0.4 : 1 }}
         >
-          <span>Restore All Focus</span>
+          <span>Восстановить весь Фокус</span>
           <span style={{ color: 'var(--amber)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>- {CRYPTO_FOCUS_RESTORE_ALL} ₿</span>
         </button>
         
@@ -65,7 +65,7 @@ export const FocusIndicator = ({
               onClick={onBack}
               className="btn btn-ghost"
             >
-              Back
+              Назад
             </button>
           )}
           {onVisitTavern && (
@@ -73,7 +73,7 @@ export const FocusIndicator = ({
               onClick={onVisitTavern}
               className="btn btn-amber"
             >
-              Visit Tavern
+              Посетить Tavern
             </button>
           )}
         </div>

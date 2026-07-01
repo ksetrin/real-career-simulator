@@ -49,7 +49,7 @@ export const GradeProgressCard: React.FC = () => {
     <div className="rail-card">
       {/* ── Header row ─────────────────────────────────────────── */}
       <div className="rt">
-        <span>Career Grade</span>
+        <span>Карьерный грейд</span>
         <span className="grow" />
         {!isMaxGrade && (
           <span className={`pill ${overallPillMod}`}>
@@ -69,7 +69,7 @@ export const GradeProgressCard: React.FC = () => {
             fontFamily: 'var(--font-mono)', fontSize: 9,
             color: 'var(--ink-05)', letterSpacing: '0.12em',
           }}>
-            NEXT: {nextGradeLabel.toUpperCase()}
+            ДАЛЕЕ: {nextGradeLabel.toUpperCase()}
           </span>
         )}
       </div>
@@ -88,7 +88,7 @@ export const GradeProgressCard: React.FC = () => {
             fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em',
             textTransform: 'uppercase', color: 'var(--ink-05)', marginBottom: 6,
           }}>
-            Coverage gaps · Tier {readiness.gateConfig?.tier}
+            Пробелы в покрытии · Уровень {readiness.gateConfig?.tier}
           </div>
           <div className="kv-grid" style={{ fontSize: 10 }}>
             {topGaps.map((cat) => (
@@ -118,8 +118,8 @@ export const GradeProgressCard: React.FC = () => {
           color: readiness.allHardRequirementsMet ? 'var(--teal)' : 'var(--ink-05)',
         }}>
           {readiness.allHardRequirementsMet
-            ? `✓ Ready — attempt ${nextGradeLabel} interview in Career`
-            : `Complete gaps above, then attempt ${nextGradeLabel} interview`}
+            ? `✓ Готов — попробуй интервью на ${nextGradeLabel} в Career`
+            : `Закрой пробелы выше, затем попробуй интервью на ${nextGradeLabel}`}
         </div>
       )}
 
@@ -128,7 +128,7 @@ export const GradeProgressCard: React.FC = () => {
           fontFamily: 'var(--font-mono)', fontSize: 10,
           color: 'var(--amber)', letterSpacing: '0.1em',
         }}>
-          ✦ Maximum grade achieved
+          ✦ Достигнут максимальный грейд
         </div>
       )}
     </div>

@@ -98,16 +98,16 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
     return (
       <div className="ch-checklist">
         <div className="h">
-          ▸ GRADE-GATE CHECKLIST · 
+          ▸ ЧЕК-ЛИСТ ГРЕЙД-ГЕЙТА ·
           <b style={{ marginLeft: 4, color: readiness.allHardRequirementsMet ? 'var(--teal)' : 'var(--rust)' }}>
-            {readiness.allHardRequirementsMet ? 'ALL MET' : 'MISSING REQS'}
+            {readiness.allHardRequirementsMet ? 'ВСЁ ВЫПОЛНЕНО' : 'НЕ ХВАТАЕТ ТРЕБОВАНИЙ'}
           </b>
         </div>
-        
+
         {/* Core Coverage */}
-        <HeroGateRow 
+        <HeroGateRow
           met={readiness.coreCovMet}
-          label={<>Core coverage T{gateConfig.tier} <b>HARD</b></>}
+          label={<>Покрытие основных категорий T{gateConfig.tier} <b>HARD</b></>}
           progress={readiness.coreCategories.length > 0 ? (readiness.coreCategories.reduce((min, c) => Math.min(min, c.coverage), 1) * 100) : 0}
           threshold={gateConfig.coreCoverage * 100}
           valueDisplay={<>{Math.round(readiness.coreCategories.length > 0 ? readiness.coreCategories.reduce((min, c) => Math.min(min, c.coverage), 1) * 100 : 0)}<span className="req"> / {Math.round(gateConfig.coreCoverage * 100)}%</span></>}
@@ -117,7 +117,7 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         {gateConfig.enforceSecondary && (
           <HeroGateRow 
             met={readiness.secondaryCovMet}
-            label={<>Secondary coverage <b>{gateConfig.enforceSecondary ? 'HARD' : 'SOFT'} · T-SHAPED</b></>}
+            label={<>Покрытие второстепенных категорий <b>{gateConfig.enforceSecondary ? 'HARD' : 'SOFT'} · T-SHAPED</b></>}
             progress={activeSecondary.length > 0 ? (activeSecondary.reduce((min, c) => Math.min(min, c.coverage), 1) * 100) : 0}
             threshold={gateConfig.secondaryCoverage * 100}
             state={readiness.secondaryCovMet ? 'met' : (gateConfig.enforceSecondary ? 'miss' : 'soft')}
@@ -128,7 +128,7 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         {/* Core Avg Score */}
         <HeroGateRow 
           met={readiness.avgScoreMet}
-          label={<>Avg score · core <b>HARD</b></>}
+          label={<>Средний балл · основные <b>HARD</b></>}
           progress={avgCoreScore}
           threshold={gateConfig.coreAvgScore}
           valueDisplay={<>{avgCoreScore}<span className="req"> / {gateConfig.coreAvgScore}</span></>}
@@ -138,7 +138,7 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         {gateConfig.enforceSecondary && (
           <HeroGateRow 
             met={readiness.secondaryAvgMet}
-            label={<>Avg score · secondary <b>{gateConfig.enforceSecondary ? 'HARD' : 'SOFT'}</b></>}
+            label={<>Средний балл · второстепенные <b>{gateConfig.enforceSecondary ? 'HARD' : 'SOFT'}</b></>}
             progress={avgSecondaryScore}
             threshold={gateConfig.secondaryAvgScore}
             state={readiness.secondaryAvgMet ? 'met' : (gateConfig.enforceSecondary ? 'miss' : 'soft')}
@@ -150,7 +150,7 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         {gateConfig.problemsRequired > 0 && (
           <HeroGateRow 
             met={readiness.problemsMet}
-            label={<>Code tasks · T{Math.max(1, gateConfig.tier - 1)}-T{gateConfig.tier}</>}
+            label={<>Задачи по коду · T{Math.max(1, gateConfig.tier - 1)}-T{gateConfig.tier}</>}
             progress={(readiness.currentProblems / gateConfig.problemsRequired) * 100}
             threshold={100}
             valueDisplay={<>{readiness.currentProblems}<span className="req"> / {gateConfig.problemsRequired}</span></>}
@@ -161,7 +161,7 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         {gateConfig.refactorsRequired > 0 && (
           <HeroGateRow 
             met={readiness.refactorsMet}
-            label={<>Refactors completed</>}
+            label={<>Рефакторов выполнено</>}
             progress={(readiness.currentRefactors / gateConfig.refactorsRequired) * 100}
             threshold={100}
             valueDisplay={<>{readiness.currentRefactors}<span className="req"> / {gateConfig.refactorsRequired}</span></>}
@@ -172,7 +172,7 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         {gateConfig.behavioralRequired > 0 && (
           <HeroGateRow 
             met={readiness.behavioralMet}
-            label={<>Behavioral STAR sessions</>}
+            label={<>STAR-сессии (Behavioral)</>}
             progress={(readiness.currentBehavioral / gateConfig.behavioralRequired) * 100}
             threshold={100}
             valueDisplay={<>{readiness.currentBehavioral}<span className="req"> / {gateConfig.behavioralRequired}</span></>}
@@ -196,17 +196,17 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
   // ────────────────────────────────────────────────────────────────────────────
   return (
     <div className="rail-card">
-      <div className="rt"><span>Gate Checklist</span></div>
+      <div className="rt"><span>Чек-лист гейта</span></div>
 
       {/* ── 1. Overall readiness bar ────────────────────────────── */}
-      <SectionLabel>Overall Readiness</SectionLabel>
+      <SectionLabel>Общая готовность</SectionLabel>
       <ReadinessBar value={readiness.overall} />
 
       {/* ── 2. Core category coverage ───────────────────────────── */}
       {readiness.coreCategories.length > 0 && (
         <>
           <Divider />
-          <SectionLabel>Core Coverage · Tier {gateConfig.tier}</SectionLabel>
+          <SectionLabel>Покрытие основных категорий · Tier {gateConfig.tier}</SectionLabel>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {readiness.coreCategories.map((cat) => (
               <div key={cat.category}>
@@ -253,7 +253,7 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
       {gateConfig.enforceSecondary && activeSecondary.length > 0 && (
         <>
           <Divider />
-          <SectionLabel>Secondary Coverage</SectionLabel>
+          <SectionLabel>Покрытие второстепенных категорий</SectionLabel>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {activeSecondary.map((cat) => (
               <div key={cat.category}>
@@ -295,54 +295,54 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
 
       {/* ── 3. Gate requirement checklist ───────────────────────── */}
       <Divider />
-      <SectionLabel>Gate Requirements</SectionLabel>
+      <SectionLabel>Требования гейта</SectionLabel>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
         <CheckRow
           met={readiness.coreCovMet}
-          label={`Core coverage ≥ ${Math.round(gateConfig.coreCoverage * 100)}% per category`}
+          label={`Покрытие основных категорий ≥ ${Math.round(gateConfig.coreCoverage * 100)}% на категорию`}
         />
         <CheckRow
           met={readiness.avgScoreMet}
-          label={`Core avg score ≥ ${gateConfig.coreAvgScore}`}
-          detail={`now: ${avgCoreScore}`}
+          label={`Средний балл (core) ≥ ${gateConfig.coreAvgScore}`}
+          detail={`сейчас: ${avgCoreScore}`}
         />
         {gateConfig.enforceSecondary && (
           <>
             <CheckRow
               met={readiness.secondaryCovMet}
-              label={`Secondary coverage ≥ ${Math.round(gateConfig.secondaryCoverage * 100)}% per category`}
+              label={`Покрытие второстепенных категорий ≥ ${Math.round(gateConfig.secondaryCoverage * 100)}% на категорию`}
             />
             <CheckRow
               met={readiness.secondaryAvgMet}
-              label={`Secondary avg score ≥ ${gateConfig.secondaryAvgScore}`}
-              detail={`now: ${avgSecondaryScore}`}
+              label={`Средний балл (secondary) ≥ ${gateConfig.secondaryAvgScore}`}
+              detail={`сейчас: ${avgSecondaryScore}`}
             />
           </>
         )}
         <CheckRow
           met={readiness.techDebtMet}
           label={`Tech debt ≤ ${gateConfig.techDebtMax}`}
-          detail={`now: ${readiness.currentTechDebt}`}
+          detail={`сейчас: ${readiness.currentTechDebt}`}
         />
         {gateConfig.problemsRequired > 0 && (
           <CheckRow
             met={readiness.problemsMet}
-            label={`Code problems solved ≥ ${gateConfig.problemsRequired}`}
-            detail={`now: ${readiness.currentProblems}`}
+            label={`Решено задач по коду ≥ ${gateConfig.problemsRequired}`}
+            detail={`сейчас: ${readiness.currentProblems}`}
           />
         )}
         {gateConfig.refactorsRequired > 0 && (
           <CheckRow
             met={readiness.refactorsMet}
-            label={`Refactors completed ≥ ${gateConfig.refactorsRequired}`}
-            detail={`now: ${readiness.currentRefactors}`}
+            label={`Рефакторов выполнено ≥ ${gateConfig.refactorsRequired}`}
+            detail={`сейчас: ${readiness.currentRefactors}`}
           />
         )}
         {gateConfig.behavioralRequired > 0 && (
           <CheckRow
             met={readiness.behavioralMet}
-            label={`Behavioral sessions ≥ ${gateConfig.behavioralRequired}`}
-            detail={`now: ${readiness.currentBehavioral}`}
+            label={`Behavioral-сессий ≥ ${gateConfig.behavioralRequired}`}
+            detail={`сейчас: ${readiness.currentBehavioral}`}
           />
         )}
       </div>
@@ -356,8 +356,8 @@ export const GradeGateChecklist: React.FC<GradeGateChecklistProps> = ({ readines
         color: readiness.allHardRequirementsMet ? 'var(--teal)' : 'var(--ink-05)',
       }}>
         {readiness.allHardRequirementsMet
-          ? '✓ All requirements met — good luck on the interview!'
-          : 'Complete the requirements above to maximise your chances.'}
+          ? '✓ Все требования выполнены — удачи на собеседовании!'
+          : 'Выполни требования выше, чтобы повысить шансы.'}
       </div>
     </div>
   );

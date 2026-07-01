@@ -10,7 +10,7 @@ export const CurrencyDisplay = ({ exp, gold, crypto }: CurrencyDisplayProps) => 
       <span style={{
         fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
         color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em', display: 'block'
-      }}>Experience</span>
+      }}>Опыт</span>
       <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--ink-00)' }}>{exp}/100</span>
     </div>
     <div style={{ textAlign: 'right' }}>

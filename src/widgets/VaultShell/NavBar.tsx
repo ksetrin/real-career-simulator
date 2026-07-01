@@ -117,6 +117,19 @@ export const NavBar = () => {
           <>
             <span className="live" style={{ width: 6, height: 6, background: 'var(--rust)', borderRadius: '50%', boxShadow: '0 0 4px var(--rust)' }} />
             <span style={{ color: 'var(--rust)', animation: 'blink 1.4s steps(2) infinite' }}>FALLBACK · {oracleState.nextProvider?.toUpperCase()}</span>
+            {oracleState.nextProvider === 'None' && (
+              <span
+                title="Все AI-провайдеры недоступны: они отключены или для них не указан рабочий API-ключ. Проверьте Настройки → Провайдеры."
+                style={{
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  width: 12, height: 12, marginLeft: 4, borderRadius: '50%',
+                  border: '1px solid var(--rust)', color: 'var(--rust)',
+                  fontSize: 9, fontWeight: 700, lineHeight: 1, cursor: 'help',
+                }}
+              >
+                ?
+              </span>
+            )}
           </>
         )}
         <span className="dot-sep">·</span>

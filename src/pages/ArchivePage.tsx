@@ -97,7 +97,7 @@ const RefactorDrawer = ({
           {log.refactored && <span className="pill-tag teal">Refactored</span>}
           <span style={{ flex: 1 }} />
           <button className="btn btn-ghost btn-sm" onClick={onClose}>
-            ← Back
+            ← Назад
           </button>
         </div>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 500, color: 'var(--ink-00)', lineHeight: 1.4 }}>
@@ -109,7 +109,7 @@ const RefactorDrawer = ({
       <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         {log.details.userAnswer && (
           <div>
-            <div className="t-eyebrow" style={{ marginBottom: 8 }}>Your Answer</div>
+            <div className="t-eyebrow" style={{ marginBottom: 8 }}>Твой ответ</div>
             <div
               style={{
                 background: 'var(--bg-03)',
@@ -129,7 +129,7 @@ const RefactorDrawer = ({
 
         {log.rubric && (
           <div>
-            <div className="t-eyebrow" style={{ marginBottom: 6 }}>Rubric Evaluation</div>
+            <div className="t-eyebrow" style={{ marginBottom: 6 }}>Оценка по рубрике</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
               {[
                 { key: 'correctness', label: 'Точность', val: log.rubric.correctness },
@@ -159,7 +159,7 @@ const RefactorDrawer = ({
 
         {log.details.feedback && (
           <div className="verdict-box">
-            <div className="k">Oracle Feedback</div>
+            <div className="k">Отзыв Oracle</div>
             <div className="v" style={{ fontSize: 12, lineHeight: 1.5 }}>
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{log.details.feedback}</ReactMarkdown>
             </div>
@@ -169,7 +169,7 @@ const RefactorDrawer = ({
         {sessionExplanation ? (
           <div className="instruction">
             <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span>Tech Lead's Note</span>
+              <span>Заметка Tech Lead</span>
               <button 
                 onClick={handleGetExplanation} 
                 disabled={isFetchingExplanation}
@@ -225,7 +225,7 @@ const RefactorDrawer = ({
               letterSpacing: '0.06em',
             }}
           >
-            REFACTORING FORGE · available after 24h
+            REFACTORING FORGE · доступно через 24ч
           </div>
         )}
 
@@ -235,7 +235,7 @@ const RefactorDrawer = ({
             <textarea
               value={editedAnswer}
               onChange={e => setEditedAnswer(e.target.value)}
-              placeholder="Improved answer..."
+              placeholder="Улучшенный ответ..."
               style={{
                 width: '100%',
                 minHeight: 140,
@@ -256,7 +256,7 @@ const RefactorDrawer = ({
             />
             {refactorEvaluation && (
               <div className={`verdict-box ${refactorEvaluation.score >= SCORE_ACCEPTABLE_THRESHOLD ? '' : 'crit'}`} style={{ marginTop: 10 }}>
-                <div className="k">Refactor Score · {refactorEvaluation.score}</div>
+                <div className="k">Оценка рефактора · {refactorEvaluation.score}</div>
                 {refactorEvaluation.rubric && (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 6, margin: '8px 0' }}>
                     {[
@@ -288,14 +288,14 @@ const RefactorDrawer = ({
                 </div>
                 <div style={{ marginTop: 8 }}>
                   {refactorEvaluation.score >= SCORE_ACCEPTABLE_THRESHOLD
-                    ? <span className="stamp approved" style={{ fontSize: 9 }}>Debt Cleared · +10 ◈</span>
-                    : <span className="stamp void" style={{ fontSize: 9 }}>Needs ≥{SCORE_ACCEPTABLE_THRESHOLD}%</span>}
+                    ? <span className="stamp approved" style={{ fontSize: 9 }}>Долг очищен · +10 ◈</span>
+                    : <span className="stamp void" style={{ fontSize: 9 }}>Нужно ≥{SCORE_ACCEPTABLE_THRESHOLD}%</span>}
                 </div>
               </div>
             )}
             {refactorError && (
               <div className="verdict-box crit" style={{ marginTop: 10 }}>
-                <div className="k">Error</div>
+                <div className="k">Ошибка</div>
                 <div className="v rust" style={{ fontSize: 12 }}>{refactorError}</div>
               </div>
             )}
@@ -306,10 +306,10 @@ const RefactorDrawer = ({
                 disabled={isRefactoringAnalyzing || !editedAnswer.trim()}
                 style={{ flex: 1, justifyContent: 'center' }}
               >
-                {isRefactoringAnalyzing ? 'Analyzing...' : 'Submit Refactor ›'}
+                {isRefactoringAnalyzing ? 'Анализ...' : 'Отправить рефактор ›'}
               </button>
               <button className="btn btn-ghost" onClick={() => setRefactorEvaluation(null)}>
-                Reset
+                Сброс
               </button>
             </div>
           </div>
@@ -322,7 +322,7 @@ const RefactorDrawer = ({
             display: 'flex', flexDirection: 'column', gap: 8,
           }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.14em', color: 'var(--teal)', textTransform: 'uppercase' as const, marginBottom: 2 }}>
-              MASTERED · SRS CONTROLS
+              ОСВОЕНО · УПРАВЛЕНИЕ SRS
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button
@@ -331,7 +331,7 @@ const RefactorDrawer = ({
                 onClick={() => { redrill(log.id); onClose(); }}
                 title="Отправить обратно в очередь повторений через 30 дней"
               >
-                ↻ Re-drill (+30d)
+                ↻ Повторить (+30д)
               </button>
               <button
                 className="btn btn-sm"
@@ -339,32 +339,32 @@ const RefactorDrawer = ({
                 onClick={() => { permanentlyMaster(log.id); onClose(); }}
                 title="Пометить как навсегда освоенный — выйдет из ротации повторений"
               >
-                ★ Master forever
+                ★ Освоить навсегда
               </button>
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.04em', lineHeight: 1.4 }}>
-              Re-drill — снова в ротацию через 30 дней. Master — навсегда убрать из повторений.
+              Повторить — снова в ротацию через 30 дней. Освоить навсегда — навсегда убрать из повторений.
             </div>
           </div>
         )}
         {log.permanentlyMastered && (
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--orchid)', letterSpacing: '0.1em', textAlign: 'center' as const, paddingTop: 8 }}>
-            ★ PERMANENTLY MASTERED · выведено из ротации
+            ★ ОСВОЕНО НАВСЕГДА · выведено из ротации
           </div>
         )}
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {!confirmBurn ? (
             <button className="btn btn-rust btn-sm" onClick={() => setConfirmBurn(true)}>
-              Burn log
+              Сжечь запись
             </button>
           ) : (
             <>
               <button className="btn btn-rust btn-sm" onClick={() => { onBurn(log.id); setConfirmBurn(false); }}>
-                Sure?
+                Точно?
               </button>
               <button className="btn btn-ghost btn-sm" onClick={() => setConfirmBurn(false)}>
-                X
+                ✕
               </button>
             </>
           )}
@@ -385,9 +385,9 @@ const actionCards = [
     dim: 'var(--teal-dim)',
     icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
     name: 'Refactor',
-    effect: '+10 ◈ · debt cleared',
-    desc: 'Rewrite a past answer and resubmit to Oracle. Score ≥ 90 removes debt and awards 10 Gold.',
-    action: 'Select a log below ›',
+    effect: '+10 ◈ · долг очищен',
+    desc: 'Перепиши прошлый ответ и отправь его снова Oracle. Балл ≥ 90 снимает долг и даёт 10 Gold.',
+    action: 'Выбери запись ниже ›',
   },
   {
     type: 'amnesty' as const,
@@ -396,9 +396,9 @@ const actionCards = [
     dim: 'var(--amber-dim)',
     icon: 'M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z',
     name: 'Amnesty',
-    effect: '−10 logs · 500 ₿ cost',
-    desc: 'Forgive 10 oldest debt entries. No reward but instantly reduces debt count.',
-    action: 'Forgive 10 entries',
+    effect: '−10 записей · цена 500 ₿',
+    desc: 'Спиши 10 самых старых долговых записей. Без награды, но долг сразу уменьшается.',
+    action: 'Списать 10 записей',
   },
   {
     type: 'burn' as const,
@@ -407,9 +407,9 @@ const actionCards = [
     dim: 'var(--rust-dim)',
     icon: 'M12 2c0 6.5-7 11-7 11s7 4.5 7 11c0-6.5 7-11 7-11s-7-4.5-7-11z',
     name: 'Burn Log',
-    effect: 'permanent · no reward',
-    desc: 'Permanently delete a selected log. No EXP or Gold reward. Irreversible.',
-    action: 'Select a log below ›',
+    effect: 'навсегда · без награды',
+    desc: 'Безвозвратно удаляет выбранную запись. Без EXP и Gold. Необратимо.',
+    action: 'Выбери запись ниже ›',
   },
 ];
 
@@ -460,8 +460,8 @@ const ArchiveLeft = ({
     <div className="scroll" style={{ padding: '12px 14px' }}>
       <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
         <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
-          <span>{showHelp ? '▾' : '▸'} Archive & Tech Debt</span>
-          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
+          <span>{showHelp ? '▾' : '▸'} Архив и Tech Debt</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ СВЕРНУТЬ ]' : '[ РАЗВЕРНУТЬ ]'}</span>
         </div>
         {showHelp && (
           <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
@@ -555,16 +555,16 @@ const ArchiveLeft = ({
       {/* Telemetry Lifetime */}
       <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--bg-00)' }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-04)', marginBottom: 10 }}>
-          TELEMETRY · LIFETIME
+          ТЕЛЕМЕТРИЯ · ЗА ВСЁ ВРЕМЯ
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4px 10px', fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
-          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Total logs</span>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Всего записей</span>
           <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{logs.length}</span>
           <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Refactored</span>
           <span style={{ color: 'var(--teal)', fontWeight: 700 }}>{refactored}</span>
-          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Avg score</span>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Средний балл</span>
           <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{avgScore > 0 ? avgScore : '—'}</span>
-          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Best streak</span>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Лучшая серия</span>
           <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{bestStreak} ≥ 90</span>
         </div>
       </div>
@@ -584,7 +584,7 @@ const ArchiveLeft = ({
                 flex: 1,
               }}
             >
-              DEBT · BY CATEGORY
+              ДОЛГ · ПО КАТЕГОРИЯМ
             </div>
             {categoryFilter && (
               <button
@@ -602,7 +602,7 @@ const ArchiveLeft = ({
                   cursor: 'pointer',
                 }}
               >
-                ✕ clear
+                ✕ сбросить
               </button>
             )}
           </div>
@@ -678,7 +678,7 @@ const ArchiveRightPreview = ({
   if (!log) {
     return (
       <div style={{ padding: 24, textAlign: 'center', color: 'var(--ink-05)', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.1em' }}>
-        NO LOG SELECTED
+        ЗАПИСЬ НЕ ВЫБРАНА
       </div>
     );
   }
@@ -699,21 +699,21 @@ const ArchiveRightPreview = ({
           {isDebt && <span className="pill rust" style={{ color: 'var(--rust)', borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)' }}>DEBT</span>}
         </div>
         <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-00)', lineHeight: 1.35, marginBottom: 8 }}>
-          {log.title || log.details.question || 'Unknown Topic'}
+          {log.title || log.details.question || 'Неизвестная тема'}
         </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase', marginBottom: 10 }}>
           {log.category} · {new Date(log.date).toLocaleDateString()}
         </div>
         {!isRaid && (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '3px 10px', fontFamily: 'var(--font-mono)', fontSize: 10.5, padding: '8px 10px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
-            <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Score</span><span style={{ color: log.score >= 90 ? 'var(--teal)' : log.score >= 75 ? 'var(--amber)' : 'var(--rust)', fontWeight: 700 }}>{log.score}</span>
+            <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Балл</span><span style={{ color: log.score >= 90 ? 'var(--teal)' : log.score >= 75 ? 'var(--amber)' : 'var(--rust)', fontWeight: 700 }}>{log.score}</span>
           </div>
         )}
       </div>
 
       {log.details.userAnswer && (
         <div className="rail-card">
-          <div className="rt"><span>YOUR ANSWER</span><span className="grow"></span></div>
+          <div className="rt"><span>ТВОЙ ОТВЕТ</span><span className="grow"></span></div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-04)', lineHeight: 1.5, padding: '8px 10px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', maxHeight: 160, overflowY: 'auto', whiteSpace: 'pre-wrap' }}>
             {log.details.userAnswer}
           </div>
@@ -722,7 +722,7 @@ const ArchiveRightPreview = ({
 
       {log.details.feedback && (
         <div className="rail-card">
-          <div className="rt"><span>ORACLE · FEEDBACK</span><span className="grow"></span></div>
+          <div className="rt"><span>ORACLE · ОТЗЫВ</span><span className="grow"></span></div>
           <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.5, fontStyle: 'italic', whiteSpace: 'pre-wrap', maxHeight: 180, overflowY: 'auto' }}>
             «{log.details.feedback}»
           </div>
@@ -731,14 +731,14 @@ const ArchiveRightPreview = ({
 
       {!log.refactored && !isRaid && (
         <div className="rail-card" style={{ borderLeft: '3px solid var(--teal)' }}>
-          <div className="rt"><span style={{ color: 'var(--teal)' }}>▣ REFACTOR · REWARD</span><span className="grow"></span></div>
+          <div className="rt"><span style={{ color: 'var(--teal)' }}>▣ REFACTOR · НАГРАДА</span><span className="grow"></span></div>
           <div style={{ display: 'flex', justifyContent: 'space-around', padding: '10px 0', fontFamily: 'var(--font-mono)', fontSize: 11, fontVariantNumeric: 'tabular-nums' }}>
             <span>+<b style={{ color: 'var(--teal)' }}>10 ◈</b></span>
-            {isDebt && <span>−<b style={{ color: 'var(--teal)' }}>1 debt</b></span>}
+            {isDebt && <span>−<b style={{ color: 'var(--teal)' }}>1 долг</b></span>}
             <span>+<b style={{ color: 'var(--amber)' }}>EF</b></span>
           </div>
           <button className="btn btn-teal" style={{ width: '100%', justifyContent: 'center' }} onClick={onRefactorClick}>
-            refactor now · 1 ⚡ ›
+            рефакторить сейчас · 1 ⚡ ›
           </button>
         </div>
       )}
@@ -798,8 +798,8 @@ export const ArchivePage = () => {
 
   return (
     <PanelLayout
-      leftLabel="Archive · Actions"
-      leftSub={`${techDebt} debt`}
+      leftLabel="Archive · Действия"
+      leftSub={`${techDebt} долг`}
       left={
         <ArchiveLeft
           logs={archiveLogs}
@@ -809,7 +809,7 @@ export const ArchivePage = () => {
           onCategoryFilter={setCategoryFilter}
         />
       }
-      rightLabel="Log · Detail"
+      rightLabel="Log · Детали"
       rightSub={previewLog ? `#${previewLog.id.slice(0, 5).toUpperCase()}` : undefined}
       right={<ArchiveRightPreview log={previewLog} now={now} onRefactorClick={() => setRefactoringLog(previewLog)} />}
     >
@@ -837,7 +837,7 @@ export const ArchivePage = () => {
                 marginBottom: 4,
               }}
             >
-              TECH DEBT REGISTRY
+              РЕЕСТР TECH DEBT
             </div>
             <div
               style={{
@@ -864,21 +864,21 @@ export const ArchivePage = () => {
             >
               {techDebt >= TECH_DEBT_THRESHOLD ? (
                 <>
-                  <span style={{ color: 'var(--rust)', fontWeight: 600 }}>ARENA REWARDS FROZEN</span>
-                  {' — refactor or forgive to unblock Gold rewards.'}
+                  <span style={{ color: 'var(--rust)', fontWeight: 600 }}>НАГРАДЫ АРЕНЫ ЗАМОРОЖЕНЫ</span>
+                  {' — сделай рефактор или спиши долг, чтобы разблокировать награды Gold.'}
                 </>
               ) : techDebt > 0 ? (
-                `${techDebt} answers below threshold older than 24h. ${TECH_DEBT_THRESHOLD - techDebt} until freeze.`
+                `${techDebt} ответов ниже порога старше 24ч. Ещё ${TECH_DEBT_THRESHOLD - techDebt} до заморозки.`
               ) : (
-                'No tech debt. Arena rewards fully active.'
+                'Нет техдолга. Награды Арены полностью активны.'
               )}
             </div>
           </div>
 
           {([
-            { k: 'Total logs', v: archiveLogs.length, cls: '' },
+            { k: 'Всего записей', v: archiveLogs.length, cls: '' },
             { k: 'Refactored', v: archiveLogs.filter(l => l.refactored).length, cls: 'teal' },
-            { k: 'In debt',    v: techDebt, cls: techDebt > 0 ? 'rust' : 'teal' },
+            { k: 'В долгу',    v: techDebt, cls: techDebt > 0 ? 'rust' : 'teal' },
           ] as const).map(stat => (
             <div key={stat.k} className="stat">
               <span className="k">{stat.k}</span>
@@ -896,14 +896,14 @@ export const ArchivePage = () => {
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="search · category · keyword"
+              placeholder="поиск · категория · слово"
             />
           </div>
           {([
-            ['all',       `All (${archiveLogs.length})`],
-            ['debt',      `Debt (${techDebt})`],
+            ['all',       `Все (${archiveLogs.length})`],
+            ['debt',      `Долг (${techDebt})`],
             ['refactored', `Refactored (${archiveLogs.filter(l => l.refactored).length})`],
-            ['raids',     `Raids (${archiveLogs.filter(l => l.type === 'raid').length})`],
+            ['raids',     `Рейды (${archiveLogs.filter(l => l.type === 'raid').length})`],
             ['training',       `Training (${archiveLogs.filter(l => l.type === 'training').length})`],
             ['studio',         `Studio (${archiveLogs.filter(l => ['behavioral', 'system-design', 'code-review', 'salary-negotiation', 'mentor'].includes(l.type)).length})`],
             ['daily',          `Daily (${archiveLogs.filter(l => l.type === 'daily').length})`],
@@ -927,7 +927,7 @@ export const ArchivePage = () => {
             </button>
           )}
           <div style={{ flex: 1 }} />
-          <span className="stat-pill">{filteredLogs.length} entries</span>
+          <span className="stat-pill">{filteredLogs.length} записей</span>
         </div>
 
         {/* Log Table */}
@@ -935,7 +935,7 @@ export const ArchivePage = () => {
           <table className="tbl">
             <thead>
               <tr>
-                {['Age', 'Topic', 'Category', 'Score', 'Status', 'Actions'].map(h => (
+                {['Возраст', 'Тема', 'Категория', 'Балл', 'Статус', 'Действия'].map(h => (
                   <th key={h}>{h}</th>
                 ))}
               </tr>
@@ -954,7 +954,7 @@ export const ArchivePage = () => {
                       letterSpacing: '0.1em',
                     }}
                   >
-                    NO ENTRIES · {filter !== 'all' ? 'change filter' : 'play in Arena to generate logs'}
+                    НЕТ ЗАПИСЕЙ · {filter !== 'all' ? 'смени фильтр' : 'играй на Арене, чтобы появились записи'}
                   </td>
                 </tr>
               ) : (
@@ -992,11 +992,11 @@ export const ArchivePage = () => {
                         {log.refactored ? (
                           <span className="stamp approved" style={{ fontSize: 8, padding: '1px 5px' }}>Refactored</span>
                         ) : isDebt ? (
-                          <span className="stamp void" style={{ fontSize: 8, padding: '1px 5px', color: 'var(--rust)', borderColor: 'var(--rust)' }}>In Debt</span>
+                          <span className="stamp void" style={{ fontSize: 8, padding: '1px 5px', color: 'var(--rust)', borderColor: 'var(--rust)' }}>В долге</span>
                         ) : log.type === 'raid' ? (
                           <span className="pill-tag" style={{ fontSize: 9 }}>Raid</span>
                         ) : (
-                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)' }}>Clean</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)' }}>Чисто</span>
                         )}
                       </td>
                       <td>
@@ -1011,11 +1011,11 @@ export const ArchivePage = () => {
                           )}
                           {rowConfirmBurnId === log.id ? (
                             <>
-                              <button onClick={(e) => { e.stopPropagation(); handleBurn(log.id); }} className="btn-mini rust">Sure?</button>
+                              <button onClick={(e) => { e.stopPropagation(); handleBurn(log.id); }} className="btn-mini rust">Точно?</button>
                               <button onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(null); }} className="btn-mini">✕</button>
                             </>
                           ) : (
-                            <button onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(log.id); }} className="btn-mini rust">Burn</button>
+                            <button onClick={(e) => { e.stopPropagation(); setRowConfirmBurnId(log.id); }} className="btn-mini rust">Сжечь</button>
                           )}
                         </div>
                       </td>

@@ -248,7 +248,7 @@ const ModNode = ({ label, sub, color, icon, badge, top, left, size = 56, onClick
         fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.08em',
         color: locked ? 'var(--ink-05)' : 'var(--ink-05)', textAlign: 'center' as const,
       }}>
-        {locked ? 'LOCKED' : sub}
+        {locked ? 'ЗАБЛОКИРОВАНО' : sub}
       </div>
     </button>
   );
@@ -294,24 +294,24 @@ const DashboardLeft = () => {
       {/* Directive */}
       <div className="rail-card" style={{ borderLeft: '3px solid var(--amber)' }}>
         <div className="rt">
-          <span style={{ color: 'var(--amber)' }}>▸ Directive · today</span>
+          <span style={{ color: 'var(--amber)' }}>▸ Директива · сегодня</span>
           <span className="grow" />
-          <span className="pill amber">P 1</span>
+          <span className="pill amber">П 1</span>
         </div>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12.5, color: 'var(--ink-00)', lineHeight: 1.45, marginBottom: 10 }}>
           {directive.text}
         </div>
         <button className="btn btn-amber btn-sm" style={{ width: '100%', justifyContent: 'center' }} onClick={() => setView(directive.view)}>
-          deploy ›
+          запустить ›
         </button>
       </div>
 
       {/* Streak */}
       <div className="rail-card">
         <div className="rt">
-          <span>STREAK · DAILY LOGIN</span>
+          <span>СЕРИЯ · ЕЖЕДНЕВНЫЙ ВХОД</span>
           <span className="grow" />
-          <span className="pill">D {streak}</span>
+          <span className="pill">Д {streak}</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div style={{
@@ -329,7 +329,7 @@ const DashboardLeft = () => {
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', fontWeight: 400, marginLeft: 4, letterSpacing: '0.1em' }}>дней</span>
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const, marginTop: 4 }}>
-              {streak > 0 ? 'keep deploying!' : 'start today!'}
+              {streak > 0 ? 'продолжай в том же духе!' : 'начни сегодня!'}
             </div>
           </div>
         </div>
@@ -338,7 +338,7 @@ const DashboardLeft = () => {
       {/* Idle income */}
       <div className="rail-card">
         <div className="rt">
-          <span>IDLE INCOME</span>
+          <span>ПАССИВНЫЙ ДОХОД</span>
           <span className="grow" />
           <span className="pill">{hoursPassed.toFixed(1)}h</span>
         </div>
@@ -348,7 +348,7 @@ const DashboardLeft = () => {
           <span className="k">Стажёров</span>
           <span className="v">{juniorLevel} ур.</span>
           <span className="k">Рейд-билеты</span>
-          <span className="v">{raidTickets} tkt</span>
+          <span className="v">{raidTickets} тик.</span>
         </div>
         <div className="track teal" style={{ marginTop: 4 }}>
           <div className="fill" style={{ width: `${bufferPct}%` }} />
@@ -375,7 +375,7 @@ const DashboardLeft = () => {
       }}>
         <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 8, backgroundImage: 'repeating-linear-gradient(-45deg, var(--hazard) 0 4px, var(--bg-01) 4px 8px)', opacity: 0.6 }} />
         <div className="rt">
-          <span style={{ color: 'var(--hazard)' }}>EVENT · WEEKLY</span><span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', marginLeft: 8, letterSpacing: '0.1em' }}>auto-rotate каждый пн</span>
+          <span style={{ color: 'var(--hazard)' }}>СОБЫТИЕ · НЕДЕЛИ</span><span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', marginLeft: 8, letterSpacing: '0.1em' }}>автосмена каждый пн</span>
           <span className="grow" />
           <span className="pill" style={{ color: 'var(--hazard)', borderColor: 'var(--rust-dim)', background: 'var(--hazard-bed)' }}>LIVE</span>
         </div>
@@ -384,7 +384,7 @@ const DashboardLeft = () => {
         </div>
         <div style={{ fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 6, lineHeight: 1.4 }}>{event.effect}</div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.12em', color: 'var(--ink-04)', textTransform: 'uppercase' as const, display: 'flex', alignItems: 'center', gap: 6 }}>
-          ENDS <span style={{ color: 'var(--hazard)', fontWeight: 600 }}>{daysLeft} d</span> · x{event.cryptoMultiplier.toFixed(1)} ₿
+          КОНЕЦ ЧЕРЕЗ <span style={{ color: 'var(--hazard)', fontWeight: 600 }}>{daysLeft} д</span> · x{event.cryptoMultiplier.toFixed(1)} ₿
         </div>
       </div>
 
@@ -411,22 +411,22 @@ const Constellation = () => {
   const [hoveredView, setHoveredView] = useState<string | null>(null);
 
   const primaryNodes: (Omit<ModNodeProps, 'onClick'> & { view: ViewType })[] = [
-    { view: 'arena',          label: 'Arena',     sub: 'live · adaptive', color: 'amber',  icon: <Icons.Arena />,    badge: '!', top: '21%', left: '50%' },
-    { view: 'studio',         label: 'Sim Lab',   sub: '5 sim modes',     color: '',       icon: <Icons.Studio />,              top: '28%', left: '68%' },
-    { view: 'career',         label: 'Career',    sub: '4 tracks',        color: '',       icon: <Icons.Career />,              top: '48%', left: '80%' },
-    { view: 'mainframe',      label: 'Mainframe', sub: 'telemetry',       color: '',       icon: <Icons.Mainframe />,           top: '72%', left: '78%' },
-    { view: 'factions',       label: 'Factions',  sub: 'season 03',       color: 'amber',  icon: <Icons.Factions />,            top: '83%', left: '62%' },
-    { view: 'mentor',         label: 'Mentor',    sub: 'learning',        color: 'teal',   icon: <Icons.Mentor />,              top: '83%', left: '38%' },
-    { view: 'archive',        label: 'Archive',   sub: 'debt · SRS',      color: 'rust',   icon: <Icons.Archive />, badge: overdueCount > 0 ? overdueCount : undefined, top: '72%', left: '22%' },
-    { view: 'learning-paths', label: 'Paths',     sub: 'day tracker',     color: 'teal',   icon: <Icons.Paths />,               top: '48%', left: '20%' },
-    { view: 'matrix',         label: 'Matrix',    sub: '19 skills',       color: 'orchid', icon: <Icons.Matrix />,              top: '28%', left: '32%' },
+    { view: 'arena',          label: 'Arena',     sub: 'live · адаптивно', color: 'amber',  icon: <Icons.Arena />,    badge: '!', top: '21%', left: '50%' },
+    { view: 'studio',         label: 'Sim Lab',   sub: '5 режимов',     color: '',       icon: <Icons.Studio />,              top: '28%', left: '68%' },
+    { view: 'career',         label: 'Career',    sub: '4 трека',        color: '',       icon: <Icons.Career />,              top: '48%', left: '80%' },
+    { view: 'mainframe',      label: 'Mainframe', sub: 'телеметрия',       color: '',       icon: <Icons.Mainframe />,           top: '72%', left: '78%' },
+    { view: 'factions',       label: 'Factions',  sub: 'сезон 03',       color: 'amber',  icon: <Icons.Factions />,            top: '83%', left: '62%' },
+    { view: 'mentor',         label: 'Mentor',    sub: 'обучение',        color: 'teal',   icon: <Icons.Mentor />,              top: '83%', left: '38%' },
+    { view: 'archive',        label: 'Archive',   sub: 'долг · SRS',      color: 'rust',   icon: <Icons.Archive />, badge: overdueCount > 0 ? overdueCount : undefined, top: '72%', left: '22%' },
+    { view: 'learning-paths', label: 'Paths',     sub: 'трекер дней',     color: 'teal',   icon: <Icons.Paths />,               top: '48%', left: '20%' },
+    { view: 'matrix',         label: 'Matrix',    sub: '19 навыков',       color: 'orchid', icon: <Icons.Matrix />,              top: '28%', left: '32%' },
   ];
 
   // Secondary small nodes — Tavern, Review, Training
   const secondaryNodes: (Omit<ModNodeProps, 'onClick'> & { view: ViewType })[] = [
-    { view: 'review',   label: 'Review',   sub: `${overdueCount} due`, color: 'orchid', icon: <Icons.Review />,   size: 40, top: '10%', left: '34%' },
-    { view: 'training', label: 'Training', sub: 'quiz · fast',         color: '',       icon: <Icons.Training />, size: 40, top: '10%', left: '66%' },
-    { view: 'tavern',   label: 'Tavern',   sub: 'shop · items',        color: 'amber',  icon: <Icons.Tavern />,   size: 40, top: '94%', left: '50%' },
+    { view: 'review',   label: 'Review',   sub: `к повтору: ${overdueCount}`, color: 'orchid', icon: <Icons.Review />,   size: 40, top: '10%', left: '34%' },
+    { view: 'training', label: 'Training', sub: 'квиз · быстро',         color: '',       icon: <Icons.Training />, size: 40, top: '10%', left: '66%' },
+    { view: 'tavern',   label: 'Tavern',   sub: 'магазин · предметы',        color: 'amber',  icon: <Icons.Tavern />,   size: 40, top: '94%', left: '50%' },
   ];
 
   return (
@@ -560,7 +560,7 @@ const Constellation = () => {
             <>
               <path d="M 500 360 L 120 510 A 320 320 0 0 1 160 200 Z" fill="url(#hatch-rust)" opacity={Math.min(0.65, techDebt / TECH_DEBT_THRESHOLD)}/>
               <text x="195" y="450" style={{ fill: 'var(--cx-debt-text)' }} fontFamily="JetBrains Mono" fontSize="9" letterSpacing="2" opacity="0.6">
-                DEBT {techDebt}/{TECH_DEBT_THRESHOLD}
+                ДОЛГ {techDebt}/{TECH_DEBT_THRESHOLD}
               </text>
             </>
           )}
@@ -645,10 +645,10 @@ const Constellation = () => {
 
         {/* Frame annotations */}
         {[
-          { style: { top: 14, left: 22 },   text: '↑ N · CORE LOOPS',    color: 'var(--ink-05)' },
-          { style: { top: 14, right: 22 },   text: `SRS QUEUE · ${overdueCount} due →`, color: overdueCount > 0 ? 'var(--rust)' : 'var(--ink-05)' },
-          { style: { bottom: 14, left: 22 }, text: '↗ PASSIVE INCOME',    color: 'var(--teal)' },
-          { style: { bottom: 14, right: 22 },text: `[DEBT] · ${techDebt}/${TECH_DEBT_THRESHOLD}`, color: techDebt > 15 ? 'var(--rust)' : 'var(--ink-05)' },
+          { style: { top: 14, left: 22 },   text: '↑ N · ОСНОВНЫЕ МОДУЛИ',    color: 'var(--ink-05)' },
+          { style: { top: 14, right: 22 },   text: `ОЧЕРЕДЬ SRS · ${overdueCount} к повтору →`, color: overdueCount > 0 ? 'var(--rust)' : 'var(--ink-05)' },
+          { style: { bottom: 14, left: 22 }, text: '↗ ПАССИВНЫЙ ДОХОД',    color: 'var(--teal)' },
+          { style: { bottom: 14, right: 22 },text: `[ДОЛГ] · ${techDebt}/${TECH_DEBT_THRESHOLD}`, color: techDebt > 15 ? 'var(--rust)' : 'var(--ink-05)' },
         ].map((ann, i) => (
           <div key={i} style={{ position: 'absolute', ...ann.style, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: ann.color }}>
             {ann.text}
@@ -742,11 +742,11 @@ const DashboardCenter = () => {
   return (
     <>
       <div className="panel-head">
-        <span className="label">Vault · Constellation</span>
+        <span className="label">Vault · Созвездие</span>
         <span className="sub">· все модули · клик для входа</span>
         <span className="grow" />
         <span className="pill-tag amber">Oracle · Groq</span>
-        <span className="pill-tag teal">12 modules</span>
+        <span className="pill-tag teal">12 модулей</span>
       </div>
 
       <RankRoadmap onNavigate={setView} />
@@ -758,7 +758,7 @@ const DashboardCenter = () => {
         <div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', fontWeight: 700, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
             <span style={{ display: 'inline-block', width: 6, height: 6, borderRadius: '50%', background: 'var(--amber)', boxShadow: '0 0 6px var(--amber-glow)', animation: 'pulse-soft 1.6s ease-in-out infinite' }} />
-            Directive · Priority 1
+            Директива · Приоритет 1
           </div>
           <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, color: 'var(--ink-00)', fontWeight: 500, lineHeight: 1.35 }}>
             {directive.text}{' '}
@@ -766,7 +766,7 @@ const DashboardCenter = () => {
           </div>
         </div>
         <button className="cta-jumbo" onClick={() => setView(directive.view)}>
-          Deploy session <span className="arrow">›</span>
+          Запустить сессию <span className="arrow">›</span>
         </button>
       </div>
     </>
@@ -819,7 +819,7 @@ const DashboardRight = () => {
       {/* Weakness Radar */}
       <div className="rail-card">
         <div className="rt">
-          <span>WEAKNESS RADAR</span>
+          <span>РАДАР СЛАБЫХ МЕСТ</span>
           <span className="grow" />
           <span className="pill amber">live</span>
         </div>
@@ -856,19 +856,19 @@ const DashboardRight = () => {
       {activeOffer ? (
         <div className="rail-card" style={{ borderLeft: '3px solid var(--amber)' }}>
           <div className="rt">
-            <span style={{ color: 'var(--amber)' }}>OFFER · ACTIVE</span>
+            <span style={{ color: 'var(--amber)' }}>ОФФЕР · АКТИВЕН</span>
             <span className="grow" />
             <span className="pill amber">{activeOffer.companyName}</span>
           </div>
           <div className="kv-grid">
-            <span className="k">XP mult</span>    <span className="v amber">×{activeOffer.multipliers.exp.toFixed(2)}</span>
-            <span className="k">Gold mult</span>   <span className="v amber">×{activeOffer.multipliers.gold.toFixed(2)}</span>
-            <span className="k">Debt /wk</span>    <span className="v rust">+{activeOffer.techDebtPenalty}</span>
+            <span className="k">Множ. XP</span>    <span className="v amber">×{activeOffer.multipliers.exp.toFixed(2)}</span>
+            <span className="k">Множ. Gold</span>   <span className="v amber">×{activeOffer.multipliers.gold.toFixed(2)}</span>
+            <span className="k">Долг /нед</span>    <span className="v rust">+{activeOffer.techDebtPenalty}</span>
           </div>
         </div>
       ) : (
         <div className="rail-card">
-          <div className="rt"><span>OFFER · NONE</span></div>
+          <div className="rt"><span>ОФФЕР · НЕТ</span></div>
           <div style={{ fontSize: 11.5, color: 'var(--ink-04)', lineHeight: 1.5 }}>
             Нет активного оффера. Зайди в <span style={{ color: 'var(--ink-02)' }}>Career</span> чтобы пройти собеседование.
           </div>
@@ -879,10 +879,10 @@ const DashboardRight = () => {
       {activePath ? (
         <div className="rail-card">
           <div className="rt">
-            <span>PATH · IN PROGRESS</span>
+            <span>PATH · В ПРОЦЕССЕ</span>
             <span className="grow" />
             <span className="pill teal" style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}>
-              DAY {pathProgress}
+              ДЕНЬ {pathProgress}
             </span>
           </div>
           <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>{activePath.title ?? activePath.id}</div>
@@ -897,10 +897,10 @@ const DashboardRight = () => {
 
       {/* Inventory + Raid tickets */}
       <div className="rail-card">
-        <div className="rt"><span>ASSETS</span></div>
+        <div className="rt"><span>АКТИВЫ</span></div>
         <div className="kv-grid">
-          <span className="k">Рейд-билеты</span> <span className="v">{raidTickets} tkt</span>
-          <span className="k">Артефакты</span>    <span className="v">{inventory.length} items</span>
+          <span className="k">Рейд-билеты</span> <span className="v">{raidTickets} тик.</span>
+          <span className="k">Артефакты</span>    <span className="v">{inventory.length} шт.</span>
           <span className="k">Фокус</span>        <span className={`v${currentFocus < 5 ? ' rust' : ' amber'}`}>{currentFocus}/{MAX_FOCUS_CAPACITY} ep</span>
           <span className="k">Tech Debt</span>    <span className={`v${techDebt >= TECH_DEBT_THRESHOLD * 0.8 ? ' rust' : ''}`}>{techDebt}/{TECH_DEBT_THRESHOLD}</span>
         </div>
@@ -909,7 +909,7 @@ const DashboardRight = () => {
       {/* Top weaknesses */}
       {weaknesses.length > 0 && (
         <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)' }}>
-          <div className="rt"><span style={{ color: 'var(--rust)' }}> WEAK ZONES</span></div>
+          <div className="rt"><span style={{ color: 'var(--rust)' }}> СЛАБЫЕ ЗОНЫ</span></div>
           {weaknesses.map(w => (
             <div key={w.category} style={{ marginBottom: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4, fontFamily: 'var(--font-mono)', fontSize: 9.5 }}>
@@ -931,8 +931,8 @@ const DashboardRight = () => {
 // ─────────────────────────────────────────────
 export const DashboardPage = () => (
   <PanelLayout
-    leftLabel="Operator · Briefing"
-    rightLabel="Telemetry"
+    leftLabel="Оператор · Брифинг"
+    rightLabel="Телеметрия"
     rightSub="live"
     left={<DashboardLeft />}
     right={<DashboardRight />}

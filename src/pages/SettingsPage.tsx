@@ -29,10 +29,10 @@ type Tab = 'interface' | 'oracle' | 'voice' | 'storage';
 const SettingsNav = ({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => void }) => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
   const TABS: { id: Tab; label: string; sub: string }[] = [
-    { id: 'interface', label: 'Interface', sub: 'Theme & Aesthetics' },
-    { id: 'oracle',    label: 'Oracle',    sub: 'LLM providers & models' },
-    { id: 'voice',     label: 'Voice',     sub: 'Speech-to-text config'  },
-    { id: 'storage',   label: 'Storage',   sub: 'Export · Import · Sync' },
+    { id: 'interface', label: 'Интерфейс', sub: 'Тема и оформление' },
+    { id: 'oracle',    label: 'Oracle',    sub: 'LLM-провайдеры и модели' },
+    { id: 'voice',     label: 'Голос',     sub: 'Настройка распознавания речи'  },
+    { id: 'storage',   label: 'Хранилище', sub: 'Экспорт · Импорт · Синхронизация' },
   ];
 
   return (
@@ -43,10 +43,10 @@ const SettingsNav = ({ active, onSelect }: { active: Tab; onSelect: (t: Tab) => 
           onClick={() => setCurrentView('dashboard')}
           style={{ marginBottom: 12 }}
         >
-          ← Back
+          ← Назад
         </button>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', color: 'var(--ink-05)', textTransform: 'uppercase' as const }}>
-          System
+          Система
         </div>
       </div>
       <div style={{ flex: 1, padding: '8px 10px', overflowY: 'auto' }}>
@@ -112,12 +112,12 @@ const InterfaceTab = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div className="instruction">
-        <div className="lbl">Aesthetics</div>
+        <div className="lbl">Оформление</div>
         <div className="body">Выбор визуальной темы интерфейса.</div>
       </div>
 
       <div className="rail-card">
-        <div className="rt"><span>SYSTEM THEME</span></div>
+        <div className="rt"><span>ТЕМА СИСТЕМЫ</span></div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10, marginTop: 12 }}>
           <button
             onClick={() => setTheme('vault')}
@@ -131,7 +131,7 @@ const InterfaceTab = () => {
             }}
           >
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'vault' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Vault OS</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Dark retro-terminal</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Тёмный ретро-терминал</div>
           </button>
           
           <button
@@ -146,7 +146,7 @@ const InterfaceTab = () => {
             }}
           >
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'milky-way' ? 'var(--teal)' : 'var(--ink-01)', marginBottom: 4 }}>Milky Way</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Orbital light station</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Орбитальная светлая станция</div>
           </button>
 
           <button
@@ -161,7 +161,7 @@ const InterfaceTab = () => {
             }}
           >
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'observatory-2' ? 'var(--teal)' : 'var(--ink-01)', marginBottom: 4 }}>Observatory II</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Cool stellar nebula pools</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Холодные оттенки звёздной туманности</div>
           </button>
 
           <button
@@ -176,20 +176,20 @@ const InterfaceTab = () => {
             }}
           >
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 14, fontWeight: 700, color: theme === 'bakelite' ? 'var(--amber)' : 'var(--ink-01)', marginBottom: 4 }}>Verdant Atrium</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Warm sage reading room</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>Тёплая читальня в шалфейных тонах</div>
           </button>
 
         </div>
       </div>
 
       <div className="rail-card">
-        <div className="rt"><span>ACCESSIBILITY & AUDIO</span></div>
-        
+        <div className="rt"><span>ДОСТУПНОСТЬ И ЗВУК</span></div>
+
         {/* Global font scaling */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 12, marginBottom: 10 }}>
           <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Global Text Scale</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Enlarge main paragraphs, descriptions and chat logs for readability</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Масштаб текста</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Увеличивает основной текст, описания и логи чата для лучшей читаемости</div>
           </div>
           <div style={{ display: 'flex', gap: 6 }}>
             <button
@@ -197,14 +197,14 @@ const InterfaceTab = () => {
               className={`btn btn-sm ${fontScale === 'normal' ? 'active' : ''}`}
               style={{ background: fontScale === 'normal' ? 'var(--teal-bed)' : 'transparent', borderColor: fontScale === 'normal' ? 'var(--teal-dim)' : 'var(--line)', color: fontScale === 'normal' ? 'var(--teal)' : 'var(--ink-03)' }}
             >
-              Normal
+              Обычный
             </button>
             <button
               onClick={() => setFontScale('large')}
               className={`btn btn-sm ${fontScale === 'large' ? 'active' : ''}`}
               style={{ background: fontScale === 'large' ? 'var(--teal-bed)' : 'transparent', borderColor: fontScale === 'large' ? 'var(--teal-dim)' : 'var(--line)', color: fontScale === 'large' ? 'var(--teal)' : 'var(--ink-03)' }}
             >
-              Large (+15%)
+              Крупный (+15%)
             </button>
           </div>
         </div>
@@ -212,8 +212,8 @@ const InterfaceTab = () => {
         {/* Tactical UI Sound toggle */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)' }}>
           <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Tactile Audio Feedback</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Synthesise terminal clicks, keypress ticks and assessment chime tones in real time</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Тактильная звуковая обратная связь</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Синтезирует звуки терминала, щелчки клавиш и сигналы оценки в реальном времени</div>
           </div>
           <button
             onClick={() => setSoundEnabled(!soundEnabled)}
@@ -228,8 +228,8 @@ const InterfaceTab = () => {
         {soundEnabled && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 10 }}>
             <div>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Audio Volume</div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Adjust synthesized interface sound volume ({soundVolume}%)</div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Громкость звука</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Настройка громкости синтезированных звуков интерфейса ({soundVolume}%)</div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, width: 140 }}>
               <input
@@ -248,8 +248,8 @@ const InterfaceTab = () => {
         {soundEnabled && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 10 }}>
             <div>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Keyboard Typing Sounds</div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Play subtle mechanical click/keypress sounds when typing answers</div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Звук набора текста</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Тихие механические щелчки клавиш при вводе ответов</div>
             </div>
             <button
               onClick={() => setKeyboardSoundEnabled(!keyboardSoundEnabled)}
@@ -265,7 +265,7 @@ const InterfaceTab = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 10 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
-              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Oracle TTS Voice</div>
+              <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Голос Oracle (TTS)</div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>
                 Голос озвучки ответов Оракула (Все доступные голоса системы)
               </div>
@@ -292,11 +292,11 @@ const InterfaceTab = () => {
               }}
             >
               <option value="" style={{ background: 'var(--bg-deepwell)', color: 'var(--ink-01)' }}>
-                [Auto-select] Curated System Default
+                [Авто-выбор] Рекомендуемый голос системы
               </option>
               {ruVoices.map(v => (
                 <option key={v.name} value={v.name} style={{ background: 'var(--bg-deepwell)', color: 'var(--ink-01)' }}>
-                  {v.name} ({v.localService ? 'Local' : 'Cloud'})
+                  {v.name} ({v.localService ? 'Локальный' : 'Облачный'})
                 </option>
               ))}
             </select>
@@ -321,7 +321,7 @@ const InterfaceTab = () => {
 
       {/* ── GAMEPLAY ───────────────────────────────── */}
       <div className="rail-card">
-        <div className="rt"><span>GAMEPLAY</span></div>
+        <div className="rt"><span>ИГРОВОЙ ПРОЦЕСС</span></div>
 
         {/* Pressure Mode */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 12 }}>
@@ -341,7 +341,7 @@ const InterfaceTab = () => {
         {/* Session Round Count */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 8 }}>
           <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Session Round Count</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Количество вопросов в сессии</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Количество вопросов по умолчанию в одной сессии Арены</div>
           </div>
           <div style={{ display: 'flex', gap: 6 }}>
@@ -366,7 +366,7 @@ const InterfaceTab = () => {
         {/* Active Faction */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 8 }}>
           <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Active Faction</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Активная фракция</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Текущая фракция влияет на пул вопросов и бонусы к опыту</div>
           </div>
           {faction ? (
@@ -393,7 +393,7 @@ const InterfaceTab = () => {
         {/* Active Learning Path */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-02)', border: '1px solid var(--line)', borderRadius: 'var(--r-md)', marginTop: 8 }}>
           <div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Learning Path</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 700, color: 'var(--ink-01)' }}>Путь обучения</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', marginTop: 2 }}>Активный путь обучения смещает пул вопросов в сторону нужных тем</div>
           </div>
           {activeLearningPathId ? (
@@ -449,14 +449,14 @@ const OracleTab = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div className="instruction">
-        <div className="lbl">Oracle Providers</div>
+        <div className="lbl">Провайдеры Oracle</div>
         <div className="body">Настрой подключение к LLM-провайдерам. Оракул использует провайдеры по очереди при сбоях (<em>fallback chain</em>).</div>
       </div>
 
       {/* Priority order */}
       {activeProviders.length > 0 && (
         <div className="rail-card">
-          <div className="rt"><span>FALLBACK PRIORITY ORDER</span></div>
+          <div className="rt"><span>ПОРЯДОК ПРИОРИТЕТА FALLBACK</span></div>
           {activeProviders.map((id, idx) => {
             const p = providers.find(x => x.id === id);
             if (!p) return null;
@@ -475,7 +475,7 @@ const OracleTab = () => {
 
       {/* Provider configs */}
       <div>
-        <div className="t-eyebrow" style={{ marginBottom: 12 }}>Dynamic Providers ({providers.length})</div>
+        <div className="t-eyebrow" style={{ marginBottom: 12 }}>Провайдеры ({providers.length})</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {providers.map(p => {
             const isActive     = activeProviders.includes(p.id);
@@ -493,22 +493,22 @@ const OracleTab = () => {
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: isActive ? 'var(--teal)' : 'var(--ink-05)', letterSpacing: '0.08em', flex: 1 }}>
                     {isActive ? 'ACTIVE IN SEQUENCE' : 'INACTIVE'}
                   </span>
-                  <button className="btn btn-rust btn-sm" onClick={() => setProviderToDelete(p)}>Delete</button>
+                  <button className="btn btn-rust btn-sm" onClick={() => setProviderToDelete(p)}>Удалить</button>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 10 }}>
-                  <div><label style={fieldLabel}>Provider Name</label><input type="text" value={p.name} onChange={e => updateProvider(p.id, { name: e.target.value })} style={inputStyle} /></div>
-                  <div><label style={fieldLabel}>Default Model</label><input type="text" value={p.defaultModel} onChange={e => updateProvider(p.id, { defaultModel: e.target.value })} style={inputStyle} /></div>
+                  <div><label style={fieldLabel}>Название провайдера</label><input type="text" value={p.name} onChange={e => updateProvider(p.id, { name: e.target.value })} style={inputStyle} /></div>
+                  <div><label style={fieldLabel}>Модель по умолчанию</label><input type="text" value={p.defaultModel} onChange={e => updateProvider(p.id, { defaultModel: e.target.value })} style={inputStyle} /></div>
                 </div>
                 <div style={{ marginBottom: 10 }}>
-                  <label style={fieldLabel}>Base Endpoint URL</label>
+                  <label style={fieldLabel}>Базовый URL endpoint</label>
                   <input type="text" value={p.baseUrl} onChange={e => updateProvider(p.id, { baseUrl: e.target.value })} style={inputStyle} placeholder="https://..." />
                 </div>
                 <div style={{ paddingTop: 10, borderTop: '1px dashed var(--line)', display: 'flex', alignItems: 'center', gap: 8 }}>
                   <input type="checkbox" checked={p.requiresKey} onChange={e => updateProvider(p.id, { requiresKey: e.target.checked })} style={{ accentColor: 'var(--amber)' }} />
-                  <label style={{ ...fieldLabel, marginBottom: 0 }}>Requires API Key</label>
+                  <label style={{ ...fieldLabel, marginBottom: 0 }}>Требуется API-ключ</label>
                 </div>
                 {p.requiresKey && (
-                  <input type="password" value={providerKeys[p.id] || ''} onChange={e => setProviderKey(p.id, e.target.value)} placeholder={`${p.name} API Key...`} style={{ ...inputStyle, marginTop: 8 }} />
+                  <input type="password" value={providerKeys[p.id] || ''} onChange={e => setProviderKey(p.id, e.target.value)} placeholder={`API-ключ ${p.name}...`} style={{ ...inputStyle, marginTop: 8 }} />
                 )}
               </div>
             );
@@ -516,8 +516,8 @@ const OracleTab = () => {
         </div>
       </div>
 
-      <button onClick={() => addProvider({ id: '', name: 'Custom Provider', baseUrl: 'http://localhost:1234/v1/chat/completions', defaultModel: 'local-model', requiresKey: false })} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center', borderStyle: 'dashed', padding: '12px' }}>
-        + Add Custom Provider Network
+      <button onClick={() => addProvider({ id: '', name: 'Свой провайдер', baseUrl: 'http://localhost:1234/v1/chat/completions', defaultModel: 'local-model', requiresKey: false })} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center', borderStyle: 'dashed', padding: '12px' }}>
+        + Добавить свой провайдер
       </button>
 
       {/* Delete confirm */}
@@ -525,11 +525,11 @@ const OracleTab = () => {
         <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--ink-00) 70%, transparent)' }}>
           <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 360, width: '100%', textAlign: 'center' as const }}>
             <div className="warning-stripes" style={{ marginBottom: 14 }} />
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase' as const, marginBottom: 8 }}>Delete Provider?</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase' as const, marginBottom: 8 }}>Удалить провайдера?</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-01)', padding: '6px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', marginBottom: 16 }}>{providerToDelete.name}</div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
-              <button className="btn btn-ghost" onClick={() => setProviderToDelete(null)}>Cancel</button>
-              <button className="btn btn-rust" onClick={() => { deleteProvider(providerToDelete.id); setProviderToDelete(null); }}>Delete</button>
+              <button className="btn btn-ghost" onClick={() => setProviderToDelete(null)}>Отмена</button>
+              <button className="btn btn-rust" onClick={() => { deleteProvider(providerToDelete.id); setProviderToDelete(null); }}>Удалить</button>
             </div>
           </div>
         </div>
@@ -553,10 +553,10 @@ const getStorageUsedBytes = () => {
 
 const StorageTab = () => {
   const [importStr, setImportStr]           = useState('');
-  const [copyLabel, setCopyLabel]           = useState('Copy to Clipboard');
+  const [copyLabel, setCopyLabel]           = useState('Скопировать в буфер обмена');
   const [showConfirm, setShowConfirm]       = useState(false);
   const [deviceId]                          = useState<string>(getOrCreateDeviceId);
-  const [copyDeviceLabel, setCopyDeviceLabel] = useState('Copy');
+  const [copyDeviceLabel, setCopyDeviceLabel] = useState('Скопировать');
   const [restoreCode, setRestoreCode]       = useState('');
   const [restoreStatus, setRestoreStatus]   = useState<'idle' | 'loading' | 'ok' | 'fail'>('idle');
   const [snapshotStatus, setSnapshotStatus] = useState<'idle' | 'loading' | 'fail'>('idle');
@@ -574,7 +574,7 @@ const StorageTab = () => {
 
   const handleCopySettings = () => {
     navigator.clipboard.writeText(currentSettingsStr);
-    setCopySettingsLabel('Copied!');
+    setCopySettingsLabel('Скопировано!');
     setTimeout(() => setCopySettingsLabel('Copy Settings'), 2000);
   };
 
@@ -613,8 +613,8 @@ const StorageTab = () => {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(currentSave);
-    setCopyLabel('Copied!');
-    setTimeout(() => setCopyLabel('Copy to Clipboard'), 2000);
+    setCopyLabel('Скопировано!');
+    setTimeout(() => setCopyLabel('Скопировать в буфер обмена'), 2000);
   };
 
   const handleDownload = () => {
@@ -641,8 +641,8 @@ const StorageTab = () => {
 
   const handleCopyDeviceId = () => {
     navigator.clipboard.writeText(deviceId);
-    setCopyDeviceLabel('Copied!');
-    setTimeout(() => setCopyDeviceLabel('Copy'), 2000);
+    setCopyDeviceLabel('Скопировано!');
+    setTimeout(() => setCopyDeviceLabel('Скопировать'), 2000);
   };
 
   const handleRestore = async (e: React.FormEvent) => {
@@ -663,7 +663,7 @@ const StorageTab = () => {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="rail-card">
         <div className="rt">
-          <span>LOCAL STORAGE USAGE</span>
+          <span>ИСПОЛЬЗОВАНИЕ ЛОКАЛЬНОГО ХРАНИЛИЩА</span>
           <span className="grow" />
           <span className="pill" style={{ color: barColor, borderColor: barColor, background: 'transparent' }}>
             {usedMB.toFixed(2)} MB / 5 MB
@@ -673,16 +673,16 @@ const StorageTab = () => {
           <div className="fill" style={{ width: `${pct.toFixed(1)}%`, background: barColor, transition: 'width 0.4s ease' }} />
         </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em' }}>
-          {pct.toFixed(1)}% USED · {(LS_LIMIT_BYTES / 1024 / 1024 - usedMB).toFixed(2)} MB FREE
+          ИСПОЛЬЗОВАНО {pct.toFixed(1)}% · СВОБОДНО {(LS_LIMIT_BYTES / 1024 / 1024 - usedMB).toFixed(2)} MB
         </div>
       </div>
 
       <div className="rail-card">
-        <div className="rt"><span>EXPORT SAVE PROTOCOL</span></div>
+        <div className="rt"><span>ПРОТОКОЛ ЭКСПОРТА СОХРАНЕНИЯ</span></div>
         <textarea readOnly value={currentSave} style={{ ...inputStyle, height: 80, resize: 'none', marginBottom: 8, fontSize: 10, color: 'var(--ink-04)' }} />
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <button className="btn btn-ghost" onClick={handleCopy} style={{ justifyContent: 'center' }}>{copyLabel}</button>
-          <button className="btn btn-ghost" onClick={handleDownload} style={{ justifyContent: 'center' }}>Download File</button>
+          <button className="btn btn-ghost" onClick={handleDownload} style={{ justifyContent: 'center' }}>Скачать файл</button>
         </div>
       </div>
 
@@ -690,7 +690,7 @@ const StorageTab = () => {
 
       {/* Auto-Backup Recovery */}
       <div className="rail-card" style={{ borderLeft: '3px solid var(--teal)' }}>
-        <div className="rt"><span style={{ color: 'var(--teal)' }}>AUTO-BACKUP RECOVERY</span></div>
+        <div className="rt"><span style={{ color: 'var(--teal)' }}>АВТО-БЭКАП · ВОССТАНОВЛЕНИЕ</span></div>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-03)', lineHeight: 1.7, marginBottom: 12 }}>
           Прогресс автоматически сохраняется в облако каждые 5 минут. Recovery Code — это твой уникальный идентификатор устройства. Сохрани его вне браузера (заметки, email).
         </p>
@@ -711,10 +711,10 @@ const StorageTab = () => {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                48h Snapshot
+                Снимок за 48 часов
               </div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', marginTop: 2 }}>
-                {snapshotAge !== null ? `saved ~${snapshotAge}h ago` : 'not yet created'}
+                {snapshotAge !== null ? `сохранён ~${snapshotAge} ч. назад` : 'ещё не создан'}
               </div>
             </div>
             <button
@@ -727,18 +727,18 @@ const StorageTab = () => {
               }}
               style={{ padding: '8px 14px', fontSize: 9, flexShrink: 0, opacity: snapshotTs > 0 ? 1 : 0.3 }}
             >
-              {snapshotStatus === 'loading' ? 'Loading...' : snapshotStatus === 'fail' ? 'Not found' : 'Restore Snapshot'}
+              {snapshotStatus === 'loading' ? 'Загрузка...' : snapshotStatus === 'fail' ? 'Не найдено' : 'Восстановить снимок'}
             </button>
           </div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-            Restore from Recovery Code
+            Восстановление по Recovery Code
           </div>
           <form onSubmit={handleRestore} style={{ display: 'flex', gap: 8 }}>
             <input
               type="text"
               value={restoreCode}
               onChange={e => setRestoreCode(e.target.value.toUpperCase())}
-              placeholder="ENTER RECOVERY CODE..."
+              placeholder="ВВЕДИТЕ RECOVERY CODE..."
               style={{ ...inputStyle, flex: 1, letterSpacing: '0.12em', textTransform: 'uppercase', fontSize: 11 }}
             />
             <button
@@ -747,7 +747,7 @@ const StorageTab = () => {
               className="btn btn-ghost"
               style={{ padding: '10px 14px', fontSize: 9, flexShrink: 0, opacity: restoreCode.trim() ? 1 : 0.3 }}
             >
-              {restoreStatus === 'loading' ? 'Loading...' : restoreStatus === 'fail' ? 'Not found' : 'Restore'}
+              {restoreStatus === 'loading' ? 'Загрузка...' : restoreStatus === 'fail' ? 'Не найдено' : 'Восстановить'}
             </button>
           </form>
         </div>
@@ -755,7 +755,7 @@ const StorageTab = () => {
 
       {/* Settings Only Export & Import Card */}
       <div className="rail-card" style={{ borderLeft: '3px solid var(--teal)' }}>
-        <div className="rt"><span style={{ color: 'var(--teal)' }}>EXPORT / IMPORT SYSTEM SETTINGS ONLY</span></div>
+        <div className="rt"><span style={{ color: 'var(--teal)' }}>ЭКСПОРТ / ИМПОРТ ТОЛЬКО НАСТРОЕК СИСТЕМЫ</span></div>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-03)', lineHeight: 1.7, marginBottom: 12 }}>
           Экспорт и импорт только системных настроек (Оракулы, API-ключи, аудио, масштаб шрифта, темы). Игровой прогресс (валюта, навыки, квизы, лаборатории) при этом НЕ затрагивается.
         </p>
@@ -763,7 +763,7 @@ const StorageTab = () => {
           <textarea
             readOnly
             value={currentSettingsStr}
-            placeholder="Exported settings string will appear here..."
+            placeholder="Здесь появится строка экспортированных настроек..."
             style={{ ...inputStyle, height: 60, resize: 'none', fontSize: 10, color: 'var(--ink-04)' }}
           />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
@@ -771,19 +771,19 @@ const StorageTab = () => {
               {copySettingsLabel}
             </button>
             <button className="btn btn-ghost" onClick={handleDownloadSettings} style={{ justifyContent: 'center', fontSize: 9.5 }}>
-              Download Settings File
+              Скачать файл настроек
             </button>
           </div>
         </div>
         <div style={{ borderTop: '1px dashed var(--line-soft)', paddingTop: 12 }}>
           <input ref={settingsFileInputRef} type="file" accept=".txt" onChange={handleSettingsFileUpload} style={{ display: 'none' }} />
           <button className="btn btn-ghost" onClick={() => settingsFileInputRef.current?.click()} style={{ width: '100%', justifyContent: 'center', marginBottom: 8, borderStyle: 'dashed', fontSize: 9.5 }}>
-            Upload Settings from File
+            Загрузить настройки из файла
           </button>
           <textarea
             value={importSettingsStr}
             onChange={e => setImportSettingsStr(e.target.value)}
-            placeholder="Paste Base64 settings string here..."
+            placeholder="Вставьте строку настроек Base64..."
             style={{ ...inputStyle, height: 60, resize: 'none', marginBottom: 8, fontSize: 10 }}
           />
           <button
@@ -792,24 +792,24 @@ const StorageTab = () => {
             disabled={!importSettingsStr.trim()}
             style={{ width: '100%', justifyContent: 'center', opacity: importSettingsStr.trim() ? 1 : 0.4 }}
           >
-            Import Settings Only
+            Импортировать только настройки
           </button>
         </div>
       </div>
 
       <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)' }}>
-        <div className="rt"><span style={{ color: 'var(--rust)' }}>IMPORT EXTERNAL NODE</span></div>
+        <div className="rt"><span style={{ color: 'var(--rust)' }}>ИМПОРТ ВНЕШНЕГО УЗЛА</span></div>
         <div className="instruction" style={{ marginBottom: 10 }}>
-          <div className="lbl">Warning</div>
+          <div className="lbl">Предупреждение</div>
           <div className="body">Импорт <em>полностью перезапишет</em> прогресс. Сначала сохрани экспорт!</div>
         </div>
         <input ref={fileInputRef} type="file" accept=".txt" onChange={handleFileUpload} style={{ display: 'none' }} />
         <button className="btn btn-ghost" onClick={() => fileInputRef.current?.click()} style={{ width: '100%', justifyContent: 'center', marginBottom: 8, borderStyle: 'dashed' }}>
-          Upload from File
+          Загрузить из файла
         </button>
-        <textarea value={importStr} onChange={e => setImportStr(e.target.value)} placeholder="Paste Base64 save string..." style={{ ...inputStyle, height: 72, resize: 'none', marginBottom: 8, fontSize: 10 }} />
+        <textarea value={importStr} onChange={e => setImportStr(e.target.value)} placeholder="Вставьте строку сохранения Base64..." style={{ ...inputStyle, height: 72, resize: 'none', marginBottom: 8, fontSize: 10 }} />
         <button className="btn btn-rust" onClick={() => importStr.trim() && setShowConfirm(true)} disabled={!importStr.trim()} style={{ width: '100%', justifyContent: 'center', opacity: importStr.trim() ? 1 : 0.4 }}>
-          Import &amp; Overwrite Save
+          Импортировать и перезаписать сохранение
         </button>
       </div>
 
@@ -817,11 +817,11 @@ const StorageTab = () => {
         <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--ink-00) 70%, transparent)' }}>
           <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 360, width: '100%', textAlign: 'center' as const }}>
             <div className="warning-stripes" style={{ marginBottom: 14 }} />
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase' as const, marginBottom: 10 }}>Overwrite All Progress?</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase' as const, marginBottom: 10 }}>Перезаписать весь прогресс?</div>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55, marginBottom: 20 }}>Весь текущий прогресс будет необратимо перезаписан.</div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
-              <button className="btn btn-ghost" onClick={() => setShowConfirm(false)}>Cancel</button>
-              <button className="btn btn-rust" onClick={() => { importSave(importStr); setShowConfirm(false); }}>Import</button>
+              <button className="btn btn-ghost" onClick={() => setShowConfirm(false)}>Отмена</button>
+              <button className="btn btn-rust" onClick={() => { importSave(importStr); setShowConfirm(false); }}>Импортировать</button>
             </div>
           </div>
         </div>
@@ -829,7 +829,7 @@ const StorageTab = () => {
 
       {/* Danger Zone: Clear Progress */}
       <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)', marginTop: 8 }}>
-        <div className="rt"><span style={{ color: 'var(--rust)' }}>DANGER ZONE · PROTOCOL</span></div>
+        <div className="rt"><span style={{ color: 'var(--rust)' }}>ЗОНА РИСКА · ПРОТОКОЛ</span></div>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-03)', lineHeight: 1.7, marginBottom: 12 }}>
           Очистить все сохраненные данные игры в браузере. Это действие необратимо и вернет вас на начальный экран выбора направления.
         </p>
@@ -848,7 +848,7 @@ const StorageTab = () => {
           }}
           style={{ width: '100%', justifyContent: 'center' }}
         >
-          Reset Profile &amp; Start Over
+          Сбросить профиль и начать заново
         </button>
       </div>
     </div>
@@ -869,16 +869,16 @@ export const SettingsPage = () => {
   };
 
   const tabHelp: Record<Tab, { title: string; body: string }> = {
-    interface: { title: 'Interface Settings', body: 'Настройте внешний вид системы. Выберите между темным бункером и светлой орбитальной станцией.' },
-    oracle:    { title: 'Oracle Providers', body: 'Оракул использует LLM провайдеры для оценки ответов. Поддержка Groq, OpenAI-compatible API и локальных моделей (LM Studio, Ollama).' },
-    voice:     { title: 'Voice Input', body: 'Голосовой ввод ответов на Арене. Поддержка Browser STT (Chrome), Groq Whisper API (сервер) и Transformers.js (локально, без сети).' },
-    storage:   { title: 'Save Protocol', body: 'Экспорт/импорт игрового прогресса в Base64. Используй для резервных копий или переноса данных между устройствами.' },
+    interface: { title: 'Настройки интерфейса', body: 'Настройте внешний вид системы. Выберите между темным бункером и светлой орбитальной станцией.' },
+    oracle:    { title: 'Провайдеры Oracle', body: 'Оракул использует LLM провайдеры для оценки ответов. Поддержка Groq, OpenAI-compatible API и локальных моделей (LM Studio, Ollama).' },
+    voice:     { title: 'Голосовой ввод', body: 'Голосовой ввод ответов на Арене. Поддержка Browser STT (Chrome), Groq Whisper API (сервер) и Transformers.js (локально, без сети).' },
+    storage:   { title: 'Протокол сохранения', body: 'Экспорт/импорт игрового прогресса в Base64. Используй для резервных копий или переноса данных между устройствами.' },
   };
 
   return (
     <PanelLayout
-      leftLabel="Settings · System"
-      rightLabel="Help · Reference"
+      leftLabel="Настройки · Система"
+      rightLabel="Справка"
       left={<SettingsNav active={activeTab} onSelect={setActiveTab} />}
       right={
         <div className="scroll">
@@ -888,7 +888,7 @@ export const SettingsPage = () => {
           </div>
           {activeTab === 'oracle' && (
             <div className="rail-card" style={{ marginTop: 14 }}>
-              <div className="rt"><span>Supported Providers</span></div>
+              <div className="rt"><span>Поддерживаемые провайдеры</span></div>
               {[
                 { name: 'Groq Cloud', note: 'Llama-3.3-70b · рекомендуется' },
                 { name: 'OpenAI', note: 'GPT-4o / GPT-4 mini' },
@@ -908,10 +908,10 @@ export const SettingsPage = () => {
     >
       <div style={{ flex: 1, overflowY: 'auto', padding: 22, background: 'var(--bg-deepwell)', minHeight: 0 }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 6, fontWeight: 700 }}>
-          SYSTEM · SETTINGS
+          СИСТЕМА · НАСТРОЙКИ
         </div>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em', marginBottom: 20 }}>
-          {activeTab === 'interface' ? 'Interface Aesthetics' : activeTab === 'oracle' ? 'Oracle Configuration' : activeTab === 'voice' ? 'Voice Settings' : 'Data Storage'}
+          {activeTab === 'interface' ? 'Оформление интерфейса' : activeTab === 'oracle' ? 'Настройка Oracle' : activeTab === 'voice' ? 'Настройки голоса' : 'Хранение данных'}
         </div>
         {tabContent[activeTab]}
       </div>

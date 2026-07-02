@@ -52,12 +52,12 @@ const OfferCard = ({ offer, isActive, onEquip, onRemove }: {
     <div className="effects">
       <div className="e"><span className="k">XP</span><span className="v amber">×{offer.multipliers.exp.toFixed(2)}</span></div>
       <div className="e"><span className="k">Gold</span><span className="v amber">×{offer.multipliers.gold.toFixed(2)}</span></div>
-      <div className="e"><span className="k">Debt</span><span className={`v${offer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{offer.techDebtPenalty}/wk</span></div>
+      <div className="e"><span className="k">Долг</span><span className={`v${offer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{offer.techDebtPenalty}/нед</span></div>
     </div>
     <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
-      {!isActive && <button className="btn btn-amber btn-sm" onClick={onEquip}>Equip</button>}
-      {isActive  && <button className="btn btn-ghost btn-sm" onClick={onRemove}>Unequip</button>}
-      {!isActive && <button className="btn btn-rust btn-sm" onClick={onRemove}>Discard</button>}
+      {!isActive && <button className="btn btn-amber btn-sm" onClick={onEquip}>Экипировать</button>}
+      {isActive  && <button className="btn btn-ghost btn-sm" onClick={onRemove}>Снять</button>}
+      {!isActive && <button className="btn btn-rust btn-sm" onClick={onRemove}>Отклонить</button>}
     </div>
   </div>
 );
@@ -77,7 +77,7 @@ const CareerLeft = () => {
   return (
     <div className="scroll" style={{ padding: 0 }}>
       <div className="left-sect">
-        <div className="h"><span>EMPLOYMENT STATUS</span></div>
+        <div className="h"><span>СТАТУС ЗАНЯТОСТИ</span></div>
         {activeOffer ? (
           <div className="contract-card equip">
             <div className="id">▣ EQUIPPED</div>
@@ -85,20 +85,20 @@ const CareerLeft = () => {
             <div className="effects">
               <div className="e"><span className="k">XP</span><span className="v amber">×{activeOffer.multipliers.exp.toFixed(2)}</span></div>
               <div className="e"><span className="k">Gold</span><span className="v amber">×{activeOffer.multipliers.gold.toFixed(2)}</span></div>
-              <div className="e"><span className="k">Debt</span><span className={`v${activeOffer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{activeOffer.techDebtPenalty}/wk</span></div>
+              <div className="e"><span className="k">Долг</span><span className={`v${activeOffer.techDebtPenalty > 0 ? ' rust' : ''}`}>+{activeOffer.techDebtPenalty}/нед</span></div>
             </div>
           </div>
         ) : (
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-05)', letterSpacing: '0.06em', lineHeight: 1.5 }}>
-            Freelancer · No active contract.<br/>
-            Pass an interview to get an offer.
+            Фрилансер · нет активного контракта.<br/>
+            Пройди интервью, чтобы получить оффер.
           </div>
         )}
       </div>
 
       {offers.length > 0 && (
         <div className="left-sect">
-          <div className="h">INVENTORY · {offers.length} STORED</div>
+          <div className="h">ИНВЕНТАРЬ · ХРАНИТСЯ {offers.length}</div>
           <div className="contracts-list">
             {offers.map(o => (
               <OfferCard
@@ -123,13 +123,13 @@ const CareerLeft = () => {
 
         return (
           <div key={r.companyId} className="left-sect">
-            <div className="h">RECOVERY · POST-MORTEM</div>
+            <div className="h">ВОССТАНОВЛЕНИЕ · РАЗБОР</div>
             <div style={{ padding: '10px 12px', background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)' }}>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: 'var(--rust)', fontWeight: 700, textTransform: 'uppercase', marginBottom: 6 }}>
                 ⚠ {r.companyName} · {r.score} · REJECTED
               </div>
               <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.4, marginBottom: 8 }}>
-                Не хватило {r.weakestCategory}. {r.recoveryQuestionIds.length} targeted recovery вопроса разблокированы — пройди их за {refundAmount} ◈ refund.
+                Не хватило {r.weakestCategory}. Разблокировано {r.recoveryQuestionIds.length} прицельных вопросов на восстановление — пройди их и получи {refundAmount} ◈ возврата.
               </div>
 
               {/* Progress tracker */}
@@ -167,7 +167,7 @@ const CareerLeft = () => {
                 disabled={!allPassed}
                 style={{ width: '100%', justifyContent: 'center', opacity: allPassed ? 1 : 0.5 }}
               >
-                {allPassed ? `Claim +${refundAmount} ◈ Refund ✓` : `Recovery: ${passedIds.length}/${r.recoveryQuestionIds.length} ›`}
+                {allPassed ? `Забрать возврат +${refundAmount} ◈ ✓` : `Восстановление: ${passedIds.length}/${r.recoveryQuestionIds.length} ›`}
               </button>
             </div>
           </div>
@@ -213,26 +213,26 @@ const CareerCenter = () => {
       {/* ── Career Header ── */}
       <div className="career-head">
         <div>
-          <h1>Career · Real Interviews <GradeBadge grade={currentGrade} roleId={targetRole} /></h1>
+          <h1>Career · Реальные интервью <GradeBadge grade={currentGrade} roleId={targetRole} /></h1>
           <div className="meta">
             Грейд = подтверждённый уровень самостоятельности. Сертификация через <b>5 эталонных компаний</b> · вне их — <b>open market</b> для оффер-контрактов.
           </div>
         </div>
         <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-04)', textAlign: 'right' }}>
-            <div>Tickets <b style={{ color: 'var(--orchid)', fontSize: 18 }}>{raidTickets} 🎟</b></div>
-            <div style={{ fontSize: 8.5, color: 'var(--ink-05)' }}>+1 in 24h</div>
+            <div>Билеты <b style={{ color: 'var(--orchid)', fontSize: 18 }}>{raidTickets} 🎟</b></div>
+            <div style={{ fontSize: 8.5, color: 'var(--ink-05)' }}>+1 за 24ч</div>
           </div>
         </div>
-        <a href="#cert" className="cta-jumbo" style={{ textDecoration: 'none' }}>Next Cert <span className="arrow">›</span></a>
+        <a href="#cert" className="cta-jumbo" style={{ textDecoration: 'none' }}>Дальше к сертификации <span className="arrow">›</span></a>
       </div>
 
       {/* ── GRADE LADDER STRIP ── */}
       <div className="glad-wrap">
         <div className="glh">
-          <span>▸ GRADE LADDER · CERTIFICATION PROGRESSION</span>
+          <span>▸ ЛЕСТНИЦА ГРЕЙДОВ · ПРОГРЕСС СЕРТИФИКАЦИИ</span>
           <span className="ln"></span>
-          <span className="role-pill">role <b>{targetRoleName}</b> · locked at {currentGrade}</span>
+          <span className="role-pill">роль <b>{targetRoleName}</b> · закреплено на {currentGrade}</span>
         </div>
         <div className="glad">
           <div className="rail"></div>
@@ -256,8 +256,8 @@ const CareerCenter = () => {
                   {isCurrent && <span className="num">{idx + 1}</span>}
                 </div>
                 <div className="gn">{grade}</div>
-                <div className="gco">{comp?.name || 'Unknown'}</div>
-                <div className="gtier">diff {comp?.difficulty || idx + 1} · {comp?.questionsCount || 0} q · {comp?.cost || 0} ◈</div>
+                <div className="gco">{comp?.name || 'Неизвестно'}</div>
+                <div className="gtier">слож. {comp?.difficulty || idx + 1} · {comp?.questionsCount || 0} вопр. · {comp?.cost || 0} ◈</div>
                 <div className="gdate">
                   {isCert ? '✓ CERTIFIED' : isCurrent ? '★ CURRENT' : isNext ? `◌ READI ${readiness.overall}%` : `🔒 LOCKED`}
                 </div>
@@ -272,18 +272,18 @@ const CareerCenter = () => {
         {/* ── NEXT CERT HERO ── */}
         {nextCertCompany && (
           <div className="career-section" id="cert">
-            <h2><span>◌ NEXT CERTIFICATION · <span className="rust">{readiness.targetGrade.toUpperCase()}</span></span><span className="ln"></span><span className="stat">SOFT-GATE · APPLY ANYWAY ALLOWED</span></h2>
+            <h2><span>◌ СЛЕДУЮЩАЯ СЕРТИФИКАЦИЯ · <span className="rust">{readiness.targetGrade.toUpperCase()}</span></span><span className="ln"></span><span className="stat">SOFT-GATE · ПОДАТЬ ЗАЯВКУ МОЖНО В ЛЮБОМ СЛУЧАЕ</span></h2>
 
             <div className="cert-hero">
               <div className="ch-top">
                 <div className="ch-logo">⛬</div>
                 <div className="ch-tt">
-                  <div className="kicker">▼ GRADE GATE · TIER {GRADE_TIER[readiness.targetGrade]} · DIFF {nextCertCompany.difficulty}</div>
-                  <h2>{readiness.targetGrade.charAt(0).toUpperCase() + readiness.targetGrade.slice(1)} <em>Certification</em> · {nextCertCompany.name}</h2>
+                  <div className="kicker">▼ ГРЕЙД-ГЕЙТ · УРОВЕНЬ {GRADE_TIER[readiness.targetGrade]} · СЛОЖНОСТЬ {nextCertCompany.difficulty}</div>
+                  <h2>Сертификация {readiness.targetGrade.charAt(0).toUpperCase() + readiness.targetGrade.slice(1)} · {nextCertCompany.name}</h2>
                   <div className="sub">{nextCertCompany.questionsCount} вопросов · {nextCertCompany.description}</div>
                 </div>
                 <div className="ch-status">
-                  <div className="lbl">READINESS</div>
+                  <div className="lbl">ГОТОВНОСТЬ</div>
                   <div className="v">{readiness.overall}<span className="u">%</span></div>
                   <div className="verdict" style={{ background: readiness.overall >= 80 ? 'var(--teal-bed)' : readiness.overall >= 60 ? 'var(--hazard-bed)' : 'var(--rust-bed)', color: readiness.overall >= 80 ? 'var(--teal)' : readiness.overall >= 60 ? 'var(--hazard)' : 'var(--rust)', borderColor: readiness.overall >= 80 ? 'var(--teal-dim)' : readiness.overall >= 60 ? 'var(--hazard-dim)' : 'var(--rust-dim)' }}>
                     {readiness.overall >= 80 ? 'HIGH CHANCE' : readiness.overall >= 60 ? 'RISKY' : 'LOW CHANCE'}
@@ -296,39 +296,39 @@ const CareerCenter = () => {
 
                 <div className="ch-action">
                   <div className="row">
-                    <span className="k">Entry fee</span>
+                    <span className="k">Взнос за вход</span>
                     <span className="v">
                       {costMultiplier > 1.0 && <span className="strike">{nextCertCompany.cost} ◈</span>}
                       <span className={costMultiplier > 1.5 ? 'rust' : costMultiplier > 1.0 ? 'hazard' : 'teal'}>{Math.ceil(nextCertCompany.cost * costMultiplier)} ◈</span>
                     </span>
                   </div>
                   <div className="row">
-                    <span className="k">Multiplier · Readiness &lt; 60%</span>
+                    <span className="k">Множитель · готовность &lt; 60%</span>
                     <span className={`v ${costMultiplier > 1.5 ? 'rust' : costMultiplier > 1.0 ? 'hazard' : 'teal'}`}>× {costMultiplier.toFixed(1)}</span>
                   </div>
                   <div className="row">
-                    <span className="k">Pass threshold</span>
-                    <span className="v teal">avg ≥ 80</span>
+                    <span className="k">Порог прохождения</span>
+                    <span className="v teal">ср. ≥ 80</span>
                   </div>
 
                   {!readiness.allHardRequirementsMet && (
                     <div className="warn">
                       <span className="wic">!</span>
                       <div>
-                        <b>Missing hard requirements.</b><br/>
-                        You can still attempt the interview, but your chances are lower and the fee is multiplied.
+                        <b>Не выполнены жёсткие требования.</b><br/>
+                        Ты всё ещё можешь попробовать пройти интервью, но шансы ниже, а взнос умножается.
                       </div>
                     </div>
                   )}
 
                   <div className="btns">
-                    <button 
+                    <button
                       className="btn btn-submit"
                       disabled={gold < Math.ceil(nextCertCompany.cost * costMultiplier)}
                       onClick={() => startCompanyRaid(nextCertCompany.id, Math.ceil(nextCertCompany.cost * costMultiplier))}
                       style={{ width: '100%', opacity: gold < Math.ceil(nextCertCompany.cost * costMultiplier) ? 0.5 : 1 }}
                     >
-                      {gold < Math.ceil(nextCertCompany.cost * costMultiplier) ? 'Insufficient Gold' : 'Submit & Enter Raid ›'}
+                      {gold < Math.ceil(nextCertCompany.cost * costMultiplier) ? 'Недостаточно золота' : 'Отправить и войти в рейд ›'}
                     </button>
                   </div>
                 </div>
@@ -339,7 +339,7 @@ const CareerCenter = () => {
 
         {/* ── CERTIFICATION PATH ── */}
         <div className="career-section">
-          <h2><span>CERTIFICATION PATH · 5 GRADE GATES</span><span className="ln"></span><span className="stat">{GRADE_TIER[currentGrade] - 1} ✓ · 1 ◌ · {5 - Math.max(1, GRADE_TIER[currentGrade])} 🔒</span></h2>
+          <h2><span>ПУТЬ СЕРТИФИКАЦИИ · 5 ГРЕЙД-ГЕЙТОВ</span><span className="ln"></span><span className="stat">{GRADE_TIER[currentGrade] - 1} ✓ · 1 ◌ · {5 - Math.max(1, GRADE_TIER[currentGrade])} 🔒</span></h2>
           <div className="cpath">
             {certCompanies.map((comp) => {
               const grade = COMPANY_CERTIFIES_GRADE[comp.id];
@@ -353,11 +353,11 @@ const CareerCenter = () => {
                 <div key={comp.id} className={`cpcard ${stateClass}`}>
                   <div className="cph">
                     <span className={`tn ${stateClass}`}>{grade[0].toUpperCase()}</span>
-                    <span>TIER {GRADE_TIER[grade]} · {grade.toUpperCase()}</span>
+                    <span>УРОВЕНЬ {GRADE_TIER[grade]} · {grade.toUpperCase()}</span>
                     <span className="grow"></span>
                   </div>
                   <div className="cnm">{comp.name}</div>
-                  <div className="cco">{comp.questionsCount} q · {comp.cost} ◈</div>
+                  <div className="cco">{comp.questionsCount} вопр. · {comp.cost} ◈</div>
                   <div className="cfee">
                     {isCertified || isCurrent ? <span className="lb">certified</span> : isNext ? <span className="lb">readi {readiness.overall}%</span> : <span className="lb">locked</span>}
                   </div>
@@ -372,7 +372,7 @@ const CareerCenter = () => {
 
         {/* ── OPEN MARKET ── */}
         <div className="career-section">
-          <h2><span>● LIVE · OPEN MARKET INTRUSIONS</span><span className="ln"></span><span className="stat">OFFERS ONLY · NO GRADE CHANGE</span></h2>
+          <h2><span>● LIVE · ВЫЛАЗКИ НА OPEN MARKET</span><span className="ln"></span><span className="stat">ТОЛЬКО ОФФЕРЫ · БЕЗ ИЗМЕНЕНИЯ ГРЕЙДА</span></h2>
           <div className="company-grid">
             {openMarketCompanies.map(comp => {
               // Level gate — hard lock for prestige companies
@@ -403,34 +403,34 @@ const CareerCenter = () => {
                     <div className={`logo ${logoClass}`}>{logoText}</div>
                     <div className="nm">
                       <h3>{comp.name}</h3>
-                      <div className="role">{tierLabel} · {comp.difficulty}/5 Diff</div>
+                      <div className="role">{tierLabel} · слож. {comp.difficulty}/5</div>
                     </div>
                     <span className={`tier ${tierClass}`}>{tierLabel}</span>
                   </div>
                   <div className="readi">
-                    <span className="lb">READI</span>
+                    <span className="lb">ГОТОВ.</span>
                     <div className="track teal" style={{ gridColumn: 'span 1' }}>
                       <div className="fill" style={{ width: `${readiness.overall}%` }}></div>
                     </div>
                     <span className="v teal">{readiness.overall}</span>
                   </div>
                   <div className="grid">
-                    <span className="k">Questions</span><span className="v">{comp.questionsCount}</span>
-                    <span className="k">Entry</span><span className="v">{comp.cost} ◈</span>
-                    <span className="k">Offer · XP</span><span className="v amber">×{comp.offerMultiplier.toFixed(2)}</span>
-                    <span className="k">Level req</span><span className="v">{levelRequired > 0 ? `L ${levelRequired}` : 'None'}</span>
+                    <span className="k">Вопросы</span><span className="v">{comp.questionsCount}</span>
+                    <span className="k">Взнос</span><span className="v">{comp.cost} ◈</span>
+                    <span className="k">Оффер · XP</span><span className="v amber">×{comp.offerMultiplier.toFixed(2)}</span>
+                    <span className="k">Треб. уровень</span><span className="v">{levelRequired > 0 ? `L ${levelRequired}` : 'Нет'}</span>
                   </div>
                   <div className="ft">
                     <span className="cost">
-                      {levelLocked ? `requires L${levelRequired}` : `cost · 1 🎟 + ${comp.cost} ◈`}
+                      {levelLocked ? `требуется L${levelRequired}` : `цена · 1 🎟 + ${comp.cost} ◈`}
                     </span>
-                    <button 
+                    <button
                       className="btn btn-teal"
                       disabled={levelLocked || !canAfford || raidTickets <= 0}
                       onClick={() => startCompanyRaid(comp.id, comp.cost)}
                       style={{ opacity: (levelLocked || !canAfford || raidTickets <= 0) ? 0.5 : 1 }}
                     >
-                      {levelLocked ? 'locked' : 'apply ›'}
+                      {levelLocked ? 'заблокировано' : 'подать заявку ›'}
                     </button>
                   </div>
                 </article>
@@ -469,7 +469,7 @@ const CareerRight = () => {
 
       {/* Offer rarities */}
       <div className="rail-card" style={{ marginTop: 14 }}>
-        <div className="rt"><span>OFFER RARITIES</span></div>
+        <div className="rt"><span>РЕДКОСТЬ ОФФЕРОВ</span></div>
         <div className="kv-grid">
           <span className="k" style={{ color: 'var(--amber)' }}>Legendary</span><span className="v amber">×3.5 EXP</span>
           <span className="k" style={{ color: 'var(--orchid)' }}>Epic</span>     <span className="v" style={{ color: 'var(--orchid)' }}>×2.10 EXP</span>
@@ -479,7 +479,7 @@ const CareerRight = () => {
       </div>
 
       <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--rust)' }}>
-        <div className="rt"><span style={{ color: 'var(--rust)' }}>Debt Warning</span></div>
+        <div className="rt"><span style={{ color: 'var(--rust)' }}>Предупреждение о долге</span></div>
         <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.55 }}>
           Редкие офферы (Epic, Legendary) начисляют техдолг каждую неделю. Следи за балансом в Архиве.
         </div>
@@ -487,8 +487,8 @@ const CareerRight = () => {
 
       <div className="instruction" style={{ margin: '14px 14px 0', cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
         <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
-          <span>{showHelp ? '▾' : '▸'} Soft Gates</span>
-          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
+          <span>{showHelp ? '▾' : '▸'} Мягкие гейты</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ СВЕРНУТЬ ]' : '[ РАЗВЕРНУТЬ ]'}</span>
         </div>
         {showHelp && (
           <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
@@ -504,8 +504,8 @@ export const CareerPage = () => {
   useDevHelper();
   return (
     <PanelLayout
-      leftLabel="Offers · Contracts"
-      rightLabel="Grade Readiness · Inspector"
+      leftLabel="Offers · Контракты"
+      rightLabel="Готовность к грейду · Инспектор"
       left={<CareerLeft />}
       right={<CareerRight />}
     >

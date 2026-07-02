@@ -77,9 +77,9 @@ interface Track {
 
 const PreviewQuiz = () => (
   <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4, padding: '0 11px', width: '100%' }}>
-    <div className="mc-bar"><div className="mc-box chk">✓</div><div className="mc-line on" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--teal)', whiteSpace: 'nowrap' }}>CORRECT</span></div>
-    <div className="mc-bar"><div className="mc-box" /><div className="mc-line off" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', whiteSpace: 'nowrap' }}>SKIP</span></div>
-    <div className="mc-bar"><div className="mc-box" /><div className="mc-line off" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', whiteSpace: 'nowrap' }}>SKIP</span></div>
+    <div className="mc-bar"><div className="mc-box chk">✓</div><div className="mc-line on" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--teal)', whiteSpace: 'nowrap' }}>ВЕРНО</span></div>
+    <div className="mc-bar"><div className="mc-box" /><div className="mc-line off" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', whiteSpace: 'nowrap' }}>ПРОПУСК</span></div>
+    <div className="mc-bar"><div className="mc-box" /><div className="mc-line off" /><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', whiteSpace: 'nowrap' }}>ПРОПУСК</span></div>
   </div>
 );
 
@@ -109,97 +109,97 @@ const TRACKS: Track[] = [
   {
     view:   'lab',
     label:  'Concept Lab',
-    sub:    'concept tree · learn first',
+    sub:    'дерево концептов · начни отсюда',
     desc:   'Дерево зависимостей концептов. Изучи основы — разблокируй сложные темы. Объяснение Оракула + прогресс освоения.',
     icon:   <StudioIcons.Lab />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
     cost:   <>0 <Icons.Energy /></>,
-    cta:    'Open tree ›',
+    cta:    'Открыть дерево ›',
     requiredXp: 0,
   },
   {
     view:   'training',
     label:  'Quick Quiz',
-    sub:    'multi-choice · fast',
+    sub:    'множественный выбор · быстро',
     desc:   'Быстрые вопросы с множественным выбором. Тренируй знания без трат энергии — в любое время.',
     icon:   <StudioIcons.Quiz />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
     cost:   <>0 <Icons.Energy /></>,
-    cta:    'Quiz ›',
+    cta:    'Квиз ›',
     requiredXp: 60,
   },
   {
     view:   'behavioral',
     label:  'Behavioral',
-    sub:    'STAR method',
+    sub:    'метод STAR',
     desc:   'Ситуационные и поведенческие вопросы по методу STAR. Прокачай storytelling.',
     icon:   <StudioIcons.Behavioral />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
     cost:   <>1 <Icons.Energy /></>,
-    cta:    'Narrate ›',
+    cta:    'Рассказать ›',
     requiredXp: 80,
   },
   {
     view:   'code-review',
     label:  'Code Review',
-    sub:    'live code · feedback',
+    sub:    'реальный код · обратная связь',
     desc:   'Анализ и улучшение реального кода. Тренируй взгляд на баги, паттерны и лучшие практики.',
     icon:   <StudioIcons.CodeReview />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
     cost:   <>2 <Icons.Energy /></>,
-    cta:    'Review ›',
+    cta:    'Проверить ›',
     requiredXp: 120,
   },
   {
     view:   'problems',
     label:  'Live Code',
-    sub:    'coding sandbox · real tests',
+    sub:    'песочница кода · реальные тесты',
     desc:   'Решай практические задачи на JS/TS. Напиши чистый код и отправь ИИ-Оракулу на детальный статический анализ и проверку.',
     icon:   <StudioIcons.Code />,
     color:  'var(--teal)',
     accent: 'var(--teal-bed)',
     cost:   <>2 <Icons.Energy /></>,
-    cta:    'Solve code ›',
+    cta:    'Решить задачу ›',
     requiredXp: 120,
   },
   {
     view:   'mock-interview',
     label:  'Mock Interview',
-    sub:    '5 questions · 20 min timer',
+    sub:    '5 вопросов · таймер 20 мин',
     desc:   'Симуляция реального технического интервью с таймером. Полный транскрипт сохраняется в Архив.',
     icon:   <StudioIcons.MockInterview />,
     color:  'var(--amber)',
     accent: 'var(--amber-faint)',
     cost:   <>1 <Icons.Energy /></>,
-    cta:    'Launch track ›',
+    cta:    'Запустить трек ›',
     requiredXp: 160,
   },
   {
     view:   'system-design',
     label:  'System Design',
-    sub:    'architecture track',
+    sub:    'архитектурный трек',
     desc:   'Проектирование систем с нуля. Кэширование, балансировка нагрузки, базы данных, очереди.',
     icon:   <StudioIcons.SystemDesign />,
     color:  'var(--orchid)',
     accent: 'var(--orchid-bed)',
     cost:   <>3 <Icons.Energy /></>,
-    cta:    'Design ›',
+    cta:    'Спроектировать ›',
     requiredXp: 200,
   },
   {
     view:   'salary-negotiation',
     label:  'Salary Negotiation',
-    sub:    'offer strategy',
+    sub:    'стратегия оффера',
     desc:   'Переговоры об оффере с уверенностью. Anchoring, counter-offers, equity breakdown.',
     icon:   <StudioIcons.Salary />,
     color:  'var(--hazard)',
     accent: 'var(--hazard-bed)',
     cost:   <>1 <Icons.Energy /></>,
-    cta:    'Negotiate ›',
+    cta:    'Договориться ›',
     requiredXp: 250,
   },
 ];
@@ -223,8 +223,8 @@ const LOCKED_TRACKS: LockedTrack[] = [
   {
     id:            'pair-programming',
     label:         'Live Pair Programming',
-    sub:           'navigator role · RARE',
-    desc:          'Oracle acts as driver writing buggy/incomplete code. You navigate — write inline comments, code review suggestions. Scored on communication + correctness.',
+    sub:           'роль навигатора · RARE',
+    desc:          'Оракул выступает драйвером, который пишет код с багами/недочётами. Ты навигируешь — оставляешь inline-комментарии и замечания code review. Оценка по коммуникации и точности.',
     rarity:        'RARE',
     rarityColor:   'var(--orchid)',
     icon:          <StudioIcons.Code />,
@@ -235,8 +235,8 @@ const LOCKED_TRACKS: LockedTrack[] = [
   {
     id:            'code-golf',
     label:         'Code Golf',
-    sub:           'minimum chars · UNCOMMON',
-    desc:          'Solve a coding problem in minimum characters. Oracle scores on correctness + char count.',
+    sub:           'минимум символов · UNCOMMON',
+    desc:          'Реши задачу по программированию за минимальное число символов. Оракул оценивает точность и длину кода.',
     rarity:        'UNCOMMON',
     rarityColor:   'var(--teal)',
     icon:          <StudioIcons.Code />,
@@ -247,8 +247,8 @@ const LOCKED_TRACKS: LockedTrack[] = [
   {
     id:            'live-whiteboard',
     label:         'Live Whiteboard',
-    sub:           'architecture diagram · EPIC',
-    desc:          'Draw architecture diagrams on HTML5 canvas. Oracle evaluates based on your diagram description + drawing clarity.',
+    sub:           'архитектурная диаграмма · EPIC',
+    desc:          'Рисуй архитектурные диаграммы на HTML5-канвасе. Оракул оценивает по описанию диаграммы и ясности рисунка.',
     rarity:        'EPIC',
     rarityColor:   'var(--amber)',
     icon:          <StudioIcons.SystemDesign />,
@@ -275,20 +275,20 @@ const PreviewCodeReview = () => (
     <div className="diff-prev">
       <div className="del">- const x = data.filter(i =&gt; i)</div>
       <div className="ins">+ const x = data.filter(Boolean)</div>
-      <div className="warn">⚠ no null-check on result</div>
+      <div className="warn">⚠ нет проверки на null в результате</div>
     </div>
   </div>
 );
 
 const PreviewSystemDesign = () => (
   <>
-    <span className="arch-chip">Client</span>
+    <span className="arch-chip">Клиент</span>
     <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>
-    <span className="arch-chip">API GW</span>
+    <span className="arch-chip">API-шлюз</span>
     <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>
-    <span className="arch-chip">Service</span>
+    <span className="arch-chip">Сервис</span>
     <span style={{ color: 'var(--ink-05)', fontSize: 10 }}>→</span>
-    <span className="arch-chip">DB</span>
+    <span className="arch-chip">БД</span>
   </>
 );
 
@@ -306,12 +306,12 @@ const PreviewBehavioral = () => (
 const PreviewSalary = () => (
   <div className="offer-strip">
     <div className="offer-block theirs">
-      <span className="ob-lbl">Their offer</span>
+      <span className="ob-lbl">Их оффер</span>
       <span className="ob-val">$140k</span>
     </div>
     <span style={{ fontSize: 14, color: 'var(--hazard)', fontWeight: 700 }}>→</span>
     <div className="offer-block yours">
-      <span className="ob-lbl">Your ask</span>
+      <span className="ob-lbl">Твой запрос</span>
       <span className="ob-val">$175k</span>
     </div>
     <span className="offer-delta">+$35k</span>
@@ -400,7 +400,7 @@ const StudioLeft = () => {
             style={{ color: 'var(--amber)', borderColor: 'var(--amber-dim)', background: 'var(--amber-bed)', width: '100%', justifyContent: 'center' }}
             onClick={() => setCurrentView('mock-interview')}
           >
-            Resume Session ›
+            Продолжить сессию ›
           </button>
         </div>
       )}
@@ -415,7 +415,7 @@ const StudioLeft = () => {
               {raidState === 'evaluating' ? 'GRADING' : `Q ${raidCurrentIdx + 1}/${raidQuestions.length}`}
             </span>
           </div>
-          <div style={{ fontSize: 12, color: 'var(--ink-02)', marginBottom: 8 }}>Career interview in progress</div>
+          <div style={{ fontSize: 12, color: 'var(--ink-02)', marginBottom: 8 }}>Карьерное интервью в процессе</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             {raidQuestions.map((q, i) => (
               <div
@@ -457,7 +457,7 @@ const StudioLeft = () => {
         return (
           <div className="rail-card" style={{ borderLeft: '3px solid var(--orchid)' }}>
             <div className="rt">
-              <span style={{ color: 'var(--orchid)' }}>STUDIO · EARNINGS</span>
+              <span style={{ color: 'var(--orchid)' }}>STUDIO · ЗАРАБОТОК</span>
               <span className="grow" />
               <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)', fontWeight: 700 }}>
                 {prPoints} PR
@@ -468,13 +468,13 @@ const StudioLeft = () => {
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--ink-04)', marginLeft: 6 }}>PR pts</span>
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.08em', color: 'var(--ink-05)', marginBottom: 8 }}>
-              1 PR = {PR_TO_CRYPTO_RATE} ₿ · earned from Studio sessions
+              1 PR = {PR_TO_CRYPTO_RATE} ₿ · заработано за сессии Studio
             </div>
 
             {/* 7-day breakdown */}
             {Object.keys(bySource).length > 0 && (
               <div style={{ marginBottom: 8 }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 4 }}>7D BREAKDOWN</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.12em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 4 }}>РАЗБИВКА ЗА 7Д</div>
                 <div className="kv-grid">
                   {Object.entries(bySource).map(([src, amt]) => (
                     <>
@@ -482,7 +482,7 @@ const StudioLeft = () => {
                       <span key={src + 'v'} className="v" style={{ color: 'var(--orchid)' }}>+{amt} PR</span>
                     </>
                   ))}
-                  <span className="k">Total 7d</span>
+                  <span className="k">Итого за 7д</span>
                   <span className="v" style={{ color: 'var(--orchid)', fontWeight: 700 }}>+{earned7d} PR</span>
                 </div>
               </div>
@@ -493,9 +493,9 @@ const StudioLeft = () => {
               <button
                 className="btn btn-sm"
                 style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)' }}
-                onClick={() => addPrPoints(10, 'Studio Session')}
+                onClick={() => addPrPoints(10, 'Сессия Studio')}
               >
-                + Claim 10 PR
+                + Забрать 10 PR
               </button>
               {/* Convert to Crypto */}
               {prPoints > 0 && (
@@ -504,7 +504,7 @@ const StudioLeft = () => {
                   style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
                   onClick={() => convertPrToCrypto(prPoints)}
                 >
-                  Convert → {prPoints * PR_TO_CRYPTO_RATE} ₿
+                  Обменять → {prPoints * PR_TO_CRYPTO_RATE} ₿
                 </button>
               )}
             </div>
@@ -515,20 +515,20 @@ const StudioLeft = () => {
       {/* Studio stats */}
       <div className="rail-card">
         <div className="rt">
-          <span>STUDIO · STATS</span>
+          <span>STUDIO · СТАТИСТИКА</span>
           <span className="grow" />
           <span className="pill">7d</span>
         </div>
         <div className="kv-grid">
-          <span className="k">Tracks available</span>
+          <span className="k">Доступно треков</span>
           <span className="v amber">{TRACKS.length}</span>
-          <span className="k">Mock runs total</span>
+          <span className="k">Всего mock-прогонов</span>
           <span className="v">{mockRuns.length}</span>
-          <span className="k">Avg mock score</span>
+          <span className="k">Средний балл mock</span>
           <span className={`v ${avgMockScore >= 80 ? 'teal' : avgMockScore >= 60 ? 'amber' : avgMockScore > 0 ? 'rust' : ''}`}>
             {avgMockScore > 0 ? avgMockScore : '—'}
           </span>
-          <span className="k">Sessions (7d)</span>
+          <span className="k">Сессий (7д)</span>
           <span className="v">{last7Days.length}</span>
         </div>
       </div>
@@ -536,20 +536,20 @@ const StudioLeft = () => {
       {/* Unlock progress */}
       <div className="rail-card">
         <div className="rt">
-          <span>UNLOCK · PROGRESS</span>
+          <span>РАЗБЛОКИРОВКА · ПРОГРЕСС</span>
           <span className="grow" />
         </div>
         <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
-          {unlockedCount === totalCount ? '▣ All tracks active' : `▣ ${unlockedCount} / ${totalCount} tracks active`}
+          {unlockedCount === totalCount ? '▣ Все треки открыты' : `▣ ${unlockedCount} / ${totalCount} треков открыто`}
         </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.06em', color: 'var(--ink-04)', marginBottom: 8, textTransform: 'uppercase' }}>
-          More tracks coming in future updates
+          Новые треки появятся в будущих обновлениях
         </div>
         <div className="track orchid">
           <div className="fill" style={{ width: `${(unlockedCount / totalCount) * 100}%` }} />
         </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 4 }}>
-          {unlockedCount} / {totalCount} tracks
+          {unlockedCount} / {totalCount} треков
         </div>
       </div>
 
@@ -557,7 +557,7 @@ const StudioLeft = () => {
       {nextLockedTrack && (
         <div className="rail-card" style={{ borderLeft: `3px solid ${nextLockedTrack.color}` }}>
           <div className="rt">
-            <span style={{ color: nextLockedTrack.color }}>UNLOCK · NEXT TRACK</span>
+            <span style={{ color: nextLockedTrack.color }}>СЛЕДУЮЩИЙ ТРЕК · РАЗБЛОКИРОВКА</span>
             <span className="grow" />
             <span className="pill-tag" style={{ color: nextLockedTrack.rarityColor, borderColor: `${nextLockedTrack.rarityColor}50`, background: `${nextLockedTrack.rarityColor}15`, fontSize: 8 }}>
               {nextLockedTrack.rarity}
@@ -570,8 +570,8 @@ const StudioLeft = () => {
             {/* Level requirement */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', color: level >= nextLockedTrack.reqLevel ? 'var(--teal)' : 'var(--ink-04)', marginBottom: 3 }}>
-                <span>Level {level >= nextLockedTrack.reqLevel ? '✓' : `${level} / ${nextLockedTrack.reqLevel}`}</span>
-                <span style={{ color: 'var(--ink-05)' }}>requires L{nextLockedTrack.reqLevel}</span>
+                <span>Уровень {level >= nextLockedTrack.reqLevel ? '✓' : `${level} / ${nextLockedTrack.reqLevel}`}</span>
+                <span style={{ color: 'var(--ink-05)' }}>требуется L{nextLockedTrack.reqLevel}</span>
               </div>
               <div style={{ height: 3, background: 'var(--bg-deepwell)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--line)' }}>
                 <div style={{ height: '100%', width: `${Math.min(100, (level / nextLockedTrack.reqLevel) * 100)}%`, background: level >= nextLockedTrack.reqLevel ? 'var(--teal)' : nextLockedTrack.color, transition: '300ms ease' }} />
@@ -580,8 +580,8 @@ const StudioLeft = () => {
             {/* Mock clears requirement */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', color: mockClearsCount >= nextLockedTrack.reqMockClears ? 'var(--teal)' : 'var(--ink-04)', marginBottom: 3 }}>
-                <span>Mock clears {mockClearsCount >= nextLockedTrack.reqMockClears ? '✓' : `${mockClearsCount} / ${nextLockedTrack.reqMockClears}`}</span>
-                <span style={{ color: 'var(--ink-05)' }}>{nextLockedTrack.reqMockClears} clears</span>
+                <span>Mock-прогоны {mockClearsCount >= nextLockedTrack.reqMockClears ? '✓' : `${mockClearsCount} / ${nextLockedTrack.reqMockClears}`}</span>
+                <span style={{ color: 'var(--ink-05)' }}>{nextLockedTrack.reqMockClears} прогонов</span>
               </div>
               <div style={{ height: 3, background: 'var(--bg-deepwell)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--line)' }}>
                 <div style={{ height: '100%', width: `${Math.min(100, (mockClearsCount / nextLockedTrack.reqMockClears) * 100)}%`, background: mockClearsCount >= nextLockedTrack.reqMockClears ? 'var(--teal)' : nextLockedTrack.color, transition: '300ms ease' }} />
@@ -613,7 +613,7 @@ const StudioRight = () => {
       {factionBuff && (
         <div className="rail-card" style={{ marginTop: 14 }}>
           <div className="rt">
-            <span>FACTION BUFF</span>
+            <span>БОНУС ФРАКЦИИ</span>
             <span className="grow" />
             <span className="pill amber">×1.10</span>
           </div>
@@ -626,7 +626,7 @@ const StudioRight = () => {
       {/* Oracle Recommends */}
       {topWeak && (
         <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--teal)' }}>
-          <div className="rt"><span style={{ color: 'var(--teal)' }}>▸ ORACLE RECOMMENDS</span></div>
+          <div className="rt"><span style={{ color: 'var(--teal)' }}>▸ ORACLE РЕКОМЕНДУЕТ</span></div>
           <div style={{ fontSize: 12, color: 'var(--ink-01)', lineHeight: 1.45, marginBottom: 8 }}>
             Слабая зона <b style={{ color: 'var(--rust)' }}>{topWeak.label}</b> ({Math.round(topWeak.readiness * 100)}%).{' '}
             Используй <b>System Design Canvas</b> или <b>Mock Interview</b> для закрепления.
@@ -635,7 +635,7 @@ const StudioRight = () => {
             <div className="fill" style={{ width: `${Math.round(topWeak.readiness * 100)}%` }} />
           </div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
-            readiness {Math.round(topWeak.readiness * 100)}% · focus here
+            готовность {Math.round(topWeak.readiness * 100)}% · сфокусируйся здесь
           </div>
         </div>
       )}
@@ -650,10 +650,10 @@ const StudioRight = () => {
           </span>
         </div>
         <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45 }}>
-          Studio runs respect Pressure mode:{' '}
+          Прогоны Studio учитывают Pressure mode:{' '}
           {pressureModeEnabled
-            ? <><b style={{ color: 'var(--rust)' }}>таймер активен</b> · ×1.5 reward.</>
-            : <>включи в Арене для ×<b>1.5</b> reward во всех Studio треках.</>
+            ? <><b style={{ color: 'var(--rust)' }}>таймер активен</b> · ×1.5 к награде.</>
+            : <>включи в Арене для ×<b>1.5</b> к награде во всех треках Studio.</>
           }
         </div>
       </div>
@@ -667,14 +667,18 @@ const StudioRight = () => {
 const TRACK_DESIGN: Record<string, {
   cardColor: string; iconColor: string; btnClass: string; diffBadge: string; tagLabel: string;
 }> = {
-  'lab':                { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'easy',   tagLabel: 'DEPENDENCY TREE' },
-  'training':           { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'easy',   tagLabel: 'MULTI-CHOICE' },
-  'behavioral':         { cardColor: 'c-rust',   iconColor: 'rust',   btnClass: 'btn-rust-sm',   diffBadge: 'med',    tagLabel: 'STAR METHOD' },
-  'code-review':        { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'med',    tagLabel: 'DIFF ANALYSIS' },
-  'problems':           { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'hard',   tagLabel: 'JS / TS SANDBOX' },
-  'mock-interview':     { cardColor: 'c-amber',  iconColor: 'amber',  btnClass: 'btn-amber-sm',  diffBadge: 'hard',   tagLabel: '6 Q · TIMER' },
-  'system-design':      { cardColor: 'c-orchid', iconColor: 'orchid', btnClass: 'btn-orchid-sm', diffBadge: 'expert', tagLabel: 'ARCHITECTURE' },
-  'salary-negotiation': { cardColor: 'c-gold',   iconColor: 'gold',   btnClass: 'btn-gold-sm',   diffBadge: 'expert', tagLabel: 'OFFER STRATEGY' },
+  'lab':                { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'easy',   tagLabel: 'ДЕРЕВО ЗАВИСИМОСТЕЙ' },
+  'training':           { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'easy',   tagLabel: 'МНОЖЕСТВЕННЫЙ ВЫБОР' },
+  'behavioral':         { cardColor: 'c-rust',   iconColor: 'rust',   btnClass: 'btn-rust-sm',   diffBadge: 'med',    tagLabel: 'МЕТОД STAR' },
+  'code-review':        { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'med',    tagLabel: 'АНАЛИЗ ДИФФА' },
+  'problems':           { cardColor: 'c-teal',   iconColor: 'teal',   btnClass: 'btn-teal-sm',   diffBadge: 'hard',   tagLabel: 'ПЕСОЧНИЦА JS / TS' },
+  'mock-interview':     { cardColor: 'c-amber',  iconColor: 'amber',  btnClass: 'btn-amber-sm',  diffBadge: 'hard',   tagLabel: '6 ВОПРОСОВ · ТАЙМЕР' },
+  'system-design':      { cardColor: 'c-orchid', iconColor: 'orchid', btnClass: 'btn-orchid-sm', diffBadge: 'expert', tagLabel: 'АРХИТЕКТУРА' },
+  'salary-negotiation': { cardColor: 'c-gold',   iconColor: 'gold',   btnClass: 'btn-gold-sm',   diffBadge: 'expert', tagLabel: 'СТРАТЕГИЯ ОФФЕРА' },
+};
+
+const DIFF_LABELS: Record<string, string> = {
+  easy: 'ЛЕГКО', med: 'СРЕДНЕ', hard: 'СЛОЖНО', expert: 'ЭКСПЕРТ',
 };
 
 const renderPreview = (view: string) => {
@@ -743,25 +747,25 @@ export const StudioPage = () => {
           </div>
           <div className="sl-desc">{track.desc}</div>
           <div className="sl-stats">
-            <div className="sl-stat"><span className="k">RUNS</span><span className="v">{runs}</span></div>
+            <div className="sl-stat"><span className="k">ПРОГОНЫ</span><span className="v">{runs}</span></div>
             {isMed ? (
               <>
-                <div className="sl-stat"><span className="k">BEST</span><span className="v">{best > 0 ? best : '—'}</span></div>
-                <div className="sl-stat"><span className="k">AVG</span><span className="v">{avg > 0 ? avg : '—'}</span></div>
+                <div className="sl-stat"><span className="k">ЛУЧШИЙ</span><span className="v">{best > 0 ? best : '—'}</span></div>
+                <div className="sl-stat"><span className="k">СРЕДНИЙ</span><span className="v">{avg > 0 ? avg : '—'}</span></div>
               </>
             ) : (
-              <div className="sl-stat"><span className="k">AVG</span><span className="v">{avg > 0 ? avg : '—'}</span></div>
+              <div className="sl-stat"><span className="k">СРЕДНИЙ</span><span className="v">{avg > 0 ? avg : '—'}</span></div>
             )}
-            <div className="sl-stat"><span className="nd">{runs === 0 ? (isMed ? 'START YOUR FIRST' : 'NO DATA YET') : ''}</span></div>
+            <div className="sl-stat"><span className="nd">{runs === 0 ? (isMed ? 'НАЧНИ ПЕРВЫЙ' : 'ПОКА НЕТ ДАННЫХ') : ''}</span></div>
           </div>
           <div className="sl-foot">
             <div className="sl-cost">
-              {isFree ? <>COST <span className="free">FREE</span></> : <>COST {track.cost}</>}
+              {isFree ? <>ЦЕНА <span className="free">БЕСПЛАТНО</span></> : <>ЦЕНА {track.cost}</>}
             </div>
-            <span className={`diff-badge ${d.diffBadge}`}>{d.diffBadge.toUpperCase()}</span>
+            <span className={`diff-badge ${d.diffBadge}`}>{DIFF_LABELS[d.diffBadge]}</span>
             {isUnlocked
               ? <button className={d.btnClass} onClick={e => { e.stopPropagation(); setCurrentView(track.view); }}>{track.cta.toUpperCase()}</button>
-              : <div className="btn-dim-sm">LOCKED</div>
+              : <div className="btn-dim-sm">ЗАБЛОКИРОВАНО</div>
             }
           </div>
         </div>
@@ -770,7 +774,7 @@ export const StudioPage = () => {
   };
 
   return (
-    <PanelLayout leftLabel="Studio · Session" left={<StudioLeft />} rightLabel="Studio · Notes" rightSub="tips" right={<StudioRight />}>
+    <PanelLayout leftLabel="Studio · Сессия" left={<StudioLeft />} rightLabel="Studio · Заметки" rightSub="советы" right={<StudioRight />}>
       <div className="sl-center">
 
         {/* Header */}
@@ -788,7 +792,7 @@ export const StudioPage = () => {
           </span>
           <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.1em' }}>
-            {TRACKS.filter(t => totalExp >= t.requiredXp).length} TRACKS ACTIVE
+            {TRACKS.filter(t => totalExp >= t.requiredXp).length} ТРЕКОВ АКТИВНО
           </span>
           <div style={{ width: 1, height: 14, background: 'var(--line)', margin: '0 4px' }} />
           <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--orchid)', fontWeight: 700, letterSpacing: '0.08em' }}>
@@ -800,20 +804,20 @@ export const StudioPage = () => {
         <div className="sl-scroll">
 
           {/* Free tracks */}
-          <div className="sl-section-head">FREE · NO FOCUS COST</div>
+          <div className="sl-section-head">БЕСПЛАТНО · БЕЗ ЗАТРАТ ФОКУСА</div>
           <div className="sl-row-5">
             {freeTracks.map(track => renderCard(track, false))}
           </div>
 
           {/* Premium tracks */}
-          <div className="sl-section-head">PREMIUM · FULL SIMULATION</div>
+          <div className="sl-section-head">ПРЕМИУМ · ПОЛНАЯ СИМУЛЯЦИЯ</div>
           <div className="sl-row-3">
             {premiumTracks.map(track => renderCard(track, true))}
           </div>
 
           {/* Coming soon / locked tracks */}
           <div className="sl-locked-bar">
-            <div className="sl-locked-label">COMING SOON · LOCKED</div>
+            <div className="sl-locked-label">СКОРО · ЗАБЛОКИРОВАНО</div>
           </div>
           <div className="sl-row-3">
             {LOCKED_TRACKS.map(lt => {
@@ -825,8 +829,8 @@ export const StudioPage = () => {
               return (
                 <article key={lt.id} className={`sl-card ${cc} locked`}>
                   <div className="lock-badge">
-                    {isReady ? '▣ READY' : (
-                      <><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> LOCKED</>
+                    {isReady ? '▣ ГОТОВО' : (
+                      <><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ЗАБЛОКИРОВАНО</>
                     )}
                   </div>
                   <div className="sl-prev">
@@ -847,11 +851,11 @@ export const StudioPage = () => {
                     <div className="sl-desc">{lt.desc}</div>
                     <div className="sl-reqs">
                       <div className="sl-req">
-                        <span className="rk">LEVEL</span>
+                        <span className="rk">УРОВЕНЬ</span>
                         <span className={metLevel ? 'rv' : 'rf'}>{metLevel ? `L${lt.reqLevel} ✓` : `L${level} / L${lt.reqLevel}`}</span>
                       </div>
                       <div className="sl-req">
-                        <span className="rk">MOCK CLEARS</span>
+                        <span className="rk">MOCK-ПРОГОНЫ</span>
                         <span className={metClears ? 'rv' : 'rf'}>{metClears ? `${lt.reqMockClears}× ✓` : `${mockClearsCount} / ${lt.reqMockClears}×`}</span>
                       </div>
                     </div>

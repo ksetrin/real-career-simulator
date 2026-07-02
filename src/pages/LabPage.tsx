@@ -30,10 +30,10 @@ function getYouTubeId(url: string): string | null {
 }
 
 const TIER_META = {
-  1: { label: 'Foundation',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
-  2: { label: 'Core',         color: 'var(--amber)',  dim: 'var(--amber-dim)'  },
-  3: { label: 'Intermediate', color: 'var(--orchid)', dim: 'var(--orchid-dim)' },
-  4: { label: 'Advanced',     color: 'var(--hazard)', dim: 'var(--amber-dim)' },
+  1: { label: 'Основы',   color: 'var(--teal)',   dim: 'var(--teal-dim)'   },
+  2: { label: 'Ядро',         color: 'var(--amber)',  dim: 'var(--amber-dim)'  },
+  3: { label: 'Средний', color: 'var(--orchid)', dim: 'var(--orchid-dim)' },
+  4: { label: 'Продвинутый', color: 'var(--hazard)', dim: 'var(--amber-dim)' },
 } as const;
 
 const TECH_LABELS: Record<string, string> = {
@@ -42,15 +42,15 @@ const TECH_LABELS: Record<string, string> = {
   typescript:    'TypeScript',
   css:           'CSS',
   node:          'Node.js',
-  databases:     'Databases',
-  algorithms:    'Algorithms',
+  databases:     'Базы данных',
+  algorithms:    'Алгоритмы',
   devops:        'DevOps',
-  testing:       'Testing',
-  architecture:  'Architecture',
+  testing:       'Тестирование',
+  architecture:  'Архитектура',
   next:          'Next.js',
-  web_basics:    'Web Basics',
+  web_basics:    'Основы веба',
   react_native:  'React Native',
-  performance:   'Performance',
+  performance:   'Производительность',
   system_design: 'System Design',
 };
 
@@ -610,7 +610,7 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
             {concept.requires.length > 0 && (
               <div>
-                <span className="section-label" style={{ marginTop: 0 }}>PREREQUISITES</span>
+                <span className="section-label" style={{ marginTop: 0 }}>ПРЕДПОСЫЛКИ</span>
                 <div className="prereq-list">
                   {concept.requires.map(reqId => {
                     const req  = CONCEPT_TREE.find(c => c.id === reqId);
@@ -1054,7 +1054,7 @@ export const LabPage = () => {
           <span className="grow"></span>
           {totalMastered > 0 && (
             <button className="btn btn-ghost btn-sm" onClick={startQuickReview} style={{ fontSize: 9, letterSpacing: '.1em', color: 'var(--teal)', borderColor: 'var(--teal-dim)' }}>
-              QUICK REVIEW ↻
+              БЫСТРЫЙ ПОВТОР ↻
             </button>
           )}
         </div>
@@ -1078,7 +1078,7 @@ export const LabPage = () => {
           {/* QR Header */}
           <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--line)', background: 'var(--bg-01)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--orchid)', fontWeight: 700, marginBottom: 2 }}>QUICK REVIEW</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--orchid)', fontWeight: 700, marginBottom: 2 }}>БЫСТРЫЙ ПОВТОР</div>
               {!qrDone && <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)' }}>{qrIdx + 1} / {qrQueue.length} · {qrCorrect} верно</div>}
             </div>
             <button className="btn btn-sm btn-ghost" onClick={() => setQrActive(false)}>✕ Закрыть</button>
@@ -1157,7 +1157,7 @@ export const LabPage = () => {
               <div key={tier} className="tier-section">
                 <div className="tier-header">
                   <div className="tier-dot" style={{ background: meta.color }} />
-                  <span className="tier-label">TIER {tier} · {meta.label}</span>
+                  <span className="tier-label">УРОВЕНЬ {tier} · {meta.label}</span>
                   <span className="tier-done-tag" style={{ color: studiedCount === tierConcepts.length ? 'var(--teal)' : 'var(--ink-05)' }}>
                     {studiedCount}/{tierConcepts.length}{studiedCount === tierConcepts.length ? ' ✓' : ''}
                   </span>
@@ -1263,7 +1263,7 @@ export const LabPage = () => {
               <div className="detail-head">
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div className="detail-breadcrumb">
-                    {(TECH_LABELS[selected.category] ?? selected.category).toUpperCase()} · TIER {selected.tier} · {TIER_META[selected.tier].label.toUpperCase()}
+                    {(TECH_LABELS[selected.category] ?? selected.category).toUpperCase()} · УРОВЕНЬ {selected.tier} · {TIER_META[selected.tier].label.toUpperCase()}
                   </div>
                   <div className="detail-title">{selected.label}</div>
                   <div className="detail-subtitle">{selected.description}</div>
@@ -1282,7 +1282,7 @@ export const LabPage = () => {
                   )}
                 </div>
                 <div className={`readiness-badge${(conceptMastery[selected.id] ?? 0) >= MASTERY_PRACTICED ? ' done' : (conceptMastery[selected.id] ?? 0) >= MASTERY_STUDIED ? ' studying' : ''}`}>
-                  {(conceptMastery[selected.id] ?? 0) >= MASTERY_PRACTICED ? 'MASTERED ✓' : (conceptMastery[selected.id] ?? 0) >= MASTERY_STUDIED ? '#ИЗУЧЕНИЕ' : 'NOT STARTED'}
+                  {(conceptMastery[selected.id] ?? 0) >= MASTERY_PRACTICED ? 'ОСВОЕНО ✓' : (conceptMastery[selected.id] ?? 0) >= MASTERY_STUDIED ? '#ИЗУЧЕНИЕ' : 'НЕ НАЧАТО'}
                 </div>
               </div>
             </>

@@ -9,9 +9,9 @@ import { useSkillChallenge } from '../features/skill-challenge/model/useSkillCha
 // Branch color mapping (vault tokens)
 // ─────────────────────────────────────────────
 const BRANCH_META = {
-  resume: { label: 'Resume / HR',    color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)' },
-  soft:   { label: 'Soft Skills',    color: 'var(--teal)',   bed: 'var(--teal-bed)',   dim: 'var(--teal-dim)'   },
-  hard:   { label: 'Hard Engineering',color: 'var(--amber)', bed: 'var(--amber-bed)',  dim: 'var(--amber-dim)'  },
+  resume: { label: 'Резюме / HR',    color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)' },
+  soft:   { label: 'Софт-скиллы',    color: 'var(--teal)',   bed: 'var(--teal-bed)',   dim: 'var(--teal-dim)'   },
+  hard:   { label: 'Хард-инженерия',color: 'var(--amber)', bed: 'var(--amber-bed)',  dim: 'var(--amber-dim)'  },
 } as const;
 
 
@@ -24,12 +24,12 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
   const effects = selectSkillEffects(unlockedSkills);
 
   const rows = [
-    { label: 'EXP Boost',       val: effects.expBoost > 1 ? `+${((effects.expBoost - 1) * 100).toFixed(0)}%` : '—',   active: effects.expBoost > 1 },
-    { label: 'Gold Boost',      val: effects.goldBoost > 1 ? `+${((effects.goldBoost - 1) * 100).toFixed(0)}%` : '—',  active: effects.goldBoost > 1 },
-    { label: 'Crypto Boost',    val: effects.cryptoBoost > 1 ? `+${((effects.cryptoBoost - 1) * 100).toFixed(0)}%` : '—', active: effects.cryptoBoost > 1 },
-    { label: 'Offer Rarity',    val: effects.rarityBoost > 0 ? `+${(effects.rarityBoost * 100).toFixed(0)}%` : '—',   active: effects.rarityBoost > 0 },
-    { label: 'Debt Reduction',  val: effects.techDebtReduction > 0 ? `−${effects.techDebtReduction}` : '—',           active: effects.techDebtReduction > 0 },
-    { label: 'Oracle Leniency', val: effects.leniencyBoost > 0 ? `+${(effects.leniencyBoost * 100).toFixed(0)}%` : '—', active: effects.leniencyBoost > 0 },
+    { label: 'Буст EXP',        val: effects.expBoost > 1 ? `+${((effects.expBoost - 1) * 100).toFixed(0)}%` : '—',   active: effects.expBoost > 1 },
+    { label: 'Буст Gold',       val: effects.goldBoost > 1 ? `+${((effects.goldBoost - 1) * 100).toFixed(0)}%` : '—',  active: effects.goldBoost > 1 },
+    { label: 'Буст Crypto',     val: effects.cryptoBoost > 1 ? `+${((effects.cryptoBoost - 1) * 100).toFixed(0)}%` : '—', active: effects.cryptoBoost > 1 },
+    { label: 'Редкость офферов', val: effects.rarityBoost > 0 ? `+${(effects.rarityBoost * 100).toFixed(0)}%` : '—',   active: effects.rarityBoost > 0 },
+    { label: 'Снижение долга',  val: effects.techDebtReduction > 0 ? `−${effects.techDebtReduction}` : '—',           active: effects.techDebtReduction > 0 },
+    { label: 'Снисходительность Oracle', val: effects.leniencyBoost > 0 ? `+${(effects.leniencyBoost * 100).toFixed(0)}%` : '—', active: effects.leniencyBoost > 0 },
   ];
 
   // Oracle Suggests — first non-unlocked skill, lowest tier first
@@ -52,9 +52,9 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
     <div className="scroll">
       {/* Active Effects */}
       <div className="rail-card">
-        <div className="rt"><span>STACKED · ALL SKILLS</span><span className="grow" /><span className="pill teal" style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}>{unlockedSkills.length} · ON</span></div>
+        <div className="rt"><span>СУММА · ВСЕ НАВЫКИ</span><span className="grow" /><span className="pill teal" style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}>{unlockedSkills.length} · ON</span></div>
         {rows.filter(r => r.active).length === 0 ? (
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>No effects active yet</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>Пока нет активных эффектов</div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5 }}>
             {rows.filter(r => r.active).map(r => (
@@ -81,7 +81,7 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
       {/* Oracle Suggests */}
       {nextSkill && nextMeta && (
         <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--amber)' }}>
-          <div className="rt"><span style={{ color: 'var(--amber)' }}>▸ ORACLE SUGGESTS</span><span className="grow" /></div>
+          <div className="rt"><span style={{ color: 'var(--amber)' }}>▸ ORACLE ПРЕДЛАГАЕТ</span><span className="grow" /></div>
           <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: 'var(--ink-00)', marginBottom: 4 }}>
             {nextSkill.name}
           </div>
@@ -96,7 +96,7 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
 
       {/* Tier overview */}
       <div className="rail-card" style={{ marginTop: 14 }}>
-        <div className="rt"><span>TIERS · LADDER</span><span className="grow" /></div>
+        <div className="rt"><span>УРОВНИ · ЛЕСТНИЦА</span><span className="grow" /></div>
         <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 6, fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
           {tierData.map((td, i) => (
             <div key={td.t} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '5px 8px', background: td.unlocked > 0 ? 'var(--bg-00)' : 'transparent', borderRadius: 'var(--r-sm)' }}>
@@ -118,7 +118,7 @@ const MatrixLeft = ({ unlockedSkills }: { unlockedSkills: string[] }) => {
           <div key={branch} className="rail-card" style={{ borderLeft: `3px solid ${meta.color}`, marginTop: 8 }}>
             <div className="rt"><span style={{ color: meta.color }}>{meta.label}</span><span className="grow" /></div>
             <div className="kv-grid">
-              <span className="k">Unlocked</span><span className="v">{branchUnlocked} / {branchTotal}</span>
+              <span className="k">Открыто</span><span className="v">{branchUnlocked} / {branchTotal}</span>
             </div>
             <div className="track" style={{ marginTop: 6 }}>
               <div className="fill" style={{ width: `${(branchUnlocked / branchTotal) * 100}%`, background: meta.color, boxShadow: `0 0 6px ${meta.color}60` }} />
@@ -203,9 +203,9 @@ const MatrixCenter = ({
   };
 
   const BRANCH_LABELS = [
-    { branch: 'hard'   as const, label: 'Hard Engineering', x: 30  },
-    { branch: 'soft'   as const, label: 'Soft Skills',       x: 330 },
-    { branch: 'resume' as const, label: 'Resume / HR',       x: 630 },
+    { branch: 'hard'   as const, label: 'Хард-инженерия', x: 30  },
+    { branch: 'soft'   as const, label: 'Софт-скиллы',       x: 330 },
+    { branch: 'resume' as const, label: 'Резюме / HR',       x: 630 },
   ];
 
   const skills       = useGameStore(s => s.skills);
@@ -231,7 +231,7 @@ const MatrixCenter = ({
       <div style={{ padding: '14px 22px', borderBottom: '1px solid var(--bg-00)', boxShadow: 'inset 0 -1px 0 var(--line-soft)', background: 'linear-gradient(180deg, var(--bg-02), var(--bg-deepwell))', flexShrink: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
         <div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)', marginBottom: 4, fontWeight: 700 }}>04 · MATRIX</div>
-          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>IT Competency Matrix</div>
+          <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>Матрица IT-компетенций</div>
         </div>
         <div style={{ display: 'flex', gap: 6, paddingBottom: 2 }}>
           <span className="pill-tag amber">FE L {feLvl}</span>
@@ -306,13 +306,13 @@ const MatrixCenter = ({
               if (isLocked) {
                 setShakingId(skill.id);
                 setTimeout(() => setShakingId(null), 320);
-                let msg = 'Unlock prerequisite first';
+                let msg = 'Сначала разблокируй предпосылку';
                 if (avail === 'locked-prereq') {
                   const isPlLvl = skill.requiredCategory === 'player_level';
                   const catName = isPlLvl ? 'Level' : (CATEGORY_LABELS[skill.requiredCategory] ?? skill.requiredCategory);
-                  msg = `Need ${catName} L${skill.requiredCategoryLevel}`;
+                  msg = `Нужен ${catName} L${skill.requiredCategoryLevel}`;
                 } else if (avail === 'locked-funds') {
-                  msg = `Need ${skill.cost.gold - gold} ◈ more`;
+                  msg = `Нужно ещё ${skill.cost.gold - gold} ◈`;
                 }
                 setToastInfo({ id: skill.id, msg });
                 setTimeout(() => setToastInfo(prev => prev?.id === skill.id ? null : prev), 1600);
@@ -420,20 +420,20 @@ const MatrixCenter = ({
                   {isUnlocked ? (
                     <span style={{ color: meta.color, letterSpacing: '0.1em' }}>▣ ACTIVE</span>
                   ) : isLearning ? (
-                    <span style={{ color: 'var(--teal)', letterSpacing: '0.06em' }}>Click to contribute ◈</span>
+                    <span style={{ color: 'var(--teal)', letterSpacing: '0.06em' }}>Нажми, чтобы внести вклад ◈</span>
                   ) : isAvail ? (
                     isSelected
-                      ? <span style={{ color: meta.color, letterSpacing: '0.06em' }}>① Theory → ② Challenge → ③ Unlock</span>
+                      ? <span style={{ color: meta.color, letterSpacing: '0.06em' }}>① Теория → ② Задание → ③ Разблокировка</span>
                       : <span style={{ color: 'var(--ink-04)' }}>{skill.cost.gold} ◈</span>
                   ) : (
                     <span style={{ color: 'var(--ink-05)' }}>
                       {avail === 'locked-funds'
-                        ? 'insufficient ◈'
+                        ? 'не хватает ◈'
                         : avail === 'locked-prereq'
                           ? skill.requiredCategory === 'player_level'
-                            ? `Lvl ${level}/${skill.requiredCategoryLevel}`
+                            ? `Ур. ${level}/${skill.requiredCategoryLevel}`
                             : `${skill.requiredCategory} L${skills[skill.requiredCategory]?.level ?? 1}/${skill.requiredCategoryLevel}`
-                          : 'prereq required'}
+                          : 'нужна предпосылка'}
                     </span>
                   )}
                 </div>
@@ -456,7 +456,7 @@ const MatrixCenter = ({
             if (btn) btn.click();
           }}
         >
-          View Skill Details ›
+          Детали навыка ›
         </button>
       )}
     </div>
@@ -522,7 +522,7 @@ const MatrixRight = ({
           <div className="kv-grid">
             <span className="k">Цена</span>      <span className="v">◈ Gold</span>
             <span className="k">Oracle</span>    <span className="v">нужен API-ключ</span>
-            <span className="k">Bypass</span>    <span className="v">QA-кнопка для тестов</span>
+            <span className="k">Обход</span>    <span className="v">QA-кнопка для тестов</span>
           </div>
         </div>
       </div>
@@ -557,11 +557,11 @@ const MatrixRight = ({
       {/* Requirements */}
       {!isUnlocked && (
         <div className="rail-card">
-          <div className="rt"><span>Requirements</span></div>
+          <div className="rt"><span>ТРЕБОВАНИЯ</span></div>
           <div className="kv-grid">
             <span className="k">Gold</span>
-            <span className={`v${gold >= skill.cost.gold ? ' teal' : ' rust'}`}>{skill.cost.gold} ◈ {gold >= skill.cost.gold ? '✓' : `(have ${gold})`}</span>
-            <span className="k">{catLabel} Lvl</span>
+            <span className={`v${gold >= skill.cost.gold ? ' teal' : ' rust'}`}>{skill.cost.gold} ◈ {gold >= skill.cost.gold ? '✓' : `(есть ${gold})`}</span>
+            <span className="k">{catLabel} Ур.</span>
             <span className={`v${userCatLvl >= skill.requiredCategoryLevel ? ' teal' : ' rust'}`}>
               {userCatLvl} / {skill.requiredCategoryLevel} {userCatLvl >= skill.requiredCategoryLevel ? '✓' : ''}
             </span>
@@ -572,13 +572,13 @@ const MatrixRight = ({
                 <div className="fill" style={{ width: `${Math.min(100, (userCatLvl / skill.requiredCategoryLevel) * 100)}%`, background: 'var(--rust)', boxShadow: 'none' }} />
               </div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em' }}>
-                {isPlayerLevel ? 'Keep playing Arena to level up' : `Answer ${catLabel} questions in Arena to level up`}
+                {isPlayerLevel ? 'Играй на Арене дальше, чтобы поднять уровень' : `Отвечай на вопросы по ${catLabel} на Арене, чтобы поднять уровень`}
               </div>
             </div>
           )}
           {skill.dependencies.length > 0 && (
             <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
-              Requires: {skill.dependencies.map(dep => {
+              Требуется: {skill.dependencies.map(dep => {
                 const node = SKILLS_CONFIG.find(s => s.id === dep);
                 const done = unlockedSkills.includes(dep);
                 return <span key={dep} style={{ color: done ? 'var(--teal)' : 'var(--rust)', marginRight: 6 }}>{node?.name ?? dep}</span>;
@@ -596,14 +596,14 @@ const MatrixRight = ({
         return (
           <div className="rail-card" style={{ borderLeft: '3px solid var(--teal)' }}>
             <div className="rt">
-              <span style={{ color: 'var(--teal)' }}>◐ CONTRIBUTE · PARTIAL PAY</span>
+              <span style={{ color: 'var(--teal)' }}>◐ ВКЛАД · ЧАСТИЧНАЯ ОПЛАТА</span>
               <span className="grow" />
               {invested > 0 && <span className="pill-tag" style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}>LEARNING</span>}
             </div>
             <div className="kv-grid" style={{ marginBottom: 8 }}>
-              <span className="k">Invested</span>
+              <span className="k">Вложено</span>
               <span className="v" style={{ color: 'var(--teal)' }}>{invested} ◈</span>
-              <span className="k">Remaining</span>
+              <span className="k">Осталось</span>
               <span className="v" style={{ color: remaining === 0 ? 'var(--teal)' : 'var(--ink-02)' }}>{remaining} ◈</span>
             </div>
             {invested > 0 && (
@@ -611,7 +611,7 @@ const MatrixRight = ({
                 <div style={{ height: 4, background: 'var(--bg-deepwell)', borderRadius: 99, overflow: 'hidden', border: '1px solid var(--teal-dim)' }}>
                   <div style={{ height: '100%', width: `${pct}%`, background: 'var(--teal)', boxShadow: '0 0 6px var(--teal)', transition: '300ms ease' }} />
                 </div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--teal)', marginTop: 2 }}>{pct}% funded</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--teal)', marginTop: 2 }}>{pct}% профинансировано</div>
               </div>
             )}
             <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' as const }}>
@@ -632,7 +632,7 @@ const MatrixRight = ({
                 max={Math.min(remaining, gold)}
                 value={contributeAmt}
                 onChange={e => setContributeAmt(e.target.value)}
-                placeholder="custom ◈"
+                placeholder="своя сумма ◈"
                 style={{
                   width: 80,
                   padding: '3px 6px',
@@ -654,11 +654,11 @@ const MatrixRight = ({
                 }}
                 disabled={!contributeAmt || parseInt(contributeAmt, 10) <= 0 || gold < parseInt(contributeAmt, 10)}
               >
-                Contribute
+                Внести
               </button>
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginTop: 8, letterSpacing: '0.06em' }}>
-              Balance: {gold} ◈ · Progress saved between sessions
+              Баланс: {gold} ◈ · Прогресс сохраняется между сессиями
             </div>
           </div>
         );
@@ -668,13 +668,13 @@ const MatrixRight = ({
       {(isUnlocked || isAvailable) && (
         <>
           <div className="seg" style={{ width: '100%', marginBottom: 12 }}>
-            <button className={tab === 'theory' ? 'on' : ''} onClick={() => setTab('theory')} style={{ flex: 1 }}>Theory</button>
-            <button className={tab === 'challenge' ? 'on' : ''} onClick={() => { setTab('challenge'); resetChallenge(); }} style={{ flex: 1 }}>Challenge</button>
+            <button className={tab === 'theory' ? 'on' : ''} onClick={() => setTab('theory')} style={{ flex: 1 }}>Теория</button>
+            <button className={tab === 'challenge' ? 'on' : ''} onClick={() => { setTab('challenge'); resetChallenge(); }} style={{ flex: 1 }}>Задание</button>
           </div>
 
           {tab === 'theory' && (
             <div className="instruction">
-              <div className="lbl">{skill.name} · Theory</div>
+              <div className="lbl">{skill.name} · Теория</div>
               <div className="body">{skill.curriculum.summary}</div>
               {skill.curriculum.links.map(link => (
                 <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', letterSpacing: '0.06em' }}>
@@ -686,7 +686,7 @@ const MatrixRight = ({
 
           {tab === 'challenge' && !isUnlocked && (
             <div>
-              <div className="t-eyebrow" style={{ marginBottom: 8 }}>Oracle Challenge</div>
+              <div className="t-eyebrow" style={{ marginBottom: 8 }}>Задание Oracle</div>
               <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-02)', marginBottom: 10, lineHeight: 1.5 }}>
                 {skill.curriculum.challengeQuestion}
               </div>
@@ -695,7 +695,7 @@ const MatrixRight = ({
                   <textarea
                     value={userAnswer}
                     onChange={e => setUserAnswer(e.target.value)}
-                    placeholder="Your answer..."
+                    placeholder="Твой ответ..."
                     style={{
                       width: '100%', minHeight: 120,
                       background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
@@ -706,27 +706,27 @@ const MatrixRight = ({
                   />
                   {gradeError && (
                     <div className="verdict-box crit" style={{ marginBottom: 8 }}>
-                      <div className="k">Error</div>
+                      <div className="k">Ошибка</div>
                       <div className="v rust" style={{ fontSize: 11 }}>{gradeError}</div>
                     </div>
                   )}
                   <div style={{ display: 'flex', gap: 6 }}>
                     <button className="btn btn-amber btn-sm" onClick={handleGrade} disabled={isGrading || !userAnswer.trim()} style={{ flex: 1, justifyContent: 'center' }}>
-                      {isGrading ? 'Grading...' : 'Submit to Oracle'}
+                      {isGrading ? 'Оценка...' : 'Отправить Oracle'}
                     </button>
-                    <button className="btn btn-ghost btn-sm" onClick={handleQABypass} title="QA Bypass">
+                    <button className="btn btn-ghost btn-sm" onClick={handleQABypass} title="QA-обход">
                       QA
                     </button>
                   </div>
                 </>
               ) : (
                 <div className={`verdict-box${gradeResult.passed ? '' : ' crit'}`}>
-                  <div className="k">Oracle Score · {gradeResult.score}</div>
+                  <div className="k">Балл Oracle · {gradeResult.score}</div>
                   <div className="v" style={{ fontSize: 12, lineHeight: 1.5 }}>{gradeResult.feedback}</div>
-                  {gradeResult.passed && <div style={{ marginTop: 8 }}><span className="stamp approved" style={{ fontSize: 9 }}>Skill Unlocked</span></div>}
+                  {gradeResult.passed && <div style={{ marginTop: 8 }}><span className="stamp approved" style={{ fontSize: 9 }}>Навык разблокирован</span></div>}
                   {!gradeResult.passed && (
                     <button className="btn btn-ghost btn-sm" onClick={() => { resetChallengeState(); }} style={{ marginTop: 8 }}>
-                      Try Again
+                      Попробовать снова
                     </button>
                   )}
                 </div>
@@ -736,7 +736,7 @@ const MatrixRight = ({
 
           {isUnlocked && (
             <div className="verdict-box" style={{ marginTop: 8 }}>
-              <div className="k">Active Effect</div>
+              <div className="k">Активный эффект</div>
               <div className="v teal">{skill.effect.type.replace(/_/g, ' ')} · +{skill.effect.value}</div>
             </div>
           )}
@@ -768,8 +768,8 @@ export const TalentsPage = () => {
 
   return (
     <PanelLayout
-      leftLabel="Matrix · Effects"
-      rightLabel="Skill · Detail"
+      leftLabel="Matrix · Эффекты"
+      rightLabel="Навык · Детали"
       left={<MatrixLeft unlockedSkills={unlockedSkills} />}
       right={
         <MatrixRight

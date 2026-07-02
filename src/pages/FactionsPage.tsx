@@ -20,63 +20,63 @@ interface FactionDef {
 
 const FACTIONS: FactionDef[] = [
   {
-    id: 'frontend', name: 'Frontend Federation', tagline: 'CSS, React, UX — masters of the visual layer',
+    id: 'frontend', name: 'Frontend Federation', tagline: 'CSS, React, UX — мастера визуального слоя',
     motto: '«REACT IS A RUNTIME»',
     color: 'var(--amber)', bed: 'var(--amber-bed)', dim: 'var(--amber-dim)', faint: 'var(--amber-faint)',
     initial: 'FE', baseScore: 42000,
     categories: ['javascript', 'react', 'css', 'web_basics', 'typescript'],
     buffs: [
-      { name: 'FE Arena ₿ boost', value: '×1.10' },
-      { name: 'PR pts in Studio', value: '×1.10' },
-      { name: 'React-pool weight', value: '+25%' },
+      { name: 'Буст ₿ на Арене FE', value: '×1.10' },
+      { name: 'PR pts в Studio', value: '×1.10' },
+      { name: 'Вес React-пула', value: '+25%' },
     ],
   },
   {
-    id: 'backend', name: 'Backend Brotherhood', tagline: 'Node.js, DB, APIs — engineers of the core',
+    id: 'backend', name: 'Backend Brotherhood', tagline: 'Node.js, БД, API — инженеры ядра',
     motto: '«BORING IS SACRED»',
     color: 'var(--teal)', bed: 'var(--teal-bed)', dim: 'var(--teal-dim)', faint: 'color-mix(in srgb, var(--amber-mid) 15%, transparent)',
     initial: 'BE', baseScore: 36000,
     categories: ['node', 'databases', 'algorithms', 'architecture'],
     buffs: [
-      { name: 'BE Arena ◈ boost', value: '×1.10' },
-      { name: 'SQL · Postgres pool', value: '+25%' },
-      { name: 'Junior team rate', value: '×1.10' },
+      { name: 'Буст ◈ на Арене BE', value: '×1.10' },
+      { name: 'SQL · Postgres пул', value: '+25%' },
+      { name: 'Множитель Junior-команды', value: '×1.10' },
     ],
   },
   {
-    id: 'devops', name: 'DevOps Division', tagline: 'CI/CD, Cloud — rulers of infrastructure',
+    id: 'devops', name: 'DevOps Division', tagline: 'CI/CD, Cloud — властелины инфраструктуры',
     motto: '«IT\'S NEVER DNS»',
     color: 'var(--rust)', bed: 'var(--rust-bed)', dim: 'var(--rust-dim)', faint: 'color-mix(in srgb, var(--rust) 15%, transparent)',
     initial: 'OPS', baseScore: 30000,
     categories: ['devops', 'security', 'databases'],
     buffs: [
-      { name: 'Pressure mode reward', value: '×1.15' },
-      { name: 'k8s · Docker pool', value: '+30%' },
-      { name: 'Debt reduction', value: '−1' },
+      { name: 'Награда Pressure mode', value: '×1.15' },
+      { name: 'k8s · Docker пул', value: '+30%' },
+      { name: 'Снижение долга', value: '−1' },
     ],
   },
   {
-    id: 'data_engineering', name: 'Data Engineering (DE)', tagline: 'Airflow, Spark, Kafka — pipeline architects',
+    id: 'data_engineering', name: 'Data Engineering (DE)', tagline: 'Airflow, Spark, Kafka — архитекторы пайплайнов',
     motto: '«DATA MUST FLOW»',
     color: 'var(--emerald)', bed: 'var(--emerald-bed)', dim: 'var(--emerald-dim)', faint: 'color-mix(in srgb, var(--emerald) 15%, transparent)',
     initial: 'DE', baseScore: 28000,
     categories: ['data_engineering', 'databases', 'algorithms', 'architecture'],
     buffs: [
-      { name: 'DE Arena crystals', value: '×1.15' },
-      { name: 'DE/SQL pool', value: '+30%' },
-      { name: 'Data Pipeline log', value: 'enabled' },
+      { name: 'Буст кристаллов на Арене DE', value: '×1.15' },
+      { name: 'DE/SQL пул', value: '+30%' },
+      { name: 'Лог Data Pipeline', value: 'включен' },
     ],
   },
   {
-    id: 'fullstack', name: 'Fullstack Freelancers', tagline: 'Generalist coders — they do it all',
+    id: 'fullstack', name: 'Fullstack Freelancers', tagline: 'Универсальные разработчики — делают всё сами',
     motto: '«SHIP IT YESTERDAY»',
     color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)', faint: 'color-mix(in srgb, var(--amber-mid) 15%, transparent)',
     initial: 'FS', baseScore: 24000,
     categories: ['javascript', 'react', 'node', 'architecture'],
     buffs: [
-      { name: 'Career entry fee', value: '−15%' },
-      { name: 'Boss raid rarity', value: '+5%' },
-      { name: 'All-cat pool weight', value: 'balanced' },
+      { name: 'Взнос за вход в Career', value: '−15%' },
+      { name: 'Редкость Boss Raid', value: '+5%' },
+      { name: 'Вес пула по всем категориям', value: 'сбалансировано' },
     ],
   },
 ];
@@ -146,8 +146,8 @@ const FactionsLeft = () => {
       <div className="scroll">
         <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
           <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
-            <span>{showHelp ? '▾' : '▸'} My · Faction</span>
-            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
+            <span>{showHelp ? '▾' : '▸'} Моя · Фракция</span>
+            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ СВЕРНУТЬ ]' : '[ РАЗВЕРНУТЬ ]'}</span>
           </div>
           {showHelp && (
             <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
@@ -156,7 +156,7 @@ const FactionsLeft = () => {
           )}
         </div>
         <div style={{ padding: '20px 14px', textAlign: 'center' as const, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.14em', textTransform: 'uppercase' as const }}>
-          NO FACTION · JOIN TO COMPETE
+          НЕТ ФРАКЦИИ · ВСТУПИ, ЧТОБЫ УЧАСТВОВАТЬ
         </div>
       </div>
     );
@@ -191,20 +191,20 @@ const FactionsLeft = () => {
 
       {/* Season contribution */}
       <div className="rail-card" style={{ marginTop: 10 }}>
-        <div className="rt"><span style={{ color: def.color }}>SEASON 03 · CONTRIBUTION</span></div>
+        <div className="rt"><span style={{ color: def.color }}>СЕЗОН 03 · ВКЛАД</span></div>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, marginBottom: 8 }}>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 34, color: def.color, textShadow: `0 0 8px ${def.color}60`, lineHeight: 1 }}>
             {factionContribution > 0 ? factionContribution.toLocaleString() : '0'}
           </div>
           <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
-            <div>POINTS · YOU</div>
+            <div>ОЧКИ · ТЫ</div>
             {delta24h > 0 && (
-              <div style={{ color: 'var(--teal)', marginTop: 2 }}>▲ +{delta24h} last 24h</div>
+              <div style={{ color: 'var(--teal)', marginTop: 2 }}>▲ +{delta24h} за 24ч</div>
             )}
           </div>
         </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.1em', textTransform: 'uppercase' as const }}>
-          YOUR RANK · {def.initial}
+          ТВОЙ РАНГ · {def.initial}
         </div>
         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 700, color: 'var(--ink-00)', display: 'flex', alignItems: 'baseline', gap: 8 }}>
           #{rank}
@@ -216,7 +216,7 @@ const FactionsLeft = () => {
 
       {/* Seasonal buffs */}
       <div className="rail-card" style={{ marginTop: 10 }}>
-        <div className="rt"><span>SEASONAL · BUFFS</span></div>
+        <div className="rt"><span>СЕЗОННЫЕ · БАФФЫ</span></div>
         <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 2 }}>
           {def.buffs.map(b => (
             <div key={b.name} style={{ display: 'grid', gridTemplateColumns: '14px 1fr auto', gap: 8, alignItems: 'center', padding: '5px 0', fontFamily: 'var(--font-mono)', fontSize: 10 }}>
@@ -230,9 +230,9 @@ const FactionsLeft = () => {
 
       {/* Switch cost */}
       <div className="rail-card" style={{ marginTop: 10 }}>
-        <div className="rt"><span>SWITCH · COST</span></div>
+        <div className="rt"><span>СМЕНА · СТОИМОСТЬ</span></div>
         <div style={{ background: 'var(--rust-bed)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-sm)', padding: 10, fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.4 }}>
-          Первый выбор <b>бесплатно</b>. Сменить фракцию: <b style={{ color: 'var(--rust)' }}>500 ◈</b> + <b style={{ color: 'var(--rust)' }}>−50% contribution</b> для нового сезона.
+          Первый выбор <b>бесплатно</b>. Сменить фракцию: <b style={{ color: 'var(--rust)' }}>500 ◈</b> + <b style={{ color: 'var(--rust)' }}>−50% вклада</b> для нового сезона.
         </div>
       </div>
 
@@ -274,14 +274,14 @@ const FactionsCenter = () => {
       <div className="season-header">
         <div>
           <div className="sub">09 · FACTIONS</div>
-          <h1>Season <em>03</em> · «Re-rendering Renaissance»</h1>
+          <h1>Сезон <em>03</em> · «Re-rendering Renaissance»</h1>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.08em' }}>
-            Day 18 / 30 · winning faction → exclusive artifact + ×1.10 perm buff
+            День 18 / 30 · фракция-победитель → эксклюзивный артефакт + ×1.10 постоянный бафф
           </div>
         </div>
         {[
-          { k: 'Days left', v: `${daysRemaining} d`, amber: true },
-          { k: 'Prize pool', v: '1 ★ artifact', amber: true },
+          { k: 'Осталось дней', v: `${daysRemaining} д`, amber: true },
+          { k: 'Призовой фонд', v: '1 ★ артефакт', amber: true },
         ].map(stat => (
           <div key={stat.k} className="stat">
             <div className="k">{stat.k}</div>
@@ -295,9 +295,9 @@ const FactionsCenter = () => {
         {/* Season Race */}
         <div className="fac-section">
           <h2>
-            <span>● SEASON RACE · LIVE</span>
+            <span>● ГОНКА СЕЗОНА · LIVE</span>
             <div className="ln" />
-            <span className="stat">{leadingFaction.initial} LEADING</span>
+            <span className="stat">{leadingFaction.initial} ЛИДИРУЕТ</span>
           </h2>
           <div className="race">
             {factionTotals.map(f => {
@@ -331,7 +331,7 @@ const FactionsCenter = () => {
         {/* Faction roster tiles */}
         <div className="fac-section">
           <h2>
-            <span>FACTIONS · ROSTER</span>
+            <span>ФРАКЦИИ · СОСТАВ</span>
             <div className="ln" />
           </h2>
           <div className="fac-grid">
@@ -353,14 +353,14 @@ const FactionsCenter = () => {
                       <div className="motto">{faction.motto}</div>
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.04em', marginTop: 2, lineHeight: 1.4 }}>{faction.tagline}</div>
                     </div>
-                    {isMember && <span className="ribbon approved">Member</span>}
+                    {isMember && <span className="ribbon approved">Участник</span>}
                   </div>
 
                   {/* Stats grid */}
                   <div className="stats">
-                    <span className="k">Avg level</span>
+                    <span className="k">Средний уровень</span>
                     <span className="v">12.4</span>
-                    <span className="k">Season rank</span>
+                    <span className="k">Ранг сезона</span>
                     <span className="v">
                       #{FACTIONS.indexOf(faction) + 1}{isMember ? ' ✦' : ''}
                     </span>
@@ -394,8 +394,8 @@ const FactionsCenter = () => {
                   {isMember && factionContribution > 0 && (
                     <div style={{ marginBottom: 12 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', marginBottom: 4 }}>
-                        <span>Season Contribution</span>
-                        <span style={{ color: faction.color }}>{factionContribution} pts</span>
+                        <span>Вклад в сезон</span>
+                        <span style={{ color: faction.color }}>{factionContribution} очков</span>
                       </div>
                       <div className="track" style={{ height: 4 }}>
                         <div className="fill" style={{ width: `${Math.min(100, (factionContribution / 5000) * 100)}%`, background: faction.color, boxShadow: `0 0 6px ${faction.color}60` }} />
@@ -419,7 +419,7 @@ const FactionsCenter = () => {
                           opacity: (currentFaction && gold < 500) ? 0.5 : 1
                         }}
                       >
-                        {currentFaction ? 'Switch for 500 ◈' : `Join ${faction.initial} ›`}
+                        {currentFaction ? 'Сменить за 500 ◈' : `Вступить в ${faction.initial} ›`}
                       </button>
                     </div>
                   )}
@@ -432,9 +432,9 @@ const FactionsCenter = () => {
         {/* Solo Season Challenge */}
         <div className="fac-section">
           <h2>
-            <span>SOLO · SEASON CHALLENGE</span>
+            <span>СОЛО · ВЫЗОВ СЕЗОНА</span>
             <div className="ln" />
-            {currentFaction && <span className="stat">SINGLE-PLAYER PROGRESSION</span>}
+            {currentFaction && <span className="stat">ОДИНОЧНЫЙ ПРОГРЕСС</span>}
           </h2>
 
           {/* Milestone tiers */}
@@ -457,12 +457,12 @@ const FactionsCenter = () => {
                 {/* Header */}
                 <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--line-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-05)', marginBottom: 2 }}>Your standing</div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--ink-05)', marginBottom: 2 }}>Твой статус</div>
                     <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: currentMilestone.color, textShadow: `0 0 8px ${currentMilestone.color}60`, letterSpacing: '0.04em' }}>{currentMilestone.label}</div>
                   </div>
                   {currentFaction && (
                     <div style={{ textAlign: 'right' as const }}>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginBottom: 2 }}>Contribution</div>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', marginBottom: 2 }}>Вклад</div>
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 20, fontWeight: 700, color: currentMilestone.color, fontVariantNumeric: 'tabular-nums' }}>{contrib.toLocaleString()}</div>
                     </div>
                   )}
@@ -472,7 +472,7 @@ const FactionsCenter = () => {
                 {currentFaction && nextMilestone && (
                   <div style={{ padding: '10px 16px', borderBottom: '1px solid var(--line-soft)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', marginBottom: 6, textTransform: 'uppercase' as const, letterSpacing: '0.1em' }}>
-                      <span>Progress to <b style={{ color: nextMilestone.color }}>{nextMilestone.label}</b></span>
+                      <span>Прогресс до <b style={{ color: nextMilestone.color }}>{nextMilestone.label}</b></span>
                       <span>{contrib.toLocaleString()} / {nextMilestone.min.toLocaleString()}</span>
                     </div>
                     <div className="track" style={{ height: 6 }}>
@@ -485,7 +485,7 @@ const FactionsCenter = () => {
                 <table className="lb-table">
                   <thead>
                     <tr>
-                      {['Tier', 'Milestone', 'Threshold', 'Season Reward'].map(h => (
+                      {['Уровень', 'Веха', 'Порог', 'Награда сезона'].map(h => (
                         <th key={h}>{h}</th>
                       ))}
                     </tr>
@@ -496,11 +496,11 @@ const FactionsCenter = () => {
                       return (
                         <tr key={m.tier} className={isCurrent ? 'me' : ''} style={isCurrent ? { background: m.bed } : undefined}>
                           <td style={{ borderLeft: isCurrent ? `3px solid ${m.color}` : 'none' }}>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, color: isCurrent ? m.color : 'var(--ink-04)' }}>{m.tier}{isCurrent ? ' ✦ YOU' : ''}</span>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, color: isCurrent ? m.color : 'var(--ink-04)' }}>{m.tier}{isCurrent ? ' ✦ ТЫ' : ''}</span>
                           </td>
                           <td style={isCurrent ? { color: 'var(--ink-00)' } : undefined}>{m.label}</td>
                           <td style={{ color: isCurrent ? m.color : 'var(--ink-04)', fontVariantNumeric: 'tabular-nums' as const }}>
-                            {m.max ? `${m.min.toLocaleString()} – ${m.max.toLocaleString()} pts` : `${m.min.toLocaleString()}+ pts`}
+                            {m.max ? `${m.min.toLocaleString()} – ${m.max.toLocaleString()} очков` : `${m.min.toLocaleString()}+ очков`}
                           </td>
                           <td style={isCurrent ? { color: m.color } : undefined}>
                             {m.tier === 'T1' ? '2000 ◈ + ★ artifact' : m.tier === 'T2' ? '800 ◈' : m.tier === 'T3' ? '300 ◈ + frame' : '50 ◈'}
@@ -514,7 +514,7 @@ const FactionsCenter = () => {
                 {/* Empty state */}
                 {!currentFaction && (
                   <div style={{ padding: 20, textAlign: 'center' as const, fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.16em', color: 'var(--ink-05)', textTransform: 'uppercase' as const }}>
-                    JOIN A FACTION TO START YOUR SEASON CHALLENGE
+                    ВСТУПИ ВО ФРАКЦИЮ, ЧТОБЫ НАЧАТЬ ВЫЗОВ СЕЗОНА
                   </div>
                 )}
               </div>
@@ -540,7 +540,7 @@ const FactionsCenter = () => {
             if (btn) btn.click();
           }}
         >
-          My Faction
+          Моя фракция
         </button>
         <button
           className="btn btn-tall"
@@ -550,7 +550,7 @@ const FactionsCenter = () => {
             if (btn) btn.click();
           }}
         >
-          Rewards
+          Награды
         </button>
       </div>
 
@@ -592,10 +592,10 @@ const FactionsRight = () => {
   const hasCrown      = inventory.includes('concurrent_crown');
 
   const tierRows = [
-    { t: 'T1', label: 'Elite · 2000+ pts',     reward: '2000 ◈ + ★', color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)' },
-    { t: 'T2', label: 'Senior · 500-1999 pts',  reward: '800 ◈',      color: 'var(--amber)',  bed: 'var(--amber-bed)',  dim: 'var(--amber-dim)' },
-    { t: 'T3', label: 'Operative · 100-499 pts',reward: '300 ◈',      color: 'var(--teal)',   bed: 'var(--teal-bed)',   dim: 'var(--teal-dim)' },
-    { t: 'T4', label: 'Recruit · 0-99 pts',     reward: '50 ◈',       color: 'var(--ink-05)', bed: 'var(--bg-00)',      dim: 'var(--line)' },
+    { t: 'T1', label: 'Elite · 2000+ очков',     reward: '2000 ◈ + ★', color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)' },
+    { t: 'T2', label: 'Senior · 500-1999 очков',  reward: '800 ◈',      color: 'var(--amber)',  bed: 'var(--amber-bed)',  dim: 'var(--amber-dim)' },
+    { t: 'T3', label: 'Operative · 100-499 очков',reward: '300 ◈',      color: 'var(--teal)',   bed: 'var(--teal-bed)',   dim: 'var(--teal-dim)' },
+    { t: 'T4', label: 'Recruit · 0-99 очков',     reward: '50 ◈',       color: 'var(--ink-05)', bed: 'var(--bg-00)',      dim: 'var(--line)' },
   ];
 
   return (
@@ -603,8 +603,8 @@ const FactionsRight = () => {
 
       <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
         <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
-          <span>{showHelp ? '▾' : '▸'} SEASON {String(currentSeasonId).padStart(2, '0')} FINALE</span>
-          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
+          <span>{showHelp ? '▾' : '▸'} ФИНАЛ СЕЗОНА {String(currentSeasonId).padStart(2, '0')}</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ СВЕРНУТЬ ]' : '[ РАЗВЕРНУТЬ ]'}</span>
         </div>
         {showHelp && (
           <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
@@ -619,10 +619,10 @@ const FactionsRight = () => {
       {isSeasonEnded && currentFaction && (
         <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--teal)', background: 'var(--teal-bed)' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', color: 'var(--teal)', fontWeight: 700, textTransform: 'uppercase' as const, marginBottom: 6 }}>
-            ▣ SEASON COMPLETE · YOUR TIER: T{tier}
+            ▣ СЕЗОН ЗАВЕРШЁН · ТВОЙ УРОВЕНЬ: T{tier}
           </div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-01)', marginBottom: 10 }}>
-            Reward ready: <b style={{ color: 'var(--teal)' }}>+{tierReward} ◈</b>
+            Награда готова: <b style={{ color: 'var(--teal)' }}>+{tierReward} ◈</b>
             {tier === 1 && !hasCrown && <span style={{ color: 'var(--orchid)' }}> + Concurrent Crown ★</span>}
           </div>
           <button
@@ -630,7 +630,7 @@ const FactionsRight = () => {
             onClick={claimSeasonReward}
             style={{ width: '100%', justifyContent: 'center' }}
           >
-            Claim Season Reward ›
+            Забрать награду сезона ›
           </button>
         </div>
       )}
@@ -638,16 +638,16 @@ const FactionsRight = () => {
       {/* Personal Tier Rewards */}
       <div className="rail-card" style={{ marginTop: 14 }}>
         <div className="rt">
-          <span>PERSONAL · TIER REWARDS</span>
+          <span>ЛИЧНЫЕ · НАГРАДЫ ПО УРОВНЯМ</span>
           <span className="grow" />
-          {currentFaction && <span className="pill amber">YOU · T{tier}</span>}
+          {currentFaction && <span className="pill amber">ТЫ · T{tier}</span>}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5 }}>
           {tierRows.map((row, i) => {
             const isCurrentTier = tier === i + 1 && currentFaction;
             return (
               <div key={row.t} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: 8, alignItems: 'center', padding: '6px 10px', background: isCurrentTier ? row.bed : 'var(--bg-00)', border: `1px solid ${isCurrentTier ? row.dim : 'var(--line)'}`, borderRadius: 3, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
-                <span style={{ color: isCurrentTier ? row.color : 'var(--ink-05)', fontWeight: 700 }}>{isCurrentTier ? '▣ ' : ''}{row.t}{isCurrentTier ? ' · YOU' : ''}</span>
+                <span style={{ color: isCurrentTier ? row.color : 'var(--ink-05)', fontWeight: 700 }}>{isCurrentTier ? '▣ ' : ''}{row.t}{isCurrentTier ? ' · ТЫ' : ''}</span>
                 <span style={{ color: isCurrentTier ? 'var(--ink-00)' : 'var(--ink-03)' }}>{row.label}</span>
                 <span style={{ color: isCurrentTier ? row.color : 'var(--ink-04)' }}>{row.reward}</span>
               </div>
@@ -656,7 +656,7 @@ const FactionsRight = () => {
         </div>
         {currentFaction && tier > 2 && !isSeasonEnded && (
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', marginTop: 8, textTransform: 'uppercase' as const, textAlign: 'center' as const }}>
-            CLIMB TO T{tier - 1} FOR <b style={{ color: 'var(--ink-01)' }}>+{getTierReward(tier - 1)} ◈</b>
+            ДОБЕРИСЬ ДО T{tier - 1} РАДИ <b style={{ color: 'var(--ink-01)' }}>+{getTierReward(tier - 1)} ◈</b>
           </div>
         )}
       </div>
@@ -664,7 +664,7 @@ const FactionsRight = () => {
       {/* Victory Artifact */}
       <div className="rail-card" style={{ marginTop: 14, borderLeft: `3px solid ${hasCrown ? 'var(--orchid)' : 'var(--line)'}` }}>
         <div className="rt">
-          <span style={{ color: hasCrown ? 'var(--orchid)' : 'var(--ink-04)' }}>★ FACTION VICTORY ARTIFACT</span>
+          <span style={{ color: hasCrown ? 'var(--orchid)' : 'var(--ink-04)' }}>★ АРТЕФАКТ ПОБЕДЫ ФРАКЦИИ</span>
           {hasCrown && <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)' }}>OWNED</span>}
         </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
@@ -677,7 +677,7 @@ const FactionsRight = () => {
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, fontWeight: 600, color: hasCrown ? 'var(--ink-00)' : 'var(--ink-04)', marginBottom: 2 }}>Concurrent Crown</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: hasCrown ? 'var(--orchid)' : 'var(--ink-05)', textTransform: 'uppercase' as const }}>★ RARE · SEASONAL</div>
             <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45, marginTop: 6 }}>
-              Permanent <b style={{ color: hasCrown ? 'var(--orchid)' : 'var(--ink-04)' }}>×1.10</b> XP. Для T1 членов победившей фракции.
+              Постоянный <b style={{ color: hasCrown ? 'var(--orchid)' : 'var(--ink-04)' }}>×1.10</b> XP. Для T1 членов победившей фракции.
             </div>
           </div>
         </div>
@@ -686,13 +686,13 @@ const FactionsRight = () => {
       {/* Faction History */}
       <div className="rail-card" style={{ marginTop: 14 }}>
         <div className="rt">
-          <span>FACTION HISTORY</span>
+          <span>ИСТОРИЯ ФРАКЦИИ</span>
           <span className="grow" />
           <span className="pill">{seasonHistory.length}</span>
         </div>
         {seasonHistory.length === 0 ? (
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.06em' }}>
-            No seasons completed yet
+            Пока нет завершённых сезонов
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 5, fontFamily: 'var(--font-mono)', fontSize: 10 }}>
@@ -701,7 +701,7 @@ const FactionsRight = () => {
                 <span style={{ color: 'var(--ink-05)', fontWeight: 700 }}>S{String(row.seasonId).padStart(2, '0')}</span>
                 <span style={{ color: 'var(--ink-02)' }}>{row.winnerFactionName}</span>
                 <span style={{ color: row.artifactAwarded ? 'var(--orchid)' : 'var(--teal)' }}>
-                  {row.artifactAwarded ? '★ crown' : `T${row.playerTier} · ${row.goldAwarded} ◈`}
+                  {row.artifactAwarded ? '★ корона' : `T${row.playerTier} · ${row.goldAwarded} ◈`}
                 </span>
               </div>
             ))}
@@ -711,7 +711,7 @@ const FactionsRight = () => {
 
       {/* How it works */}
       <div className="rail-card" style={{ marginTop: 14 }}>
-        <div className="rt"><span>HOW IT WORKS</span></div>
+        <div className="rt"><span>КАК ЭТО РАБОТАЕТ</span></div>
         <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 8 }}>
           {[
             { ts: '1', tag: 'JOIN',   msg: 'Выбери фракцию по специализации' },
@@ -736,7 +736,7 @@ const FactionsRight = () => {
 // Export
 // ─────────────────────────────────────────────
 export const FactionsPage = () => (
-  <PanelLayout leftLabel="My · Faction" left={<FactionsLeft />} rightLabel="Season · Rewards" right={<FactionsRight />}>
+  <PanelLayout leftLabel="Моя · Фракция" left={<FactionsLeft />} rightLabel="Сезон · Награды" right={<FactionsRight />}>
     <FactionsCenter />
   </PanelLayout>
 );

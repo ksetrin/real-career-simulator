@@ -61,8 +61,8 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
       <div className="scroll">
         <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
           <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
-            <span>{showHelp ? '▾' : '▸'} Active · Path</span>
-            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
+            <span>{showHelp ? '▾' : '▸'} Активный · Путь</span>
+            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ СВЕРНУТЬ ]' : '[ РАЗВЕРНУТЬ ]'}</span>
           </div>
           {showHelp && (
             <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
@@ -71,7 +71,7 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
           )}
         </div>
         <div style={{ padding: '20px 14px', textAlign: 'center' as const, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.14em', textTransform: 'uppercase' as const }}>
-          NO ACTIVE PATH
+          НЕТ АКТИВНОГО ПУТИ
         </div>
       </div>
     );
@@ -81,7 +81,7 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
     <div className="scroll">
       <div className="left-sect">
         <div className="h">
-          <span>TODAY · M {completed + 1} / {activePath.milestones.length}</span>
+          <span>СЕГОДНЯ · M {completed + 1} / {activePath.milestones.length}</span>
         </div>
         {currentMilestone ? (
           <>
@@ -94,11 +94,11 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
               )}
             </div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.06em', color: 'var(--ink-04)', marginBottom: 6, textTransform: 'uppercase' as const }}>
-              Score ≥ {currentMilestone.requiredScore} · +{currentMilestone.reward} ◈
+              Балл ≥ {currentMilestone.requiredScore} · +{currentMilestone.reward} ◈
             </div>
             {currentMilestone.capstone && (
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--amber)', marginBottom: 8 }}>
-                +500 ₿ · ARTIFACT ROLL
+                +500 ₿ · БРОСОК АРТЕФАКТА
               </div>
             )}
             <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 4 }}>
@@ -109,16 +109,16 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
           </>
         ) : (
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--teal)', letterSpacing: '0.08em' }}>
-            ALL MILESTONES COMPLETE ✓
+            ВСЕ ВЕХИ ПРОЙДЕНЫ ✓
           </div>
         )}
       </div>
 
       <div className="left-sect">
-        <div className="h">PATH BUFF · ACTIVE</div>
+        <div className="h">БАФФ ПУТИ · АКТИВЕН</div>
         <div style={{ background: 'var(--bg-00)', border: `1px solid ${col?.dim ?? 'var(--teal-dim)'}`, borderRadius: 'var(--r-sm)', padding: '10px 12px' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: col?.color ?? 'var(--teal)', fontWeight: 700, textTransform: 'uppercase' as const, marginBottom: 6 }}>
-            ▣ ARENA POOL BIAS · ACTIVE
+            ▣ СМЕЩЕНИЕ ПУЛА АРЕНЫ · АКТИВНО
           </div>
           {activePath && PATH_POOL_BIASES[activePath.id] ? (
             <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 3, fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
@@ -130,20 +130,20 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
               ))}
             </div>
           ) : (
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>No bias data</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>Нет данных о смещении</div>
           )}
         </div>
       </div>
 
       <div className="left-sect">
-        <div className="h">STREAK · PATH</div>
+        <div className="h">СЕРИЯ · ПУТЬ</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 6 }}>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 36, color: col?.color ?? 'var(--teal)', textShadow: `0 0 10px ${col?.color ?? 'var(--teal)'}60`, lineHeight: 1 }}>
             {pathStreak}
           </div>
           <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
-            <div style={{ marginBottom: 2 }}>CONSECUTIVE DAYS</div>
-            <div style={{ color: pathStreak > 0 ? 'var(--teal)' : 'var(--ink-05)' }}>+50 ◈ / DAY</div>
+            <div style={{ marginBottom: 2 }}>ПОДРЯД ДНЕЙ</div>
+            <div style={{ color: pathStreak > 0 ? 'var(--teal)' : 'var(--ink-05)' }}>+50 ◈ / ДЕНЬ</div>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap' as const }}>
@@ -159,13 +159,13 @@ const PathsLeft = ({ activePath, completed, pathStreak }: { activePath: Learning
       </div>
 
       <div className="left-sect" style={{ borderBottom: 'none' }}>
-        <div className="h">STREAK · DAILY</div>
+        <div className="h">СЕРИЯ · ЕЖЕДНЕВНО</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: 'var(--teal)', textShadow: '0 0 8px color-mix(in srgb, var(--amber-mid) 40%, transparent)', lineHeight: 1 }}>
             {streak}
           </div>
           <div style={{ flex: 1, fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.1em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>
-            CONSECUTIVE DAYS
+            ПОДРЯД ДНЕЙ
           </div>
         </div>
       </div>
@@ -190,8 +190,8 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
     <div className="scroll">
       <div className="instruction" style={{ cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
         <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
-          <span>{showHelp ? '▾' : '▸'} HOW PATHS WORK</span>
-          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
+          <span>{showHelp ? '▾' : '▸'} КАК РАБОТАЮТ PATHS</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ СВЕРНУТЬ ]' : '[ РАЗВЕРНУТЬ ]'}</span>
         </div>
         {showHelp && (
           <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
@@ -202,7 +202,7 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
 
       {activePath && (
         <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--amber)' }}>
-          <div className="rt"><span style={{ color: 'var(--amber)' }}>▸ ORACLE RECOMMENDS</span></div>
+          <div className="rt"><span style={{ color: 'var(--amber)' }}>▸ ORACLE РЕКОМЕНДУЕТ</span></div>
           <div style={{ fontSize: 12, color: 'var(--ink-01)', lineHeight: 1.45 }}>
             После текущего пути попробуй другие темы — слабые категории ограничивают оффер-ранги.
           </div>
@@ -211,20 +211,20 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
 
       <div className="rail-card" style={{ marginTop: 14 }}>
         <div className="rt">
-          <span>COMPLETED · LIFETIME</span>
+          <span>ЗАВЕРШЕНО · ЗА ВСЁ ВРЕМЯ</span>
           <span className="grow" />
           <span className="pill">{completedPaths.length}</span>
         </div>
         {completedPaths.length === 0 ? (
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em' }}>
-            No paths completed yet
+            Пока нет завершённых путей
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column' as const, gap: 6 }}>
             {completedPaths.map(p => (
               <div key={p.id} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, alignItems: 'center', padding: '6px 10px', background: 'var(--teal-bed)', border: '1px solid var(--teal-dim)', borderRadius: 'var(--r-sm)' }}>
                 <span style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-01)' }}>{p.title}</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--teal)', fontWeight: 700 }}>✓ DONE</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--teal)', fontWeight: 700 }}>✓ ГОТОВО</span>
               </div>
             ))}
           </div>
@@ -232,11 +232,11 @@ const PathsRight = ({ progressMap }: { progressMap: Record<string, number> }) =>
       </div>
 
       <div className="rail-card" style={{ marginTop: 14 }}>
-        <div className="rt"><span>EARNED · MILESTONES</span></div>
+        <div className="rt"><span>ПОЛУЧЕНО · ВЕХИ</span></div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4px 10px', fontFamily: 'var(--font-mono)', fontSize: 10.5 }}>
-          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Milestones cleared</span>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Вех пройдено</span>
           <span style={{ color: 'var(--ink-01)', fontWeight: 700 }}>{totalCapstones}</span>
-          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Bonus ◈</span>
+          <span style={{ color: 'var(--ink-04)', letterSpacing: '0.06em' }}>Бонус ◈</span>
           <span style={{ color: 'var(--amber)', fontWeight: 700 }}>+{totalBonusGold}</span>
         </div>
       </div>
@@ -286,10 +286,10 @@ export const LearningPathsPage = () => {
 
   return (
     <PanelLayout
-      leftLabel={activePath ? `Active · ${activeCompleted}/${activePath.milestones.length}` : 'Active · Path'}
+      leftLabel={activePath ? `Активный · ${activeCompleted}/${activePath.milestones.length}` : 'Активный · Путь'}
       leftSub={activePath ? activePath.title.split(' ')[0] : undefined}
-      rightLabel="Path · Notes"
-      rightSub="tips"
+      rightLabel="Путь · Заметки"
+      rightSub="советы"
       left={<PathsLeft activePath={activePath} completed={activeCompleted} pathStreak={activeStreak} />}
       right={<PathsRight progressMap={learningPathProgress} />}
     >
@@ -298,13 +298,13 @@ export const LearningPathsPage = () => {
         {/* ── Header ── */}
         <div className="paths-head">
           <div>
-            <h1>Learning Paths</h1>
-            <div className="meta">структурированные курсы · реальные milestone-награды · <em>active path</em> двигает Арену</div>
+            <h1>Пути обучения</h1>
+            <div className="meta">структурированные курсы · реальные milestone-награды · <em>активный путь</em> двигает Арену</div>
           </div>
           <button className="btn btn-ghost btn-tall" onClick={() => {
             document.querySelector('.paths-scroll')?.scrollTo({ top: 9999, behavior: 'smooth' });
           }}>
-            Browse Path Library ›
+            Смотреть библиотеку путей ›
           </button>
         </div>
 
@@ -316,16 +316,16 @@ export const LearningPathsPage = () => {
             return (
               <section style={{ marginBottom: 30 }}>
                 <div className="active-path-detail" style={{ borderColor: col.dim, background: `linear-gradient(180deg, color-mix(in srgb, ${col.color} 12%, transparent) 0%, var(--bg-01) 100%)`, boxShadow: `0 0 24px color-mix(in srgb, ${col.color} 15%, transparent)` }}>
-                  <div className="kicker" style={{ color: col.color }}>▼ ACTIVE · IN PROGRESS</div>
+                  <div className="kicker" style={{ color: col.color }}>▼ АКТИВНО · В ПРОЦЕССЕ</div>
                   <h2>{activePath.title}</h2>
                   <p className="sub">{activePath.description}</p>
 
                   {/* How it works */}
                   <div style={{ display: 'flex', gap: 6, marginBottom: 14, flexWrap: 'wrap' as const }}>
                     {[
-                      { n: '1', text: 'Нажми «Practice in Arena»', sub: 'Арена уже настроена на тему пути' },
+                      { n: '1', text: 'Нажми «Arena ›»', sub: 'Арена уже настроена на тему пути' },
                       { n: '2', text: 'Ответь с оценкой ≥ требуемой', sub: 'Score засчитывается автоматически' },
-                      { n: '3', text: 'Вернись и нажми «Mark Done»', sub: 'Получи награду и перейди к следующему' },
+                      { n: '3', text: 'Вернись и нажми «Отметить готово»', sub: 'Получи награду и перейди к следующему' },
                     ].map(step => (
                       <div key={step.n} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', padding: '7px 10px', flex: '1 1 140px' }}>
                         <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, color: col.color, lineHeight: 1, flexShrink: 0 }}>{step.n}</span>
@@ -383,12 +383,12 @@ export const LearningPathsPage = () => {
                             ★ CAPSTONE
                           </div>
                         )}
-                        <div className="k">{isCapstone ? '▸ CAPSTONE EVENT · FINAL' : `▸ NEXT MILESTONE · M${activeCompleted + 1}`}</div>
+                        <div className="k">{isCapstone ? '▸ СОБЫТИЕ CAPSTONE · ФИНАЛ' : `▸ СЛЕДУЮЩАЯ ВЕХА · M${activeCompleted + 1}`}</div>
                         <div className="nm">{m.title}</div>
                         <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, color: 'var(--ink-03)', marginBottom: 8 }}>{m.description}</div>
                         <div className="rew">
-                          Score ≥ <b>{m.requiredScore}</b> · Reward <b>{m.reward} ◈</b>
-                          {isCapstone && <> · Bonus <b style={{ color: 'var(--teal)' }}>+500 ₿</b> · Artifact <b style={{ color: 'var(--orchid)' }}>Roll 🎲</b></>}
+                          Балл ≥ <b>{m.requiredScore}</b> · Награда <b>{m.reward} ◈</b>
+                          {isCapstone && <> · Бонус <b style={{ color: 'var(--teal)' }}>+500 ₿</b> · Артефакт — <b style={{ color: 'var(--orchid)' }}>бросок 🎲</b></>}
                         </div>
                         {isCapstone && !capstoneQualified && (
                           <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--amber)', letterSpacing: '0.06em' }}>
@@ -439,7 +439,7 @@ export const LearningPathsPage = () => {
                                     Concept Tree · {cats.join(', ')}
                                   </span>
                                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: conceptQualified ? 'var(--teal)' : col.color, fontWeight: 700 }}>
-                                    {progress.mastered}/{progress.total} освоено · avg {progress.avg}%
+                                    {progress.mastered}/{progress.total} освоено · ср. {progress.avg}%
                                   </span>
                                 </div>
                                 <div style={{ height: 4, background: 'var(--bg-04)', borderRadius: 99, overflow: 'hidden' }}>
@@ -460,7 +460,7 @@ export const LearningPathsPage = () => {
                                 cursor: milestoneQualified ? 'pointer' : 'not-allowed',
                               }}
                             >
-                              {isCapstone ? '★ Claim Capstone' : `✓ Mark Done · +${m?.reward ?? 50} ◈`}
+                              {isCapstone ? '★ Забрать Capstone' : `✓ Отметить готово · +${m?.reward ?? 50} ◈`}
                             </button>
                             {!milestoneQualified && (
                               <div style={{ width: '100%', fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-04)', letterSpacing: '0.06em' }}>
@@ -472,7 +472,7 @@ export const LearningPathsPage = () => {
                         );
                       })()
                     ) : (
-                      <span className="stamp approved" style={{ fontSize: 9 }}>Path Complete</span>
+                      <span className="stamp approved" style={{ fontSize: 9 }}>Путь завершён</span>
                     )}
                   </div>
                 </div>
@@ -483,9 +483,9 @@ export const LearningPathsPage = () => {
           {/* ── Path Library ── */}
           <section>
             <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-04)', margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span>PATH LIBRARY</span>
+              <span>БИБЛИОТЕКА ПУТЕЙ</span>
               <span style={{ flex: 1, height: 1, background: 'var(--line)', display: 'block' }} />
-              <span style={{ fontSize: 10, color: 'var(--ink-05)' }}>SWITCH = RESET PROGRESS</span>
+              <span style={{ fontSize: 10, color: 'var(--ink-05)' }}>СМЕНА = СБРОС ПРОГРЕССА</span>
             </h2>
 
             <div className="path-list">
@@ -510,7 +510,7 @@ export const LearningPathsPage = () => {
                       <div className="icn"><PathIcon variant={variant} /></div>
                       <div className="nm">
                         <h3>{path.title}</h3>
-                        <div className="id">PATH {String(idx + 1).padStart(2, '0')} · {path.duration.toUpperCase()}</div>
+                        <div className="id">ПУТЬ {String(idx + 1).padStart(2, '0')} · {path.duration.toUpperCase()}</div>
                       </div>
                     </div>
 
@@ -518,15 +518,15 @@ export const LearningPathsPage = () => {
 
                     <div className="meta-row">
                       <div className="st">
-                        <span className="k">Duration</span>
+                        <span className="k">Длительность</span>
                         <span className="v">{path.duration}</span>
                       </div>
                       <div className="st">
-                        <span className="k">Progress</span>
+                        <span className="k">Прогресс</span>
                         <span className={`v${isActive ? ' teal' : ''}`}>{completed} / {path.milestones.length}</span>
                       </div>
                       <div className="st">
-                        <span className="k">Reward</span>
+                        <span className="k">Награда</span>
                         <span className="v amber">{totalReward} ◈</span>
                       </div>
                     </div>
@@ -536,11 +536,11 @@ export const LearningPathsPage = () => {
                         <div key={i} className={`w${i < completed ? ' done' : i === completed && !isFinished ? ' now' : ''}`} />
                       ))}
                     </div>
-                    <div className="week-label">{path.milestones.length} milestones · {pct}% done</div>
+                    <div className="week-label">{path.milestones.length} вех · {pct}% готово</div>
 
                     <div className="ft">
                       <span className="cost">
-                        {isFinished ? 'completed' : isActive ? 'active path' : completed > 0 ? 'in progress' : 'free · start anytime'}
+                        {isFinished ? 'завершено' : isActive ? 'активный путь' : completed > 0 ? 'в процессе' : 'бесплатно · начни в любое время'}
                       </span>
                       {!isActive && !isFinished && (
                         <button
@@ -548,15 +548,15 @@ export const LearningPathsPage = () => {
                           style={{ color: col.color, borderColor: col.dim, background: col.bed }}
                           onClick={() => handleStart(path)}
                         >
-                          {completed > 0 ? 'Switch ›' : 'Start ›'}
+                          {completed > 0 ? 'Сменить ›' : 'Начать ›'}
                         </button>
                       )}
                       {isActive && !isFinished && (
                         <button className="btn btn-teal btn-sm" onClick={() => handleStart(path)}>
-                          Continue ›
+                          Продолжить ›
                         </button>
                       )}
-                      {isFinished && <span className="stamp approved" style={{ fontSize: 8 }}>Done</span>}
+                      {isFinished && <span className="stamp approved" style={{ fontSize: 8 }}>Готово</span>}
                     </div>
                   </article>
                 );

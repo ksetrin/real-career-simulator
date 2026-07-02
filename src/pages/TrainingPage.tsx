@@ -125,51 +125,51 @@ export const TrainingPage = () => {
 
   return (
     <PanelLayout
-      leftLabel="Sim Lab · Filters"
+      leftLabel="Sim Lab · Фильтры"
       left={
         <div style={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 16 }}>
           <CategorySelector />
         </div>
       }
-      rightLabel="Session · Status"
+      rightLabel="Сессия · Статус"
       right={
         <div style={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div className="rail-card">
-            <div className="rt"><span>SESSION STATS</span><span className="grow" /></div>
+            <div className="rt"><span>СТАТИСТИКА СЕССИИ</span><span className="grow" /></div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12 }}>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Correct</span>
+                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Верно</span>
                 <span style={{ fontSize: 20, fontFamily: 'var(--font-sans)', color: 'var(--teal)', fontWeight: 600 }}>{sessionCorrect}</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Total</span>
+                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Всего</span>
                 <span style={{ fontSize: 20, fontFamily: 'var(--font-sans)', color: 'var(--ink-01)', fontWeight: 600 }}>{sessionTotal}</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Accuracy</span>
+                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Точность</span>
                 <span style={{ fontSize: 20, fontFamily: 'var(--font-sans)', color: accuracy >= 80 ? 'var(--teal)' : accuracy >= 50 ? 'var(--amber)' : 'var(--rust)', fontWeight: 600 }}>{accuracy}%</span>
               </div>
             </div>
           </div>
 
           <div className="rail-card">
-            <div className="rt"><span>PLAYER STATUS</span><span className="grow" /></div>
+            <div className="rt"><span>СТАТУС ИГРОКА</span><span className="grow" /></div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12 }}>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Streak</span>
+                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Серия</span>
                 <span style={{ fontSize: 20, fontFamily: 'var(--font-sans)', color: 'var(--amber)', fontWeight: 600 }}>{streak}</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Focus</span>
+                <span style={{ fontSize: 9, fontFamily: 'var(--font-mono)', color: 'var(--ink-05)', textTransform: 'uppercase' }}>Фокус</span>
                 <span style={{ fontSize: 20, fontFamily: 'var(--font-sans)', color: currentFocus < 5 ? 'var(--rust)' : 'var(--ink-01)', fontWeight: 600 }}>{currentFocus} <span style={{ fontSize: 12 }}>EP</span></span>
               </div>
             </div>
           </div>
-          
+
           <div className="rail-card" style={{ background: 'var(--bg-02)', border: '1px dashed var(--line)' }}>
-            <div className="rt"><span>TIPS</span><span className="grow" /></div>
+            <div className="rt"><span>СОВЕТЫ</span><span className="grow" /></div>
             <div style={{ fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.5, marginTop: 8 }}>
-              Quick Quiz is a great way to farm EXP and memorize specifics before attempting high-stakes Arena runs!
+              Quick Quiz — отличный способ фармить EXP и запоминать детали перед рискованными прогонами на Арене!
             </div>
           </div>
         </div>
@@ -182,7 +182,7 @@ export const TrainingPage = () => {
             {selectedCategories.length > 0 && <span className="sub">· {selectedCategories.join(', ')}</span>}
             <span className="grow"></span>
             <div className="hd-stats">
-              <div className="hd-stat"><span className="sl">Focus</span><span className={`sv${currentFocus < 5 ? ' rust' : ' amber'}`}>{currentFocus}</span></div>
+              <div className="hd-stat"><span className="sl">Фокус</span><span className={`sv${currentFocus < 5 ? ' rust' : ' amber'}`}>{currentFocus}</span></div>
             </div>
           </div>
 
@@ -195,9 +195,9 @@ export const TrainingPage = () => {
             {/* Focus empty state */}
             {currentFocus === 0 ? (
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 40, textAlign: 'center', background: 'var(--bg-deepwell)' }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: 'var(--rust)', letterSpacing: '0.14em' }}>FOCUS DEPLETED</div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: 'var(--rust)', letterSpacing: '0.14em' }}>ФОКУС ИСЧЕРПАН</div>
                 <div style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 600, color: 'var(--ink-00)' }}>0 / {MAX_FOCUS_CAPACITY} EP</div>
-                <button className="cta-jumbo" onClick={() => setCurrentView('tavern')}>Visit Tavern <span className="arrow">›</span></button>
+                <button className="cta-jumbo" onClick={() => setCurrentView('tavern')}>Посетить Tavern <span className="arrow">›</span></button>
               </div>
             ) : (
               <>
@@ -219,11 +219,11 @@ export const TrainingPage = () => {
                       explain(currentQuiz.question, wrongText, correctText);
                     }}
                     onNext={handleNext}
-                    nextButtonText="Next Question ›"
+                    nextButtonText="Следующий вопрос ›"
                     categoryLabel={currentQuiz.category}
                     footerExtra={
                       <button className="btn btn-ghost btn-sm" onClick={loadRandomQuiz} style={{ color: 'var(--ink-05)', fontSize: 10, marginLeft: 'auto' }}>
-                        SKIP
+                        ПРОПУСК
                       </button>
                     }
                   />

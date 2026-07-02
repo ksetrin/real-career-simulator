@@ -37,7 +37,7 @@ const labelStyle = {
 export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
   const [activeTab, setActiveTab]             = useState<'connection' | 'voice' | 'storage'>('connection');
   const [importString, setImportString]       = useState('');
-  const [copyStatus, setCopyStatus]           = useState('Copy to Clipboard');
+  const [copyStatus, setCopyStatus]           = useState('Скопировать в буфер обмена');
   const [providerToDelete, setProviderToDelete] = useState<LLMProvider | null>(null);
   const [showImportConfirm, setShowImportConfirm] = useState(false);
 
@@ -57,8 +57,8 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(currentSave);
-    setCopyStatus('Copied!');
-    setTimeout(() => setCopyStatus('Copy to Clipboard'), 2000);
+    setCopyStatus('Скопировано!');
+    setTimeout(() => setCopyStatus('Скопировать в буфер обмена'), 2000);
   };
 
   const toggleProvider = (providerId: string) => {
@@ -82,13 +82,13 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
   };
 
   const handleAddCustom = () => {
-    addProvider({ id: '', name: 'Custom Provider', baseUrl: 'http://localhost:1234/v1/chat/completions', defaultModel: 'local-model', requiresKey: false });
+    addProvider({ id: '', name: 'Свой провайдер', baseUrl: 'http://localhost:1234/v1/chat/completions', defaultModel: 'local-model', requiresKey: false });
   };
 
   const TABS: { id: 'connection' | 'voice' | 'storage'; label: string }[] = [
     { id: 'connection', label: 'Oracle' },
-    { id: 'voice',      label: 'Voice'  },
-    { id: 'storage',    label: 'Storage'},
+    { id: 'voice',      label: 'Голос'  },
+    { id: 'storage',    label: 'Хранилище'},
   ];
 
   return (
@@ -129,10 +129,10 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
           <div className="warning-stripes thin" style={{ width: 40, flexShrink: 0 }} />
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', color: 'var(--amber)', fontWeight: 700, textTransform: 'uppercase' }}>
-              VAULT · SYSTEM
+              VAULT · СИСТЕМА
             </div>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.01em' }}>
-              System Settings
+              Настройки системы
             </div>
           </div>
           <span style={{ flex: 1 }} />
@@ -186,7 +186,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
               {/* Fallback priority */}
               {activeProviders.length > 0 && (
                 <div className="rail-card">
-                  <div className="rt"><span>FALLBACK PRIORITY ORDER</span></div>
+                  <div className="rt"><span>ПОРЯДОК ПРИОРИТЕТА FALLBACK</span></div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {activeProviders.map((providerId, idx) => {
                       const provider = providers.find(p => p.id === providerId);
@@ -206,7 +206,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
 
               {/* Provider configs */}
               <div>
-                <div className="t-eyebrow" style={{ marginBottom: 10 }}>Dynamic Providers ({providers.length})</div>
+                <div className="t-eyebrow" style={{ marginBottom: 10 }}>Провайдеры ({providers.length})</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                   {providers.map(provider => {
                     const isActive    = activeProviders.includes(provider.id);
@@ -235,22 +235,22 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                             {isActive ? 'ACTIVE IN SEQUENCE' : 'INACTIVE'}
                           </span>
                           <span style={{ flex: 1 }} />
-                          <button className="btn btn-rust btn-sm" onClick={() => setProviderToDelete(provider)}>Delete</button>
+                          <button className="btn btn-rust btn-sm" onClick={() => setProviderToDelete(provider)}>Удалить</button>
                         </div>
 
                         {/* Inputs grid */}
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 10 }}>
                           <div>
-                            <label style={labelStyle}>Provider Name</label>
-                            <input type="text" value={provider.name} onChange={e => updateProvider(provider.id, { name: e.target.value })} style={inputStyle} placeholder="Name..." />
+                            <label style={labelStyle}>Название провайдера</label>
+                            <input type="text" value={provider.name} onChange={e => updateProvider(provider.id, { name: e.target.value })} style={inputStyle} placeholder="Название..." />
                           </div>
                           <div>
-                            <label style={labelStyle}>Default Model</label>
-                            <input type="text" value={provider.defaultModel} onChange={e => updateProvider(provider.id, { defaultModel: e.target.value })} style={inputStyle} placeholder="Model name..." />
+                            <label style={labelStyle}>Модель по умолчанию</label>
+                            <input type="text" value={provider.defaultModel} onChange={e => updateProvider(provider.id, { defaultModel: e.target.value })} style={inputStyle} placeholder="Название модели..." />
                           </div>
                         </div>
                         <div style={{ marginBottom: 10 }}>
-                          <label style={labelStyle}>Base Endpoint URL</label>
+                          <label style={labelStyle}>Базовый URL endpoint</label>
                           <input type="text" value={provider.baseUrl} onChange={e => updateProvider(provider.id, { baseUrl: e.target.value })} style={inputStyle} placeholder="https://..." />
                         </div>
                         <div style={{ paddingTop: 10, borderTop: '1px dashed var(--line)' }}>
@@ -261,10 +261,10 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                               onChange={e => updateProvider(provider.id, { requiresKey: e.target.checked })}
                               style={{ accentColor: 'var(--amber)', width: 13, height: 13 }}
                             />
-                            <span style={labelStyle}>Requires API Key</span>
+                            <span style={labelStyle}>Требуется API-ключ</span>
                           </label>
                           {provider.requiresKey && (
-                            <input type="password" value={providerKeys[provider.id] || ''} onChange={e => setProviderKey(provider.id, e.target.value)} placeholder={`${provider.name} API Key...`} style={{ ...inputStyle, marginTop: 8 }} />
+                            <input type="password" value={providerKeys[provider.id] || ''} onChange={e => setProviderKey(provider.id, e.target.value)} placeholder={`API-ключ ${provider.name}...`} style={{ ...inputStyle, marginTop: 8 }} />
                           )}
                         </div>
                       </div>
@@ -281,7 +281,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                   borderStyle: 'dashed', padding: '12px',
                 }}
               >
-                + Add Custom Provider Network
+                + Добавить свой провайдер
               </button>
             </div>
           )}
@@ -290,8 +290,8 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
           {activeTab === 'voice' && (
             <div>
               <div className="instruction" style={{ marginBottom: 16 }}>
-                <div className="lbl">Voice Input</div>
-                <div className="body">Configure speech-to-text for arena voice answers. Supports browser STT, Groq Whisper API, and local Transformers.js.</div>
+                <div className="lbl">Голосовой ввод</div>
+                <div className="body">Настройка распознавания речи для голосовых ответов на Арене. Поддержка Browser STT, Groq Whisper API и локального Transformers.js.</div>
               </div>
               <VoiceSettingsSection />
             </div>
@@ -302,7 +302,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
 
               <div className="rail-card">
-                <div className="rt"><span>EXPORT SAVE PROTOCOL</span></div>
+                <div className="rt"><span>ПРОТОКОЛ ЭКСПОРТА СОХРАНЕНИЯ</span></div>
                 <textarea
                   readOnly value={currentSave}
                   style={{ ...inputStyle, height: 80, resize: 'none', marginBottom: 8, fontSize: 10, color: 'var(--ink-04)' }}
@@ -315,14 +315,14 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
               <CloudSyncManager />
 
               <div className="rail-card" style={{ borderLeft: '3px solid var(--rust)' }}>
-                <div className="rt"><span style={{ color: 'var(--rust)' }}>IMPORT EXTERNAL NODE</span></div>
+                <div className="rt"><span style={{ color: 'var(--rust)' }}>ИМПОРТ ВНЕШНЕГО УЗЛА</span></div>
                 <div className="instruction" style={{ marginBottom: 10 }}>
-                  <div className="lbl">Warning</div>
+                  <div className="lbl">Предупреждение</div>
                   <div className="body">Импорт <em>полностью перезапишет</em> текущий прогресс. Сначала сохрани экспорт!</div>
                 </div>
                 <textarea
                   value={importString} onChange={e => setImportString(e.target.value)}
-                  placeholder="Paste Base64 save string..."
+                  placeholder="Вставьте строку сохранения Base64..."
                   style={{ ...inputStyle, height: 72, resize: 'none', marginBottom: 8, fontSize: 10 }}
                 />
                 <button
@@ -331,7 +331,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
                   disabled={!importString.trim()}
                   style={{ width: '100%', justifyContent: 'center', opacity: importString.trim() ? 1 : 0.4 }}
                 >
-                  Import &amp; Overwrite Save
+                  Импортировать и перезаписать сохранение
                 </button>
               </div>
 
@@ -342,7 +342,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
         {/* Footer */}
         <div style={{ padding: '10px 20px', borderTop: '1px solid var(--bg-00)', background: 'var(--bg-01)', flexShrink: 0, textAlign: 'center' }}>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-05)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-            Data encrypted via Nomad Protocol v1.0
+            Данные шифруются через Nomad Protocol v1.0
           </span>
         </div>
       </div>
@@ -352,7 +352,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
         <div style={{ position: 'fixed', inset: 0, zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--ink-00) 70%, transparent)', backdropFilter: 'blur(4px)' }}>
           <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 380, width: '100%', textAlign: 'center' as const }}>
             <div className="warning-stripes" style={{ marginBottom: 16 }} />
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>Delete Provider?</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 8 }}>Удалить провайдера?</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-01)', marginBottom: 10, padding: '6px 12px', background: 'var(--bg-deepwell)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)' }}>
               {providerToDelete.name}
             </div>
@@ -360,8 +360,8 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
               API ключи и конфигурация провайдера будут удалены с устройства. Действие необратимо.
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
-              <button className="btn btn-ghost" onClick={() => setProviderToDelete(null)}>Cancel</button>
-              <button className="btn btn-rust" onClick={() => { deleteProvider(providerToDelete.id); setProviderToDelete(null); }}>Delete</button>
+              <button className="btn btn-ghost" onClick={() => setProviderToDelete(null)}>Отмена</button>
+              <button className="btn btn-rust" onClick={() => { deleteProvider(providerToDelete.id); setProviderToDelete(null); }}>Удалить</button>
             </div>
           </div>
         </div>
@@ -372,7 +372,7 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
         <div style={{ position: 'fixed', inset: 0, zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--ink-00) 70%, transparent)', backdropFilter: 'blur(4px)' }}>
           <div style={{ background: 'var(--bg-01)', border: '1px solid var(--rust-dim)', borderRadius: 'var(--r-lg)', padding: 28, maxWidth: 380, width: '100%', textAlign: 'center' as const }}>
             <div className="warning-stripes" style={{ marginBottom: 16 }} />
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 10 }}>Overwrite All Progress?</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--rust)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 10 }}>Перезаписать весь прогресс?</div>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-02)', lineHeight: 1.55, marginBottom: 8 }}>
               <strong>Внимание!</strong> Весь текущий прогресс — кристаллы, опыт, навыки, история ответов — будет <strong>необратимо</strong> перезаписан.
             </div>
@@ -380,8 +380,8 @@ export const SettingsModal = ({ show, onClose }: SettingsModalProps) => {
               Убедись что сохранил текущий экспорт перед импортом.
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
-              <button className="btn btn-ghost" onClick={() => setShowImportConfirm(false)}>Cancel</button>
-              <button className="btn btn-rust" onClick={() => { importSave(importString); setShowImportConfirm(false); }}>Import & Overwrite</button>
+              <button className="btn btn-ghost" onClick={() => setShowImportConfirm(false)}>Отмена</button>
+              <button className="btn btn-rust" onClick={() => { importSave(importString); setShowImportConfirm(false); }}>Импортировать и перезаписать</button>
             </div>
           </div>
         </div>

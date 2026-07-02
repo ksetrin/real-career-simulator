@@ -73,9 +73,9 @@ export const VoiceTextarea = ({
       
       {voiceError && (
         <div className="verdict-box crit" style={{ flexShrink: 0, marginTop: 8 }}>
-          <div className="k">Error</div>
+          <div className="k">Ошибка</div>
           <div className="v" style={{ color: 'var(--rust)', fontSize: 12 }}>
-            Voice: {voiceError}
+            Голос: {voiceError}
           </div>
         </div>
       )}

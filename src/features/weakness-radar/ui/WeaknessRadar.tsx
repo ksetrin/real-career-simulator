@@ -39,7 +39,7 @@ export const WeaknessRadar = () => {
           fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 800,
           textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)'
         }}>
-          ▣ Interview Readiness Report
+          ▣ Отчёт о готовности к интервью
         </h2>
         <select
           value={targetRole}
@@ -47,7 +47,7 @@ export const WeaknessRadar = () => {
           className="v-input"
           style={{ padding: '4px 8px', fontSize: 10, height: 'auto', width: 'auto' }}
         >
-          <option value="">All categories</option>
+          <option value="">Все категории</option>
           {ROLES.map(r => (
             <option key={r.id} value={r.id}>{r.label}</option>
           ))}
@@ -57,7 +57,7 @@ export const WeaknessRadar = () => {
       {readiness.length === 0 ? (
         <div style={{ padding: '32px 0', textAlign: 'center' }}>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: 14, color: 'var(--ink-04)' }}>
-            Answer questions on the Arena to build your skill radar.
+            Отвечай на вопросы на Арене, чтобы построить радар навыков.
           </p>
         </div>
       ) : (
@@ -72,20 +72,20 @@ export const WeaknessRadar = () => {
                     fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
                     color: 'var(--teal)', textTransform: 'uppercase', letterSpacing: '0.15em'
                   }}>
-                    {activeRole?.label} Readiness
+                    Готовность: {activeRole?.label}
                   </span>
                   <div style={{
                     fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800,
                     color: overall >= 70 ? 'var(--teal)' : overall >= 40 ? 'var(--amber)' : 'var(--rust)'
                   }}>{roleReadiness}%</div>
-                  <span style={{ fontSize: 8, color: 'var(--ink-04)' }}>Overall: {overall}%</span>
+                  <span style={{ fontSize: 8, color: 'var(--ink-04)' }}>Всего: {overall}%</span>
                 </>
               ) : (
                 <>
                   <span style={{
                     fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
                     color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
-                  }}>Overall Readiness</span>
+                  }}>Общая готовность</span>
                   <div style={{
                     fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 800,
                     color: overall >= 70 ? 'var(--teal)' : overall >= 40 ? 'var(--amber)' : 'var(--rust)'
@@ -101,10 +101,10 @@ export const WeaknessRadar = () => {
               fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
               color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 12
             }}>
-              Top Weaknesses
+              Топ слабых мест
             </h3>
             {weaknesses.length === 0 ? (
-              <p style={{ fontSize: 12, color: 'var(--ink-04)' }}>No weak spots detected yet.</p>
+              <p style={{ fontSize: 12, color: 'var(--ink-04)' }}>Слабые места пока не обнаружены.</p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {weaknesses.map((w, idx) => (
@@ -136,7 +136,7 @@ export const WeaknessRadar = () => {
                   fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
                   color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 8
                 }}>
-                  All Categories ({readiness.length})
+                  Все категории ({readiness.length})
                 </h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {readiness.map(r => {

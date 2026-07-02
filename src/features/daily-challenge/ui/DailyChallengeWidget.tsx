@@ -42,7 +42,7 @@ export const DailyChallengeWidget = ({ onStart }: Props) => {
             </span>
             {streak > 0 && (
               <span className="pill-tag rust" style={{ padding: '2px 6px' }}>
-                ◈ {streak}d active
+                ◈ {streak}д активно
               </span>
             )}
           </div>
@@ -50,21 +50,21 @@ export const DailyChallengeWidget = ({ onStart }: Props) => {
             <h3 style={{
               fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)',
               marginBottom: 4
-            }}>Completed today!</h3>
+            }}>Выполнено сегодня!</h3>
           ) : (
             <h3 style={{
               fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)',
               marginBottom: 4
-            }}>Question of the Day</h3>
+            }}>Вопрос дня</h3>
           )}
           <p style={{
             fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.6
           }}>
             {isCompleted
-              ? 'Come back tomorrow for a new challenge.'
+              ? 'Возвращайся завтра за новым заданием.'
               : inBonus
-                ? <><span style={{ fontWeight: 700, color: 'var(--amber)' }}><Icons.Energy /> Bonus active: +{DAILY_CHALLENGE_BONUS_GOLD}◈</span> — first 2 hours of the day!</>
-                : <>Answer today's question for <span style={{ fontWeight: 600, color: 'var(--rust)' }}>+{DAILY_CHALLENGE_STANDARD_GOLD}◈</span>. No Focus cost.</>
+                ? <><span style={{ fontWeight: 700, color: 'var(--amber)' }}><Icons.Energy /> Бонус активен: +{DAILY_CHALLENGE_BONUS_GOLD}◈</span> — первые 2 часа дня!</>
+                : <>Ответь на сегодняшний вопрос за <span style={{ fontWeight: 600, color: 'var(--rust)' }}>+{DAILY_CHALLENGE_STANDARD_GOLD}◈</span>. Фокус не тратится.</>
             }
           </p>
         </div>
@@ -74,7 +74,7 @@ export const DailyChallengeWidget = ({ onStart }: Props) => {
             className={`btn ${inBonus ? 'btn-amber' : 'btn-ghost'}`}
             style={{ flexShrink: 0, padding: '10px 20px', fontSize: 10, ...(inBonus ? {} : { color: 'var(--rust)', border: '1px solid var(--rust)' }) }}
           >
-            Start →
+            Начать →
           </button>
         )}
       </div>

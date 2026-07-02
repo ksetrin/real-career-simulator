@@ -12,15 +12,15 @@ export const CloudSyncManager = () => {
   } = useCloudSync();
 
   const [inputCode, setInputCode] = useState('');
-  const [copyStatus, setCopyStatus] = useState('Copy Code');
+  const [copyStatus, setCopyStatus] = useState('Скопировать код');
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'done'>('idle');
   const [isLinking, setIsLinking] = useState(false);
 
   const handleCopy = () => {
     if (!syncCode) return;
     navigator.clipboard.writeText(syncCode);
-    setCopyStatus('Copied!');
-    setTimeout(() => setCopyStatus('Copy Code'), 2000);
+    setCopyStatus('Скопировано!');
+    setTimeout(() => setCopyStatus('Скопировать код'), 2000);
   };
 
   const handleManualPush = async () => {
@@ -40,11 +40,11 @@ export const CloudSyncManager = () => {
       if (success) {
         setInputCode('');
       } else {
-        alert('Failed to connect. Please check your Sync Code and network.');
+        alert('Не удалось подключиться. Проверь код синхронизации и сеть.');
       }
     } catch (err) {
       console.error(err);
-      alert('Error linking device.');
+      alert('Ошибка подключения устройства.');
     } finally {
       setIsLinking(false);
     }
@@ -64,11 +64,11 @@ export const CloudSyncManager = () => {
           <span style={{
             fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 800,
             color: 'var(--ink-03)', textTransform: 'uppercase', letterSpacing: '0.15em', display: 'block'
-          }}>Cloud Synchronization</span>
+          }}>Облачная синхронизация</span>
           <span style={{
             fontFamily: 'var(--font-mono)', fontSize: 8, color: 'var(--ink-04)',
             textTransform: 'uppercase', letterSpacing: '0.15em'
-          }}>Nomad Link protocol (Optional)</span>
+          }}>Протокол Nomad Link (опционально)</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{
@@ -80,7 +80,7 @@ export const CloudSyncManager = () => {
             fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700,
             color: isConnected ? 'var(--teal)' : 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.1em'
           }}>
-            {isConnected ? 'Connected' : 'Offline Mode'}
+            {isConnected ? 'Подключено' : 'Офлайн режим'}
           </span>
         </div>
       </div>
@@ -91,7 +91,7 @@ export const CloudSyncManager = () => {
             <p style={{
               fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--ink-03)', lineHeight: 1.6
             }}>
-              Your save state is linked to the cloud. You can copy the code below to link other devices and share progress automatically.
+              Твоё сохранение привязано к облаку. Скопируй код ниже, чтобы привязать другие устройства и автоматически делиться прогрессом.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, alignItems: 'center' }}>
@@ -108,7 +108,7 @@ export const CloudSyncManager = () => {
                 className="btn btn-ghost"
                 style={{ padding: '10px 0', fontSize: 9, justifyContent: 'center' }}
               >
-                {copyStatus === 'Copied!' ? '[COPIED] ✦' : 'Copy Code ›'}
+                {copyStatus === 'Скопировано!' ? '[СКОПИРОВАНО] ✦' : 'Скопировать код ›'}
               </button>
             </div>
 
@@ -122,7 +122,7 @@ export const CloudSyncManager = () => {
                   opacity: syncStatus !== 'idle' ? 0.5 : 1
                 }}
               >
-                {syncStatus === 'syncing' ? 'Syncing... ✦' : syncStatus === 'done' ? '✓ Synced' : 'Push Progress ›'}
+                {syncStatus === 'syncing' ? 'Синхронизация... ✦' : syncStatus === 'done' ? '✓ Синхронизировано' : 'Отправить прогресс ›'}
               </button>
 
               <button
@@ -133,7 +133,7 @@ export const CloudSyncManager = () => {
                   color: 'var(--rust)', border: '1px solid var(--rust)'
                 }}
               >
-                断 Disconnect Link
+                断 Отключить связь
               </button>
             </div>
           </div>
@@ -142,7 +142,7 @@ export const CloudSyncManager = () => {
             <p style={{
               fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--ink-04)', lineHeight: 1.6
             }}>
-              Generate a unique Sync Code to upload your progress, or enter a code from another device to sync your states.
+              Сгенерируй уникальный код синхронизации, чтобы загрузить прогресс, или введи код с другого устройства для синхронизации.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -152,7 +152,7 @@ export const CloudSyncManager = () => {
                 className="btn btn-blue"
                 style={{ width: '100%', padding: '12px 0', fontSize: 10, justifyContent: 'center' }}
               >
-                Generate New Sync Room ›
+                Создать новую комнату синхронизации ›
               </button>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>
@@ -160,7 +160,7 @@ export const CloudSyncManager = () => {
                 <span style={{
                   fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 800, color: 'var(--ink-04)',
                   textTransform: 'uppercase', letterSpacing: '0.15em'
-                }}>Or Link Existing</span>
+                }}>Или привязать существующую</span>
                 <div style={{ height: 1, background: 'var(--line-soft)', flex: 1 }} />
               </div>
 
@@ -170,7 +170,7 @@ export const CloudSyncManager = () => {
                   type="text"
                   value={inputCode}
                   onChange={(e) => setInputCode(e.target.value.toUpperCase())}
-                  placeholder="ENTER SYNC CODE..."
+                  placeholder="ВВЕДИ КОД СИНХРОНИЗАЦИИ..."
                   maxLength={6}
                   className="v-input"
                   style={{
@@ -187,7 +187,7 @@ export const CloudSyncManager = () => {
                     opacity: isLinking || !inputCode.trim() || inputCode.trim().length < 4 ? 0.3 : 1
                   }}
                 >
-                  {isLinking ? 'Linking...' : 'Link Device'}
+                  {isLinking ? 'Подключение...' : 'Привязать устройство'}
                 </button>
               </form>
             </div>

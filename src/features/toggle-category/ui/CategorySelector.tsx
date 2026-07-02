@@ -10,23 +10,23 @@ const allQuestions = allQuestionsData as Question[];
 const CATEGORY_NAMES: Record<string, string> = {
   javascript: 'JavaScript',
   typescript: 'TypeScript',
-  react: 'React Core',
+  react: 'React (основы)',
   react_native: 'React Native',
-  css: 'CSS & Styling',
-  web_basics: 'Web Basics',
-  architecture: 'Architecture',
-  performance: 'Performance',
-  testing: 'Testing & QA',
-  soft_skills: 'Soft Skills',
+  css: 'CSS и стили',
+  web_basics: 'Основы веба',
+  architecture: 'Архитектура',
+  performance: 'Производительность',
+  testing: 'Тестирование и QA',
+  soft_skills: 'Софт-скиллы',
   system_design: 'System Design',
-  ai: 'AI & LLMs',
+  ai: 'ИИ и LLM',
   node: 'Node.js',
-  databases: 'Databases',
-  algorithms: 'Algorithms',
+  databases: 'Базы данных',
+  algorithms: 'Алгоритмы',
   devops: 'DevOps',
   vue: 'Vue.js',
   next: 'Next.js',
-  security: 'Web Security',
+  security: 'Веб-безопасность',
 };
 
 export const CategorySelector: React.FC = () => {
@@ -54,14 +54,14 @@ export const CategorySelector: React.FC = () => {
     <>
       <div className="rail-card">
         <div className="rt">
-          <span>CATEGORIES</span>
+          <span>КАТЕГОРИИ</span>
           <span className="grow"></span>
-          <button 
-            className="btn btn-ghost" 
-            onClick={handleToggleAll} 
+          <button
+            className="btn btn-ghost"
+            onClick={handleToggleAll}
             style={{ fontSize: 11, padding: '2px 6px', minWidth: 'auto', height: 20 }}
           >
-            {selectedCategories.length === categories.length ? 'None' : 'All'}
+            {selectedCategories.length === categories.length ? 'Ничего' : 'Все'}
           </button>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3, maxHeight: 200, overflowY: 'auto', marginTop: 6 }}>
@@ -82,13 +82,13 @@ export const CategorySelector: React.FC = () => {
           })}
         </div>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-05)', marginTop: 6, letterSpacing: '0.06em' }}>
-          {selectedCategories.length} categories selected
+          выбрано категорий: {selectedCategories.length}
         </div>
       </div>
 
       <div className="rail-card">
         <div className="rt">
-          <span>DIFFICULTY TIERS</span>
+          <span>УРОВНИ СЛОЖНОСТИ</span>
           <span className="grow"></span>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
@@ -109,7 +109,7 @@ export const CategorySelector: React.FC = () => {
                   filter: isLocked ? 'grayscale(1)' : 'none'
                 }}
                 disabled={isLocked}
-                title={isLocked ? `Unlocks at level ${(tier - 1) * TIER_UNLOCK_EVERY_N_LEVELS + 1}` : `Filter by Tier ${tier}`}
+                title={isLocked ? `Открывается на уровне ${(tier - 1) * TIER_UNLOCK_EVERY_N_LEVELS + 1}` : `Фильтр по уровню ${tier}`}
               >
                 T{tier}
               </button>

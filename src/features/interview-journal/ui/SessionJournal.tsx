@@ -17,13 +17,13 @@ export const SessionJournal = () => {
           textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)',
           paddingBottom: 12, borderBottom: '1px solid var(--line-soft)'
         }}>
-          ▣ Session Journal · Today
+          ▣ Журнал сессии · Сегодня
         </h2>
         <p style={{
           fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-04)',
           textAlign: 'center', padding: '16px 0', marginTop: 16
         }}>
-          No answers yet today. Head to the Arena to start your session.
+          Сегодня пока нет ответов. Иди на Арену, чтобы начать сессию.
         </p>
       </div>
     );
@@ -35,9 +35,9 @@ export const SessionJournal = () => {
     : 'var(--ink-03)';
 
   const improvementText = report.improvement === null ? '—'
-    : report.improvement > 0 ? `+${report.improvement} vs yesterday`
-    : report.improvement < 0 ? `${report.improvement} vs yesterday`
-    : '= same as yesterday';
+    : report.improvement > 0 ? `+${report.improvement} к вчера`
+    : report.improvement < 0 ? `${report.improvement} к вчера`
+    : '= как вчера';
 
   return (
     <div style={{
@@ -52,7 +52,7 @@ export const SessionJournal = () => {
           fontFamily: 'var(--font-display)', fontSize: 14, fontWeight: 800,
           textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-00)'
         }}>
-          ▣ Session Journal · Today
+          ▣ Журнал сессии · Сегодня
         </h2>
         <span style={{
           fontFamily: 'var(--font-mono)', fontSize: 10, fontWeight: 700, color: improvementColor
@@ -63,10 +63,10 @@ export const SessionJournal = () => {
         marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12
       }}>
         {[
-          { label: 'Answered', value: report.totalAnswered, color: 'var(--ink-00)' },
-          { label: 'Avg Score', value: `${report.avgScore}%`, color: report.avgScore >= 80 ? 'var(--teal)' : report.avgScore >= 60 ? 'var(--blue)' : 'var(--rust)' },
-          { label: '✓ Perfect', value: report.perfectCount, color: 'var(--teal)' },
-          { label: '✗ Failed', value: report.failCount, color: report.failCount > 0 ? 'var(--rust)' : 'var(--ink-04)' },
+          { label: 'Отвечено', value: report.totalAnswered, color: 'var(--ink-00)' },
+          { label: 'Средний балл', value: `${report.avgScore}%`, color: report.avgScore >= 80 ? 'var(--teal)' : report.avgScore >= 60 ? 'var(--blue)' : 'var(--rust)' },
+          { label: '✓ Идеально', value: report.perfectCount, color: 'var(--teal)' },
+          { label: '✗ Провалено', value: report.failCount, color: report.failCount > 0 ? 'var(--rust)' : 'var(--ink-04)' },
         ].map(stat => (
           <div key={stat.label} style={{
             textAlign: 'center', padding: 12, background: 'var(--bg-03)',
@@ -89,7 +89,7 @@ export const SessionJournal = () => {
             <span style={{
               fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: 'var(--ink-04)',
               textTransform: 'uppercase', letterSpacing: '0.15em', display: 'block', marginBottom: 4
-            }}>Top Focus</span>
+            }}>Основной фокус</span>
             <span className="pill-tag blue">
               {CATEGORY_LABELS[report.topCategory] ?? report.topCategory}
             </span>
@@ -99,7 +99,7 @@ export const SessionJournal = () => {
               <span style={{
                 fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 700, color: 'var(--ink-04)',
                 textTransform: 'uppercase', letterSpacing: '0.15em', display: 'block', marginBottom: 4
-              }}>Also practiced</span>
+              }}>Также практиковал</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'flex-end', maxWidth: 160 }}>
                 {report.categoriesPracticed.filter(c => c !== report.topCategory).slice(0, 3).map(c => (
                   <span key={c} className="pill-tag ghost" style={{ fontSize: 8 }}>

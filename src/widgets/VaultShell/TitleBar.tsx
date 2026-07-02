@@ -79,7 +79,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
       {/* Stat cells */}
       <div className="tb-stats">
         <div className="tb-cell">
-          <div className="key"><span className="dotmini amber" />Focus</div>
+          <div className="key"><span className="dotmini amber" />Фокус</div>
           <div className="val amber">
             {currentFocus}<span className="u">/ {MAX_FOCUS_CAPACITY} ep</span>
           </div>
@@ -102,7 +102,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
           <div className="val">{gold.toLocaleString()}</div>
         </div>
         <div className="tb-cell">
-          <div className="key"><span className="dotmini rust" />Debt</div>
+          <div className="key"><span className="dotmini rust" />Долг</div>
           <div className={`val${debtCritical ? ' rust' : ''}`}>
             {techDebt}<span className="u">/ {TECH_DEBT_THRESHOLD}</span>
           </div>
@@ -118,7 +118,7 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
         
         <button
           onClick={onHelpClick}
-          title="Help & Encyclopedia"
+          title="Справка и энциклопедия"
           className="tb-icon-btn"
           style={{ marginRight: '-4px' }}
         >
@@ -127,14 +127,14 @@ export const TitleBar = ({ onHelpClick }: TitleBarProps) => {
 
         <button
           onClick={() => setCurrentView('settings')}
-          title="Settings"
+          title="Настройки"
           className="tb-icon-btn"
         >
           <GearIcon />
         </button>
         <div className="tb-op">
           <div className="tag">
-            <span className="name">Operator</span>
+            <span className="name">Оператор</span>
             <span className="rank">L {level} · {getLevelTitle(level)}</span>
           </div>
           <div className="badge-id">{initial}</div>

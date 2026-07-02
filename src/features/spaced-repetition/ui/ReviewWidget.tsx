@@ -36,22 +36,22 @@ export const ReviewWidget = ({ onStart }: Props) => {
             textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--blue)',
             display: 'block', marginBottom: 4
           }}>
-            Spaced Repetition
+            Повторение по интервалам
           </span>
           <h3 style={{
             fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--ink-00)',
             marginBottom: 4
           }}>
-            {due.length} question{due.length !== 1 ? 's' : ''} due for review
+            К повтору: {due.length} вопрос(ов)
           </h3>
           <p style={{
             fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-03)', lineHeight: 1.6
           }}>
-            Reinforces long-term memory.{' '}
-            <span style={{ fontWeight: 600, color: 'var(--blue)' }}>No Focus cost.</span>
+            Закрепляет долгосрочную память.{' '}
+            <span style={{ fontWeight: 600, color: 'var(--blue)' }}>Фокус не тратится.</span>
             {longTermCount > 0 && (
               <span style={{ marginLeft: 8, color: 'var(--teal)', fontWeight: 600 }}>
-                ◈ {longTermCount} in long-term memory
+                ◈ {longTermCount} в долгосрочной памяти
               </span>
             )}
           </p>
@@ -61,7 +61,7 @@ export const ReviewWidget = ({ onStart }: Props) => {
           className="btn btn-blue"
           style={{ flexShrink: 0, padding: '10px 20px', fontSize: 10 }}
         >
-          Start Review →
+          Начать повтор →
         </button>
       </div>
     </div>

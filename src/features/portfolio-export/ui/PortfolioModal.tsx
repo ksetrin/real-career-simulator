@@ -54,10 +54,10 @@ export const PortfolioModal = ({ show, onClose }: Props) => {
               fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 800,
               textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--ink-00)',
               marginBottom: 4
-            }}>Developer Profile</h2>
+            }}>Профиль разработчика</h2>
             <p style={{
               fontFamily: 'var(--font-sans)', fontSize: 10, color: 'var(--ink-04)'
-            }}>Copy and share your progress</p>
+            }}>Скопируй и поделись своим прогрессом</p>
           </div>
           <button
             onClick={onClose}
@@ -88,14 +88,14 @@ export const PortfolioModal = ({ show, onClose }: Props) => {
               border: copied ? '1px solid var(--teal)' : undefined
             }}
           >
-            {copied ? '✓ Copied to Clipboard!' : 'Copy to Clipboard'}
+            {copied ? '✓ Скопировано в буфер обмена!' : 'Скопировать в буфер обмена'}
           </button>
           <button
             onClick={onClose}
             className="btn btn-ghost"
             style={{ padding: '0 24px' }}
           >
-            Close
+            Закрыть
           </button>
         </div>
       </div>

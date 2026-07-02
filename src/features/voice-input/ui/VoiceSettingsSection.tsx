@@ -8,20 +8,20 @@ type VoiceEngine = 'browser' | 'api' | 'transformers';
 type VoiceLanguage = 'auto' | 'ru' | 'en';
 
 const ENGINE_LABELS: Record<VoiceEngine, string> = {
-  browser: 'Browser',
-  api: 'API Provider',
-  transformers: 'Transformers.js (local)',
+  browser: 'Браузер',
+  api: 'API-провайдер',
+  transformers: 'Transformers.js (локально)',
 };
 
 const LANGUAGE_LABELS: Record<VoiceLanguage, string> = {
-  auto: 'Auto',
+  auto: 'Авто',
   ru: 'Русский',
   en: 'English',
 };
 
 const MODEL_SIZE_LABELS: Record<ModelSize, string> = {
-  tiny: 'Tiny ~180MB',
-  small: 'Small ~1GB',
+  tiny: 'Крошечная ~180MB',
+  small: 'Малая ~1GB',
 };
 
 export const VoiceSettingsSection = () => {
@@ -77,14 +77,14 @@ export const VoiceSettingsSection = () => {
       <h3 style={{
         fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 800,
         color: 'var(--ink-03)', textTransform: 'uppercase', letterSpacing: '0.15em'
-      }}>Voice Recognition</h3>
+      }}>Распознавание голоса</h3>
 
       {/* Engine */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <p style={{
           fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 800,
           color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
-        }}>Engine</p>
+        }}>Движок</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {(Object.keys(ENGINE_LABELS) as VoiceEngine[]).map(engine => (
             <button
@@ -118,7 +118,7 @@ export const VoiceSettingsSection = () => {
           <p style={{
             fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 800,
             color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
-          }}>API Provider</p>
+          }}>API-провайдер</p>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
@@ -126,14 +126,14 @@ export const VoiceSettingsSection = () => {
                 fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
                 color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em',
                 display: 'block', marginBottom: 4
-              }}>Name</label>
+              }}>Название</label>
               <input
                 type="text"
                 value={localConfig.name}
                 onChange={e => setLocalConfig(c => ({ ...c, name: e.target.value }))}
                 className="v-input"
                 style={{ width: '100%' }}
-                placeholder="e.g. Groq"
+                placeholder="например, Groq"
               />
             </div>
             <div>
@@ -141,7 +141,7 @@ export const VoiceSettingsSection = () => {
                 fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
                 color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em',
                 display: 'block', marginBottom: 4
-              }}>Whisper Model</label>
+              }}>Модель Whisper</label>
               <input
                 type="text"
                 value={localConfig.model}
@@ -158,7 +158,7 @@ export const VoiceSettingsSection = () => {
               fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
               color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em',
               display: 'block', marginBottom: 4
-            }}>Audio Transcription URL</label>
+            }}>URL транскрибации аудио</label>
             <input
               type="text"
               value={localConfig.baseUrl}
@@ -174,14 +174,14 @@ export const VoiceSettingsSection = () => {
               fontFamily: 'var(--font-mono)', fontSize: 8, fontWeight: 700,
               color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em',
               display: 'block', marginBottom: 4
-            }}>API Key</label>
+            }}>API-ключ</label>
             <input
               type="password"
               value={localConfig.apiKey}
               onChange={e => setLocalConfig(c => ({ ...c, apiKey: e.target.value }))}
               className="v-input"
               style={{ width: '100%' }}
-              placeholder="API key..."
+              placeholder="API-ключ..."
             />
           </div>
 
@@ -191,13 +191,13 @@ export const VoiceSettingsSection = () => {
             className="btn btn-teal"
             style={{ width: '100%', justifyContent: 'center', marginTop: 4 }}
           >
-            Save Provider
+            Сохранить провайдера
           </button>
 
           {voiceApiConfig?.baseUrl && (
             <p style={{
               fontSize: 10, color: 'var(--teal)', fontWeight: 700, textAlign: 'center', marginTop: 4
-            }}>✓ Saved: {voiceApiConfig.name || voiceApiConfig.baseUrl}</p>
+            }}>✓ Сохранено: {voiceApiConfig.name || voiceApiConfig.baseUrl}</p>
           )}
         </div>
       )}
@@ -208,7 +208,7 @@ export const VoiceSettingsSection = () => {
           <p style={{
             fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 800,
             color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
-          }}>Model Size</p>
+          }}>Размер модели</p>
           <div style={{ display: 'flex', gap: 8 }}>
             {(Object.keys(MODEL_SIZE_LABELS) as ModelSize[]).map(size => (
               <button
@@ -226,7 +226,7 @@ export const VoiceSettingsSection = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             {modelReady ? (
               <>
-                <span style={{ fontSize: 10, color: 'var(--teal)', fontWeight: 700 }}>✓ Model loaded</span>
+                <span style={{ fontSize: 10, color: 'var(--teal)', fontWeight: 700 }}>✓ Модель загружена</span>
                 <button
                   type="button"
                   onClick={() => void handleClearCache()}
@@ -235,7 +235,7 @@ export const VoiceSettingsSection = () => {
                     background: 'none', border: 'none', cursor: 'pointer'
                   }}
                 >
-                  Clear cache
+                  Очистить кэш
                 </button>
               </>
             ) : (
@@ -246,7 +246,7 @@ export const VoiceSettingsSection = () => {
                 className="btn btn-ghost"
                 style={{ padding: '6px 12px', fontSize: 10, opacity: downloadProgress !== null ? 0.5 : 1 }}
               >
-                {downloadProgress !== null ? `Downloading... ${downloadProgress}%` : 'Download model'}
+                {downloadProgress !== null ? `Загрузка... ${downloadProgress}%` : 'Скачать модель'}
               </button>
             )}
           </div>
@@ -265,7 +265,7 @@ export const VoiceSettingsSection = () => {
         <p style={{
           fontFamily: 'var(--font-mono)', fontSize: 9, fontWeight: 800,
           color: 'var(--ink-04)', textTransform: 'uppercase', letterSpacing: '0.15em'
-        }}>Language</p>
+        }}>Язык</p>
         <div style={{ display: 'flex', gap: 8 }}>
           {(Object.keys(LANGUAGE_LABELS) as VoiceLanguage[]).map(lang => (
             <button

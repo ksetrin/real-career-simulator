@@ -22,8 +22,8 @@ export const AnswerPanel = ({
   evaluation,
   error,
   onClaim,
-  submitLabel = 'SUBMIT ANSWER ›',
-  claimLabel = 'CLAIM REWARD ›',
+  submitLabel = 'ОТПРАВИТЬ ОТВЕТ ›',
+  claimLabel = 'ЗАБРАТЬ НАГРАДУ ›',
 }: AnswerPanelProps) => {
   if (evaluation) {
     return <EvaluationResult evaluation={evaluation} onClaim={onClaim} claimLabel={claimLabel} userAnswer={userAnswer} />;
@@ -34,7 +34,7 @@ export const AnswerPanel = ({
       <VoiceTextarea
         value={userAnswer}
         onChangeValue={onAnswerChange}
-        placeholder="Formulate your answer..."
+        placeholder="Сформулируй свой ответ..."
         className="vault-input"
         disabled={isAnalyzing}
         style={{
@@ -55,7 +55,7 @@ export const AnswerPanel = ({
       />
       {error && (
         <div className="verdict-box crit">
-          <div className="k">Error</div>
+          <div className="k">Ошибка</div>
           <div className="v rust" style={{ fontSize: 12 }}>{error}</div>
         </div>
       )}
@@ -66,7 +66,7 @@ export const AnswerPanel = ({
           disabled={isAnalyzing || !userAnswer.trim()}
           style={{ padding: '0 24px', opacity: (isAnalyzing || !userAnswer.trim()) ? 0.4 : 1 }}
         >
-          {isAnalyzing ? 'ANALYZING...' : submitLabel}
+          {isAnalyzing ? 'АНАЛИЗ...' : submitLabel}
         </button>
       </div>
     </div>

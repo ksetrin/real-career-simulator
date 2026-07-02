@@ -20,13 +20,13 @@ export const SloganBand = () => {
       <b>Real Career Simulator</b>
       <span>·</span>
       {event && <><b>{event.name.toUpperCase()}</b> · {event.description}<span>·</span></>}
-      {streak > 0 && <>Streak day {streak} — keep deploying<span>·</span></>}
+      {streak > 0 && <>Серия день {streak} — продолжай в том же духе<span>·</span></>}
       <b>«A better engineer, today.»</b>
       <span>·</span>
       <b>Real Career Simulator</b>
       <span>·</span>
       {event && <><b>{event.name.toUpperCase()}</b> · {event.description}<span>·</span></>}
-      {streak > 0 && <>Streak day {streak} — keep deploying<span>·</span></>}
+      {streak > 0 && <>Серия день {streak} — продолжай в том же духе<span>·</span></>}
       <b>«A better engineer, today.»</b>
       <span>·</span>
     </>

@@ -45,7 +45,7 @@ export const FactionPreview = () => (
   {
     id: 'backend',
     name: 'Backend Brotherhood',
-    tagline: 'Node.js, Databases, Algorithms, Architecture',
+    tagline: 'Node.js, Базы данных, Алгоритмы, Архитектура',
     categories: ['node', 'databases', 'algorithms', 'architecture'],
     buffs: ['×1.10 ◈ в Arena за BE-вопросы', '+25% SQL/Postgres вопросов', '×1.10 скорость апгрейда команды'],
     color: 'var(--teal)', bed: 'var(--teal-bed)', dim: 'var(--teal-dim)', glow: 'var(--teal)', initial: 'BE',
@@ -66,7 +66,7 @@ const dbPool = await pg.connect({
   {
     id: 'devops',
     name: 'DevOps Division',
-    tagline: 'CI/CD, Docker, Cloud, Security',
+    tagline: 'CI/CD, Docker, Облако, Безопасность',
     categories: ['devops', 'security', 'databases'],
     buffs: ['×1.15 reward в Pressure Mode', '+30% DevOps/k8s вопросов', '−1 Tech Debt при ошибке'],
     color: 'var(--rust)', bed: 'var(--rust-bed)', dim: 'var(--rust-dim)', glow: 'var(--rust)', initial: 'OPS',
@@ -106,7 +106,7 @@ with DAG('data_engineering_pipeline') as dag:
   {
     id: 'fullstack',
     name: 'Fullstack Freelancers',
-    tagline: 'Всё и сразу — FE + BE + Architecture',
+    tagline: 'Всё и сразу — FE + BE + Архитектура',
     categories: ['javascript', 'react', 'node', 'architecture'],
     buffs: ['−15% стоимость входа в Career', '+5% шанс редкого рейда', 'Balanced pool — все треки'],
     color: 'var(--orchid)', bed: 'var(--orchid-bed)', dim: 'var(--orchid-dim)', glow: 'var(--orchid)', initial: 'FS',
@@ -187,10 +187,10 @@ export const OnboardingPage = () => {
 
       {/* Top Banner */}
       <div className="slogan-band">
-        <span className="marker">▼ RCS · BOOT SEQUENCE</span>
-        <span>INITIAL SETUP</span>
+        <span className="marker">▼ RCS · ЗАГРУЗКА</span>
+        <span>НАЧАЛЬНАЯ НАСТРОЙКА</span>
         <div className="grow"></div>
-        <span>{step === 1 ? 'STEP 1/2 — FACTION' : 'STEP 2/2 — MISSION'}</span>
+        <span>{step === 1 ? 'ШАГ 1/2 — ФРАКЦИЯ' : 'ШАГ 2/2 — МИССИЯ'}</span>
       </div>
 
       <div style={{ flex: 1, overflowY: 'auto', padding: '40px 24px', backgroundImage: 'radial-gradient(60% 50% at 50% 50%, var(--bg-02) 0%, var(--bg-01) 40%, var(--bg-deepwell) 70%)' }}>
@@ -199,7 +199,7 @@ export const OnboardingPage = () => {
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: 30, flexShrink: 0 }}>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: 24, color: 'var(--amber)', textShadow: '0 0 16px var(--amber-glow)', letterSpacing: '0.1em', marginBottom: 4 }}>
-              ⌬ RCS · SETUP
+              ⌬ RCS · НАСТРОЙКА
             </div>
             {step === 1 ? (
               <>
@@ -230,7 +230,7 @@ export const OnboardingPage = () => {
               {/* Left Pane - Factions Roster */}
               <div style={{ flex: '1.2 1 450px', display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: '0.2em', color: 'var(--ink-05)', textTransform: 'uppercase', marginBottom: 4 }}>
-                  [ DOCKED SYSTEMS / SELECT FACTION ]
+                  [ ПОДКЛЮЧЕННЫЕ СИСТЕМЫ / ВЫБОР ФРАКЦИИ ]
                 </div>
                 <div className="fac-grid" style={{ gridTemplateColumns: '1fr', gap: 10 }}>
                   {FACTIONS.map(f => {
@@ -271,7 +271,7 @@ export const OnboardingPage = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ width: 8, height: 8, borderRadius: '50%', background: activeFaction.color, display: 'inline-block', boxShadow: `0 0 6px ${activeFaction.glow}` }} />
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, fontWeight: 700, color: activeFaction.color, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                      CONSOLE: {activeFaction.name}
+                      КОНСОЛЬ: {activeFaction.name}
                     </span>
                   </div>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, color: 'var(--ink-05)' }}>
@@ -330,7 +330,7 @@ export const OnboardingPage = () => {
                     boxShadow: `0 0 16px ${activeFaction.color}35`,
                   }}
                 >
-                  CONTINUE: SELECT MISSION ›
+                  ДАЛЕЕ: ВЫБОР МИССИИ ›
                 </button>
               </div>
             </div>
@@ -352,7 +352,7 @@ export const OnboardingPage = () => {
                     ‹ НАЗАД
                   </button>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8.5, letterSpacing: '0.2em', color: 'var(--ink-05)', textTransform: 'uppercase' }}>
-                    [ SELECT LEARNING PATH ]
+                    [ ВЫБОР ПУТИ ОБУЧЕНИЯ ]
                   </div>
                 </div>
 
@@ -461,7 +461,7 @@ export const OnboardingPage = () => {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                         <span style={{ width: 8, height: 8, borderRadius: '50%', background: activeFaction.color, display: 'inline-block', boxShadow: `0 0 6px ${activeFaction.glow}` }} />
                         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, fontWeight: 700, color: activeFaction.color, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                          MISSION BRIEF
+                          БРИФИНГ МИССИИ
                         </span>
                         <span style={{
                           marginLeft: 'auto', fontFamily: 'var(--font-mono)', fontSize: 8.5, padding: '2px 8px',
@@ -542,7 +542,7 @@ export const OnboardingPage = () => {
                         marginBottom: 8,
                       }}
                     >
-                      INITIALIZE BOOT SEQUENCE ›
+                      ЗАПУСТИТЬ СИСТЕМУ ›
                     </button>
                     <div style={{ textAlign: 'center' }}>
                       <button
@@ -554,7 +554,7 @@ export const OnboardingPage = () => {
                           padding: '4px 8px',
                         }}
                       >
-                        Skip — enter without a path
+                        Пропустить — войти без пути
                       </button>
                     </div>
                   </>

@@ -4,9 +4,9 @@ import type { SessionLevel } from '../features/mock-interview/model/useMockInter
 import type { MockRound } from '../shared/store/types';
 
 const LEVELS: { value: SessionLevel; label: string; desc: string; color: string }[] = [
-  { value: 'junior', label: 'Junior',  desc: 'Tier 1 — fundamentals', color: 'var(--teal)' },
-  { value: 'middle', label: 'Middle',  desc: 'Tier 2 — applied',       color: 'var(--amber)' },
-  { value: 'senior', label: 'Senior',  desc: 'Tier 3 — expert',        color: 'var(--orchid)' },
+  { value: 'junior', label: 'Junior',  desc: 'Уровень 1 — основы', color: 'var(--teal)' },
+  { value: 'middle', label: 'Middle',  desc: 'Уровень 2 — применение',       color: 'var(--amber)' },
+  { value: 'senior', label: 'Senior',  desc: 'Уровень 3 — экспертиза',        color: 'var(--orchid)' },
 ];
 
 const ROUND_COLORS: Record<MockRound['type'], string> = {
@@ -51,10 +51,10 @@ export const MockInterviewPage = () => {
           <div className="tag">MOCK INTERVIEW</div>
           <div className="title">
             {phase === 'setup'
-              ? activeMockSession ? 'Session paused' : 'Select level'
+              ? activeMockSession ? 'Сессия на паузе' : 'Выбери уровень'
               : phase === 'active'
                 ? `${currentRound ? ROUND_DISPLAY[currentRound.type] : '...'} · Q${currentQuestionIdx + 1}/${currentRound?.questions.length ?? '?'}`
-                : 'Session Complete'}
+                : 'Сессия завершена'}
           </div>
         </div>
         {phase === 'active' && (
@@ -66,7 +66,7 @@ export const MockInterviewPage = () => {
             style={{ color: 'var(--rust)', borderColor: 'var(--rust-dim)' }}
             onClick={() => { abandonMockSession(); }}
           >
-            Abandon
+            Покинуть
           </button>
         )}
         <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('studio')}>← Studio</button>
@@ -118,10 +118,10 @@ export const MockInterviewPage = () => {
               <div style={{ background: 'var(--amber-bed)', border: '1px solid var(--amber-dim)', borderRadius: 'var(--r-md)', padding: '14px 18px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 14 }}>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: 'var(--amber)', fontWeight: 700, marginBottom: 4 }}>
-                    ▶ SESSION IN PROGRESS
+                    ▶ СЕССИЯ В ПРОЦЕССЕ
                   </div>
                   <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-01)', marginBottom: 4 }}>
-                    {activeMockSession.level.charAt(0).toUpperCase() + activeMockSession.level.slice(1)} level · {answeredCount}/{totalQuestions} questions answered
+                    Уровень {activeMockSession.level.charAt(0).toUpperCase() + activeMockSession.level.slice(1)} · отвечено {answeredCount}/{totalQuestions} вопросов
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
                     {activeMockSession.rounds.map(r => (
@@ -141,13 +141,13 @@ export const MockInterviewPage = () => {
                   </div>
                 </div>
                 <button className="cta-jumbo" onClick={resumeSession} style={{ flexShrink: 0 }}>
-                  Resume <span className="arrow">›</span>
+                  Продолжить <span className="arrow">›</span>
                 </button>
               </div>
             )}
 
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.08em', marginBottom: 20, textAlign: 'center' as const }}>
-              3 rounds · HR → Technical → System Design · 20 min timer
+              3 раунда · HR → Технический → System Design · таймер 20 мин
             </div>
 
             {/* Level selector */}
@@ -171,7 +171,7 @@ export const MockInterviewPage = () => {
                 <div key={type} className="rp">
                   <div className="rp-tag" style={{ color: ROUND_COLORS[type] }}>{ROUND_DISPLAY[type]}</div>
                   <div className="rp-desc">
-                    {type === 'hr' ? '2 behavioral q' : type === 'technical' ? '3 technical q' : '2 system design q'}
+                    {type === 'hr' ? '2 behavioral вопроса' : type === 'technical' ? '3 технических вопроса' : '2 вопроса по системному дизайну'}
                   </div>
                 </div>
               ))}
@@ -182,7 +182,7 @@ export const MockInterviewPage = () => {
               onClick={startSession}
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              {activeMockSession ? 'Start New Session' : 'Start Mock Interview'} <span className="arrow">›</span>
+              {activeMockSession ? 'Начать новую сессию' : 'Начать Mock Interview'} <span className="arrow">›</span>
             </button>
           </>
         )}
@@ -190,11 +190,11 @@ export const MockInterviewPage = () => {
         {/* INTERVIEW ACTIVE */}
         {phase === 'active' && !currentQuestion && (
           <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--ink-04)' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', marginBottom: 8 }}>NO QUESTIONS AVAILABLE</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', marginBottom: 8 }}>НЕТ ДОСТУПНЫХ ВОПРОСОВ</div>
             <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--ink-03)' }}>
               Пул вопросов пуст для этого раунда. Попробуй другой уровень.
             </div>
-            <button className="btn btn-ghost btn-sm" style={{ marginTop: 16 }} onClick={() => abandonMockSession()}>← Back</button>
+            <button className="btn btn-ghost btn-sm" style={{ marginTop: 16 }} onClick={() => abandonMockSession()}>← Назад</button>
           </div>
         )}
 
@@ -206,9 +206,9 @@ export const MockInterviewPage = () => {
                 {currentRound ? ROUND_DISPLAY[currentRound.type] : ''}
               </span>
               <span className="pill-tag">{currentQuestion.topic}</span>
-              <span className="pill-tag">Tier {currentQuestion.minLevel}</span>
+              <span className="pill-tag">Уровень {currentQuestion.minLevel}</span>
               <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.1em' }}>
-                {answeredCount}/{totalQuestions} DONE
+                ГОТОВО {answeredCount}/{totalQuestions}
               </span>
             </div>
 
@@ -220,11 +220,11 @@ export const MockInterviewPage = () => {
               className="q-answer"
               value={userAnswer}
               onChange={e => setUserAnswer(e.target.value)}
-              placeholder="Your answer..."
+              placeholder="Твой ответ..."
               disabled={isAnalyzing}
             />
 
-            {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
+            {error && <div className="verdict-box crit"><div className="k">Ошибка</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
 
             <button
               className="cta-jumbo"
@@ -232,7 +232,7 @@ export const MockInterviewPage = () => {
               disabled={isAnalyzing || !userAnswer.trim()}
               style={{ justifyContent: 'center', opacity: (isAnalyzing || !userAnswer.trim()) ? 0.4 : 1 }}
             >
-              {isAnalyzing ? 'Oracle analyzing...' : 'Submit'} <span className="arrow">›</span>
+              {isAnalyzing ? 'Oracle анализирует...' : 'Отправить'} <span className="arrow">›</span>
             </button>
           </div>
         )}
@@ -243,7 +243,7 @@ export const MockInterviewPage = () => {
             {/* Overall score */}
             <div className={`verdict-box${avgScore >= 75 ? '' : ' crit'}`} style={{ textAlign: 'center' as const }}>
               <div className="pct" style={{ color: avgScore >= 75 ? 'var(--teal)' : 'var(--rust)', fontSize: 40, marginBottom: 6 }}>{avgScore}%</div>
-              <div className="v" style={{ fontSize: 14 }}>{avgScore >= 75 ? 'OFFER ELIGIBLE' : 'NEEDS WORK'}</div>
+              <div className="v" style={{ fontSize: 14 }}>{avgScore >= 75 ? 'ПОДХОДИТ ДЛЯ ОФФЕРА' : 'НУЖНО ДОРАБОТАТЬ'}</div>
               {avgScore >= 75 && (
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', marginTop: 6, letterSpacing: '0.1em' }}>
                   +{avgScore >= 80 ? 50 : 15} ◈ · +{avgScore >= 80 ? 20 : 10} PR pts
@@ -282,9 +282,9 @@ export const MockInterviewPage = () => {
             ))}
 
             <div style={{ display: 'flex', gap: 10 }}>
-              <button className="btn btn-ghost" onClick={() => { completeMockSession(); setCurrentView('studio'); }}>← Back to Studio</button>
+              <button className="btn btn-ghost" onClick={() => { completeMockSession(); setCurrentView('studio'); }}>← Назад в Studio</button>
               <button className="btn btn-ghost btn-sm" style={{ color: 'var(--amber)', borderColor: 'var(--amber-dim)', background: 'var(--amber-bed)' }} onClick={() => completeMockSession()}>
-                New Session
+                Новая сессия
               </button>
             </div>
           </div>

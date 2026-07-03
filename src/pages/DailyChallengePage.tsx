@@ -145,7 +145,7 @@ export const DailyChallengePage = () => {
   };
 
   const currentStep = phase === 'quiz' ? quizIndex : QUIZ_COUNT;
-  const steps = [...Array.from({ length: QUIZ_COUNT }, (_, i) => `Quiz ${i + 1}`), 'Challenge'];
+  const steps = [...Array.from({ length: QUIZ_COUNT }, (_, i) => `Квиз ${i + 1}`), 'Задание'];
 
   const [countdown, setCountdown] = useState('');
   useEffect(() => {
@@ -192,10 +192,10 @@ export const DailyChallengePage = () => {
 
           {/* Title */}
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, letterSpacing: '0.12em', color: 'var(--ink-00)', textAlign: 'center', lineHeight: 1 }}>
-            DAILY COMPLETE
+            DAILY ЗАВЕРШЁН
           </div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.3em', color: 'var(--teal)', textTransform: 'uppercase', marginTop: 6, marginBottom: 28 }}>
-            Challenge Conquered
+            Задание пройдено
           </div>
 
           {/* Stats row */}
@@ -206,7 +206,7 @@ export const DailyChallengePage = () => {
                 borderRadius: 'var(--r-sm)', padding: '8px 16px', textAlign: 'center',
               }}>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--amber)', lineHeight: 1 }}>{streak}</div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--amber)', marginTop: 3 }}>DAY STREAK</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--amber)', marginTop: 3 }}>СЕРИЯ ДНЕЙ</div>
               </div>
             )}
             <div style={{
@@ -214,7 +214,7 @@ export const DailyChallengePage = () => {
               borderRadius: 'var(--r-sm)', padding: '8px 16px', textAlign: 'center',
             }}>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--teal)', lineHeight: 1 }}>{qCorrect}<span style={{ fontSize: 13, opacity: 0.6 }}>/{quizTotal}</span></div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--teal)', marginTop: 3 }}>QUIZ SCORE</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--teal)', marginTop: 3 }}>БАЛЛ КВИЗА</div>
             </div>
             {goldReward > 0 && (
               <div style={{
@@ -222,7 +222,7 @@ export const DailyChallengePage = () => {
                 borderRadius: 'var(--r-sm)', padding: '8px 16px', textAlign: 'center',
               }}>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: 'var(--ink-00)', lineHeight: 1 }}>+{goldReward}</div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--ink-04)', marginTop: 3 }}>◈ EARNED</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 8, letterSpacing: '0.18em', color: 'var(--ink-04)', marginTop: 3 }}>◈ ПОЛУЧЕНО</div>
               </div>
             )}
           </div>
@@ -234,7 +234,7 @@ export const DailyChallengePage = () => {
             textAlign: 'center', marginBottom: 28, minWidth: 220,
           }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.2em', color: 'var(--ink-05)', marginBottom: 8, textTransform: 'uppercase' }}>
-              Next Challenge In
+              Следующее задание через
             </div>
             <div style={{
               fontFamily: 'var(--font-display)', fontSize: 36, letterSpacing: '0.06em',
@@ -248,11 +248,11 @@ export const DailyChallengePage = () => {
 
           {/* Footer hint */}
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em', textAlign: 'center', marginBottom: 20 }}>
-            No Focus consumed · Results saved to Archive
+            Фокус не тратится · Результаты сохранены в Архив
           </div>
 
           <button className="cta-jumbo" style={{ padding: '0 40px' }} onClick={() => setCurrentView('dashboard')}>
-            Return to Vault <span className="arrow">›</span>
+            Вернуться в Vault <span className="arrow">›</span>
           </button>
         </div>
       </PanelLayout>
@@ -268,10 +268,10 @@ export const DailyChallengePage = () => {
         {/* Header */}
         <div className="panel-head">
           <span className="label">Daily Challenge</span>
-          {isBonus && <span className="sub" style={{ color: 'var(--amber)' }}>Bonus +{goldReward} ◈</span>}
+          {isBonus && <span className="sub" style={{ color: 'var(--amber)' }}>Бонус +{goldReward} ◈</span>}
           <span className="grow" />
           <div className="hd-stats">
-            <div className="hd-stat"><span className="sl">Streak</span><span className="sv amber">{streak}</span></div>
+            <div className="hd-stat"><span className="sl">Серия</span><span className="sv amber">{streak}</span></div>
           </div>
         </div>
 
@@ -317,7 +317,7 @@ export const DailyChallengePage = () => {
                 explain(currentQuiz.question, wrongText, correctText);
               }}
               onNext={isLastQuiz ? () => { resetExplanation(); setDailyChallengePhase('open'); } : handleNext}
-              nextButtonText={isLastQuiz ? 'Continue to Challenge ›' : 'Next ›'}
+              nextButtonText={isLastQuiz ? 'Перейти к заданию ›' : 'Далее ›'}
               currentIndex={quizIndex + 1}
               totalQuestions={QUIZ_COUNT}
               categoryLabel={currentQuiz.category}

@@ -174,8 +174,8 @@ export const ProblemsPage = () => {
           {/* Problem list */}
           <div className="prob-list">
             <div className="prob-head">
-              <span className="label">Problem set</span>
-              <span className="pill">{totalProblems} problems</span>
+              <span className="label">Набор задач</span>
+              <span className="pill">{totalProblems} задач</span>
             </div>
             <div className="prob-filters">
               {(["all", 1, 2, 3, 4] as const).map((tier) => (
@@ -185,7 +185,7 @@ export const ProblemsPage = () => {
                   onClick={() => changeTier(tier)}
                   disabled={isAnalyzing}
                 >
-                  {tier === "all" ? "All" : `T${tier}`}
+                  {tier === "all" ? "Все" : `T${tier}`}
                 </button>
               ))}
             </div>
@@ -210,7 +210,7 @@ export const ProblemsPage = () => {
                     <div className={`diff ${diffClass}`}>T{p.minLevel}</div>
                     <div className="info">
                       <div className="name">
-                        {p.topic || "Algorithm Problem"}
+                        {p.topic || "Алгоритмическая задача"}
                       </div>
                       <div className="tags">{p.category}</div>
                     </div>
@@ -237,23 +237,23 @@ export const ProblemsPage = () => {
           <div className="arena-panel" style={{ position: "relative" }}>
             <div className="arena-head">
               <span className="pill-tag teal">{problem.category}</span>
-              <span className="pill-tag">Tier {problem.minLevel}</span>
+              <span className="pill-tag">Уровень {problem.minLevel}</span>
               <span style={{ flex: 1 }} />
               <button
                 className="btn btn-ghost btn-sm"
                 onClick={() => setCurrentView("dashboard")}
               >
-                ← Back
+                ← Назад
               </button>
             </div>
 
             <div className="arena-body">
               <div className="problem-pane">
-                <h2>{problem.topic || "Problem"}</h2>
+                <h2>{problem.topic || "Задача"}</h2>
                 <div className="desc">{problem.question}</div>
                 {problem.answer && (
                   <div className="example">
-                    <div className="em-label">Expected Approach</div>
+                    <div className="em-label">Ожидаемый подход</div>
                     {problem.answer}
                   </div>
                 )}
@@ -275,7 +275,7 @@ export const ProblemsPage = () => {
                     onClick={() => {
                       if (
                         window.confirm(
-                          "Reset code to template? Your progress on this problem will be cleared.",
+                          "Сбросить код к шаблону? Прогресс по этой задаче будет удалён.",
                         )
                       ) {
                         setUserCode("");
@@ -283,7 +283,7 @@ export const ProblemsPage = () => {
                     }}
                     className="btn btn-ghost btn-sm"
                   >
-                    ⟲ Reset Code
+                    ⟲ Сбросить код
                   </button>
                 </div>
 
@@ -362,7 +362,7 @@ export const ProblemsPage = () => {
                       onChange={(e) => setUserCode(e.target.value)}
                       onScroll={handleScroll}
                       onKeyDown={handleKeyDown}
-                      placeholder="// Write your solution here...&#10;// Add your test calls at the bottom, e.g. console.log(yourFunction()) and click 'Run Code' to execute!"
+                      placeholder="// Напиши решение здесь...&#10;// Добавь вызовы тестов внизу, например console.log(твояФункция()), и нажми 'Run Code' для выполнения!"
                       disabled={isAnalyzing}
                       style={{
                         position: "absolute",
@@ -393,7 +393,7 @@ export const ProblemsPage = () => {
 
                 {error && (
                   <div className="verdict-box crit">
-                    <div className="k">Error</div>
+                    <div className="k">Ошибка</div>
                     <div className="v rust" style={{ fontSize: 12 }}>
                       {error}
                     </div>
@@ -444,7 +444,7 @@ export const ProblemsPage = () => {
                         transition: "color 100ms ease",
                       }}
                     >
-                      TEST CASES{" "}
+                      ТЕСТ-КЕЙСЫ{" "}
                       {testResults &&
                         `(${testResults.filter((t) => t.passed).length}/${testResults.length})`}
                     </button>
@@ -470,7 +470,7 @@ export const ProblemsPage = () => {
                         transition: "color 100ms ease",
                       }}
                     >
-                      CONSOLE OUTPUT
+                      ВЫВОД КОНСОЛИ
                     </button>
                     <span style={{ flex: 1 }} />
                     {consoleOutput && (
@@ -487,7 +487,7 @@ export const ProblemsPage = () => {
                           padding: "0 8px",
                         }}
                       >
-                        Clear Log
+                        Очистить лог
                       </button>
                     )}
                   </div>
@@ -520,8 +520,8 @@ export const ProblemsPage = () => {
                               padding: "10px 0",
                             }}
                           >
-                            No test run executed yet. Click 'Run Code' or press
-                            Ctrl+Enter to execute test suite.
+                            Тесты ещё не запускались. Нажми 'Run Code' или
+                            Ctrl+Enter, чтобы выполнить набор тестов.
                           </div>
                         )}
                         {testResults &&
@@ -568,7 +568,7 @@ export const ProblemsPage = () => {
                                     border: `1px solid ${tr.passed ? "var(--teal)" : "var(--rust)"}`,
                                   }}
                                 >
-                                  {tr.passed ? "✓ PASS" : "✗ FAIL"}
+                                  {tr.passed ? "✓ ПРОЙДЕН" : "✗ ПРОВАЛЕН"}
                                 </span>
                               </div>
                               <div
@@ -578,7 +578,7 @@ export const ProblemsPage = () => {
                                   marginBottom: 2,
                                 }}
                               >
-                                Expression:{" "}
+                                Выражение:{" "}
                                 <code style={{ color: "var(--ink-03)" }}>
                                   {tr.expression}
                                 </code>
@@ -601,7 +601,7 @@ export const ProblemsPage = () => {
                                       fontSize: 9,
                                     }}
                                   >
-                                    Expected: {JSON.stringify(tr.expected)}
+                                    Ожидалось: {JSON.stringify(tr.expected)}
                                   </div>
                                   <div
                                     style={{
@@ -609,7 +609,7 @@ export const ProblemsPage = () => {
                                       fontSize: 9,
                                     }}
                                   >
-                                    Got: {JSON.stringify(tr.got)}
+                                    Получено: {JSON.stringify(tr.got)}
                                   </div>
                                 </div>
                               )}
@@ -637,8 +637,8 @@ export const ProblemsPage = () => {
                               padding: "10px 0",
                             }}
                           >
-                            Console log is empty. Use console.log() to output
-                            debugging values.
+                            Консоль пуста. Используй console.log() для вывода
+                            отладочных значений.
                           </div>
                         )}
                         {consoleOutput &&
@@ -685,7 +685,7 @@ export const ProblemsPage = () => {
                       opacity: !userCode.trim() || isAnalyzing ? 0.4 : 1,
                     }}
                   >
-                    ▶ Run Code
+                    ▶ Запустить код
                   </button>
 
                   <div
@@ -709,7 +709,7 @@ export const ProblemsPage = () => {
                         fontWeight: 600,
                       }}
                     >
-                      Skip
+                      Пропустить
                     </button>
                     <button
                       className="cta-jumbo"
@@ -719,7 +719,7 @@ export const ProblemsPage = () => {
                         opacity: isAnalyzing || !userCode.trim() ? 0.4 : 1,
                       }}
                     >
-                      {isAnalyzing ? "Analyzing..." : "Submit to Oracle"}{" "}
+                      {isAnalyzing ? "Анализ..." : "Отправить Oracle"}{" "}
                       <span className="arrow">›</span>
                     </button>
                   </div>
@@ -786,7 +786,7 @@ export const ProblemsPage = () => {
                   </div>
                   {evaluation.mentorExplanation && (
                     <div className="instruction">
-                      <div className="lbl">Oracle Analysis</div>
+                      <div className="lbl">Анализ Oracle</div>
                       <div className="body">
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>
                           {evaluation.mentorExplanation}
@@ -796,7 +796,7 @@ export const ProblemsPage = () => {
                   )}
                   <div style={{ display: "flex", gap: 8 }}>
                     <button className="cta-jumbo" onClick={handleClaim}>
-                      Claim EXP &amp; Next <span className="arrow">›</span>
+                      Забрать EXP и дальше <span className="arrow">›</span>
                     </button>
                   </div>
                 </div>

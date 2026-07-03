@@ -32,17 +32,17 @@ export const ReviewPage = () => {
               <span className="glyph t-display" style={{ fontSize: 32 }}>✓</span>
             </div>
             <div className="wordmark" style={{ textAlign: 'center' }}>
-              <div className="wordmark-top t-display" style={{ fontSize: 24, color: 'var(--teal)' }}>SESSION COMPLETE</div>
-              <div className="wordmark-sub">{sessionQueue.length} reviews done</div>
+              <div className="wordmark-top t-display" style={{ fontSize: 24, color: 'var(--teal)' }}>СЕССИЯ ЗАВЕРШЕНА</div>
+              <div className="wordmark-sub">повторов пройдено: {sessionQueue.length}</div>
             </div>
           </div>
-          
+
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.04em', maxWidth: 300, lineHeight: 1.6, marginTop: 10 }}>
-            SM-2 intervals updated — next reviews scheduled automatically.
+            Интервалы SM-2 обновлены — следующие повторы запланированы автоматически.
           </div>
-          
+
           <button className="cta-jumbo" style={{ marginTop: 20, padding: '0 30px' }} onClick={() => setCurrentView('dashboard')}>
-            Return to Vault <span className="arrow">›</span>
+            Вернуться в Vault <span className="arrow">›</span>
           </button>
         </main>
       </div>
@@ -59,17 +59,17 @@ export const ReviewPage = () => {
               <span className="glyph t-display" style={{ fontSize: 32 }}>—</span>
             </div>
             <div className="wordmark" style={{ textAlign: 'center' }}>
-              <div className="wordmark-top t-display" style={{ fontSize: 24, color: 'var(--ink-03)' }}>QUEUE IS CLEAR</div>
-              <div className="wordmark-sub">No reviews due</div>
+              <div className="wordmark-top t-display" style={{ fontSize: 24, color: 'var(--ink-03)' }}>ОЧЕРЕДЬ ПУСТА</div>
+              <div className="wordmark-sub">Нет повторов к выполнению</div>
             </div>
           </div>
-          
+
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--ink-04)', letterSpacing: '0.04em', maxWidth: 300, lineHeight: 1.6, marginTop: 10 }}>
-            Answers due for SRS review will appear here.
+            Здесь появятся ответы, готовые к SRS-повтору.
           </div>
-          
+
           <button className="btn btn-ghost" style={{ marginTop: 20 }} onClick={() => setCurrentView('archive')}>
-            View Archive ›
+            Смотреть архив ›
           </button>
         </main>
       </div>
@@ -83,11 +83,11 @@ export const ReviewPage = () => {
         {/* Header */}
         <div className="panel-head">
           <button className="btn btn-ghost btn-sm" style={{ marginRight: 6 }} onClick={() => setCurrentView('dashboard')}>← Vault</button>
-          <span className="label">Spaced Repetition Review</span>
+          <span className="label">Повторение по интервалам</span>
           <span className="grow"></span>
           <div className="hd-stats">
-            {isLongTerm && <div className="hd-stat"><span className="sv teal">Long-term memory</span></div>}
-            <div className="hd-stat"><span className="sl">Progress</span><span className="sv">{currentIdx + 1} / {sessionQueue.length}</span></div>
+            {isLongTerm && <div className="hd-stat"><span className="sv teal">Долгосрочная память</span></div>}
+            <div className="hd-stat"><span className="sl">Прогресс</span><span className="sv">{currentIdx + 1} / {sessionQueue.length}</span></div>
           </div>
         </div>
 
@@ -101,9 +101,9 @@ export const ReviewPage = () => {
           <div className="q-card">
             <div className="q-card-head">
               <div className="q-meta">
-                <span className="q-num-b">REVIEW {currentIdx + 1}</span>
-                <span className="q-disc-b">{currentEntry.category?.toUpperCase() ?? 'REVIEW'}</span>
-                <span className="q-tier-b" style={{ color: 'var(--amber)' }}>LAST {currentEntry.score}</span>
+                <span className="q-num-b">ПОВТОР {currentIdx + 1}</span>
+                <span className="q-disc-b">{currentEntry.category?.toUpperCase() ?? 'ПОВТОР'}</span>
+                <span className="q-tier-b" style={{ color: 'var(--amber)' }}>ПОСЛЕДНИЙ {currentEntry.score}</span>
               </div>
               <div className="q-text">
                 {currentEntry.details.question}
@@ -116,7 +116,7 @@ export const ReviewPage = () => {
                   <textarea
                     value={userAnswer}
                     onChange={e => setUserAnswer(e.target.value)}
-                    placeholder="Your refined answer..."
+                    placeholder="Твой уточнённый ответ..."
                     className="vault-input"
                     style={{
                       width: '100%', minHeight: 180,
@@ -128,8 +128,8 @@ export const ReviewPage = () => {
                     onFocus={e => { e.target.style.borderColor = 'var(--amber-dim)'; e.target.style.boxShadow = '0 0 0 2px var(--amber-bed)'; }}
                     onBlur={e => { e.target.style.borderColor = 'var(--line)'; e.target.style.boxShadow = 'none'; }}
                   />
-                  {error && <div className="verdict-box crit"><div className="k">Error</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
-                  
+                  {error && <div className="verdict-box crit"><div className="k">Ошибка</div><div className="v rust" style={{ fontSize: 12 }}>{error}</div></div>}
+
                   <div className="q-footer" style={{ padding: '16px 0 0', borderTop: '1px solid var(--line-soft)' }}>
                     <button
                       className="btn btn-amber"
@@ -137,7 +137,7 @@ export const ReviewPage = () => {
                       disabled={isAnalyzing || !userAnswer.trim()}
                       style={{ padding: '0 24px', opacity: (isAnalyzing || !userAnswer.trim()) ? 0.4 : 1 }}
                     >
-                      {isAnalyzing ? 'ANALYZING...' : 'SUBMIT REVISION ›'}
+                      {isAnalyzing ? 'АНАЛИЗ...' : 'ОТПРАВИТЬ ПРАВКУ ›'}
                     </button>
                   </div>
                 </>
@@ -145,7 +145,7 @@ export const ReviewPage = () => {
                 <EvaluationResult
                   evaluation={evaluation}
                   onClaim={handleClaim}
-                  claimLabel="NEXT REVIEW ›"
+                  claimLabel="СЛЕДУЮЩИЙ ПОВТОР ›"
                   userAnswer={userAnswer}
                 />
               )}

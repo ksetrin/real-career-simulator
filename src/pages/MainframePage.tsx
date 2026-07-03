@@ -54,7 +54,7 @@ const MainframeLeft = () => {
       {/* Titles */}
       <div className="rail-card" style={{ marginTop: 14 }}>
         <div className="rt">
-          <span>TITLES</span>
+          <span>ТИТУЛЫ</span>
           <span className="grow" />
           <span className="pill">{TOKEN_MILESTONES.filter(m => tokens >= m.threshold).length} / {TOKEN_MILESTONES.length}</span>
         </div>
@@ -92,13 +92,13 @@ const MainframeLeft = () => {
 
       {/* Lifetime Core */}
       <div className="rail-card" style={{ marginTop: 14 }}>
-        <div className="rt"><span>LIFETIME · CORE</span></div>
+        <div className="rt"><span>ЗА ВСЁ ВРЕМЯ · ЯДРО</span></div>
         {[
-          { k: 'Answers',       v: archiveLogs.length.toString(),               color: 'var(--ink-01)' },
-          { k: 'Avg score',     v: avgScore > 0 ? avgScore.toString() : '—',    color: 'var(--teal)' },
-          { k: '≥ 90 streak',  v: bestStreak.toString(),                        color: 'var(--amber)' },
-          { k: 'Offers earned', v: offers.length.toString(),                    color: 'var(--orchid)' },
-          { k: 'Cleared Qs',   v: (clearedQs ?? []).length.toString(),          color: 'var(--amber)' },
+          { k: 'Ответы',       v: archiveLogs.length.toString(),               color: 'var(--ink-01)' },
+          { k: 'Средний балл',     v: avgScore > 0 ? avgScore.toString() : '—',    color: 'var(--teal)' },
+          { k: 'Серия ≥ 90',  v: bestStreak.toString(),                        color: 'var(--amber)' },
+          { k: 'Офферов получено', v: offers.length.toString(),                    color: 'var(--orchid)' },
+          { k: 'Пройдено вопросов',   v: (clearedQs ?? []).length.toString(),          color: 'var(--amber)' },
         ].map(row => (
           <div key={row.k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '5px 0', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)' }}>
             <span style={{ fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: 'var(--ink-04)' }}>{row.k}</span>
@@ -107,7 +107,7 @@ const MainframeLeft = () => {
         ))}
         {activeOffer && (
           <div style={{ marginTop: 8, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--orchid)', letterSpacing: '0.08em' }}>
-            ACTIVE: {activeOffer.companyName}
+            АКТИВЕН: {activeOffer.companyName}
           </div>
         )}
       </div>
@@ -194,11 +194,11 @@ const MainframeCenter = () => {
     const cats     = [...new Set(logs.map(l => l.category).filter(Boolean))].slice(0, 3).join(' · ');
     const refactors = logs.filter(l => l.refactored).length;
     const raids    = logs.filter(l => l.type === 'raid').length;
-    let text = `${count} answer${count !== 1 ? 's' : ''}`;
+    let text = `${count} ответ(ов)`;
     if (cats) text += ` · ${cats}`;
-    text += ` · avg score ${avgScore}`;
-    if (refactors > 0) text += `. Refactored: ${refactors}.`;
-    if (raids > 0) text += ` Boss raid completed.`;
+    text += ` · средний балл ${avgScore}`;
+    if (refactors > 0) text += `. Рефакторов: ${refactors}.`;
+    if (raids > 0) text += ` Boss raid пройден.`;
     return text;
   };
 
@@ -206,10 +206,10 @@ const MainframeCenter = () => {
     const d = new Date(iso);
     const today = new Date();
     const diffDays = Math.floor((today.getTime() - d.getTime()) / 86_400_000);
-    const months   = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const months   = ['ЯНВ', 'ФЕВ', 'МАР', 'АПР', 'МАЙ', 'ИЮН', 'ИЮЛ', 'АВГ', 'СЕН', 'ОКТ', 'НОЯ', 'ДЕК'];
     const base     = `${d.getDate()} ${months[d.getMonth()]}`;
-    if (diffDays === 0) return `${base} · TODAY`;
-    if (diffDays === 1) return `${base} · YESTERDAY`;
+    if (diffDays === 0) return `${base} · СЕГОДНЯ`;
+    if (diffDays === 1) return `${base} · ВЧЕРА`;
     return base;
   };
 
@@ -241,14 +241,14 @@ const MainframeCenter = () => {
   const minsPlayed  = Math.floor((totalPlaytimeMs % (1000 * 60 * 60)) / (1000 * 60));
 
   const TELEMETRY_TILES = [
-    { k: 'Sessions',     v: sessionCount > 0 ? sessionCount.toString() : '—',  sub: 'play sessions',    color: 'var(--teal)' },
-    { k: 'Hours played', v: sessionCount > 0 ? `${hoursPlayed}h ${minsPlayed}m` : '—', sub: 'total playtime', color: 'var(--amber)' },
-    { k: 'Total tokens', v: tokens.toLocaleString(),                            sub: 'score-weighted',   color: 'var(--amber)' },
-    { k: 'Answers',      v: totalAnswers.toString(),                            sub: `${archiveLogs.filter(l => l.type === 'raid').length} raids`, color: 'var(--ink-01)' },
-    { k: 'Avg score',    v: avgScore > 0 ? avgScore.toString() : '—',          sub: 'all time',         color: 'var(--teal)' },
-    { k: '≥ 90 streak',  v: bestStreak.toString(),                              sub: 'consecutive',      color: 'var(--amber)' },
-    { k: 'Refactors',    v: refactored.toString(),                              sub: '+10 ◈ each',       color: 'var(--teal)' },
-    { k: 'Offers earned',v: offers.length.toString(),                           sub: activeOffer ? `active: ${activeOffer.companyName}` : 'none active', color: 'var(--orchid)' },
+    { k: 'Сессии',     v: sessionCount > 0 ? sessionCount.toString() : '—',  sub: 'игровых сессий',    color: 'var(--teal)' },
+    { k: 'Часов сыграно', v: sessionCount > 0 ? `${hoursPlayed}ч ${minsPlayed}м` : '—', sub: 'общее время игры', color: 'var(--amber)' },
+    { k: 'Всего токенов', v: tokens.toLocaleString(),                            sub: 'взвешено по баллу',   color: 'var(--amber)' },
+    { k: 'Ответы',      v: totalAnswers.toString(),                            sub: `рейдов: ${archiveLogs.filter(l => l.type === 'raid').length}`, color: 'var(--ink-01)' },
+    { k: 'Средний балл',    v: avgScore > 0 ? avgScore.toString() : '—',          sub: 'за всё время',         color: 'var(--teal)' },
+    { k: 'Серия ≥ 90',  v: bestStreak.toString(),                              sub: 'подряд',      color: 'var(--amber)' },
+    { k: 'Рефакторы',    v: refactored.toString(),                              sub: '+10 ◈ за каждый',       color: 'var(--teal)' },
+    { k: 'Офферов получено',v: offers.length.toString(),                           sub: activeOffer ? `активен: ${activeOffer.companyName}` : 'нет активного', color: 'var(--orchid)' },
   ];
 
   return (
@@ -257,9 +257,9 @@ const MainframeCenter = () => {
       {/* ── Core Telemetry ── */}
       <div style={{ marginBottom: 28 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14, fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: 'var(--amber)' }}>
-          <span>● CORE TELEMETRY · LIFETIME</span>
+          <span>● ОСНОВНАЯ ТЕЛЕМЕТРИЯ · ЗА ВСЁ ВРЕМЯ</span>
           <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, var(--amber)40, transparent)' }} />
-          <span style={{ color: 'var(--ink-05)', fontSize: 9 }}>UPDATED NOW</span>
+          <span style={{ color: 'var(--ink-05)', fontSize: 9 }}>ОБНОВЛЕНО СЕЙЧАС</span>
         </div>
         <div className="mf-tile-row">
           {TELEMETRY_TILES.map(tile => (
@@ -278,7 +278,7 @@ const MainframeCenter = () => {
         {/* Radar */}
         <div className="mf-card">
           <div className="h">
-            <span>● WEAKNESS · RADAR</span>
+            <span>● СЛАБЫЕ МЕСТА · РАДАР</span>
             <div className="grad-line" />
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10 }}>
@@ -313,13 +313,13 @@ const MainframeCenter = () => {
         {/* Provider Mix */}
         <div className="mf-card">
           <div className="h">
-            <span>● PROVIDER MIX</span>
+            <span>● МИКС ПРОВАЙДЕРОВ</span>
             <div className="grad-line" />
           </div>
 
           {!hasProviders ? (
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-05)', letterSpacing: '0.08em', textAlign: 'center' as const, padding: '20px 0' }}>
-              NO ORACLE SESSIONS YET
+              ПОКА НЕТ СЕССИЙ ORACLE
             </div>
           ) : (
             <>
@@ -345,7 +345,7 @@ const MainframeCenter = () => {
                 );
               })}
               <div style={{ borderTop: '1px dashed var(--line)', paddingTop: 10, marginTop: 6, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-04)', letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
-                ▣ FALLBACK CHAIN · {Object.keys(telemetry.providerTokens).length} PROVIDERS
+                ▣ ЦЕПОЧКА FALLBACK · ПРОВАЙДЕРОВ: {Object.keys(telemetry.providerTokens).length}
               </div>
             </>
           )}
@@ -360,7 +360,7 @@ const MainframeCenter = () => {
             </div>
             {techDebt >= TECH_DEBT_THRESHOLD * 0.8 && (
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--rust)', letterSpacing: '0.08em', marginTop: 4, animation: 'blink 1.4s steps(2) infinite' }}>
-                Arena rewards frozen
+                Награды Арены заморожены
               </div>
             )}
           </div>
@@ -369,7 +369,7 @@ const MainframeCenter = () => {
 
       {/* ── Narrative Scenes ── */}
       <div style={{ marginBottom: 36 }}>
-        <SectionHead color="var(--orchid)" label="NARRATIVE · «THE DEV STORY»" sub={`${seenCount} / ${NARRATIVE_SCENES.length} SEEN`} />
+        <SectionHead color="var(--orchid)" label="НАРРАТИВ · «THE DEV STORY»" sub={`${seenCount} / ${NARRATIVE_SCENES.length} ПРОСМОТРЕНО`} />
         {NARRATIVE_SCENES.map(scene => {
           const unlocked = level >= scene.level;
           return (
@@ -394,7 +394,7 @@ const MainframeCenter = () => {
                 {unlocked ? scene.messages[0]?.text.slice(0, 40) + '…' : scene.id.replace(/-/g, ' ')}
               </div>
               <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.5 }}>
-                {unlocked ? scene.messages[0]?.text : `Locked · нужен L ${scene.level}`}
+                {unlocked ? scene.messages[0]?.text : `Заблокировано · нужен L ${scene.level}`}
               </div>
             </div>
           );
@@ -403,10 +403,10 @@ const MainframeCenter = () => {
 
       {/* ── Session Journal ── */}
       <div style={{ marginBottom: 36 }}>
-        <SectionHead color="var(--teal)" label="SESSION JOURNAL · LAST 7 DAYS" sub="APPEND-ONLY" />
+        <SectionHead color="var(--teal)" label="ЖУРНАЛ СЕССИЙ · ПОСЛЕДНИЕ 7 ДНЕЙ" sub="ТОЛЬКО ДОБАВЛЕНИЕ" />
         {journalDays.length === 0 ? (
           <div style={{ padding: '20px 14px', background: 'var(--bg-00)', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-05)', letterSpacing: '0.08em', textAlign: 'center' as const }}>
-            No sessions recorded yet — play in Arena to generate journal entries.
+            Пока нет записанных сессий — играй на Арене, чтобы появились записи в журнале.
           </div>
         ) : (
           journalDays.map(([date, logs]) => (
@@ -425,7 +425,7 @@ const MainframeCenter = () => {
 
       {/* ── Achievements ── */}
       <div style={{ marginBottom: 22 }}>
-        <SectionHead color="var(--ink-04)" label={`ACHIEVEMENTS · ${earnedCount} / ${ACHIEVEMENTS.length}`} sub="CLICK = DETAILS" />
+        <SectionHead color="var(--ink-04)" label={`ДОСТИЖЕНИЯ · ${earnedCount} / ${ACHIEVEMENTS.length}`} sub="КЛИК = ДЕТАЛИ" />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 8 }}>
           {ACHIEVEMENTS.map(ach => {
             const status  = ach.check(achState);
@@ -496,7 +496,7 @@ const MainframeRight = () => {
     frontend: 'var(--amber)', backend: 'var(--teal)', devops: 'var(--rust)', fullstack: 'var(--orchid)',
   };
   const factionColor = faction ? (FACTION_COLOR[faction] ?? 'var(--ink-04)') : 'var(--ink-05)';
-  const factionLabel = faction ? faction.toUpperCase() : 'NO FACTION';
+  const factionLabel = faction ? faction.toUpperCase() : 'БЕЗ ФРАКЦИИ';
 
   return (
     <div className="scroll">
@@ -510,7 +510,7 @@ const MainframeRight = () => {
         marginBottom: 14,
       }}>
         <div style={{ fontFamily: 'var(--font-display)', fontSize: 12, letterSpacing: '0.14em', color: 'var(--amber)', textAlign: 'center' as const, marginBottom: 8, textShadow: '0 0 6px var(--amber-glow)' }}>
-          RCS · PROFILE
+          RCS · ПРОФИЛЬ
         </div>
         <div style={{ textAlign: 'center' as const, fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.01em', marginBottom: 2 }}>
           L {level}{prestige > 0 ? ` · ★ ${prestige}` : ''}
@@ -521,20 +521,20 @@ const MainframeRight = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, textAlign: 'center' as const, fontFamily: 'var(--font-mono)', paddingTop: 10, borderTop: '1px dashed var(--amber-faint)' }}>
           <div>
             <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--amber)', textShadow: '0 0 4px var(--amber-glow)' }}>{archiveLogs.length}</div>
-            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>ANSWERS</div>
+            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>ОТВЕТЫ</div>
           </div>
           <div>
             <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink-01)' }}>{avgScore > 0 ? avgScore : '—'}</div>
-            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>AVG SCORE</div>
+            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>СРЕДНИЙ БАЛЛ</div>
           </div>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--teal)' }}>{streak}d</div>
-            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>STREAK</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--teal)' }}>{streak}д</div>
+            <div style={{ fontSize: 8, letterSpacing: '0.14em', color: 'var(--ink-04)', textTransform: 'uppercase' as const }}>СЕРИЯ</div>
           </div>
         </div>
         {offers.length > 0 && (
           <div style={{ textAlign: 'center' as const, marginTop: 10, fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--orchid)', letterSpacing: '0.1em' }}>
-            {offers.length} offer{offers.length !== 1 ? 's' : ''} earned
+            получено офферов: {offers.length}
           </div>
         )}
       </div>
@@ -545,15 +545,15 @@ const MainframeRight = () => {
         style={{ width: '100%', justifyContent: 'center', background: copied ? 'var(--teal-bed)' : undefined, color: copied ? 'var(--teal)' : undefined, borderColor: copied ? 'var(--teal-dim)' : undefined }}
         onClick={handleCopy}
       >
-        {copied ? '✓ Copied!' : '▼ Copy Profile Text ›'}
+        {copied ? '✓ Скопировано!' : '▼ Скопировать текст профиля ›'}
       </button>
 
       {/* How it works */}
       {/* How it works */}
       <div className="instruction" style={{ marginTop: 14, cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
         <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
-          <span>{showHelp ? '▾' : '▸'} HOW EXPORT WORKS</span>
-          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
+          <span>{showHelp ? '▾' : '▸'} КАК РАБОТАЕТ ЭКСПОРТ</span>
+          <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ СВЕРНУТЬ ]' : '[ РАЗВЕРНУТЬ ]'}</span>
         </div>
         {showHelp && (
           <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
@@ -564,7 +564,7 @@ const MainframeRight = () => {
 
       {/* PNG Export note */}
       <div className="rail-card" style={{ marginTop: 14, borderLeft: '3px solid var(--ink-05)', opacity: 0.6 }}>
-        <div className="rt"><span>PNG · DOWNLOAD</span><span className="grow" /><span className="pill">Roadmap</span></div>
+        <div className="rt"><span>PNG · СКАЧАТЬ</span><span className="grow" /><span className="pill">Roadmap</span></div>
         <div style={{ fontSize: 11.5, color: 'var(--ink-03)', lineHeight: 1.45 }}>
           Генерация PNG-визитки 1920×1080 — запланировано в Roadmap v3.
         </div>
@@ -580,10 +580,10 @@ const MainframeRight = () => {
 export function MainframePage() {
   return (
     <PanelLayout
-      leftLabel="Meta · Progression"
-      leftSub="prestige + titles"
-      rightLabel="Portfolio · Export"
-      rightSub="profile"
+      leftLabel="Мета · Прогресс"
+      leftSub="престиж + титулы"
+      rightLabel="Портфолио · Экспорт"
+      rightSub="профиль"
       left={<MainframeLeft />}
       right={<MainframeRight />}
     >

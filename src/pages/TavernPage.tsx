@@ -61,7 +61,7 @@ export const TavernPage = () => {
             08 · TAVERN
           </div>
           <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 700, color: 'var(--ink-00)', letterSpacing: '-0.015em' }}>
-            Oracle's Shop
+            Магазин Oracle
           </div>
         </div>
         <div style={{ textAlign: 'right' as const, display: 'flex', gap: 16 }}>
@@ -79,7 +79,7 @@ export const TavernPage = () => {
           </div>
         </div>
         <button className="btn btn-ghost btn-sm" onClick={() => setCurrentView('dashboard')}>
-          ← Back
+          ← Назад
         </button>
       </div>
 
@@ -87,8 +87,8 @@ export const TavernPage = () => {
       <div style={{ flex: 1, overflowY: 'auto', padding: '22px' }}>
         <div className="instruction" style={{ marginBottom: 16, cursor: 'pointer' }} onClick={() => setShowHelp(!showHelp)}>
           <div className="lbl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: 0 }}>
-            <span>{showHelp ? '▾' : '▸'} How the Tavern Works</span>
-            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ COLLAPSE ]' : '[ EXPAND ]'}</span>
+            <span>{showHelp ? '▾' : '▸'} Как работает Tavern</span>
+            <span style={{ fontSize: 9, opacity: 0.6 }}>{showHelp ? '[ СВЕРНУТЬ ]' : '[ РАЗВЕРНУТЬ ]'}</span>
           </div>
           {showHelp && (
             <div className="body" style={{ marginTop: 8 }} onClick={e => e.stopPropagation()}>
@@ -107,7 +107,7 @@ export const TavernPage = () => {
           }}
         >
           <div className="rt">
-            <span style={{ color: 'var(--orchid)' }}>◐ PR POINTS · EXCHANGE</span>
+            <span style={{ color: 'var(--orchid)' }}>◐ PR POINTS · ОБМЕН</span>
             <span className="grow" />
             <span className="pill-tag" style={{ color: 'var(--orchid)', borderColor: 'var(--orchid-dim)', background: 'var(--orchid-bed)', fontWeight: 700 }}>
               {prPoints} PR
@@ -115,8 +115,8 @@ export const TavernPage = () => {
           </div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)', letterSpacing: '0.06em', marginBottom: 10 }}>
             {prPoints === 0
-              ? 'Earned in Studio tracks · 1 PR = 4 ₿ Crypto (Locked: No PR Points)'
-              : `Earned in Studio tracks · 1 PR = ${PR_TO_CRYPTO_RATE} ₿ Crypto`
+              ? 'Зарабатывается в треках Studio · 1 PR = 4 ₿ Crypto (Заблокировано: нет PR Points)'
+              : `Зарабатывается в треках Studio · 1 PR = ${PR_TO_CRYPTO_RATE} ₿ Crypto`
             }
           </div>
           {prPoints > 0 ? (
@@ -136,12 +136,12 @@ export const TavernPage = () => {
                 style={{ color: 'var(--teal)', borderColor: 'var(--teal-dim)', background: 'var(--teal-bed)' }}
                 onClick={() => convertPrToCrypto(prPoints)}
               >
-                All {prPoints} PR → {prPoints * PR_TO_CRYPTO_RATE} ₿
+                Все {prPoints} PR → {prPoints * PR_TO_CRYPTO_RATE} ₿
               </button>
             </div>
           ) : (
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--ink-05)', fontStyle: 'italic' }}>
-              No PR points available. Build custom engine engines in Sim Lab to earn PR points.
+              Нет доступных PR points. Проходи треки в Sim Lab, чтобы заработать PR points.
             </div>
           )}
         </div>
@@ -151,7 +151,7 @@ export const TavernPage = () => {
           {/* Consumables */}
           <div>
             <div className="shop-section-head">
-              <span>Consumables</span>
+              <span>Расходники</span>
               <div className="ln" />
             </div>
 
@@ -180,23 +180,23 @@ export const TavernPage = () => {
               onClick={() => purchaseItem('raid_ticket')}
             />
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--ink-05)', letterSpacing: '0.08em', marginTop: 4 }}>
-              Tickets in wallet: {raidTickets}
+              Тикетов в кошельке: {raidTickets}
             </div>
           </div>
 
           {/* Team upgrade */}
           <div>
             <div className="shop-section-head">
-              <span>Team Upgrade</span>
+              <span>Апгрейд команды</span>
               <div className="ln" />
             </div>
 
             <div className="upgrade-bar" style={{ marginBottom: 8 }}>
-              <div className="rt"><span>JUNIOR TEAM · LVL {juniorLevel}</span></div>
+              <div className="rt"><span>КОМАНДА JUNIOR · УР. {juniorLevel}</span></div>
               <div className="kv-grid" style={{ marginBottom: 10 }}>
-                <span className="k">Current rate</span>   <span className="v amber">{passiveRate} ◈/hr</span>
-                <span className="k">After upgrade</span>  <span className="v teal">{((juniorLevel + 1) * JUNIOR_BASE_PRODUCTION_RATE).toFixed(2)} ◈/hr</span>
-                <span className="k">Upgrade cost</span>   <span className="v">{juniorUpgradeCost} ◈</span>
+                <span className="k">Текущая ставка</span>   <span className="v amber">{passiveRate} ◈/ч</span>
+                <span className="k">После апгрейда</span>  <span className="v teal">{((juniorLevel + 1) * JUNIOR_BASE_PRODUCTION_RATE).toFixed(2)} ◈/ч</span>
+                <span className="k">Цена апгрейда</span>   <span className="v">{juniorUpgradeCost} ◈</span>
               </div>
               <div className="track teal" style={{ marginBottom: 8 }}>
                 <div className="fill" style={{ width: `${Math.min(100, (juniorLevel / 10) * 100)}%` }} />
@@ -207,7 +207,7 @@ export const TavernPage = () => {
                 disabled={gold < juniorUpgradeCost}
                 style={{ width: '100%', justifyContent: 'center' }}
               >
-                Upgrade Team · {juniorUpgradeCost} ◈
+                Улучшить команду · {juniorUpgradeCost} ◈
               </button>
             </div>
           </div>
@@ -215,9 +215,9 @@ export const TavernPage = () => {
           {/* Artifacts */}
           <div style={{ gridColumn: '1 / -1' }}>
             <div className="shop-section-head">
-              <span>Artifacts · EXP Multipliers</span>
+              <span>Артефакты · Множители EXP</span>
               <div className="ln" />
-              <span className="pill-tag">Owned: {inventory.length}</span>
+              <span className="pill-tag">В наличии: {inventory.length}</span>
             </div>
             <div className="artifact-grid">
               {ARTIFACTS.map(artifact => {

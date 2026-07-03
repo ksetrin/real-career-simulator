@@ -64,10 +64,10 @@ export const RaidPage = () => {
               <div className="hd-stat"><span className="sv rust">Q {raidCurrentIdx + 1} / {raidQuestions.length}</span></div>
             )}
             {raidState === 'evaluating' && (
-              <div className="hd-stat"><span className="sv rust" style={{ animation: 'blink 1.4s steps(2) infinite' }}>EVALUATING...</span></div>
+              <div className="hd-stat"><span className="sv rust" style={{ animation: 'blink 1.4s steps(2) infinite' }}>ОЦЕНКА...</span></div>
             )}
             <button className="btn btn-ghost btn-sm" style={{ color: 'var(--rust)', borderColor: 'var(--rust-dim)', background: 'var(--rust-bed)' }} onClick={() => { setRaidState('inactive'); setCurrentView('dashboard'); }}>
-              Abandon Raid
+              Покинуть рейд
             </button>
           </div>
         </div>
@@ -90,7 +90,7 @@ export const RaidPage = () => {
                 }}>
                   <div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.14em', color: 'var(--amber)', textTransform: 'uppercase', marginBottom: 2 }}>
-                      RE-ROLL · ONE-TIME
+                      ПЕРЕБРОС · ОДНОРАЗОВО
                     </div>
                     <div style={{ fontFamily: 'var(--font-sans)', fontSize: 11.5, color: 'var(--ink-03)' }}>
                       Не нравятся вопросы? Замени набор за 250 ◈
@@ -108,23 +108,23 @@ export const RaidPage = () => {
                     disabled={gold < 250}
                     onClick={rerollRaid}
                   >
-                    Re-roll · 250 ◈
+                    Переброс · 250 ◈
                   </button>
                 </div>
               )}
 
               {raidRerolled && raidCurrentIdx === 0 && (
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--teal)', letterSpacing: '0.1em', textAlign: 'center' }}>
-                  ✓ QUESTIONS REROLLED
+                  ✓ ВОПРОСЫ ПЕРЕБРОШЕНЫ
                 </div>
               )}
 
               <div className="q-card" style={{ borderColor: 'var(--rust-dim)', boxShadow: 'inset 0 1px 0 var(--bevel-lo), 0 4px 16px rgba(0,0,0,0.4), 0 0 20px var(--rust-bed)' }}>
                 <div className="q-card-head" style={{ borderBottom: '1px solid var(--rust-bed)' }}>
                   <div className="q-meta">
-                    <span className="q-num-b" style={{ color: 'var(--rust)' }}>RAID QUESTION {raidCurrentIdx + 1}</span>
+                    <span className="q-num-b" style={{ color: 'var(--rust)' }}>ВОПРОС РЕЙДА {raidCurrentIdx + 1}</span>
                     <span className="q-disc-b">{currentQ.topic.toUpperCase()}</span>
-                    <span className="q-tier-b">TIER {currentQ.minLevel}</span>
+                    <span className="q-tier-b">УРОВЕНЬ {currentQ.minLevel}</span>
                   </div>
                   <div className="q-text">
                     {currentQ.question}
@@ -136,7 +136,7 @@ export const RaidPage = () => {
                     ref={textareaRef}
                     value={raidUserAnswer}
                     onChange={e => setRaidUserAnswer(e.target.value)}
-                    placeholder="Provide your defense..."
+                    placeholder="Приведи свою защиту..."
                     className="vault-input"
                     style={{
                       width: '100%', minHeight: 180,
@@ -160,7 +160,7 @@ export const RaidPage = () => {
                         boxShadow: '0 0 16px color-mix(in srgb, var(--rust) 30%, transparent)' 
                       }}
                     >
-                      {raidCurrentIdx + 1 < raidQuestions.length ? 'Submit & Next' : 'Finish Raid'} <span className="arrow">›</span>
+                      {raidCurrentIdx + 1 < raidQuestions.length ? 'Отправить и дальше' : 'Завершить рейд'} <span className="arrow">›</span>
                     </button>
                   </div>
                 </div>
@@ -173,7 +173,7 @@ export const RaidPage = () => {
             <div style={{ textAlign: 'center', paddingTop: 60 }}>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: 24, color: 'var(--rust)', letterSpacing: '0.1em', marginBottom: 16 }}><Icons.Sword /></div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--rust)', letterSpacing: '0.14em', animation: 'blink 1.4s steps(2) infinite' }}>
-                THE BOSS IS JUDGING...
+                БОСС ВЫНОСИТ ВЕРДИКТ...
               </div>
             </div>
           )}
@@ -189,10 +189,10 @@ export const RaidPage = () => {
                 </div>
                 <div className="wordmark" style={{ textAlign: 'center' }}>
                   <div className="wordmark-top t-display" style={{ fontSize: 28, color: passed ? 'var(--amber)' : 'var(--rust)' }}>
-                    {passed ? 'RAID CLEARED' : 'RAID FAILED'}
+                    {passed ? 'РЕЙД ПРОЙДЕН' : 'РЕЙД ПРОВАЛЕН'}
                   </div>
                   <div className="wordmark-sub">
-                    {passed ? 'Average score ≥ 80 · Pass threshold met' : 'Average score < 80 · Requires ≥ 80 to pass'}
+                    {passed ? 'Средний балл ≥ 80 · порог пройден' : 'Средний балл < 80 · нужно ≥ 80 для прохождения'}
                   </div>
                 </div>
               </div>
@@ -204,7 +204,7 @@ export const RaidPage = () => {
               {/* Oracle feedback */}
               {raidResult.feedback && (
                 <div className="verdict-box" style={{ width: '100%', textAlign: 'left' }}>
-                  <div className="k">Oracle Verdict</div>
+                  <div className="k">Вердикт Oracle</div>
                   <div className="v" style={{ fontSize: 12 }}>{raidResult.feedback}</div>
                 </div>
               )}
@@ -212,28 +212,28 @@ export const RaidPage = () => {
               {/* Offer result */}
               {passed && rolledOffer ? (
                 <div className="rail-card" style={{ width: '100%', borderLeft: '3px solid var(--amber)', textAlign: 'left' }}>
-                  <div className="rt"><span style={{ color: 'var(--amber)' }}>NEW OFFER RECEIVED</span><span className="grow" /></div>
+                  <div className="rt"><span style={{ color: 'var(--amber)' }}>ПОЛУЧЕН НОВЫЙ ОФФЕР</span><span className="grow" /></div>
                   <div style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 700, color: 'var(--amber)', marginBottom: 6 }}>{rolledOffer.companyName}</div>
                   <div className="kv-grid" style={{ marginBottom: 10 }}>
-                    <span className="k">Rarity</span>  <span className="v amber">{rolledOffer.rarity}</span>
-                    <span className="k">EXP mult</span> <span className="v amber">×{rolledOffer.multipliers.exp.toFixed(2)}</span>
-                    <span className="k">Gold mult</span><span className="v amber">×{rolledOffer.multipliers.gold.toFixed(2)}</span>
+                    <span className="k">Редкость</span>  <span className="v amber">{rolledOffer.rarity}</span>
+                    <span className="k">Множ. EXP</span> <span className="v amber">×{rolledOffer.multipliers.exp.toFixed(2)}</span>
+                    <span className="k">Множ. Gold</span><span className="v amber">×{rolledOffer.multipliers.gold.toFixed(2)}</span>
                   </div>
                   <button className="btn btn-amber btn-sm" onClick={() => { equipOffer(rolledOffer.id); setRaidState('inactive'); setCurrentView('career'); }}>
-                    Equip Offer ›
+                    Экипировать оффер ›
                   </button>
                 </div>
               ) : passed ? (
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>No offer rolled this time.</div>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--ink-04)' }}>На этот раз оффер не выпал.</div>
               ) : null}
 
               <div style={{ display: 'flex', gap: 12 }}>
                 <button className="cta-jumbo" onClick={() => { setRaidState('inactive'); setCurrentView('dashboard'); }}>
-                  Return to Vault <span className="arrow">›</span>
+                  Вернуться в Vault <span className="arrow">›</span>
                 </button>
                 {passed && (
                   <button className="btn btn-ghost" onClick={() => { setSelectedCategories([]); setRaidState('inactive'); setCurrentView('arena'); }}>
-                    Practice Weaknesses
+                    Тренировать слабые места
                   </button>
                 )}
               </div>

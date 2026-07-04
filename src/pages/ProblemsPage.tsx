@@ -5,6 +5,7 @@ import { useGameStore } from "../shared/store/useGameStore";
 import { useSessionStore } from "../shared/store/useSessionStore";
 import { useSolveProblem } from "../features/solve-problem/model/useSolveProblem";
 import { MAX_FOCUS_CAPACITY } from "../shared/constants/economy";
+import { GRADE_LABELS, gradeFromTier } from "../shared/constants/gradeSystem";
 
 const highlightCode = (code: string) => {
   if (!code) return "";
@@ -89,6 +90,7 @@ export const ProblemsPage = () => {
     totalProblems,
     selectedTier,
     changeTier,
+    maxUnlockedTier,
     consoleOutput,
     setConsoleOutput,
     handleRunCode,
@@ -178,21 +180,40 @@ export const ProblemsPage = () => {
               <span className="pill">{totalProblems} задач</span>
             </div>
             <div className="prob-filters">
-              {(["all", 1, 2, 3, 4] as const).map((tier) => (
-                <button
-                  key={tier}
-                  className={selectedTier === tier ? "active" : ""}
-                  onClick={() => changeTier(tier)}
-                  disabled={isAnalyzing}
-                >
-                  {tier === "all" ? "Все" : `T${tier}`}
-                </button>
-              ))}
+              {(["all", 1, 2, 3, 4] as const).map((tier) => {
+                const tierLocked = tier !== "all" && tier > maxUnlockedTier;
+                const requiredGrade = tier !== "all" ? gradeFromTier(tier - 1) : null;
+                const lockTitle = requiredGrade
+                  ? `Открывается на ранге ${GRADE_LABELS[requiredGrade]}`
+                  : undefined;
+                return (
+                  <button
+                    key={tier}
+                    className={selectedTier === tier ? "active" : ""}
+                    onClick={() => changeTier(tier)}
+                    disabled={isAnalyzing || tierLocked}
+                    title={tierLocked ? lockTitle : undefined}
+                    style={
+                      tierLocked
+                        ? { opacity: 0.35, cursor: "not-allowed", filter: "grayscale(1)" }
+                        : undefined
+                    }
+                  >
+                    {tier === "all" ? "Все" : `T${tier}`}
+                    {tierLocked && " 🔒"}
+                  </button>
+                );
+              })}
             </div>
             <div style={{ flex: 1, overflowY: "auto" }}>
               {availableProblems.map((p) => {
                 const savedEval = problemEvaluations?.[p.id];
                 const isActive = problem.id === p.id;
+                const isLocked = p.minLevel > maxUnlockedTier;
+                const requiredGrade = gradeFromTier(p.minLevel - 1);
+                const lockTitle = requiredGrade
+                  ? `Открывается на ранге ${GRADE_LABELS[requiredGrade]}`
+                  : undefined;
 
                 let diffClass = "easy";
                 if (p.minLevel === 2) diffClass = "medium";
@@ -206,6 +227,12 @@ export const ProblemsPage = () => {
                     onClick={() => {
                       if (!isAnalyzing) setProblem(p);
                     }}
+                    title={isLocked ? lockTitle : undefined}
+                    style={
+                      isLocked
+                        ? { opacity: 0.35, cursor: "not-allowed", filter: "grayscale(1)" }
+                        : undefined
+                    }
                   >
                     <div className={`diff ${diffClass}`}>T{p.minLevel}</div>
                     <div className="info">
@@ -214,7 +241,12 @@ export const ProblemsPage = () => {
                       </div>
                       <div className="tags">{p.category}</div>
                     </div>
-                    {savedEval && (
+                    {isLocked && (
+                      <div className="solved-mark" style={{ color: "var(--ink-05)" }}>
+                        🔒
+                      </div>
+                    )}
+                    {!isLocked && savedEval && (
                       <div
                         className="solved-mark"
                         style={{

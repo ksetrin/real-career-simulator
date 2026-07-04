@@ -2,22 +2,22 @@ import { useState, useCallback, useEffect } from 'react';
 import { useGameStore } from '../../../shared/store/useGameStore';
 import { useSessionStore } from '../../../shared/store/useSessionStore';
 import { evaluateWithOracle } from '../../../shared/api/oracle';
-import { getTargetGrade } from '../../../shared/constants/gradeSystem';
+import { getTargetGrade, GRADE_TIER } from '../../../shared/constants/gradeSystem';
 import { selectCurrentFocus } from '../../../entities/economy/model/economySlice';
 import type { Evaluation, Question } from '../../../shared/types';
 import problemsData from '../../../data/problems';
 import { getCurrentEvent } from '../../../entities/player/lib/weeklyEvent';
 
 const PROBLEMS = problemsData as Question[];
+const MAX_PROBLEM_TIER = 4;
 
 const REWARD_PERFECT = 15;
 const REWARD_PASS = 5;
 
-const pickRandom = (tier: 'all' | 1 | 2 | 3 | 4, exclude?: string): Question => {
-  let pool = PROBLEMS;
-  if (tier !== 'all') {
-    pool = PROBLEMS.filter(p => p.minLevel === tier);
-  }
+const pickRandom = (tier: 'all' | 1 | 2 | 3 | 4, maxUnlockedTier: number, exclude?: string): Question => {
+  let pool = tier === 'all'
+    ? PROBLEMS.filter(p => p.minLevel <= maxUnlockedTier)
+    : PROBLEMS.filter(p => p.minLevel === tier);
   if (exclude) {
     const temp = pool.filter(p => String(p.id) !== exclude);
     if (temp.length > 0) {
@@ -122,8 +122,11 @@ const TEST_CASES: Record<string, TestCase[]> = {
 };
 
 export const useSolveProblem = () => {
+  const currentGrade = useGameStore(s => s.currentGrade);
+  const maxUnlockedTier = Math.min(MAX_PROBLEM_TIER, GRADE_TIER[currentGrade] + 1);
+
   const [selectedTier, setSelectedTier] = useState<'all' | 1 | 2 | 3 | 4>('all');
-  const [problem, setProblem] = useState<Question>(() => pickRandom('all'));
+  const [problem, setProblem] = useState<Question>(() => pickRandom('all', maxUnlockedTier));
   const [userCode, setUserCode] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
@@ -138,7 +141,6 @@ export const useSolveProblem = () => {
   const providerKeys = useGameStore(s => s.providerKeys);
   const providers = useGameStore(s => s.providers);
   const unlockedSkills = useGameStore(s => s.unlockedSkills);
-  const currentGrade = useGameStore(s => s.currentGrade);
 
   const setProblemEvaluation = useSessionStore(s => s.setProblemEvaluation);
   const consumeFocus = useGameStore(s => s.actions.consumeFocus);
@@ -169,14 +171,22 @@ export const useSolveProblem = () => {
   const availableProblems = PROBLEMS.filter(p => selectedTier === 'all' || p.minLevel === selectedTier);
 
   const changeTier = useCallback((tier: 'all' | 1 | 2 | 3 | 4) => {
+    if (tier !== 'all' && tier > maxUnlockedTier) return;
     setSelectedTier(tier);
-    const available = PROBLEMS.filter(p => tier === 'all' || p.minLevel === tier);
+    const available = tier === 'all'
+      ? PROBLEMS.filter(p => p.minLevel <= maxUnlockedTier)
+      : PROBLEMS.filter(p => p.minLevel === tier);
     setProblem(available[0] ?? PROBLEMS[0]);
-  }, []);
+  }, [maxUnlockedTier]);
+
+  const selectProblem = useCallback((p: Question) => {
+    if (p.minLevel > maxUnlockedTier) return;
+    setProblem(p);
+  }, [maxUnlockedTier]);
 
   const nextProblem = useCallback(() => {
-    setProblem(prev => pickRandom(selectedTier, String(prev.id)));
-  }, [selectedTier]);
+    setProblem(prev => pickRandom(selectedTier, maxUnlockedTier, String(prev.id)));
+  }, [selectedTier, maxUnlockedTier]);
 
   const handleEvaluate = async () => {
     if (!userCode.trim() || currentFocus === 0) return;
@@ -338,7 +348,7 @@ export const useSolveProblem = () => {
 
   return {
     problem,
-    setProblem,
+    setProblem: selectProblem,
     availableProblems,
     userCode,
     setUserCode: handleUserCodeChange,
@@ -351,6 +361,7 @@ export const useSolveProblem = () => {
     nextProblem,
     selectedTier,
     changeTier,
+    maxUnlockedTier,
     totalProblems: availableProblems.length,
     consoleOutput,
     setConsoleOutput,

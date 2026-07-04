@@ -7,67 +7,70 @@ import { useSolveProblem } from "../features/solve-problem/model/useSolveProblem
 import { MAX_FOCUS_CAPACITY } from "../shared/constants/economy";
 import { GRADE_LABELS, gradeFromTier } from "../shared/constants/gradeSystem";
 
+const HIGHLIGHT_KEYWORDS = [
+  "const",
+  "let",
+  "var",
+  "function",
+  "return",
+  "if",
+  "else",
+  "for",
+  "while",
+  "do",
+  "switch",
+  "case",
+  "break",
+  "continue",
+  "true",
+  "false",
+  "null",
+  "undefined",
+  "class",
+  "new",
+  "async",
+  "await",
+  "try",
+  "catch",
+];
+
+// Single linear-scan tokenizer: matches comments, strings, keywords and numbers
+// in one pass so inserted <span> markup is never re-scanned by a later pass
+// (a sequential multi-pass approach previously let the "numbers" pass match the
+// literal "600" inside an already-inserted "font-weight: 600;" style, corrupting the tag).
+const HIGHLIGHT_TOKEN_REGEX = new RegExp(
+  `(?<comment>//.*)` +
+    `|(?<quote>['"\`])(?<str>.*?)\\k<quote>` +
+    `|\\b(?<keyword>${HIGHLIGHT_KEYWORDS.join("|")})\\b` +
+    `|\\b(?<number>\\d+)\\b`,
+  "g",
+);
+
 const highlightCode = (code: string) => {
   if (!code) return "";
 
   // Escape HTML characters safely
-  let html = code
+  const html = code
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-  // Highlight comments (green / muted ink)
-  html = html.replace(
-    /(\/\/.*)/g,
-    '<span style="color: var(--ink-04); font-style: italic;">$1</span>',
-  );
-
-  // Highlight string literals (amber / yellow)
-  html = html.replace(
-    /(['"`])(.*?)\1/g,
-    '<span style="color: var(--amber);">$1$2$1</span>',
-  );
-
-  // Highlight javascript reserved keywords (orange / neon gold)
-  const keywords = [
-    "const",
-    "let",
-    "var",
-    "function",
-    "return",
-    "if",
-    "else",
-    "for",
-    "while",
-    "do",
-    "switch",
-    "case",
-    "break",
-    "continue",
-    "true",
-    "false",
-    "null",
-    "undefined",
-    "class",
-    "new",
-    "async",
-    "await",
-    "try",
-    "catch",
-  ];
-  const keywordRegex = new RegExp(`\\b(${keywords.join("|")})\\b`, "g");
-  html = html.replace(
-    keywordRegex,
-    '<span style="color: var(--orange-dim); font-weight: 600;">$1</span>',
-  );
-
-  // Highlight numbers (teal / cyan)
-  html = html.replace(
-    /\b(\d+)\b/g,
-    '<span style="color: var(--teal); font-weight: 600;">$1</span>',
-  );
-
-  return html;
+  return html.replace(HIGHLIGHT_TOKEN_REGEX, (match, ...args) => {
+    const groups = args[args.length - 1] as Record<string, string | undefined>;
+    if (groups.comment !== undefined) {
+      return `<span style="color: var(--ink-04); font-style: italic;">${groups.comment}</span>`;
+    }
+    if (groups.quote !== undefined) {
+      return `<span style="color: var(--amber);">${groups.quote}${groups.str}${groups.quote}</span>`;
+    }
+    if (groups.keyword !== undefined) {
+      return `<span style="color: var(--orange-dim); font-weight: 600;">${groups.keyword}</span>`;
+    }
+    if (groups.number !== undefined) {
+      return `<span style="color: var(--teal); font-weight: 600;">${groups.number}</span>`;
+    }
+    return match;
+  });
 };
 
 export const ProblemsPage = () => {

@@ -9,6 +9,7 @@ import { useSessionStore } from '../shared/store/useSessionStore';
 import { useRefactorArchive } from '../features/refactor-archive/model/useRefactorArchive';
 import { generateDeepLearningWithOracle } from '../shared/api/oracle';
 import type { ArchiveEntry } from '../shared/types';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 // ─────────────────────────────────────────────
 // Refactor drawer (center panel)
@@ -232,9 +233,9 @@ const RefactorDrawer = ({
         {canRefactor && (
           <div>
             <div className="t-eyebrow" style={{ marginBottom: 8, color: 'var(--amber)' }}>Refactoring Forge</div>
-            <textarea
+            <VoiceTextarea
               value={editedAnswer}
-              onChange={e => setEditedAnswer(e.target.value)}
+              onChangeValue={setEditedAnswer}
               placeholder="Улучшенный ответ..."
               style={{
                 width: '100%',

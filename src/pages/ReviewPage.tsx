@@ -3,6 +3,7 @@ import { useGameStore } from '../shared/store/useGameStore';
 import { useSpacedRepetition } from '../features/spaced-repetition/model/useSpacedRepetition';
 import { LONG_TERM_STREAK } from '../entities/archive/lib/sm2';
 import { EvaluationResult } from '../entities/evaluation';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 export const ReviewPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
@@ -113,9 +114,9 @@ export const ReviewPage = () => {
             <div style={{ padding: '0 24px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
               {!evaluation ? (
                 <>
-                  <textarea
+                  <VoiceTextarea
                     value={userAnswer}
-                    onChange={e => setUserAnswer(e.target.value)}
+                    onChangeValue={setUserAnswer}
                     placeholder="Твой уточнённый ответ..."
                     className="vault-input"
                     style={{

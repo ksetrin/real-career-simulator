@@ -1,5 +1,6 @@
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSalaryNegotiation } from '../features/salary-negotiation/model/useSalaryNegotiation';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 export const SalaryNegotiationPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
@@ -69,9 +70,9 @@ export const SalaryNegotiationPage = () => {
 
             {phase === 'negotiating' && (
               <>
-                <textarea
+                <VoiceTextarea
                   value={userInput}
-                  onChange={e => setUserInput(e.target.value)}
+                  onChangeValue={setUserInput}
                   placeholder="Приведи аргумент..."
                   style={{
                     minHeight: 100,

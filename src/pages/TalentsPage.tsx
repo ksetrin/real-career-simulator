@@ -4,6 +4,7 @@ import { useGameStore } from '../shared/store/useGameStore';
 import { SKILLS_CONFIG, selectSkillEffects, type SkillNode } from '../entities/skills';
 import { CATEGORY_LABELS } from '../shared/constants';
 import { useSkillChallenge } from '../features/skill-challenge/model/useSkillChallenge';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 // ─────────────────────────────────────────────
 // Branch color mapping (vault tokens)
@@ -692,16 +693,17 @@ const MatrixRight = ({
               </div>
               {!gradeResult ? (
                 <>
-                  <textarea
+                  <VoiceTextarea
                     value={userAnswer}
-                    onChange={e => setUserAnswer(e.target.value)}
+                    onChangeValue={setUserAnswer}
                     placeholder="Твой ответ..."
+                    containerStyle={{ marginBottom: 8 }}
                     style={{
                       width: '100%', minHeight: 120,
                       background: 'var(--bg-deepwell)', border: '1px solid var(--line)',
                       borderRadius: 'var(--r-sm)', padding: '10px 12px',
                       fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--ink-01)', lineHeight: 1.5,
-                      resize: 'vertical', outline: 'none', boxSizing: 'border-box' as const, marginBottom: 8,
+                      resize: 'vertical', outline: 'none', boxSizing: 'border-box' as const,
                     }}
                   />
                   {gradeError && (

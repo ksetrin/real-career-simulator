@@ -1,5 +1,6 @@
 import { useGameStore } from '../shared/store/useGameStore';
 import { useCodeReview } from '../features/code-review/model/useCodeReview';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 export const CodeReviewPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
@@ -42,9 +43,9 @@ export const CodeReviewPage = () => {
             )}
             <div>
               <div className="t-eyebrow" style={{ marginBottom: 8, color: 'var(--amber)' }}>Твоя рецензия</div>
-              <textarea
+              <VoiceTextarea
                 value={userReview}
-                onChange={e => setUserReview(e.target.value)}
+                onChangeValue={setUserReview}
                 placeholder="Дай отзыв по код-ревью..."
                 style={{
                   width: '100%', minHeight: 120,

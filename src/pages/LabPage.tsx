@@ -755,9 +755,9 @@ const ConceptDetail = ({ concept, mastery, unlocked, allMastery, storedExplanati
 
                 <div style={{ marginTop: 14, borderTop: '1px solid var(--line)', paddingTop: 12 }}>
                   <span className="section-label" style={{ marginTop: 0 }}>УТОЧНЯЮЩИЙ ВОПРОС</span>
-                  <textarea
+                  <VoiceTextarea
                     value={followUpInput}
-                    onChange={e => setFollowUpInput(e.target.value)}
+                    onChangeValue={setFollowUpInput}
                     onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void handleFollowUp(); } }}
                     placeholder="Что непонятно из объяснения?"
                     rows={2}

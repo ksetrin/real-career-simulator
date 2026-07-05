@@ -6,6 +6,7 @@ import { PanelLayout } from '../widgets/VaultShell/PanelLayout';
 import { useMentor } from '../features/mentor/model/useMentor';
 import { MENTEE_ANSWERS } from '../features/mentor/data/menteeAnswers';
 import type { MenteeSubmission } from '../features/mentor/data/menteeAnswers';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 type QueueType = 'normal' | 'fresh' | 'rare';
 
@@ -369,13 +370,13 @@ export const MentorPage = () => {
                 <span>{mentorFeedback.length} симв.</span>
               </div>
 
-              <textarea
+              <VoiceTextarea
                 value={mentorFeedback}
-                onChange={e => setMentorFeedback(e.target.value)}
+                onChangeValue={setMentorFeedback}
                 placeholder="Дай конструктивную обратную связь…"
                 disabled={phase === 'evaluating'}
+                containerStyle={{ flex: 1, minHeight: 160 }}
                 style={{
-                  flex: 1, minHeight: 160,
                   background: 'var(--bg-deepwell)',
                   border: '1px solid var(--line)', borderRadius: 'var(--r-sm)',
                   padding: 14,

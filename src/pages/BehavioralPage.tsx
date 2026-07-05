@@ -1,5 +1,6 @@
 import { useGameStore } from '../shared/store/useGameStore';
 import { useBehavioral } from '../features/behavioral/model/useBehavioral';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 const STAR_FIELDS = [
   { key: 'situation' as const, label: 'Situation', hint: 'Context · когда и где это произошло?', placeholder: 'Опишите контекст и ситуацию. Что происходило? Где? Когда?', color: 'var(--teal)',   letter: 'S' },
@@ -77,10 +78,10 @@ export const BehavioralPage = () => {
                     <div className="hint">{f.hint}</div>
                   </div>
                 </div>
-                <textarea
+                <VoiceTextarea
                   className="star-textarea"
                   value={fieldValues[f.key]}
-                  onChange={e => fieldSetters[f.key](e.target.value)}
+                  onChangeValue={(v) => fieldSetters[f.key](v)}
                   placeholder={f.placeholder}
                 />
                 <div className="star-char-count">{fieldValues[f.key].length} / 300</div>

@@ -2,6 +2,7 @@ import { useGameStore } from '../shared/store/useGameStore';
 import { useMockInterview } from '../features/mock-interview/model/useMockInterview';
 import type { SessionLevel } from '../features/mock-interview/model/useMockInterview';
 import type { MockRound } from '../shared/store/types';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 const LEVELS: { value: SessionLevel; label: string; desc: string; color: string }[] = [
   { value: 'junior', label: 'Junior',  desc: 'Уровень 1 — основы', color: 'var(--teal)' },
@@ -216,10 +217,10 @@ export const MockInterviewPage = () => {
               {currentQuestion.question}
             </div>
 
-            <textarea
+            <VoiceTextarea
               className="q-answer"
               value={userAnswer}
-              onChange={e => setUserAnswer(e.target.value)}
+              onChangeValue={setUserAnswer}
               placeholder="Твой ответ..."
               disabled={isAnalyzing}
             />

@@ -1,9 +1,9 @@
 import { Icons } from '../shared/ui/Icons';
-import { useRef, useEffect } from 'react';
 import { COMPANIES } from '../shared/constants';
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSessionStore } from '../shared/store/useSessionStore';
 import { useSubmitRaid } from '../features/submit-raid/model/useSubmitRaid';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 export const RaidPage = () => {
   const raidState       = useGameStore(s => s.raidState);
@@ -24,11 +24,6 @@ export const RaidPage = () => {
   const rerollRaid         = useGameStore(s => s.actions.rerollRaid);
 
   const { submitRaidQuestion } = useSubmitRaid();
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    if (textareaRef.current) textareaRef.current.scrollTop = textareaRef.current.scrollHeight;
-  }, [raidUserAnswer]);
 
   const company = targetCompanyId ? COMPANIES.find(c => c.id === targetCompanyId) : null;
   const currentQ = raidQuestions[raidCurrentIdx];
@@ -132,10 +127,9 @@ export const RaidPage = () => {
                 </div>
 
                 <div style={{ padding: '0 24px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-                  <textarea
-                    ref={textareaRef}
+                  <VoiceTextarea
                     value={raidUserAnswer}
-                    onChange={e => setRaidUserAnswer(e.target.value)}
+                    onChangeValue={setRaidUserAnswer}
                     placeholder="Приведи свою защиту..."
                     className="vault-input"
                     style={{

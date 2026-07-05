@@ -1,5 +1,6 @@
 import { useGameStore } from '../shared/store/useGameStore';
 import { useSystemDesign } from '../features/system-design/model/useSystemDesign';
+import { VoiceTextarea } from '../features/voice-input/ui/VoiceTextarea';
 
 export const SystemDesignPage = () => {
   const setCurrentView = useGameStore(s => s.actions.setCurrentView);
@@ -66,9 +67,9 @@ export const SystemDesignPage = () => {
             {/* Rationale */}
             <div>
               <div className="t-eyebrow" style={{ marginBottom: 8, color: 'var(--amber)' }}>Обоснование архитектуры</div>
-              <textarea
+              <VoiceTextarea
                 value={rationale}
-                onChange={e => setRationale(e.target.value)}
+                onChangeValue={setRationale}
                 placeholder="Объясни архитектурные решения, компромиссы, подход к масштабируемости..."
                 style={{
                   width: '100%', minHeight: 120,

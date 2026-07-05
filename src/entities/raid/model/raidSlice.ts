@@ -3,6 +3,7 @@ import type { Question, Offer, OfferRarity } from '../../../shared/types';
 import type { BaseGameState, RaidSlice, RejectedInterview } from '../../../shared/store/types';
 import { COMPANIES } from '../../../shared/constants';
 import { RAID_WIN_SCORE_THRESHOLD } from '../../../shared/constants/economy';
+import { ROLES } from '../../../shared/constants/roles';
 import questionsData from '../../../data/questions/index';
 
 const allQuestions = questionsData as Question[];
@@ -111,8 +112,13 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
   startRaid: () =>
     set((state: BaseGameState) => {
       if (state.raidTickets <= 0) return {};
-      const hardQs = allQuestions
-        .filter(q => q.minLevel >= 2)
+      const roleCategories = ROLES.find(r => r.id === state.targetRole)?.categories;
+      let pool = allQuestions.filter(q => q.minLevel >= 2);
+      if (roleCategories) {
+        const onTrack = pool.filter(q => roleCategories.includes(q.category));
+        if (onTrack.length >= 3) pool = onTrack;
+      }
+      const hardQs = pool
         .sort(() => 0.5 - Math.random())
         .slice(0, 3);
       return {
@@ -134,8 +140,13 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
       if (!company) return {};
       const entryCost = overrideCost ?? company.cost;
       if (state.gold < entryCost) return {};
-      const companyQs = allQuestions
-        .filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1)
+      const roleCategories = ROLES.find(r => r.id === state.targetRole)?.categories;
+      let tierPool = allQuestions.filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1);
+      if (roleCategories) {
+        const onTrack = tierPool.filter(q => roleCategories.includes(q.category));
+        if (onTrack.length >= company.questionsCount) tierPool = onTrack;
+      }
+      const companyQs = tierPool
         .sort(() => 0.5 - Math.random())
         .slice(0, company.questionsCount);
       return {
@@ -272,16 +283,25 @@ export const createRaidSlice: StateCreator<BaseGameState, [], [], RaidSlice> = (
       if (state.raidRerolled || state.raidState !== 'active' || state.gold < REROLL_COST) return {};
       const companyId = state.targetCompanyId;
       const company = companyId ? COMPANIES.find(c => c.id === companyId) : null;
+      const roleCategories = ROLES.find(r => r.id === state.targetRole)?.categories;
       let newQs: (typeof allQuestions)[number][];
       if (company) {
-        newQs = allQuestions
-          .filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1)
+        let tierPool = allQuestions.filter(q => q.minLevel >= company.difficulty - 1 && q.minLevel <= company.difficulty + 1);
+        if (roleCategories) {
+          const onTrack = tierPool.filter(q => roleCategories.includes(q.category));
+          if (onTrack.length >= company.questionsCount) tierPool = onTrack;
+        }
+        newQs = tierPool
           .sort(() => 0.5 - Math.random())
           .slice(0, company.questionsCount);
         if (newQs.length === 0) newQs = allQuestions.slice(0, company.questionsCount);
       } else {
-        newQs = allQuestions
-          .filter(q => q.minLevel >= 2)
+        let pool = allQuestions.filter(q => q.minLevel >= 2);
+        if (roleCategories) {
+          const onTrack = pool.filter(q => roleCategories.includes(q.category));
+          if (onTrack.length >= state.raidQuestions.length) pool = onTrack;
+        }
+        newQs = pool
           .sort(() => 0.5 - Math.random())
           .slice(0, state.raidQuestions.length);
       }
